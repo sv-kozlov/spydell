@@ -16,6 +16,10 @@
   сохранена в [licenses/ponytail-MIT.txt](licenses/ponytail-MIT.txt).
 - Правила режима упрощённого технического языка в `spydell-unslop` написаны своими словами по мотивам
   ASD-STE100 и ГОСТ Р 58049-2017; тексты этих стандартов и словарь STE не воспроизводятся.
+- [Правила компонентных токенов](skills/spydell-ui-design/references/component-tokens.md) опираются на опыт Екатерины
+  Ларионовой в дизайн-системе «Сова», описанный в [статье о компонентных токенах](https://habr.com/ru/companies/lukit_ru/articles/1078626/).
+- [Пробная массовая правка и проверка контента](skills/spydell/references/ux-methods.md#пробная-массовая-правка)
+  адаптированы из [разбора работы с Figma AI](https://habr.com/ru/companies/lukit_ru/articles/1107522/) Екатерины Ларионовой.
 - Навыки Matt Pocock, OpenSpec CLI и PyYAML не включены; их устанавливают из исходных источников.
 
 Новая лицензия для авторских материалов пользователя не назначается.
