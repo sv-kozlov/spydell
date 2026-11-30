@@ -63,6 +63,8 @@ Spydell — набор навыков для ИИ-агента (Claude Code ил
 Ревью учитывает согласованную точность сравнения. Находки указывают место расхождения и условие повторной проверки.
 Подготовку и ревью компонентных токенов описывает [общий справочник](skills/spydell-ui-design/references/component-tokens.md).
 Пробная массовая правка и проверка макетов на контенте описаны в [методах дизайна и ревью](skills/spydell/references/ux-methods.md#дизайн-и-ревью).
+Для работы с документами Pencil, показа состояний и переноса дизайн-системы в обе стороны используйте
+[spydell-pencil](skills/spydell-pencil/SKILL.md).
 
 ### От идеи к задачам (полный путь)
 
@@ -294,6 +296,7 @@ Spydell учится на прошедшей работе, причём не т�
 | `spydell-spec-review` | Независимо проверить требования, roadmap и specs на согласованность и готовность; после волны сверить их с кодом и QA |
 | `spydell-ui-design` | Шаблоны и деревья экранов из базовых компонентов, индекс дизайн-системы и токены для фронтенда |
 | `spydell-ui-review` | Ревью макета, токенов и удобства, сверка реализации с дизайном по критериям задачи |
+| `spydell-pencil` | Работа с документами Pencil, показ состояний и перенос дизайн-системы между Pencil и `DESIGN.md` |
 | `spydell-qa` | Тест-кейсы из specs, прогон по сборке или ветке, отчёт о дефектах и перепроверка после исправлений |
 | `spydell-unslop` | Вычистить текст для людей от примет машинного письма и канцелярита; по запросу — упрощённый технический стиль |
 | `spydell-retro` | Разобрать сессию или волну с ошибками и переделками: улучшения проекта, кандидаты уроков для Spydell и редкие issue после волны (только после вашего просмотра), предложения новых навыков проекта |
@@ -356,8 +359,9 @@ codex plugin add spydell@spydell
 
 | Путь | Содержание |
 | --- | --- |
-| `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
+| `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, pencil, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
 | `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
+| `skills/spydell-pencil/` | Работа с макетами и библиотеками Pencil, перенос `DESIGN.md` и примеры по запросу |
 | `skills/spydell/references/ux-methods.md` | Методы исследования, дизайна и ревью интерфейсов |
 | `openspec/` | Схемы `spydell` и `spydell-design` и образец проектной конфигурации |
 | `.claude-plugin/`, `.codex-plugin/` | Манифесты плагина и marketplace для Claude Code и Codex |
@@ -392,6 +396,7 @@ Default существующего проекта сохраняется. Зав
 
 - Шаблоны и деревья экранов строятся из базовых компонентов с переиспользованием взаимодействий и правилами для слотов, вариантов и имён React.
 - UI-ревью учитывает согласованную точность сверки. Порядок обновления документов связывает изменения дизайна с требованиями, specs и QA.
+- Отдельный `spydell-pencil` описывает показ состояний экранов и компонентов, размещение фреймов и перенос между Pencil и `DESIGN.md`. Примеры открываются по ссылке из навыка.
 - В методах UI есть пробная массовая правка на копии и проверка макетов на обычном и пограничном контенте.
 - У `spydell-ui-design` и `spydell-ui-review` есть общий справочник подготовки и проверки компонентных токенов с отдельным примером.
 - Карта пути связывает изменения с наблюдаемыми затруднениями. Для экспертного ревью интерфейса

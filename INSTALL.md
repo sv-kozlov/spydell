@@ -46,6 +46,8 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 (например, в `~/.codex/skills/spydell*`), удалите старые копии, чтобы одноимённые навыки не загружались дважды.
 Если текущая сессия не видит новые навыки, откройте новую.
 
+Для `spydell-pencil` подключите [Pencil MCP](https://docs.pencil.dev/getting-started/ai-integration).
+
 ## 2. Навыки других наборов
 
 Обязательны навыки Matt (этот раздел) и OpenSpec (раздел 3). Ponytail и инженерная планка — по желанию:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spydell Pencil"
+  short_description: "Работа с макетами и библиотеками Pencil"
+  default_prompt: "Используй $spydell-pencil, чтобы проверить фрейм и его связи с библиотекой Pencil."

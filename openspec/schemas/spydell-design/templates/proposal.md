@@ -14,7 +14,7 @@
 
 ## Design System
 
-<!-- DESIGN.md, tokens, components.json, .pen or Figma files, Storybook. Deviations are designer choices. -->
+<!-- DESIGN.md, tokens, components.json, design files, Storybook. Deviations are designer choices. -->
 
 ## Approval
 
