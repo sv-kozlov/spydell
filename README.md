@@ -356,7 +356,7 @@ codex plugin add spydell@spydell
 | Путь | Содержание |
 | --- | --- |
 | `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
-| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов |
+| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
 | `skills/spydell/references/ux-methods.md` | Методы исследования, дизайна и ревью интерфейсов |
 | `openspec/` | Схемы `spydell` и `spydell-design` и образец проектной конфигурации |
 | `.claude-plugin/`, `.codex-plugin/` | Манифесты плагина и marketplace для Claude Code и Codex |
@@ -390,7 +390,7 @@ Default существующего проекта сохраняется. Зав
 ### После 0.5.1
 
 - В методах UI есть пробная массовая правка на копии и проверка макетов на обычном и пограничном контенте.
-- У `spydell-ui-design` и `spydell-ui-review` есть общий справочник подготовки и проверки компонентных токенов.
+- У `spydell-ui-design` и `spydell-ui-review` есть общий справочник подготовки и проверки компонентных токенов с отдельным примером.
 - Карта пути связывает изменения с наблюдаемыми затруднениями. Для экспертного ревью интерфейса
   и проверки удобства на людях доступны [исходные методы и сценарии их применения](skills/spydell/references/ux-methods.md).
 
