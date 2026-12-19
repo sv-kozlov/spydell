@@ -34,6 +34,26 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(broken, [])
 
 
+class ReleaseVersionTests(unittest.TestCase):
+    def test_plugin_versions_match_latest_release(self):
+        import json
+        import re
+
+        def manifest(path):
+            return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+        changelog = (ROOT / "README.md").read_text(encoding="utf-8").split("## Что изменилось", 1)[1]
+        release = re.search(r"^### (\d+\.\d+\.\d+)$", changelog, re.M)
+        self.assertIsNotNone(release)
+        version = release.group(1)
+        for path in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            with self.subTest(path=path):
+                self.assertEqual(manifest(path)["version"], version)
+        marketplace = manifest(".claude-plugin/marketplace.json")
+        self.assertEqual(marketplace["metadata"]["version"], version)
+        self.assertEqual([p["version"] for p in marketplace["plugins"] if p["name"] == "spydell"], [version])
+
+
 class SkillInventoryTests(unittest.TestCase):
     """Every skill directory has Codex metadata and a row in the README; descriptions name no stale count."""
 
