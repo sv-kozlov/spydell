@@ -20,6 +20,8 @@ Spydell — набор навыков для ИИ-агента (Claude Code ил
 Правила проекта из его AGENTS.md и навыки самого проекта агент находит в начале работы; для своей роли
 они важнее общих навыков.
 
+Для проверки решений есть [прикладные методы](skills/spydell/references/practical-methods.md). В [указателе](skills/spydell/references/methods/index.md) агент выбирает метод по вопросу. Подробные руководства и примеры открываются по необходимости. Внешний каталог специалистов не требуется.
+
 ### Два уровня инструкций
 
 Навыки написаны для сильной модели: в них только то, без чего она поступила бы иначе. Пошаговые процедуры
@@ -287,7 +289,7 @@ Spydell учится на прошедшей работе, причём не т�
 
 ### Специалисты
 
-Ведущий `spydell` подключает их сам, когда это нужно для решения. Каждого можно вызвать и напрямую.
+Ведущий `spydell` подключает их сам, когда это нужно для решения. Каждого можно вызвать и напрямую. [Прикладные методы](skills/spydell/references/methods/index.md) доступны и при самостоятельной работе.
 
 | Навык | Когда нужен |
 | --- | --- |
@@ -362,6 +364,9 @@ codex plugin add spydell@spydell
 | `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, pencil, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
 | `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
 | `skills/spydell-pencil/` | Работа с макетами и библиотеками Pencil, перенос `DESIGN.md` и примеры по запросу |
+| `skills/spydell/references/methods/` | 30 методов в девяти разделах, от проверки потребности до разбора инцидентов |
+| `skills/spydell/references/specialized/` | 13 подключаемых справочников с примерами, в том числе [PRD с локальными утилитами](skills/spydell/references/specialized/prd.md) |
+| `skills/spydell/references/practical-methods.md` | Примеры проверки пользы, пользовательских путей, контрактов, отказов и восстановления |
 | `skills/spydell/references/ux-methods.md` | Методы исследования, дизайна и ревью интерфейсов |
 | `openspec/` | Схемы `spydell` и `spydell-design` и образец проектной конфигурации |
 | `.claude-plugin/`, `.codex-plugin/` | Манифесты плагина и marketplace для Claude Code и Codex |
@@ -391,6 +396,11 @@ Default существующего проекта сохраняется. Зав
 Происхождение заимствований: [NOTICE.md](NOTICE.md).
 
 ## Что изменилось
+
+### 0.7.0
+
+- В навыки включены 30 методов проверки решений и 13 подключаемых справочников. Инструменты PRD доступны отдельно от процесса OpenSpec.
+- Добавлен самостоятельный справочник прикладных методов с примерами проверок по отдельным темам.
 
 ### 0.6.0
 

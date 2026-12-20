@@ -69,3 +69,15 @@ SOPHIST; IREB), метод критических инцидентов, вопр
 Гэри Клейна. Карта решений Wayfinder остаётся у Matt; CLI lifecycle — у OpenSpec.
 Исходные Role Modes преобразованы в уровни/области проверки без отдельной оргструктуры агентов.
 Ссылки Sources исходных навыков не означают, что внешние публикации повторно проверены в этом локальном исследовании.
+
+## Прикладные методы проверки
+
+[Справочник](practical-methods.md) от 20 декабря 2026 года адаптирует приёмы из авторской коллекции `specialist-profiles` и её сборки `startup-team` 0.2.0 (`dc82c6b`, MIT, © 2026 sv-kozlov). В сборке исходные методики находятся в `roles/<роль>/<метод>.md`. Ниже указаны источники для сопровождения. Справочник работает самостоятельно.
+
+- Польза и измерение — `product-manager/product-discovery`, `product-analyst/data-quality-and-tracking` и `product-analyst/product-metrics-and-northstar`.
+- Путь и интерфейс — `ui-ux-designer/forms-and-complex-workflows` и `frontend-developer/accessibility-and-i18n`.
+- Договор и повтор — `system-analyst/api-contract-design`, `system-analyst/integration-analysis` и `backend-developer/event-driven-integration`.
+- Переход и проверка — `fullstack-developer/fullstack-release-and-migration`, `tech-lead/incident-and-on-call-review`, `qa-engineer/test-strategy-and-planning` и `qa-engineer/performance-and-load-testing`.
+- Специальные случаи — `mobile-developer/mobile-data-and-offline`, `ml-engineer/training-pipelines-and-reproducibility` и `ml-engineer/ml-observability-and-drift`.
+
+Текст краткого справочника написан заново. [Указатель методов](methods/index.md) ведёт к переработанным приёмам из 55 исходных пар «роль/метод» с учётом рабочих версий и подробных руководств. Для сопровождения см. таблицу в `docs/.spydell/agent-workflow/specialist-methods.md` репозитория Spydell. В `specialized/examples/` сохранены исходные примеры, а в `specialized/prd/` — материалы и инструменты PRD с тестами. [MIT, © 2026 sv-kozlov](specialized/LICENSE.txt). Примеры и их пороги иллюстративны.

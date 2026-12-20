@@ -35,6 +35,8 @@ description: Проводить доказательный и жёсткий с�
 
 ## Рабочий цикл
 
+Инциденты и отложенные риски — по [методам разбора](../spydell/references/methods/operations.md), системные границы — по [методам проектирования сервисов](../spydell/references/methods/service.md).
+
 Подробная процедура — [references/detailed/workflow.md](references/detailed/workflow.md).
 
 При самостоятельном запуске начни с карты разбора: сильнейшая версия → попытка опровержения → дефекты по важности → вердикт.
