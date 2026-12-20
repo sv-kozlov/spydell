@@ -22,6 +22,8 @@ Spydell — набор навыков для ИИ-агента (Claude Code ил
 
 Для проверки решений есть [прикладные методы](skills/spydell/references/practical-methods.md). В [указателе](skills/spydell/references/methods/index.md) агент выбирает метод по вопросу. Подробные руководства и примеры открываются по необходимости. Внешний каталог специалистов не требуется.
 
+Архитектура ПО — [spydell-architecture](skills/spydell-architecture/SKILL.md). Навык связывает владельца файла, потребителей, ограничения и проверку по коду. Утилиты строят из одной модели представления Arch, LikeC4 и правила Easement.
+
 ### Два уровня инструкций
 
 Навыки написаны для сильной модели: в них только то, без чего она поступила бы иначе. Пошаговые процедуры
@@ -304,6 +306,7 @@ Spydell учится на прошедшей работе, причём не т�
 | `spydell-retro` | Разобрать сессию или волну с ошибками и переделками: улучшения проекта, кандидаты уроков для Spydell и редкие issue после волны (только после вашего просмотра), предложения новых навыков проекта |
 | `spydell-critic` | Жёсткий стресс-тест proposal или RFC: сначала усилить идею, потом попытаться её опровергнуть. Только по явной просьбе |
 | `spydell-evaluator` | Спланировать, как доказательно измерить пользу проекта или агента: по сделанной работе, полной стоимости и надёжности |
+| `spydell-architecture` | Архитектура ПО, карта C4, контекст модуля и проверка зависимостей |
 | `spydell-systems` | Сложная система с задержками, обратными связями и каскадными рисками; не для обычного списка задач |
 | `spydell-ai-agents` | Решить, нужен ли здесь ИИ-агент, какая у него автономность, контроль и экономика |
 | `spydell-triz` | Все варианты упираются в компромисс «улучшаем X — ухудшается Y»; разбор методами ТРИЗ |
@@ -361,8 +364,9 @@ codex plugin add spydell@spydell
 
 | Путь | Содержание |
 | --- | --- |
-| `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, pencil, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
+| `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, pencil, qa, unslop, retro, critic, evaluator, architecture, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
 | `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
+| [skills/spydell-architecture/](skills/spydell-architecture/SKILL.md) | Работа с архитектурой, учебная модель, генератор и проверка связей сервисов |
 | `skills/spydell-pencil/` | Работа с макетами и библиотеками Pencil, перенос `DESIGN.md` и примеры по запросу |
 | `skills/spydell/references/methods/` | 30 методов в девяти разделах, от проверки потребности до разбора инцидентов |
 | `skills/spydell/references/specialized/` | 13 подключаемых справочников с примерами, в том числе [PRD с локальными утилитами](skills/spydell/references/specialized/prd.md) |
@@ -396,6 +400,10 @@ Default существующего проекта сохраняется. Зав
 Происхождение заимствований: [NOTICE.md](NOTICE.md).
 
 ## Что изменилось
+
+### После 0.7.0
+
+- Добавлен навык `spydell-architecture` с моделью архитектуры, выборкой контекста и проверками зависимостей.
 
 ### 0.7.0
 

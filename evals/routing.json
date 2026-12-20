@@ -10,6 +10,7 @@
     "code-review": "Review the current diff for correctness bugs at a given effort level."
   },
   "cases": [
+    {"prompt": "Построй C4 по коду, покажи потребителей модуля и проверь запрет импорта через Easement.", "expect": "spydell-architecture"},
     {"prompt": "Есть идея сервиса записи к врачу для небольших клиник, помоги продумать замысел.", "expect": "spydell"},
     {"prompt": "Добавь в приложение экспорт отчётов в PDF — сначала нужна спека.", "expect": "spydell"},
     {"prompt": "Разнеси наш RFC о переходе на Kafka: где он развалится?", "expect": "spydell-critic"},

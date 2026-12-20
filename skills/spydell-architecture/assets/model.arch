@@ -1,0 +1,41 @@
+ARCH: 0.4
+EXT: 2
+SYS: Orders
+DESC: Оформление заказа.
+VIEWS: backend
+
+PROJECT: shop
+  ROOT: backend
+  EXCLUDE: tests/**
+
+CONT: backend
+  PROJECT_REF: shop
+  PATH: src
+  LABEL: Заказы
+  KIND: service
+  DESC: Приём и проверка заказа.
+
+  MOD: Entry
+    LABEL: Вход
+    FILE: entry.py
+    CHECK: entry
+    BND: Принимает запрос и передаёт данные для проверки.
+    DEP: backend/Domain
+
+  MOD: Domain
+    LABEL: Предметная логика
+    FILE: domain.py
+    CHECK: domain
+    BND: Проверяет заказ без доступа к транспорту или хранилищу.
+
+RULE: domain-no-entry
+  TYPE: no_dependency
+  FROM: backend/Domain
+  TO: backend/Entry
+  WHY: Обработчик вызывает предметную логику. Обратная связь запрещена.
+
+RULE: domain-no-db
+  TYPE: no_import_from
+  FROM: backend/Domain
+  TO: sqlite3
+  WHY: Хранилищем управляет адаптер.

@@ -3,6 +3,10 @@
 Репозиторий приватный: для установки нужен доступ к `sv-kozlov/spydell` через git
 (`gh auth login` или SSH-ключ GitHub).
 
+Для [работы с архитектурой](skills/spydell-architecture/SKILL.md) дополнительных обязательных зависимостей нет.
+[Генератор модели](skills/spydell-architecture/references/model.md) запускается на Python 3.10+ без сторонних пакетов.
+Зависимости [проверки сервисов](skills/spydell-architecture/references/verification.md) и инструменты Arch, LikeC4 и Easement устанавливаются отдельно в целевом проекте.
+
 Что проверено в средах (ноябрь 2026):
 
 | Среда | Статус |
