@@ -1,6 +1,6 @@
 {
   "name": "spydell",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Семья навыков Spydell: представление → прояснение аспектов → требования → roadmap → specs → design → задачи, с передачей в OpenSpec.",
   "author": {
     "name": "sv-kozlov",
@@ -8,6 +8,6 @@
   },
   "homepage": "https://github.com/sv-kozlov/spydell",
   "repository": "https://github.com/sv-kozlov/spydell",
-  "keywords": ["spydell", "requirements", "roadmap", "openspec", "sdd", "critic", "evaluation", "triz", "qa"],
+  "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd", "critic", "evaluation", "triz", "qa"],
   "skills": "./skills/"
 }

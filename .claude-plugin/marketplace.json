@@ -6,16 +6,16 @@
   },
   "metadata": {
     "description": "Spydell: от идеи к концепции, требованиям, roadmap и срезам OpenSpec.",
-    "version": "0.7.0"
+    "version": "0.8.0"
   },
   "plugins": [
     {
       "name": "spydell",
       "source": "./",
-      "description": "Навыки Spydell: прояснение замысла, опрос, roadmap, spec-review, дизайн и ревью интерфейсов, Pencil, QA, чистка текстов, ретро, критик, оценщик, системный анализ, ИИ-агенты и ТРИЗ.",
-      "version": "0.7.0",
+      "description": "Навыки Spydell: прояснение замысла, опрос, roadmap, spec-review, дизайн и ревью интерфейсов, Pencil, QA, чистка текстов, ретро, критик, оценщик, архитектура ПО и C4, системный анализ, ИИ-агенты и ТРИЗ.",
+      "version": "0.8.0",
       "category": "productivity",
-      "keywords": ["spydell", "requirements", "roadmap", "openspec", "sdd"]
+      "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd"]
     }
   ]
 }
