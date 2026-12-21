@@ -57,6 +57,10 @@ SCHEMAS = {
                     *VIEWS,
                 ],
             },
+            "brief": {
+                **TEXT,
+                "description": "Цель для краткой сверки проекта до утверждения очереди",
+            },
             "change": TEXT,
             "action": {"type": "string", "enum": list(GUIDES)},
             "paths": {"type": "array", "items": TEXT},
@@ -96,6 +100,8 @@ def validate(name, args):
             raise ValueError(f"Неизвестное значение {option}")
     if name == "execute":
         op = args["operation"]
+        if "brief" in args and (op != "next" or "change" in args):
+            raise ValueError("Краткая сверка доступна только для next всего проекта")
         if op != "next" and "change" not in args:
             raise ValueError("Укажите пакет через --change")
         if op in ("context", "handoff") and "task" not in args:
@@ -222,6 +228,10 @@ class Reader:
             if not change or configured(self.project):
                 queue, states = schedule(self.project, build)
                 if not change:
+                    if "brief" in options:
+                        from .brief import summarize
+
+                        return summarize(self.project, queue, options["brief"], build)
                     return queue
                 selection = for_change(queue, change)
         state = states.get(change) or self.project.read(change)

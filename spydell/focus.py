@@ -202,6 +202,10 @@ def batch(tasks, candidates):
     )
 
 
+def overlaps(a, b):
+    return a == b or a.startswith(b + "/") or b.startswith(a + "/")
+
+
 def select_batch(descriptions, candidates):
     selected, occupied, waiting = [], {}, {}
     for task in candidates:
@@ -213,11 +217,7 @@ def select_batch(descriptions, candidates):
             (
                 k
                 for k, prior in occupied.items()
-                if any(
-                    a == b or a.startswith(b + "/") or b.startswith(a + "/")
-                    for a in scope
-                    for b in prior
-                )
+                if any(overlaps(a, b) for a in scope for b in prior)
             ),
             None,
         )

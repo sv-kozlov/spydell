@@ -104,6 +104,8 @@ def parser():
             )
         for key, field in spec["properties"].items():
             options = {"default": argparse.SUPPRESS}
+            if key == "brief":
+                options.update(help=field["description"], metavar="ЦЕЛЬ")
             if field["type"] == "boolean":
                 options["action"] = "store_true"
             if field["type"] == "integer":
@@ -185,6 +187,8 @@ def main():
             asyncio.run(serve(reader))
         else:
             render = args.pop("markdown", False)
+            if render and "brief" in args:
+                raise ValueError("Для краткой сверки уберите --markdown")
             if render and args.get("operation") not in ("matrix", "report", "next"):
                 raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
