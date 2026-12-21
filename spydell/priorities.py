@@ -234,7 +234,7 @@ def _graph(result, plan, states):
         if change not in paths or change in unavailable:
             continue
         tasks = state.apply["tasks"]
-        graph = analyze(tasks)
+        graph = analyze(tasks, directory=state.directory)
         for task in tasks:
             text = task["description"]
             n = text.split()[0]

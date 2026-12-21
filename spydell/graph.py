@@ -3,6 +3,8 @@
 import re
 from graphlib import CycleError, TopologicalSorter
 
+from . import constraints
+
 _NUMBER = r"[0-9]+(?:\.[0-9]+)*"
 _START = re.compile(rf"({_NUMBER})(?=\s|$)")
 _FIELD = re.compile(
@@ -14,7 +16,19 @@ _VALUE = re.compile(
 )
 
 
-def analyze(tasks: list[dict], proposed: str | None = None) -> dict:
+def _reaches(edges, start, target):
+    pending, seen = [start], set()
+    while pending:
+        node = pending.pop()
+        if node == target:
+            return True
+        if node not in seen:
+            seen.add(node)
+            pending.extend(edges.get(node, ()))
+    return False
+
+
+def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -> dict:
     """Return structural readiness only. A proposed mark never changes the snapshot."""
     explicit = any(_FIELD.search(t["description"]) for t in tasks)
     locations = {}
@@ -22,6 +36,9 @@ def analyze(tasks: list[dict], proposed: str | None = None) -> dict:
     done = set()
     issues = []
     previous = None
+    sequence = {}
+    groups = constraints.group_fields(directory, tasks)
+    local = {}
     for task in tasks:
         text = task["description"].strip()
         place = f"{task['sourcePath']}:{task['line']}"
@@ -55,11 +72,37 @@ def analyze(tasks: list[dict], proposed: str | None = None) -> dict:
             # Keep completed legacy marks, even out of order. An intervening
             # checkmark must not let us jump over earlier unfinished work.
             if previous:
-                parents.append(previous)
+                sequence[number] = previous
             previous = number
         elif previous is None or previous in done:
             previous = number
         dependencies[number] = parents
+        local[number] = [
+            v
+            for v in constraints.fields(groups, number, task)
+            if re.fullmatch(_NUMBER, v)
+        ]
+
+    # Resolve all declared edges first, including references to later groups.
+    required = set()
+    for number, values in local.items():
+        parents = dependencies[number]
+        for value in values:
+            targets = [value]
+            if "." not in value and value not in locations:
+                targets = [n for n in locations if n.startswith(value + ".")] or [value]
+            for target in targets:
+                if target not in parents:
+                    parents.append(target)
+                required.add(target)
+
+    # File order is only a fallback. Never drop a declared edge to repair a cycle.
+    for number, prior in sequence.items():
+        if prior in dependencies[number]:
+            continue
+        if number in required and _reaches(dependencies, prior, number):
+            continue
+        dependencies[number].append(prior)
 
     def label(number):
         return f"{number} ({locations[number]})"

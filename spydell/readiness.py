@@ -205,7 +205,7 @@ def assess(
     issues.extend(f"Нет спецификации {f}" for f in missing_specs)
     tasks = cli.get("tasks", []) if tracking and not missing else []
     graph = (
-        analyze(tasks, proposed)
+        analyze(tasks, proposed, directory=directory)
         if tasks
         else {
             "mode": "unknown" if tracking else "not_applicable",

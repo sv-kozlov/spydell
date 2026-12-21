@@ -98,3 +98,64 @@ class Draft(Sandbox):
         write(self.tasks, text.replace("MVP: ?", "MVP: 1.2"))
         self.assertNotIn("task_draft", query(change="records"))
         self.assertRaises(ValueError, markdown, query())
+
+    def test_missing_declared_map_never_reassigns_owner(self):
+        write(
+            self.change / "proposal.md",
+            "- Инициатива [карта](../../../docs/.spydell/primary/map.md)\n",
+        )
+        d = draft(self.root, ["records"], {})
+        item = d["changes"]["records"]
+        self.assertIn("| ? | records/main |", d["markdown"])
+        self.assertIn("primary", item["declared"])
+        self.assertIn("storage", item["initiatives"])
+        self.assertIn("primary", d["markdown"])
+        self.assertIn("proposal.md:1", d["markdown"])
+        self.assertTrue(item["issues"])
+
+    def test_duplicate_epic_preserves_all_sources_and_requires_decision(self):
+        write(
+            self.tasks,
+            "## Инициатива I1 — Альфа\n### Эпик E — Один\nMVP: 1.1\n"
+            "## Инициатива I2 — Бета\n### Эпик E — Два\nMVP: 2.1\n"
+            "### Эпик F — Два\nMVP: 2.2\n",
+        )
+        d = draft(self.root, ["records"], {})
+        item = d["changes"]["records"]
+        self.assertIn("| ? | records/E |", d["markdown"])
+        self.assertIn("| I2 | records/F |", d["markdown"])
+        self.assertNotIn("E", item["epics"])
+        self.assertEqual([x["mvp"] for x in item["conflicts"]["E"]], ["1.1", "2.1"])
+        for value in ("I1", "I2", "tasks.md:2", "tasks.md:5"):
+            self.assertIn(value, d["markdown"])
+        self.assertTrue(item["issues"])
+
+    def test_roadmap_does_not_replace_missing_linked_map(self):
+        write(self.root / "docs/.spydell/primary/roadmap.md", "# План\n")
+        write(
+            self.change / "proposal.md",
+            "Инициатива: [карта](docs/.spydell/primary/map.md)\n",
+        )
+        d = draft(self.root, ["records"], {})
+        self.assertIn("| ? | records/main |", d["markdown"])
+        self.assertIn("primary", d["markdown"])
+
+    def test_incidental_reference_to_absent_owner_is_not_a_candidate(self):
+        write(self.map, "# Хранилище\n")
+        write(self.change / "proposal.md", "Связано с docs/.spydell/foo/.\n")
+        d = draft(self.root, ["records"], {})
+        self.assertIn("| ? | records/main |", d["markdown"])
+        self.assertFalse(d["changes"]["records"]["initiatives"])
+
+    def test_repeated_mvp_cannot_silently_change_target(self):
+        write(
+            self.tasks,
+            "## Инициатива I — Альфа\n### Эпик E — Один\nMVP: 1.1\nMVP: 2.1\n",
+        )
+        d = draft(self.root, ["records"], {})
+        info = d["changes"]["records"]["epics"]["E"]
+        self.assertNotIn("mvp", info)
+        self.assertEqual(
+            info["mvp_conflict"], {"tasks.md:3": "1.1", "tasks.md:4": "2.1"}
+        )
+        self.assertIn("Повтор MVP", d["markdown"])

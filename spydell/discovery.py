@@ -77,6 +77,7 @@ def _documents(root, names):
 def _tasks(path, lines):
     initiative = epic = None
     epics, opened, issues = {}, [], []
+    entries = defaultdict(list)
     total = 0
     for line, text in lines:
         if match := HEADER.fullmatch(text):
@@ -84,21 +85,43 @@ def _tasks(path, lines):
                 initiative, epic = match[3], None
             elif match[2] == "Эпик":
                 epic = match[3]
-                if epic in epics or not initiative:
+                if not initiative:
                     issues.append(f"tasks.md:{line} — проверьте дерево")
-                epics[epic] = {
-                    "initiative": initiative,
-                    "title": match[4],
-                    "source": f"tasks.md:{line}",
-                }
+                entries[epic].append(
+                    {
+                        "initiative": initiative,
+                        "title": match[4],
+                        "source": f"tasks.md:{line}",
+                    }
+                )
         elif text.startswith("MVP:") and epic:
-            epics[epic]["mvp"] = text.partition(":")[2].strip()
+            entries[epic][-1].setdefault("targets", {})[f"tasks.md:{line}"] = (
+                text.partition(":")[2].strip()
+            )
         elif box := _BOX.match(text):
             total += 1
             if not box[1]:
                 opened.append((line, box[2].strip()))
+    conflicts = {}
+    for key, records in entries.items():
+        for record in records:
+            targets = record.pop("targets", {})
+            if len(targets) == 1:
+                record["mvp"] = next(iter(targets.values()))
+            elif targets:
+                record["mvp_conflict"] = targets
+                issues.append(f"Повтор MVP эпика {key} — {', '.join(targets)}")
+        if len(records) == 1:
+            epics[key] = records[0]
+        else:
+            conflicts[key] = records
+            sources = ", ".join(
+                f"{r['initiative'] or '?'} ({r['source']})" for r in records
+            )
+            issues.append(f"Повтор эпика {key} — {sources}")
     return {
         "epics": epics,
+        "conflicts": conflicts,
         "total": total,
         "remaining": len(opened),
         "first_open": [f"{path.name}:{n} — {text[:150]}" for n, text in opened[:2]],
@@ -127,16 +150,25 @@ def draft(root, names, holds):
                     links[name][""].append(source)
     changes = {}
     rows = []
+    warnings = []
     for name in names:
         directory = root / "openspec/changes" / name
         proposal = directory / "proposal.md"
         source = _lines(proposal)
         declared = set()
+        missing = []
         for line, text in source:
-            for key in set(re.findall(r"\bdocs/\.spydell/([\w.-]+)/", text)):
+            for key in sorted(set(re.findall(r"\bdocs/\.spydell/([\w.-]+)/", text))):
+                if re.match(r"^(?:- )?Инициатива\b", text):
+                    declared.add(key)
+                    linked = f"docs/.spydell/{key}/map.md"
+                    if key not in maps or (
+                        linked in text and not (root / linked).is_file()
+                    ):
+                        missing.append(
+                            f"proposal.md:{line} — нет карты инициативы {key}"
+                        )
                 if key in maps:
-                    if re.match(r"^(?:- )?Инициатива\b", text):
-                        declared.add(key)
                     links[name][key].insert(
                         0, f"openspec/changes/{name}/proposal.md:{line}"
                     )
@@ -144,6 +176,7 @@ def draft(root, names, holds):
         lines = _lines(path)
         item = _tasks(path, lines)
         changes[name] = item
+        item["issues"].extend(missing)
         item["prerequisites"] = _section(
             source, {"## Predecessor Outcomes"}, proposal.relative_to(root)
         )
@@ -170,15 +203,20 @@ def draft(root, names, holds):
                 goals[text.partition(":")[2].strip()].append(
                     f"openspec/changes/{name}/tasks.md:{n}"
                 )
-        if item["epics"]:
+        if item["epics"] or item["conflicts"]:
+            for key in item["conflicts"]:
+                rows.append(("?", name + "/" + key))
             for key, epic in item["epics"].items():
                 rows.append((epic["initiative"] or "?", name + "/" + key))
         else:
             choices = declared or refs
-            initiative = next(iter(choices)) if len(choices) == 1 else "?"
+            initiative = (
+                next(iter(choices)) if len(choices) == 1 and not missing else "?"
+            )
             if initiative == "?":
                 item["issues"].append("Ведущему уточнить инициативу")
             rows.append((initiative, name + "/main"))
+        warnings.extend(f"- {name} — {issue}" for issue in item["issues"])
     goal = next(iter(goals)) if len(goals) == 1 else "?"
     markdown = [
         f"Цель проекта: {goal or '?'}",
@@ -188,6 +226,8 @@ def draft(root, names, holds):
     ]
     for initiative, key in sorted(rows):
         markdown.append(f"| {initiative} | {key} | ? | ? |")
+    if warnings:
+        markdown.extend(["", "## Уточнить перед сохранением", *warnings])
     return {
         "goals": dict(goals),
         "signals": signals[:8],
@@ -211,7 +251,7 @@ def task_draft(state, selection):
     path = state.directory / "tasks.md"
     if not tasks or any(Path(t["sourcePath"]) != path for t in tasks):
         return None
-    graph = analyze(tasks)
+    graph = analyze(tasks, directory=state.directory)
     if graph["issues"]:
         return None
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -244,14 +284,11 @@ def task_draft(state, selection):
         if graph["mode"] == "legacy":
             number = task["description"].split()[0]
             parents = list(graph["dependencies"][number])
-            # Retain exact inline edges even on historical, already checked tasks.
-            for value in constraints._fields(task["description"]):
-                if re.fullmatch(r"\d+(?:\.\d+)*", value) and value not in parents:
-                    if value not in graph["dependencies"] or value == number:
-                        return None
-                    parents.append(value)
             parents = ", ".join(parents) or "— нет"
             _, _, end = task_paragraph(lines, n)
+            # A bare blocked-by field consumes text up to a delimiter.
+            if re.search(r"\bblocked-by:[^;)\n]*$", task["description"], re.IGNORECASE):
+                lines[end - 1] += ";"
             lines[end - 1] += f" Зависит от {parents}."
     if not groups:
         return None

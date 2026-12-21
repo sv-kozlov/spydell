@@ -104,3 +104,61 @@ class GraphTests(unittest.TestCase):
                 for fragment in expected:
                     self.assertIn(fragment, " ".join(result["issues"]))
                 self.assertEqual(result["ready"], [])
+
+
+class NumericConstraints(unittest.TestCase):
+    def test_declared_cycle_unknown_and_early_completion_are_errors(self):
+        for lines in [
+            ("1.1 A (blocked-by: 2.1)", "2.1 B (blocked-by: 1.1)"),
+            ("1.1 A (blocked-by: 9.9)",),
+            ("1.1 A (blocked-by: 1.1)",),
+            ("[x] 1.1 A (blocked-by: 2.1)", "2.1 B"),
+        ]:
+            with self.subTest(lines=lines):
+                graph = analyze(tasks(*lines))
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+
+    def test_group_reference_and_mixed_external_condition(self):
+        graph = analyze(
+            tasks("1.1 A (blocked-by: 2, 2.1, P2, base:3.1)", "2.1 B", "2.2 C")
+        )
+        self.assertEqual(graph["issues"], [])
+        self.assertEqual(graph["dependencies"]["1.1"], ["2.1", "2.2"])
+        self.assertEqual(graph["ready"], ["2.1"])
+
+    def test_numeric_blocker_still_applies_with_explicit_fields(self):
+        graph = analyze(
+            tasks(
+                "1.1 A (blocked-by: 2.1) Зависит от — нет.",
+                "2.1 B. Зависит от — нет.",
+                "3.1 C. Зависит от — нет.",
+            )
+        )
+        self.assertEqual(graph["ready"], ["2.1", "3.1"])
+
+    def test_transitive_forward_reference_keeps_only_compatible_sequence(self):
+        graph = analyze(tasks("1.1 A (blocked-by: 3.1)", "2.1 B", "3.1 C"))
+        self.assertEqual(graph["issues"], [])
+        self.assertEqual(
+            graph["dependencies"], {"1.1": ["3.1"], "2.1": ["1.1"], "3.1": []}
+        )
+
+    def test_group_scope_uses_each_tracking_file_and_optional_period(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp).resolve()
+            data = tasks(
+                "1.1 A. Зависит от — нет.",
+                "1.2 B. Зависит от — нет.",
+                "2.1 C. Зависит от — нет.",
+            )
+            nested = directory / "sub/tasks.md"
+            nested.parent.mkdir()
+            nested.write_text("## 1 Данные (blocked-by: 2.1)\n", encoding="utf-8")
+            data[0]["sourcePath"] = str(nested)
+            graph = analyze(data, directory=directory)
+            self.assertEqual(graph["ready"], ["1.2", "2.1"])
+            self.assertEqual(graph["dependencies"]["1.1"], ["2.1"])

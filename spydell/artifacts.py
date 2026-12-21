@@ -352,7 +352,7 @@ def derive(
 
     directory = state.directory
     before = stamp(directory)
-    graph = analyze(state.apply.get("tasks", []))
+    graph = analyze(state.apply.get("tasks", []), directory=directory)
     rows, issues = matrix(directory, graph["dependencies"])
     issues.extend(graph["issues"])
     if not state.valid:

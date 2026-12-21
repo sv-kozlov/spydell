@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 
 from . import trace
-from .state import StateError, identifier
+from .state import StateError, identifier, within
 
 
 def hold(directory):
@@ -103,14 +103,30 @@ def _fields(text):
                 yield token or "пустое условие"
 
 
+def group_fields(directory, tasks):
+    """Scope each heading to the tracking file that contains it."""
+    groups = defaultdict(list)
+    if directory is not None:
+        directory = directory.resolve()
+        for source in dict.fromkeys(t["sourcePath"] for t in tasks):
+            path = within(directory, directory / source)
+            if path.is_file():
+                for _, line in trace._lines(path):
+                    if match := re.match(
+                        r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line
+                    ):
+                        groups[source, match[1]].extend(_fields(line))
+    return groups
+
+
+def fields(groups, number, task):
+    key = task["sourcePath"], number.split(".")[0]
+    return dict.fromkeys([*groups[key], *_fields(task["description"])])
+
+
 def requirements(directory, tasks):
     """Keep package-external conditions scoped to their numbered group or task."""
-    groups = defaultdict(list)
-    path = directory / "tasks.md"
-    if path.is_file():
-        for _, line in trace._lines(path):
-            if match := re.match(r"^#{2,4} (?:Задача [\w.-]+ — )?(\d+)\. ", line):
-                groups[match[1]].extend(_fields(line))
+    groups = group_fields(directory, tasks)
     names = _archive_names(directory)
     links, conditions = defaultdict(list), defaultdict(list)
     for task in tasks:
@@ -118,7 +134,7 @@ def requirements(directory, tasks):
         if not text.split():
             continue
         n = text.split()[0]
-        for value in dict.fromkeys([*groups[n.split(".")[0]], *_fields(text)]):
+        for value in fields(groups, n, task):
             if value.startswith("архив ") and value.removeprefix("архив ") in names:
                 continue  # Covered by the package-level archive requirement.
             if re.fullmatch(r"\d+(?:\.\d+)*", value):

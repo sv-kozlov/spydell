@@ -381,3 +381,53 @@ class ProjectQueue(Sandbox):
         self.assertEqual(archives(self.change), ["уточнить W1"])
         write(path, "```\n" + text + "```\n")
         self.assertFalse(archives(self.change))
+
+    def single_plan(self):
+        write(
+            self.plan,
+            GOAL
+            + "\n\n| Инициатива | Эпик | Приоритет | Требует MVP |\n|---|---|---|---|\n| I | records/main | 1.1 | — |\n",
+        )
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_numeric_blocker_survives_migration_and_beats_file_order(self):
+        self.single_plan()
+        for heading, inline in [(" (blocked-by: 2.1)", ""), ("", " (blocked-by: 2.1)")]:
+            with self.subTest(heading=heading):
+                write(
+                    self.tasks,
+                    f"## 1. Окно{heading}\n- [ ] 1.1 Открыть запись{inline}.\n## 2. Данные\n- [ ] 2.1 Получить запись.\n",
+                )
+                self.approve(self.change)
+                text = self.query(change="records")["task_draft"]["markdown"]
+                self.assertIn("Зависит от 2.1.", text)
+                self.assertIn("Получить запись. Зависит от — нет.", text)
+                write(self.tasks, text.replace("MVP: ?", "MVP: 1.1"))
+                self.approve(self.change)
+                self.assertEqual(self.query()["batch"], ["records:2.1"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_conflicting_group_and_inline_blockers_do_not_produce_draft(self):
+        self.single_plan()
+        write(
+            self.tasks,
+            "## 1. Окно (blocked-by: 2.1)\n- [ ] 1.1 Открыть запись.\n## 2. Данные\n- [ ] 2.1 Получить запись (blocked-by: 1.1).\n",
+        )
+        self.approve(self.change)
+        q = self.query(change="records")
+        self.assertNotIn("task_draft", q)
+        self.assertIn("Цикл", " ".join(q["issues"]))
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_unparenthesized_blocker_does_not_absorb_appended_field(self):
+        self.single_plan()
+        write(
+            self.tasks,
+            "## Запись\n- [ ] 1.1 Открыть. blocked-by: 2.1\n- [ ] 2.1 Получить.\n",
+        )
+        self.approve(self.change)
+        text = self.query(change="records")["task_draft"]["markdown"]
+        write(self.tasks, text.replace("MVP: ?", "MVP: 1.1"))
+        self.approve(self.change)
+        self.assertEqual(self.query()["batch"], ["records:2.1"])
+        self.assertFalse(self.query("dependencies", change="records")["blockers"])

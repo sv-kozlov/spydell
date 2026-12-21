@@ -275,7 +275,7 @@ class Reader:
             from .graph import analyze
 
             if result["mode"] not in ("unknown", "not_applicable"):
-                graph = analyze(state.apply["tasks"], proposed)
+                graph = analyze(state.apply["tasks"], proposed, directory=state.directory)
                 result["dependencies"] = {
                     k: v
                     for k, v in graph["dependencies"].items()

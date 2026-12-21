@@ -108,7 +108,7 @@ def planning(state, action):
         and cli.get("tasks")
         and not cli.get("unavailableTrackingFiles")
     ):
-        graph = analyze(cli["tasks"])
+        graph = analyze(cli["tasks"], directory=directory)
         result["dependencies"] = graph["dependencies"]
         issues.extend(graph["issues"])
     return result
