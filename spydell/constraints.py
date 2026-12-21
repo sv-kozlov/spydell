@@ -103,7 +103,7 @@ def _fields(text):
                 yield token or "пустое условие"
 
 
-def group_fields(directory, tasks):
+def group_headers(directory, tasks):
     """Scope each heading to the tracking file that contains it."""
     groups = defaultdict(list)
     if directory is not None:
@@ -115,18 +115,24 @@ def group_fields(directory, tasks):
                     if match := re.match(
                         r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line
                     ):
-                        groups[source, match[1]].extend(_fields(line))
+                        groups[source, match[1]].append(line)
     return groups
 
 
-def fields(groups, number, task):
+def annotations(groups, number, task):
     key = task["sourcePath"], number.split(".")[0]
-    return dict.fromkeys([*groups[key], *_fields(task["description"])])
+    return [*groups[key], task["description"]]
+
+
+def fields(groups, number, task):
+    return dict.fromkeys(
+        value for text in annotations(groups, number, task) for value in _fields(text)
+    )
 
 
 def requirements(directory, tasks):
     """Keep package-external conditions scoped to their numbered group or task."""
-    groups = group_fields(directory, tasks)
+    groups = group_headers(directory, tasks)
     names = _archive_names(directory)
     links, conditions = defaultdict(list), defaultdict(list)
     for task in tasks:

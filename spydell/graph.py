@@ -16,18 +16,6 @@ _VALUE = re.compile(
 )
 
 
-def _reaches(edges, start, target):
-    pending, seen = [start], set()
-    while pending:
-        node = pending.pop()
-        if node == target:
-            return True
-        if node not in seen:
-            seen.add(node)
-            pending.extend(edges.get(node, ()))
-    return False
-
-
 def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -> dict:
     """Return structural readiness only. A proposed mark never changes the snapshot."""
     explicit = any(_FIELD.search(t["description"]) for t in tasks)
@@ -35,9 +23,8 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
     dependencies = {}
     done = set()
     issues = []
-    previous = None
-    sequence = {}
-    groups = constraints.group_fields(directory, tasks)
+    unconfirmed = []
+    groups = constraints.group_headers(directory, tasks)
     local = {}
     for task in tasks:
         text = task["description"].strip()
@@ -68,14 +55,11 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
                     issues.append(
                         f"{number} ({place}): повтор предшественника {value[1]}"
                     )
-        elif not task["done"]:
-            # Keep completed legacy marks, even out of order. An intervening
-            # checkmark must not let us jump over earlier unfinished work.
-            if previous:
-                sequence[number] = previous
-            previous = number
-        elif previous is None or previous in done:
-            previous = number
+        elif not task["done"] and not any(
+            re.search(r"\bblocked-by:", line, re.IGNORECASE)
+            for line in constraints.annotations(groups, number, task)
+        ):
+            unconfirmed.append(number)
         dependencies[number] = parents
         local[number] = [
             v
@@ -83,8 +67,7 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
             if re.fullmatch(_NUMBER, v)
         ]
 
-    # Resolve all declared edges first, including references to later groups.
-    required = set()
+    # Resolve forward references after reading all numbers. File order is not an edge.
     for number, values in local.items():
         parents = dependencies[number]
         for value in values:
@@ -94,15 +77,6 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
             for target in targets:
                 if target not in parents:
                     parents.append(target)
-                required.add(target)
-
-    # File order is only a fallback. Never drop a declared edge to repair a cycle.
-    for number, prior in sequence.items():
-        if prior in dependencies[number]:
-            continue
-        if number in required and _reaches(dependencies, prior, number):
-            continue
-        dependencies[number].append(prior)
 
     def label(number):
         return f"{number} ({locations[number]})"
@@ -140,6 +114,7 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
     return {
         "mode": "explicit" if explicit else "legacy",
         "ready": [] if issues else ready,
+        "unconfirmed": unconfirmed,
         "dependencies": dependencies,
         "blocked": blocked,
         "issues": issues,

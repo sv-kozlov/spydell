@@ -97,7 +97,9 @@ class NativeTests(unittest.TestCase):
             )
             self.assertEqual(result["progress"], original["progress"])
             self.assertEqual(result["cli"], "ready")
-            self.assertEqual(result["ready"], ["1.2", "1.3"] if explicit else ["1.2"])
+            self.assertEqual(result["ready"], ["1.2", "1.3"])
+            if not explicit:
+                self.assertIn("1.3", result["blockers"])
             self.assertEqual("qa-plan" in str(result["issues"]), not explicit)
             self.assertFalse(result["authorized"])
             self.assertEqual(before, snapshot(self.root))

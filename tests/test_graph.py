@@ -53,22 +53,22 @@ class GraphTests(unittest.TestCase):
         snapshot[2]["done"] = True
         self.assertEqual(analyze(snapshot)["issues"], [])
 
-    def test_legacy_preserves_marks_and_orders_only_remaining_work(self):
+    def test_legacy_order_is_not_a_graph_edge(self):
         source = tasks("3.3 Сначала", "[x] 3.2 Готово", "1.1 Потом")
         result = analyze(source)
         self.assertEqual(result["mode"], "legacy")
         self.assertEqual(result["issues"], [])
-        self.assertEqual(result["ready"], ["3.3"])
-        self.assertEqual(result["blocked"], {"1.1": ["3.3"]})
-        self.assertTrue(analyze(source, "1.1")["issues"])
+        self.assertEqual(result["ready"], ["3.3", "1.1"])
+        self.assertFalse(result["blocked"])
+        self.assertEqual(result["unconfirmed"], ["3.3", "1.1"])
         source[0]["done"] = True
         self.assertEqual(analyze(source)["ready"], ["1.1"])
-        self.assertEqual(analyze(source)["dependencies"]["1.1"], ["3.2"])
+        self.assertEqual(analyze(source)["dependencies"]["1.1"], [])
 
     def test_negated_prose_is_not_a_field(self):
         graph = analyze(tasks("1.1 График не зависит от страницы", "1.2 Проверить"))
         self.assertEqual(graph["mode"], "legacy")
-        self.assertEqual(graph["ready"], ["1.1"])
+        self.assertEqual(graph["ready"], ["1.1", "1.2"])
 
     def test_malformed_markers_never_fall_back_to_legacy(self):
         for line in [
@@ -125,7 +125,7 @@ class NumericConstraints(unittest.TestCase):
         )
         self.assertEqual(graph["issues"], [])
         self.assertEqual(graph["dependencies"]["1.1"], ["2.1", "2.2"])
-        self.assertEqual(graph["ready"], ["2.1"])
+        self.assertEqual(graph["ready"], ["2.1", "2.2"])
 
     def test_numeric_blocker_still_applies_with_explicit_fields(self):
         graph = analyze(
@@ -137,12 +137,10 @@ class NumericConstraints(unittest.TestCase):
         )
         self.assertEqual(graph["ready"], ["2.1", "3.1"])
 
-    def test_transitive_forward_reference_keeps_only_compatible_sequence(self):
+    def test_forward_reference_does_not_chain_unrelated_lines(self):
         graph = analyze(tasks("1.1 A (blocked-by: 3.1)", "2.1 B", "3.1 C"))
         self.assertEqual(graph["issues"], [])
-        self.assertEqual(
-            graph["dependencies"], {"1.1": ["3.1"], "2.1": ["1.1"], "3.1": []}
-        )
+        self.assertEqual(graph["dependencies"], {"1.1": ["3.1"], "2.1": [], "3.1": []})
 
     def test_group_scope_uses_each_tracking_file_and_optional_period(self):
         from pathlib import Path
@@ -162,3 +160,27 @@ class NumericConstraints(unittest.TestCase):
             graph = analyze(data, directory=directory)
             self.assertEqual(graph["ready"], ["1.2", "2.1"])
             self.assertEqual(graph["dependencies"]["1.1"], ["2.1"])
+
+    def test_numeric_graph_invariant_to_order_and_marks(self):
+        lines = [
+            "1.1 Base",
+            "1.2 Stand (blocked-by: P2)",
+            "2.1 SOAP (blocked-by: 1.1)",
+            "4.1 Upload (blocked-by: 1.1)",
+            "6.1 MVP (blocked-by: 2, 4)",
+        ]
+        expected = {
+            "1.1": [],
+            "1.2": [],
+            "2.1": ["1.1"],
+            "4.1": ["1.1"],
+            "6.1": ["2.1", "4.1"],
+        }
+        for seq in (lines, lines[::-1], [lines[2], *lines[:2], *lines[3:]]):
+            graph = analyze(tasks(*seq))
+            self.assertEqual(graph["dependencies"], expected)
+            self.assertEqual(graph["issues"], [])
+        lines[0] = "[x] " + lines[0]
+        ready = analyze(tasks(*lines))
+        self.assertEqual(ready["dependencies"], expected)
+        self.assertCountEqual(ready["ready"], ["1.2", "2.1", "4.1"])

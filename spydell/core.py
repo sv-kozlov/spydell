@@ -275,13 +275,19 @@ class Reader:
             from .graph import analyze
 
             if result["mode"] not in ("unknown", "not_applicable"):
-                graph = analyze(state.apply["tasks"], proposed, directory=state.directory)
+                graph = analyze(
+                    state.apply["tasks"], proposed, directory=state.directory
+                )
                 result["dependencies"] = {
                     k: v
                     for k, v in graph["dependencies"].items()
                     if not task or k == task
                 }
                 result["graph_issues"] = graph["issues"]
+                if graph["mode"] == "legacy":
+                    result["unconfirmed"] = [
+                        n for n in graph["unconfirmed"] if not task or n == task
+                    ]
         return result
 
     def ask(

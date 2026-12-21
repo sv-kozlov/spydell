@@ -93,7 +93,8 @@ class Draft(Sandbox):
         text = markdown(q)
         self.assertIn("MVP: ?", text)
         self.assertIn("[x] 1.1 Первый.", text)
-        self.assertIn("1.3 Третий. Зависит от 1.2.", text)
+        self.assertIn("1.3 Третий. Зависит от — нет.", text)
+        self.assertEqual(q["task_draft"]["unconfirmed"], ["1.2", "1.3"])
         self.assertFalse(q.get("candidates"))
         write(self.tasks, text.replace("MVP: ?", "MVP: 1.2"))
         self.assertNotIn("task_draft", query(change="records"))
@@ -159,3 +160,37 @@ class Draft(Sandbox):
             info["mvp_conflict"], {"tasks.md:3": "1.1", "tasks.md:4": "2.1"}
         )
         self.assertIn("Повтор MVP", d["markdown"])
+
+    def test_allowed_paths_are_advisory_and_malformed_scopes_stay_unknown(self):
+        from spydell.discovery import task_draft
+        from spydell.state import Snapshot
+
+        descriptions = [
+            "1.1 Первый (allowed-paths: `internal/api/`, testdata/)",
+            "1.2 Второй (allowed-paths: всё в репозитории)",
+            "1.3 Третий (allowed-paths: ../elsewhere)",
+            "1.4 Общий (allowed-paths: src/). Области: [env:mac]",
+            "1.5 Неясно (allowed-paths: files/, *)",
+        ]
+        write(self.tasks, "".join(f"- [ ] {text}\n" for text in descriptions))
+        tasks = [
+            {
+                "sourcePath": str(self.tasks),
+                "line": i,
+                "done": False,
+                "description": text,
+            }
+            for i, text in enumerate(descriptions, 1)
+        ]
+        state = Snapshot(self.change, "spydell", {}, {"tasks": tasks}, True)
+        draft = task_draft(
+            state,
+            {
+                "epics": {"main": {"initiative_id": "I", "epic": "main"}},
+                "goal": "Запись",
+            },
+        )
+        self.assertIn("Области: [internal/api, testdata]", draft["markdown"])
+        self.assertIn("Области: [env:mac]", draft["markdown"])
+        self.assertEqual(draft["markdown"].count("Области:"), 2)
+        self.assertEqual(len(draft["unconfirmed"]), 5)

@@ -274,6 +274,19 @@ def assess(
             issues.append(question)
     if task and task not in locations:
         issues.append(f"Неизвестная задача {task}")
+    if graph.get("unconfirmed"):
+        # Keep a plain checklist serial without turning order into graph edges.
+        # In a mixed list a named prerequisite can start, but moving an unmarked
+        # acceptance item to the top must not promote it to a starting point.
+        deps = graph["dependencies"]
+        required = {p for parents in deps.values() for p in parents}
+        unconfirmed = graph["unconfirmed"]
+        plain = len(unconfirmed) == len(deps) - len(graph["done"])
+        for n in unconfirmed:
+            if n not in required and not (plain and n == unconfirmed[0]):
+                blockers.setdefault(n, []).append(
+                    "Ведущему уточнить связи старого списка"
+                )
     # A checkbox alone is insufficient evidence of an independently reviewed prerequisite.
     for num in graph["ready"]:
         for dep in graph["dependencies"].get(num, []):

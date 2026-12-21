@@ -431,3 +431,102 @@ class ProjectQueue(Sandbox):
         self.approve(self.change)
         self.assertEqual(self.query()["batch"], ["records:2.1"])
         self.assertFalse(self.query("dependencies", change="records")["blockers"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_migrated_mvp_runs_disjoint_groups_without_waiting_for_stand(self):
+        self.single_plan()
+        write(
+            self.tasks,
+            """## 1. Основа
+- [x] 1.1 Каркас.
+- [ ] 1.2 Стенд (blocked-by: P2).
+## 2. Протокол (allowed-paths: `internal/soap/`, `testdata/`; blocked-by: 1.1)
+- [ ] 2.1 Ответ.
+## 3. База (allowed-paths: testdata/schema/; blocked-by: 1.1)
+- [ ] 3.1 Схема.
+## 4. Файлы (allowed-paths: internal/upload/; blocked-by: 1.1)
+- [ ] 4.1 Приём.
+## 5. Расчёт (blocked-by: 1.1)
+- [ ] 5.1 Очередь (allowed-paths: internal/calc/).
+- [ ] 5.2 Проверка (blocked-by: P2).
+## 6. Цель (blocked-by: 2, 3, 4, 5.1)
+- [ ] 6.1 Запуск.
+""",
+        )
+        self.approve(self.change)
+        draft = self.query(change="records")["task_draft"]
+        text = draft["markdown"]
+        self.assertIn("Зависит от 2.1, 3.1, 4.1, 5.1.", text)
+        self.assertIn("Области: [internal/upload]", text)
+        write(self.tasks, text.replace("MVP: ?", "MVP: 6.1"))
+        write(
+            self.change / "acceptance/spec-matrix.md",
+            "| Requirement | Scenario | Test | Tasks |\n|---|---|---|---|\n| Retry | Duplicate | retry | 1.1, 2.1, 3.1, 4.1, 5.1, 6.1 |\n",
+        )
+        self.approve(self.change)
+        self.assertFalse(self.query()["batch"])
+        rev = revision(self.change)
+        write(
+            self.change / "acceptance/spec-review.md",
+            f"Независимое ревью: готово\nПроверенная редакция: {rev}\nПроверено 1.1: {rev} proof\n",
+        )
+        q = self.query()
+        self.assertEqual(q["batch"], ["records:2.1", "records:4.1", "records:5.1"])
+        self.assertIn("records:2.1", q["waiting"]["records:3.1"])
+        self.assertIn("P2", str(q["epics"]["records/main"]["blockers"]["5.2"]))
+        self.assertNotIn("6.1", q["epics"]["records/main"]["blockers"])
+        self.assertEqual(self.query(change="records")["batch"], ["2.1", "4.1", "5.1"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_legacy_external_hold_is_local_and_no_target_is_chosen_implicitly(self):
+        self.plan.unlink()
+        write(
+            self.tasks,
+            """## 1. Каркас
+- [x] 1.1 Основа.
+- [ ] 1.2 Стенд (blocked-by: P2).
+## 2. Протокол (blocked-by: 1.1)
+- [ ] 2.1 Ответ.
+## 3. Файлы (blocked-by: 1.1)
+- [ ] 3.1 Приём.
+## 4. Приёмка
+- [ ] 4.1 Отчёт.
+""",
+        )
+        rev = revision(self.change)
+        write(
+            self.change / "acceptance/spec-review.md",
+            f"Независимое ревью: готово\nПроверенная редакция: {rev}\nПроверено 1.1: {rev} proof\n",
+        )
+        d = self.query("dependencies", change="records")
+        self.assertEqual(d["unconfirmed"], ["4.1"])
+        self.assertEqual(d["dependencies"]["2.1"], ["1.1"])
+        self.assertEqual(d["candidates"], ["2.1", "3.1"])
+        self.assertIn("P2", str(d["blockers"]["1.2"]))
+        self.assertIn("4.1", d["blockers"])
+        self.assertEqual(self.query(change="records")["step"], "focus")
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_completed_graph_does_not_freeze_remaining_plain_checklist(self):
+        self.plan.unlink()
+        write(
+            self.tasks,
+            """## 1. Завершённая часть
+- [x] 1.1 Подготовка.
+- [x] 1.2 Поставка (blocked-by: 1.1).
+## 2. Остаток
+- [ ] 2.1 Первая проверка.
+- [ ] 2.2 Итог.
+""",
+        )
+        self.approve(self.change)
+        d = self.query("dependencies", change="records")
+        self.assertEqual(d["dependencies"]["2.1"], [])
+        self.assertEqual(d["unconfirmed"], ["2.1", "2.2"])
+        self.assertEqual(d["candidates"], ["2.1"])
+        self.assertIn("2.2", d["blockers"])
+        self.assertFalse(
+            self.query("action", change="records", action="implement", proposed="2.2")[
+                "candidates"
+            ]
+        )

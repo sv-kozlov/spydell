@@ -323,7 +323,10 @@ The service MUST retry safely.
     def test_legacy_dependencies_and_change_in_review(self):
         self.tasks.write_text("- [ ] 1.1 First\n- [ ] 1.10 Second\n")
         r = self.view("handoff", "1.10")
-        self.assertEqual(r["blocked"], {"1.10": ["1.1"]})
+        self.assertFalse(r["blocked"])
+        self.assertFalse(r["dependencies"])
+        self.assertIn("1.10", r["blockers"])
+        self.assertFalse(r["candidates"])
         self.assertFalse(r["authorized"])
         self.assertFalse(self.view("handoff", "1.1")["current"])
 

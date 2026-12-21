@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import constraints, trace
-from .focus import HEADER
+from .focus import HEADER, areas
 from .graph import analyze
 from .state import _BOX, StateError, task_paragraph
 
@@ -238,6 +238,27 @@ def draft(root, names, holds):
     }
 
 
+def _legacy_areas(headers, number, task):
+    """Propose only concrete paths. A missing or ambiguous scope stays unknown."""
+    if "Области:" in task["description"]:
+        return None
+    paths = set()
+    for line in constraints.annotations(headers, number, task):
+        for match in re.finditer(r"\ballowed-paths:\s*([^;)\n]*)", line, re.IGNORECASE):
+            for token in match[1].split(","):
+                value = token.strip()
+                if value.startswith("`") and value.endswith("`"):
+                    value = value[1:-1]
+                if not re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*/?", value):
+                    return None
+                paths.add(value.rstrip("/"))
+    if paths:
+        field = "Области: [" + ", ".join(sorted(paths)) + "]"
+        if areas(field):
+            return field
+    return None
+
+
 def task_draft(state, selection):
     """Propose a canonical tree only for a single, intact, unmarked task list."""
     if (
@@ -277,19 +298,22 @@ def task_draft(state, selection):
         return None
     if len(tasks) != sum(bool(_BOX.match(t)) for t in visible.values()):
         return None
+    headers = constraints.group_headers(state.directory, tasks)
     for task in tasks:
         n = task["line"]
         if n not in visible:
             return None
         if graph["mode"] == "legacy":
             number = task["description"].split()[0]
-            parents = list(graph["dependencies"][number])
+            parents = graph["dependencies"][number]
             parents = ", ".join(parents) or "— нет"
             _, _, end = task_paragraph(lines, n)
             # A bare blocked-by field consumes text up to a delimiter.
             if re.search(r"\bblocked-by:[^;)\n]*$", task["description"], re.IGNORECASE):
                 lines[end - 1] += ";"
             lines[end - 1] += f" Зависит от {parents}."
+            if scope := _legacy_areas(headers, number, task):
+                lines[end - 1] += " " + scope
     if not groups:
         return None
     if any(f"G{i}" in (initiative, epic) for i in range(1, len(groups) + 1)):
@@ -312,5 +336,6 @@ def task_draft(state, selection):
     return {
         "markdown": "\n".join(lines) + "\n",
         "mode": graph["mode"],
-        "next": "Указать пользу и MVP, сверить прямые связи, общие ресурсы и приёмку. Сохранить только после проверки.",
+        "unconfirmed": graph["unconfirmed"],
+        "next": "Указать пользу и MVP. Проверить пункты без явных связей, области записи, общие ресурсы и приёмку. Сохранить только после проверки.",
     }
