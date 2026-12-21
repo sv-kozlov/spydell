@@ -5,6 +5,7 @@ import shutil
 import unittest
 from unittest.mock import patch
 
+from spydell.constraints import archives
 from spydell.core import Reader, validate
 from spydell.readiness import revision
 from spydell.state import Project, StateError
@@ -281,3 +282,102 @@ class ProjectQueue(Sandbox):
         self.assertEqual(r["change"], "base")
         self.assertIn("hint", str(r["completion"]["base"]["evidence_issues"]))
         self.assertEqual(r["completion"]["records"]["step"], "finish")
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_archive_waits_for_release_not_just_mvp(self):
+        write(self.tasks, "Требует архив: base\n" + RECORDS)
+        self.approve(self.change)
+        write(
+            self.base / "tasks.md", BASE.replace("MVP: 1.1", "MVP: 1.1\nПриёмка: 1.2")
+        )
+        self.approve(self.base)
+        self.complete(self.base, "1.1", "2.1")
+        q = self.query()
+        self.assertEqual(q["batch"], ["base:1.2"])
+        self.assertIn("archive:base", q["waiting"]["records:1.1"])
+        self.assertEqual(q["epics"]["base/save"]["effective_priority"], [1, 1])
+        self.assertEqual(q["epics"]["base/save"]["unlocks"], "records/open")
+        self.assertFalse(
+            self.query("action", action="implement", change="records", task="1.1")[
+                "candidates"
+            ]
+        )
+        self.complete(self.base, "1.2")
+        self.assertEqual(self.query()["step"], "finish")
+        write(
+            self.plan,
+            "\n".join(
+                line.replace(" | base/save |", " | — |")
+                for line in PLAN.splitlines()
+                if not line.startswith(("| I2", "| I3"))
+            )
+            + "\n",
+        )
+        archive = self.base.parent / "archive/2026-01-02-base"
+        archive.parent.mkdir()
+        self.base.rename(archive)
+        self.assertIn("records:1.1", self.query()["batch"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_task_edge_requires_current_proof_and_only_blocks_one_branch(self):
+        write(self.plan, PLAN.replace("1.1 | base/save", "1.1 | —"))
+        write(
+            self.tasks, RECORDS.replace("Прочитать", "(blocked-by: base:1.2) Прочитать")
+        )
+        self.approve(self.change)
+        self.complete(self.base, "1.1", "2.1")
+        q = self.query()
+        self.assertEqual(q["batch"], ["base:1.2", "records:2.1"])
+        self.assertIn("proof:base:1.2", q["waiting"]["records:1.1"])
+        self.complete(self.base, "1.2")
+        self.assertIn("records:1.1", self.query()["batch"])
+        q = self.query(build="B2")
+        self.assertNotIn("records:1.1", q["batch"])
+        self.assertIn("records:2.1", q["batch"])
+        self.assertFalse(
+            self.query(
+                "action", action="implement", change="records", task="1.1", build="B2"
+            )["candidates"]
+        )
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_paused_and_superseded_work_with_and_without_table(self):
+        write(self.plan, PLAN + "\nПауза: base — решение R1\n")
+        self.assertEqual(self.query()["batch"], ["records:2.1"])
+        self.assertEqual(self.query(change="base")["step"], "blocked")
+        proposal = self.change / "proposal.md"
+        write(
+            proposal,
+            "> **Заменён** change [`base`](../base/proposal.md)\n"
+            + proposal.read_text(),
+        )
+        self.approve(self.change)
+        q = self.query()
+        self.assertFalse(q["batch"])
+        self.assertEqual(q["decision"]["agent"], "spydell")
+        self.plan.unlink()
+        self.assertEqual(self.query(change="records")["step"], "blocked")
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_unrelated_broken_plan_and_external_stand(self):
+        write(self.base / "tasks.md", "- [ ] Список без номеров\n")
+        self.approve(self.base)
+        self.assertEqual(self.query()["batch"], ["records:2.1"])
+        write(
+            self.tasks,
+            RECORDS.replace("Найти запись.", "(blocked-by: P2) Найти запись."),
+        )
+        self.approve(self.change)
+        q = self.query()
+        self.assertFalse(q["batch"])
+        self.assertIn("P2", str(q["epics"]["records/find"]["blockers"]))
+
+    def test_archive_survives_rewritten_tasks_and_ambiguous_names(self):
+        path = self.change / "proposal.md"
+        text = "- **Предварительный**: задачи не начинаются до архива W1 и своих предпосылок.\n## Predecessor Outcomes\n| W1 `base` | архив |\n"
+        write(path, text)
+        self.assertEqual(archives(self.change), ["base"])
+        write(path, text + "| W1 `other` | архив |\n")
+        self.assertEqual(archives(self.change), ["уточнить W1"])
+        write(path, "```\n" + text + "```\n")
+        self.assertFalse(archives(self.change))

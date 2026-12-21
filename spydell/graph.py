@@ -5,7 +5,9 @@ from graphlib import CycleError, TopologicalSorter
 
 _NUMBER = r"[0-9]+(?:\.[0-9]+)*"
 _START = re.compile(rf"({_NUMBER})(?=\s|$)")
-_FIELD = re.compile(r"\bЗависит\s+от\b", re.IGNORECASE)
+_FIELD = re.compile(
+    r"(?:^|(?<=[.!?])\s+|\b(?=Зависит\s+от\s+(?:\d|—)))Зависит\s+от\b", re.IGNORECASE
+)
 _VALUE = re.compile(
     rf"\s+(?:—\s+нет|({_NUMBER}(?:\s*,\s*{_NUMBER})*))(?=\.(?:\s|$)|$)",
     re.IGNORECASE,

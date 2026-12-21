@@ -155,7 +155,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
                 for key, item in selection["epics"].items():
                     if item["waiting_for"]:
                         result["issues"].append(
-                            f"{key} — требуется MVP " + ", ".join(item["waiting_for"])
+                            f"{key} — требуется " + ", ".join(item["waiting_for"])
                         )
             if action == "finish" and proof:
                 result["issues"].append("Нет полного подтверждения результатов")
@@ -231,7 +231,15 @@ def next_step(state, build=None, selection=None):
         result = check(state, action)
         if selection:
             result["project"] = selection
-        if selection and selection["step"] == "blocked":
+        from . import constraints
+
+        if reason := constraints.hold(state.directory) or (selection or {}).get("hold"):
+            result["issues"].append(reason)
+            artifact = None
+        elif archives := constraints.archives(state.directory):
+            reason = "Требуется архив " + ", ".join(archives)
+            artifact = None
+        elif selection and selection["step"] == "blocked":
             reason = selection["reason"]
             artifact = None
         elif artifact and (not result["issues"] or artifact == "specs"):
@@ -258,7 +266,9 @@ def next_step(state, build=None, selection=None):
             and not (done and selection["step"] == "focus")
         ):
             step, reason = selection["step"], selection["reason"]
-        elif result.get("focus", {}).get("phase") == "verify_mvp":
+        elif result.get("focus", {}).get("phase") == "verify_mvp" and not (
+            selection and selection["batch"]
+        ):
             step = "verify"
             reason = result["focus"]["proof_issues"][0]
         elif not done and not result.get("focus") and len(result["candidates"]) > 1:

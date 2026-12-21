@@ -4,6 +4,7 @@ import hashlib
 import re
 from pathlib import Path
 
+from . import constraints
 from .graph import analyze
 from .state import Snapshot
 from .trace import inspect
@@ -250,6 +251,22 @@ def assess(
             f"{Path(row['sourcePath']).relative_to(directory)}:{row['line']}"
         )
     blockers = {}
+    if reason := constraints.hold(directory) or (selection or {}).get("hold"):
+        issues.insert(0, reason)
+    links, conditions = constraints.requirements(directory, tasks)
+    for num, values in conditions.items():
+        blockers[num] = ["Требуется подтверждение " + value for value in values]
+    if not include_tree:
+        issues.extend(
+            f"Требуется архив {name}" for name in constraints.archives(directory)
+        )
+        for num, values in links.items():
+            if not selection:
+                blockers.setdefault(num, []).append(
+                    "Сверить в очереди проекта " + ", ".join(values)
+                )
+            elif num in selection["waiting"]:
+                blockers.setdefault(num, []).append(selection["waiting"][num])
     for num, question in open_questions(directory):
         if num in locations:
             blockers.setdefault(num, []).append(question)
@@ -288,7 +305,13 @@ def assess(
         )
         if include_tree:
             focus["tree"] = {k: tree[k] for k in ("nodes", "paths")}
-        if task and task not in depth and task not in graph["done"]:
+            focus["links"] = links
+        if (
+            task
+            and task not in depth
+            and task not in graph["done"]
+            and task not in (selection or {}).get("batch", [])
+        ):
             blockers.setdefault(task, []).append(
                 f"Вне цели главного эпика {tree['main']}"
             )

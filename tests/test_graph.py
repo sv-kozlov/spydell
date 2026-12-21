@@ -65,6 +65,11 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(analyze(source)["ready"], ["1.1"])
         self.assertEqual(analyze(source)["dependencies"]["1.1"], ["3.2"])
 
+    def test_negated_prose_is_not_a_field(self):
+        graph = analyze(tasks("1.1 График не зависит от страницы", "1.2 Проверить"))
+        self.assertEqual(graph["mode"], "legacy")
+        self.assertEqual(graph["ready"], ["1.1"])
+
     def test_malformed_markers_never_fall_back_to_legacy(self):
         for line in [
             "Без номера. Зависит от — нет.",

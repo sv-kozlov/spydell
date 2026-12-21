@@ -54,6 +54,14 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
                 "parent": parents[-2] if depth else None,
                 "kind": match[2],
             }
+        elif text.startswith("Приёмка:"):
+            if len(parents) != 2 or "acceptance" in nodes[parents[1]]:
+                raise ValueError(
+                    f"tasks.md:{line} — укажите приёмку один раз под эпиком"
+                )
+            nodes[parents[1]]["acceptance"] = [
+                s.strip() for s in text.partition(":")[2].split(",")
+            ]
         elif text.startswith("MVP:"):
             if len(parents) != 2 or "target" in nodes[parents[1]]:
                 raise ValueError(
@@ -69,6 +77,24 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
     for key, node in nodes.items():
         if node["kind"] == "Эпик" and key not in paths.get(node.get("target"), []):
             raise ValueError(f"Эпик {key} — укажите номер подзадачи MVP в этом эпике")
+        if node["kind"] == "Эпик":
+            required = node.setdefault(
+                "acceptance",
+                [
+                    n
+                    for n, path in paths.items()
+                    if path[1] == key
+                    and n != node["target"]
+                    and re.match(
+                        r"^(?:\d+\. )?Integrated Wave Acceptance\b",
+                        nodes[path[2]]["title"],
+                    )
+                ],
+            )
+            if len(set(required)) != len(required) or any(
+                n == node["target"] or key not in paths.get(n, []) for n in required
+            ):
+                raise ValueError(f"Эпик {key} — проверьте номера обязательной приёмки")
     if epic is not None:
         if nodes.get(epic, {}).get("kind") != "Эпик":
             raise ValueError(f"Нет эпика {epic} в tasks.md")
@@ -77,17 +103,9 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
     # Longest remaining dependency path first. A shared prerequisite can belong
     # to another epic. Its priority follows the outcome that it unlocks.
     phase = "mvp"
-    proof_issues = []
     roots = [target]
-    matrix = directory / "acceptance/spec-matrix.md"
-    checks = {}
-    if matrix.is_file():
-        for _, row in trace._rows(matrix, proof_issues):
-            ids = row.get("задачи", row.get("tasks", "")).split(",")
-            if target in [n.strip() for n in ids]:
-                keys, mixed = trace.check_ids(trace.test_name(row))
-                checks.update(keys)
-                proof_issues.extend(mixed)
+    checks, proof_issues = task_checks(directory, target)
+    acceptance = [n for n in nodes[main]["acceptance"] if n not in graph["done"]]
     if not checks or proof_issues:
         raise ValueError(
             f"Уточните связь MVP {target} с проверкой в acceptance/spec-matrix.md"
@@ -99,8 +117,10 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
         else:
             proof_issues.extend(trace.results(directory, version, checks, build)[2])
         if not proof_issues:
-            phase = "extensions"
-            roots = [key for key, path in paths.items() if path[1] == main]
+            phase = "acceptance" if acceptance else "extensions"
+            roots = acceptance or [
+                key for key, path in paths.items() if path[1] == main
+            ]
     depth = dict.fromkeys(roots, 0)
     deps = graph["dependencies"]
     for child in reversed(list(TopologicalSorter(deps).static_order())):
@@ -109,6 +129,7 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
                 depth[parent] = max(depth.get(parent, 0), depth[child] + 1)
     return {
         "goal": goal,
+        "acceptance": acceptance,
         "main": main,
         "target": target,
         "nodes": nodes,
@@ -123,11 +144,26 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
     }
 
 
+def task_checks(directory, number):
+    proof_issues = []
+    matrix = directory / "acceptance/spec-matrix.md"
+    checks = {}
+    if matrix.is_file():
+        for _, row in trace._rows(matrix, proof_issues):
+            ids = row.get("задачи", row.get("tasks", "")).split(",")
+            if number in [n.strip() for n in ids]:
+                keys, mixed = trace.check_ids(trace.test_name(row))
+                checks.update(keys)
+                proof_issues.extend(mixed)
+    return checks, proof_issues
+
+
 def branch(tree, task=None):
     nodes = tree["nodes"]
     main = nodes[tree["main"]]
     result = {
         "phase": tree["phase"],
+        "acceptance": tree["acceptance"],
         "proof_issues": tree["proof_issues"],
         "goal": tree["goal"],
         "initiative": nodes[main["parent"]]["title"],

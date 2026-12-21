@@ -1,0 +1,130 @@
+"""Read explicit holds and prerequisites. Prose never grants a pass."""
+
+import re
+from collections import defaultdict
+
+from . import trace
+from .state import StateError, identifier
+
+
+def hold(directory):
+    path = directory / "proposal.md"
+    if not path.is_file():
+        return None
+    if path.resolve() != path or path.stat().st_nlink != 1:
+        raise StateError(f"Неоднозначный источник решения {path}")
+    for line, text in trace._lines(path):
+        status = text.lstrip("> ").replace("**", "")
+        if re.match(
+            r"^(?:Замен[её]н(?:а|о)? (?:change |пакетом )|Статус: (?:заморожен|на паузе|отменён)\b)",
+            status,
+            re.IGNORECASE,
+        ):
+            return f"proposal.md:{line} — {status}"
+    return None
+
+
+def _archive_names(directory):
+    """Resolve an explicit start condition against the proposal's predecessor table."""
+    required = {}
+    path = directory / "proposal.md"
+    if path.is_file():
+        aliases = defaultdict(set)
+        section = False
+        for _, text in trace._lines(path):
+            if text.startswith("#"):
+                section = text == "## Predecessor Outcomes"
+            if section and (row := re.match(r"^\|\s*([\w.-]+)\s+`([^`]+)`\s*\|", text)):
+                aliases[row[1]].add(row[2])
+            if match := re.match(
+                r"^(?:- )?Предварительн(?:ый|о): задачи не начинаются до архива ([\w-]+)\b",
+                text.replace("**", ""),
+            ):
+                required[match[1]] = None
+        for name in required:
+            choices = aliases[name]
+            if len(choices) == 1:
+                required[name] = identifier(next(iter(choices)))
+    path = directory / "tasks.md"
+    if path.is_file():
+        for _, text in trace._lines(path):
+            if text.startswith("Требует архив:"):
+                name = identifier(text.partition(":")[2].strip())
+            elif m := re.match(
+                r"Предварительно: задачи не начинаются до архива `([^`]+)`", text
+            ):
+                name = identifier(m[1])
+            else:
+                continue
+            required[name] = name
+    return required
+
+
+def archives(directory):
+    missing = set()
+    for alias, name in _archive_names(directory).items():
+        if not name or not archived(directory.parent, name):
+            missing.add(name or f"уточнить {alias}")
+    return sorted(missing)
+
+
+def archived(changes, name):
+    active = changes / name
+    folder = changes / "archive"
+    if (
+        active.exists()
+        or active.is_symlink()
+        or not folder.is_dir()
+        or folder.resolve() != folder
+    ):
+        return False
+    matches = [
+        p
+        for p in folder.iterdir()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}-" + re.escape(name), p.name)
+    ]
+    if len(matches) != 1:
+        return False
+    path = matches[0] / "tasks.md"
+    return (
+        path.resolve() == path
+        and path.is_file()
+        and path.stat().st_nlink == 1
+        and any(re.match(r"[-*+] \[[xX]\] ", text) for _, text in trace._lines(path))
+        and not any(re.match(r"[-*+] \[ \] ", text) for _, text in trace._lines(path))
+    )
+
+
+def _fields(text):
+    for m in re.finditer(r"\bblocked-by:\s*([^;)\n]*)", text, re.IGNORECASE):
+        for value in m[1].split(","):
+            token = value.strip()
+            if token.lower() not in ("none", "нет", "—"):
+                yield token or "пустое условие"
+
+
+def requirements(directory, tasks):
+    """Keep package-external conditions scoped to their numbered group or task."""
+    groups = defaultdict(list)
+    path = directory / "tasks.md"
+    if path.is_file():
+        for _, line in trace._lines(path):
+            if match := re.match(r"^#{2,4} (?:Задача [\w.-]+ — )?(\d+)\. ", line):
+                groups[match[1]].extend(_fields(line))
+    names = _archive_names(directory)
+    links, conditions = defaultdict(list), defaultdict(list)
+    for task in tasks:
+        text = task["description"]
+        if not text.split():
+            continue
+        n = text.split()[0]
+        for value in dict.fromkeys([*groups[n.split(".")[0]], *_fields(text)]):
+            if value.startswith("архив ") and value.removeprefix("архив ") in names:
+                continue  # Covered by the package-level archive requirement.
+            if re.fullmatch(r"\d+(?:\.\d+)*", value):
+                continue  # Local order is validated by graph.analyze.
+            if re.fullmatch(r"[\w.-]+:\d+(?:\.\d+)*", value):
+                links[n].append(value)
+            else:
+                conditions[n].append(value)
+    return dict(links), dict(conditions)
