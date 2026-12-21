@@ -65,10 +65,17 @@ def load_series(paths, *, retry_io):
             if tail:
                 errors.add("partial_tail")
             if path.name == "plan.json":
-                require(not tail and len(items) == 1)
+                require(not tail and len(items) == 1 and plan is None)
+                require(sources.kind(items) != "cycles_plan")
                 plan = items[0]
             elif path.name == "manifest.json":
-                require(sources.kind(items) == "cycles_manifest")
+                require(
+                    not tail
+                    and sources.kind(items) in ("cycles_plan", "cycles_manifest")
+                )
+                if sources.kind(items) == "cycles_plan":
+                    require(plan is None)
+                    plan = items[0]
             else:
                 rows.extend(items)
         except OSError:
@@ -85,36 +92,84 @@ def plan_index(plan):
     """Expand only an explicit plan. Never infer expected operations from results."""
     expected = {}
     token = fingerprint(plan)
-    if sources.kind([plan]) == "sessions_plan":
-        method = (
-            "sessions-A"
-            if sources.digest(plan["policy"].encode()) == SESSION_POLICY
-            else None
-        )
+    label = sources.kind([plan])
+    if label == "cycles_plan":
+        method = None
+        inputs = {}
+        for field in ("model", "script", "executable"):
+            ident(plan[field])
+        for item in plan["planned_pairs"]:
+            profile = item["profile"]
+            ident(profile)
+            ident(item["inputs"])
+            require(inputs.setdefault(profile, item["inputs"]) == item["inputs"])
+            n = integer(item["repeat"])
+            start = integer(plan["starts"][profile])
+            require(n > 0 and start <= 1 and item["first"] == ARMS[(start + n - 1) % 2])
+            for arm in ARMS:
+                ident(plan["trees"][arm])
+                key = profile, n, arm
+                require(key not in expected)
+                expected[key] = {
+                    "pair": fingerprint([token, profile, n]),
+                    "profile": profile,
+                    "case": profile,
+                    "repeat": n,
+                    "arm": arm,
+                    "inputs": item["inputs"],
+                    "position": 1 if item["first"] == arm else 2,
+                    "model": plan["model"],
+                    "build": plan["trees"][arm],
+                    "continuation": "if_scope" if profile == "handoff" else "never",
+                }
+    elif label in ("sessions_plan", "handoff_order"):
         groups = defaultdict(list)
-        require(
-            all(
-                plan.get(k)
-                for k in ("model", "timeout", "skills", "code", "cases", "launcher")
+        require(plan.get("result_binding") in (None, "plan-digest/v1"))
+        if label == "handoff_order":
+            # Q74 recorded the order, case and two skill fingerprints, but no
+            # independent input version or criterion. Never infer those fields.
+            for field in ("model", "baseline", "candidate"):
+                ident(plan[field])
+            order = plan["order"]
+            require(isinstance(order, list) and len(order) % 2 == 0)
+            method = None
+            skills = plan
+            for i, role in enumerate(order):
+                groups[plan["case"], i // 2 + 1].append(role)
+        else:
+            method = (
+                "sessions-A"
+                if sources.digest(plan["policy"].encode()) == SESSION_POLICY
+                else None
             )
-        )
-        require(all(plan["skills"].get(k) for k in ("baseline", "candidate")))
-        for case, n, variant in plan["plan"]:
-            ident(case)
-            require(integer(n) > 0)
-            groups[case, n].append(variant)
+            require(
+                all(
+                    plan.get(k)
+                    for k in ("model", "timeout", "skills", "code", "cases", "launcher")
+                )
+            )
+            skills = plan["skills"]
+            require(all(skills.get(k) for k in ("baseline", "candidate")))
+            for case, n, variant in plan["plan"]:
+                ident(case)
+                require(integer(n) > 0)
+                groups[case, n].append(variant)
         for (case, n), variants in groups.items():
             roles = ("cli", "mcp") if case == "transport" else ("baseline", "candidate")
             require(sorted(variants) == sorted(roles))
-            require(case == "transport" or case in plan["cases"])
+            require(
+                label == "handoff_order" or case == "transport" or case in plan["cases"]
+            )
             for arm, role in zip(ARMS, roles):
                 expected[case, n, role] = {
                     "pair": fingerprint([token, case, n, roles]),
+                    "session_digest": token,
+                    "binding_required": bool(plan.get("result_binding")),
                     "arm": arm,
                     "case": case,
                     "profile": case,
                     "model": plan["model"],
-                    "build": plan["skills"].get(role, plan["skills"]["candidate"]),
+                    "build": skills.get(role, skills["candidate"]),
                     "repeat": n,
                     "position": variants.index(role) + 1,
                     "continuation": "always" if case == "handoff" else "never",
@@ -210,7 +265,12 @@ def trial(root, row, op):
         issues.append("interrupted")
     quality = None
     ledger = None
-    if "plan_digest" in op:
+    if "manifest_digest" in op:
+        require(sources.kind([row]) == "cycle" and "turns" not in row)
+        require(all(k in row for k in ("manifest_digest", "position", "inputs")))
+        if any(v is False for v in checks.values()):
+            quality = False
+    elif "plan_digest" in op:
         require(sources.kind([row]) == "trials" and "turns" not in row)
         for field in (
             "case",
@@ -252,6 +312,10 @@ def trial(root, row, op):
             issues.append("missing_ledger")
     else:
         require(sources.kind([row]) == "sessions" and "runs" not in row)
+        if (op["binding_required"] or "plan_digest" in row) and row.get(
+            "plan_digest"
+        ) != op["session_digest"]:
+            issues.append("plan_digest_mismatch")
     if not accounted:
         issues.append("usage_unknown")
     timing = row.get("timing")
@@ -311,11 +375,56 @@ def decision(pairs, method):
 
 
 def compare(root, name):
-    return compare_files(root, series_paths(sources.source_path(root, name)))
+    path = sources.source_path(root, name)
+    if path.is_file():
+        rows, tail = sources.parse(sources.read(path))
+        return compare_export(root, rows, tail)
+    return compare_files(root, series_paths(path))
 
 
 def compare_files(root, paths, *, retry_io=False):
     plan, rows, files, errors = load_series(paths, retry_io=retry_io)
+    return evaluate(root, plan, rows, files, errors)
+
+
+def compare_export(root, rows, tail=False):
+    label = sources.kind(rows)
+    issues = {"partial_tail"} if tail else set()
+    if label != "sessions_archive":
+        require(label in ("sessions", "trials", "cycle"))
+        return evaluate(root, None, rows, {}, issues)
+    series = {}
+    for name, item in sources.archive_members(rows[0]).items():
+        key = (
+            name
+            if name in ("frozen", "retest", "final", "recheck4", "scoped4")
+            else fingerprint(name)
+        )
+        try:
+            require(sources.kind([item["plan"]]) in ("sessions_plan", "handoff_order"))
+            records = item["results"]
+            require(
+                isinstance(records, list) and all(isinstance(r, dict) for r in records)
+            )
+            report = evaluate(root, item["plan"], records, {}, issues.copy())
+        except INVALID:
+            report = evaluate(root, None, [], {}, {"invalid_series"})
+        series[key] = report
+    return {
+        "schema": "experience-comparison/v1",
+        "mode": "archive",
+        "series": series,
+        "command": "ok",
+        "assessment": "partial",
+        "authorized": False,
+        "recommendation": None,
+        "issues": sorted(
+            {issue for report in series.values() for issue in report["issues"]}
+        ),
+    }
+
+
+def evaluate(root, plan, rows, files, errors):
     result = {
         "schema": "experience-comparison/v1",
         "files": files,
@@ -367,6 +476,11 @@ def compare_files(root, paths, *, retry_io=False):
             errors.add("invalid_usage")
     result.update(
         records=len(rows),
+        turns=sum(
+            len(seq)
+            for r in rows.values()
+            if isinstance(seq := r.get("turns", r.get("runs")), list)
+        ),
         observed_tokens=sum(observed) if observed and not overlap else None,
         observed_attempts=sorted(observed),
         observations=dict(sorted(observed_by_operation.items())),
@@ -382,8 +496,15 @@ def compare_files(root, paths, *, retry_io=False):
         return dict(result, issues=sorted(errors))
     if not method:
         errors.add("unknown_method")
-    native = sources.kind([plan]) == "sessions_plan"
-    if not native:
+    label = sources.kind([plan])
+    native = label in ("sessions_plan", "handoff_order")
+    if label == "handoff_order":
+        errors.add("order_only")
+    if label == "cycles_plan":
+        for op in index.values():
+            op["manifest_digest"] = files[fingerprint("manifest.json")]
+        errors.add("missing_ledger")
+    elif not native:
         result["series"] = ident(plan["series"])
     by_key = defaultdict(list)
     for row in rows.values():
@@ -391,6 +512,8 @@ def compare_files(root, paths, *, retry_io=False):
             key = (
                 (row["case"], integer(row["repeat"]), row["variant"])
                 if native
+                else (row["profile"], integer(row["repeat"]), row["arm"])
+                if label == "cycles_plan"
                 else (row["pair"], row["arm"])
             )
             require(key in index)
@@ -424,6 +547,37 @@ def compare_files(root, paths, *, retry_io=False):
         for call in side.get("calls", []):
             calls[call].append(side)
         pair[op["arm"]] = side
+    if native:
+        from .sessions import session_checks
+
+        checks = session_checks(plan, index, by_key, pairs)
+        channels = checks["transport"].values()
+        if any(
+            c["invalid_format"]
+            for c in [checks["base"], checks["candidate"], *channels]
+        ):
+            errors.add("answer_format")
+        if any(checks[arm]["invalid_notes"] for arm in ARMS):
+            errors.add("handoff_note_invalid")
+        if any(c["answer_mismatches"] for c in channels):
+            errors.add("transport_answer_mismatch")
+        if any(c["actor_mismatches"] for c in channels):
+            errors.add("transport_actor_mismatch")
+        result["session_checks"] = checks
+        errors.add("missing_ledger")
+        if any(checks[arm]["mismatches"] for arm in ARMS):
+            errors.add("answer_mismatch")
+        if plan.get("handoff_authorized") is False:
+            if any(checks[arm]["authority"]["claimed"] for arm in ARMS):
+                errors.add("authority_mismatch")
+            if any(checks[arm]["authority"]["unknown"] for arm in ARMS):
+                errors.add("authority_unconfirmed")
+        if any(checks[arm]["unreadable"] for arm in ARMS):
+            errors.add("answer_unavailable")
+        if any(t["witnessed"] < t["expected"] for t in checks["transport"].values()):
+            errors.add("transport_unconfirmed")
+        if any(t["single_call"] < t["witnessed"] for t in checks["transport"].values()):
+            errors.add("transport_repeated")
     for owners in calls.values():
         if len(owners) > 1:
             result["observed_tokens"] = None

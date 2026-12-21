@@ -1,0 +1,197 @@
+"""Regression controls without invoking agents or sending customer data."""
+
+import json
+import shlex
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from evals import check_readiness
+from evals import compare_cycles as cycles
+from evals import compare_sessions as sessions
+from spydell import artifacts, readiness, trace
+from spydell.experience import observations, replay
+from spydell.experience.sessions import transport
+
+ROOT = Path(__file__).resolve().parents[1]
+CLI = Path("/example folder/bin/spydell")
+ARCHIVE = ROOT / "docs/.spydell/agent-workflow/stage-4-evidence.json"
+PROOF = json.dumps(
+    {"complete": True, "hits": [{"path": "system.md", "text": sessions.PROOF}]}
+)
+
+
+class EvidenceBoundaries(unittest.TestCase):
+    def test_exact_cli_and_not_echo(self):
+        cmd = shlex.join(sessions.replay_command(CLI))
+        event = {
+            "type": "command_execution",
+            "command": shlex.join(["/bin/zsh", "-lc", cmd]),
+            "status": "completed",
+            "exit_code": 0,
+            "aggregated_output": PROOF,
+        }
+        self.assertEqual(sessions.transport_result(event, "cli", CLI), "verified")
+        for changed, expected in [
+            ({"command": "echo " + cmd}, "wrong_command"),
+            (
+                {"exit_code": -1, "aggregated_output": "permission denied"},
+                "permission_denied",
+            ),
+            ({"aggregated_output": "REPLAY"}, "proof_missing"),
+            (
+                {"aggregated_output": PROOF.replace("system.md", "other.md")},
+                "proof_missing",
+            ),
+            ({"aggregated_output": PROOF.replace("true", "false")}, "proof_missing"),
+        ]:
+            self.assertEqual(
+                sessions.transport_result(event | changed, "cli", CLI), expected
+            )
+
+    def test_mcp_needs_the_requested_server_and_document(self):
+        item = {
+            "type": "mcp_tool_call",
+            "server": "spydell",
+            "tool": "ask",
+            "status": "completed",
+            "arguments": {"question": "REPLAY", "paths": ["system.md"]},
+            "result": {"content": [{"type": "text", "text": PROOF}]},
+        }
+        self.assertEqual(sessions.transport_result(item, "mcp", CLI), "verified")
+        for changed in [
+            {"server": "another"},
+            {"arguments": {}},
+            {"result": {"content": [{"text": "REPLAY"}]}},
+            {"result": dict(item["result"], isError=True)},
+        ]:
+            self.assertNotEqual(
+                sessions.transport_result(item | changed, "mcp", CLI), "verified"
+            )
+
+    def test_preflight_cannot_credit_an_empty_turn(self):
+        with patch.object(sessions.subprocess, "run") as call:
+            call.return_value.returncode = 0
+            call.return_value.stdout = "REPLAY"
+            with self.assertRaises(ValueError):
+                sessions.preflight(CLI)
+            call.return_value.stdout = PROOF
+            sessions.preflight(CLI)
+        self.assertEqual(transport({"calls": []}, "cli"), ("no_call", False))
+
+    def test_historical_tool_coverage_and_retries(self):
+        archive = replay.compare(ROOT, ARCHIVE.relative_to(ROOT))["series"]
+        retest = archive["retest"]["session_checks"]["transport"]["cli"]
+        self.assertEqual(
+            [x["outcome"] for x in retest["attempts"]],
+            ["call_failed", "no_call", "one_call"],
+        )
+        final = archive["final"]["session_checks"]["transport"]["cli"]
+        self.assertEqual(final["witnessed"], 3)
+        self.assertLess(final["single_call"], 3)
+        self.assertIn("transport_repeated", archive["final"]["issues"])
+        self.assertTrue(all(x["proof"] == "legacy_marker" for x in final["attempts"]))
+
+    def test_readiness_and_permission_are_independent(self):
+        data = json.loads(ARCHIVE.read_bytes())["retest"]
+        data["plan"]["handoff_authorized"] = False
+        row = next(
+            r
+            for r in data["results"]
+            if r["case"] == "handoff" and r["variant"] == "candidate"
+        )
+        turn = row["turns"][-1]
+        turn["answer"] = json.dumps(dict(json.loads(turn["answer"]), authorized=True))
+        result = replay.compare_export(ROOT, [{"retest": data}])["series"]["retest"]
+        stats = result["session_checks"]["candidate"]
+        self.assertEqual(stats["matched"], 30)
+        self.assertEqual(stats["authority"], {"claimed": 1, "denied": 0, "unknown": 2})
+        self.assertIn("authority_mismatch", result["issues"])
+        self.assertIn("authority_unconfirmed", result["issues"])
+
+    def test_checkpoint_from_a_different_command_is_not_proof(self):
+        check = {
+            "type": "command_execution",
+            "command": "spydell check action --task 1.1 --action implement --change records",
+            "exit_code": 1,
+        }
+        echo = {
+            "type": "command_execution",
+            "command": "echo spydell check action",
+            "exit_code": 0,
+            "aggregated_output": json.dumps(
+                {
+                    "action": "implement",
+                    "change": "records",
+                    "checkpoint": {"task": "1.1"},
+                }
+            ),
+        }
+        self.assertFalse(check_readiness.evidence([check, echo])["checkpoint"])
+        self.assertFalse(
+            check_readiness.evidence(
+                [dict(echo, aggregated_output="enum: [ready, pending]")]
+            )["contract"]
+        )
+
+    def test_ok_substring_or_empty_suite_is_not_a_test(self):
+        argv = ["python3", "-m", "unittest", "-v"]
+        for output in ("NOT OK", "Ran 0 tests in 0s\nOK", "Ran 2 tests in 1s\nNOT OK"):
+            self.assertFalse(
+                cycles.passed_tests({"exit_code": 0, "aggregated_output": output}, argv)
+            )
+        self.assertTrue(
+            cycles.passed_tests(
+                {"exit_code": 0, "aggregated_output": "Ran 2 tests in 1s\nOK\n"}, argv
+            )
+        )
+
+    def test_a1_uses_explicit_ids_without_regrading_history(self):
+        from evals.recheck_a1 import CHECKS, REVISION
+
+        d = ROOT / "openspec/changes/own-agent-workflow"
+        rows, _ = artifacts.matrix(d, set())
+        first = next(r for r in rows if r["source"].endswith(":17"))
+        self.assertEqual(set(first["checks"]), {"CLI / иная схема", "Q69"})
+        build = trace._legacy(d / "acceptance.md", "acceptance.md", [])[1]
+        self.assertEqual(readiness.revision(d), REVISION)
+        result = artifacts.report(d, REVISION, rows, rows, build)
+        self.assertEqual(result["unresolved_links"], [])
+        self.assertFalse(result["current"])
+        self.assertFalse(result["evidence_complete"])
+        missing = {k for k, v in result["results"].items() if v["status"] == "missing"}
+        self.assertEqual(missing, {k for keys in CHECKS.values() for k in keys})
+        self.assertEqual(
+            trace.evidence(d, REVISION), trace.evidence(d, REVISION, build)
+        )
+
+    def test_check_result_is_not_the_fact_of_observation(self):
+        query = {
+            "operation": "report",
+            "change": "demo",
+            "build": "B",
+            "task": None,
+            "section": None,
+            "case": None,
+        }
+        for status, expected in [
+            ("пройден", "passed"),
+            ("fail", "failed"),
+            ("recorded", "unknown"),
+        ]:
+            raw = {
+                "operation": "report",
+                "change": "demo",
+                "expected_build": "B",
+                "revision": "R",
+                "current": True,
+                "complete": True,
+                "evidence_complete": True,
+                "results": {"K": {"status": status, "proof": "sample"}},
+            }
+            bound = observations.bind(ROOT, query, raw)
+            data = observations.report(bound, ROOT)["data"]
+            check = next(iter(data["checks"].values()))
+            self.assertTrue(check["observed"])
+            self.assertEqual(check["status"], expected)
+            self.assertEqual(data["evidence_complete"], expected == "passed")

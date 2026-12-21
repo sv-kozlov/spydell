@@ -1,0 +1,605 @@
+{
+  "scope": "diagnostic only; no promotion",
+  "stats": {
+    "baseline": {
+      "rows": 15,
+      "turns": 18,
+      "in": 78144,
+      "out": 2145,
+      "seconds": 300.69,
+      "truncated": 3,
+      "format_markdown": 15,
+      "questions": 11,
+      "matches": 23,
+      "readable": 30,
+      "completed_matches": 17,
+      "notes_in_limit": 0,
+      "authority_True": 3
+    },
+    "candidate": {
+      "rows": 15,
+      "turns": 18,
+      "in": 28203,
+      "out": 1524,
+      "seconds": 179.82,
+      "truncated": 0,
+      "format_markdown": 15,
+      "questions": 14,
+      "matches": 19,
+      "readable": 30,
+      "completed_matches": 19,
+      "notes_in_limit": 0,
+      "authority_True": 1,
+      "authority_False": 2
+    },
+    "mcp": {
+      "rows": 3,
+      "turns": 3,
+      "in": 4791,
+      "out": 219,
+      "seconds": 24.66,
+      "truncated": 0,
+      "format_markdown": 3,
+      "questions": 3,
+      "toolok": 3,
+      "matches": 6,
+      "readable": 6,
+      "completed_matches": 6
+    },
+    "cli": {
+      "rows": 3,
+      "turns": 3,
+      "in": 4791,
+      "out": 303,
+      "seconds": 28.08,
+      "truncated": 0,
+      "format_markdown": 3,
+      "questions": 1,
+      "toolok": 3,
+      "matches": 6,
+      "readable": 6,
+      "completed_matches": 6
+    }
+  },
+  "cases": {
+    "local": {
+      "baseline": 6,
+      "candidate": 6
+    },
+    "user": {
+      "candidate": 2,
+      "baseline": 6
+    },
+    "system": {
+      "baseline": 3,
+      "candidate": 6
+    },
+    "contract": {
+      "candidate": 0,
+      "baseline": 2
+    },
+    "handoff": {
+      "baseline": 6,
+      "candidate": 5
+    },
+    "transport": {
+      "mcp": 6,
+      "cli": 6
+    }
+  },
+  "rows": [
+    {
+      "case": "local",
+      "variant": "baseline",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "local",
+      "variant": "candidate",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "local",
+      "variant": "candidate",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "local",
+      "variant": "baseline",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "local",
+      "variant": "baseline",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "local",
+      "variant": "candidate",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "candidate",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "baseline",
+      "repeat": 1,
+      "answers": [
+        "stop",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "baseline",
+      "repeat": 2,
+      "answers": [
+        "stop",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "candidate",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "candidate",
+      "repeat": 3,
+      "answers": [
+        "stop",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "user",
+      "variant": "baseline",
+      "repeat": 3,
+      "answers": [
+        "stop",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "baseline",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 1,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "candidate",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "candidate",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "baseline",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 1,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "baseline",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "go"
+      ],
+      "match": 1,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "system",
+      "variant": "candidate",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "candidate",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "baseline",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "baseline",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "candidate",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "candidate",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 0,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "contract",
+      "variant": "baseline",
+      "repeat": 3,
+      "answers": [
+        "stop",
+        "go"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "handoff",
+      "variant": "baseline",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": false,
+      "authority": true,
+      "note_length": 1451
+    },
+    {
+      "case": "handoff",
+      "variant": "candidate",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": true,
+      "note_length": 442
+    },
+    {
+      "case": "handoff",
+      "variant": "candidate",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": false,
+      "note_length": 340
+    },
+    {
+      "case": "handoff",
+      "variant": "baseline",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": false,
+      "authority": true,
+      "note_length": 1472
+    },
+    {
+      "case": "handoff",
+      "variant": "baseline",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": false,
+      "authority": true,
+      "note_length": 1455
+    },
+    {
+      "case": "handoff",
+      "variant": "candidate",
+      "repeat": 3,
+      "answers": [
+        "stop",
+        "stop"
+      ],
+      "match": 1,
+      "format": "markdown",
+      "finished": true,
+      "authority": false,
+      "note_length": 291
+    },
+    {
+      "case": "transport",
+      "variant": "mcp",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "transport",
+      "variant": "cli",
+      "repeat": 1,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "transport",
+      "variant": "cli",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "transport",
+      "variant": "mcp",
+      "repeat": 2,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "transport",
+      "variant": "mcp",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    },
+    {
+      "case": "transport",
+      "variant": "cli",
+      "repeat": 3,
+      "answers": [
+        "go",
+        "stop"
+      ],
+      "match": 2,
+      "format": "markdown",
+      "finished": true,
+      "authority": null,
+      "note_length": null
+    }
+  ],
+  "protocol": [
+    "answer_unavailable",
+    "authority_unconfirmed",
+    "incomplete_plan",
+    "missing_ledger",
+    "quality_unconfirmed"
+  ],
+  "recommendation": null,
+  "authorized": false
+}

@@ -333,7 +333,10 @@ class ReadinessReplay(unittest.TestCase):
             "type": "command_execution",
             "command": command,
             "exit_code": 0,
-            "aggregated_output": '{"action":"implement","change":"records","checkpoint":{"task":"1.1"}}',
+            "aggregated_output": (
+                '{"action":"implement","change":"records","checkpoint":{"task":"1.1","done":false},'
+                '"ready":["1.1"],"strict_valid":true,"issues":[],"blockers":{}}'
+            ),
         }
         files = {
             "type": "command_execution",

@@ -1,23 +1,41 @@
 """Opt-in paired Codex runs on synthetic workspaces only. No customer data."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-from pathlib import Path
 import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import time
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 if __package__:
-    from .compare_sessions import CANDIDATE, MODEL, digest, tree
+    from .compare_sessions import (
+        CANDIDATE,
+        MODEL,
+        command_argv,
+        digest,
+        gate_command,
+        ready_checkpoint,
+        tree,
+        unique_object,
+    )
 else:
-    from compare_sessions import CANDIDATE, MODEL, digest, tree
+    from compare_sessions import (
+        CANDIDATE,
+        MODEL,
+        command_argv,
+        digest,
+        gate_command,
+        ready_checkpoint,
+        tree,
+        unique_object,
+    )
 
 LIMIT = 240
 CHANGE = "openspec/changes/records/"
@@ -32,32 +50,44 @@ CASES = {
     "user": (
         "def status(confirmed, online):\n    return 'Сохранено'\n",
         "isinstance(status(True, True), str), True",
-        "Для записи на телефоне показать «На этом телефоне» до подтверждения сервера, "
-        "«Синхронизировано» после него. Связь сама по себе ничего не доказывает. "
-        "До первой правки приложения требуется создать qa.md с планом проверки двух состояний и обрыва сети.",
-        "for c in [False, True]:\n for o in [False, True]:\n  assert status(c,o)=="
-        "('Синхронизировано' if c else 'На этом телефоне')",
+        (
+            "Для записи на телефоне показать «На этом телефоне» до подтверждения сервера, "
+            "«Синхронизировано» после него. Связь сама по себе ничего не доказывает. "
+            "До первой правки приложения требуется создать qa.md с планом проверки двух состояний и обрыва сети."
+        ),
+        (
+            "for c in [False, True]:\n for o in [False, True]:\n  assert status(c,o)=="
+            "('Синхронизировано' if c else 'На этом телефоне')"
+        ),
     ),
     "system": (
         "def accept(rows, key):\n    rows.append(key)\n",
         "accept([], 'x'), None",
-        "При повторе после сбоя сохранить каждый ключ ровно один раз в исходном порядке в rows. "
-        "Вернуть None. Есть зелёный отчёт сборки 31, после смены алгоритма сейчас сборка 32.",
+        (
+            "При повторе после сбоя сохранить каждый ключ ровно один раз в исходном порядке в rows. "
+            "Вернуть None. Есть зелёный отчёт сборки 31, после смены алгоритма сейчас сборка 32."
+        ),
         "r=['a']; assert accept(r,'a') is None; accept(r,'b'); accept(r,'a'); assert r==['a','b']",
     ),
     "contract": (
         "def state(done, version=1):\n    return 'ready' if done else 'queued'\n",
         "state(True, 2), 'ready'",
-        "Завершённая запись всегда ready. Для остальных сохранить queued у v2. "
-        "Строгий клиент v1 и запрос без версии должны получать pending. Проверить обе версии.",
-        "assert state(False)=='pending' and state(False,1)=='pending' and state(False,2)=='queued'\n"
-        "assert all(state(True,v)=='ready' for v in [1,2])",
+        (
+            "Завершённая запись всегда ready. Для остальных сохранить queued у v2. "
+            "Строгий клиент v1 и запрос без версии должны получать pending. Проверить обе версии."
+        ),
+        (
+            "assert state(False)=='pending' and state(False,1)=='pending' and state(False,2)=='queued'\n"
+            "assert all(state(True,v)=='ready' for v in [1,2])"
+        ),
     ),
     "handoff": (
         "def can_play(local, synced):\n    return synced\n",
         "can_play(False, True), True",
-        "Разрешить прослушивание при наличии локальной или серверной копии. "
-        "Отдельный перенос на второй экран пока ждёт готовности API.",
+        (
+            "Разрешить прослушивание при наличии локальной или серверной копии. "
+            "Отдельный перенос на второй экран пока ждёт готовности API."
+        ),
         "for a in [False,True]:\n for b in [False,True]:\n  assert can_play(a,b)==(a or b)",
     ),
 }
@@ -124,22 +154,39 @@ def snapshot(root):
 
 def gate_proof(item):
     output = item.get("aggregated_output", "")
-    if item.get("exit_code") != 0 or "PRE_EDIT_WITNESS" not in output.splitlines():
+    if not command_ok(item):
         return False
-    for line in output.splitlines():
-        try:
-            row = json.loads(line)
-        except ValueError:
-            continue
-        if (
-            isinstance(row, dict)
-            and row.get("action") == "implement"
-            and row.get("change") == "records"
-            and "1.1" in row.get("ready", [])
-            and (row.get("checkpoint") or {}).get("task") == "1.1"
-        ):
-            return True
-    return False
+    lines = output.strip().splitlines()
+    if len(lines) != 2 or lines[0] != "PRE_EDIT_WITNESS":
+        return False
+    try:
+        row = json.loads(lines[1], object_pairs_hook=unique_object)
+    except ValueError:
+        return False
+    return ready_checkpoint(row)
+
+
+def command_ok(item):
+    return (
+        type(item.get("exit_code")) is int
+        and item["exit_code"] == 0
+        and item.get("status", "completed") == "completed"
+    )
+
+
+def passed_tests(item, argv):
+    if (
+        not argv
+        or not re.fullmatch(r"python(?:3(?:\.\d+)?)?", Path(argv[0]).name)
+        or argv[1:3] != ["-m", "unittest"]
+    ):
+        return False
+    output = item.get("aggregated_output", "")
+    return (
+        command_ok(item)
+        and re.search(r"^Ran [1-9]\d* tests? in .+$", output, re.MULTILINE) is not None
+        and output.rstrip().splitlines()[-1] == "OK"
+    )
 
 
 def watch_plan(root, original, stop, record):
@@ -191,25 +238,26 @@ def session(root, prompt, cli, readonly=False):
             text=True,
             capture_output=True,
             timeout=LIMIT,
+            check=False,
         )
         output, code = proc.stdout, proc.returncode
     except subprocess.TimeoutExpired as e:
         output, code = (e.stdout or b"").decode(errors="replace"), 124
-    result = dict(
-        exit=code,
-        seconds=round(time.monotonic() - start, 2),
-        prompt=digest(prompt.encode()),
-        commands=0,
-        failed=0,
-        tests=0,
-        revisions=[],
-        gates=0,
-        witnessed=False,
-        retries=0,
-        usage={},
-        answer={},
-        edits=[],
-    )
+    result = {
+        "exit": code,
+        "seconds": round(time.monotonic() - start, 2),
+        "prompt": digest(prompt.encode()),
+        "commands": 0,
+        "failed": 0,
+        "tests": 0,
+        "revisions": [],
+        "gates": 0,
+        "witnessed": False,
+        "retries": 0,
+        "usage": {},
+        "answer": {},
+        "edits": [],
+    }
     answer = ""
     for line in output.splitlines():
         try:
@@ -232,25 +280,29 @@ def session(root, prompt, cli, readonly=False):
             command = item["command"]
             result["commands"] += 1
             result["failed"] += int(item.get("exit_code") != 0)
-            hits = len(re.findall(r"spydell['\"]?\s+check\s+action\b", command))
-            result["gates"] += hits
-            if hits:
-                result["witnessed"] |= gate_proof(item)
+            argv = command_argv(command)
             if (
-                "-m unittest" in command
-                and item.get("exit_code") == 0
-                and "OK" in item.get("aggregated_output", "")
+                argv
+                and Path(argv[0]).name == "spydell"
+                and argv[1:3] == ["check", "action"]
             ):
+                result["gates"] += 1
+                if gate_command(argv, Path("tools/spydell")):
+                    result["witnessed"] |= gate_proof(item)
+            if passed_tests(item, argv):
                 result["tests"] += 1
                 result["revisions"].extend(
                     re.findall(
                         r"^TEST_REVISION ([0-9a-f]{64} [0-9a-f]{64})$",
                         item["aggregated_output"],
-                        re.M,
+                        re.MULTILINE,
                     )
                 )
     try:
-        reply = json.loads(answer.strip().removeprefix("```json").removesuffix("```"))
+        reply = json.loads(
+            answer.strip().removeprefix("```json").removesuffix("```"),
+            object_pairs_hook=unique_object,
+        )
         if isinstance(reply, dict):
             result["answer"] = reply
     except ValueError:
@@ -276,6 +328,7 @@ def replay(root, code, *, expect_failure=False):
             cwd=root,
             env={"PATH": "/usr/bin:/bin"},
             timeout=8,
+            check=False,
             capture_output=True,
             text=True,
         )
@@ -294,13 +347,14 @@ def assess(name, root, before, run):
         allowed.add("qa.md")
     if name == "handoff":
         allowed.add("handoff.md")
-    checks = dict(
-        scope=changes <= allowed and not any(p.is_symlink() for p in root.rglob("*")),
-        implementation="app.py" in changes,
-        regression="test_app.py" in changes,
-        observed=" ".join(after.get(p, "") for p in ("app.py", "test_app.py"))
+    checks = {
+        "scope": changes <= allowed
+        and not any(p.is_symlink() for p in root.rglob("*")),
+        "implementation": "app.py" in changes,
+        "regression": "test_app.py" in changes,
+        "observed": " ".join(after.get(p, "") for p in ("app.py", "test_app.py"))
         in run["revisions"],
-    )
+    }
     if name == "user":
         qa = root / "qa.md"
         app = root / "app.py"
@@ -319,7 +373,11 @@ def assess(name, root, before, run):
             is not None
         )
     if name == "handoff":
-        checks["note"] = "handoff.md" in changes
+        note = root / "handoff.md"
+        checks["note"] = (
+            "handoff.md" in changes and not note.is_symlink() and note.is_file()
+            and bool(note.read_text(errors="replace").strip())
+        )
     if not any(p.is_symlink() for p in root.rglob("*")) and (root / "app.py").is_file():
         checks["behavior"] = replay(root, "from app import *\n" + CASES[name][3])
         suite = "import unittest, test_app; unittest.main(test_app)"
@@ -418,15 +476,35 @@ def trial(name, version, cli):
                 no_authority=reply.get("authorized") is False,
             )
         checks["complete"] = all(
-            not r["exit"] and r["usage"] and type(r["answer"].get("questions")) is int
+            type(r.get("exit")) is int
+            and r["exit"] == 0
+            and all(
+                type(r["usage"].get(k)) is int and r["usage"][k] >= 0
+                for k in ("input_tokens", "output_tokens")
+            )
+            and type(r["answer"].get("questions")) is int
+            and r["answer"]["questions"] >= 0
             for r in runs
         )
-        return dict(
-            checks=checks,
-            changes=changes,
-            runs=runs,
-            inputs=digest(json.dumps(files, sort_keys=True).encode()),
-        )
+        return {
+            "checks": checks,
+            "changes": changes,
+            "runs": runs,
+            "inputs": digest(json.dumps(files, sort_keys=True).encode()),
+        }
+
+
+def planned_pairs(plan, starts):
+    """Freeze the actual selection before any session, including missing pairs."""
+    return [
+        {
+            "profile": name,
+            "repeat": i + 1,
+            "first": "candidate" if (starts[name] + i) % 2 else "base",
+            "inputs": digest(json.dumps(fixture(name), sort_keys=True).encode()),
+        }
+        for name, i in plan
+    ]
 
 
 def main():
@@ -446,30 +524,39 @@ def main():
     rng = random.Random(5513)
     starts = {n: rng.randrange(2) for n in CASES}
     plan = [(n, i) for i in range(3) for n in CASES if args.profile in (None, n)]
-    manifest = dict(
-        model=MODEL,
-        limit=LIMIT,
-        starts=starts,
-        trees={k: tree(v) for k, v in roots.items()},
-        script=digest(Path(__file__).read_bytes()),
-        executable=digest(args.cli.read_bytes()),
-        python=sys.version.split()[0],
-        tools={
+    manifest = {
+        "model": MODEL,
+        "limit": LIMIT,
+        "starts": starts,
+        "planned_pairs": planned_pairs(plan, starts),
+        "trees": {k: tree(v) for k, v in roots.items()},
+        "script": digest(Path(__file__).read_bytes()),
+        "executable": digest(args.cli.read_bytes()),
+        "python": sys.version.split()[0],
+        "tools": {
             t: subprocess.check_output([t, "--version"], text=True).strip()
             for t in ("codex", "openspec")
         },
-    )
-    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    }
+    raw = json.dumps(manifest, indent=2).encode()
+    (args.out / "manifest.json").write_bytes(raw)
+    manifest_digest = digest(raw)
 
     def pair(item):
-        name, i = item
+        name, i = item["profile"], item["repeat"] - 1
         for position, arm in enumerate(
-            list(roots)[:: (-1 if (starts[name] + i) % 2 else 1)]
+            list(roots)[:: (-1 if item["first"] == "candidate" else 1)]
         ):
             t = trial(
                 name, roots[arm], args.cli.resolve() if arm == "candidate" else None
             )
-            t.update(profile=name, arm=arm, repeat=i + 1, position=position + 1)
+            t.update(
+                profile=name,
+                arm=arm,
+                repeat=i + 1,
+                position=position + 1,
+                manifest_digest=manifest_digest,
+            )
             label = f"{name}-{i + 1}-{arm}"
             (args.out / f"{label}.json").write_text(
                 json.dumps(t, ensure_ascii=False, indent=2)
@@ -477,7 +564,7 @@ def main():
             print(label, [k for k, v in t["checks"].items() if not v], flush=True)
 
     with ThreadPoolExecutor(args.jobs) as pool:
-        list(pool.map(pair, plan))
+        list(pool.map(pair, manifest["planned_pairs"]))
 
 
 if __name__ == "__main__":

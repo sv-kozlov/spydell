@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 
+from ..trace import check_status, has_proof
 from .sources import fingerprint, integer, kind, usage_counts
 
 try:
@@ -33,6 +34,8 @@ PROVENANCE = (
     "case",
     "selection",
     "inputs",
+    "position",
+    "repeat",
 )
 
 
@@ -93,6 +96,8 @@ def bind(root, query, answer):
             "current",
             "complete",
             "evidence_complete",
+            "ambiguous_matrix_lines",
+            "build_mismatch",
         )
     }
     answer["digest"] = fingerprint(source)
@@ -101,8 +106,8 @@ def bind(root, query, answer):
         answer[name] = [fingerprint(item) for item in source.get(name, [])]
     answer["results"] = {
         case: {
-            "status": "missing" if item.get("status") == "missing" else "recorded",
-            "proof": fingerprint(item) if item.get("proof") else None,
+            "status": check_status(item.get("status")),
+            "proof": fingerprint(item) if has_proof(item.get("proof")) else None,
         }
         for case, item in source.get("results", {}).items()
     }
@@ -138,6 +143,16 @@ def report(row, root):
             if any(query[k] is not None for k in ("task", "case", "section"))
             else "full"
         )
+    reason = None
+    if not bound:
+        if set(query) != keys:
+            reason = "missing_query"
+        elif query["root"] != ident(str(root)):
+            reason = "different_root"
+        else:
+            reason = "binding_mismatch"
+    lines = answer.get("ambiguous_matrix_lines") or []
+    require(isinstance(lines, list) and all(type(n) is int and n > 0 for n in lines))
     # Run linkage comes from the executor, never from the act of reading.
     run = ident(row["run"]) if bound and row.get("run") else None
     data = {
@@ -145,6 +160,9 @@ def report(row, root):
     }
     data.update(
         scope=scope,
+        scope_reason=reason,
+        ambiguous_matrix_lines=sorted(set(lines)),
+        build_mismatch=answer.get("build_mismatch") is True,
         run=run,
         selector=fingerprint(query),
         binding=fingerprint(row.get("binding")) if bound else None,
@@ -156,7 +174,9 @@ def report(row, root):
     )
     data["checks"] = {
         ident(k): {
-            "observed": bool(v.get("proof")) and v.get("status") != "missing",
+            "status": check_status(v.get("status")),
+            "observed": has_proof(v.get("proof"))
+            and check_status(v.get("status")) != "missing",
             "proof": fingerprint(v),
         }
         for k, v in checks.items()
@@ -165,7 +185,20 @@ def report(row, root):
     require(len(checks) == len(data["checks"]))
     if not answer.get("expected_build") or not answer.get("revision"):
         data["current"] = False
-    if not data["current"]:
+    if data["build_mismatch"]:
+        data["current"] = False
+    if (
+        not data["current"]
+        or not data["complete"]
+        or not checks
+        or data["issues"]
+        or lines
+        or data["evidence_issues"]
+        or any(
+            c["status"] != "passed" or not c["observed"]
+            for c in data["checks"].values()
+        )
+    ):
         data["evidence_complete"] = False
     return event(
         "report", fingerprint(answer.get("change")), fingerprint(data), data, row
@@ -224,7 +257,11 @@ def normalize(rows, root):
                 data["estimated"] = True
             for field in PROVENANCE:
                 if field in row and row[field] is not None:
-                    data[field] = ident(row[field])
+                    data[field] = (
+                        fingerprint(integer(row[field]))
+                        if field in ("repeat", "position")
+                        else ident(row[field])
+                    )
             for field in ("cost_units", "duration_ms", "interventions"):
                 if field in row:
                     data[field] = integer(row[field])
@@ -409,13 +446,14 @@ def resolve_linked(events):
         elif mode == "report":
             run = data["run"]
             linked = links.get(data.get("binding"), set())
-            if run and linked and run not in linked:
+            if len(linked) > 1:
+                gaps.append({"code": "ambiguous_run", "key": key})
+                run = None
+            elif run and linked and run not in linked:
                 gaps.append({"code": "conflicting_run", "key": key})
                 run = None
             elif not run and len(linked) == 1:
                 run = next(iter(linked))
-            elif not run and linked:
-                gaps.append({"code": "ambiguous_run", "key": key})
             if run:
                 key = fingerprint([run, data["selector"]])
             remaining[i] = dict(item, key=key, data=dict(data, run=run))

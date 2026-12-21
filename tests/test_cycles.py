@@ -17,7 +17,10 @@ class CycleProof(unittest.TestCase):
                 action="implement",
                 change="records",
                 ready=["1.1"],
-                checkpoint={"task": task},
+                checkpoint={"task": task, "done": False},
+                strict_valid=True,
+                issues=[],
+                blockers={},
             )
             return dict(exit_code=code, aggregated_output=prefix + json.dumps(row))
 

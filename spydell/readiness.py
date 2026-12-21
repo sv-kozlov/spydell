@@ -177,7 +177,16 @@ def _single_spec_scope(directory, review):
     )
 
 
-def assess(state: Snapshot, *, task=None, proposed=None):
+def assess(
+    state: Snapshot,
+    *,
+    task=None,
+    proposed=None,
+    build=None,
+    include_tree=False,
+    epic=None,
+    selection=None,
+):
     cli = state.apply
     directory = state.directory
     issues = []
@@ -213,6 +222,17 @@ def assess(state: Snapshot, *, task=None, proposed=None):
         graph["ready"] = []
     version = revision(directory)
     review = read(directory / "acceptance/spec-review.md")
+    from .focus import branch, hierarchy
+
+    tree = None
+    if tasks and not graph["issues"]:
+        try:
+            if selection:
+                epic = selection["owners"].get(task, selection["primary"])
+            tree = hierarchy(directory, tasks, graph, version, build, epic)
+        except ValueError as error:
+            issues.append(str(error))
+    review_issue = None
     if state.schema == "spydell":
         issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
         if not any(
@@ -220,9 +240,9 @@ def assess(state: Snapshot, *, task=None, proposed=None):
             for x in state.status["artifacts"]
         ):
             issues.extend(inspect(directory))
-        issue = _review_issue(directory, review, version)
-        if issue:
-            issues.append(issue)
+        review_issue = _review_issue(directory, review, version)
+        if review_issue:
+            issues.append(review_issue)
     locations = {}
     for row in tasks:
         num = row["description"].split()[0] if row["description"].split() else ""
@@ -255,12 +275,40 @@ def assess(state: Snapshot, *, task=None, proposed=None):
                     if reason not in blockers.setdefault(num, []):
                         blockers[num].append(reason)
     ready = [num for num in graph["ready"] if not task or num == task]
+    candidates = [n for n in ready if n not in blockers]
+    focus = {}
+    if tree:
+        depth = tree["depth"]
+        focus = {
+            "focus": branch(tree, task),
+            "deferred": [n for n in candidates if n not in depth],
+        }
+        candidates = sorted(
+            (n for n in candidates if n in depth), key=depth.get, reverse=True
+        )
+        if include_tree:
+            focus["tree"] = {k: tree[k] for k in ("nodes", "paths")}
+        if task and task not in depth and task not in graph["done"]:
+            blockers.setdefault(task, []).append(
+                f"Вне цели главного эпика {tree['main']}"
+            )
+    if selection:
+        focus["project"] = selection
+        allowed = selection["batch"]
+        for n in ready:
+            if n not in allowed:
+                blockers.setdefault(n, []).append(
+                    selection["waiting"].get(n, selection["reason"])
+                )
+        candidates = [n for n in allowed if n in ready and n not in blockers]
+        focus["deferred"] = [n for n in ready if n not in candidates]
     relevant = {task} if task else set(locations)
     if task:
         relevant.update(graph["dependencies"].get(task, []))
     return {
         "change": directory.name,
         "missing_specs": missing_specs,
+        **({"review_issue": review_issue} if review_issue else {}),
         "schema": state.schema,
         "cli": cli["state"],
         "progress": cli.get("progress"),
@@ -271,7 +319,8 @@ def assess(state: Snapshot, *, task=None, proposed=None):
         "blockers": {k: v for k, v in blockers.items() if k in relevant},
         "sources": {k: v for k, v in locations.items() if k in relevant},
         "revision": version,
-        "candidates": [] if issues else [n for n in ready if n not in blockers],
+        **focus,
+        "candidates": [] if issues else candidates,
         "authorized": False,
         "next": (
             "authorized=false означает, что CLI не выдаёт полномочий. "

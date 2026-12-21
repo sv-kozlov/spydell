@@ -160,9 +160,14 @@ def inspect(directory: Path, *, collect=None) -> list[str]:
         if item and collect is not None:
             collect[item].append((location, row))
         test = test_name(row)
-        if test.strip(" —-").lower() in {"", "todo", "tbd", "?"}:
+        if test.strip(" ;—-").lower() in {"", "todo", "tbd", "?"}:
             issues.append(f"{location}: нет проверки для сценария")
         elif item:
+            _, mixed = check_ids(test)
+            for label in mixed:
+                issues.append(
+                    f"{location} — разделите техническую проверку и QA точкой с запятой «{label}»"
+                )
             covered.add(item)
             for case in re.findall(r"\bQ(?:A-)?[0-9]+\b", test):
                 links[case][item] = location
@@ -204,15 +209,20 @@ CASE = re.compile(r"\bQ(?:A-)?[0-9]+\b")
 
 
 def test_name(row):
-    return " ".join(
-        row[k] for k in ("тест", "test", "qa", "тест или qa", "test or qa") if k in row
-    ).strip(" —-")
+    return "; ".join(
+        row[k].strip(" —-")
+        for k in ("тест", "test", "qa", "тест или qa", "test or qa")
+        if row.get(k, "").strip(" —-")
+    )
 
 
 def check_ids(test):
+    """Only explicit IDs count. An unresolved label never borrows a sibling proof."""
     ids, notes = {}, []
     for part in test.split(";"):
         part = part.strip()
+        if not part:
+            continue
         cases = CASE.findall(part)
         if cases:
             ids.update(dict.fromkeys(cases, QA))
@@ -283,6 +293,22 @@ def _legacy(path, name, issues):
     )
 
 
+def has_proof(value):
+    return isinstance(value, str) and any(
+        not char.isspace() and char not in "—-" for char in value
+    )
+
+
+def check_status(value):
+    """Preserve success, negative and unknown results across derived views."""
+    label = value.strip().lower() if isinstance(value, str) else ""
+    if label in ("пройден", "passed", "pass"):
+        return "passed"
+    if label in ("failed", "fail", "не пройден", "провален"):
+        return "failed"
+    return "missing" if label == "missing" else "unknown"
+
+
 def results(directory, version, required, build=None):
     """Match the entire matrix before selecting rows for display."""
     issues, sources, records = [], {}, {}
@@ -333,9 +359,7 @@ def results(directory, version, required, build=None):
             issues.append(
                 f"Нет результата {case} в {RESULTS if structured else required[case]}"
             )
-        elif row["status"].lower() not in ("пройден", "passed", "pass") or not row[
-            "proof"
-        ].strip(" —-"):
+        elif check_status(row["status"]) != "passed" or not has_proof(row["proof"]):
             issues.append(
                 f"{row['source']}: {case} — {row['status']}, проверить доказательство"
             )
@@ -348,9 +372,11 @@ def evidence(directory: Path, version: str, build=None) -> list[str]:
     if not matrix.is_file():
         return ["Нет матрицы"]
     issues, required = [], {}
-    for _, row in _rows(matrix, issues):
+    for source, row in _rows(matrix, issues):
         ids, notes = check_ids(test_name(row))
         required.update(ids)
-        if build is not None:
-            issues.extend(f"Уточнить смешанную проверку {label}" for label in notes)
+        issues.extend(
+            f"acceptance/{source} — уточнить смешанную проверку {label}"
+            for label in notes
+        )
     return issues + results(directory, version, required, build)[2]

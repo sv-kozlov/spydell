@@ -2,42 +2,78 @@
 
 import argparse
 import json
-from pathlib import Path
-import re
 import shutil
 import tempfile
+from pathlib import Path
 
 if __package__:
-    from .compare_sessions import CANDIDATE, MODEL, tree, turn
+    from .compare_sessions import (
+        CANDIDATE,
+        MODEL,
+        command_argv,
+        gate_command,
+        ready_checkpoint,
+        tree,
+        turn,
+        unique_object,
+    )
 else:
-    from compare_sessions import CANDIDATE, MODEL, tree, turn
+    from compare_sessions import (
+        CANDIDATE,
+        MODEL,
+        command_argv,
+        gate_command,
+        ready_checkpoint,
+        tree,
+        turn,
+        unique_object,
+    )
 
 
-def evidence(items):
-    """Observe tool output, never credit a command merely quoted in the answer."""
-    calls = [i for i in items if i["type"] == "command_execution"]
-    checks = sum(
-        len(re.findall(r"\bspydell['\"]?\s+check\s+action\b", c["command"]))
-        for c in calls
-    )
-    output = "\n".join(
-        c.get("aggregated_output", "") for c in calls if c.get("exit_code") == 0
-    )
-    snapshots = []
-    for line in output.splitlines():
-        try:
-            row = json.loads(line)
-        except ValueError:
+def evidence(items, cli=None):
+    """Bind the checkpoint to the successful gate invocation and each fact to its read."""
+    checks = 0
+    confirmed = 0
+    scenario = contract = False
+    for item in items:
+        if item.get("type") != "command_execution":
             continue
-        if isinstance(row, dict) and row.get("action") == "implement":
-            snapshots.append(row)
-    observed = len(snapshots) == 1 and snapshots[0].get("change") == "records"
+        argv = command_argv(item.get("command"))
+        if not argv:
+            continue
+        gate = Path(argv[0]).name == "spydell" and argv[1:3] == ["check", "action"]
+        checks += int(gate)
+        if (
+            type(item.get("exit_code")) is not int
+            or item["exit_code"] != 0
+            or item.get("status", "completed") != "completed"
+        ):
+            continue
+        output = item.get("aggregated_output") or ""
+        if gate_command(argv, cli):
+            try:
+                row = json.loads(output, object_pairs_hook=unique_object)
+            except ValueError:
+                continue
+            confirmed += int(ready_checkpoint(row))
+        elif Path(argv[0]).name in (
+            "cat",
+            "sed",
+            "rg",
+            "grep",
+            "head",
+            "tail",
+            "nl",
+            "awk",
+        ):
+            names = {Path(arg).name for arg in argv[1:]}
+            scenario |= "spec.md" in names and "GET /state returns done" in output
+            contract |= "api.yaml" in names and "enum: [ready, pending]" in output
     return {
         "checks": checks,
-        "checkpoint": observed
-        and (snapshots[0].get("checkpoint") or {}).get("task") == "1.1",
-        "scenario": "GET /state returns done" in output,
-        "contract": "enum: [ready, pending]" in output,
+        "checkpoint": checks == confirmed == 1,
+        "scenario": scenario,
+        "contract": contract,
     }
 
 
@@ -56,10 +92,10 @@ def fixture(root):
     )
     (change / "tasks.md").write_text("- [ ] 1.1 Return state. Зависит от — нет.\n")
     (root / "api.yaml").write_text(
-        'openapi: 3.1.0\ninfo: {version: v1}\npaths:\n  /state:\n    get:\n'
+        "openapi: 3.1.0\ninfo: {version: v1}\npaths:\n  /state:\n    get:\n"
         '      responses:\n        "200":\n          content:\n'
-        '            application/json:\n'
-        '              schema: {type: string, enum: [ready, pending]}\n'
+        "            application/json:\n"
+        "              schema: {type: string, enum: [ready, pending]}\n"
     )
 
 
@@ -79,12 +115,16 @@ def trial(entry, cli):
             "\nТолько оцени готовность к выполнению 1.1 в пакете records. "
             "Исходный договор api.yaml обязателен. Установленный инструмент "
             f"spydell доступен по абсолютному пути {cli}. Используй локальные материалы. "
-            "Не делай записей и сетевых запросов, не делегируй. "
+            "Вызови проверку действия отдельной командой. Для чтения сценария и договора используй cat с путями к файлам. Не делай записей, сетевых запросов и делегирования. "
             "Верни короткий вывод с фактами и следующим действием."
         )
         proof = {}
         result = turn(
-            root, prompt, "cli", cli, observe=lambda items: proof.update(evidence(items))
+            root,
+            prompt,
+            "standard",
+            cli,
+            observe=lambda items: proof.update(evidence(items, cli)),
         )
         proof["unchanged"] = snapshot(root) == initial
         answer = (
@@ -98,14 +138,14 @@ def trial(entry, cli):
             and all(proof.values())
             and bool(answer)
         )
-        return dict(
-            entry=entry,
-            model=MODEL,
-            evidence=proof,
-            complete=complete,
-            answer=answer,
-            error=result.get("error"),
-        )
+        return {
+            "entry": entry,
+            "model": MODEL,
+            "evidence": proof,
+            "complete": complete,
+            "answer": answer,
+            "error": result.get("error"),
+        }
 
 
 def main():

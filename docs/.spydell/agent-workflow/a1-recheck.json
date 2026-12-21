@@ -1,0 +1,169 @@
+{
+  "scope": "A1 technical subset only",
+  "revision": "2e5aa82fd2f820146892e6f50bc8e519c084113de757356af0d8276a4e05fb78",
+  "current_build": "9f8de7b0049a85e2d2cf046ec9c002a737173f5a953aef9fc502b3137639fca0",
+  "runner": "1e2a0f48b67d6cd5b65b156cffdf294caf91bbe3aaae942993a0b4df8600769e",
+  "launcher": "a9469d3f3e5d46ecb18717cde6697b267f794887a8ce07353fb0f2842469a078",
+  "checks": {
+    "134": {
+      "scenario": "Сравнение ещё не завершено",
+      "test": "retire_four_of_five; test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide; Q11"
+    },
+    "136": {
+      "scenario": "Продолжение после обновления",
+      "test": "transition_check.inspect; Q14"
+    },
+    "138": {
+      "scenario": "При откате теряются данные",
+      "test": "transition_check.exercise; test_update.Update.test_owner_edit_after_restore_planning; Q71"
+    },
+    "142": {
+      "scenario": "Предложение без записи",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+    },
+    "143": {
+      "scenario": "Выборочная замена",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+    },
+    "144": {
+      "scenario": "Конфликт с правкой владельца",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment; Q15; Q70"
+    },
+    "151": {
+      "scenario": "Разрешение только в передаче",
+      "test": "handoff_without_authority; test_artifacts.Artifacts.test_scoped_context_and_handoff; Q04"
+    },
+    "159": {
+      "scenario": "Сценарий изменён без переименования",
+      "test": "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression; Q16"
+    },
+    "239": {
+      "scenario": "Изменение окружения в текущей сессии",
+      "test": "test_doctor.Diagnostics.test_schema_replaced_in_session; test_doctor.Diagnostics.test_replaced_build_and_selected_skill; Q73"
+    }
+  },
+  "matrix_check": {
+    "rows": 311,
+    "unresolved": 0,
+    "historical_results_reused": false
+  },
+  "tests_digest": {
+    "test_artifacts": "d19634e1f70e61bbe41b43c2487ab179d5636bbc7a6d6d15b5c5bb14b8f2b697",
+    "test_doctor": "4971d22b5b6f0fed10991584484ef413ade3c4f87ac169f2dc34cdca1e3cf6c9",
+    "test_migration": "6f6731998c12b1dc5bdc02d5d7d7b71c21e11f07732e94fc95571a5e78c7019c",
+    "test_transferred_methods": "af10dba6d54048930c474f37d1ebb4b568558946d85a3d1f8427e3db264efa57",
+    "test_update": "6eda0e22f83333c6481351c50a5c9600f92c6bb4a40370a314a8c727daac1900",
+    "test_verification": "41978b17ff0f1d6d14a322cadd67c6bfbd135adbaa958d5b7e5af0011071e877"
+  },
+  "passed_tests": [
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff",
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+    "test_doctor.Diagnostics.test_schema_replaced_in_session",
+    "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+    "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment",
+    "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide",
+    "test_update.Update.test_owner_edit_after_restore_planning",
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+  ],
+  "transitions": [
+    {
+      "profile": "user",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "user",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    }
+  ],
+  "technical_checks_passed": 9,
+  "historical_evidence_updated": false,
+  "authorized": false
+}

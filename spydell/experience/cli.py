@@ -17,7 +17,9 @@ def configure(commands):
     replay = sub.add_parser(
         "compare", help="Пересчитать сохранённую серию без новых вызовов"
     )
-    replay.add_argument("directory")
+    replay.add_argument(
+        "directory", metavar="SOURCE", help="Каталог серии, файл результатов или архив"
+    )
     report = sub.add_parser(
         "capture", help="Связать общий отчёт с запросом, вывести в stdout"
     )
@@ -33,8 +35,8 @@ def configure(commands):
                 "--series",
                 action="append",
                 default=[],
-                metavar="DIR",
-                help="Включить сохранённую серию в этот цикл сверки",
+                metavar="SOURCE",
+                help="Каталог серии, файл результатов или архив для сверки",
             )
         if name != "preview":
             cmd.add_argument("--state", required=True, type=Path)

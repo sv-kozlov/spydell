@@ -29,7 +29,7 @@ async def serve(reader):
     async def tools():
         descriptions = {
             "ask": "Найти контекст и источники в проекте. paths — относительные пути, previous — версия ответа для той же session и recipient.",
-            "execute": "Проверить пакет OpenSpec. context и handoff по task, matrix и report по пакету или задаче. Только чтение.",
+            "execute": "next без change выбирает работу по проекту, с change уточняет шаг пакета. Для остальных операций change обязателен. context и handoff по task, matrix и report по пакету или задаче. Только чтение.",
         }
         return [
             types.Tool(
@@ -66,9 +66,8 @@ def parser():
     )
     cli.add_argument("--store", help="Явно выбранное хранилище OpenSpec")
     commands = cli.add_subparsers(dest="command", required=True)
-    from .review import configure
-
     from .experience.cli import configure as configure_experience
+    from .review import configure
 
     configure(commands)
     configure_experience(commands)
@@ -93,7 +92,7 @@ def parser():
     for name, spec in SCHEMAS.items():
         cmd = commands.add_parser(
             "ask" if name == "ask" else "check",
-            help="Найти сведения" if name == "ask" else "Проверить пакет",
+            help="Найти сведения" if name == "ask" else "Проверить пакет или выбрать шаг проекта через next",
         )
         if name == "execute":
             cmd.add_argument(

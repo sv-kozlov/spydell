@@ -18,7 +18,7 @@ OUTPUT = "experience-summary/v1"
 
 
 # An older checkpoint may contain events normalized by different import rules.
-PARSER_VERSION = 3
+PARSER_VERSION = 6
 
 
 def state_path(root, state):
@@ -115,6 +115,17 @@ def read_source(root, path, stamp):
             return None
     if not tail and not rows:
         raise ValueError("empty")
+    if sources.kind(rows) in ("sessions_archive", "sessions", "cycle", "trials"):
+        from .replay import compare_export
+
+        return {
+            "stamp": stamp,
+            "version": sources.digest(raw),
+            "offset": len(raw) if not tail else raw.rfind(b"\n") + 1,
+            "comparison": compare_export(root, rows, tail),
+            "events": [],
+            "tail": tail,
+        }
     events = normalize(rows, root) if rows else []
     return {
         "stamp": stamp,
@@ -126,7 +137,7 @@ def read_source(root, path, stamp):
 
 
 def snapshot(root, path, is_series):
-    if not is_series:
+    if not is_series or path.is_file():
         stamp = signature(path)
         return stamp, stamp[2], [path]
     from .replay import series_paths
@@ -235,13 +246,19 @@ def reconcile(
             gap("removed", key, False)
             continue
         stamp = None
+        is_series = key in directories
         old_skip = prior_skips.get(key, {})
+        if old_skip.get("series") != is_series:
+            old_skip = {}
         try:
             path = sources.source_path(root, wanted[key])
-            is_series = key in directories
             stamp, size, paths = snapshot(root, path, is_series)
             count = len(paths)
-            if is_series and set(stamp).intersection(state["removed"]):
+            if (
+                is_series
+                and isinstance(stamp, dict)
+                and set(stamp).intersection(state["removed"])
+            ):
                 gap("removed", key, False)
                 continue
             if size > min(max_bytes, sources.MAX_BYTES) or count > max_files:
@@ -277,13 +294,16 @@ def reconcile(
                 read_bytes += size
                 record = (
                     read_series(root, path, stamp, paths)
-                    if is_series
+                    if is_series and isinstance(stamp, dict)
                     else read_source(root, path, stamp)
                 )
                 if record is None:
                     skipped[key] = {"code": "derived", "stamp": stamp}
                     ignored += 1
                     continue
+            # A cached ledger must meet the same --series contract as a fresh read.
+            if is_series:
+                require("comparison" in record)
             current[key] = record
             if record["tail"]:
                 gap("partial_tail", key)
@@ -316,6 +336,8 @@ def reconcile(
         ):
             skipped[key] = {"code": "invalid_source", "stamp": stamp}
             gap("invalid_source", key)
+    for key, entry in skipped.items():
+        entry["series"] = key in directories
     state["skipped"] = skipped
     # Series never contribute to the independent call ledger. Removing one is
     # a coverage change for comparisons, not evidence that a call was lost.

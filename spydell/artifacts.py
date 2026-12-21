@@ -44,9 +44,22 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
     """Report only selected checks, while grading every required check."""
     required = {}
     notes = []
+    ambiguous = set()
+    gaps = []
     for row in rows:
         ids, extra = trace.check_ids(row["test"]) if row["test"] else ({}, [])
         required.update(ids)
+        if extra:
+            gaps.append(
+                {
+                    "source": row["source"],
+                    "test": row["test"],
+                    "qa": [k for k, v in ids.items() if v == trace.QA],
+                }
+            )
+            path, _, line = row["source"].rpartition(":")
+            if path == "acceptance/spec-matrix.md" and line.isdecimal():
+                ambiguous.add(int(line))
         notes.extend(
             f"{row['source']} — уточнить смешанную проверку {label}" for label in extra
         )
@@ -72,6 +85,11 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
     )
     return {
         "expected_build": build,
+        "ambiguous_matrix_lines": sorted(ambiguous),
+        "unresolved_links": gaps,
+        "build_mismatch": bool(
+            build and any(s["build"] and s["build"] != build for s in sources.values())
+        ),
         "sources": sources,
         "current": current,
         "evidence_complete": current and not issues,
@@ -220,14 +238,26 @@ def _details(directory, rows):
 
 
 def _task_view(
-    project, state, task, graph, view, selected, build, session, recipient, previous
+    project,
+    state,
+    task,
+    graph,
+    view,
+    selected,
+    build,
+    session,
+    recipient,
+    previous,
+    selection,
 ):
     from .context import digest
     from .readiness import assess
 
     directory = state.directory
     issues = view["issues"]
-    gate = assess(state, task=task)
+    gate = assess(state, task=task, build=build, selection=selection)
+    if selection:
+        view["project"] = selection
     issues.extend(i for i in gate["issues"] if i not in issues)
     rules = _rules(project, issues)
     tasks = {
@@ -244,6 +274,8 @@ def _task_view(
             "source": gate["sources"].get(number),
         }
 
+    if "focus" in gate:
+        view["focus"] = gate["focus"]
     parents = graph["dependencies"].get(task, [])
     view.update(
         task=summary(task) if task in tasks else None,
@@ -307,6 +339,7 @@ def derive(
     session=None,
     recipient=None,
     previous=None,
+    selection=None,
 ):
     from .graph import analyze
     from .readiness import missing_deltas, revision
@@ -368,6 +401,7 @@ def derive(
                 session,
                 recipient,
                 previous,
+                selection,
             )
             if view["mode"] == "unchanged":
                 view.pop("observations")

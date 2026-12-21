@@ -23,12 +23,30 @@ FORMATS = {
     ),
     "compact": ("view", "artifacts.derive", "report", ["report_required"]),
     "observations": ("event", "experience/v1", "expected_ids", []),
+    "sessions_archive": (
+        "series",
+        "compare_sessions",
+        "plan+results",
+        ["not_call_level"],
+    ),
+    "handoff_order": (
+        "pair",
+        "handoff",
+        "order+case",
+        ["order_only", "unknown_method"],
+    ),
     "sessions_plan": ("pair", "compare_sessions", "plan", ["no_per_call_ledger"]),
     "sessions": (
         "trial",
         "compare_sessions",
         "plan+case+repeat+variant",
         ["needs_plan"],
+    ),
+    "cycles_plan": (
+        "pair",
+        "compare_cycles",
+        "planned_pairs",
+        ["no_per_call_ledger", "unknown_method"],
     ),
     "cycles_manifest": ("series", "compare_cycles", "plan", ["starts_not_plan"]),
     "cycle": ("trial", "compare_cycles", "profile+repeat+arm", ["needs_plan"]),
@@ -82,6 +100,19 @@ def parse(data):
     return rows, partial
 
 
+def archive_members(value):
+    # Only paired-session sections are in scope. Other evidence, including
+    # later runs embedded in the same file, must not be added to their costs.
+    return {
+        key: part
+        for key, part in value.items()
+        if isinstance(part, dict)
+        and {"plan", "results"} <= part.keys()
+        and isinstance(part["plan"], dict)
+        and ("order" in part["plan"] or "skills" in part["plan"])
+    }
+
+
 def kind(rows):
     if not rows:
         return "unknown"
@@ -112,10 +143,20 @@ def kind(rows):
     ):
         return "trials"
     if len(rows) == 1:
+        if archive_members(first):
+            return "sessions_archive"
+        if {
+            "case",
+            "order",
+            "model",
+            "candidate",
+            "baseline",
+        } <= first.keys() and first["case"] == "handoff":
+            return "handoff_order"
         if {"plan", "policy", "skills"} <= first.keys():
             return "sessions_plan"
         if {"starts", "trees"} <= first.keys():
-            return "cycles_manifest"
+            return "cycles_plan" if "planned_pairs" in first else "cycles_manifest"
         if {"results", "sources", "revision"} <= first.keys():
             return "report"
         if {"profile", "arm", "repeat", "runs"} <= first.keys():
@@ -237,6 +278,8 @@ def inspect(root, files):
             raw = read(source_path(root, name))
             rows, partial = parse(raw)
             item = describe(rows)
+            if item["format"] == "sessions_archive":
+                item["series_count"] = len(archive_members(rows[0]))
             if partial:
                 item["gaps"].append("partial_tail")
             result.append(

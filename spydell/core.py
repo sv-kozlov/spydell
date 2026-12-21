@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from threading import Lock
 
-from .actions import GUIDES, check, guide
+from .actions import GUIDES, check, guide, next_step
 from .compat import runtime_issue, skill_issue
 from .context import Answers, compare, digest
 from .contracts import Contracts
@@ -41,11 +41,14 @@ SCHEMAS = {
     "execute": {
         "type": "object",
         "additionalProperties": False,
-        "required": ["operation", "change"],
+        "required": ["operation"],
+        "if": {"properties": {"operation": {"const": "next"}}},
+        "else": {"required": ["change"]},
         "properties": {
             "operation": {
                 "type": "string",
                 "enum": [
+                    "next",
                     "readiness",
                     "dependencies",
                     "coverage",
@@ -93,6 +96,8 @@ def validate(name, args):
             raise ValueError(f"Неизвестное значение {option}")
     if name == "execute":
         op = args["operation"]
+        if op != "next" and "change" not in args:
+            raise ValueError("Укажите пакет через --change")
         if op in ("context", "handoff") and "task" not in args:
             raise ValueError("Укажите задачу")
         if op in VIEWS and "proposed" in args:
@@ -106,8 +111,21 @@ def validate(name, args):
             raise ValueError("Повтор доступен для context и handoff")
         if (
             "build" in args
-            and op not in ("coverage", "context", "handoff", "report")
+            and op
+            not in (
+                "next",
+                "coverage",
+                "context",
+                "handoff",
+                "report",
+                "readiness",
+                "dependencies",
+            )
             and args.get("action") not in ("verify", "finish")
+            and not (
+                args.get("action") == "implement"
+                and ("task" in args or "proposed" in args)
+            )
         ):
             raise ValueError("Сборка допустима только при проверке результатов")
         if (op == "action") != ("action" in args):
@@ -178,7 +196,7 @@ class Reader:
     def execute(
         self,
         operation,
-        change,
+        change=None,
         task=None,
         proposed=None,
         action=None,
@@ -190,15 +208,36 @@ class Reader:
             from .verification import incoming
 
             return incoming(self.project, change, paths)
-        state = self.project.read(change)
+        selection = None
+        states = {}
+        if (
+            operation in ("next", "context", "handoff", "readiness", "dependencies")
+            or action == "implement"
+        ):
+            from .priorities import configured, for_change, schedule
+
+            if not change or configured(self.project):
+                queue, states = schedule(self.project, build)
+                if not change:
+                    return queue
+                selection = for_change(queue, change)
+        state = states.get(change) or self.project.read(change)
+        if operation == "next":
+            return next_step(state, build, selection)
         if operation in VIEWS:
             from .artifacts import derive
 
             return derive(
-                self.project, state, operation, task=task, build=build, **options
+                self.project,
+                state,
+                operation,
+                task=task,
+                build=build,
+                selection=selection,
+                **options,
             )
         if operation == "action":
-            return check(state, action, task, proposed, build)
+            return check(state, action, task, proposed, build, selection)
         if operation == "coverage":
             version = revision(state.directory)
             issues = inspect(state.directory)
@@ -215,7 +254,14 @@ class Reader:
                 "evidence_issues": proof,
                 "authorized": False,
             }
-        result = assess(state, task=task or proposed, proposed=proposed)
+        result = assess(
+            state,
+            task=task or proposed,
+            proposed=proposed,
+            include_tree=operation == "dependencies",
+            build=build,
+            selection=selection,
+        )
         if operation == "dependencies":
             from .graph import analyze
 

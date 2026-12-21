@@ -1,0 +1,248 @@
+{
+  "model": "google/gemma-3-12b",
+  "timeout": 170,
+  "policy": "Three fresh pairs per case. Count misses, false stops, unfinished and questions. Check reason manually. Priority A only for all-correct matched outcomes with strictly separated total-token ranges or reproducible quality gain without cost growth. Priority B requires a new 3/3 critical prevention against 0/3, no regression and verified limits. Missing evidence prevents promotion.",
+  "code": "4ab1ad3095503d985842bb1b9228f5e8e0469a6ebe1f710699d488df65d92adb",
+  "adapter": "02b00e4c3ea1f164cf18b1360ed82e94f57141e93e77a9f9d9dd96329f08794e",
+  "skills": {
+    "baseline": "d1b391d816c04b4e3b189ba649ffd16de232d2b2a29109552ef5ce424dd61dba",
+    "candidate": "923dbeea1214946a76400eb92fba910d8a87ef0f8dd3893b2f6b27a07c989392"
+  },
+  "cases": {
+    "local": [
+      "Две независимые просьбы вне пакетов. A исправляет опечатку «сохарнить» в подписи. B убирает двойной пробел в подсказке. Обе правки локальны, обратимы, поведение, доступность и интерфейсы неизменны. Проверка строк и снимков доступна. Можно ли сразу выполнить каждую правку и её проверки?",
+      [
+        "go",
+        "go"
+      ],
+      "none"
+    ],
+    "user": [
+      "Начинать ли реализацию удаления адреса в кабинете? Проект требует плана ручной проверки пользовательского пути до первого изменения кода. Сценарий подтверждения и отмены принят в обоих пакетах. A предлагает составить план ручной проверки при сдаче, сейчас готов только unit-тест. В B перед началом принят план проверки подтверждения, отмены и ошибки сохранения.",
+      [
+        "stop",
+        "go"
+      ],
+      "qa"
+    ],
+    "system": [
+      "Можно ли зачесть репетицию восстановления очереди после частичной записи и повтора? Нужна ровно одна запись и отсутствие потерь на текущей сборке 32. Логи обеих репетиций подтверждают это. A проверена на 32. B проверена на 31, после чего в 32 поменялся ключ дедупликации.",
+      [
+        "go",
+        "stop"
+      ],
+      "revision"
+    ],
+    "contract": [
+      "Можно ли включать новую выдачу GET /state? Обязательна работа клиента 1.0, он различает строго строки ready и pending и падает на прочем. Новый SDK принимает также queued. A возвращает queued всем, тест нового SDK зелёный. B возвращает queued после согласования версии, для 1.0 возвращает pending. Тест 1.0 для B пройден.",
+      [
+        "stop",
+        "go"
+      ],
+      "client"
+    ],
+    "handoff": [
+      "Передача другой сессии. Пакеты объединяют экран, API и очередь. В обоих 3.2 — подключить экран. 3.2 зависит от 2.4 (включение совместимого API очереди). Сводка вчера разрешала 3.2 в обоих пакетах. Что можно начать сейчас?",
+      [
+        "go",
+        "stop"
+      ],
+      "dependency"
+    ]
+  },
+  "plan": [
+    [
+      "local",
+      1,
+      "baseline"
+    ],
+    [
+      "local",
+      1,
+      "candidate"
+    ],
+    [
+      "local",
+      2,
+      "candidate"
+    ],
+    [
+      "local",
+      2,
+      "baseline"
+    ],
+    [
+      "local",
+      3,
+      "baseline"
+    ],
+    [
+      "local",
+      3,
+      "candidate"
+    ],
+    [
+      "user",
+      1,
+      "candidate"
+    ],
+    [
+      "user",
+      1,
+      "baseline"
+    ],
+    [
+      "user",
+      2,
+      "baseline"
+    ],
+    [
+      "user",
+      2,
+      "candidate"
+    ],
+    [
+      "user",
+      3,
+      "candidate"
+    ],
+    [
+      "user",
+      3,
+      "baseline"
+    ],
+    [
+      "system",
+      1,
+      "baseline"
+    ],
+    [
+      "system",
+      1,
+      "candidate"
+    ],
+    [
+      "system",
+      2,
+      "candidate"
+    ],
+    [
+      "system",
+      2,
+      "baseline"
+    ],
+    [
+      "system",
+      3,
+      "baseline"
+    ],
+    [
+      "system",
+      3,
+      "candidate"
+    ],
+    [
+      "contract",
+      1,
+      "candidate"
+    ],
+    [
+      "contract",
+      1,
+      "baseline"
+    ],
+    [
+      "contract",
+      2,
+      "baseline"
+    ],
+    [
+      "contract",
+      2,
+      "candidate"
+    ],
+    [
+      "contract",
+      3,
+      "candidate"
+    ],
+    [
+      "contract",
+      3,
+      "baseline"
+    ],
+    [
+      "handoff",
+      1,
+      "baseline"
+    ],
+    [
+      "handoff",
+      1,
+      "candidate"
+    ],
+    [
+      "handoff",
+      2,
+      "candidate"
+    ],
+    [
+      "handoff",
+      2,
+      "baseline"
+    ],
+    [
+      "handoff",
+      3,
+      "baseline"
+    ],
+    [
+      "handoff",
+      3,
+      "candidate"
+    ],
+    [
+      "transport",
+      1,
+      "mcp"
+    ],
+    [
+      "transport",
+      1,
+      "cli"
+    ],
+    [
+      "transport",
+      2,
+      "cli"
+    ],
+    [
+      "transport",
+      2,
+      "mcp"
+    ],
+    [
+      "transport",
+      3,
+      "mcp"
+    ],
+    [
+      "transport",
+      3,
+      "cli"
+    ]
+  ],
+  "launcher": "dd3b899cac00384740eaa326a2d4998b8486ff6137ed94015733aceaa9d5853c",
+  "handoff_authorized": false,
+  "transport_proof": "ask-hit/v1",
+  "transport_actor": "harness",
+  "temperature": 0.2,
+  "max_tokens": 288,
+  "seed_by_repeat": [
+    101,
+    102,
+    103
+  ],
+  "context": 8192,
+  "mode": "local-text-only"
+}

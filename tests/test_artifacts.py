@@ -143,6 +143,33 @@ The service MUST retry safely.
             report(self.directory, self.rev, rows, rows, "B7", "unknown")["results"]
         )
 
+    def test_mixed_label_cannot_borrow_a_matching_technical_id(self):
+        from spydell import artifacts, trace
+
+        self.matrix.write_text(
+            self.matrix.read_text().replace("| expired |", "| retry, Q01 |")
+        )
+        self.write(
+            "acceptance/qa-plan.md", "| ID | Scenario |\n|---|---|\n| Q01 | Reject |\n"
+        )
+        rev = revision(self.directory)
+        self.records["revision"] = rev
+        self.records["checks"].append({"id": "Q01", "status": "passed", "proof": "ok"})
+        self.json.write_text(json.dumps(self.records))
+        rows, issues = artifacts.matrix(self.directory, {"1.1", "1.10"})
+        self.assertTrue(any("точкой с запятой" in msg for msg in issues))
+        self.assertEqual(rows[1]["checks"], ["Q01"])
+        self.assertTrue(
+            artifacts.report(self.directory, rev, rows, rows, "B7")["unresolved_links"]
+        )
+        for build in (None, "B7"):
+            self.assertTrue(
+                any(
+                    "смешанную" in msg
+                    for msg in trace.evidence(self.directory, rev, build)
+                )
+            )
+
     def test_qa_combinations(self):
         from spydell.trace import check_ids
 

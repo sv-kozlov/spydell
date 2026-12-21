@@ -114,11 +114,17 @@ def planning(state, action):
     return result
 
 
-def check(state, action, task=None, proposed=None, build=None):
+def check(state, action, task=None, proposed=None, build=None, selection=None):
     if action in ("explore", "spec", "update", "tasks"):
         result = planning(state, action)
     else:
-        result = assess(state, task=task or proposed, proposed=proposed)
+        result = assess(
+            state,
+            task=task or proposed,
+            proposed=proposed,
+            build=build,
+            selection=selection,
+        )
         if (
             action == "implement"
             and (task or proposed)
@@ -133,6 +139,8 @@ def check(state, action, task=None, proposed=None, build=None):
                 if state.schema == "spydell"
                 else []
             )
+            if result.get("focus", {}).get("phase") == "verify_mvp":
+                proof = list(dict.fromkeys(proof + result["focus"]["proof_issues"]))
             result["evidence_issues"] = proof
 
             if (
@@ -165,7 +173,9 @@ def check(state, action, task=None, proposed=None, build=None):
     )
     if action == "implement":
         # OpenSpec may report ready even when the dependency graph is invalid.
-        if result["issues"] or (task and task not in result["candidates"]):
+        if result["issues"] or (
+            (task or proposed) and (task or proposed) not in result["candidates"]
+        ):
             result["next"] = (
                 "СТОП. Не изменять файлы задачи. Сначала устранить препятствия "
                 "из issues, blockers или blocked и повторить проверку. "
@@ -187,3 +197,97 @@ def check(state, action, task=None, proposed=None, build=None):
             "договором. Расхождение блокирует задачу даже при ready."
         )
     return result
+
+
+def next_step(state, build=None, selection=None):
+    """Select one next step from this snapshot. Only the lead changes progress."""
+    from .compat import skill_issue
+    from .execution import checkpoint
+    from .focus import batch
+    from .state import StateError, stamp
+
+    before = stamp(state.directory)
+    cli = state.apply
+    pending = [
+        a for a in state.status["artifacts"] if a["status"] not in ("done", "skipped")
+    ]
+    step, task, artifact = "blocked", None, None
+    if pending:
+        available = next((a for a in pending if a["status"] == "ready"), None)
+        artifact = available["id"] if available else None
+        action = "tasks" if artifact == "tasks" else "spec"
+        result = check(state, action)
+        if artifact and (not result["issues"] or artifact == "specs"):
+            step = action
+            reason = f"Подготовить {available.get('outputPath') or artifact}."
+        else:
+            reason = "Устранить препятствия в документах пакета."
+    else:
+        done = cli["state"] == "all_done"
+        result = check(
+            state, "verify" if done else "implement", build=build, selection=selection
+        )
+        if result["issues"]:
+            if result.get("review_issue") and result["issues"] == [
+                result["review_issue"]
+            ]:
+                step = "review"
+            reason = result["issues"][0]
+        elif done and (result["candidates"] or result["blocked"]):
+            reason = "Статус OpenSpec расходится со списком задач."
+        elif (
+            selection
+            and not selection["batch"]
+            and not (done and selection["step"] == "focus")
+        ):
+            step, reason = selection["step"], selection["reason"]
+        elif result.get("focus", {}).get("phase") == "verify_mvp":
+            step = "verify"
+            reason = result["focus"]["proof_issues"][0]
+        elif not done and not result.get("focus") and len(result["candidates"]) > 1:
+            step = "focus"
+            reason = "Несколько доступных задач. Сверить цель эпика и выбрать ближайший сквозной результат."
+        elif not done and result["candidates"]:
+            chosen, waiting = batch(cli["tasks"], result["candidates"])
+            if selection:
+                waiting.update(selection["waiting"])
+            checkpoints = {n: checkpoint(state, n) for n in chosen}
+            if any(not cp or cp["done"] for cp in checkpoints.values()):
+                raise StateError("Не удалось подтвердить открытую задачу")
+            task = chosen[0] if len(chosen) == 1 else None
+            result.update(batch=chosen, waiting=waiting, checkpoints=checkpoints)
+            step = "implement"
+            reason = "Сверить сценарии и договоры. Перед параллельной записью подтвердить независимость областей."
+        elif result["blockers"]:
+            reason = next(iter(result["blockers"].values()))[0]
+        elif done:
+            step = "verify"
+            if state.schema != "spydell":
+                reason = "Проверить приёмку по правилам действующей схемы."
+            elif not build:
+                reason = "Указать проверяемую сборку через --build."
+            elif result["evidence_complete"]:
+                step = "finish"
+                reason = "Проверить итог и полномочия на завершение пакета."
+            else:
+                reason = "Проверить недостающие или неактуальные результаты."
+        elif (
+            result.get("focus", {}).get("phase") == "extensions" and result["deferred"]
+        ):
+            step = "focus"
+            reason = "Сверить результат эпика и выбрать следующую цель."
+        else:
+            reason = "Нет доступной задачи. Проверить список и ограничения схемы."
+    if step != "blocked" and (issue := skill_issue(step)):
+        result["issues"].append(issue)
+        step, task, reason = "blocked", None, issue
+        for field in ("checkpoint", "batch", "checkpoints", "waiting"):
+            result.pop(field, None)
+        result["candidates"] = []
+    if stamp(state.directory) != before:
+        raise StateError("Пакет изменился при выборе следующего шага")
+    result.pop("action", None)
+    result.pop("review_issue", None)
+    return dict(
+        result, operation="next", step=step, task=task, artifact=artifact, next=reason
+    )
