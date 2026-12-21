@@ -5,11 +5,11 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+import re
 import shutil
 import sys
 import uuid
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
@@ -110,12 +110,135 @@ def user_schemas_dir():
     return base / "openspec" / "schemas"
 
 
-def remove_target(path):
-    """Remove only a target already selected and backed up by the installer."""
-    if path.is_dir():
-        shutil.rmtree(path)
-    elif path.exists():
-        path.unlink()
+METHODS = ("ai-agents", "evaluator", "systems", "triz", "unslop")
+
+
+def check_library(skills):
+    """Stop before backup if a required method, link or metric definition is missing."""
+    methods = skills / "spydell/references/methods"
+    index = (methods / "index.md").read_text(encoding="utf-8")
+    for method in METHODS:
+        link = f"{method}/guide.md"
+        if index.count(f"]({link})") != 1 or not (methods / link).is_file():
+            raise ValueError(f"Missing or ambiguous method: {method}")
+    metrics = (methods / "metrics.md").read_text(encoding="utf-8")
+    tree = metrics.partition("## Дерево метрик")[2].split("\n## ", 1)[0]
+    fields = "evaluator/references/detailed/product-metrics.md"
+    if f"]({fields})" not in tree:
+        raise ValueError("Missing metric definition link")
+    definition = (methods / fields).read_text(encoding="utf-8").casefold()
+    for term in ("формул", "знаменател", "окно измерения"):
+        if term not in definition:
+            raise ValueError(f"Incomplete metric definition: {term}")
+    for page in methods.rglob("*.md"):
+        for link in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf-8")):
+            if "://" not in link and not (page.parent / link).is_file():
+                raise ValueError(f"Missing reference in {page}: {link}")
+
+
+# Only unmodified retired trees from 8f19a51 can be removed automatically.
+LEGACY = {
+    "ai-agents": "fe95d63784d667be3ffb1de0f1174f0acd0335b376f663a2f56b3e88ed5246c2",
+    "evaluator": "76a7f782f184ba3316a49b7014974400f2619acc423aa003678a45d1a418b7d8",
+    "systems": "843507288d4576bfcf49c5680f6faf077aff08d83a77d68a3eeab8a31b35b353",
+    "triz": "77236a1f9380f02d51cc05b5c6a793c0529a38699e8561ec0ec7c334c409af50",
+    "unslop": "baaff78a8e1ae734631c6ab831e3bcd89c52eb2d2e87fb4c2ce85a0081d766c9"
+}
+
+
+def retirements(args):
+    legacy = []
+    for method in METHODS:
+        old = args.skills_dir.expanduser().absolute() / f"spydell-{method}"
+        if not (old.exists() or old.is_symlink()):
+            continue
+        if not args.replace or method not in args.retire:
+            raise ValueError(f"Legacy skill {old}. Use a separate, empty --skills-dir or review --retire.")
+        baseline = tree_hashes(old)
+        actual = hashlib.sha256(json.dumps(baseline, sort_keys=True).encode()).hexdigest()
+        if actual != LEGACY[method]:
+            raise ValueError(f"Modified legacy skill: {old}")
+        legacy.append((None, old, f"skills/{old.name}", baseline, None))
+    if legacy:
+        from spydell.migration import scan
+        roots = args.check_root + ([args.project] if args.project else [])
+        report = scan(roots, consumers=args.consumer, coverage_confirmed=args.coverage_confirmed,
+                      isolated=args.isolation_verified, isolation_verified=args.isolation_verified)
+        if not report["ready"]:
+            raise ValueError("Migration blocked: " + ", ".join(report["blockers"]))
+    return legacy
+
+
+def workspace(target, backup):
+    return target.parent / f".{target.name}.{backup.name}.transition"
+
+
+def publish(source, target, backup, before, after):
+    """Complete the copy outside the destination, then exchange whole trees."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    stage = workspace(target, backup)
+    stage.mkdir(mode=0o700)
+    new, old = stage / "new", stage / "old"
+    try:
+        if isinstance(source, bytes):
+            new.write_bytes(source)
+            if before is not None:
+                new.chmod(target.stat().st_mode & 0o777)
+        elif source is not None and source.is_file():
+            shutil.copy2(source, new)
+            if before is not None:
+                new.chmod(new.stat().st_mode & target.stat().st_mode & 0o777)
+        elif source is not None:
+            shutil.copytree(source, new)
+        if tree_hashes(new) != after or tree_hashes(target) != before:
+            raise ValueError(f"Concurrent modification: {target}")
+        if before is not None:
+            target.rename(old)
+        if source is not None:
+            new.rename(target)
+    except BaseException:
+        if old.exists() and not (target.exists() or target.is_symlink()):
+            old.rename(target)
+        if not old.exists():
+            shutil.rmtree(stage)
+        raise
+    # Leave the displaced tree untouched if a concurrent edit reached it.
+    if tree_hashes(old) != before:
+        raise ValueError(f"Conflict: preserve {stage} and compare {target}")
+    shutil.rmtree(stage)
+
+
+def restore_plan(args, candidates):
+    if not re.fullmatch("[0-9a-f]{32}", args.restore):
+        raise ValueError("Use the backup ID from the install report")
+    backup = args.backup_dir.expanduser().resolve() / args.restore
+    manifest = backup / "restore-map.json"
+    if manifest.resolve() != manifest:
+        raise ValueError("Unexpected link in backup path")
+    allowed = {label: target for _, target, label in candidates}
+    if not args.project_only:
+        for method in METHODS:
+            name = "spydell-" + method
+            allowed["skills/" + name] = args.skills_dir.expanduser().absolute() / name
+    result = []
+    for item in json.loads(manifest.read_text(encoding="utf-8")):
+        label = item["label"]
+        if label not in allowed or item["target"] != str(allowed[label]):
+            raise ValueError("Backup scope differs from selected targets")
+        target = allowed.pop(label)
+        saved = backup / label
+        if saved.resolve() != saved or tree_hashes(saved) != item["before"]:
+            raise ValueError(f"Backup changed: {label}")
+        current = tree_hashes(target)
+        if current == item["before"]:
+            continue
+        interrupted = (current is None and item["before"] is not None
+                       and tree_hashes(workspace(target, backup) / "old") == item["before"])
+        if current != item["after"] and not interrupted:
+            raise ValueError(f"Conflict after install: {target}")
+        source = None if item["before"] is None else saved
+        result.append((source, target, label, current, item["before"]))
+    return result
 
 
 def main():
@@ -131,7 +254,15 @@ def main():
     parser.add_argument("--replace", action="store_true", help="Back up and replace differing skill/schema directories")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--backup-dir", type=Path, default=Path.home() / ".spydell-backups")
+    parser.add_argument("--retire", action="append", default=[], choices=METHODS)
+    parser.add_argument("--check-root", type=Path, action="append", default=[])
+    parser.add_argument("--consumer", type=Path, action="append", default=[])
+    parser.add_argument("--coverage-confirmed", action="store_true")
+    parser.add_argument("--isolation-verified", action="store_true")
+    parser.add_argument("--restore", help="Restore selected targets from a verified backup ID")
     args = parser.parse_args()
+    if args.retire and (args.project_only or args.restore):
+        parser.error("--retire cannot be combined with --project-only or --restore")
     if args.project_only and not (args.project or args.user_schema):
         parser.error("--project-only requires --project or --user-schema")
     if args.schema_dir and not args.user_schema:
@@ -139,6 +270,10 @@ def main():
     schema_sources = sorted(path for path in (ROOT / "openspec/schemas").iterdir() if path.is_dir())
     candidates = []
     if not args.project_only:
+        # Do not silently mix the old callable skills with the new method library.
+        check_library(ROOT / "skills")
+        if not args.restore:
+            candidates.extend(retirements(args))
         for entrypoint in sorted((ROOT / "skills").glob("*/SKILL.md")):
             source = entrypoint.parent
             candidates.append((source, args.skills_dir.expanduser().absolute() / source.name, f"skills/{source.name}"))
@@ -166,59 +301,83 @@ def main():
             config = project / "openspec/config.yml"
         if config.is_symlink():
             raise ValueError(f"Config is a symbolic link: {config}")
-        candidates.append((merge_config(config), config, "config"))
+        if args.restore:
+            candidates.append((None, config, "config"))
+        else:
+            baseline = tree_hashes(config)
+            merged = merge_config(config)
+            candidates.append((merged, config, "config", baseline, {"": hashlib.sha256(merged).hexdigest()}))
+    if args.restore:
+        candidates = restore_plan(args, candidates)
     plan = []
-    for source, target, label in candidates:
+    snapshots = {}
+    for source, target, label, *verified in candidates:
         resolved_target = target.resolve()
         if resolved_target.is_relative_to(ROOT) or ROOT.is_relative_to(resolved_target):
             raise ValueError(f"Install target overlaps the distribution: {target}")
         current = tree_hashes(target)
-        expected = {"": hashlib.sha256(source).hexdigest()} if isinstance(source, bytes) else tree_hashes(source)
+        expected = None if source is None else {"": hashlib.sha256(source).hexdigest()} if isinstance(source, bytes) else tree_hashes(source)
+        if verified and verified != [current, expected]:
+            raise ValueError(f"Concurrent modification during planning: {target}")
+        if any(resolved_target.is_relative_to(other) or other.is_relative_to(resolved_target)
+               for other in snapshots):
+            raise ValueError("Overlapping install targets")
+        snapshots[resolved_target] = current, expected
         if current == expected:
             continue
-        if current is not None and not isinstance(source, bytes) and not args.replace:
+        if current is not None and not isinstance(source, bytes) and not (args.replace or args.restore):
             raise ValueError(f"Existing files differ: {target}; use --replace to back up and replace them")
         plan.append((source, target, label))
     if not plan:
         print("Already installed; no changes")
         return
-    for _, target, _ in plan:
-        print(f"{'Would write' if args.dry_run else 'Install'}: {target}")
+    for source, target, _ in plan:
+        verb = "Retire" if source is None else "Install"
+        print(f"{'Would ' if args.dry_run else ''}{verb}: {target}")
     if args.dry_run:
         return
     backup = args.backup_dir.expanduser().resolve() / uuid.uuid4().hex
     for _, target, _ in plan:
         if backup.is_relative_to(target):
             raise ValueError("Backup directory must be outside all installation targets")
-    backup.mkdir(parents=True)
+    backup.mkdir(mode=0o700, parents=True)
     original = []
     for _, target, label in plan:
         saved = backup / label
-        original.append({"target": str(target), "backup": label if target.exists() else None})
+        before, after = snapshots[target.resolve()]
+        original.append({"target": str(target), "backup": label if target.exists() else None,
+                         "label": label, "before": before, "after": after})
         if target.exists():
             saved.parent.mkdir(parents=True, exist_ok=True)
             if target.is_dir():
                 shutil.copytree(target, saved)
             else:
                 shutil.copy2(target, saved)
+        if tree_hashes(saved) != before:
+            raise ValueError(f"Target changed during backup: {target}")
     (backup / "restore-map.json").write_text(json.dumps(original, indent=2) + "\n", encoding="utf-8")
     touched = []
     try:
         for source, target, label in plan:
-            touched.append((target, backup / label))
-            target.parent.mkdir(parents=True, exist_ok=True)
-            remove_target(target)
-            if isinstance(source, bytes):
-                target.write_bytes(source)
-            else:
-                shutil.copytree(source, target)
-    except BaseException:
-        for target, saved in reversed(touched):
-            remove_target(target)
-            if saved.is_dir():
-                shutil.copytree(saved, target)
-            elif saved.is_file():
-                shutil.copy2(saved, target)
+            before, after = snapshots[target.resolve()]
+            publish(source, target, backup, before, after)
+            touched.append((target, backup / label, before, after))
+        for target, _, _, after in touched:
+            if tree_hashes(target) != after:
+                raise ValueError(f"Verification failed: {target}")
+    except BaseException as error:
+        conflicts = []
+        for target, saved, before, after in reversed(touched):
+            try:
+                if tree_hashes(target) != after or tree_hashes(saved) != before:
+                    conflicts.append(str(target))
+                    continue
+                source = None if before is None else saved
+                publish(source, target, backup, after, before)
+            except (OSError, ValueError):
+                conflicts.append(str(target))
+        if conflicts:
+            raise ValueError(f"Rollback conflict; compare with {backup}: {conflicts}") from error
         raise
     print(f"Installed {len(plan)} targets. Backup and restore map: {backup}")
 

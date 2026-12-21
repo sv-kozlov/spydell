@@ -37,9 +37,11 @@ def descriptions(root=ROOT):
 
 def prompt(skills, competitors, rules, request):
     listing = "\n".join(f"- {name}: {text}" for name, text in {**skills, **competitors}.items())
-    return (f"Project rules (AGENTS.md):\n{rules}\n\nAvailable skills:\n{listing}\n\n"
-            "Pick the single skill that should handle the request below. Answer with the skill name only, "
-            "or `none` when a plain code edit needs no skill.\n\n"
+    return (f"Доступные навыки и их точные имена:\n{listing}\n\n"
+            f"Правила проекта (AGENTS.md) имеют приоритет:\n{rules}\n\n"
+            "Выбери один навык по требуемому результату. Имя без суффикса тоже может обозначать отдельный навык. "
+            "Если по правилам достаточно прямой правки, ответь none. "
+            "Верни только имя из списка или none, без пояснений.\n\n"
             f"Request: {request}")
 
 
@@ -53,13 +55,20 @@ def parse(answer, names):
 
 
 def ask(base_url, key, model, content, timeout=120):
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": content}],
-                       "temperature": 0, "max_tokens": 400}).encode()
+    payload = {"model": model, "messages": [{"role": "user", "content": content}],
+               "temperature": 0, "max_tokens": 1024}
+    if base_url.rstrip("/") == "https://openrouter.ai/api/v1":
+        payload["reasoning"] = {"enabled": False}
+    body = json.dumps(payload).encode()
     request = urllib.request.Request(f"{base_url}/chat/completions", data=body, method="POST",
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         data = json.load(response)
-    return data["choices"][0]["message"]["content"] or ""
+    choice = data["choices"][0]
+    content = choice["message"].get("content")
+    if choice.get("finish_reason") == "length" or not isinstance(content, str) or not content.strip():
+        raise ValueError("empty or truncated response")
+    return content
 
 
 def main():
@@ -77,15 +86,18 @@ def main():
     rules = (ROOT / spec["project_rules"]).read_text(encoding="utf-8")
     names = [*skills, *competitors]
     results, models = [], args.model or DEFAULT_MODELS
-    for case in spec["cases"]:
+    for number, case in enumerate(spec["cases"], 1):
         content, got, used, error = prompt(skills, competitors, rules, case["prompt"]), "?", None, ""
         for model in models:
             try:
                 got, used = parse(ask(args.base_url, key, model, content), names), model
                 break
-            except (urllib.error.URLError, KeyError, IndexError, TimeoutError, json.JSONDecodeError) as exc:
+            except (urllib.error.URLError, KeyError, IndexError, TimeoutError, ValueError) as exc:
                 error = f"{model}: {exc}"
+                if isinstance(exc, urllib.error.HTTPError) and exc.code in (401,403):
+                    sys.exit(f"Authorization failed (HTTP {exc.code})")
                 time.sleep(2)
+        print(number, used or error, got, file=sys.stderr, flush=True)
         results.append({"prompt": case["prompt"], "expect": case["expect"], "got": got, "model": used,
                         "ok": got == case["expect"], **({"error": error} if used is None else {})})
     answered = [item for item in results if item["model"]]

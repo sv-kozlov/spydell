@@ -1,7 +1,7 @@
 {
   "name": "spydell",
   "version": "0.8.0",
-  "description": "Семья навыков Spydell: представление → прояснение аспектов → требования → roadmap → specs → design → задачи, с передачей в OpenSpec.",
+  "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
   "author": {
     "name": "sv-kozlov",
     "url": "https://github.com/sv-kozlov"

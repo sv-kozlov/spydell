@@ -1,5 +1,7 @@
 # Установка
 
+Кандидат A1 проверяется в отдельном окружении клиента. Начните с пустого `--skills-dir`. Для обновления копии есть [защищённый переход](#переход-между-версиями). Общую установку сохраняйте до приёмки.
+
 Репозиторий приватный: для установки нужен доступ к `sv-kozlov/spydell` через git
 (`gh auth login` или SSH-ключ GitHub).
 
@@ -54,7 +56,7 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 
 ## 2. Навыки других наборов
 
-Обязательны навыки Matt (этот раздел) и OpenSpec (раздел 3). Ponytail и инженерная планка — по желанию:
+Для работы с пакетом требуются OpenSpec CLI со схемой и утилита Spydell из раздела «Утилита чтения A1». Навыки Matt подключаются по применимости и требованиям проекта. Ponytail и инженерная планка — по желанию:
 без них Spydell идёт запасным путём.
 
 Если у вас установлен superpowers, его `brainstorming` и `writing-plans` при работе по Spydell не запускаются:
@@ -63,7 +65,7 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 [skills/spydell/assets/agents-block.md](skills/spydell/assets/agents-block.md): superpowers сам ставит AGENTS.md
 проекта выше своих навыков.
 
-### Matt Pocock (обязательно)
+### Matt Pocock
 
 Spydell использует `research`, `domain-modeling`, `prototype`, `tdd`, `diagnosing-bugs`
 и `code-review`; по условиям — `wayfinder`. Они ставятся из marketplace Matt:
@@ -133,15 +135,16 @@ npx skills@latest add addyosmani/agent-skills -g -s constraint-driven-developmen
 
 ## 3. OpenSpec CLI
 
-Нужен Node.js с npm. Схема проверена с Node.js 26.7.0 и OpenSpec 1.16.0 (ранее — 1.14.3):
+Для OpenSpec 2.4.1 нужен Node.js 22.20.0 или новее с npm. Проверено на Node.js 26.7.0.
 
 ```bash
-npm install -g @fission-ai/openspec@1.16.0
+npm install -g @fission-ai/openspec@2.4.1
+openspec --version
 ```
 
 Можно выбрать более новую версию, но сначала проверьте совместимость схемы (раздел 6).
 
-Spydell использует также навыки `new`, `continue`, `ff` и `verify` — в профиле по умолчанию `core`
+По прямой просьбе можно использовать штатные навыки `new`, `continue`, `ff` и `verify` — в профиле по умолчанию `core`
 их нет. Включите их в глобальном конфиге OpenSpec (пресета `expanded` нет):
 
 ```bash
@@ -158,35 +161,32 @@ openspec config set workflows '["propose","explore","new","continue","apply","up
 
 ### Навыки OpenSpec — в одном месте
 
-`openspec init` по умолчанию кладёт копии навыков OpenSpec в каталоги инструментов проекта
-(`.claude/`, `.agents/`). Держите их в одном месте и не смешивайте варианты:
-локальная копия перекрывает общую и молча расходится с ней.
+В OpenSpec 2.4.1 для Codex и Claude Code можно держать одну общую установку. Для нового проекта
+настройте профиль из раздела 3, затем выполните в корне проекта следующие команды.
 
-- **В каждом проекте** — штатный способ OpenSpec: `openspec init --tools <агенты>`,
-  после обновления CLI — `openspec update` в каждом проекте. Выбор tools смотрите в `openspec init --help`.
-- **Один раз на уровне пользователя** — удобно, когда проектов несколько. Проект создаётся без копий:
+```bash
+openspec config set skillsScope global
+openspec init --scope global --tools codex,claude
+```
 
-  ```bash
-  cd /path/to/project
-  openspec init --tools none
-  ```
+Общие навыки лежат в `~/.agents/skills/openspec` и `~/.agents/skills/openspec-*`.
+Claude Code на macOS использует ссылки из `~/.claude/skills/`. В проекте остаются его
+`openspec/config.yaml`, изменения и спецификации. Для нового корня при уже установленных
+навыках достаточно `openspec init --tools none`. Схемы Spydell устанавливаются отдельно.
 
-  Навыки генерируются во временном каталоге и копируются в каталоги пользователя;
-  повторите после обновления CLI:
+После обновления CLI проверьте план в проекте с глобальными навыками и обновите их один раз.
 
-  ```bash
-  tmp="$(mktemp -d)" && (cd "$tmp" && openspec init --tools claude,codex --force)
-  ```
-  ```bash
-  rm -rf ~/.claude/skills/openspec-* ~/.claude/commands/opsx ~/.agents/skills/openspec-*
-  mkdir -p ~/.claude/skills ~/.claude/commands ~/.agents/skills
-  cp -R "$tmp"/.claude/skills/openspec-* ~/.claude/skills/
-  cp -R "$tmp"/.claude/commands/opsx ~/.claude/commands/
-  cp -R "$tmp"/.agents/skills/openspec-* ~/.agents/skills/
-  ```
+```bash
+openspec update --dry-run --json
+openspec update
+```
 
-  Удаление прежних `openspec-*` нужно, чтобы не остался навык, исчезнувший из новой версии.
-  Варианты для Claude и Codex отличаются только подсказками вызова следующего шага.
+Обычный `init` в старом проекте может сохранить проектный режим. Перед переходом проверьте
+правки в сгенерированных каталогах и сохраните нужные материалы отдельно. При необходимости
+переключите проект явно через `openspec init --scope global --tools codex,claude`, затем
+проверьте изменения файлов. Ключ `--scope project` оставляет отдельную установку для проекта.
+Старые команды Claude заменены навыками, например `/openspec-apply-change` в Claude Code
+и `$openspec-apply-change` в Codex. См. [переход на OpenSpec 2](https://github.com/Fission-AI/OpenSpec/blob/main/docs-lab/help/upgrade-to-2.md).
 
 ### Схемы и config
 
@@ -301,6 +301,26 @@ Ponytail обновляется как плагин (`claude plugin update ponyt
 Установщик не запускает npm, git, OpenSpec или публикацию. Git commit не создаётся.
 После подключения закоммитьте проектные schema/config обычным процессом вашего репозитория.
 
+### Переход между версиями
+
+Для плагина проверяйте целую копию в отдельном профиле клиента. Закройте клиент, смените выбранную копию целиком и запустите снова. При откате верните прежний выбор. В обоих случаях проверьте фактически загруженные навыки, ведущего и вызовы MCP в каждом проекте.
+
+Для самостоятельных навыков сначала выполните [поиск и согласование обращений](docs/migration.md). Одного `--replace` недостаточно. Пример для отдельной проверенной копии с пятью исходными каталогами 0.8.0 и Python 3.12+
+
+```bash
+python3 install.py --skills-dir "$SKILLS" --backup-dir "$BACKUPS"   --replace --check-root "$PROJECT" --isolation-verified   --retire triz --retire systems --retire ai-agents --retire evaluator --retire unslop
+```
+
+Задайте абсолютные пути в переменных. Укажите только согласованные методики. Чужие изменения в удаляемом каталоге блокируют обновление. Для общей установки укажите все проверяемые корни через `--check-root`, всех потребителей через `--consumer` и после проверки полноты `--coverage-confirmed`. Флаг изоляции для общей установки не подходит.
+
+Сохраните выданный идентификатор копии. Закройте клиентов. Для восстановления укажите те же пути назначения и идентификатор
+
+```bash
+python3 install.py --skills-dir "$SKILLS" --backup-dir "$BACKUPS" --restore "$ID"
+```
+
+При конфликте сначала сверьте новые правки. После аварийного прерывания проверьте журнал и оставшиеся скрытые каталоги `.имя.ID.transition` перед перезапуском клиента. Сохраните изменённые файлы отдельно, исключите незавершённые копии из обнаружения навыков. Для замены обращений в проектах действует отдельный порядок отката из инструкции по миграции. Сверьте задачи и зависимости с состоянием непосредственно перед откатом.
+
 ## 6. Проверить изменения Spydell
 
 ```bash
@@ -311,3 +331,20 @@ claude plugin validate .
 Проверки установщика используют временные каталоги и не трогают настоящие глобальные skills.
 После обновления OpenSpec сравните `openspec/schemas/spydell` с новой upstream-схемой `spec-driven`
 пакета `@fission-ai/openspec`, прежде чем менять проектную схему.
+
+## Утилита чтения A1
+
+Для проверки версии из исходников нужны Python 3.12+ и uv. Из корня репозитория в отдельном окружении выполните
+
+```bash
+LAB=$(mktemp -d)
+export UV_TOOL_DIR="$LAB/tools" UV_TOOL_BIN_DIR="$LAB/bin"
+uv build --wheel --out-dir "$LAB/wheels"
+uv tool install --python 3.12 "$LAB"/wheels/spydell-*.whl
+export PATH="$UV_TOOL_BIN_DIR:$PATH"
+spydell doctor
+```
+
+Команды приведены для macOS и Linux. Сохраните каталог и точный путь к wheel. Для обновления и возврата версии используйте в том же окружении `uv tool install --force --reinstall-package spydell --python 3.12 "$WHEEL"` с нужным файлом. Если команды изначально не было, в созданном окружении выполните `uv tool uninstall spydell`. После смены перезапустите клиентов и сверьте путь и сборку. Для дашборда добавьте каталог команды в PATH. Для MCP используйте абсолютный путь к тому же файлу, аргументы `--root`, путь проекта и `mcp`. Установка пакета не переключает навыки и схемы. Для запросов состояния нужен штатный OpenSpec 2.4.1. [Примеры и ограничения](docs/reader.md).
+
+В изолированной установке доступны все семь действий через [ядро проверок](docs/reader.md). Сгенерированные навыки OpenSpec нужны только при выборе штатного навыка. Для [внешнего ревью](docs/review.md) требуется отдельная настройка оператора. Установка сама по себе полномочий, учётной базы и бюджета не создаёт.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spydell · Реализация"
+  short_description: "Допуск, выполнение и продолжение задач OpenSpec"
+  default_prompt: "Используй $spydell-implement, чтобы проверить допуск, выполнить порученную задачу через тест и подтвердить результат."

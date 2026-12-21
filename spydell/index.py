@@ -1,0 +1,463 @@
+"""Read-only, per-checkout context. Only parsed source material survives a request."""
+
+import os
+import re
+from collections import defaultdict, deque
+from pathlib import Path
+
+from . import links
+from .state import identifier
+
+RULES = {
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "CONTRIBUTING.md",
+    "openspec/config.yaml",
+    "openspec/config.yml",
+}
+ARCHIVE = {"archive", "archives", "архив", "history"}
+CONTRACTS = {".yaml", ".yml", ".json", ".proto"}
+CODE = {
+    ".py",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".go",
+    ".java",
+    ".cpp",
+    ".c",
+    ".h",
+    ".rs",
+    ".rb",
+    ".php",
+    ".swift",
+    ".kt",
+    ".cs",
+    ".vue",
+    ".sh",
+    ".sql",
+    ".css",
+    ".html",
+}
+DESIGN = re.compile(
+    r"(?:^|[/._-])(cjm|ux|ui|design|scenarios?|components?|tokens?|screens?|макеты|сценарии)(?:[/._-]|$)",
+    re.IGNORECASE,
+)
+PRIVATE = re.compile(
+    r"(?:^|[-_.])(secrets?|credentials?|passwords?|passwd|private|api[-_]?key|id_rsa|env)(?:$|[-_.])",
+    re.IGNORECASE,
+)
+CONDITION = re.compile(
+    r"\b(must|shall|never|нельзя|запрещ\w*|обязател\w*|не допуска\w*|ограничени\w*|совместим\w*)\b",
+    re.IGNORECASE,
+)
+
+
+def historical(path):
+    return not ARCHIVE.isdisjoint(Path(path.casefold()).parts)
+
+
+def kind(path):
+    if historical(path):
+        return "history"
+    if path in RULES or Path(path).name == "AGENTS.md":
+        return "rule"
+    if Path(path).suffix in CODE:
+        return (
+            "test"
+            if re.search(r"(^|[/._-])tests?[/._-]", path, re.IGNORECASE)
+            else "code"
+        )
+    if path.startswith("openspec/specs/"):
+        return "spec"
+    if path.startswith("openspec/changes/"):
+        return "change"
+    if Path(path).name == "map.md":
+        return "decision"
+    return "design" if DESIGN.search(path) else "doc"
+
+
+def allowed(name):
+    return (
+        (not name.startswith(".") or name in {".spydell", ".openspec.yaml"})
+        and not PRIVATE.search(name)
+        and name not in {"node_modules", "vendor", "__pycache__", "dist", "build"}
+    )
+
+
+def terms(text):
+    return {word for word in re.findall(r"\w+", text.casefold()) if len(word) > 2}
+
+
+class Index:
+    def __init__(self, root: Path):
+        self.root = root.resolve(strict=True)
+        if not self.root.is_dir():
+            raise ValueError("Нужен каталог проекта")
+        self._cache = {}
+
+    def rules(self):
+        return {
+            name: data[0] for name, data in self._cache.items() if kind(name) == "rule"
+        }
+
+    def search(
+        self,
+        question: str,
+        *,
+        change: str | None = None,
+        history: bool = False,
+        paths: list[str] | None = None,
+        full: bool = False,
+    ) -> dict:
+        if change is not None:
+            identifier(change)
+        if self.root.resolve(strict=True) != self.root:
+            raise ValueError("Изменился корень проекта")
+        query = _Query(self, change, history)
+        result = query.search(question, paths, full)
+        self._cache = query.documents
+        return result
+
+
+class _Query:
+    def __init__(self, index, change, history):
+        self.root = index.root
+        self.prefix = f"openspec/changes/{change}/" if change else ""
+        self.history = history
+        self.cache = index._cache
+        self.documents = {}
+        self.ids = defaultdict(list)
+        self.references = defaultdict(list)
+        self.issues = []
+        self.notes = set()
+        self.contracts = set()
+        self.hits = {}
+        self.queue = deque()
+
+    def files(self):
+        def error(exc):
+            self.issues.append(f"Не удалось просмотреть каталог {exc.filename}")
+
+        for folder, dirs, names in os.walk(self.root, onerror=error):
+            parent = Path(folder).relative_to(self.root)
+            if parent.parts and ".git" in dirs + names:
+                dirs.clear()
+                continue
+            dirs[:] = sorted(
+                d
+                for d in dirs
+                if allowed(d)
+                and (
+                    parent.parts
+                    or d in {"openspec", "docs", ".spydell", "skills"}
+                    or DESIGN.search(d)
+                )
+                and (parent != Path("openspec") or d in {"specs", "changes"})
+                and (self.history or d.casefold() not in ARCHIVE)
+            )
+            for name in sorted(names):
+                path = str(parent / name)
+                if not allowed(name):
+                    continue
+                if (
+                    path in RULES
+                    or (
+                        name.endswith(".md")
+                        and (
+                            path.startswith(
+                                (
+                                    "openspec/specs/",
+                                    "openspec/changes/",
+                                    "skills/spydell",
+                                )
+                            )
+                            or ".spydell" in parent.parts
+                            or DESIGN.search(path)
+                            or name in {"AGENTS.md", "map.md"}
+                        )
+                    )
+                    or self.prefix
+                    and path == self.prefix + ".openspec.yaml"
+                ):
+                    yield path
+
+    def safe(self, path):
+        if Path(path).is_absolute() or "\x00" in path:
+            return False
+        current = self.root
+        for name in Path(path).parts:
+            if not allowed(name):
+                return False
+            current = current / name
+            if current.is_symlink() or current.is_dir() and (current / ".git").exists():
+                return False
+        return current.is_file() and current.stat().st_nlink == 1
+
+    def read(self, path, anchor="", source=""):
+        path = str(Path(path))
+
+        if (
+            self.prefix
+            and path.startswith("openspec/changes/")
+            and not historical(path)
+            and not path.startswith(self.prefix)
+        ):
+            if source:
+                self.issues.append(f"{source} — другое изменение {path}")
+            return []
+        ext = Path(path).suffix.lower()
+        try:
+            if path not in self.documents:
+                if not self.safe(path):
+                    raise ValueError
+                if (
+                    ext in CONTRACTS
+                    and path not in RULES
+                    and not path.endswith("/.openspec.yaml")
+                ):
+                    self.contracts.add(path)
+                    return []
+                if ext not in CODE | {".md", ".txt", ".yaml", ".yml"}:
+                    raise ValueError
+                text = (self.root / path).read_text(encoding="utf-8")
+                if path in self.cache and self.cache[path][0] == text:
+                    parts = self.cache[path][1]
+                elif ext in CODE:
+                    parts = [links.Fragment(path, 1, text)]
+                else:
+                    parts = list(links.parse(path, text))
+                self.documents[path] = text, parts
+            text, parts = self.documents[path]
+            result = links.address(path, text, parts, anchor)
+            if not result:
+                self.issues.append(
+                    f"{source} — пустой или неоднозначный адрес {path}#{anchor}"
+                )
+            return result
+        except (OSError, ValueError):
+            self.issues.append(
+                f"{source} — источник недоступен или вне области чтения {path}"
+            )
+            return []
+
+    def add(self, part, basis, required=True):
+        key = (part.path, part.line)
+        if key in self.hits:
+            if required and not self.hits[key]["required"]:
+                self.hits[key].update(required=True, basis=basis)
+            return
+        category = kind(part.path)
+        self.hits[key] = {
+            "path": part.path,
+            "line": part.line,
+            "text": part.text,
+            "kind": category,
+            "basis": basis,
+            "required": required
+            or category == "rule"
+            or bool(CONDITION.search(part.text)),
+        }
+        if category in {"code", "test"}:
+            self.notes.add(
+                "Проверены только указанные фрагменты рабочей копии. Полнота охвата и результат запуска тестов не установлены."
+            )
+        elif category != "history":
+            self.queue.append(part)
+
+    def follow(self, part):
+        origin = f"{part.path}:{part.line}"
+        for label, target in links.links(part.text):
+            if re.match(r"^\w+:", target):
+                if "figma." in target or re.search("экран|макет", label, re.IGNORECASE):
+                    self.layout(origin, target)
+                continue
+            file, _, anchor = target.partition("#")
+            path = links.target(part.path, file)
+            if Path(path).suffix in {".pen", ".fig", ".sketch", ".png", ".jpg"}:
+                self.layout(origin, target)
+                if not self.safe(path):
+                    self.issues.append(f"{origin} — макет недоступен {path}")
+                continue
+            found = self.read(path, anchor, origin)
+            # A link to a numbered object names that object within the document.
+            ids = links.decisions(label) or links.NUMBER.findall(label)
+            if ids:
+                selected = [f for f in found if set(ids).intersection(f.ids)]
+                if selected:
+                    found = selected
+            for related in found:
+                self.add(related, f"Ссылка из {origin}")
+        if part.path.endswith("/tasks.md") and part.ids:
+            # Follow explicit addresses only. The CLI graph owns readiness and
+            # validates malformed, cyclic and legacy sequential lists separately.
+            dependencies = re.search(
+                r"Зависит\s+от\s+(\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)(?=\.(?:\s|$)|$)",
+                part.text,
+                re.IGNORECASE,
+            )
+            if dependencies:
+                for number in re.split(r"\s*,\s*", dependencies[1]):
+                    self.resolve(
+                        number,
+                        origin,
+                        [p for p in self.ids[number] if p.path == part.path],
+                    )
+
+    def layout(self, origin, target):
+        self.notes.add("Известна ссылка на макет. Внешний вид не проверен.")
+        if not re.search(r"(#|node-id=)\S+", target):
+            self.issues.append(f"{origin} — нет идентификатора экрана {target}")
+
+    def resolve(self, code, origin, targets):
+        if len(targets) != 1:
+            self.issues.append(f"{origin} — не найден однозначный адрес {code}")
+        for target in targets:
+            self.add(
+                target,
+                f"Код {code} из {origin}"
+                if len(targets) == 1
+                else f"Возможный адрес {code}",
+                len(targets) == 1,
+            )
+
+    def package(self):
+        base = self.root / self.prefix
+        if not base.is_dir() or base.resolve() != base:
+            self.issues.append("Нет доступного каталога пакета")
+            return
+
+        def error(exc):
+            self.issues.append(f"Не удалось прочитать пакет: {exc.filename}")
+
+        for folder, dirs, files in base.walk(on_error=error):
+            for name in sorted(dirs.copy()):
+                sub = folder / name
+                if not allowed(name) or (sub / ".git").exists():
+                    dirs.remove(name)
+                    self.issues.append(f"Пропущен каталог {sub.relative_to(base)}")
+            dirs.sort()
+            for name in sorted(files):
+                f = folder / name
+                path = str(f.relative_to(self.root))
+                try:
+                    if not self.safe(
+                        path
+                    ) or f.suffix.lower() not in CODE | CONTRACTS | {
+                        ".md",
+                        ".txt",
+                        ".toml",
+                        ".csv",
+                        ".rst",
+                    }:
+                        self.issues.append(f"Пропущен файл {path}")
+                        continue
+                    text = f.read_text(encoding="utf-8")
+                    self.add(links.Fragment(path, 1, text), "Полный пакет")
+                except (ValueError, OSError):
+                    self.issues.append(f"Не удалось прочитать {path}")
+        self.queue.clear()
+
+    def search(self, question, paths, full):
+        fragments = []
+        for path in self.files():
+            fragments.extend(self.read(path))
+        if self.prefix and not any(p.startswith(self.prefix) for p in self.documents):
+            self.issues.append(f"Не найден пакет {self.prefix}")
+        # A proposal identifies its initiative. A design may also cite unrelated
+        # maps as historical examples and cannot narrow the scope by itself.
+        if self.prefix:
+            maps = {
+                links.target(part.path, target.partition("#")[0])
+                for part in fragments
+                if part.path == self.prefix + "proposal.md"
+                for _, target in links.links(part.text)
+                if target.partition("#")[0].endswith("map.md")
+            }
+            if maps:
+                fragments = [
+                    f for f in fragments if kind(f.path) != "decision" or f.path in maps
+                ]
+        for part in fragments:
+            for code in part.ids:
+                self.ids[code].append(part)
+            if part.heading.lower().startswith("requirement:"):
+                for code in set(links.decisions(part.text)):
+                    self.references[code].append(part)
+        if full and self.prefix:
+            self.package()
+        else:
+            if paths:
+                fragments = []
+                for address in paths:
+                    path, _, anchor = address.partition("#")
+                    fragments.extend(self.read(path, anchor, "Запрос"))
+            self.select(question, fragments, paths)
+        while self.queue:
+            self.follow(self.queue.popleft())
+        if not self.hits and not self.contracts:
+            self.issues.append(
+                "Нет совпадений в выбранных источниках. Полнота не подтверждена."
+            )
+        return {
+            "hits": list(self.hits.values()),
+            "issues": list(dict.fromkeys(self.issues)),
+            "contracts": sorted(self.contracts),
+            "notes": sorted(self.notes),
+        }
+
+    def select(self, question, fragments, paths):
+        codes = links.decisions(question) or [
+            code
+            for code in links.NUMBER.findall(question.upper())
+            if code in self.ids
+            or (
+                code == question.strip().upper()
+                and (code[0].isdigit() or re.fullmatch(r"[A-Z]\d+", code))
+            )
+        ]
+        if question.strip() in self.ids:
+            codes = [question.strip()]
+        if codes:
+            for code in codes:
+                matches = [f for f in fragments if code in f.ids]
+                self.resolve(code, "Запрос", matches)
+                if len(matches) == 1:
+                    part = matches[0]
+                    if kind(part.path) == "decision":
+                        for key in part.ids:
+                            if len(self.ids[key]) == 1:
+                                for target in self.references[key]:
+                                    self.add(
+                                        target,
+                                        f"Основание {key} из {part.path}:{part.line}",
+                                    )
+                    elif part.heading:
+                        for key in dict.fromkeys(links.decisions(part.text)):
+                            self.resolve(key, part.path, self.ids[key])
+            return
+        words = terms(question)
+        scored = []
+        for part in fragments:
+            if paths and (not question or kind(part.path) in {"code", "test"}):
+                basis = "Адрес из запроса"
+                if question and kind(part.path) == "test":
+                    basis = (
+                        "Возможная связь по совпадению имени или текста. Покрытие не подтверждено."
+                        if question.casefold()
+                        in (part.path + " " + part.text).casefold()
+                        else "Указанный тест. Связь со сценарием не подтверждена."
+                    )
+                self.add(part, basis, False)
+                continue
+            score = len(words & terms(part.text))
+            if question and question.casefold() in part.text.casefold():
+                score += len(words) + 1
+            if score:
+                scored.append((score, part))
+        threshold = min(len(words), max((score for score, _ in scored), default=0))
+        for score, part in sorted(scored, key=lambda item: -item[0]):
+            if score >= threshold:
+                self.add(part, "Совпадение текста. Связь требует проверки.", False)

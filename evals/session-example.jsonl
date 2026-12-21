@@ -1,0 +1,4 @@
+{"id":"a","agent":"lead","input":1000,"output":80,"cached":0}
+{"id":"b","agent":"lead","input":1300,"output":120,"cached":900}
+{"id":"c","agent":"review","input":600,"output":50,"cached":0}
+{"id":"d","agent":"lead","input":1500,"output":90,"cached":1100}

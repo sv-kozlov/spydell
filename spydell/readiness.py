@@ -1,0 +1,281 @@
+"""Structural prerequisites only. An answer never grants execution rights."""
+
+import hashlib
+import re
+from pathlib import Path
+
+from .graph import analyze
+from .state import Snapshot
+from .trace import inspect
+
+
+def revision(directory: Path) -> str:
+    """Bind the plan to file contents, not timestamps, unchecked progress or a Git ref."""
+    digest = hashlib.sha256()
+    for path in sorted(directory.rglob("*")):
+        name = path.relative_to(directory).as_posix()
+        if not path.is_file() or name in {
+            "acceptance/spec-review.md",
+            "acceptance/qa-report.md",
+            "acceptance/results.json",
+            "acceptance.md",
+        }:
+            continue
+        data = path.read_bytes()
+        if name == "tasks.md":
+            data = re.sub(rb"(?m)^(\s*-\s+)\[\s*[xX]\s*\]", rb"\1[ ]", data)
+        digest.update(name.encode() + b"\0" + data + b"\0")
+    return digest.hexdigest()
+
+
+def read(path):
+    if not path.is_file():
+        return ""
+    return re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+
+
+def declared_gaps(directory):
+    """One existing delta can satisfy the CLI glob even when others are absent."""
+    proposal = read(directory / "proposal.md")
+    names = set(re.findall(r"\]\(specs/([\w./-]+)/spec\.md(?:#[^)]*)?\)", proposal))
+    section = False
+    for line in proposal.splitlines():
+        if line.startswith("#"):
+            section = bool(
+                re.match(r"^### (?:New|Modified) Capabilities", line, re.IGNORECASE)
+            )
+        elif section and (item := re.match(r"^\s*[-*] `([\w./-]+)`", line)):
+            names.add(item[1])
+    return [
+        f"specs/{name}/spec.md"
+        for name in sorted(names)
+        if ".." in name.split("/")
+        or name.startswith("/")
+        or not read(directory / "specs" / name / "spec.md").strip()
+    ]
+
+
+def missing_deltas(state):
+    if state.schema != "spydell" or any(
+        item["id"] == "specs" and item["status"] == "skipped"
+        for item in state.status["artifacts"]
+    ):
+        return []
+    return declared_gaps(state.directory)
+
+
+def qa_issues(text):
+    if re.search(
+        r"(?im)^\s*(?:user |пользовательск\w* )?QA (?:неприменим\w*|not applicable|does not apply)\s*[:.—-]\s*\w.{5,}",
+        text,
+    ):
+        return []
+    expected = [
+        ("предусловие", "preconditions"),
+        ("действия", "actions"),
+        ("ожидаемый результат", "expected result"),
+        ("наблюдение", "observed by"),
+        ("сценарий", "scenario"),
+    ]
+    header = None
+    count = 0
+    for i, line in enumerate(text.splitlines(), 1):
+        if not line.strip().startswith("|"):
+            header = None
+            continue
+        cells = [
+            c.strip().lower() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))
+        ]
+        if header is None:
+            if all(any(name in cells for name in pair) for pair in expected):
+                header = [
+                    next(cells.index(k) for k in pair if k in cells)
+                    for pair in expected
+                ]
+            continue
+        if all(not cell.strip("-: ") for cell in cells):
+            continue
+        if any(
+            j >= len(cells) or cells[j] in {"", "—", "-", "todo", "tbd", "?"}
+            for j in header
+        ):
+            return [f"acceptance/qa-plan.md:{i} — неполный критерий"]
+        count += 1
+    return (
+        []
+        if count
+        else [
+            "acceptance/qa-plan.md — нужны условия, сценарий, действия, результат и наблюдение либо причина неприменимости QA"
+        ]
+    )
+
+
+def open_questions(directory):
+    for filename in ("design.md", "proposal.md"):
+        opened = False
+        for line_no, line in enumerate(read(directory / filename).splitlines(), 1):
+            if line.startswith("#"):
+                opened = bool(
+                    re.match(
+                        r"^#+\s+(Open Questions|Открытые вопросы|Нерешённые вопросы)\b",
+                        line,
+                        re.IGNORECASE,
+                    )
+                )
+            elif (
+                opened
+                and line.strip()
+                and not re.search(
+                    r"^\s*(?:[-*] )?(?:\[[xX]\]|(?:нет|none|n/a)[.!]?$)",
+                    line,
+                    re.IGNORECASE,
+                )
+            ):
+                scope = re.match(r"^\s*(?:[-*] )?(?:\[ \] )?(\d+\.\d+)\b", line)
+                yield (
+                    scope[1] if scope else None,
+                    f"{filename}:{line_no} — {line.strip()}",
+                )
+
+
+def _review_fields(review, label):
+    # Keep empty values so an unfinished correction supersedes the earlier field.
+    pattern = rf"(?im)^[ \t]*{re.escape(label)}[ \t]*:(.*)$"
+    return [value.strip() for value in re.findall(pattern, review)]
+
+
+def _review_issue(directory, review, version):
+    # A revision belongs only to the decision that introduced its record.
+    record = re.split(
+        r"(?im)(?=^[ \t]*(?:Независимое ревью|Объём ревью)[ \t]*:)", review
+    )[-1]
+    verdicts = _review_fields(review, "Независимое ревью")
+    approved = not verdicts or verdicts[-1].lower() in ("готово", "pass")
+    if not approved or not (
+        _review_fields(record, "Независимое ревью")
+        or _single_spec_scope(directory, record)
+    ):
+        return "acceptance/spec-review.md — требуется независимое заключение"
+    if _review_fields(record, "Проверенная редакция") != [version]:
+        return "acceptance/spec-review.md — подтвердить редакцию плана"
+    return None
+
+
+def _single_spec_scope(directory, review):
+    """Check a scoped assessment, never infer low risk from the file count."""
+    scopes = _review_fields(review, "Объём ревью")
+    reasons = _review_fields(review, "Обоснование")
+    specs = list((directory / "specs").rglob("spec.md"))
+    return (
+        scopes == ["одиночная спека без риска, запроса и требований проекта"]
+        and len(reasons) == 1
+        and any(c.isalpha() for c in reasons[0])
+        and reasons[0].lower() not in {"todo", "tbd", "n/a", "нет", "неизвестно"}
+        and len(specs) == 1
+        and specs[0].is_file()
+        and specs[0].resolve() == directory.resolve() / specs[0].relative_to(directory)
+    )
+
+
+def assess(state: Snapshot, *, task=None, proposed=None):
+    cli = state.apply
+    directory = state.directory
+    issues = []
+    tracking = cli["taskTrackingConfigured"]
+    missing = cli.get("unavailableTrackingFiles")
+    if missing:
+        issues.append(f"Неполный список задач: {missing}")
+    if cli["state"] == "blocked":
+        issues.append(
+            f"OpenSpec блокирует выполнение: {cli.get('missingArtifacts', [])}"
+        )
+    if not state.valid:
+        issues.append("Не прошла строгая проверка OpenSpec")
+    missing_specs = missing_deltas(state)
+    issues.extend(f"Нет спецификации {f}" for f in missing_specs)
+    tasks = cli.get("tasks", []) if tracking and not missing else []
+    graph = (
+        analyze(tasks, proposed)
+        if tasks
+        else {
+            "mode": "unknown" if tracking else "not_applicable",
+            "ready": [],
+            "blocked": {},
+            "dependencies": {},
+            "done": [],
+            "issues": [],
+        }
+    )
+    if not tasks and (tracking or proposed or task):
+        issues.append("Нет проверяемого списка задач")
+    issues.extend(graph["issues"])
+    if graph["issues"]:
+        graph["ready"] = []
+    version = revision(directory)
+    review = read(directory / "acceptance/spec-review.md")
+    if state.schema == "spydell":
+        issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
+        if not any(
+            x["id"] == "specs" and x["status"] == "skipped"
+            for x in state.status["artifacts"]
+        ):
+            issues.extend(inspect(directory))
+        issue = _review_issue(directory, review, version)
+        if issue:
+            issues.append(issue)
+    locations = {}
+    for row in tasks:
+        num = row["description"].split()[0] if row["description"].split() else ""
+        locations[num] = (
+            f"{Path(row['sourcePath']).relative_to(directory)}:{row['line']}"
+        )
+    blockers = {}
+    for num, question in open_questions(directory):
+        if num in locations:
+            blockers.setdefault(num, []).append(question)
+        else:
+            issues.append(question)
+    if task and task not in locations:
+        issues.append(f"Неизвестная задача {task}")
+    # A checkbox alone is insufficient evidence of an independently reviewed prerequisite.
+    for num in graph["ready"]:
+        for dep in graph["dependencies"].get(num, []):
+            if not re.search(
+                rf"(?m)^Проверено {re.escape(dep)}: {version} .+\S$", review
+            ):
+                blockers.setdefault(num, []).append(
+                    f"{dep} — сверить свидетельство и актуальность общей основы"
+                )
+    if not graph["issues"]:
+        from graphlib import TopologicalSorter
+
+        for num in TopologicalSorter(graph["dependencies"]).static_order():
+            for parent in graph["dependencies"][num]:
+                for reason in blockers.get(parent, []):
+                    if reason not in blockers.setdefault(num, []):
+                        blockers[num].append(reason)
+    ready = [num for num in graph["ready"] if not task or num == task]
+    relevant = {task} if task else set(locations)
+    if task:
+        relevant.update(graph["dependencies"].get(task, []))
+    return {
+        "change": directory.name,
+        "missing_specs": missing_specs,
+        "schema": state.schema,
+        "cli": cli["state"],
+        "progress": cli.get("progress"),
+        "mode": graph["mode"],
+        "ready": ready,
+        "blocked": {k: v for k, v in graph["blocked"].items() if k in relevant},
+        "issues": issues,
+        "blockers": {k: v for k, v in blockers.items() if k in relevant},
+        "sources": {k: v for k, v in locations.items() if k in relevant},
+        "revision": version,
+        "candidates": [] if issues else [n for n in ready if n not in blockers],
+        "authorized": False,
+        "next": (
+            "authorized=false означает, что CLI не выдаёт полномочий. "
+            "Явное поручение текущей сессии действует в своих границах. "
+            "Сверить ограничения, решения, независимость и актуальность свидетельств."
+        ),
+    }

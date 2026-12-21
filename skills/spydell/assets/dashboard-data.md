@@ -48,3 +48,4 @@
 | `acceptance` | `ok`, `issues` или `none` |
 | `qa` | `{passed, failed, blocked}` или `null` |
 | `change` | `{name, found, archived, path, acceptanceIssues}` или `null` |
+| `readiness` | Предварительная проверка. Поле `state` принимает `unchecked`, `blocked` или `preliminary`. При доступной утилите видны препятствия и кандидаты по [правилам допуска](../../../docs/reader.md). |

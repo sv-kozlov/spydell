@@ -311,7 +311,11 @@ footer { color: var(--muted); font-size: 10.5px; margin-top: 16px; }
       ch ? el("section", {}, el("b", {}, "OpenSpec change"), rows([["Имя", ch.name], ["Найден", ch.found ? (ch.archived ? "в архиве" : "да") : "нет"],
         ["Каталог", ch.path], ["Задачи", t ? `${t.complete} из ${t.total} (${t.pct}%)` : ""]]),
         ch.found ? rows(GATES.filter(([k]) => s.gates[k]).map(([k, , name]) => [name, s.gates[k]])) : null) : null,
-      ch && s.acceptance !== "none" ? el("section", {}, el("b", {}, "Приёмка"), rows([["Проверка", s.acceptance === "ok" ? "чисто" : "есть замечания"]]),
+      s.readiness ? el("section", {}, el("b", {}, "Допуск · только предварительная проверка"),
+        rows([["Состояние", ({unchecked:"Не проверено", blocked:"Есть препятствия", preliminary:"Требуется оценка агента"})[s.readiness.state]],
+              ["Кандидаты", (s.readiness.candidates || []).join(", ")]]),
+        el("pre", {}, [...(s.readiness.issues || []), ...Object.entries(s.readiness.blockers || {}).map(([n, reasons]) => n+" · "+reasons.join(", "))].join("\n"))) : null,
+      ch && s.acceptance !== "none" ? el("section", {}, el("b", {}, "Приёмка"), rows([["Проверка", s.acceptance === "ok" ? "структура проверена" : "есть замечания"]]),
         ch.acceptanceIssues.length ? el("pre", {}, ch.acceptanceIssues.join("\n")) : null) : null,
       s.qa ? el("section", {}, el("b", {}, "QA"), rows([["Пройдено", s.qa.passed], ["Не пройдено", s.qa.failed], ["Заблокировано", s.qa.blocked]])) : null,
       s.summary ? el("section", {}, el("b", {}, "Из roadmap"), el("pre", {}, s.summary)) : null);

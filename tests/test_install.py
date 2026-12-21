@@ -146,6 +146,15 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((self.project / "openspec/schemas").exists())
         self.assertEqual(config.read_text(), "rules: invalid\n")
 
+    def test_legacy_entry_stops_mixed_install_before_backup(self):
+        for name in ("ai-agents", "evaluator", "systems", "triz", "unslop"):
+            old = self.skills / f"spydell-{name}"
+            old.mkdir(parents=True)
+            self.assertIn(str(old), self.invoke("--replace", success=False).stderr)
+            self.assertFalse(self.backups.exists())
+            self.assertEqual(list(self.skills.iterdir()), [old])
+            old.rmdir()
+
     def test_failure_restores_existing_files(self):
         spec = importlib.util.spec_from_file_location("spydell_test_installer", ROOT / "install.py")
         installer = importlib.util.module_from_spec(spec)
@@ -156,7 +165,7 @@ class InstallTests(unittest.TestCase):
         original_copytree = installer.shutil.copytree
 
         def fail_one_copy(source, destination, *args, **kwargs):
-            if Path(source) == ROOT / "skills/spydell-ai-agents":
+            if Path(source) == ROOT / "skills/spydell-architecture":
                 raise OSError("Simulated write failure")
             return original_copytree(source, destination, *args, **kwargs)
 
@@ -165,7 +174,7 @@ class InstallTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 installer.main()
         self.assertEqual((target / "SKILL.md").read_text(), "custom content")
-        self.assertFalse((self.skills / "spydell-ai-agents").exists())
+        self.assertFalse((self.skills / "spydell-architecture").exists())
 
 
 

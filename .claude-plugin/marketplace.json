@@ -5,14 +5,14 @@
     "url": "https://github.com/sv-kozlov"
   },
   "metadata": {
-    "description": "Spydell: от идеи к концепции, требованиям, roadmap и срезам OpenSpec.",
+    "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
     "version": "0.8.0"
   },
   "plugins": [
     {
       "name": "spydell",
       "source": "./",
-      "description": "Навыки Spydell: прояснение замысла, опрос, roadmap, spec-review, дизайн и ревью интерфейсов, Pencil, QA, чистка текстов, ретро, критик, оценщик, архитектура ПО и C4, системный анализ, ИИ-агенты и ТРИЗ.",
+      "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
       "version": "0.8.0",
       "category": "productivity",
       "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd"]

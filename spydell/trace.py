@@ -1,0 +1,356 @@
+"""Structural coverage of a change, independent of evidence and approval."""
+
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import NamedTuple
+
+
+class _Scenario(NamedTuple):
+    path: str
+    requirement: str
+    title: str
+    line: int
+
+    @property
+    def location(self):
+        return f"{self.path}:{self.line}"
+
+    def matches_path(self, path):
+        relative = self.path.removeprefix("specs/")
+        return path in (self.path, relative, relative.removesuffix("/spec.md"))
+
+
+def _lines(path):
+    """Keep source line numbers while ignoring fenced examples and comments."""
+    fence = None
+    comment = False
+    for line, text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        text = text.strip()
+        if fence:
+            if text.startswith(fence) and not text.strip(fence[0]):
+                fence = None
+            continue
+        if comment or text.startswith("<!--"):
+            comment = "-->" not in text
+        elif match := re.match(r"```+|~~~+", text):
+            fence = match[0]
+        else:
+            yield line, text
+
+
+def _scenarios(directory, issues):
+    # Keep every position until a row resolves uniquely, including within a file.
+    by_title = defaultdict(list)
+    for spec in sorted((directory / "specs").rglob("*.md")):
+        path = spec.relative_to(directory).as_posix()
+        removed = False
+        requirement = None
+        empty = None
+        for line, text in _lines(spec):
+            if text.startswith(("## ", "### Requirement:")):
+                if empty:
+                    issues.append(empty)
+                empty = requirement = None
+            if text.startswith("## "):
+                removed = "REMOVED" in text.upper()
+            elif not removed and text.startswith("### Requirement:"):
+                requirement = text.split(":", 1)[1].strip()
+                empty = f"{path}:{line}: нет сценария для «{requirement}»"
+            elif not removed and text.startswith("#### Scenario:"):
+                title = text.split(":", 1)[1].strip()
+                if not title or not requirement:
+                    issues.append(f"{path}:{line}: нет требования или имени сценария")
+                    continue
+                empty = None
+                by_title[title].append(_Scenario(path, requirement, title, line))
+        if empty:
+            issues.append(empty)
+    return by_title
+
+
+# Same table conventions as skills/spydell/scripts/check.py, with row locations.
+def _rows(path, issues, *, keys=("scenario", "сценарий")):
+    header = []
+    lines = list(_lines(path))
+    for index, (line, text) in enumerate(lines):
+        if not text.startswith("|"):
+            continue
+        cells = [
+            cell.strip().replace("\\|", "|")
+            for cell in re.split(r"(?<!\\)\|", text.strip("|"))
+        ]
+        if index + 1 < len(lines) and re.fullmatch(r"\|[ :|\-]+", lines[index + 1][1]):
+            header = [cell.lower() for cell in cells]
+            continue
+        if not set(keys).intersection(header) or all(
+            set(c) <= set("-: ") for c in cells
+        ):
+            continue
+        location = f"{path.name}:{line}"
+        if len(header) != len(cells) or len(set(header)) != len(header):
+            issues.append(f"{location}: проверьте число ячеек и заголовки таблицы")
+            continue
+        yield location, dict(zip(header, cells))
+
+
+def _resolve(row, by_title, location, issues, *, qa_targets=None):
+    title = row.get("сценарий", row.get("scenario", ""))
+    requirement = row.get("требование", row.get("requirement", ""))
+    path = next(
+        (
+            row[key]
+            for key in (
+                "возможность",
+                "путь возможности",
+                "путь",
+                "capability",
+                "capability path",
+                "path",
+            )
+            if key in row
+        ),
+        "",
+    )
+    path = path.strip("`")
+    if link := re.fullmatch(r"\[[^]]*\]\(([^)#]+)(?:#[^)]*)?\)", path):
+        path = link[1]
+    if path.startswith("../specs/"):
+        path = path.removeprefix("../")
+    matches = [
+        item
+        for item in by_title.get(title, ())
+        if (
+            item.requirement == requirement
+            or (qa_targets is not None and not requirement)
+        )
+        and (not path or item.matches_path(path))
+        and (not qa_targets or item in qa_targets)
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    target = f"{path} «{requirement}» / «{title}»"
+    if matches:
+        positions = ", ".join(item.location for item in matches)
+        issues.append(f"{location}: неоднозначная ссылка {target}: {positions}")
+    else:
+        issues.append(f"{location}: не найден сценарий {target}")
+    return None
+
+
+def inspect(directory: Path, *, collect=None) -> list[str]:
+    """Check matrix rows in both directions and resolve QA references by case."""
+    issues = []
+    by_title = _scenarios(directory, issues)
+    matrix = directory / "acceptance/spec-matrix.md"
+    if collect is not None:
+        for group in by_title.values():
+            for item in group:
+                collect[item] = []
+    if not matrix.is_file():
+        return [*issues, "Нет acceptance/spec-matrix.md"]
+    if not by_title:
+        issues.append("Нет сценариев в specs для сверки spec-matrix.md")
+
+    covered = set()
+    links = defaultdict(dict)
+    for location, row in _rows(matrix, issues):
+        item = _resolve(row, by_title, location, issues)
+        if item and collect is not None:
+            collect[item].append((location, row))
+        test = test_name(row)
+        if test.strip(" —-").lower() in {"", "todo", "tbd", "?"}:
+            issues.append(f"{location}: нет проверки для сценария")
+        elif item:
+            covered.add(item)
+            for case in re.findall(r"\bQ(?:A-)?[0-9]+\b", test):
+                links[case][item] = location
+    for scenarios in by_title.values():
+        for item in scenarios:
+            if item not in covered:
+                issues.append(
+                    f"{item.location}: нет строки spec-matrix.md для «{item.requirement}» / «{item.title}»"
+                )
+
+    plan = directory / "acceptance/qa-plan.md"
+    cases = set()
+    if plan.is_file():
+        for location, row in _rows(plan, issues):
+            case = row.get("id", "")
+            if not case or case in cases:
+                issues.append(f"{location}: пустой или повторный ID проверки «{case}»")
+                continue
+            cases.add(case)
+            _resolve(
+                row,
+                by_title,
+                f"{location} ({case})",
+                issues,
+                qa_targets=links.get(case, {}),
+            )
+    for case, targets in links.items():
+        if case not in cases:
+            issues.append(
+                f"{', '.join(targets.values())}: нет соответствующего сценария {case} в qa-plan.md"
+            )
+    return issues
+
+
+RESULTS = "acceptance/results.json"
+QA = "acceptance/qa-report.md"
+TECHNICAL = "acceptance.md"
+CASE = re.compile(r"\bQ(?:A-)?[0-9]+\b")
+
+
+def test_name(row):
+    return " ".join(
+        row[k] for k in ("тест", "test", "qa", "тест или qa", "test or qa") if k in row
+    ).strip(" —-")
+
+
+def check_ids(test):
+    ids, notes = {}, []
+    for part in test.split(";"):
+        part = part.strip()
+        cases = CASE.findall(part)
+        if cases:
+            ids.update(dict.fromkeys(cases, QA))
+            if not re.fullmatch(
+                r"(?:Q(?:A-)?[0-9]+)(?:(?:\s*[,/]\s*|\s+(?:и|and)\s+)Q(?:A-)?[0-9]+)*",
+                part,
+            ):
+                notes.append(part)
+        else:
+            ids[part] = TECHNICAL
+    return ids, notes
+
+
+def _unique(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("Повтор ключа")
+    return data
+
+
+def _structured(path):
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+    if not isinstance(data, dict) or set(data) != {"revision", "build", "checks"}:
+        raise ValueError("Нужны revision, build и checks")
+    if not isinstance(data["checks"], list) or not all(
+        isinstance(data[k], str) and data[k].strip() for k in ("revision", "build")
+    ):
+        raise ValueError("Неверный формат источника")
+    rows = []
+    for i, row in enumerate(data["checks"]):
+        if (
+            not isinstance(row, dict)
+            or set(row) != {"id", "status", "proof"}
+            or not all(isinstance(value, str) for value in row.values())
+        ):
+            raise ValueError(f"Проверьте checks/{i}")
+        rows.append((f"{RESULTS}#/checks/{i}", row["id"], row["status"], row["proof"]))
+    return data["revision"], data["build"], rows
+
+
+def _legacy(path, name, issues):
+    lines = list(_lines(path))
+
+    def field(pattern):
+        values = [
+            m[1].strip()
+            for _, line in lines
+            if (m := re.fullmatch(pattern, line, re.IGNORECASE))
+        ]
+        return values[0] if len(values) == 1 else ""
+
+    rows = []
+    for pos, row in _rows(path, issues, keys=("статус", "status")):
+        case = row.get("id", row.get("кейс", ""))
+        if case:
+            rows.append(
+                (
+                    name + ":" + pos.rsplit(":", 1)[1],
+                    case,
+                    row.get("статус", row.get("status", "")),
+                    row.get("доказательство", row.get("evidence", "")),
+                )
+            )
+    return (
+        field(r"(?:Редакция плана|Plan revision):\s*(\S+)"),
+        field(r"(?:Сборка|Build):\s*(.+)"),
+        rows,
+    )
+
+
+def results(directory, version, required, build=None):
+    """Match the entire matrix before selecting rows for display."""
+    issues, sources, records = [], {}, {}
+    if not required:
+        issues.append("Нет проверок в матрице")
+    structured = (directory / RESULTS).is_file()
+    if structured and any((directory / name).exists() for name in (TECHNICAL, QA)):
+        issues.append("Смешаны results.json и отчёты Markdown. Выберите один источник.")
+    for name in [RESULTS] if structured else sorted(set(required.values())):
+        path = directory / name
+        if not path.is_file():
+            issues.append(f"Нет {name}. Подтверждение результатов отсутствует.")
+            continue
+        try:
+            rev, actual, rows = (
+                _structured(path) if structured else _legacy(path, name, issues)
+            )
+        except (ValueError, RecursionError):
+            issues.append(f"{name} — неверный формат или повтор ключа")
+            continue
+        sources[name] = {"revision": rev, "build": actual}
+        if rev != version:
+            issues.append(f"{name} — не подтверждена текущая редакция плана")
+        if (
+            not actual
+            or not re.match(r"\w", actual)
+            or (build is not None and actual != build)
+        ):
+            issues.append(f"{name} — отсутствует или не совпадает сборка")
+        for pos, case, status, proof in rows:
+            case = case.strip()
+            if not case or case in records:
+                issues.append(f"{pos} — пустой или повторный ID {case}")
+                continue
+            if not structured and case in required and name != required[case]:
+                issues.append(f"{pos} — неверный источник {case}")
+                continue
+            records[case] = {
+                "status": status.strip(),
+                "proof": proof.strip(),
+                "source": pos,
+            }
+    if len({s["build"] for s in sources.values()}) > 1:
+        issues.append("Отчёты относятся к разным сборкам")
+    for case in required:
+        row = records.get(case)
+        if row is None:
+            issues.append(
+                f"Нет результата {case} в {RESULTS if structured else required[case]}"
+            )
+        elif row["status"].lower() not in ("пройден", "passed", "pass") or not row[
+            "proof"
+        ].strip(" —-"):
+            issues.append(
+                f"{row['source']}: {case} — {row['status']}, проверить доказательство"
+            )
+    return sources, records, issues
+
+
+def evidence(directory: Path, version: str, build=None) -> list[str]:
+    """Cross-check a reported run independently of the planning matrix."""
+    matrix = directory / "acceptance/spec-matrix.md"
+    if not matrix.is_file():
+        return ["Нет матрицы"]
+    issues, required = [], {}
+    for _, row in _rows(matrix, issues):
+        ids, notes = check_ids(test_name(row))
+        required.update(ids)
+        if build is not None:
+            issues.extend(f"Уточнить смешанную проверку {label}" for label in notes)
+    return issues + results(directory, version, required, build)[2]

@@ -1,0 +1,220 @@
+"""Bound the native OpenSpec read operations to an explicitly selected checkout."""
+
+import json
+import os
+import re
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+from .compat import check_schema
+
+
+class StateError(ValueError):
+    """No trustworthy OpenSpec snapshot is available."""
+
+
+def within(root: Path, path: Path) -> Path:
+    real = path.resolve()
+    if not real.is_relative_to(root):
+        raise StateError(f"Путь за границей {root}: {path}")
+    return real
+
+
+def identifier(value: str) -> str:
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", value) or value == "archive":
+        raise StateError("Недопустимый идентификатор")
+    return value
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    directory: Path
+    schema: str
+    status: dict
+    apply: dict
+    valid: bool
+
+
+@dataclass(frozen=True)
+class Project:
+    root: Path
+    planning: Path | None = None
+    store: str | None = None
+
+    def __post_init__(self):
+        for key, p in (("root", self.root), ("planning", self.planning or self.root)):
+            if not p.is_dir():
+                raise StateError(f"Нет каталога {p}")
+            object.__setattr__(self, key, p.resolve(strict=True))
+        if self.store:
+            identifier(self.store)
+
+    def _json(self, *args) -> dict:
+        argv = ["openspec", *args, "--json"]
+        if self.store:
+            argv += ["--store", self.store]
+        try:
+            result = subprocess.run(
+                argv,
+                check=False,
+                cwd=self.planning,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=25,
+                env={**os.environ, "OPENSPEC_TELEMETRY": "0", "DO_NOT_TRACK": "1"},
+            )
+            data = json.loads(result.stdout)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            raise StateError(
+                f"Нельзя проверить openspec {args[0]} ({type(exc).__name__})"
+            ) from exc
+        if not isinstance(data, dict) or (result.returncode and args[0] != "validate"):
+            raise StateError(f"Ошибка openspec {args[0]}")
+        if args[0] != "validate" or "root" in data:
+            info = data.get("root") or {}
+            if not info.get("path") or Path(info["path"]).resolve() != self.planning:
+                raise StateError(
+                    f"OpenSpec выбрал другой корень вместо {self.planning}"
+                )
+            if self.store and info.get("store_id") and info["store_id"] != self.store:
+                raise StateError("Подменено хранилище OpenSpec")
+        return data
+
+    def context(self):
+        for name in (
+            "openspec",
+            "openspec/config.yaml",
+            "openspec/config.yml",
+            "openspec/changes",
+            "openspec/schemas",
+        ):
+            within(self.planning, self.planning / name)
+        context = self._json("context")
+        if self.store and context["root"].get("store_id") != self.store:
+            raise StateError("Хранилище не подтверждено")
+        return context
+
+    def read(self, change: str) -> Snapshot:
+        try:
+            return self._snapshot(change)
+        except (KeyError, AttributeError, TypeError, IndexError) as exc:
+            raise StateError("Неполный ответ OpenSpec") from exc
+
+    def _snapshot(self, change: str) -> Snapshot:
+        identifier(change)
+        self.context()
+        directory = self.planning / "openspec" / "changes" / change
+        if not directory.is_dir() or directory.resolve() != directory:
+            raise StateError(f"Не найден однозначный каталог изменения {change}")
+        for folder, dirs, files in directory.walk(on_error=_fail):
+            for name in dirs + files:
+                path = folder / name
+                if path.is_symlink() or not (
+                    path.is_dir() or path.is_file() and path.stat().st_nlink == 1
+                ):
+                    raise StateError(f"Непроверенный путь в пакете: {path}")
+        listing = self._json("list")
+        if sum(x.get("name") == change for x in listing.get("changes", [])) != 1:
+            raise StateError("Изменение не найдено однозначно")
+        before = stamp(directory)
+        status = self._json("status", "--change", change)
+        schema = status.get("schemaName")
+        try:
+            check_schema(self.planning, schema)
+        except ValueError as exc:
+            raise StateError(str(exc)) from exc
+        apply = self._json("instructions", "apply", "--change", change)
+        for payload, key in [(status, "changeRoot"), (apply, "changeDir")]:
+            if (
+                not schema
+                or payload.get("schemaName") != schema
+                or payload.get("changeName") != change
+                or Path(payload.get(key, "")).resolve() != directory
+            ):
+                raise StateError("Не совпадают пакет или схема OpenSpec")
+        for meta in status.get("artifactPaths", {}).values():
+            for path in meta.get("existingOutputPaths", []):
+                within(directory, Path(path))
+        for paths in apply.get("contextFiles", {}).values():
+            for path in paths:
+                within(directory, Path(path))
+        if (
+            apply.get("state") not in {"ready", "blocked", "all_done"}
+            or not status.get("artifacts")
+            or not isinstance(apply.get("taskTrackingConfigured"), bool)
+        ):
+            raise StateError("Неполное состояние CLI")
+        if apply["taskTrackingConfigured"]:
+            tasks = apply.get("tasks", [])
+            progress = apply.get("progress", {})
+            if (
+                not apply.get("unavailableTrackingFiles")
+                and apply["state"] != "blocked"
+            ) and (
+                progress.get("total") != len(tasks)
+                or progress.get("complete") != sum(t["done"] for t in tasks)
+            ):
+                raise StateError("Не совпадают задачи и счётчики CLI")
+            contents = {}
+            for task in tasks:
+                source = within(directory, Path(task["sourcePath"]))
+                if source not in contents:
+                    contents[source] = source.read_text(encoding="utf-8").splitlines()
+                number = task["line"]
+                done, description, _ = task_paragraph(contents[source], number)
+                if description != task["description"] or done != task["done"]:
+                    raise StateError(f"Строка {source.name}:{number} изменилась")
+        check = self._json("validate", change, "--type", "change", "--strict")
+        if before != stamp(directory):
+            raise StateError("Пакет изменился во время проверки")
+        items = check.get("items", [])
+        valid = (
+            len(items) == 1
+            and items[0].get("id") == change
+            and items[0].get("type") == "change"
+            and items[0].get("valid") is True
+        )
+        return Snapshot(directory, schema, status, apply, valid)
+
+
+def _fail(error):
+    raise StateError("Пакет недоступен") from error
+
+
+def stamp(directory):
+    return {
+        f: (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+        for f in directory.rglob("*")
+        if f.is_file()
+        for stat in [f.stat()]
+    }
+
+
+# OpenSpec 2.4.1 compares a checkbox and its first Markdown paragraph.
+_BOX = re.compile(
+    r"^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*([^\]\s]?)\s*\](?![([])|\s+\])\s*(.*)"
+)
+_END = re.compile(
+    r"^(?:#{1,6}(?:\s|$)|```|~~~|>|<[!?]|(?:=+|-+)$|([-*_])(?:\s*\1){2,}$|(?:[-*+]|\d{1,9}[.)])(?:\s|$))"
+)
+
+
+def task_paragraph(lines: list[str], number: int) -> tuple[bool, str, int]:
+    """Return checked, description and exclusive line offset, given a 1-based line."""
+    box = _BOX.match(lines[number - 1]) if 0 < number <= len(lines) else None
+    if not box:
+        raise StateError(f"Нет задачи в строке {number}")
+    parts = [box[2].strip()]
+    end = number
+    while end < len(lines):
+        line = lines[end].strip()
+        if not line or _BOX.match(line) or _END.match(line):
+            break
+        head = parts[-1]
+        if (len(head) - len(head.rstrip("\\"))) % 2:
+            parts[-1] = head[:-1].rstrip()
+        parts.append(line)
+        end += 1
+    return (box[1] or "").lower() == "x", " ".join(filter(None, parts)), end

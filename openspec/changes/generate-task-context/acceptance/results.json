@@ -1,0 +1,66 @@
+{
+  "revision": "cacd86f1802168fd9c72e90c2cec1272b37a695d3371dc59acbbc870e829c4cc",
+  "build": "dev16-99c559fbbd16",
+  "checks": [
+    {
+      "id": "test_build_matrix_draft_and_scope",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:113 · unittest Artifacts.test_build_matrix_draft_and_scope · OK"
+    },
+    {
+      "id": "test_report_filter_keeps_errors_outside_slice",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:132 · unittest Artifacts.test_report_filter_keeps_errors_outside_slice · OK"
+    },
+    {
+      "id": "test_build_and_plan",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:60 · unittest Artifacts.test_build_and_plan · OK"
+    },
+    {
+      "id": "test_real_cli_and_reader",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:326 · unittest Artifacts.test_real_cli_and_reader · OK"
+    },
+    {
+      "id": "test_real_stdio_operations",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:408 · unittest Artifacts.test_real_stdio_operations · OK"
+    },
+    {
+      "id": "test_explicit_mixed_ids_and_shared_references",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:95 · unittest Artifacts.test_explicit_mixed_ids_and_shared_references · OK"
+    },
+    {
+      "id": "test_scoped_context_and_handoff",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:230 · unittest Artifacts.test_scoped_context_and_handoff · OK"
+    },
+    {
+      "id": "test_global_error_is_not_hidden_by_filter",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:272 · unittest Artifacts.test_global_error_is_not_hidden_by_filter · OK"
+    },
+    {
+      "id": "test_partial_mapping_remains_visible",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:194 · unittest Artifacts.test_partial_mapping_remains_visible · OK"
+    },
+    {
+      "id": "test_no_mapping_and_open_question",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:281 · unittest Artifacts.test_no_mapping_and_open_question · OK"
+    },
+    {
+      "id": "test_repeat_and_scope",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:244 · unittest Artifacts.test_repeat_and_scope · OK"
+    },
+    {
+      "id": "test_legacy_dependencies_and_change_in_review",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:296 · unittest Artifacts.test_legacy_dependencies_and_change_in_review · OK"
+    }
+  ]
+}

@@ -145,6 +145,18 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(slices["A2"]["status"], "candidate")
         self.assertIn("bank choice", slices["A2"]["summary"])
 
+    def test_documents_and_counters_are_not_acceptance(self):
+        change = self.root / "openspec/changes/pay-w1"
+        (change / "tasks.md").write_text("- [ ] 1.1 New task\n")
+        _, data = self.run_dashboard()
+        record = next(s for s in data["slices"] if s["id"] == "S1")
+        self.assertNotEqual(record["status"], "ready-for-build")
+        self.assertEqual(record["readiness"]["state"], "unchecked")
+        (change / "tasks.md").write_text("- [x] 1.1 New task\n")
+        _, data = self.run_dashboard()
+        record = next(s for s in data["slices"] if s["id"] == "S1")
+        self.assertNotIn(record["status"], ("accepted", "implemented"))
+
     def test_requires_a_set_folder(self):
         result = subprocess.run([sys.executable, str(SCRIPT), str(self.root / "missing")], capture_output=True,
                                 text=True, timeout=60)

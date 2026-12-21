@@ -1,0 +1,189 @@
+"""Action-scoped observations, without permissions or side effects."""
+
+import re
+from pathlib import Path
+
+from .graph import analyze
+from .readiness import assess, missing_deltas, qa_issues, read, revision
+from .trace import evidence
+
+GUIDES = {
+    "explore": "dialogue",
+    "spec": "preparation",
+    "update": "reconcile",
+    "tasks": "tickets",
+    "implement": "execution",
+    "verify": "verification",
+    "finish": "finish",
+}
+
+
+def add_profiles(names, question):
+    for pattern, page in [
+        ("вопрос|опрос|решени|диалог|конфликт", "dialogue"),
+        ("профил|cjm|интерфейс|контракт|архитектур", "profiles"),
+        ("пользовательск|cjm|экран", "profiles-user"),
+        ("системн|инфраструктур|бекенд", "profiles-system"),
+        ("контракт|договор|protobuf|openapi", "profiles-contract"),
+        ("s03", "profiles-s03"),
+    ]:
+        if re.search(pattern, question, re.IGNORECASE):
+            names.append(page)
+
+
+def guide(action, question):
+    """Use only the installed guides, never instructions from the caller's project."""
+    directory = Path(__file__).parent / "guides"
+    if not directory.exists():
+        directory = Path(__file__).resolve().parents[1] / "skills/spydell/references"
+    hits, issues = [], []
+    names = ["entry", GUIDES[action]]
+    query = question.strip().casefold()
+    if query == "методики":
+        names.append("methods/index")
+    elif query.startswith("методика "):
+        title = query.removeprefix("методика ").strip()
+        index = directory / "methods/index.md"
+        if index.is_file() and not index.is_symlink() and not index.parent.is_symlink():
+            for label, slug in re.findall(
+                r"\[([^\]\n]+)\]\(([a-z-]+)/guide\.md\)",
+                index.read_text(encoding="utf-8"),
+            ):
+                if title in (label.casefold(), slug):
+                    names.append(f"methods/{slug}/guide")
+                    break
+            else:
+                issues.append("Неизвестная методика. Запросите «методики».")
+        else:
+            issues.append("Нет указателя методик")
+    else:
+        add_profiles(names, question)
+    for name in dict.fromkeys(names):
+        file = directory / (name + ".md")
+        path = f"skills/spydell/references/{name}.md"
+        if not file.is_file() or file.resolve() != file.absolute():
+            issues.append("Нет оригинала " + path)
+            continue
+        body = file.read_text(encoding="utf-8")
+        for section in re.finditer(r"(?ms)^#{1,2} .*?(?=^#{1,2} |\Z)", body):
+            hits.append(
+                {
+                    "path": path,
+                    "line": body.count("\n", 0, section.start()) + 1,
+                    "text": section[0].strip(),
+                    "required": True,
+                    "kind": "guide",
+                }
+            )
+        if not any(h["path"] == path for h in hits):
+            issues.append("Пустой справочник " + path)
+    return hits, issues
+
+
+def planning(state, action):
+    directory, cli = state.directory, state.apply
+    artifacts = {a["id"]: a["status"] for a in state.status["artifacts"]}
+    issues = []
+    if state.schema == "spydell" and (
+        artifacts.get("qa-plan") == "done" or action == "tasks"
+    ):
+        issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
+    missing = missing_deltas(state)
+    issues.extend(f"Нет спецификации {f}" for f in missing)
+    pending = [k for k, v in artifacts.items() if v not in {"done", "skipped"}]
+    if action == "tasks":
+        issues.extend(f"Сначала завершить {k}" for k in pending if k != "tasks")
+        if cli.get("unavailableTrackingFiles"):
+            issues.append("Недоступен учёт задач")
+    result = {
+        "cli": cli["state"],
+        "missing_specs": missing,
+        "issues": issues,
+        "artifacts": artifacts,
+        "pending": pending,
+        "revision": revision(directory),
+    }
+    if (
+        action == "tasks"
+        and cli.get("tasks")
+        and not cli.get("unavailableTrackingFiles")
+    ):
+        graph = analyze(cli["tasks"])
+        result["dependencies"] = graph["dependencies"]
+        issues.extend(graph["issues"])
+    return result
+
+
+def check(state, action, task=None, proposed=None, build=None):
+    if action in ("explore", "spec", "update", "tasks"):
+        result = planning(state, action)
+    else:
+        result = assess(state, task=task or proposed, proposed=proposed)
+        if (
+            action == "implement"
+            and (task or proposed)
+            and not state.apply.get("unavailableTrackingFiles")
+        ):
+            from .execution import checkpoint
+
+            result["checkpoint"] = checkpoint(state, task or proposed)
+        if action in ("verify", "finish"):
+            proof = (
+                evidence(state.directory, result["revision"], build)
+                if state.schema == "spydell"
+                else []
+            )
+            result["evidence_issues"] = proof
+
+            if (
+                action == "finish"
+                and state.apply["taskTrackingConfigured"]
+                and result["cli"] != "all_done"
+            ):
+                result["issues"].append("Список задач не завершён")
+            if action == "finish" and proof:
+                result["issues"].append("Нет полного подтверждения результатов")
+    if action in ("verify", "finish"):
+        result["evidence_complete"] = (
+            state.schema == "spydell"
+            and state.valid
+            and not result["evidence_issues"]
+            and not result["issues"]
+            and not result["blockers"]
+        )
+    result.update(
+        action=action,
+        authorized=False,
+        schema=state.schema,
+        change=state.directory.name,
+        strict_valid=state.valid,
+        manual=[
+            "поручение и полномочия",
+            "смысл критериев и исключений",
+            "независимость и актуальность свидетельств",
+        ],
+    )
+    if action == "implement":
+        # OpenSpec may report ready even when the dependency graph is invalid.
+        if result["issues"] or (task and task not in result["candidates"]):
+            result["next"] = (
+                "СТОП. Не изменять файлы задачи. Сначала устранить препятствия "
+                "из issues, blockers или blocked и повторить проверку. "
+                "Статус cli относится ко всему пакету."
+            )
+        specs = state.apply.get("contextFiles", {}).get("specs", [])
+        has_delta = any(
+            item["id"] == "specs" and item["status"] != "skipped"
+            for item in state.status["artifacts"]
+        )
+        source = "критерии в документах действующей схемы"
+        if has_delta:
+            location = "specs/"
+            if len(specs) == 1 and Path(specs[0]).is_relative_to(state.directory):
+                location = str(Path(specs[0]).relative_to(state.directory))
+            source = f"сценарий в openspec/changes/{state.directory.name}/{location} от корня планирования"
+        result["manual"].append(
+            f"До вывода о готовности прочитать {source} и сверить с применимым "
+            "договором. Расхождение блокирует задачу даже при ready."
+        )
+    return result

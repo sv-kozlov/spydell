@@ -1,0 +1,120 @@
+"""Structural controls for R8/R9. Independent comparison is recorded separately."""
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from spydell.actions import guide
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
+METHODS = SKILLS / "spydell/references/methods"
+CASES = json.loads((ROOT / "evals/methods.json").read_text(encoding="utf-8"))
+
+
+class TransferredMethods(unittest.TestCase):
+    def test_only_supported_calls(self):
+        names = {
+            "spydell",
+            "spydell-spec",
+            "spydell-implement",
+            "spydell-verify",
+            "spydell-grilling",
+            "spydell-roadmap",
+            "spydell-spec-review",
+            "spydell-qa",
+            "spydell-ui-design",
+            "spydell-ui-review",
+            "spydell-pencil",
+            "spydell-critic",
+            "spydell-retro",
+            "spydell-architecture",
+        }
+        self.assertEqual(
+            {p.parent for p in SKILLS.rglob("SKILL.md")},
+            {SKILLS / name for name in names},
+        )
+        obsolete = {"spydell-" + c["id"] for c in CASES}
+        for name in obsolete:
+            self.assertFalse((SKILLS / name).exists() or (SKILLS / name).is_symlink())
+        for file in [
+            ROOT / "evals/routing.json",
+            *SKILLS.rglob("*.md"),
+            *SKILLS.rglob("*.yaml"),
+        ]:
+            text = file.read_text(encoding="utf-8")
+            self.assertFalse(any(name in text for name in obsolete), file)
+
+    def test_method_lookup_is_scoped_to_one_guide(self):
+        self.assertEqual(
+            {c["id"] for c in CASES},
+            {"triz", "systems", "ai-agents", "evaluator", "unslop"},
+        )
+        for case in CASES:
+            with self.subTest(case=case["name"]):
+                hits, issues = guide("verify", "методика " + case["name"])
+                self.assertFalse(issues)
+                self.assertEqual(
+                    {h["path"].split("references/")[1] for h in hits},
+                    {"entry.md", "verification.md", f"methods/{case['id']}/guide.md"},
+                )
+                self.assertIn("Не проверено", str(hits))
+        hits, issues = guide("spec", "методика ../../outside")
+        self.assertTrue(issues)
+        self.assertNotIn("outside", str(hits))
+        hits, issues = guide("spec", "методики")
+        self.assertFalse(issues)
+        self.assertTrue(any(h["path"].endswith("methods/index.md") for h in hits))
+        self.assertFalse(any(h["path"].endswith("/guide.md") for h in hits))
+
+    def test_templates_have_no_second_leader(self):
+        templates = list(METHODS.glob("*/references/artifacts.md"))
+        self.assertEqual(len(templates), 4)
+        for file in templates:
+            text = file.read_text(encoding="utf-8")
+            self.assertIn("Без поручения на запись", text)
+            self.assertNotRegex(
+                text, r"самостоятельном режиме|Если [^,]* ведущий,|создай .*?`map.md`"
+            )
+
+    def test_metric_loss_blocks_install_before_any_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "candidate"
+            shutil.copytree(SKILLS, root / "skills")
+            shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
+            shutil.copy2(ROOT / "install.py", root)
+            definition = (
+                root
+                / METHODS.relative_to(ROOT)
+                / "evaluator/references/detailed/product-metrics.md"
+            )
+            original = definition.read_text(encoding="utf-8")
+            target, backups = Path(tmp) / "skills", Path(tmp) / "backups"
+            args = [
+                sys.executable,
+                root / "install.py",
+                "--skills-dir",
+                target,
+                "--backup-dir",
+                backups,
+            ]
+            definition.write_text(
+                re.sub("знаменател[а-яь]*", "", original), encoding="utf-8"
+            )
+            result = subprocess.run(args, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Incomplete metric definition", result.stderr)
+            self.assertFalse(target.exists() or backups.exists())
+            definition.write_text(original, encoding="utf-8")
+            subprocess.run(args, check=True, capture_output=True, timeout=30)
+            self.assertEqual(
+                (target / definition.relative_to(root / "skills")).read_text(
+                    encoding="utf-8"
+                ),
+                original,
+            )

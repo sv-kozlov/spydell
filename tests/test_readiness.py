@@ -1,0 +1,144 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from spydell.readiness import assess, revision
+from spydell.state import Snapshot
+
+
+class ReadinessTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.a = self.root / "acceptance"
+        self.a.mkdir()
+        self.qa = self.a / "qa-plan.md"
+        self.qa.write_text(
+            "QA неприменим — фоновая проверка без взаимодействия с человеком."
+        )
+        self.review = self.a / "spec-review.md"
+        self.data = {
+            "state": "ready",
+            "taskTrackingConfigured": True,
+            "tasks": [
+                {
+                    "line": i,
+                    "description": desc,
+                    "done": (i == 1),
+                    "sourcePath": str(self.root / "tasks.md"),
+                }
+                for i, desc in enumerate(
+                    [
+                        "1.1 Core. Зависит от — нет.",
+                        "1.2 Feature. Зависит от 1.1.",
+                        "1.3 Metrics. Зависит от — нет.",
+                    ],
+                    1,
+                )
+            ],
+        }
+        self.state = Snapshot(self.root, "spydell", {"artifacts": []}, self.data, True)
+        self.sign()
+        stub = patch("spydell.readiness.inspect", return_value=[])
+        stub.start()
+        self.addCleanup(stub.stop)
+
+    def sign(self):
+        self.review.write_text(
+            f"Независимое ревью: готово\nПроверенная редакция: {revision(self.root)}\n"
+        )
+
+    def test_scoped_evidence(self):
+        result = assess(self.state)
+        self.assertIn("1.2", result["ready"])
+        self.assertNotIn("1.2", result["candidates"])
+        self.assertIn("1.3", result["candidates"])
+        self.assertFalse(result["authorized"])
+
+    def test_incomplete_or_untracked(self):
+        self.data["unavailableTrackingFiles"] = ["lost.md"]
+        self.assertEqual(assess(self.state)["ready"], [])
+        self.data.pop("unavailableTrackingFiles")
+        self.data["taskTrackingConfigured"] = False
+        self.assertEqual(assess(self.state)["mode"], "not_applicable")
+
+    def test_qa_and_review(self):
+        self.qa.write_text("# Plan\n<!-- TODO -->")
+        self.sign()
+        self.assertFalse(assess(self.state)["candidates"])
+        self.qa.unlink()
+        self.assertIn("qa-plan", str(assess(self.state)["issues"]))
+        self.qa.write_text("QA неприменим — нет пользовательского пути.")
+        self.sign()
+        self.assertTrue(assess(self.state)["candidates"])
+        (self.root / "design.md").write_text("new")
+        self.assertFalse(assess(self.state)["candidates"])
+        self.review.unlink()
+        self.assertIn("spec-review", str(assess(self.state)["issues"]))
+
+    def test_low_risk_single_spec_requires_current_scope_and_reason(self):
+        spec = self.root / "specs/log/spec.md"
+        spec.parent.mkdir(parents=True)
+        spec.write_text("Correct a debug label")
+        scope = "Объём ревью: одиночная спека без риска, запроса и требований проекта"
+        reason = "Обоснование: исправлена опечатка в отладочном тексте"
+        stamp = f"Проверенная редакция: {revision(self.root)}"
+        for text in [
+            f"{scope}\n{stamp}",
+            f"{reason}\n{stamp}",
+            f"{scope}\n{reason}",
+            f"Независимое ревью: замечания\n{scope}\n{reason}\n{stamp}",
+            f"  Независимое ревью: замечания\n{scope}\n{reason}\n{stamp}",
+            f"{scope}\nОбоснование: ?\n{stamp}",
+            f"{scope}\nОбоснование: TBD\n{stamp}",
+            f"{scope}\n{reason}\n{stamp}\n Проверенная редакция: ",
+            f"Независимое ревью: готово\n{stamp}\n Независимое ревью: ",
+        ]:
+            self.review.write_text(text)
+            self.assertFalse(assess(self.state)["candidates"])
+        self.review.write_text(f"{scope}\n{reason}\n{stamp}\n")
+        result = assess(self.state)
+        self.assertEqual(result["candidates"], ["1.3"])
+        self.assertFalse(result["authorized"])
+        spec.write_text("Changed")
+        self.assertFalse(assess(self.state)["candidates"])
+        other = self.root / "specs/export/spec.md"
+        other.parent.mkdir()
+        other.write_text("Export")
+        self.review.write_text(
+            f"{scope}\n{reason}\nПроверенная редакция: {revision(self.root)}"
+        )
+        self.assertFalse(assess(self.state)["candidates"])
+
+    def test_verdict_belongs_to_its_review_record(self):
+        for name in ("log", "export"):
+            spec = self.root / f"specs/{name}/spec.md"
+            spec.parent.mkdir(parents=True)
+            spec.write_text(name)
+        stamp = f"Проверенная редакция: {revision(self.root)}"
+        old = "Независимое ревью: готово\nПроверенная редакция: old\n"
+        scope = (
+            "Объём ревью: одиночная спека без риска, запроса и требований проекта\n"
+            "Обоснование: правка в отладочном тексте\n"
+        )
+        for tail in (stamp, scope + stamp, stamp + "\nНезависимое ревью: готово"):
+            with self.subTest(tail=tail):
+                self.review.write_text(old + tail)
+                self.assertFalse(assess(self.state)["candidates"])
+        self.review.write_text(old + scope + stamp + "\nНезависимое ревью: готово\n" + stamp)
+        self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+
+    def test_cli_blocked(self):
+        self.data["state"] = "blocked"
+        self.assertFalse(assess(self.state)["candidates"])
+
+    def test_specific_decision(self):
+        (self.root / "design.md").write_text(
+            "## Open Questions\n- [ ] 1.3 R1_Q2 — срок?\n"
+        )
+        self.sign()
+        result = assess(self.state, task="1.3")
+        self.assertIn("R1_Q2", str(result))
+        self.assertFalse(result["candidates"])

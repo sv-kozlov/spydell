@@ -301,7 +301,10 @@ artifacts:
       - Group related tracked tasks under ## numbered headings
       - Each tracked task MUST be a checkbox: `- [ ] X.Y Task description`
       - Tasks should be small enough to complete in one session
-      - Order tasks by dependency (what must be done first?)
+      - For a new plan include only direct blockers in every task description:
+        `Зависит от 1.1, 1.2.` or `Зависит от — нет.`. Keep stable numbers, observable
+        outcomes, scenario references, tests and docs in the same task.
+        Preserve legacy sequential plans. Never mix the formats or keep a second graph.
       - Track implementation and verification work that can be completed before
         archive. If the requested workflow includes archive or work that requires
         this change to be archived, preserve those steps as plain bullets in an
@@ -341,16 +344,10 @@ artifacts:
       ```
       # Tasks
 
-      ## 1. Setup — лёгкая/низкий, group A
+      ## 1. Restore a saved record — средняя/высокий, group A
 
-      - [ ] 1.1 Create new module structure and verify expected files are present
-      - [ ] 1.2 Add dependencies to package.json and verify package installation succeeds
-
-      ## 2. Core Implementation — средняя/средний, group B
-
-      - [ ] 2.1 Implement data export function and verify the export test passes
-      - [ ] 2.2 Add CSV formatting utilities and verify unit tests cover quoting and delimiters
-      - [ ] 2.3 Document the export API in docs/export.md and verify the documented command runs as written
+      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Зависит от — нет.
+      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Зависит от 1.1.
       ```
 
       When applicable, append workflow follow-up as plain bullets, for example:

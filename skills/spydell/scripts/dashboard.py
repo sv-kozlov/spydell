@@ -88,6 +88,23 @@ def openspec_json(root, *args):
         return None
 
 
+def readiness(root, name):
+    """Use only the installed reader. No implicit installation or repository imports."""
+    command = shutil.which("spydell")
+    if command:
+        try:
+            result = subprocess.run([command, "--root", str(root), "check", "readiness", "--change", name],
+                                    cwd=root, capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+            data = json.loads(result.stdout)
+            if result.returncode == 0 and data.get("change") == name and data.get("authorized") is False:
+                return {"state": "blocked" if data["issues"] else "preliminary",
+                        "issues": data["issues"], "candidates": data["candidates"],
+                        "blockers": data["blockers"]}
+        except (OSError, ValueError, subprocess.SubprocessError, KeyError, TypeError, AttributeError):
+            pass
+    return {"state": "unchecked"}
+
+
 def change_status(name, roots, use_cli):
     root, path, archived = locate_change(name, roots)
     if not path:
@@ -95,6 +112,7 @@ def change_status(name, roots, use_cli):
     info = {"name": name, "found": True, "archived": archived, "path": str(path), "artifacts": {}, "tasks": None}
     status = openspec_json(root, "status", "--change", name) if use_cli and not archived else None
     if status:
+        info["readiness"] = readiness(root, name)
         info["artifacts"] = {item["id"]: item.get("status", "") for item in status.get("artifacts", [])}
         progress = (openspec_json(root, "instructions", "apply", "--change", name) or {}).get("progress") or {}
         if progress:
@@ -132,19 +150,12 @@ def derived_status(slice_, change):
     if change and change["found"]:
         if change["archived"]:
             return "archived"
-        if "acceptance" in change and not change["acceptance"]["issues"]:
-            return "accepted"
-        tasks = change["tasks"] or {}
-        if tasks.get("total") and tasks.get("complete") == tasks.get("total"):
-            return "implemented"
-        if tasks.get("complete"):
+        # File presence and counters are progress, never a build or acceptance gate.
+        if (change["tasks"] or {}).get("complete"):
             return "in-progress"
-        artifacts = change["artifacts"]
-        if artifacts and all(artifacts.get(name) == "done" for name in PLANNING if name in artifacts):
-            return "ready-for-build"
         return "specifying"
     state = slice_["state"].lower()
-    return next((known for known in ("ready-for-build", "ready-for-spec", "needs-decision", "candidate")
+    return next((known for known in ("ready-for-spec", "needs-decision", "candidate")
                  if known in state), "planned")
 
 
@@ -186,6 +197,7 @@ def slice_record(slice_, change, open_codes, dependents):
         "acceptance": ("issues" if change["acceptance"]["issues"] else "ok") if change and "acceptance" in change
         else "none",
         "qa": change.get("qa") if change else None,
+        "readiness": (change or {}).get("readiness", {"state": "unchecked"}),
         "change": None,
     }
     if change:
