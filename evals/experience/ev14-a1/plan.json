@@ -1,0 +1,50 @@
+{
+  "schema": "experience-plan/v1",
+  "series": "ev14-a1",
+  "scope": "A1-V12/V13",
+  "method": {
+    "version": 1,
+    "scope": "A1-V12/V13",
+    "pairs": 3,
+    "rule": "each lower and median reduction >= 5%"
+  },
+  "method_digest": "2eb5f39969ede0f0b7720de6d22841be68de835487ba558ddd6980258e27aced",
+  "builds": {
+    "base": "before",
+    "candidate": "after"
+  },
+  "model": "fixture",
+  "environment": "educational",
+  "plan": [
+    {
+      "id": "pair-0",
+      "case": "A",
+      "profile": "test",
+      "repeat": 1,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "base",
+      "continuation": "never"
+    },
+    {
+      "id": "pair-1",
+      "case": "A",
+      "profile": "test",
+      "repeat": 2,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "candidate",
+      "continuation": "never"
+    },
+    {
+      "id": "pair-2",
+      "case": "A",
+      "profile": "test",
+      "repeat": 3,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "base",
+      "continuation": "never"
+    }
+  ]
+}

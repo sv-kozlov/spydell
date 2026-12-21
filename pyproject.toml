@@ -16,6 +16,7 @@ spydell = "spydell.cli:main"
 packages = ["spydell"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"evals/session_cost.py" = "spydell/session_cost.py"
 "skills/spydell/references/entry.md" = "spydell/guides/entry.md"
 "skills/spydell/references/dialogue.md" = "spydell/guides/dialogue.md"
 "skills/spydell/references/preparation.md" = "spydell/guides/preparation.md"

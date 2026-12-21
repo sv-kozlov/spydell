@@ -1,0 +1,50 @@
+{
+  "schema": "experience-plan/v1",
+  "series": "ev14-sessions",
+  "scope": "sessions-A",
+  "method": {
+    "version": 1,
+    "scope": "sessions-A",
+    "pairs": 3,
+    "rule": "max(candidate)<min(base)"
+  },
+  "method_digest": "7d42af53420fc6c03908eb0d6fea32f633f3d8c7c9b3eee46dfad1b26a1e8204",
+  "builds": {
+    "base": "before",
+    "candidate": "after"
+  },
+  "model": "fixture",
+  "environment": "educational",
+  "plan": [
+    {
+      "id": "pair-0",
+      "case": "A",
+      "profile": "test",
+      "repeat": 1,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "base",
+      "continuation": "never"
+    },
+    {
+      "id": "pair-1",
+      "case": "A",
+      "profile": "test",
+      "repeat": 2,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "candidate",
+      "continuation": "never"
+    },
+    {
+      "id": "pair-2",
+      "case": "A",
+      "profile": "test",
+      "repeat": 3,
+      "inputs": "example-v1",
+      "selection": "full",
+      "first": "base",
+      "continuation": "never"
+    }
+  ]
+}

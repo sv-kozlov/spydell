@@ -1,0 +1,11 @@
+{"schema": "experience/v1", "kind": "cohort", "jobs": [{"job": "0", "inputs": ["in"], "operations": ["op"], "failures": []}, {"job": "1", "inputs": ["in"], "operations": ["op"], "failures": ["retry"]}, {"job": "2", "inputs": ["in"], "operations": ["op"], "failures": ["retry"]}, {"job": "3", "inputs": ["in"], "operations": ["op"], "failures": []}]}
+{"schema": "experience/v1", "kind": "step", "id": "in", "job": "0", "stage": "inputs", "done": true, "assisted": true, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "op", "job": "0", "stage": "operations", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "in", "job": "1", "stage": "inputs", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "op", "job": "1", "stage": "operations", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "retry", "job": "1", "stage": "failures", "done": true, "assisted": true, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "in", "job": "2", "stage": "inputs", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "op", "job": "2", "stage": "operations", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "retry", "job": "2", "stage": "failures", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "in", "job": "3", "stage": "inputs", "done": true, "assisted": false, "evidence": "log", "on_time": true}
+{"schema": "experience/v1", "kind": "step", "id": "op", "job": "3", "stage": "operations", "done": true, "assisted": false, "evidence": "log", "on_time": true}

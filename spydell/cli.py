@@ -68,7 +68,10 @@ def parser():
     commands = cli.add_subparsers(dest="command", required=True)
     from .review import configure
 
+    from .experience.cli import configure as configure_experience
+
     configure(commands)
+    configure_experience(commands)
     doctor = commands.add_parser("doctor", help="Диагностика без изменений")
     doctor.add_argument("--change")
     doctor.add_argument("--observations", type=Path)
@@ -151,6 +154,11 @@ def main():
     args = vars(parser().parse_args())
     try:
         command = args.pop("command")
+        if command == "experience":
+            from .experience.cli import run
+
+            print(encode(run(**args)))
+            return 0
         if command == "validate":
             report = validate_document(
                 args["root"], args["kind"], args["path"], args["map"]
