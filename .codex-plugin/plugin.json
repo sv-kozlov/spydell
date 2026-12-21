@@ -1,7 +1,7 @@
 {
   "name": "spydell",
-  "version": "0.8.0",
-  "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
+  "version": "0.8.1",
+  "description": "Spydell и OpenSpec. Пять основных навыков, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
   "author": {
     "name": "sv-kozlov",
     "url": "https://github.com/sv-kozlov"
@@ -10,15 +10,17 @@
   "repository": "https://github.com/sv-kozlov/spydell",
   "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd", "critic", "evaluation", "triz", "qa"],
   "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Spydell",
-    "shortDescription": "Концепция, требования, roadmap и срезы OpenSpec",
-    "longDescription": "Spydell ведёт инициативу от общего представления через прояснение аспектов к требованиям, roadmap по волнам и срезам OpenSpec; дополнительно — критический стресс-тест, дизайн и ревью интерфейсов, работа с Pencil, план оценки, архитектура ПО и диаграммы C4, системный анализ, оценка ИИ-агентов, разрешение противоречий по ТРИЗ и пользовательское тестирование.",
+    "shortDescription": "Планирование очереди, MVP и работа с OpenSpec",
+    "longDescription": "Ведущий использует утилиту Spydell для выбора следующего MVP и параллельных задач. Spydell ведёт инициативу от общего представления через прояснение аспектов к требованиям, roadmap по волнам и срезам OpenSpec; дополнительно — критический стресс-тест, дизайн и ревью интерфейсов, работа с Pencil, план оценки, архитектура ПО и диаграммы C4, системный анализ, оценка ИИ-агентов, разрешение противоречий по ТРИЗ и пользовательское тестирование.",
     "developerName": "sv-kozlov",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],
     "websiteURL": "https://github.com/sv-kozlov/spydell",
     "defaultPrompt": [
+      "Спланируй ближайший цикл по открытым пакетам OpenSpec. Что сделать первым и что можно вести параллельно?",
       "Используй spydell: разверни идею в концепцию, затем обсудим открытые аспекты.",
       "Используй spydell-roadmap для согласованных требований."
     ],

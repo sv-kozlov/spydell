@@ -175,7 +175,8 @@ class Diagnostics(unittest.TestCase):
         shutil.copytree(ROOT / "skills", folder)
         row = doctor.skill_report(self.project, [folder])["locations"][0]
         self.assertEqual(row["status"], "ok", row)
-        self.assertEqual(len(row["builds"]), 14)
+        self.assertEqual(set(row["builds"]), set(doctor.SKILLS))
+        self.assertIn("spydell-plan", row["builds"])
         (folder / "spydell-architecture/SKILL.md").write_text("invalid")
         (folder / "spydell-qa/SKILL.md").unlink()
         row = doctor.skill_report(self.project, [folder])["locations"][0]
@@ -190,5 +191,6 @@ class Diagnostics(unittest.TestCase):
         row = doctor.skill_report(self.project, [folder])["locations"][0]
         self.assertEqual(row["status"], "problem")
         self.assertIn("spydell-verify", row["invalid"])
+        self.assertIn("spydell-plan", row["invalid"])
         with patch.dict(os.environ, SPYDELL_SKILLS_DIR=str(folder)):
             self.assertIn("spydell-verify", compat.skill_issue("verify"))

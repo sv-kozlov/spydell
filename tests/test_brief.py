@@ -1,8 +1,12 @@
 """One read-only view over the unranked backlog."""
 
+import re
+import shlex
 import shutil
 import unittest
+from pathlib import Path
 
+from spydell.cli import parser
 from spydell.core import Reader, validate
 from spydell.state import StateError
 
@@ -125,3 +129,21 @@ class Brief(Sandbox):
         )
         with self.assertRaisesRegex(ValueError, "Очередь уже задана"):
             self.query()
+
+
+class PlanningRoute(unittest.TestCase):
+    def test_published_commands_select_the_three_read_only_branches(self):
+        skill = Path(__file__).resolve().parents[1] / "skills/spydell-plan/SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        commands = re.findall(r"`(spydell check next[^`]*)`", text)
+        seen = set()
+        for command in commands:
+            opts = vars(parser().parse_args(shlex.split(command)[1:]))
+            args = {
+                k: v for k, v in opts.items() if k in {"operation", "brief", "change"}
+            }
+            validate("execute", args)
+            seen.add(tuple(sorted(args)))
+        self.assertEqual(
+            seen, {("brief", "operation"), ("operation",), ("change", "operation")}
+        )

@@ -54,7 +54,8 @@ class Update(unittest.TestCase):
         self.assertFalse(self.backup.exists())
         self.invoke(*self.args)
         self.assertFalse(self.old.exists())
-        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 14)
+        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 15)
+        self.assertTrue((self.skills / "spydell-plan/SKILL.md").is_file())
         (backup,) = self.backup.iterdir()
         primary = self.skills / "spydell/SKILL.md"
         text = primary.read_text()

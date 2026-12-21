@@ -17,6 +17,7 @@ from .state import identifier, within
 
 SKILLS = (
     "spydell",
+    "spydell-plan",
     "spydell-spec",
     "spydell-implement",
     "spydell-verify",

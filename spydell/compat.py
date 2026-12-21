@@ -107,7 +107,13 @@ def runtime_issue():
 
 
 def entry_valid(base, name, text):
-    if name not in {"spydell", "spydell-spec", "spydell-implement", "spydell-verify"}:
+    if name not in {
+        "spydell",
+        "spydell-plan",
+        "spydell-spec",
+        "spydell-implement",
+        "spydell-verify",
+    }:
         return True
     link = (
         "references/entry.md" if name == "spydell" else "../spydell/references/entry.md"

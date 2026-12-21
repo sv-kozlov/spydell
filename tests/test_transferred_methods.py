@@ -21,6 +21,7 @@ class TransferredMethods(unittest.TestCase):
     def test_only_supported_calls(self):
         names = {
             "spydell",
+            "spydell-plan",
             "spydell-spec",
             "spydell-implement",
             "spydell-verify",

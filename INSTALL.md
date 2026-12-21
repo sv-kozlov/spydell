@@ -32,6 +32,10 @@ claude plugin install spydell@spydell
 
 ### Codex
 
+Для [планирования очереди](skills/spydell-plan/SKILL.md) установите [утилиту](#утилита-чтения-a1) в PATH процесса Codex. После установки откройте `/hooks` и проверьте `SessionStart` плагина `spydell@spydell`. Для автоматической подсказки разрешите этот обработчик и откройте новый чат из папки проекта. Нужен Python 3. Обработчик проверяет только наличие каталога `openspec/changes` в текущей папке или выше. Он добавляет краткое правило выбора навыка, не читает сообщения и файлы проекта, не вызывает модель и ничего не записывает.
+
+Если проект уже использует [правила Spydell](skills/spydell/assets/agents-block.md) с `spydell-plan`, они также направляют ведущего к планированию. Для прямого вызова используйте `$spydell-plan`.
+
 ```bash
 codex plugin marketplace add sv-kozlov/spydell
 codex plugin add spydell@spydell

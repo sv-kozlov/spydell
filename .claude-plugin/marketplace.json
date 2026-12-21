@@ -5,15 +5,15 @@
     "url": "https://github.com/sv-kozlov"
   },
   "metadata": {
-    "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
-    "version": "0.8.0"
+    "description": "Spydell и OpenSpec. Пять основных навыков, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
+    "version": "0.8.1"
   },
   "plugins": [
     {
       "name": "spydell",
       "source": "./",
-      "description": "Spydell и OpenSpec. Четыре основных навыка, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
-      "version": "0.8.0",
+      "description": "Spydell и OpenSpec. Пять основных навыков, десять специалистов и общая библиотека методик для анализа, реализации и проверки.",
+      "version": "0.8.1",
       "category": "productivity",
       "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd"]
     }
