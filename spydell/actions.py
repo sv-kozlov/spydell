@@ -149,6 +149,14 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
                 and result["cli"] != "all_done"
             ):
                 result["issues"].append("Список задач не завершён")
+            if selection and action == "finish":
+                if not selection["epics"]:
+                    result["issues"].append("Пакет вне активной очереди проекта")
+                for key, item in selection["epics"].items():
+                    if item["waiting_for"]:
+                        result["issues"].append(
+                            f"{key} — требуется MVP " + ", ".join(item["waiting_for"])
+                        )
             if action == "finish" and proof:
                 result["issues"].append("Нет полного подтверждения результатов")
     if action in ("verify", "finish"):
@@ -199,6 +207,12 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
     return result
 
 
+def pending_artifacts(state):
+    return [
+        a for a in state.status["artifacts"] if a["status"] not in ("done", "skipped")
+    ]
+
+
 def next_step(state, build=None, selection=None):
     """Select one next step from this snapshot. Only the lead changes progress."""
     from .compat import skill_issue
@@ -208,16 +222,19 @@ def next_step(state, build=None, selection=None):
 
     before = stamp(state.directory)
     cli = state.apply
-    pending = [
-        a for a in state.status["artifacts"] if a["status"] not in ("done", "skipped")
-    ]
+    pending = pending_artifacts(state)
     step, task, artifact = "blocked", None, None
     if pending:
         available = next((a for a in pending if a["status"] == "ready"), None)
         artifact = available["id"] if available else None
         action = "tasks" if artifact == "tasks" else "spec"
         result = check(state, action)
-        if artifact and (not result["issues"] or artifact == "specs"):
+        if selection:
+            result["project"] = selection
+        if selection and selection["step"] == "blocked":
+            reason = selection["reason"]
+            artifact = None
+        elif artifact and (not result["issues"] or artifact == "specs"):
             step = action
             reason = f"Подготовить {available.get('outputPath') or artifact}."
         else:

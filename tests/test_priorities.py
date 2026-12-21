@@ -164,7 +164,11 @@ class ProjectQueue(Sandbox):
 
         self.complete(self.base, "1.2")
         self.complete(self.change, "1.2", "2.2")
-        self.assertEqual(self.query()["step"], "focus")
+        done = self.query()
+        self.assertEqual(done["step"], "finish")
+        self.assertEqual(done["change"], "records")
+        self.assertEqual(list(done["completion"]), ["records", "base"])
+        self.assertTrue(all(v["step"] == "finish" for v in done["completion"].values()))
         self.assertEqual(self.query(change="base")["step"], "finish")
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
@@ -228,3 +232,52 @@ class ProjectQueue(Sandbox):
             self.assertRaisesRegex(StateError, "изменились"),
         ):
             self.query()
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_prepare_one_package_while_another_can_progress(self):
+        (self.base / "tasks.md").unlink()
+        qa = self.base / "acceptance/qa-plan.md"
+        body = qa.read_text()
+        qa.unlink()
+        r = self.query()
+        self.assertEqual(
+            (r["step"], r["change"], r["artifact"]), ("spec", "base", "qa-plan")
+        )
+        self.assertEqual(r["batch"], ["records:2.1"])
+        self.assertEqual(r["epics"]["records/open"]["waiting_for"], ["base/save"])
+        self.assertEqual(self.query(change="base")["step"], "spec")
+        write(qa, body)
+        self.assertEqual(self.query()["step"], "tasks")
+        write(self.base / "tasks.md", BASE)
+        self.assertEqual(self.query()["batch"], ["base:1.1", "base:2.1"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_project_finish_needs_current_dependency(self):
+        self.complete(self.change, "1.1", "1.2", "2.1", "2.2")
+        self.complete(self.base, "1.1", "1.2", "2.1")
+        results = self.base / "acceptance/results.json"
+        data = json.loads(results.read_text())
+        data["build"] = "old"
+        write(results, json.dumps(data))
+        self.assertEqual(self.query(change="records")["step"], "blocked")
+        gate = self.query("action", change="records", action="finish")
+        self.assertFalse(gate["evidence_complete"])
+        self.assertIn("base/save", str(gate["issues"]))
+        data["build"] = "B1"
+        write(results, json.dumps(data))
+        self.assertTrue(
+            self.query("action", change="records", action="finish")["evidence_complete"]
+        )
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_finish_requires_checks_outside_the_mvp(self):
+        matrix = self.base / "acceptance/spec-matrix.md"
+        write(matrix, matrix.read_text() + "| Retry | Duplicate | hint | 1.2 |\n")
+        self.approve(self.base)
+        self.complete(self.change, "1.1", "1.2", "2.1", "2.2")
+        self.complete(self.base, "1.1", "1.2", "2.1")
+        r = self.query()
+        self.assertEqual(r["step"], "verify")
+        self.assertEqual(r["change"], "base")
+        self.assertIn("hint", str(r["completion"]["base"]["evidence_issues"]))
+        self.assertEqual(r["completion"]["records"]["step"], "finish")

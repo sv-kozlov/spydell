@@ -4,12 +4,15 @@ import re
 from graphlib import CycleError, TopologicalSorter
 
 from . import trace
+from .actions import next_step, pending_artifacts
 from .compat import skill_issue
 from .execution import checkpoint
 from .focus import select_batch
 from .graph import analyze
 from .readiness import assess
 from .state import StateError, identifier, stamp
+
+LEAD_STEPS = {"spec", "tasks", "review", "verify"}
 
 
 def configured(project):
@@ -119,9 +122,27 @@ def _graph(result, plan, states):
     # Task nodes use change:number. Milestones use change/epic and require proof.
     edges, descriptions, owners, ready, proven = {}, {}, {}, {}, set()
     titles, paths = {}, {}
+    preparing = {
+        name: next_step(state, result["build"])
+        for name, state in states.items()
+        if pending_artifacts(state)
+    }
     for key, item in plan.items():
         change, epic = item["change"], item["epic"]
         state = states[change]
+        if change in preparing:
+            # No trustworthy task graph yet. Keep the milestone and its incoming
+            # edges so that independent packages and preparation can still run.
+            draft = preparing[change]
+            item.update(
+                {
+                    k: draft[k]
+                    for k in ("step", "next", "artifact", "issues", "revision")
+                }
+            )
+            edges[key] = item["requires"]
+            ready[key] = set()
+            continue
         gate = assess(state, epic=epic, include_tree=True, build=result["build"])
         if "tree" not in gate:
             raise StateError(f"{key} — " + (gate["issues"] or ["нет дерева задач"])[0])
@@ -158,6 +179,8 @@ def _graph(result, plan, states):
         elif focus["phase"] == "verify_mvp":
             item["step"] = "verify"
     for change, state in states.items():
+        if change in preparing:
+            continue
         tasks = state.apply["tasks"]
         graph = analyze(tasks)
         for task in tasks:
@@ -204,10 +227,11 @@ def _rank(plan, edges, owners, proven):
             continue
         priority, distance, goal = scores[node]
         if node in plan:
-            if not missing[node]:
-                continue
             plan[node].update(effective_priority=priority, unlocks=goal)
         for dep in edges[node]:
+            # Confirmed milestones no longer inherit their consumers' urgency.
+            if dep in plan and not missing[dep]:
+                continue
             score = (priority, distance - 1, goal)
             if dep not in scores or score < scores[dep]:
                 scores[dep] = score
@@ -247,25 +271,28 @@ def _order(result, plan, states):
     result["deferred"] = [
         f"{change}:{t['description'].split()[0]}"
         for change, state in states.items()
+        if not pending_artifacts(state)
         for t in state.apply["tasks"]
         if not t["done"] and f"{change}:{t['description'].split()[0]}" not in scores
     ]
     for key, item in result["epics"].items():
         if item["waiting_for"]:
             item["step"] = "blocked"
+            item["next"] = "Требуется MVP " + ", ".join(item["waiting_for"])
         elif any(targets[n] == key for n in chosen):
             item["step"] = "implement"
         elif key in targets.values():
             item["step"] = "waiting"
         elif "step" not in item:
             item["step"] = "blocked" if missing[key] else "accepted"
-    pending = next((k for k in ranked if plan[k]["step"] in ("review", "verify")), None)
+    pending = next((k for k in ranked if plan[k]["step"] in LEAD_STEPS), None)
     if pending and (not chosen or scores[pending][:2] <= scores[chosen[0]][:2]):
         step = plan[pending]["step"]
-        reason = (
-            f"{pending} — "
-            + (plan[pending]["issues"] or plan[pending]["focus"]["proof_issues"])[0]
+        item = plan[pending]
+        result.update(
+            change=item["change"], epic=item["epic"], artifact=item.get("artifact")
         )
+        reason = f"{pending} — " + _reason(item)
     elif chosen:
         step, reason = (
             "implement",
@@ -274,13 +301,40 @@ def _order(result, plan, states):
     elif mvp or any(t["blockers"] for t in plan.values()):
         step, reason = "blocked", "Проверьте препятствия активных эпиков."
     else:
-        step, reason = (
-            "focus",
-            "Проверить приёмку пакетов и согласовать следующую цель проекта.",
-        )
+        step, reason = _completion(result, states)
     if issue := skill_issue(step):
         raise StateError(issue)
     result.update(step=step, next=reason)
+
+
+def _reason(item):
+    return item.get("next") or (item["issues"] or item["focus"]["proof_issues"])[0]
+
+
+def _completion(result, states):
+    """Reuse the local full acceptance gate after the last active task."""
+    completion = {}
+    for item in result["epics"].values():
+        change = item["change"]
+        if change in completion or states[change].apply["state"] != "all_done":
+            continue
+        local = next_step(states[change], result["build"])
+        completion[change] = {
+            k: local[k] for k in ("step", "next", "issues", "evidence_issues")
+        }
+    result["completion"] = completion
+    if not completion:
+        return (
+            "focus",
+            "Проверить отложенные задачи и согласовать следующую цель проекта.",
+        )
+    # Surface incomplete evidence before recommending any package for closure.
+    change = next(
+        (name for name, entry in completion.items() if entry["step"] != "finish"),
+        next(iter(completion)),
+    )
+    result["change"] = change
+    return completion[change]["step"], change + " — " + completion[change]["next"]
 
 
 def for_change(queue, change):
@@ -298,9 +352,7 @@ def for_change(queue, change):
         for n, reason in queue["waiting"].items()
         if n.startswith(prefix)
     }
-    pending = next(
-        (k for k, v in items.items() if v["step"] in ("review", "verify")), None
-    )
+    pending = next((k for k, v in items.items() if v["step"] in LEAD_STEPS), None)
     primary = items[pending or next(iter(items))]["epic"] if items else None
     if batch:
         primary = owners[batch[0]]
@@ -309,11 +361,13 @@ def for_change(queue, change):
     if batch:
         reason = "Выполнять только выбранную группу проекта."
     elif pending:
-        reason = (items[pending]["issues"] or items[pending]["focus"]["proof_issues"])[
-            0
-        ]
+        reason = _reason(items[pending])
     elif waiting:
         reason = next(iter(waiting.values()))
+    elif blocked := next(
+        (v for v in items.values() if v["step"] == "blocked" and v.get("next")), None
+    ):
+        reason = blocked["next"]
     elif items and all(item["step"] == "accepted" for item in items.values()):
         step, reason = (
             "focus",

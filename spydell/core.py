@@ -210,10 +210,13 @@ class Reader:
             return incoming(self.project, change, paths)
         selection = None
         states = {}
-        if (
-            operation in ("next", "context", "handoff", "readiness", "dependencies")
-            or action == "implement"
-        ):
+        if operation in (
+            "next",
+            "context",
+            "handoff",
+            "readiness",
+            "dependencies",
+        ) or action in ("implement", "finish"):
             from .priorities import configured, for_change, schedule
 
             if not change or configured(self.project):
