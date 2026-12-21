@@ -226,7 +226,13 @@ class Reader:
                 selection = for_change(queue, change)
         state = states.get(change) or self.project.read(change)
         if operation == "next":
-            return next_step(state, build, selection)
+            result = next_step(state, build, selection)
+            if selection and result["step"] == "blocked":
+                from .discovery import task_draft
+
+                if draft := task_draft(state, selection):
+                    result["task_draft"] = draft
+            return result
         if operation in VIEWS:
             from .artifacts import derive
 

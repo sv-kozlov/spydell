@@ -115,6 +115,11 @@ def _table(headers, rows):
 def markdown(view):
     """Render to stdout. Never promote old observations to the requested revision."""
     kind = view["operation"]
+    if kind == "next":
+        draft = view.get("draft") or view.get("task_draft")
+        if not draft:
+            raise ValueError("Нет черновика для переноса. Сверьте next без --markdown")
+        return draft["markdown"].rstrip("\n")
     lines = [f"# {kind} · {view['change']}", ""]
     lines += ["- " + _cell(s) for s in view["issues"] + view.get("evidence_issues", [])]
     if kind == "matrix":

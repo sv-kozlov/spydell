@@ -32,13 +32,15 @@ def priorities(path):
         for _, s in trace._lines(path)
         if s.startswith("Цель проекта:")
     ]
-    if len(goals) != 1 or not goals[0]:
+    if len(goals) != 1 or goals[0] in ("", "?"):
         raise StateError("Укажите одну цель проекта в priorities.md")
     issues, plan, ranks = [], {}, {}
     for location, row in trace._rows(path, issues, keys=("эпик",)):
         if set(row) != {"инициатива", "эпик", "приоритет", "требует mvp"}:
             raise StateError(f"{location} — проверьте заголовки таблицы приоритетов")
         key, initiative = row["эпик"], row["инициатива"]
+        if initiative in ("", "?"):
+            raise StateError(f"{location} — укажите инициативу")
         if not re.fullmatch(r"[\w.-]+/[\w.-]+", key) or key in plan:
             raise StateError(f"{location} — неверный или повторный эпик {key}")
         change, epic = key.split("/")
@@ -95,10 +97,14 @@ def schedule(project, build):
     proposals = holds.copy()
     states = {}
     if not configured(project):
+        from .discovery import draft
+
+        proposal = draft(project.planning, names, holds)
         return dict(
             result,
+            draft=proposal,
             step="focus",
-            next="Ведущий сверяет цель, решения и дорожную карту. Уточнить у владельца только спорный выбор.",
+            next="Ведущий сверяет источники в draft, заполняет пропуски в draft.markdown и проверяет очередь. Уточнить только спорный выбор.",
             decision={
                 "agent": "spydell",
                 "reason": "Нет openspec/priorities.md",

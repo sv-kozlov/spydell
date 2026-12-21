@@ -92,13 +92,15 @@ def parser():
     for name, spec in SCHEMAS.items():
         cmd = commands.add_parser(
             "ask" if name == "ask" else "check",
-            help="Найти сведения" if name == "ask" else "Проверить пакет или выбрать шаг проекта через next",
+            help="Найти сведения"
+            if name == "ask"
+            else "Проверить пакет или выбрать шаг проекта через next",
         )
         if name == "execute":
             cmd.add_argument(
                 "--markdown",
                 action="store_true",
-                help="Вывести matrix или report в Markdown",
+                help="Вывести черновик next, matrix или report в Markdown",
             )
         for key, field in spec["properties"].items():
             options = {"default": argparse.SUPPRESS}
@@ -183,8 +185,8 @@ def main():
             asyncio.run(serve(reader))
         else:
             render = args.pop("markdown", False)
-            if render and args.get("operation") not in ("matrix", "report"):
-                raise ValueError("--markdown допустим для matrix и report")
+            if render and args.get("operation") not in ("matrix", "report", "next"):
+                raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
             if render:
                 from .artifacts import markdown
