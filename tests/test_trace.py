@@ -76,6 +76,11 @@ class TraceTests(unittest.TestCase):
         )
         self.assertIn("Q03", " ".join(inspect(self.directory)))
 
+    def test_qa_case_id_must_match_the_matrix_grammar(self):
+        self.matrix.write_text(HEADER + ROW.format(path="").replace("test_export", "Q-03"))
+        self.write("acceptance/qa-plan.md", "| ID | Scenario |\n|---|---|\n| Q-03 | Запись |\n")
+        self.assertIn("ID кейса должен иметь формат", " ".join(inspect(self.directory)))
+
     def test_q67_duplicate_heading_cannot_share_one_or_two_rows(self):
         self.spec.write_text(
             SPEC + "#### Scenario: Запись\n- WHEN офлайн\n- THEN повтор\n"

@@ -6,6 +6,7 @@ import re
 from collections import OrderedDict, defaultdict
 
 VERSION = re.compile(r"\bv\d+(?:\.\d+)*\b", re.IGNORECASE)
+AUTO_PAGE_CHARS = 12_000
 
 
 def classify(hit):
@@ -13,6 +14,8 @@ def classify(hit):
     text = hit["text"]
     if kind == "history":
         return "history"
+    if kind == "data":
+        return "other"
     if kind in {"code", "test"}:
         return "implementation"
     if re.search(
@@ -21,8 +24,17 @@ def classify(hit):
         return "draft"
     if kind in {"spec", "rule", "contract"}:
         return "rule"
+    # Free text is only a hint. A negated or mixed-status clause is ambiguous;
+    # leave it for the agent instead of promoting it to an established fact.
+    status = (r"проверен[а-яё]*|подтвержд[её]н[а-яё]*|измерен[а-яё]*|verified|observed|"
+              r"согласован[а-яё]*|утвержд[её]н[а-яё]*|принят[а-яё]*|approved")
+    for clause in re.split(r"[.;\n]", text):
+        if re.search(rf"\b(?:{status})\b", clause, re.IGNORECASE) and re.search(
+            r"\b(?:не|нет|без|not|never|no)\b", clause, re.IGNORECASE
+        ):
+            return "draft" if kind == "change" else "other"
     if re.search(
-        r"(?<!не )\b(проверено|подтверждено|измерено|verified|observed)\b",
+        r"\b(проверено|подтверждено|измерено|verified|observed)\b",
         text,
         re.IGNORECASE,
     ):
@@ -204,14 +216,18 @@ class Answers:
         cursor=None,
         previous=None,
         full=False,
+        auto_page=True,
     ):
         items = [(h["path"], h["line"], digest(h)) for h in hits]
         version = digest([key, items, issues, budget, full])
         prior = self.cache.get((key, previous)) if previous else None
+        if prior is not None:
+            self.cache.move_to_end((key, previous))
         result = {
             "version": version,
             "mode": "delta" if prior is not None else "full",
             "complete": not issues,
+            "required_complete": False,
             "issues": list(issues),
             "hits": [],
             "unavailable": [],
@@ -236,23 +252,32 @@ class Answers:
                 )
         selected = []
         remaining = budget * 3
+        total_cost = 0
         known = {value for _, _, value in (prior or [])}
         for h in sorted(hits, key=lambda p: not p.get("required")):
             required = h.get("required", False)
             if not required and digest(h) in known:
                 continue
             cost = len(h["text"]) + len(h["path"]) + 20
+            total_cost += cost
             if selected and not required and not full and cost > remaining:
                 result["omitted"] = result.get("omitted", 0) + 1
                 continue
             remaining -= cost
             selected.append(h)
+        if result.get("omitted"):
+            result["budget_needed"] = (total_cost + 2) // 3
+            result["complete"] = False
         if remaining < 0 and not full:
             result["over_budget"] = (
-                "Сохранены ограничения, источник и минимальный содержательный ответ."
+                "Ориентир бюджета превышен: обязательные фрагменты включены в выдачу. "
+                "Для постраничной выдачи задайте limit и прочитайте все страницы."
             )
         if prior is not None:
             result["unchanged"] = items == prior
+        if auto_page and not full and limit is None and sum(len(h["text"]) for h in selected) > AUTO_PAGE_CHARS:
+            limit = AUTO_PAGE_CHARS
+            result["page_limit"] = limit
         token = digest([version, previous, limit, [digest(h) for h in selected]])
         offset = 0
         if cursor:
@@ -294,8 +319,10 @@ class Answers:
                 return result
         else:
             result["hits"] = selected
-        if not result.get("omitted") and result["complete"] and all(key):
+        result["required_complete"] = not result["issues"]
+        if result["complete"] and all(key):
             self.cache[key, version] = items
+            self.cache.move_to_end((key, version))
             if len(self.cache) > 32:
                 self.cache.popitem(last=False)
         return result

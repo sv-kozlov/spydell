@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..compat import SCHEMAS, stamp
 from ..doctor import PACKAGE, package_info
-from ..trace import _unique
+from ..formats import decode_json as decode
 
 MAX_BYTES = 16 * 1024 * 1024
 
@@ -70,14 +70,6 @@ def fingerprint(value):
             allow_nan=False,
         ).encode()
     )
-
-
-def reject(_):
-    raise ValueError("invalid number")
-
-
-def decode(raw):
-    return json.loads(raw, object_pairs_hook=_unique, parse_constant=reject)
 
 
 def parse(data):

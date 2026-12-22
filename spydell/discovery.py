@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import constraints, trace
-from .focus import HEADER, areas
+from .focus import GOAL_PREFIXES, HEADER, areas
 from .graph import analyze
 from .state import _BOX, StateError, task_paragraph
 
@@ -129,6 +129,29 @@ def _tasks(path, lines):
     }
 
 
+GOAL_FILES = ("docs/product-map.md", "docs/PROGRESS.md")
+
+
+def project_goal(root, change=None):
+    """Resolve declarations only. A task description is never a fallback goal."""
+    goals = defaultdict(list)
+    files = [*GOAL_FILES, "openspec/priorities.md"]
+    if change:
+        files.append(f"openspec/changes/{change}/tasks.md")
+    for file in files:
+        for n, line in _lines(root / file):
+            if line.startswith(GOAL_PREFIXES):
+                text = line.partition(":")[2].strip()
+                if text not in ("", "?"):
+                    goals[text].append(f"{file}:{n}")
+    if not goals:
+        return {"status": "missing"}
+    if len(goals) > 1:
+        return {"status": "conflict", "candidates": dict(goals)}
+    text, sources = next(iter(goals.items()))
+    return {"status": "declared", "text": text, "sources": sources}
+
+
 def draft(root, names, holds, *, sources=None):
     """Gather addresses, never infer value or authorization from mention frequency."""
 
@@ -141,10 +164,10 @@ def draft(root, names, holds, *, sources=None):
     maps, links, orders = _documents(root, names, read)
     goals = defaultdict(list)
     signals = []
-    for file in ("docs/product-map.md", "docs/PROGRESS.md"):
+    for file in GOAL_FILES:
         for n, text in read(root / file):
             source = f"{file}:{n}"
-            if text.startswith("Цель проекта:"):
+            if text.startswith(GOAL_PREFIXES):
                 goals[text.partition(":")[2].strip()].append(source)
             elif re.search(
                 r"Первый сценарий|на паузе|приостановлен|возобновл[её]н",
@@ -206,7 +229,7 @@ def draft(root, names, holds, *, sources=None):
         if item["hold"]:
             continue
         for n, text in lines:
-            if text.startswith("Цель проекта:"):
+            if text.startswith(GOAL_PREFIXES):
                 goals[text.partition(":")[2].strip()].append(
                     f"openspec/changes/{name}/tasks.md:{n}"
                 )
@@ -226,7 +249,7 @@ def draft(root, names, holds, *, sources=None):
         warnings.extend(f"- {name} — {issue}" for issue in item["issues"])
     goal = next(iter(goals)) if len(goals) == 1 else "?"
     markdown = [
-        f"Цель проекта: {goal or '?'}",
+        f"Project goal: {goal or '?'}",
         "",
         "| Инициатива | Эпик | Приоритет | Требует MVP |",
         "|---|---|---|---|",
@@ -285,7 +308,7 @@ def task_draft(state, selection):
     lines = path.read_text(encoding="utf-8").splitlines()
     visible = dict(_lines(path))
     if any(
-        t.startswith(("Цель проекта:", "Главный эпик:", "MVP:", "Приёмка:"))
+        t.startswith((*GOAL_PREFIXES, "Главный эпик:", "MVP:", "Приёмка:"))
         or HEADER.fullmatch(t)
         for t in visible.values()
     ):
@@ -334,7 +357,7 @@ def task_draft(state, selection):
             lines.insert(first - 1, group)
     first = min(line or start for line, start in groups.items()) - 1
     lines[first:first] = [
-        "Цель проекта: " + selection["goal"],
+        "Project goal: " + selection["goal"],
         "Главный эпик: " + epic,
         f"## Инициатива {initiative} — {initiative}",
         f"### Эпик {epic} — {state.directory.name}",

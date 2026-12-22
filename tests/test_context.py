@@ -1,6 +1,6 @@
 import unittest
 
-from spydell.context import Answers, compare
+from spydell.context import AUTO_PAGE_CHARS, Answers, classify, compare
 
 
 def hit(text, kind="doc", required=False, path="docs/rule.md", line=1):
@@ -25,6 +25,23 @@ class ContextTests(unittest.TestCase):
         self.assertIn(self.rule, result["hits"])
         self.assertNotIn(self.example, result["hits"])
         self.assertTrue(result["over_budget"])
+        self.assertFalse(result["complete"])
+        self.assertTrue(result["required_complete"])
+        self.assertEqual(result["omitted"], 1)
+        self.assertEqual(self.cache.render(self.key, [self.example, self.rule], [],
+                                          budget=result["budget_needed"])["hits"],
+                         [self.rule, self.example])
+        self.assertIn("постраничной выдачи", result["over_budget"])
+
+    def test_reuse_keeps_hot_base_and_evicts_cold_base(self):
+        hits = [self.rule, self.example]
+        versions = [self.cache.render((str(i),), hits, [])["version"] for i in range(32)]
+        def repeat(i):
+            return self.cache.render((str(i),), hits, [], previous=versions[i])
+        self.assertEqual(repeat(0)["mode"], "delta")
+        self.cache.render(("new",), hits, [])
+        self.assertEqual(repeat(0)["hits"], [self.rule])
+        self.assertEqual(repeat(1)["mode"], "full")
 
     def test_parts_and_invalidation(self):
         page = self.cache.render(self.key, [self.rule, self.example], [], limit=128)
@@ -48,6 +65,30 @@ class ContextTests(unittest.TestCase):
             )
         self.assertEqual(content, self.rule["text"] + self.example["text"])
         self.assertTrue(page["complete"])
+
+    def test_large_required_context_is_paged_without_losing_conditions(self):
+        hits = [hit("Ограничение " + str(i) + " " + "x" * 5000, "rule", True, line=i)
+                for i in range(1, 5)]
+        page = self.cache.render(self.key, hits, [], budget=1)
+        self.assertEqual(page["page_limit"], AUTO_PAGE_CHARS)
+        self.assertFalse(page["complete"])
+        content = "".join(row["text"] for row in page["hits"])
+        self.assertTrue(page.get("cursor"))
+        while page.get("cursor"):
+            page = self.cache.render(self.key, hits, [], budget=1,
+                                     limit=AUTO_PAGE_CHARS, cursor=page["cursor"])
+            content += "".join(row["text"] for row in page["hits"])
+        self.assertTrue(page["complete"])
+        self.assertEqual(content, "".join(h["text"] for h in hits))
+
+    def test_automatic_page_cursor_restarts_when_a_condition_changes(self):
+        hits = [hit("Нельзя " + "x" * AUTO_PAGE_CHARS, "rule", True)]
+        page = self.cache.render(self.key, hits, [], budget=1)
+        changed = [dict(hits[0], text=hits[0]["text"] + "!")]
+        result = self.cache.render(self.key, changed, [], budget=1,
+                                   limit=page["page_limit"], cursor=page["cursor"])
+        self.assertTrue(result["restart"])
+        self.assertFalse(result["complete"])
 
     def test_previous_and_recipient(self):
         hits = [self.example, self.rule]
@@ -77,6 +118,25 @@ class ContextTests(unittest.TestCase):
         rows[1]["text"] = "Черновик. Retention: 90 дней"
         self.assertFalse(compare(rows)["goal"])
         self.assertTrue(compare(rows)["draft"])
+
+    def test_negated_status_is_not_promoted(self):
+        for text in (
+            "Решение не утверждено",
+            "Решение ещё не было согласовано",
+            "Подтверждение ещё не было проверено",
+            "Result not yet verified",
+            "Approved, but not verified",
+            "Работа навыков не проверена | Записать, что проверено",
+            "Сборка не подтверждена; проверено на другой версии",
+            "Результат не утверждён, но другой утверждено",
+        ):
+            with self.subTest(text=text):
+                row = hit(text, "decision")
+                self.assertEqual(classify(row), "other")
+                result = compare([row])
+                self.assertFalse(result["rule"] or result["observed"])
+        self.assertEqual(classify(hit("Не менять API. Согласовано", "decision")), "rule")
+        self.assertEqual(classify(hit("Verified. Retention: 7 days")), "observed")
 
     def test_scoped_replacement(self):
         rows = [

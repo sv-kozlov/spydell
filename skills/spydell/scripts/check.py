@@ -26,11 +26,25 @@ import sys
 
 CODE = re.compile(r"\bR\d+[_.\-:]?Q\d+(?:[_.\-][a-z])?\b")
 VALID_CODE = re.compile(r"^R\d+_Q\d+(?:_[a-z])?$")
-LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+# A bare Markdown destination can contain balanced parentheses.
+DESTINATION = r"[^\s()]"
+for _ in range(32):
+    DESTINATION = rf"(?:[^\s()]|\({DESTINATION}*\))"
+LINK = re.compile(rf'''\[[^\]\n]*\]\([ \t]*(?:<([^>]+)>|({DESTINATION}+))(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?[ \t]*\)''')
 HEADING = re.compile(r"^(#{2,3})\s+(.*\S)\s*$")
 MAP_SECTIONS = ["Назначение", "Состояние", "Принятые решения", "Открытый фронтир"]
 ACCEPTANCE_SECTIONS = ["Ревизии", "Тесты", "Ревью", "QA", "Повторившиеся классы", "Не выполнено"]
-STATUSES = {"пройден", "не пройден", "заблокирован"}
+STATUSES = {"passed", "failed", "blocked"}
+STATUS_ALIASES = {
+    "pass": "passed", "пройден": "passed",
+    "fail": "failed", "не пройден": "failed", "провален": "failed",
+    "заблокирован": "blocked",
+}
+
+
+def qa_status(value):
+    label = value.strip().casefold()
+    return STATUS_ALIASES.get(label, label)
 READY = "ready-for-build"
 CLASSES = {"сильная", "средняя", "лёгкая", "легкая"}
 EFFORTS = {"низкий", "средний", "высокий", "максимальный"}
@@ -106,7 +120,8 @@ def check_map(path, issues):
             if code in seen:
                 issue(issues, "map.duplicate", f"Код {code} записан в решениях дважды", str(path))
             seen[code] = True
-    for target in LINK.findall(text):
+    for bracketed, plain in LINK.findall(text):
+        target = bracketed or plain
         if re.match(r"^[a-z]+://|^mailto:|^#", target):
             continue
         local = target.split("#", 1)[0]
@@ -284,13 +299,19 @@ def check_acceptance(path, issues):
     for report in (path.parent / "acceptance" / "qa-report.md", path.parent / "qa-report.md"):
         if not report.exists():
             continue
-        latest = {}  # a re-run after a fix adds a row; the last row of a case is its current result
+        check_qa(report, issues)
+        latest = {}  # Duplicate IDs are reported by check_qa, including repeated runs.
         for row in table_rows(report.read_text(encoding="utf-8")):
             if column(row, "статус", "status") is not None:
-                latest[next(iter(row.values()), "").strip()] = (column(row, "статус", "status") or "").strip().lower()
+                case = row.get("id", row.get("кейс", next(iter(row.values()), ""))).strip()
+                latest[case] = qa_status(column(row, "статус", "status") or "")
+        if not latest:
+            issue(issues, "acceptance.qa", "В отчёте QA нет таблицы статусов", str(path))
         for case, status in latest.items():
-            if status in ("не пройден", "заблокирован") and not any(re.search(rf"(?<![\w-]){re.escape(case)}(?![\w-])", item)
-                                                                     for item in open_items):
+            if not case or status not in STATUSES:
+                issue(issues, "acceptance.qa", f"Проверьте ID и статус QA-кейса «{case}»: {status}", str(path))
+            elif status != "passed" and not any(re.search(rf"(?<![\w-]){re.escape(case)}(?![\w-])", item)
+                                                 for item in open_items):
                 issue(issues, "acceptance.qa", f"Кейс {case} «{status}», но не записан в «Не выполнено» с владельцем "
                       "и следующим шагом — ворота не закрываются", str(path))
         break
@@ -298,6 +319,7 @@ def check_acceptance(path, issues):
 
 def check_qa(path, issues):
     rows = [row for row in table_rows(path.read_text(encoding="utf-8")) if column(row, "статус", "status") is not None]
+    seen = set()
     if not rows:
         issue(issues, "qa.table", "Нет таблицы кейсов со столбцом «Статус»", str(path))
     for row in rows:
@@ -305,11 +327,17 @@ def check_qa(path, issues):
             issue(issues, "qa.row", f"Число ячеек не совпадает с заголовком (экранируй | как \\|): {row['_mismatch'][:80]}",
                   str(path))
             continue
-        case = next(iter(row.values()), "?")
-        status = (column(row, "статус", "status") or "").strip().lower()
+        case = row.get("id", row.get("кейс", ""))
+        if not case.strip():
+            issue(issues, "qa.id", "У кейса отсутствует ID", str(path))
+        elif case.strip().casefold() in seen:
+            issue(issues, "qa.duplicate", f"Повторный ID QA-кейса: {case}", str(path))
+        else:
+            seen.add(case.strip().casefold())
+        status = qa_status(column(row, "статус", "status") or "")
         if status not in STATUSES:
             issue(issues, "qa.status", f"Кейс {case}: статус «{status}» не из {sorted(STATUSES)}", str(path))
-        elif status == "пройден" and not (column(row, "доказательств", "evidence") or "").strip(" -—"):
+        elif status == "passed" and not (column(row, "доказательств", "evidence") or "").strip(" -—"):
             issue(issues, "qa.evidence", f"Кейс {case} пройден без доказательства", str(path))
 
 

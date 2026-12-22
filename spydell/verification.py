@@ -11,24 +11,9 @@ from .state import Project, identifier
 
 
 def _references(text):
-    fence = None
-    for line, body in enumerate(text.splitlines(), 1):
-        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", body)
-        if marker:
-            if fence is None:
-                fence = marker[1]
-            elif marker[1].startswith(fence):
-                fence = None
-            continue
-        if fence:
-            continue
-        # Keep offsets when masking inline code examples.
-        body = re.sub(r"(`+).*?\1", lambda item: " " * len(item[0]), body)
-        for match in links.LINK.finditer(body):
-            group = 2 if match[2] else 3
-            url = match[group]
-            if not re.match(r"^(?:[\w+.-]+:|/)", url):
-                yield line, match.start(group) + 1, url
+    for ref in links.occurrences(text):
+        if not re.match(r"^(?:[\w+.-]+:|/)", ref.target):
+            yield ref.line, ref.column, ref.target, ref.relation
 
 
 def incoming(project: Project, change: str, paths: list[str]) -> dict:
@@ -69,7 +54,7 @@ def incoming(project: Project, change: str, paths: list[str]) -> dict:
         read(path, source=path)
         if path not in query.documents:
             continue
-        for line, column, url in _references(query.documents[path][0]):
+        for line, column, url, relation in _references(query.documents[path][0]):
             address, _, anchor = url.partition("#")
             target = links.target(path, address)
             if target not in targets:
@@ -82,6 +67,7 @@ def incoming(project: Project, change: str, paths: list[str]) -> dict:
                     "column": column,
                     "source_revision": revisions[path],
                     "url": url,
+                    "relation": relation,
                     "target": target,
                     "anchor": unquote(anchor),
                     "target_revision": revisions.get(target),

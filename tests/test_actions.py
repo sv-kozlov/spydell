@@ -169,6 +169,12 @@ class ActionChecks(Sandbox):
             if action == "finish":
                 self.assertIn("## Архивирование", str(guide))
                 self.assertIn("не даёт разрешения", str(guide))
+        links_guide = reader.call(
+            "ask", {"source": "guide", "question": "типы ссылок", "action": "verify"}
+        )
+        self.assertTrue(links_guide["complete"], links_guide["issues"])
+        self.assertIn("link-types.md", {h["path"].split("/")[-1] for h in links_guide["hits"]})
+        self.assertIn("spydell:evid", str(links_guide["hits"]))
         for args in (
             {"operation": "action", "action": "review"},
             {"operation": "action"},
@@ -214,6 +220,8 @@ class ActionChecks(Sandbox):
                 params = {"operation": "action", "action": action, "change": "records"}
                 if action == "implement":
                     params.update(task="1.1", proposed="1.1")
+                if action == "finish":
+                    params["build"] = "19"
                 result = Reader(project).call("execute", params)
                 snapshot.assert_called_once_with("records")
             self.assertFalse(result["authorized"])
@@ -224,6 +232,7 @@ class ActionChecks(Sandbox):
                 self.assertEqual(result["checkpoint"]["line"], 1)
             if action in ("verify", "finish"):
                 self.assertEqual(result["evidence_complete"], action == "finish")
+                self.assertIn("формальная", result["evidence_scope"])
         # Simulate the receiving agent opening the saved package in a fresh process.
         import subprocess
         import sys
@@ -241,9 +250,17 @@ class ActionChecks(Sandbox):
                 "records",
                 "--action",
                 "finish",
+                "--build",
+                "19",
             ]
         )
         self.assertEqual(json.loads(raw), result)
+        no_build = Reader(project).call(
+            "execute", {"operation": "action", "action": "finish", "change": "records"}
+        )
+        self.assertFalse(no_build["evidence_complete"])
+        self.assertIn("Не указана проверяемая сборка", str(no_build["evidence_issues"]))
+        self.assertIn("Нет полного подтверждения результатов", no_build["issues"])
         for file, addition in [
             ("proposal.md", "### New Capabilities\n- `events`\n"),
             ("design.md", "## Open Questions\n- 1.1 Contract contradiction.\n"),

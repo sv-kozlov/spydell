@@ -1,6 +1,7 @@
 """Exercise skills/spydell/scripts/check.py on temporary fixtures."""
 
 import json
+import importlib.util
 from pathlib import Path
 import subprocess
 import sys
@@ -50,6 +51,16 @@ class CheckScriptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0 if report["valid"] else 1)
         return report
 
+    def test_qa_status_aliases_agree_with_the_main_utility(self):
+        from spydell.trace import check_status
+
+        spec = importlib.util.spec_from_file_location("spydell_standalone_check", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for label in ("passed", "pass", "пройден", "failed", "fail", "не пройден", "провален", "blocked", "заблокирован"):
+            with self.subTest(label=label):
+                self.assertEqual(module.qa_status(label), check_status(label))
+
     def codes(self, report):
         return {item["code"] for item in report["issues"]}
 
@@ -61,6 +72,21 @@ class CheckScriptTests(unittest.TestCase):
                          {"map.section", "map.code", "map.duplicate", "map.link"})
         grouped = MAP.replace("| R1_Q2 | Second", "Decisions from another round.\n\n| R1_Q1 | Second")
         self.assertEqual(self.codes(self.check("map", self.write("map.md", grouped))), {"map.duplicate"})
+
+    def test_map_accepts_parentheses_in_target(self):
+        self.write("roadmap.md", "# Roadmap\n")
+        self.write("spec(v2).md", "# Terms\n")
+        text = MAP + '\n[terms](spec(v2).md "spydell:req")\n'
+        self.assertTrue(self.check("map", self.write("map.md", text))["valid"])
+
+    def test_map_checks_missing_typed_links(self):
+        self.write("roadmap.md", "# Roadmap\n")
+        for role in ("rule", "req", "evid", "nav"):
+            for title in (f'"spydell:{role}"', f"'spydell:{role}'", f'(spydell:{role})'):
+                with self.subTest(role=role, title=title):
+                    text = MAP + f'\n[источник](missing.md {title})\n'
+                    result = self.check("map", self.write("map.md", text))
+                    self.assertIn("map.link", self.codes(result))
 
     def test_several_paths(self):
         self.write("a/roadmap.md", "# Roadmap\n")
@@ -123,7 +149,15 @@ class CheckScriptTests(unittest.TestCase):
         self.assertTrue(self.check("acceptance", self.write("acceptance.md", listed))["valid"])
         self.write("qa-report.md", "| ID | Статус | Доказательство |\n| --- | --- | --- |\n"
                    "| QA-2 | не пройден | |\n| QA-2 | пройден | b.png |\n")
-        self.assertTrue(self.check("acceptance", self.write("acceptance.md", good))["valid"])
+        self.assertIn("qa.duplicate", self.codes(self.check("acceptance", self.write("acceptance.md", good))))
+        self.write("qa-report.md", "| Scenario | ID | Status | Evidence |\n|---|---|---|---|\n"
+                   "| login | QA-2 | failed | trace |\n")
+        self.assertIn("acceptance.qa", self.codes(self.check("acceptance", self.write("acceptance.md", good))))
+        self.assertTrue(self.check("acceptance", self.write("acceptance.md", listed))["valid"])
+        self.write("qa-report.md", "| ID | Status | Evidence |\n|---|---|---|\n| QA-2 | unknown | |\n")
+        self.assertIn("acceptance.qa", self.codes(self.check("acceptance", self.write("acceptance.md", listed))))
+        self.write("qa-report.md", "| ID | Status | Evidence |\n|---|---|---|\n| QA-2 | passed | |\n")
+        self.assertIn("qa.evidence", self.codes(self.check("acceptance", self.write("acceptance.md", good))))
 
     def test_qa(self):
         good = ("| ID | Статус | Доказательство |\n| --- | --- | --- |\n"
@@ -131,6 +165,11 @@ class CheckScriptTests(unittest.TestCase):
         self.assertTrue(self.check("qa", self.write("qa-report.md", good))["valid"])
         broken = good.replace("screenshot.png", "").replace("заблокирован", "ок")
         self.assertEqual(self.codes(self.check("qa", self.write("qa-report.md", broken))), {"qa.evidence", "qa.status"})
+        english = good.replace("Статус", "Status").replace("Доказательство", "Evidence").replace("пройден", "passed").replace("заблокирован", "blocked")
+        self.assertTrue(self.check("qa", self.write("qa-report.md", english))["valid"])
+        self.assertIn("qa.evidence", self.codes(self.check("qa", self.write("qa-report.md", english.replace("screenshot.png", "")))))
+        self.assertIn("qa.id", self.codes(self.check("qa", self.write("qa-report.md", english.replace("QA-1", "")))))
+        self.assertIn("qa.id", self.codes(self.check("qa", self.write("qa-report.md", english.replace("| ID |", "| Name |")))))
         escaped = good.replace("screenshot.png", "https://ci\\|build.png")
         self.assertTrue(self.check("qa", self.write("qa-report.md", escaped))["valid"])
         raw = good.replace("screenshot.png", "https://ci|build.png")

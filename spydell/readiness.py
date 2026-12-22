@@ -4,7 +4,7 @@ import hashlib
 import re
 from pathlib import Path
 
-from . import constraints
+from . import constraints, links
 from .graph import analyze
 from .state import Snapshot
 from .trace import inspect
@@ -38,7 +38,13 @@ def read(path):
 def declared_gaps(directory):
     """One existing delta can satisfy the CLI glob even when others are absent."""
     proposal = read(directory / "proposal.md")
-    names = set(re.findall(r"\]\(specs/([\w./-]+)/spec\.md(?:#[^)]*)?\)", proposal))
+    names = set()
+    for _, target, role in links.references(proposal):
+        if role in {"spydell:nav", "spydell:evid"}:
+            continue
+        match = re.fullmatch(r"specs/([\w./-]+)/spec\.md(?:#[^)]*)?", target)
+        if match:
+            names.add(match[1])
     section = False
     for line in proposal.splitlines():
         if line.startswith("#"):
@@ -66,47 +72,73 @@ def missing_deltas(state):
 
 
 def qa_issues(text):
-    if re.search(
-        r"(?im)^\s*(?:user |пользовательск\w* )?QA (?:неприменим\w*|not applicable|does not apply)\s*[:.—-]\s*\w.{5,}",
-        text,
-    ):
+    nonempty = [line.strip() for line in text.splitlines() if line.strip()]
+    exception = re.compile(
+        r"(?:user |пользовательск\w* )?QA (?:неприменим\w*|not applicable|does not apply)\s*[:.—-]\s*(\w.{5,})",
+        re.IGNORECASE,
+    )
+    exceptions = [match for line in nonempty if (match := exception.fullmatch(line))]
+    if exceptions:
+        if len(nonempty) != 1:
+            return ["acceptance/qa-plan.md — причина неприменимости QA должна быть единственной строкой плана"]
+        if re.match(r"(?:todo|tbd)\b", exceptions[0][1].strip(), re.IGNORECASE):
+            return ["acceptance/qa-plan.md — заполните причину неприменимости QA"]
         return []
     expected = [
+        ("id",),
+        ("роль", "role"),
         ("предусловие", "preconditions"),
         ("действия", "actions"),
         ("ожидаемый результат", "expected result"),
         ("наблюдение", "observed by"),
         ("сценарий", "scenario"),
+        ("исполнитель", "executor"),
     ]
     header = None
     count = 0
-    for i, line in enumerate(text.splitlines(), 1):
+    seen = set()
+    lines = text.splitlines()
+    for i, line in enumerate(lines, 1):
         if not line.strip().startswith("|"):
             header = None
             continue
-        cells = [
-            c.strip().lower() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))
-        ]
+        raw_cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        cells = [c.lower() for c in raw_cells]
         if header is None:
             if all(any(name in cells for name in pair) for pair in expected):
+                separator = lines[i].strip() if i < len(lines) else ""
+                sep_cells = [c.strip() for c in re.split(r"(?<!\\)\|", separator.strip("|"))]
+                if (len(set(cells)) != len(cells) or len(sep_cells) != len(cells)
+                        or any(not re.fullmatch(r":?-{3,}:?", cell) for cell in sep_cells)):
+                    return [f"acceptance/qa-plan.md:{i} — проверьте заголовки и разделитель таблицы"]
                 header = [
                     next(cells.index(k) for k in pair if k in cells)
                     for pair in expected
                 ]
+                width = len(cells)
             continue
         if all(not cell.strip("-: ") for cell in cells):
             continue
+        if len(cells) != width:
+            return [f"acceptance/qa-plan.md:{i} — число ячеек не совпадает с заголовком"]
         if any(
-            j >= len(cells) or cells[j] in {"", "—", "-", "todo", "tbd", "?"}
+            j >= len(cells) or (value := cells[j].strip("`").strip()) in {"", "—", "-", "?", "n/a"}
+            or re.fullmatch(r"(?:todo|tbd)\b.*|<!--.*?-->|<[^<>]+>", value)
             for j in header
         ):
             return [f"acceptance/qa-plan.md:{i} — неполный критерий"]
+        case = raw_cells[header[0]]
+        if not re.fullmatch(r"Q(?:A-)?[0-9]+", case):
+            return [f"acceptance/qa-plan.md:{i} — ID кейса должен иметь формат Q01 или QA-1"]
+        if case in seen:
+            return [f"acceptance/qa-plan.md:{i} — повторный ID проверки {case}"]
+        seen.add(case)
         count += 1
     return (
         []
         if count
         else [
-            "acceptance/qa-plan.md — нужны условия, сценарий, действия, результат и наблюдение либо причина неприменимости QA"
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA"
         ]
     )
 

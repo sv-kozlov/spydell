@@ -212,7 +212,8 @@ artifacts:
       what measures it, on which stand and data, and the threshold. A functional test does not cover it.
 
       Each case: ID, role, preconditions, exact actions, expected result, how it is observed, linked scenario,
-      executor (agent or human). Cases with irreversible actions or visual judgement go to a human.
+      executor (agent or human). Fill every field and use a unique ID in the Q01 or QA-1 form; state an actual absence explicitly.
+      Cases with irreversible actions or visual judgement go to a human.
       For risky UI add at most one exploratory session: what to look for and a timebox.
 
       Test data: refer to test accounts, seeds and the environment file by name only. Never put secrets,

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from spydell.readiness import assess, revision
+from spydell.readiness import assess, declared_gaps, qa_issues, revision
 from spydell.state import Snapshot
 
 
@@ -50,6 +50,18 @@ class ReadinessTests(unittest.TestCase):
             f"Независимое ревью: готово\nПроверенная редакция: {revision(self.root)}\n"
         )
 
+    def test_typed_required_spec_links_cannot_hide_missing_deltas(self):
+        proposal = self.root / "proposal.md"
+        for title in ('', ' "spydell:rule"', ' "spydell:req"', ' "other"'):
+            with self.subTest(title=title):
+                proposal.write_text(f'[спека](specs/missing/spec.md{title})')
+                self.assertEqual(declared_gaps(self.root), ["specs/missing/spec.md"])
+        for title in (' "spydell:nav"', ' "spydell:evid"'):
+            proposal.write_text(f'[спека](specs/missing/spec.md{title})')
+            self.assertEqual(declared_gaps(self.root), [])
+            proposal.write_text(f'### New Capabilities\n- `missing`\n[спека](specs/missing/spec.md{title})')
+            self.assertEqual(declared_gaps(self.root), ["specs/missing/spec.md"])
+
     def test_scoped_evidence(self):
         result = assess(self.state)
         self.assertIn("1.2", result["ready"])
@@ -77,6 +89,27 @@ class ReadinessTests(unittest.TestCase):
         self.assertFalse(assess(self.state)["candidates"])
         self.review.unlink()
         self.assertIn("spec-review", str(assess(self.state)["issues"]))
+
+    def test_qa_case_requires_the_complete_template_and_unique_ids(self):
+        header = "| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |\n"
+        separator = "|---|---|---|---|---|---|---|---|\n"
+        row = "| Q01 | user | ready | run | shown | screen | valid | agent |\n"
+        self.assertEqual(qa_issues(header + separator + row), [])
+        for body in (
+            header.replace("Role | ", "") + separator + row,
+            header + separator + row.replace("| agent |", "| — |"),
+            header + separator + row.replace("| agent |", "| <!-- executor --> |"),
+            header + separator + row.replace("| agent |", "| `TODO` |"),
+            header + separator + row.replace("| Q01 |", "| Q-01 |"),
+            header + separator + row.replace("| Q01 |", "| q01 |"),
+            header + separator + row + row,
+            header + row,
+            header + separator + row.replace("| shown |", "| shown | extra |"),
+            "QA неприменим — фоновая операция без интерфейса.\n" + header + separator + row,
+            "User QA not applicable: TODO explain why",
+        ):
+            with self.subTest(body=body):
+                self.assertTrue(qa_issues(body))
 
     def test_low_risk_single_spec_requires_current_scope_and_reason(self):
         spec = self.root / "specs/log/spec.md"

@@ -208,12 +208,18 @@ class ProjectQueue(Sandbox):
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_missing_priority_and_inconsistent_goal(self):
+        product = self.root / "docs/product-map.md"
+        write(product, "Project goal: Different outcome")
+        with self.assertRaisesRegex(StateError, "Расходятся цели"):
+            self.query()
+        write(product, GOAL.replace("Цель проекта:", "Project goal:"))
         self.plan.unlink()
         self.assertEqual(self.query()["unranked"], ["base", "records"])
         self.assertEqual(self.query(change="records")["batch"], ["1.1"])
         write(self.plan, PLAN.replace("base/save |\n", "other/save |\n"))
         with self.assertRaisesRegex(StateError, "other/save"):
             self.query()
+        product.unlink()
         write(self.plan, PLAN.replace(GOAL, "Цель проекта: Иная"))
         with self.assertRaisesRegex(StateError, "цель"):
             self.query()

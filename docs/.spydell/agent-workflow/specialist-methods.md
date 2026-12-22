@@ -1,6 +1,6 @@
 # Перенос методов startup-team в Spydell
 
-[Указатель методов для работы](../../../skills/spydell/references/methods/index.md) · [Краткие примеры](../../../skills/spydell/references/practical-methods.md) · [Происхождение](../../../skills/spydell/references/sources.md)
+[Указатель методов для работы](../../../skills/spydell/references/methods/index.md "spydell:nav") · [Краткие примеры](../../../skills/spydell/references/practical-methods.md "spydell:nav") · [Происхождение](../../../skills/spydell/references/sources.md "spydell:nav")
 
 ## Объём
 

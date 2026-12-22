@@ -2,10 +2,11 @@
 
 import os
 import re
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 from . import links
+from .contracts import is_contract, structured_source_allowed
 from .state import identifier
 
 RULES = {
@@ -18,6 +19,9 @@ RULES = {
 }
 ARCHIVE = {"archive", "archives", "архив", "history"}
 CONTRACTS = {".yaml", ".yml", ".json", ".proto"}
+EVIDENCE_FILES = {".json", ".jsonl", ".yaml", ".yml", ".toml", ".csv", ".log", ".proto"}
+MAX_EVIDENCE_BYTES = 1_000_000
+DATA = {".jsonl", ".json", ".yaml", ".yml"}
 CODE = {
     ".py",
     ".js",
@@ -38,6 +42,8 @@ CODE = {
     ".vue",
     ".sh",
     ".sql",
+    ".toml",
+    ".arch",
     ".css",
     ".html",
 }
@@ -64,7 +70,9 @@ def kind(path):
         return "history"
     if path in RULES or Path(path).name == "AGENTS.md":
         return "rule"
-    if Path(path).suffix in CODE:
+    if Path(path).suffix.lower() in DATA and not path.endswith("/.openspec.yaml"):
+        return "data"
+    if Path(path).suffix.lower() in CODE:
         return (
             "test"
             if re.search(r"(^|[/._-])tests?[/._-]", path, re.IGNORECASE)
@@ -111,24 +119,28 @@ class Index:
         history: bool = False,
         paths: list[str] | None = None,
         full: bool = False,
+        defer_evidence: bool = False,
     ) -> dict:
         if change is not None:
             identifier(change)
+        if full and defer_evidence:
+            raise ValueError("При полном чтении свидетельства не откладываются")
         if self.root.resolve(strict=True) != self.root:
             raise ValueError("Изменился корень проекта")
-        query = _Query(self, change, history)
+        query = _Query(self, change, history, defer_evidence=defer_evidence)
         result = query.search(question, paths, full)
         self._cache = query.documents
         return result
 
 
 class _Query:
-    def __init__(self, index, change, history):
+    def __init__(self, index, change, history, defer_evidence=False):
         self.root = index.root
         self.prefix = f"openspec/changes/{change}/" if change else ""
         self.history = history
         self.cache = index._cache
         self.documents = {}
+        self.evidence_documents = {}
         self.ids = defaultdict(list)
         self.references = defaultdict(list)
         self.issues = []
@@ -136,6 +148,10 @@ class _Query:
         self.contracts = set()
         self.hits = {}
         self.queue = deque()
+        self.expanded = set()
+        self.defer_evidence = defer_evidence
+        self.deferred_evidence = []
+        self.contract_link_types = defaultdict(set)
 
     def files(self):
         def error(exc):
@@ -196,7 +212,7 @@ class _Query:
                 return False
         return current.is_file() and current.stat().st_nlink == 1
 
-    def read(self, path, anchor="", source=""):
+    def read(self, path, anchor="", source="", raw_evidence=False):
         path = str(Path(path))
 
         if (
@@ -209,23 +225,43 @@ class _Query:
                 self.issues.append(f"{source} — другое изменение {path}")
             return []
         ext = Path(path).suffix.lower()
+        data = ext in DATA and path not in RULES and not path.endswith("/.openspec.yaml")
         try:
+            if data and ext in CONTRACTS and not structured_source_allowed(Path(path)):
+                raise ValueError
+            if raw_evidence and ext in EVIDENCE_FILES:
+                if path not in self.evidence_documents:
+                    if not self.safe(path) or (self.root / path).stat().st_size > MAX_EVIDENCE_BYTES:
+                        raise ValueError
+                    text = (self.root / path).read_text(encoding="utf-8")
+                    self.evidence_documents[path] = (text, [links.Fragment(path, 1, text)])
+                text, parts = self.evidence_documents[path]
+                result = links.address(path, text, parts, anchor)
+                if not result:
+                    self.issues.append(f"{source} — пустой или неоднозначный адрес {path}#{anchor}")
+                return result
             if path not in self.documents:
                 if not self.safe(path):
                     raise ValueError
-                if (
-                    ext in CONTRACTS
-                    and path not in RULES
-                    and not path.endswith("/.openspec.yaml")
-                ):
+                if ext in DATA | {".toml", ".arch"} and (self.root / path).stat().st_size > MAX_EVIDENCE_BYTES:
+                    raise ValueError
+                if ext == ".proto":
                     self.contracts.add(path)
                     return []
-                if ext not in CODE | {".md", ".txt", ".yaml", ".yml"}:
+                if ext not in CODE | DATA | {".md", ".txt"}:
                     raise ValueError
                 text = (self.root / path).read_text(encoding="utf-8")
                 if path in self.cache and self.cache[path][0] == text:
                     parts = self.cache[path][1]
-                elif ext in CODE:
+                elif ext in CODE or data:
+                    if ext in CONTRACTS:
+                        try:
+                            if is_contract(Path(path), text):
+                                self.contracts.add(path)
+                                return []
+                        except ValueError:
+                            self.issues.append(f"{source} — некорректный формат {path}")
+                            return []
                     parts = [links.Fragment(path, 1, text)]
                 else:
                     parts = list(links.parse(path, text))
@@ -243,12 +279,22 @@ class _Query:
             )
             return []
 
-    def add(self, part, basis, required=True):
+    def add(self, part, basis, required=True, link_type=None):
         key = (part.path, part.line)
-        if key in self.hits:
+        existing = self.hits.get(key)
+        if existing:
             if required and not self.hits[key]["required"]:
                 self.hits[key].update(required=True, basis=basis)
-            return
+            if link_type:
+                types = self.hits[key].setdefault("link_types", [])
+                if link_type not in types:
+                    types.append(link_type)
+                    types.sort()
+            # A wider range can start on the same line. Its remaining text
+            # and nested links must survive a previous, shorter selection.
+            if len(existing["text"]) >= len(part.text):
+                return
+            required = existing["required"]
         category = kind(part.path)
         self.hits[key] = {
             "path": part.path,
@@ -260,19 +306,62 @@ class _Query:
             or category == "rule"
             or bool(CONDITION.search(part.text)),
         }
+        if existing and "link_types" in existing:
+            self.hits[key]["link_types"] = existing["link_types"]
+        elif link_type:
+            self.hits[key]["link_types"] = [link_type]
         if category in {"code", "test"}:
             self.notes.add(
                 "Проверены только указанные фрагменты рабочей копии. Полнота охвата и результат запуска тестов не установлены."
             )
-        elif category != "history":
+        elif category == "data":
+            self.notes.add("Данные прочитаны как текст; их содержание и результаты не проверены.")
+        elif category != "history" and not (
+            link_type == "evid" and Path(part.path).suffix.lower() in EVIDENCE_FILES
+        ):
             self.queue.append(part)
 
-    def follow(self, part):
-        origin = f"{part.path}:{part.line}"
-        for label, target in links.links(part.text):
+    def follow(self, part, *, direct=True):
+        for ref in links.occurrences(part.text):
+            label, target = ref.label, ref.target
+            origin = f"{part.path}:{part.line + ref.line - 1}"
+            link_type = None if ref.relation == "reference" else ref.relation
+            if link_type == "nav":
+                self.notes.add(
+                    "Навигационные ссылки доступны в исходных фрагментах; "
+                    "для чтения цели укажите её явно."
+                )
+                continue
+            # Keep the originating claim together with its local conditions,
+            # including the address of any evidence that was deferred.
+            if (part.path, part.line) in self.hits and (link_type or not re.match(r"^\w+:", target)):
+                self.hits[part.path, part.line]["required"] = True
+            if link_type == "evid" and self.defer_evidence:
+                if re.match(r"^\w+:", target):
+                    address = "внешний источник"
+                else:
+                    file, separator, anchor = target.partition("#")
+                    path = links.target(part.path, file)
+                    address = (
+                        "недоступный путь"
+                        if Path(path).is_absolute() or ".." in Path(path).parts
+                        else path + (separator + anchor if separator else "")
+                    )
+                self.deferred_evidence.append({
+                    "source": origin,
+                    "target": address,
+                })
+                continue
+            if link_type == "evid":
+                self.notes.add(
+                    "Ссылка на свидетельство не подтверждает проверку; "
+                    "сверьте содержание, версию и результат."
+                )
             if re.match(r"^\w+:", target):
                 if "figma." in target or re.search("экран|макет", label, re.IGNORECASE):
                     self.layout(origin, target)
+                if link_type:
+                    self.issues.append(f"{origin} — внешний типизированный источник не прочитан")
                 continue
             file, _, anchor = target.partition("#")
             path = links.target(part.path, file)
@@ -280,17 +369,48 @@ class _Query:
                 self.layout(origin, target)
                 if not self.safe(path):
                     self.issues.append(f"{origin} — макет недоступен {path}")
+                elif link_type in {"rule", "req", "evid"}:
+                    self.issues.append(f"{origin} — содержимое источника {path} не прочитано")
                 continue
-            found = self.read(path, anchor, origin)
+            # A reference in a linked document is not a new search root.
+            # Keep addressed UI chains and explicit mandatory instructions.
+            if (not direct and not link_type and not CONDITION.search(ref.context)
+                    and not (anchor and kind(path) == "design")):
+                self.notes.add("Вложенные обычные ссылки остаются в тексте. Для чтения укажите --path.")
+                continue
+            ids = links.label_ids(label)
+            strict = link_type in {"rule", "req"} and path.lower().endswith(".md")
+            if strict and not ids and (links.NUMBER.search(label) or links.DECISION.search(label)):
+                # Check the label even if this file has already been read in full.
+                self.issues.append(f"{origin} — неоднозначный набор номеров в ссылке на {path}")
+            key = (path, anchor, tuple(sorted(ids)), "/" in label, link_type)
+            if key in self.expanded:
+                continue
+            before = len(self.issues)
+            if link_type == "evid" and Path(path).suffix.lower() in EVIDENCE_FILES:
+                found = self.read(path, anchor, origin, raw_evidence=True)
+            else:
+                found = self.read(path, anchor, origin)
+            if link_type and path in self.contracts:
+                self.contract_link_types[path].add(link_type)
             # A link to a numbered object names that object within the document.
-            ids = links.decisions(label) or links.NUMBER.findall(label)
-            if ids:
-                selected = [f for f in found if set(ids).intersection(f.ids)]
-                if selected:
-                    found = selected
+            if ids and found:
+                counts = Counter(code for f in found for code in links.fragment_ids(f))
+                unresolved = [code for code in ids if not counts[code] or (strict and counts[code] > 1)]
+                if not unresolved:
+                    found = links.labelled_sections(found, ids)
+                elif (strict or (len(unresolved) < len(ids) and "/" not in label)
+                      or links.CODE_RANGE.search(label) or links.DECISION_RANGE.search(label)):
+                    # Preserve the source when a named object is missing or ambiguous.
+                    self.issues.append(
+                        f"{origin} — не удалось однозначно выделить объекты {', '.join(unresolved)} в {path}"
+                    )
             for related in found:
-                self.add(related, f"Ссылка из {origin}")
-        if part.path.endswith("/tasks.md") and part.ids:
+                self.add(related, f"Ссылка из {origin}", link_type=link_type)
+            if len(self.issues) == before and (found or path in self.contracts):
+                self.expanded.add(key)
+        schema_template = part.path.startswith("openspec/schemas/") and "/templates/" in part.path
+        if part.path.endswith("/tasks.md") and part.ids and not schema_template:
             # Follow explicit addresses only. The CLI graph owns readiness and
             # validates malformed, cyclic and legacy sequential lists separately.
             dependencies = re.search(
@@ -302,8 +422,8 @@ class _Query:
                 for number in re.split(r"\s*,\s*", dependencies[1]):
                     self.resolve(
                         number,
-                        origin,
-                        [p for p in self.ids[number] if p.path == part.path],
+                        f"{part.path}:{part.line}",
+                        [p for p in self.documents[part.path][1] if number in p.ids],
                     )
 
     def layout(self, origin, target):
@@ -362,7 +482,12 @@ class _Query:
 
     def search(self, question, paths, full):
         fragments = []
+        # Literal path queries need global rules, but no global object index.
+        # Numbered references still resolve against the entire permitted scope.
+        addressed = paths and not full and not self.prefix and not re.search(r"\d", question)
         for path in self.files():
+            if addressed and kind(path) != "rule":
+                continue
             fragments.extend(self.read(path))
         if self.prefix and not any(p.startswith(self.prefix) for p in self.documents):
             self.issues.append(f"Не найден пакет {self.prefix}")
@@ -373,7 +498,8 @@ class _Query:
                 links.target(part.path, target.partition("#")[0])
                 for part in fragments
                 if part.path == self.prefix + "proposal.md"
-                for _, target in links.links(part.text)
+                for _, target, title in links.references(part.text)
+                if title != "spydell:nav"
                 if target.partition("#")[0].endswith("map.md")
             }
             if maps:
@@ -395,18 +521,31 @@ class _Query:
                     path, _, anchor = address.partition("#")
                     fragments.extend(self.read(path, anchor, "Запрос"))
             self.select(question, fragments, paths)
+        roots = set(self.queue)
         while self.queue:
-            self.follow(self.queue.popleft())
+            part = self.queue.popleft()
+            self.follow(part, direct=part in roots)
+        if self.deferred_evidence:
+            self.issues.append(
+                "Свидетельства отложены. Для проверки повторите с --include-evidence."
+            )
         if not self.hits and not self.contracts:
             self.issues.append(
                 "Нет совпадений в выбранных источниках. Полнота не подтверждена."
             )
-        return {
+        result = {
             "hits": list(self.hits.values()),
             "issues": list(dict.fromkeys(self.issues)),
             "contracts": sorted(self.contracts),
             "notes": sorted(self.notes),
         }
+        if self.deferred_evidence:
+            result["deferred_evidence"] = self.deferred_evidence
+        if self.contract_link_types:
+            result["contract_link_types"] = {
+                path: sorted(types) for path, types in self.contract_link_types.items()
+            }
+        return result
 
     def select(self, question, fragments, paths):
         codes = links.decisions(question) or [

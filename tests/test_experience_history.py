@@ -10,7 +10,7 @@ from unittest.mock import patch
 from spydell.experience import replay, sources, sync
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = "docs/.spydell/agent-workflow/stage-4-evidence.json"
+ARCHIVE = "docs/.spydell/agent-workflow/artifacts/stage-4-evidence.json"
 TOTALS = {
     "frozen": 953811,
     "retest": 919003,

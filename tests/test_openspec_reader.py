@@ -181,7 +181,7 @@ class NativeTests(unittest.TestCase):
         )
         self.write(
             "acceptance/qa-plan.md",
-            "| ID | Scenario | Actions | Preconditions | Expected result | Observed by |\n|---|---|---|---|---|---|\n| Q01 | Amount | load | present | amount | screen |\n| Q02 | Missing | load | absent | error | screen |\n",
+            "| ID | Role | Scenario | Actions | Preconditions | Expected result | Observed by | Executor |\n|---|---|---|---|---|---|---|---|\n| Q01 | user | Amount | load | present | amount | screen | agent |\n| Q02 | user | Missing | load | absent | error | screen | agent |\n",
         )
         rev = revision(self.path)
         self.write(

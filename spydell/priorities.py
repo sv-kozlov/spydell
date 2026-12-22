@@ -7,7 +7,7 @@ from . import constraints, trace
 from .actions import next_step, pending_artifacts
 from .compat import skill_issue
 from .execution import checkpoint
-from .focus import select_batch, task_checks
+from .focus import GOAL_PREFIXES, select_batch, task_checks
 from .graph import analyze
 from .readiness import assess
 from .state import StateError, identifier, stamp
@@ -30,7 +30,7 @@ def priorities(path):
     goals = [
         s.partition(":")[2].strip()
         for _, s in trace._lines(path)
-        if s.startswith("Цель проекта:")
+        if s.startswith(GOAL_PREFIXES)
     ]
     if len(goals) != 1 or goals[0] in ("", "?"):
         raise StateError("Укажите одну цель проекта в priorities.md")
@@ -114,6 +114,11 @@ def schedule(project, build, *, sources=None):
     path = project.planning / "openspec/priorities.md"
     original = path.read_bytes()
     goal, plan = priorities(path)
+    from .discovery import project_goal
+
+    declared = project_goal(project.planning)
+    if declared["status"] == "conflict":
+        raise StateError(f"Расходятся цели проекта: {declared['candidates']}")
     for line, text in trace._lines(path):
         if text.startswith("Пауза:"):
             name, _, reason = text.partition(":")[2].strip().partition(" — ")

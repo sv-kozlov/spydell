@@ -1,10 +1,16 @@
 """Structural coverage of a change, independent of evidence and approval."""
 
-import json
 import re
 from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
+
+from .formats import decode_json
+
+EVIDENCE_SCOPE = (
+    "Проверка полноты записей формальная. Содержание доказательств, "
+    "фактическую сборку и результаты проверяет человек или агент."
+)
 
 
 class _Scenario(NamedTuple):
@@ -184,6 +190,9 @@ def inspect(directory: Path, *, collect=None) -> list[str]:
     if plan.is_file():
         for location, row in _rows(plan, issues):
             case = row.get("id", "")
+            if case and not re.fullmatch(r"Q(?:A-)?[0-9]+", case):
+                issues.append(f"{location}: ID кейса должен иметь формат Q01 или QA-1: «{case}»")
+                continue
             if not case or case in cases:
                 issues.append(f"{location}: пустой или повторный ID проверки «{case}»")
                 continue
@@ -237,15 +246,8 @@ def check_ids(test):
     return ids, notes
 
 
-def _unique(pairs):
-    data = dict(pairs)
-    if len(data) != len(pairs):
-        raise ValueError("Повтор ключа")
-    return data
-
-
 def _structured(path):
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+    data = decode_json(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or set(data) != {"revision", "build", "checks"}:
         raise ValueError("Нужны revision, build и checks")
     if not isinstance(data["checks"], list) or not all(
@@ -307,6 +309,8 @@ def check_status(value):
         return "passed"
     if label in ("failed", "fail", "не пройден", "провален"):
         return "failed"
+    if label in ("blocked", "заблокирован"):
+        return "blocked"
     return "missing" if label == "missing" else "unknown"
 
 
@@ -348,7 +352,8 @@ def results(directory, version, required, build=None):
                 issues.append(f"{pos} — неверный источник {case}")
                 continue
             records[case] = {
-                "status": status.strip(),
+                "status": check_status(status),
+                "reported_status": status.strip(),
                 "proof": proof.strip(),
                 "source": pos,
             }

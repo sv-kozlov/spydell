@@ -26,6 +26,8 @@ SCHEMAS = {
             "change": TEXT,
             "history": FLAG,
             "full": FLAG,
+            "defer_evidence": FLAG,
+            "include_evidence": {**FLAG, "description": "Прочитать источники spydell:evid при поиске"},
             "paths": {"type": "array", "items": TEXT},
             "session": TEXT,
             "recipient": TEXT,
@@ -61,6 +63,9 @@ SCHEMAS = {
                 **TEXT,
                 "description": "Цель для краткой сверки проекта до утверждения очереди",
             },
+            "goal": {**TEXT, "description": "Текущая цель поручения для context или handoff"},
+            "criterion": {**TEXT, "description": "Как проверить результат поручения"},
+            "constraints": {**TEXT, "description": "Ограничения текущего поручения"},
             "change": TEXT,
             "action": {"type": "string", "enum": list(GUIDES)},
             "paths": {"type": "array", "items": TEXT},
@@ -102,6 +107,10 @@ def validate(name, args):
         op = args["operation"]
         if "brief" in args and (op != "next" or "change" in args):
             raise ValueError("Краткая сверка доступна только для next всего проекта")
+        if "goal" in args and op not in ("context", "handoff"):
+            raise ValueError("Укажите goal только для context или handoff")
+        if {"criterion", "constraints"} & args.keys() and not ({"goal", "brief"} & args.keys()):
+            raise ValueError("Для критерия и ограничений укажите goal или brief")
         if op != "next" and "change" not in args:
             raise ValueError("Укажите пакет через --change")
         if op in ("context", "handoff") and "task" not in args:
@@ -146,7 +155,7 @@ def validate(name, args):
             raise ValueError("Номер допустим при проверке исполнения")
     if args.get("source") == "guide" and (
         args.get("action") not in GUIDES
-        or {"change", "paths", "full", "history", "version"} & args.keys()
+        or {"change", "paths", "full", "history", "version", "defer_evidence", "include_evidence"} & args.keys()
     ):
         raise ValueError("Для справки укажите действие и тему без путей проекта")
     if "change" in args:
@@ -162,6 +171,10 @@ def validate(name, args):
             raise ValueError("Ожидается относительный путь внутри проекта")
     if args.get("full") and ("change" not in args or args.get("paths")):
         raise ValueError("Для полного пакета задайте изменение без ограничения путей")
+    if args.get("defer_evidence") and (
+        args.get("full") or args.get("include_evidence") or args.get("action") in {"verify", "finish"}
+    ):
+        raise ValueError("При проверке, завершении и полном чтении свидетельства не откладываются")
     if args.get("source") == "code" and args.get("change"):
         raise ValueError("Состояние изменения доступно только в области planning")
     if args.get("previous") and not (args.get("recipient") and args.get("session")):
@@ -233,13 +246,22 @@ class Reader:
                         from .brief import summarize
 
                         return summarize(
-                            self.project, queue, options["brief"], build, sources
+                            self.project, queue, options["brief"], build, sources,
+                            criterion=options.get("criterion"),
+                            constraints=options.get("constraints"),
                         )
                     return queue
                 selection = for_change(queue, change)
         state = states.get(change) or self.project.read(change)
         if operation == "next":
+            from .discovery import project_goal
+
+            declared = project_goal(self.project.planning, change)
+            if declared["status"] == "conflict":
+                raise ValueError(f"Расходятся цели проекта: {declared['candidates']}")
             result = next_step(state, build, selection)
+            if not selection and "focus" not in result:
+                result["project_goal"] = declared
             if selection and result["step"] == "blocked":
                 from .discovery import task_draft
 
@@ -261,6 +283,8 @@ class Reader:
         if operation == "action":
             return check(state, action, task, proposed, build, selection)
         if operation == "coverage":
+            from .trace import EVIDENCE_SCOPE
+
             version = revision(state.directory)
             issues = inspect(state.directory)
             issues.extend(f"Нет спецификации {f}" for f in missing_deltas(state))
@@ -273,6 +297,7 @@ class Reader:
                 "structure_valid": structure,
                 "issues": issues,
                 "evidence_complete": structure and not proof,
+                "evidence_scope": EVIDENCE_SCOPE,
                 "evidence_issues": proof,
                 "authorized": False,
             }
@@ -319,6 +344,8 @@ class Reader:
         action="inspect",
         version=None,
         source="planning",
+        defer_evidence=False,
+        include_evidence=False,
     ):
         project = self.project
         if source == "guide":
@@ -341,6 +368,7 @@ class Reader:
                 limit=limit,
                 cursor=cursor,
                 previous=previous,
+                auto_page=False,
             )
             result.update(source=source, authorized=False)
             return result
@@ -350,7 +378,10 @@ class Reader:
         if root not in self.indexes:
             self.indexes[root] = Index(root)
         result = self.indexes[root].search(
-            question, change=change, history=history, paths=paths, full=full
+            question, change=change, history=history, paths=paths, full=full,
+            defer_evidence=defer_evidence or (
+                action == "inspect" and not full and not include_evidence
+            ),
         )
         hits = result["hits"]
         issues = result["issues"]
@@ -362,6 +393,14 @@ class Reader:
             if extra["hits"]:
                 issues = [err for err in issues if not err.startswith("Нет совпадений")]
                 hits.extend(extra["hits"])
+            for path, types in result.get("contract_link_types", {}).items():
+                for hit in extra["hits"]:
+                    if hit["path"] == path:
+                        hit["link_types"] = types
+                issues.append(
+                    f"{path} — типизированный контракт разобран выборочно; "
+                    "необходимую область проверьте по оригиналу"
+                )
             issues.extend(extra["issues"])
             notes.extend(extra["notes"])
         # Bind continuations to all current project instructions, even if they did
@@ -416,6 +455,8 @@ class Reader:
             repr(paths),
             str(history),
             str(full),
+            str(defer_evidence),
+            str(include_evidence),
             version or "-",
             session,
             recipient,
@@ -431,9 +472,13 @@ class Reader:
             full=full,
         )
         answer.update(notes=notes, source=source, authorized=False)
+        if result.get("deferred_evidence"):
+            answer["deferred_evidence"] = result["deferred_evidence"]
         if (
             report
-            and not limit
+            and not cursor
+            and not answer.get("cursor")
+            and not answer.get("page_limit")
             and (
                 report["goal"]
                 or report["observed"]

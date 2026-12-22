@@ -21,6 +21,20 @@ else:
 
 @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
 class LinkTests(Sandbox):
+    def test_incoming_retains_explicit_roles_and_exact_positions(self):
+        target = "docs/.spydell/policy.md"
+        write(self.root / target, "MUST retain orders.")
+        roles = ["rule", "req", "nav", "evid", "reference"]
+        lines = ['`[sample](policy.md "spydell:req")`', "~~~", "[x](policy.md)", "~~~"]
+        for role in roles:
+            lines.append(f'[`source`](<policy.md> "spydell:{role}")')
+        write(self.root / "docs/.spydell/map.md", "\n".join(lines))
+        rows = incoming(self.project, "records", [target])["locations"]
+        self.assertEqual([row["relation"] for row in rows], roles)
+        for number, row in enumerate(rows, 5):
+            self.assertEqual(row["line"], number)
+            self.assertEqual(row["column"], lines[number - 1].index("policy.md") + 1)
+
     def test_one_lost_document_and_three_links(self):
         old = "docs/.spydell/old.md"
         candidates = ["docs/.spydell/v1/contract.md", "docs/.spydell/v2/contract.md"]

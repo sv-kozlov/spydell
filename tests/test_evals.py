@@ -1,9 +1,14 @@
 """Offline checks of the routing eval: descriptions, prompt and answer parsing (no network)."""
 
 import importlib.util
+import io
 import json
 from pathlib import Path
+import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("run_routing", ROOT / "evals/run_routing.py")
@@ -21,18 +26,105 @@ class RoutingEvalTests(unittest.TestCase):
                 self.assertGreater(len(text), 80)
                 self.assertIn(name, {case["expect"] for case in cases})
 
-    def test_parse_prefers_the_longest_name(self):
+    def test_parse_requires_one_choice(self):
         names = ["spydell", "spydell-qa", "grilling", "spydell-grilling"]
         self.assertEqual(routing.parse("`spydell-qa`", names), "spydell-qa")
         self.assertEqual(routing.parse("Skill: spydell-grilling.", names), "spydell-grilling")
         self.assertEqual(routing.parse("spydell", names), "spydell")
         self.assertEqual(routing.parse("none", names), "none")
         self.assertEqual(routing.parse("I would ask a question first", names), "?")
+        for answer in (
+            "Не spydell-qa, используй spydell",
+            "Не spydell-qa",
+            "spydell-qa или spydell",
+            "spydell-qa, none",
+            "none, use spydell-qa",
+        ):
+            with self.subTest(answer=answer):
+                self.assertEqual(routing.parse(answer, names), "?")
 
     def test_prompt_lists_rules_and_all_skills(self):
         text = routing.prompt({"a": "x"}, {"b": "y"}, "RULES", "do it")
         for part in ("RULES", "- a: x", "- b: y", "Request: do it"):
             self.assertIn(part, text)
+
+    def test_eval_does_not_count_negated_choice_as_correct(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "rules.md").write_text("Правила", encoding="utf-8")
+            cases = root / "cases.json"
+            cases.write_text(json.dumps({
+                "project_rules": "rules.md",
+                "competitors": {},
+                "cases": [{"prompt": "Проверь", "expect": "spydell-qa"}],
+            }), encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(routing, "ROOT", root), \
+                 patch.object(routing, "descriptions", return_value={"spydell-qa": "QA"}), \
+                 patch.object(routing, "ask", return_value="Не spydell-qa"), \
+                 patch.dict("os.environ", {"OPENROUTER_API_KEY": "test"}), \
+                 patch("sys.argv", ["run_routing.py", "--cases", str(cases)]), \
+                 redirect_stdout(output), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    routing.main()
+            self.assertEqual(result.exception.code, 1)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report["accuracy"], 0)
+            self.assertEqual(report["misses"][0]["got"], "?")
+
+    def test_pi_uses_an_isolated_noninteractive_session(self):
+        with patch.object(routing.subprocess, "run", return_value=SimpleNamespace(
+            returncode=0, stdout="spydell-qa\n", stderr=""
+        )) as run:
+            self.assertEqual(routing.ask_pi("pi", "provider/free", "запрос", 7), "spydell-qa\n")
+        command = run.call_args.args[0]
+        self.assertEqual(command[:3], ["pi", "--model", "provider/free"])
+        for flag in ("--no-session", "--no-extensions", "--no-mcp", "--no-skills",
+                     "--no-prompt-templates", "--no-context-files", "--no-tools"):
+            self.assertIn(flag, command)
+        self.assertEqual(command[-1], "запрос")
+        self.assertEqual(run.call_args.kwargs["timeout"], 7)
+
+    def test_pi_without_api_key_reports_model_and_partial_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "rules.md").write_text("Правила", encoding="utf-8")
+            cases = root / "cases.json"
+            cases.write_text(json.dumps({
+                "project_rules": "rules.md", "competitors": {}, "cases": [
+                    {"prompt": "Первый", "expect": "spydell-qa"},
+                    {"prompt": "Второй", "expect": "spydell-qa"},
+                ],
+            }), encoding="utf-8")
+
+            def answer(_executable, _model, content, _timeout):
+                if "Второй" in content:
+                    raise ValueError("unavailable")
+                return "spydell-qa"
+
+            output = io.StringIO()
+            with patch.object(routing, "ROOT", root), \
+                 patch.object(routing, "descriptions", return_value={"spydell-qa": "QA"}), \
+                 patch.object(routing, "ask_pi", side_effect=answer), \
+                 patch.dict("os.environ", {}, clear=True), \
+                 patch("sys.argv", ["run_routing.py", "--transport", "pi", "--model", "provider/free",
+                                    "--cases", str(cases)]), \
+                 redirect_stdout(output), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    routing.main()
+            self.assertEqual(result.exception.code, 2)
+            report = json.loads(output.getvalue())
+            self.assertEqual((report["answered"], report["total"]), (1, 2))
+            self.assertEqual(report["transport"], "pi")
+            self.assertEqual(report["models_used"], ["provider/free"])
+            self.assertEqual(report["misses"][0]["error"], "provider/free: unavailable")
+
+    def test_pi_requires_an_explicit_provider_and_model(self):
+        for extra in ([], ["--model", "unqualified-model"]):
+            with self.subTest(extra=extra), patch("sys.argv", ["run_routing.py", "--transport", "pi", *extra]), \
+                 redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as result:
+                routing.main()
+            self.assertEqual(result.exception.code, 2)
 
 
 if __name__ == "__main__":

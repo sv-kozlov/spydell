@@ -15,7 +15,7 @@ from spydell.experience.sessions import transport
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = Path("/example folder/bin/spydell")
-ARCHIVE = ROOT / "docs/.spydell/agent-workflow/stage-4-evidence.json"
+ARCHIVE = ROOT / "docs/.spydell/agent-workflow/artifacts/stage-4-evidence.json"
 PROOF = json.dumps(
     {"complete": True, "hits": [{"path": "system.md", "text": sessions.PROOF}]}
 )

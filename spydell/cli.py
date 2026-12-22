@@ -104,8 +104,12 @@ def parser():
             )
         for key, field in spec["properties"].items():
             options = {"default": argparse.SUPPRESS}
+            if "description" in field:
+                options["help"] = field["description"]
             if key == "brief":
                 options.update(help=field["description"], metavar="ЦЕЛЬ")
+            if key == "defer_evidence":
+                options["help"] = "Отложить свидетельства; ответ остаётся неполным"
             if field["type"] == "boolean":
                 options["action"] = "store_true"
             if field["type"] == "integer":
@@ -118,7 +122,7 @@ def parser():
                 cmd.add_argument(key, **options)
             else:
                 cmd.add_argument(
-                    "--" + ("path" if key == "paths" else key),
+                    "--" + ("path" if key == "paths" else key.replace("_", "-")),
                     dest=key,
                     required=key in spec["required"],
                     **options,

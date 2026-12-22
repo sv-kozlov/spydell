@@ -39,6 +39,13 @@ class Brief(Sandbox):
             "execute", {"operation": "next", "brief": goal}
         )
 
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_brief_preserves_intent_even_without_match(self):
+        write(self.root / "docs/product-map.md", "Project goal: Ticket delivery.\n")
+        brief = self.query("Unrelated objective")["brief"]
+        self.assertEqual(brief["user_goal"], "Unrelated objective")
+        self.assertEqual(brief["goals"], {"Ticket delivery.": ["docs/product-map.md:1"]})
+
     def test_only_project_next(self):
         validate("execute", {"operation": "next", "brief": "цель"})
         for extra in (

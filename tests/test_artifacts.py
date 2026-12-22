@@ -92,6 +92,21 @@ The service MUST retry safely.
         report.write_text(report.read_text() + "| retry | pass | newer |\n")
         self.assertTrue(evidence(self.directory, self.rev, "B7"))
 
+    def test_legacy_statuses_are_normalized_and_original_is_retained(self):
+        from spydell.trace import results
+
+        self.json.unlink()
+        self.write("acceptance.md", f"Редакция плана: {self.rev}\nСборка: B7\n"
+                   "| ID | Статус | Доказательство |\n|---|---|---|\n"
+                   "| retry | пройден | log |\n| expired | заблокирован | |\n")
+        _, records, issues = results(self.directory, self.rev,
+                                    {"retry": "acceptance.md", "expired": "acceptance.md"}, "B7")
+        self.assertEqual((records["retry"]["status"], records["retry"]["reported_status"]),
+                         ("passed", "пройден"))
+        self.assertEqual((records["expired"]["status"], records["expired"]["reported_status"]),
+                         ("blocked", "заблокирован"))
+        self.assertTrue(issues)
+
     def test_explicit_mixed_ids_and_shared_references(self):
         self.matrix.write_text(
             self.matrix.read_text()
@@ -128,6 +143,17 @@ The service MUST retry safely.
         self.assertEqual(rows[0]["checks"], ["retry"])
         self.matrix.unlink()
         self.assertEqual(len(matrix(self.directory, set())[0]), 3)
+
+    def test_english_matrix_template_round_trips_into_the_validator(self):
+        from spydell.artifacts import markdown, matrix
+        from spydell.trace import inspect
+
+        rows, issues = matrix(self.directory, {"1.1", "1.10"})
+        self.assertFalse(issues)
+        body = markdown({"operation": "matrix", "change": "demo", "issues": [], "rows": rows})
+        self.assertIn("| Capability | Requirement | Scenario | Implementation | Test | Tasks |", body)
+        self.matrix.write_text(body)
+        self.assertEqual(inspect(self.directory), [])
 
     def test_report_filter_keeps_errors_outside_slice(self):
         from spydell.artifacts import matrix, report
@@ -216,7 +242,9 @@ The service MUST retry safely.
         self.assertFalse(view["current"])
         out = markdown(dict(operation="report", change="demo", issues=[], **view))
         self.assertIn(self.rev, out)
-        self.assertNotIn("Сборка: B8", out)
+        self.assertIn("Plan revision:", out)
+        self.assertIn("| ID | Status | Evidence | Source |", out)
+        self.assertNotIn("Build: B8", out)
 
     def test_partial_mapping_remains_visible(self):
         from spydell.artifacts import matrix
@@ -262,11 +290,38 @@ The service MUST retry safely.
         self.assertNotIn("Reject", str(r["rows"]))
         self.assertFalse(r["authorized"])
         h = self.view("handoff", "1.10")
+        self.assertFalse(h["complete"])
+        self.assertIn("--goal", str(h["issues"]))
         self.assertEqual(h["blocked"], {"1.10": ["1.1"]})
         self.assertEqual(h["dependencies"][0]["id"], "1.1")
         self.assertFalse(h["authorized"])
         self.assertNotIn("rows", h)
         self.assertFalse(self.view(task="7")["complete"])
+
+    def test_goal_is_separate_from_task_and_bound_to_repeat(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("~~~\nProject goal: Example\n~~~\nProject goal: Keep orders safe.\n")
+        intent = dict(goal="Recover offline orders", criterion="Once after reconnect",
+                      constraints="Keep old clients", session="s", recipient="r")
+        for operation in ("context", "handoff"):
+            first = self.view(operation, **intent)
+            self.assertEqual(first["project_goal"]["text"], "Keep orders safe.")
+            self.assertEqual(first["project_goal"]["sources"], ["docs/product-map.md:4"])
+            again = dict(intent, previous=first["version"])
+            repeat = self.view(operation, **again)
+            self.assertEqual(repeat["mode"], "unchanged")
+            for key in ("goal", "criterion", "constraints"):
+                self.assertEqual(repeat["user_goal" if key == "goal" else key], intent[key])
+                self.assertEqual(self.view(operation, **{**again, key: "Changed"})["mode"], "full")
+            self.assertIsNone(self.view(operation)["user_goal"])
+            self.assertFalse(repeat["authorized"])
+        source.write_text("Цель проекта: Another outcome.\n")
+        self.assertEqual(self.view("handoff", **again)["mode"], "full")
+        source.write_text("Цель проекта: One\nProject goal: Two\n")
+        conflict = self.view("handoff")
+        self.assertEqual(conflict["project_goal"]["status"], "conflict")
+        self.assertFalse(conflict["complete"])
 
     def test_repeat_and_scope(self):
         kw = {"session": "one", "recipient": "lead", "build": "B7"}
@@ -319,6 +374,13 @@ The service MUST retry safely.
         )
         self.assertTrue(r["evidence_complete"])
         self.assertFalse(self.view(build="other")["current"])
+        for operation in ("handoff", "context"):
+            for build in ("other", None):
+                result = self.view(operation, build=build, goal="Recover orders")
+                self.assertFalse(result["current"])
+                self.assertNotIn("observations", result)
+                self.assertIn("retry", result["checks"])
+        self.assertIn("retry", self.view("report", build="other")["results"])
 
     def test_legacy_dependencies_and_change_in_review(self):
         self.tasks.write_text("- [ ] 1.1 First\n- [ ] 1.10 Second\n")
@@ -389,7 +451,7 @@ The service MUST retry safely.
 
         for op, opts in [
             ("context", {"task": "1.1"}),
-            ("handoff", {"task": "1.10"}),
+            ("handoff", {"task": "1.10", "goal": "Recover orders", "criterion": "Once"}),
             ("report", {"case": "retry", "build": "B7"}),
             ("matrix", {"task": "1.1"}),
         ]:
@@ -397,11 +459,15 @@ The service MUST retry safely.
             expected = reader.call("execute", dict(operation=op, change="demo", **opts))
             self.assertEqual(json.loads(cli(op, *args)), expected)
             self.assertTrue(expected["complete"], expected)
+            if op != "matrix":
+                self.assertIn("формальная", expected["evidence_scope"])
         self.assertIn("logs/retry", cli("report", "--markdown", "--build", "B7"))
+        self.assertIn("формальная", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("Retry", cli("matrix", "--markdown"))
         self.assertTrue(
             json.loads(cli("coverage", "--build", "B7"))["evidence_complete"]
         )
+        self.assertIn("формальная", json.loads(cli("coverage"))["evidence_scope"])
         self.assertFalse(
             json.loads(cli("coverage", "--build", "B8"))["evidence_complete"]
         )
@@ -434,6 +500,9 @@ The service MUST retry safely.
             for action in ("verify", "finish"):
                 self.assertTrue(check(state, action, build="B7")["evidence_complete"])
                 self.assertFalse(check(state, action, build="B8")["evidence_complete"])
+                no_build = check(state, action)
+                self.assertFalse(no_build["evidence_complete"])
+                self.assertIn("Не указана проверяемая сборка", str(no_build["evidence_issues"]))
 
     def test_real_stdio_operations(self):
         import asyncio

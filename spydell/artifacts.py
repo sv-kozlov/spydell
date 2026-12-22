@@ -93,9 +93,10 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         "sources": sources,
         "current": current,
         "evidence_complete": current and not issues,
+        "evidence_scope": trace.EVIDENCE_SCOPE,
         "evidence_issues": issues,
         "results": {
-            k: records.get(k, {"status": "missing", "proof": "", "source": source})
+            k: records.get(k, {"status": "missing", "reported_status": "", "proof": "", "source": source})
             for k, source in wanted.items()
         },
     }
@@ -127,12 +128,12 @@ def markdown(view):
             "",
             *_table(
                 [
-                    "Возможность",
-                    "Требование",
-                    "Сценарий",
-                    "Где реализовано",
-                    "Тест",
-                    "Задачи",
+                    "Capability",
+                    "Requirement",
+                    "Scenario",
+                    "Implementation",
+                    "Test",
+                    "Tasks",
                 ],
                 (
                     (
@@ -148,11 +149,12 @@ def markdown(view):
             ),
         ]
     elif kind == "report":
+        lines.append(view.get("evidence_scope", trace.EVIDENCE_SCOPE))
         labels = {(s["revision"], s["build"]) for s in view["sources"].values()}
         if len(labels) == 1:
             revision, build = labels.pop()
             lines.extend(
-                ["", f"Редакция плана: {_cell(revision)}", f"Сборка: {_cell(build)}"]
+                ["", f"Plan revision: {_cell(revision)}", f"Build: {_cell(build)}"]
             )
         if not view["current"]:
             lines.append("Актуальность для запрошенной сборки не подтверждена.")
@@ -160,7 +162,7 @@ def markdown(view):
             [
                 "",
                 *_table(
-                    ["ID", "Статус", "Доказательство", "Источник"],
+                    ["ID", "Status", "Evidence", "Source"],
                     (
                         (key, r["status"], r["proof"], r["source"])
                         for key, r in view["results"].items()
@@ -345,6 +347,9 @@ def derive(
     recipient=None,
     previous=None,
     selection=None,
+    goal=None,
+    criterion=None,
+    constraints=None,
 ):
     from .graph import analyze
     from .readiness import missing_deltas, revision
@@ -384,17 +389,30 @@ def derive(
             if not proof["results"]:
                 issues.append("Не найдены запрошенные проверки")
         else:
+            from .discovery import project_goal
+
+            declared = project_goal(project.planning, directory.name)
+            if operation == "handoff" and not goal:
+                issues.append("Не задана цель поручения. Передайте её через --goal.")
+            if declared["status"] == "conflict":
+                issues.append("Расходятся цели проекта. Сверьте project_goal.candidates.")
             view.update(
+                project_goal=declared,
+                user_goal=goal,
+                criterion=criterion,
+                constraints=constraints,
                 expected_build=build,
                 current=proof["current"],
                 evidence_complete=proof["evidence_complete"],
+                evidence_scope=proof["evidence_scope"],
                 evidence_issue_count=len(proof["evidence_issues"]),
                 evidence_sources=list(proof["sources"]),
             )
-            view["observations"] = {
-                k: {"status": v["status"], "source": v["source"]}
-                for k, v in proof["results"].items()
-            }
+            if proof["current"]:
+                view["observations"] = {
+                    k: {"status": v["status"], "source": v["source"]}
+                    for k, v in proof["results"].items()
+                }
             _task_view(
                 project,
                 state,
@@ -409,7 +427,7 @@ def derive(
                 selection,
             )
             if view["mode"] == "unchanged":
-                view.pop("observations")
+                view.pop("observations", None)
         if issues:
             view["evidence_complete"] = False
     view["complete"] = not issues

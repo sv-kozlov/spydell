@@ -61,7 +61,7 @@ class Draft(Sandbox):
         )
         d = draft(self.root, ["records"], {})
         self.assertEqual(len(d["goals"]), 2)
-        self.assertIn("Цель проекта: ?", d["markdown"])
+        self.assertIn("Project goal: ?", d["markdown"])
         self.assertIn("| S | records/E |", d["markdown"])
         self.assertIn("| S | records/F |", d["markdown"])
         write(self.plan, d["markdown"])

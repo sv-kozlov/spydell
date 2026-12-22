@@ -25,6 +25,18 @@ class ContractsTest(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
+    def test_artifacts_excluded_from_discovery_but_explicit_contracts_work(self):
+        body = '{"openapi":"3.1.0","paths":{"/buy":{"get":{}}}}'
+        path = "docs/.spydell/shop/artifacts/api.json"
+        self.write(path, body)
+        self.write("artifacts/old/swagger.json", "not a contract")
+        background = self.contracts.search("GET /buy")
+        self.assertFalse(background["hits"])
+        self.assertFalse(background["notes"])
+        self.assertIn("GET /buy", names(self.contracts.search("GET /buy", paths=[path])))
+        self.write("api.json", body)
+        self.assertEqual(len(self.contracts.search("GET /buy")["hits"]), 1)
+
     def test_q28(self):
         self.write(
             "api/types.proto",

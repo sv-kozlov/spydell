@@ -10,8 +10,19 @@ DECISION = re.compile(r"\bR\d+_Q\d+\b|№\s*\d+\b", re.IGNORECASE)
 NUMBER = re.compile(r"\b[A-Z]+\d+\b|\b\d+(?:\.\d+)+\b", re.IGNORECASE)
 TITLE = re.compile(r"^(#{1,6})\s+(.+)")
 TASK = re.compile(r"^\s*[-*] \[[ xX]\]\s+(\d+(?:\.\d+)*)\b")
-LINK = re.compile(r'\[([^\]\n]*)\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
+# A bare Markdown destination can contain balanced parentheses.
+DESTINATION = r"[^\s()]"
+for _ in range(32):
+    DESTINATION = rf"(?:[^\s()]|\({DESTINATION}*\))"
+LINK = re.compile(rf'''\[([^\]\n]*)\]\([ \t]*(?:<([^>]+)>|({DESTINATION}+))(?:\s+(?:"([^"]*)"|'([^']*)'|\(([^()]*)\)))?[ \t]*\)''')
 LINES = re.compile(r"L(\d+)(?:-L?(\d+))?", re.IGNORECASE)
+RANGE_SEPARATOR = r"(?:[-–—…]|\.{2,3})"
+CODE_RANGE = re.compile(rf"\b([A-Z]+)(\d+)\s*{RANGE_SEPARATOR}\s*([A-Z]*)(\d+)\b", re.IGNORECASE)
+TASK_RANGE = re.compile(rf"\b\d+(?:\.\d+)+\s*{RANGE_SEPARATOR}\s*\d+(?:\.\d+)+\b")
+DECISION_RANGE = re.compile(
+    rf"\b(R\d+)_Q(\d+)\s*{RANGE_SEPARATOR}\s*(?:(R\d+)_)?Q?(\d+)\b", re.IGNORECASE
+)
+NUMBERED_DECISION_RANGE = re.compile(rf"№\s*\d+\s*{RANGE_SEPARATOR}\s*№?\s*\d+")
 
 
 def target(path, file):
@@ -24,13 +35,120 @@ def decisions(text):
     return [s.replace(" ", "").upper() for s in DECISION.findall(text)]
 
 
+def label_ids(text):
+    """Expand bounded requirement and decision ranges; ambiguous ranges stay broad."""
+    if TASK_RANGE.search(text) or NUMBERED_DECISION_RANGE.search(text):
+        return []
+    ids = decisions(text)
+    if ids:
+        if NUMBER.search(DECISION_RANGE.sub("", text)):
+            return []
+        for match in DECISION_RANGE.finditer(text):
+            prefix, start, end_prefix, end = match.groups()
+            prefix = prefix.upper()
+            end_prefix = end_prefix.upper() if end_prefix else None
+            if len(start) > 8 or len(end) > 8:
+                return []
+            if (end_prefix and end_prefix != prefix) or int(end) < int(start) or (
+                int(end) - int(start) > 100
+            ):
+                return []
+            if (start.startswith("0") or end.startswith("0")) and len(start) != len(end):
+                return []
+            width = len(start) if start.startswith("0") or end.startswith("0") else 0
+            ids.extend(
+                f"{prefix}_Q{number:0{width}d}"
+                for number in range(int(start), int(end) + 1)
+            )
+        return list(dict.fromkeys(ids))
+    ids = [value.upper() for value in NUMBER.findall(text)]
+    prefixes = {
+        match[0] for value in ids if (match := re.match(r"[A-Z]+", value))
+    }
+    if len(prefixes) > 1:
+        return []
+    for match in CODE_RANGE.finditer(text):
+        prefix, start, end_prefix, end = match.groups()
+        prefix, end_prefix = prefix.upper(), end_prefix.upper()
+        if len(start) > 8 or len(end) > 8:
+            return []
+        if (start.startswith("0") or end.startswith("0")) and len(start) != len(end):
+            return []
+        width = len(start) if start.startswith("0") or end.startswith("0") else 0
+        start, end = int(start), int(end)
+        if (end_prefix and end_prefix != prefix) or end < start or end - start > 100:
+            return []
+        ids.extend(f"{prefix}{number:0{width}d}" for number in range(start, end + 1))
+    return list(dict.fromkeys(ids))
+
+
 def slug(text):
-    return re.sub(r"[^\w\s.-]", "", text.strip().casefold()).replace(" ", "-")
+    return re.sub(r"[^\w\s-]", "", text.strip().casefold()).replace(" ", "-")
 
 
 def links(text):
-    for label, bracketed, simple in LINK.findall(text):
+    for label, bracketed, simple, *_ in LINK.findall(text):
         yield label, bracketed or simple
+
+
+@dataclass(frozen=True)
+class Reference:
+    line: int
+    column: int
+    label: str
+    target: str
+    title: str
+    context: str
+
+    @property
+    def relation(self):
+        if self.title in {"spydell:rule", "spydell:req", "spydell:evid", "spydell:nav"}:
+            return self.title.removeprefix("spydell:")
+        return "reference"
+
+
+def occurrences(text):
+    """Read links in Markdown prose, preserving titles and ignoring code examples."""
+    fence = None
+    lines = []
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)", line)
+        if fence:
+            if (marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence)
+                    and not marker[2].strip()):
+                fence = None
+            lines.append(re.sub(r"[^\r\n]", " ", line))
+        elif marker and (marker[1][0] != "`" or "`" not in marker[2]):
+            fence = marker[1]
+            lines.append(re.sub(r"[^\r\n]", " ", line))
+        elif "`" not in line or "[" not in line:
+            lines.append(line)
+        else:
+            link_spans = [match.span() for match in LINK.finditer(line)]
+            lines.append(re.sub(
+                r"(?<![\\`])(`+)(?!`)(.*?)(?<!`)\1(?!`)",
+                lambda match: match[0] if any(
+                    start <= match.start() < end for start, end in link_spans
+                ) else " " * len(match[0]),
+                line,
+            ))
+    prose = "".join(lines)
+    previous, last_end, line = 0, 0, 1
+    for match in LINK.finditer(prose):
+        label, bracketed, simple, double, single, parens = match.groups()
+        offset = match.start(2 if bracketed else 3)
+        line += prose.count("\n", previous, offset)
+        start = prose.rfind("\n", 0, offset) + 1
+        # A condition in a different table cell or link does not apply here.
+        cell = max(start, last_end, prose.rfind("|", last_end, match.start()) + 1)
+        yield Reference(line, offset - start + 1, label, bracketed or simple,
+                        double or single or parens or "", prose[cell:match.end(1)])
+        previous, last_end = offset, match.end()
+
+
+def references(text):
+    for ref in occurrences(text):
+        yield ref.label, ref.target, ref.title
 
 
 @dataclass(frozen=True)
@@ -108,7 +226,44 @@ def address(path, text, parts, anchor):
     if len(found) != 1:
         return []
     start = found[0]
+    title = TITLE.match(parts[start].text.splitlines()[0])
+    depth = len(title[1]) if title else 6
     end = start + 1
-    while end < len(parts) and not parts[end].heading:
+    while end < len(parts):
+        candidate = TITLE.match(parts[end].text.splitlines()[0]) if parts[end].text else None
+        if candidate and len(candidate[1]) <= depth:
+            break
         end += 1
     return parts[start:end]
+
+
+def labelled_sections(parts, ids):
+    """Keep matched headings and their nested material, without unrelated sections."""
+    chosen = set()
+    for pos, part in enumerate(parts):
+        if not set(ids).intersection(fragment_ids(part)):
+            continue
+        chosen.add(pos)
+        title = TITLE.match(part.text.splitlines()[0]) if part.text else None
+        if not title:
+            continue
+        depth = len(title[1])
+        for later in range(pos + 1, len(parts)):
+            child = parts[later]
+            heading = TITLE.match(child.text.splitlines()[0]) if child.text else None
+            if heading and len(heading[1]) <= depth:
+                break
+            chosen.add(later)
+    return [part for pos, part in enumerate(parts) if pos in chosen]
+
+
+def fragment_ids(part):
+    """Use explicit identifiers in headings, tasks or the first table cell."""
+    ids = set(part.ids)
+    first = part.text.splitlines()[0] if part.text else ""
+    if first.startswith("|"):
+        cell = first.lstrip("|").split("|", 1)[0].strip()
+        match = re.match(r"^`?([A-Z]+\d+)`?(?=\.|\s|$)", cell, re.IGNORECASE)
+        if match:
+            ids.add(match[1].upper())
+    return ids

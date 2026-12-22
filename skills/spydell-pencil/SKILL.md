@@ -37,3 +37,5 @@ description: >-
 
 [Интеграция Pencil MCP](https://docs.pencil.dev/getting-started/ai-integration) ·
 [Библиотеки Pencil](https://docs.pencil.dev/design-systems/design-libraries)
+
+При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).

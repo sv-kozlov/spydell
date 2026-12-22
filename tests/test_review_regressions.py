@@ -12,7 +12,7 @@ from spydell.experience import replay, sync
 from spydell.experience.sources import fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "docs/.spydell/agent-workflow"
+ARCHIVE = ROOT / "docs/.spydell/agent-workflow/artifacts"
 
 
 class ReportTests(unittest.TestCase):

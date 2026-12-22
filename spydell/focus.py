@@ -7,6 +7,7 @@ from pathlib import Path
 from . import trace
 
 HEADINGS = ("Инициатива", "Эпик", "Задача")
+GOAL_PREFIXES = ("Project goal:", "Цель проекта:")
 HEADER = re.compile(r"(#{2,4}) (Инициатива|Эпик|Задача) ([\w.-]+) — (.+)")
 AREAS = re.compile(r"Области:\s*\[([^\]]+)\]")
 
@@ -33,7 +34,7 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
             if len(parents) != 3:
                 raise ValueError(f"tasks.md:{line} — нет пути от инициативы до задачи")
             paths[at[line]] = list(parents)
-        elif text.startswith("Цель проекта:"):
+        elif text.startswith(GOAL_PREFIXES):
             if goal is not None:
                 raise ValueError("Повтор цели проекта")
             goal = text.partition(":")[2].strip()

@@ -28,3 +28,8 @@ jobs:
       - name: Routing eval on free models
         if: env.OPENROUTER_API_KEY != ''
         run: python3 evals/run_routing.py --min 0.8
+      - name: Report missing routing evaluation
+        if: env.OPENROUTER_API_KEY == ''
+        run: |
+          echo "::warning::Routing eval was not run: OPENROUTER_API_KEY is unavailable."
+          echo "Routing eval was not run: OPENROUTER_API_KEY is unavailable." >> "$GITHUB_STEP_SUMMARY"

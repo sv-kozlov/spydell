@@ -9,8 +9,12 @@ from urllib.parse import unquote
 import yaml
 
 from . import proto
+from .formats import decode_json
 
 _HTTP = {".json", ".yaml", ".yml"}
+_API_NAME = re.compile(
+    r"(^|[_.-])(openapi\d*|swagger\d*|api|consumers)($|[_.-])", re.IGNORECASE
+)
 _SKIP = {"vendor", "node_modules", "__pycache__", "build", "dist", "venv"}
 _SECRET = re.compile(
     r"(?:secret|credential|password|private[-_]?key|api[-_]?key|^\.?env\b|^(?:tokens?|keys?|auth|access|login|config)(?:[_.-]|$))",
@@ -65,6 +69,35 @@ def _load(text):
     if not isinstance(root, yaml.MappingNode):
         raise TypeError("expected object")
     return convert(root)
+
+
+def structured_source_allowed(path):
+    return _allowed(path) or path == Path("openspec/config.example.yaml")
+
+
+def is_contract(path, text):
+    """Classify a bounded, explicitly linked document before expanding its contents."""
+    try:
+        if path.suffix.lower() == ".json":
+            doc = decode_json(text)
+        else:
+            doc = _load(text)
+    except (yaml.YAMLError, TypeError, RecursionError) as error:
+        raise ValueError("invalid structured source") from error
+    if not isinstance(doc, (dict, list)):
+        raise ValueError("expected an object or array")
+    if isinstance(doc, dict) and (
+        {"openapi", "swagger", "$ref"} & doc.keys() or isinstance(doc.get("consumers"), list)
+    ):
+        return True
+    if any(part.casefold() == "artifacts" for part in path.parts[:-1]):
+        return False
+    if _API_NAME.search(path.stem):
+        return True
+    # "paths" and "components" also occur in ordinary plans and build reports.
+    return isinstance(doc, dict) and any(
+        isinstance(doc.get(k), dict) for k in ("paths", "components", "definitions")
+    )
 
 
 def _closure(seeds, edges):
@@ -135,7 +168,8 @@ class _Index:
             dirs[:] = [
                 d
                 for d in dirs
-                if self.eligible(relative / d)
+                if d.casefold() != "artifacts"
+                and self.eligible(relative / d)
                 and not (folder / d).is_symlink()
                 and not (folder / d / ".git").exists()
             ]
@@ -145,11 +179,7 @@ class _Index:
                     continue
                 if path.suffix == ".proto" or (
                     path.suffix in _HTTP
-                    and re.search(
-                        r"(^|[_.-])(openapi\d*|swagger\d*|api|consumers)($|[_.-])",
-                        path.stem,
-                        re.IGNORECASE,
-                    )
+                    and _API_NAME.search(path.stem)
                 ):
                     paths.add(path)
         return sorted(paths)
@@ -521,6 +551,9 @@ class _Index:
                 candidates, self.reverse
             )
         sources = {key[0] for key in selected} | self.explicit
+        for path in sorted(self.explicit - {key[0] for key in selected}):
+            if not self.gaps.get(path):
+                issues.append(f"{path}: не найден запрошенный элемент контракта")
         if selected:
             notes.append(
                 "Показаны только зарегистрированные связи. Полнота списка потребителей и совместимость не проверены."

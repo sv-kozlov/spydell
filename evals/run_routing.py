@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Routing eval for Spydell skills through any OpenAI-compatible endpoint (OpenRouter free models by default).
+"""Routing eval for Spydell skills through Pi or an OpenAI-compatible endpoint.
 
+  python3 evals/run_routing.py --transport pi --model PROVIDER/FREE_MODEL
   OPENROUTER_API_KEY=... python3 evals/run_routing.py [--model ID]... [--min 0.8] [--base-url URL]
 
 The model sees every Spydell skill description, the competitor descriptions from routing.json and the project rules
 (the AGENTS.md block), then names the one skill for each request or "none". Prints a JSON report; exit code 1 when
-accuracy is below --min, 2 when no model answered. Several --model values are tried in order on errors (free models
+accuracy is below --min, 2 when any case has no model response. Several --model values are tried in order on errors (free models
 are rate-limited). Stdlib only.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -46,12 +49,13 @@ def prompt(skills, competitors, rules, request):
 
 
 def parse(answer, names):
-    """Return the longest known skill name in the answer, `none`, or `?`."""
+    """Accept only one named choice, optionally wrapped or prefixed with Skill:."""
     text = answer.strip().strip("`*\"' .").lower()
-    for name in sorted(names, key=len, reverse=True):
-        if re.search(rf"(?<![\w-]){re.escape(name.lower())}(?![\w-])", text):
+    text = re.sub(r"^skill:\s*", "", text).strip().strip("`*\"' .")
+    for name in names:
+        if text == name.lower():
             return name
-    return "none" if re.search(r"\bnone\b", text) else "?"
+    return "none" if text == "none" else "?"
 
 
 def ask(base_url, key, model, content, timeout=120):
@@ -71,40 +75,81 @@ def ask(base_url, key, model, content, timeout=120):
     return content
 
 
+def ask_pi(executable, model, content, timeout=120):
+    """Use a fresh noninteractive Pi session without tools or additional context."""
+    command = [executable, "--model", model, "--no-session", "--no-extensions", "--no-mcp",
+               "--no-skills", "--no-prompt-templates", "--no-context-files", "--no-approve",
+               "--no-tools", "--thinking", "off", "-p", content]
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise ValueError(f"Pi exited {result.returncode}: {result.stderr.strip()[:500]}")
+    if not result.stdout.strip():
+        raise ValueError("empty Pi response")
+    return result.stdout
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", action="append", help="model id; repeat for fallbacks")
+    parser.add_argument("--transport", choices=("http", "pi"), default="http")
+    parser.add_argument("--pi-bin", default="pi", help="Pi executable (default: pi from PATH)")
+    parser.add_argument("--jobs", type=int, default=3, help="parallel Pi requests (default 3)")
+    parser.add_argument("--timeout", type=int, default=120, help="seconds per request (default 120)")
     parser.add_argument("--min", type=float, default=0.8, help="minimum accuracy (default 0.8)")
     parser.add_argument("--base-url", default="https://openrouter.ai/api/v1")
     parser.add_argument("--cases", type=Path, default=ROOT / "evals/routing.json")
     args = parser.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
-    if not key:
+    if args.jobs < 1 or args.timeout < 1:
+        parser.error("--jobs and --timeout must be positive")
+    if args.transport == "pi" and (not args.model or any(
+        not re.fullmatch(r"[A-Za-z0-9._-]+/[^\s]+", model) for model in args.model
+    )):
+        parser.error("Pi requires an explicit --model PROVIDER/MODEL; select an available free model")
+    if args.transport == "http" and not key:
         sys.exit("OPENROUTER_API_KEY is not set")
     spec = json.loads(args.cases.read_text(encoding="utf-8"))
     skills, competitors = descriptions(), spec["competitors"]
     rules = (ROOT / spec["project_rules"]).read_text(encoding="utf-8")
     names = [*skills, *competitors]
-    results, models = [], args.model or DEFAULT_MODELS
-    for number, case in enumerate(spec["cases"], 1):
+    models = args.model or DEFAULT_MODELS
+
+    def evaluate(item):
+        number, case = item
         content, got, used, error = prompt(skills, competitors, rules, case["prompt"]), "?", None, ""
         for model in models:
             try:
-                got, used = parse(ask(args.base_url, key, model, content), names), model
+                answer = (ask_pi(args.pi_bin, model, content, args.timeout) if args.transport == "pi"
+                          else ask(args.base_url, key, model, content, timeout=args.timeout))
+                got, used = parse(answer, names), model
                 break
-            except (urllib.error.URLError, KeyError, IndexError, TimeoutError, ValueError) as exc:
-                error = f"{model}: {exc}"
+            except (urllib.error.URLError, KeyError, IndexError, TimeoutError, ValueError,
+                    OSError, subprocess.TimeoutExpired) as exc:
+                detail = f"timeout after {args.timeout}s" if isinstance(exc, subprocess.TimeoutExpired) else str(exc)
+                error = f"{model}: {detail}"
                 if isinstance(exc, urllib.error.HTTPError) and exc.code in (401,403):
                     sys.exit(f"Authorization failed (HTTP {exc.code})")
-                time.sleep(2)
+                if args.transport == "http":
+                    time.sleep(2)
         print(number, used or error, got, file=sys.stderr, flush=True)
-        results.append({"prompt": case["prompt"], "expect": case["expect"], "got": got, "model": used,
-                        "ok": got == case["expect"], **({"error": error} if used is None else {})})
+        return {"prompt": case["prompt"], "expect": case["expect"], "got": got, "model": used,
+                "ok": got == case["expect"], **({"error": error} if used is None else {})}
+
+    cases = list(enumerate(spec["cases"], 1))
+    if not cases:
+        sys.exit("Routing suite is empty")
+    if args.transport == "pi":
+        with ThreadPoolExecutor(max_workers=args.jobs) as executor:
+            results = list(executor.map(evaluate, cases))
+    else:
+        results = [evaluate(case) for case in cases]
     answered = [item for item in results if item["model"]]
     accuracy = sum(item["ok"] for item in results) / len(results)
-    print(json.dumps({"accuracy": round(accuracy, 3), "answered": len(answered), "total": len(results),
+    print(json.dumps({"transport": args.transport, "requested_models": models,
+                      "models_used": sorted({item["model"] for item in answered}),
+                      "accuracy": round(accuracy, 3), "answered": len(answered), "total": len(results),
                       "misses": [item for item in results if not item["ok"]]}, ensure_ascii=False, indent=2))
-    sys.exit(2 if not answered else 0 if accuracy >= args.min else 1)
+    sys.exit(2 if len(answered) != len(results) else 0 if accuracy >= args.min else 1)
 
 
 if __name__ == "__main__":

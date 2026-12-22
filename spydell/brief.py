@@ -433,7 +433,7 @@ def _split_review(directory, target, path):
     return None
 
 
-def summarize(project, queue, goal, build, sources):
+def summarize(project, queue, goal, build, sources, *, criterion=None, constraints=None):
     if "draft" not in queue:
         raise ValueError("Очередь уже задана. Используйте check next без --brief")
     draft = queue["draft"]
@@ -461,6 +461,9 @@ def summarize(project, queue, goal, build, sources):
         3,
     )
     brief = {
+        "user_goal": goal,
+        "criterion": criterion,
+        "constraints": constraints,
         "goals": draft["goals"],
         "roadmaps": {k: v["source"] for k, v in draft["roadmaps"].items()},
         "changes": changes,
@@ -542,19 +545,16 @@ def summarize(project, queue, goal, build, sources):
         "question": "Что первым даст указанный результат и что можно вести параллельно внутри пакета и между инициативами?",
     }
     result["next"] = (
-        "match — совпадение слов с целью, ties — равные варианты. checks относятся к match. "
-        "groups и tasks.md начинаются с номера строки tasks.md. "
-        "unconfirmed — связи уточнить, порядок строк не задаёт зависимость. "
-        "overlaps — примеры пересечений явных путей, отсутствие не гарантирует независимость. "
-        "Для таблицы используйте check next --markdown. "
-        "Для плана используй уже прочитанные строки changes и evidence. Ссылайся на них напрямую. "
-        "dependencies — условия из tasks.md до отмеченных пунктов. Если есть split_review, покажи конкретный вариант разделения отдельно от текущего плана. "
-        "Когда задача и проверка ясны, составь план без повторного чтения. "
-        "При поручении выполнить цикл продолжай по навыку spydell-plan в пределах допуска. "
-        "Укажи условия параллельности внутри пакета (parallel_review) и между инициативами, "
-        "что блокирует интеграцию и что отложить. "
-        "Расхождения по датам, ролям и макетам обозначь как границы приёмки. "
-        "Дополнительное чтение нужно только для конкретного пробела, меняющего выбор или проверку. "
-        "Тогда запроси в одном вызове только недостающие строки."
+        "Сверь user_goal с goals, условиями и открытыми задачами. "
+        "Используй changes и evidence. Дочитай только пробелы, меняющие выбор или проверку."
     )
+    if matches:
+        result["next"] += (
+            " match — подсказка, ties — равные варианты. Проверь зависимости, общие ресурсы "
+            "и условия параллельности. Порядок строк не доказывает зависимость."
+        )
+    else:
+        result["next"] += " Совпадений нет. Сверь исходную цель с результатами."
+    if brief.get("split_review"):
+        result["next"] += " Покажи split_review отдельно от действующего плана."
     return result

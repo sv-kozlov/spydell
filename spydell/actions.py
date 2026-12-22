@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .graph import analyze
 from .readiness import assess, missing_deltas, qa_issues, read, revision
-from .trace import evidence
+from .trace import EVIDENCE_SCOPE, evidence
 
 GUIDES = {
     "explore": "dialogue",
@@ -39,7 +39,9 @@ def guide(action, question):
     hits, issues = [], []
     names = ["entry", GUIDES[action]]
     query = question.strip().casefold()
-    if query == "методики":
+    if re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
+        names.append("link-types")
+    elif query == "методики":
         names.append("methods/index")
     elif query.startswith("методика "):
         title = query.removeprefix("методика ").strip()
@@ -142,6 +144,8 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
                 if state.schema == "spydell"
                 else []
             )
+            if state.schema == "spydell" and not build:
+                proof.append("Не указана проверяемая сборка для сверки свидетельств")
             if result.get("focus", {}).get("phase") == "verify_mvp":
                 proof = list(dict.fromkeys(proof + result["focus"]["proof_issues"]))
             result["evidence_issues"] = proof
@@ -163,6 +167,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
             if action == "finish" and proof:
                 result["issues"].append("Нет полного подтверждения результатов")
     if action in ("verify", "finish"):
+        result["evidence_scope"] = EVIDENCE_SCOPE
         result["evidence_complete"] = (
             state.schema == "spydell"
             and state.valid
@@ -224,6 +229,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
             "final_check": (
                 "В полном цикле после QA и разбора trial, даже при блокировке, выполни "
                 f"spydell check action --action verify --change {state.directory.name}"
+                ". Добавь --build с фактической сборкой, если она известна."
             ),
             **result,
         }

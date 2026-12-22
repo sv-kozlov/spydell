@@ -70,6 +70,20 @@ class SkillInventoryTests(unittest.TestCase):
             with self.subTest(file=path.name):
                 self.assertIsNone(counts.search(path.read_text(encoding="utf-8")))
 
+    def test_all_spydell_skills_reach_shared_link_rules_and_wheel_contains_them(self):
+        import tomllib
+
+        guide = ROOT / "skills/spydell/references/link-types.md"
+        self.assertTrue(guide.is_file())
+        for skill in sorted((ROOT / "skills").glob("spydell*/SKILL.md")):
+            target = "references/link-types.md" if skill.parent.name == "spydell" else "../spydell/references/link-types.md"
+            with self.subTest(skill=skill.parent.name):
+                self.assertIn(f"]({target})", skill.read_text(encoding="utf-8"))
+                self.assertEqual((skill.parent / target).resolve(), guide)
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        includes = project["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
+        self.assertEqual(includes["skills/spydell/references/link-types.md"], "spydell/guides/link-types.md")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,7 +9,8 @@
 ## Cases
 
 <!-- Only checks a script cannot express. Expected results come from the linked scenarios.
-     Executor: agent, or human for irreversible actions and visual judgement. -->
+     Fill all eight columns for every case and use a unique ID in the Q01 or QA-1 form. State an actual absence as such;
+     placeholders do not count as a case. Executor: agent, or human for irreversible actions and visual judgement. -->
 
 | ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
