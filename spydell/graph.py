@@ -16,7 +16,9 @@ _VALUE = re.compile(
 )
 
 
-def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -> dict:
+def analyze(
+    tasks: list[dict], proposed: str | None = None, *, directory=None, headers=None
+) -> dict:
     """Return structural readiness only. A proposed mark never changes the snapshot."""
     explicit = any(_FIELD.search(t["description"]) for t in tasks)
     locations = {}
@@ -24,7 +26,7 @@ def analyze(tasks: list[dict], proposed: str | None = None, *, directory=None) -
     done = set()
     issues = []
     unconfirmed = []
-    groups = constraints.group_headers(directory, tasks)
+    groups = constraints.group_headers(directory, tasks) if headers is None else headers
     local = {}
     for task in tasks:
         text = task["description"].strip()

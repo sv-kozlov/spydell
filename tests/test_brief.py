@@ -5,9 +5,12 @@ import shlex
 import shutil
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from spydell import constraints, discovery
 from spydell.cli import parser
 from spydell.core import Reader, validate
+from spydell.graph import analyze
 from spydell.state import StateError
 
 if __package__:
@@ -48,6 +51,114 @@ class Brief(Sandbox):
                 validate("execute", {"operation": "next", "brief": "цель", **extra})
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_unnumbered_row_keeps_match_but_never_unlocks_work(self):
+        write(self.tasks, "- [ ] Без номера\n- [ ] 2.3 Выдача билета\n")
+        result = self.query()
+        self.assertIn("2.3 Выдача", result["brief"]["match"])
+        self.assertIn(
+            "tasks.md:1", str(result["brief"]["changes"]["records"]["issues"])
+        )
+        self.assertFalse(result["authorized"])
+        self.assertEqual(result["batch"], [])
+        state = self.project.read("records")
+        self.assertFalse(analyze(state.apply["tasks"], directory=self.change)["ready"])
+        for invalid in (
+            "2.3 Дубль",
+            "3.1 Цикл (blocked-by: 3.1)",
+            "3.1 Нет (blocked-by: 9.9)",
+        ):
+            write(
+                self.tasks,
+                f"- [ ] Без номера\n- [ ] 2.3 Выдача билета\n- [ ] {invalid}\n",
+            )
+            self.assertIsNone(self.query()["brief"]["match"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_nested_constraints_survive_native_apply_and_stay_scoped(self):
+        write(
+            self.tasks,
+            "- [ ] 1.1 Первый\n"
+            "- [ ] 1.2 Второй\n  - repository: `site`; blocked-by: 1.1, P7; allowed-paths: `ui/`\n"
+            "- [ ] 2.1 Выдача билета\n  - blocked-by: 1.1, 1.2\n  - blocked-by: base:3.1\n"
+            "  - repository: `site`; allowed-paths: `ui/page`\n"
+            "- [ ] 3.1 Независимо\n- blocked-by: 2.1\n"
+            "~~~\n  - blocked-by: 8.8\n~~~\n",
+        )
+        tasks = self.project.read("records").apply["tasks"]
+        self.assertEqual(tasks[1]["description"], "1.2 Второй")
+        graph = analyze(tasks, directory=self.change)
+        self.assertEqual(graph["blocked"], {"1.2": ["1.1"], "2.1": ["1.1", "1.2"]})
+        self.assertEqual(graph["unconfirmed"], ["1.1", "3.1"])
+        self.assertEqual(
+            constraints.requirements(self.change, tasks),
+            ({"2.1": ["base:3.1"]}, {"1.2": ["P7"]}),
+        )
+        brief = self.query()["brief"]
+        self.assertIn("ui/page", str(brief["overlaps"]))
+        self.assertEqual(brief["dependencies"]["2.1"]["requires"], ["1.1", "1.2"])
+        self.assertIn("base:3.1", str(brief["dependencies"]["2.1"]))
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_mvp_split_needs_two_scenarios_and_preserves_recorded_edge(self):
+        write(
+            self.tasks,
+            "- [x] 1.1 Основа\n"
+            "- [ ] 2.1 Публичный шаблон\n  - blocked-by: 1.1\n"
+            "- [ ] 3.1 Кабинет\n  - blocked-by: 2.1\n"
+            "- [ ] 4.1 Публичное меню и вход\n  - blocked-by: 3.1\n"
+            "- [ ] 4.2 Выдача билета\n  - blocked-by: 4.1\n"
+            "- [ ] Не разобрано\n",
+        )
+        matrix = self.change / "acceptance/spec-matrix.md"
+        row = (
+            "| Requirement | Scenario | Задачи |\n|---|---|---|\n"
+            "| Публичный раздел | Выдача билета | 2.1, 4.1–4.2 |\n"
+        )
+        write(matrix, row + "| Переход | Вход из меню | 3.1, 4.1 |\n")
+        before = self.snapshot()
+        result = self.query("публичная выдача")
+        brief = result["brief"]
+        self.assertIn("4.2 Выдача", brief["match"])
+        self.assertEqual(brief["dependencies"]["4.1"]["requires"], ["3.1"])
+        self.assertTrue(brief["dependencies"]["1.1"]["done"])
+        split = brief["split_review"]
+        self.assertEqual(
+            (split["task"], split["after"], split["retain"]), ("4.1", "2.1", "3.1")
+        )
+        self.assertIn("Вход из меню", str(split))
+        self.assertIn("spec-matrix.md:3", str(split))
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse(result["authorized"])
+        self.assertFalse(result["batch"])
+        original = self.tasks.read_text()
+        for condition in ("3.1, P7", "3.1, 2.1"):
+            write(
+                self.tasks,
+                original.replace("blocked-by: 3.1", "blocked-by: " + condition),
+            )
+            self.assertNotIn("split_review", self.query("публичная выдача")["brief"])
+        write(self.tasks, original)
+        write(matrix, row)
+        self.assertNotIn("split_review", self.query("публичная выдача")["brief"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_release_and_preview_are_separate_from_acceptance(self):
+        write(
+            self.root / "docs/.spydell/tickets/map.md",
+            "# Касса\n[план](../../../openspec/changes/records/tasks.md)\n",
+        )
+        write(
+            self.root / "docs/PROGRESS.md",
+            "## Релиз\nСайт tickets опубликован.\n"
+            "## Реализация preview\nОтдельная сборка openspec/changes/records/tasks.md\n",
+        )
+        result = self.query()
+        evidence = str(result["brief"]["evidence"])
+        self.assertIn("docs/PROGRESS.md:1 [Релиз]", evidence)
+        self.assertIn("docs/PROGRESS.md:3 [Реализация preview]", evidence)
+        self.assertFalse(result["authorized"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_focus_outside_first_two_with_evidence_and_scopes(self):
         before = self.snapshot()
         result = self.query()
@@ -75,6 +186,70 @@ class Brief(Sandbox):
         self.assertIn("нет номера", str(brief["changes"]["records"]))
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_decisions_dependencies_and_qa_keep_sources_without_authorizing(self):
+        folder = self.root / "docs/.spydell/delivery"
+        write(
+            folder / "map.md", "Уточнение 2026-04-02: выдача билета теперь по коду.\n"
+        )
+        write(
+            folder / "roadmap.md",
+            "## Порядок\nСначала оплата.\n## Реальные зависимости\n"
+            "| P1 → S2 | Стенд нужен для приёмки, код независим |\n"
+            "~~~\n| Ошибочный пример |\n~~~\n<!-- Скрытый пример -->\n",
+        )
+        write(
+            self.root / "docs/PROGRESS.md",
+            "## 2026-04-01 — макет\nВыдача билета по почте.\n",
+        )
+        write(
+            self.change / "acceptance/qa-plan.md",
+            "## Приёмка\nВыдача билета\nна стенде\nпосле оплаты\nпроверена.\nНатурный прогон открыт.\n",
+        )
+        with patch("spydell.discovery._lines", wraps=discovery._lines) as read:
+            result = self.query()
+        for path in (
+            folder / "roadmap.md",
+            folder / "map.md",
+            self.tasks,
+            self.root / "docs/PROGRESS.md",
+        ):
+            self.assertEqual(
+                sum(call.args == (path,) for call in read.call_args_list), 1
+            )
+        evidence = "\n".join(result["brief"]["evidence"])
+        self.assertIn("docs/.spydell/delivery/map.md:1 Уточнение", evidence)
+        self.assertIn("roadmap.md:1 Сначала оплата", evidence)
+        self.assertIn(
+            "roadmap.md:4 | P1 → S2 | Стенд нужен для приёмки, код независим", evidence
+        )
+        self.assertIn("docs/PROGRESS.md:2 [2026-04-01 — макет]", evidence)
+        self.assertIn("openspec/changes/records/acceptance/qa-plan.md:2–6", evidence)
+        self.assertIn("Натурный прогон открыт", evidence)
+        self.assertNotIn("пример", evidence)
+        self.assertFalse(result["authorized"])
+        self.assertEqual(result["batch"], [])
+        self.assertIn("2.3 Выдача", result["brief"]["match"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_dependency_excerpt_is_bounded_and_refreshed_per_call(self):
+        path = self.root / "docs/.spydell/service/roadmap.md"
+        write(
+            path,
+            "## Зависимости\n"
+            + "".join(f"Строка {n}\n" for n in range(40))
+            + "Выдача билета ждёт стенда.\n## Другое\nЗа пределами раздела\n",
+        )
+        first = self.query()["brief"]["evidence"]
+        self.assertEqual(sum("roadmap.md:" in e for e in first), 16)
+        self.assertIn("…", first)
+        self.assertIn("ждёт стенда", str(first))
+        self.assertNotIn("За пределами", str(first))
+        write(path, "## Зависимости\nСтенд готов.\n")
+        second = self.query()["brief"]["evidence"]
+        self.assertNotIn("ждёт стенда", str(second))
+        self.assertIn("Стенд готов", str(second))
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_held_package_not_chosen(self):
         write(self.change / "proposal.md", "Статус: на паузе\n")
         result = self.query()
@@ -98,6 +273,25 @@ class Brief(Sandbox):
         self.assertEqual(len(brief["ties"]), 2)
         self.assertNotIn("1.1", str(brief["ties"]))
         self.assertEqual(brief["changes"]["records"]["unconfirmed"], ["2.1", "3.1"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_resource_question_includes_earlier_peer_but_not_blocked_or_done(self):
+        write(
+            self.tasks,
+            "- [x] 1.1 Подготовка\n- [ ] 2.1 Второй стенд\n"
+            "- [ ] 2.2 Выдача билета\n- [ ] 2.3 Печать (blocked-by: 2.2)\n",
+        )
+        result = self.query()
+        review = result["brief"]["parallel_review"]
+        self.assertEqual(review["change"], "records")
+        self.assertEqual(review["task"], "2.2")
+        self.assertEqual(review["compare"], ["2.1"])
+        self.assertFalse(result["authorized"])
+        self.assertEqual(result["batch"], [])
+        write(
+            self.tasks, "- [ ] 2.1 Стенд\n- [ ] 2.2 Выдача билета (blocked-by: 2.1)\n"
+        )
+        self.assertNotIn("parallel_review", self.query()["brief"])
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_archive_and_external_condition_survive(self):

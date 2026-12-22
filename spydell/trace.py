@@ -22,12 +22,12 @@ class _Scenario(NamedTuple):
         return path in (self.path, relative, relative.removesuffix("/spec.md"))
 
 
-def _lines(path):
+def _lines(path, *, preserve_indent=False):
     """Keep source line numbers while ignoring fenced examples and comments."""
     fence = None
     comment = False
-    for line, text in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        text = text.strip()
+    for line, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        text = raw.strip()
         if fence:
             if text.startswith(fence) and not text.strip(fence[0]):
                 fence = None
@@ -37,7 +37,7 @@ def _lines(path):
         elif match := re.match(r"```+|~~~+", text):
             fence = match[0]
         else:
-            yield line, text
+            yield line, raw.rstrip() if preserve_indent else text
 
 
 def _scenarios(directory, issues):
@@ -71,9 +71,10 @@ def _scenarios(directory, issues):
 
 
 # Same table conventions as skills/spydell/scripts/check.py, with row locations.
-def _rows(path, issues, *, keys=("scenario", "сценарий")):
+def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
     header = []
-    lines = list(_lines(path))
+    if lines is None:
+        lines = list(_lines(path))
     for index, (line, text) in enumerate(lines):
         if not text.startswith("|"):
             continue

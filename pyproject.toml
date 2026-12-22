@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "spydell"
-version = "0.8.0.dev16"
+version = "0.8.0.dev17"
 description = "OpenSpec workflow, read-only MCP and separately authorized reviews"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6,<7", "mcp>=1.12,<2"]

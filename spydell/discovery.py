@@ -36,7 +36,7 @@ def _section(lines, headings, source):
     return None
 
 
-def _documents(root, names):
+def _documents(root, names, read):
     links = {name: defaultdict(list) for name in names}
     folder = root / "docs/.spydell"
     if folder.resolve() != folder:
@@ -48,7 +48,7 @@ def _documents(root, names):
                 continue
             for file in ("map.md", "roadmap.md"):
                 path = directory / file
-                lines = _lines(path)
+                lines = read(path)
                 if not lines:
                     continue
                 key = directory.name
@@ -129,13 +129,20 @@ def _tasks(path, lines):
     }
 
 
-def draft(root, names, holds):
+def draft(root, names, holds, *, sources=None):
     """Gather addresses, never infer value or authorization from mention frequency."""
-    maps, links, orders = _documents(root, names)
+
+    def read(path):
+        lines = _lines(path)
+        if sources is not None and lines:
+            sources[path] = lines
+        return lines
+
+    maps, links, orders = _documents(root, names, read)
     goals = defaultdict(list)
     signals = []
     for file in ("docs/product-map.md", "docs/PROGRESS.md"):
-        for n, text in _lines(root / file):
+        for n, text in read(root / file):
             source = f"{file}:{n}"
             if text.startswith("Цель проекта:"):
                 goals[text.partition(":")[2].strip()].append(source)
@@ -154,7 +161,7 @@ def draft(root, names, holds):
     for name in names:
         directory = root / "openspec/changes" / name
         proposal = directory / "proposal.md"
-        source = _lines(proposal)
+        source = read(proposal)
         declared = set()
         missing = []
         for line, text in source:
@@ -173,7 +180,7 @@ def draft(root, names, holds):
                         0, f"openspec/changes/{name}/proposal.md:{line}"
                     )
         path = directory / "tasks.md"
-        lines = _lines(path)
+        lines = read(path)
         item = _tasks(path, lines)
         changes[name] = item
         item["issues"].extend(missing)

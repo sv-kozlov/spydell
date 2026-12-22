@@ -226,12 +226,15 @@ class Reader:
             from .priorities import configured, for_change, schedule
 
             if not change or configured(self.project):
-                queue, states = schedule(self.project, build)
+                sources = {} if "brief" in options else None
+                queue, states = schedule(self.project, build, sources=sources)
                 if not change:
                     if "brief" in options:
                         from .brief import summarize
 
-                        return summarize(self.project, queue, options["brief"], build)
+                        return summarize(
+                            self.project, queue, options["brief"], build, sources
+                        )
                     return queue
                 selection = for_change(queue, change)
         state = states.get(change) or self.project.read(change)

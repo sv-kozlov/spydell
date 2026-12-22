@@ -1,13 +1,13 @@
 """Small, source-linked views of an unranked backlog. Never select work."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 
-from . import constraints
+from . import constraints, trace
 from .discovery import _legacy_areas, _lines, _section
 from .focus import areas, overlaps
-from .graph import analyze
+from .graph import _START, analyze
 from .readiness import assess
 from .state import _BOX, task_paragraph
 
@@ -23,22 +23,31 @@ def _terms(text):
     }
 
 
-def _passages(path, terms, count):
+def _passages(path, lines, terms, count, *, window=4):
     """Rank short contiguous windows, never bridge examples or hidden comments."""
-    lines = _lines(path)
     hits = []
+    heading = ""
     for i, (n, line) in enumerate(lines):
-        if not line:
+        if line.startswith("#") or re.match(r"^- \*\*.*\d{4}-\d\d-\d\d", line):
+            heading = _clip(line.split("** ", 1)[0].strip("# -*"), 90)
+        if not line or line.startswith("#"):
             continue
         chunk = [line]
-        for j, text in lines[i + 1 : i + 4]:
-            if j != n + len(chunk) or not text or text.startswith("#"):
+        for j, text in lines[i + 1 : i + window]:
+            if (
+                line.startswith("|")
+                or j != n + len(chunk)
+                or not text
+                or text.startswith(("#", "- **", "|"))
+            ):
                 break
             chunk.append(text)
-        quote = _clip(" ".join(chunk), 360)
-        score = len(terms & _terms(quote))
+        # Rank the start of the passage and include the following outcome or caveat.
+        score = len(terms & _terms(_clip(" ".join(chunk[:4]), 360)))
         if score:
-            hits.append((-score, n, n + len(chunk) - 1, quote))
+            quote = _clip(" ".join(chunk), 520)
+            label = f"[{heading}] " if heading and heading not in quote else ""
+            hits.append((-score, n, n + len(chunk) - 1, label + quote))
     chosen = []
     for _, start, end, quote in sorted(hits):
         if any(start <= b and a <= end for a, b, _ in chosen):
@@ -46,17 +55,20 @@ def _passages(path, terms, count):
         chosen.append((start, end, quote))
         if len(chosen) == count:
             break
-    return [f"{path.name}:{a}–{b} {q}" for a, b, q in sorted(chosen)]
+    return [
+        f"{path}:{a}–{b} {q}" if a != b else f"{path}:{a} {q}"
+        for a, b, q in sorted(chosen)
+    ]
 
 
-def _predecessors(directory, item):
+def _predecessors(lines, item):
     section = item["prerequisites"]
     if not section:
         return []
     start = int(section["source"].rsplit(":", 1)[1])
     rows = []
     table = False
-    for n, line in _lines(directory / "proposal.md"):
+    for n, line in lines:
         if n <= start:
             continue
         if line.startswith("#"):
@@ -75,7 +87,7 @@ def _predecessors(directory, item):
     return [f"{start} {_clip(section['excerpt'], 220)}"]
 
 
-def _backlog(directory, item, terms, matches, scopes):
+def _backlog(directory, item, terms, matches, scopes, sources, plans):
     name = directory.name
     report = {
         key: item[key]
@@ -86,11 +98,12 @@ def _backlog(directory, item, terms, matches, scopes):
     report["open"] = f"{item['remaining']}/{item['total']}"
     if item["hold"]:
         return report
-    if requirements := _predecessors(directory, item):
+    proposal = sources.get(directory / "proposal.md", [])
+    if requirements := _predecessors(proposal, item):
         report["proposal.md"] = requirements
 
     path = directory / "tasks.md"
-    lines = _lines(path)
+    lines = sources.get(path, [])
     visible = dict(lines)
     contents = [visible.get(n, "") for n in range(1, max(visible, default=0) + 1)]
     tasks = []
@@ -105,30 +118,36 @@ def _backlog(directory, item, terms, matches, scopes):
                     "description": description,
                 }
             )
-    graph = analyze(tasks, directory=directory)
+    headers = constraints.group_headers(directory, tasks)
+    graph = analyze(tasks, headers=headers)
     if graph["issues"]:
         report.setdefault("issues", []).extend(graph["issues"])
+        # A partial index is for finding evidence only. Keep the full diagnostics
+        # and never pass this reduced graph to readiness, migration or execution.
+        numbered = [t for t in tasks if _START.match(t["description"])]
+        if len(numbered) != len(tasks):
+            graph = analyze(numbered, headers=headers)
     if graph["unconfirmed"]:
         report["unconfirmed"] = graph["unconfirmed"]
-    headers = constraints.group_headers(directory, tasks)
+    plans[name] = (tasks, graph, headers)
     opened = set()
     details = []
     for task in tasks:
         if task["done"]:
             continue
         text = task["description"]
-        if not re.match(r"^\d+(?:\.\d+)*(?:\s|$)", text):
+        if not _START.match(text):
             continue
         number = text.split()[0]
         group = number.partition(".")[0]
         opened.add(group)
         source = f"{task['line']} {_clip(text, 115)}"
-        score = len(terms & _terms(text))
-        if score and not item["archives"] and not graph["issues"]:
-            matches.append((-score, name, task["line"], source))
+        hits = terms & _terms(text)
+        if hits and not item["archives"] and not graph["issues"]:
+            matches.append((name, task["line"], source, number, hits))
         if (
             len(details) < 2
-            or score >= 2
+            or len(hits) >= 2
             or "blocked-by:" in text.lower()
             or "Зависит от" in text
             or "allowed-paths:" in text.lower()
@@ -139,10 +158,16 @@ def _backlog(directory, item, terms, matches, scopes):
         repos = {
             m[1]
             for line in constraints.annotations(headers, number, task)
-            if (m := re.search(r"\brepository:\s*([\w.-]+)", line))
+            if (m := re.search(r"\brepository:\s*`?([\w./-]+)`?(?=\s|[;)]|$)", line))
         }
         if paths and len(repos) == 1:
-            key = number if "allowed-paths:" in text.lower() or not field else group
+            key = (
+                number
+                if "allowed-paths:" in text.lower()
+                or not field
+                or headers.get(("tasks.md", task["line"]))
+                else group
+            )
             scopes[repos.pop()][f"{name}:{key}"].update(paths)
 
     groups = []
@@ -160,7 +185,7 @@ def _backlog(directory, item, terms, matches, scopes):
         report["tasks.md"] = details[:8] + (["…"] if len(details) > 8 else [])
     if not report["links"] and not item.get("declared"):
         report["impact"] = _section(
-            _lines(directory / "proposal.md"),
+            proposal,
             {"## Impact", "## Влияние"},
             "proposal.md",
         )
@@ -182,21 +207,206 @@ def _conflicts(scopes):
     return conflicts
 
 
-def summarize(project, queue, goal, build):
+def _initiative_evidence(root, sources, terms, initiatives):
+    """Keep source statements separate from the task graph and its gates."""
+    decisions, relations = [], []
+    for path, lines in sources.items():
+        if path.name not in ("roadmap.md", "map.md"):
+            continue
+        if initiatives and path.parent.name not in initiatives:
+            continue
+        source = path.relative_to(root).as_posix()
+        section = ""
+        for n, line in lines:
+            if line.startswith("#"):
+                section = line.lstrip("# ").casefold()
+                continue
+            if not line or re.fullmatch(r"[| :\-]+", line):
+                continue
+            if path.name == "map.md":
+                if not re.search(
+                    r"замен[яеё]|уточн[её]н|вместо|больше не|\bобязател|\bдолж(ен|на|но|ны)\b",
+                    line,
+                    re.IGNORECASE,
+                ):
+                    continue
+                score = len(terms & _terms(line))
+                if score >= 2:
+                    dated = bool(re.search(r"\d{4}-\d\d-\d\d", line))
+                    decisions.append(((-dated, -score), source, n, _clip(line, 560)))
+            elif re.search(r"\b(зависимост|dependencies)", section):
+                # Preserve the boundary (start, integration, acceptance) in each row.
+                score = len(terms & _terms(line))
+                relations.append((-score, source, n, _clip(line, 220)))
+
+    evidence = []
+    for rows, limit in ((decisions, 2), (relations, 16)):
+        selected = sorted(rows)[:limit]
+        for _, source, n, line in sorted(selected, key=lambda row: row[1:3]):
+            evidence.append(f"{source}:{n} {line}")
+        if len(rows) > limit:
+            evidence.append("…")
+    return evidence
+
+
+def _progress_context(lines, name, initiatives):
+    """Keep delivered work and the linked change's progress distinct."""
+    sections = {}
+    heading = None
+    for n, text in lines:
+        if text.startswith("#"):
+            heading = (n, text.lstrip("# "))
+        elif heading and text:
+            sections.setdefault(heading, []).append(text)
+    found = {}
+    for (n, title), body in sections.items():
+        text = " ".join(body)
+        if f"openspec/changes/{name}/" in text and re.search(
+            r"реализац|приёмк|проверка|implementation", title, re.IGNORECASE
+        ):
+            found.setdefault(
+                "change", f"docs/PROGRESS.md:{n} [{title}] {_clip(text, 380)}"
+            )
+        if any(key in text for key in initiatives) and re.search(
+            r"выпущ|релиз|release", title, re.IGNORECASE
+        ):
+            found.setdefault(
+                "release", f"docs/PROGRESS.md:{n} [{title}] {_clip(text, 150)}"
+            )
+    return list(found.values())
+
+
+def _path(target, tasks, graph, headers):
+    """Trace the current local prerequisites up to and including checked rows."""
+    indexed = {m[1]: t for t in tasks if (m := _START.match(t["description"]))}
+    path = {}
+    pending = [target]
+    while pending:
+        number = pending.pop()
+        if number in path:
+            continue
+        task = indexed[number]
+        parents = graph["dependencies"][number]
+        node = path[number] = {
+            "line": task["line"],
+            "done": task["done"],
+            "requires": parents,
+            "text": _clip(
+                task["description"][len(number) :].lstrip(),
+                320 if number == target else 130,
+            ),
+        }
+        external = [
+            v
+            for v in constraints.fields(headers, number, task)
+            if not re.fullmatch(r"\d+(?:\.\d+)*", v)
+        ]
+        if external:
+            node["external"] = external
+        if not task["done"]:
+            pending.extend(reversed(parents))
+    return path
+
+
+def _scenario_numbers(field, path):
+    """Only expand ranges within one group, intersecting with the known path."""
+    result = set()
+    for token in field.split(","):
+        token = token.strip().strip("`")
+        if token in path:
+            result.add(token)
+        elif m := re.fullmatch(
+            r"(\d+(?:\.\d+)*)\.(\d{1,9})\s*[-–—]\s*\1\.(\d{1,9})", token
+        ):
+            low, high = int(m[2]), int(m[3])
+            result.update(
+                n
+                for n in path
+                if n.rpartition(".")[0] == m[1]
+                and len(n.rpartition(".")[2]) <= 9
+                and low <= int(n.rpartition(".")[2]) <= high
+            )
+    return result
+
+
+def _split_review(directory, target, path):
+    """Propose a split only where two scenarios overlap across a declared edge."""
+    if len(path) < 3:
+        return None
+    matrix = directory / "acceptance/spec-matrix.md"
+    scenarios = []
+    for source, row in trace._rows(matrix, [], lines=_lines(matrix)):
+        field = row.get("задачи", row.get("tasks", ""))
+        title = row.get("сценарий", row.get("scenario", ""))
+        numbers = _scenario_numbers(field, path)
+        if title and len(numbers) >= 2:
+            scenarios.append((numbers, f"acceptance/{source} {_clip(title, 120)}"))
+    for scope, scenario in scenarios:
+        if target not in scope:
+            continue
+        for task, node in path.items():
+            if task not in scope or node["done"]:
+                continue
+            # Follow one unambiguous chain. A fork needs the lead's judgement.
+            skipped = []
+            cursor = task
+            while not path[cursor]["done"] and not path[cursor].get("external"):
+                parents = [n for n in path[cursor]["requires"] if not path[n]["done"]]
+                if len(parents) != 1:
+                    break
+                cursor = parents[0]
+                if cursor in scope:
+                    for other, label in scenarios:
+                        if (
+                            task in other
+                            and target not in other
+                            and other.intersection(skipped)
+                        ):
+                            return {
+                                "task": task,
+                                "after": cursor,
+                                "retain": skipped[0],
+                                "mvp": scenario,
+                                "integration": label,
+                                "proposal": (
+                                    f"Предложи на согласование разделение {task} на две части. "
+                                    f"Для первого сценария — после {cursor}, для второго сохрани зависимость от {skipped[0]}. "
+                                    "Назови содержание обеих частей, проверку и условия параллельности. "
+                                    "До согласования действуют исходные связи."
+                                ),
+                            }
+                    break
+                skipped.append(cursor)
+    return None
+
+
+def summarize(project, queue, goal, build, sources):
     if "draft" not in queue:
         raise ValueError("Очередь уже задана. Используйте check next без --brief")
     draft = queue["draft"]
     terms = _terms(goal)
     matches = []
     scopes = defaultdict(lambda: defaultdict(set))
+    plans = {}
     changes = {
         name: _backlog(
-            project.planning / "openspec/changes" / name, item, terms, matches, scopes
+            project.planning / "openspec/changes" / name,
+            item,
+            terms,
+            matches,
+            scopes,
+            sources,
+            plans,
         )
         for name, item in draft["changes"].items()
     }
     evidence = [f"{s['source']} {s['text']}" for s in draft["signals"]]
-    evidence += _passages(project.planning / "docs/PROGRESS.md", terms, 3)
+    evidence += _passages(
+        "docs/PROGRESS.md",
+        sources.get(project.planning / "docs/PROGRESS.md", []),
+        terms,
+        3,
+    )
     brief = {
         "goals": draft["goals"],
         "roadmaps": {k: v["source"] for k, v in draft["roadmaps"].items()},
@@ -205,25 +415,93 @@ def summarize(project, queue, goal, build):
         "match": None,
         "evidence": evidence,
     }
+    initiatives = set()
     if matches:
-        best, name, _, source = min(matches)
-        equal = [f"{k}/tasks.md:{t}" for s, k, _, t in matches if s == best]
+        frequency = Counter(term for *_, hits in matches for term in hits)
+
+        def rank(candidate):
+            hits = candidate[-1]
+            return -len(hits), sum(frequency[word] for word in hits)
+
+        best = min(matches, key=rank)
+        name, _, source, number, _ = best
+        initiatives.update(changes[name]["links"])
+        evidence += _progress_context(
+            sources.get(project.planning / "docs/PROGRESS.md", []), name, initiatives
+        )
+        equal = [
+            f"{entry[0]}/tasks.md:{entry[2]}"
+            for entry in matches
+            if rank(entry) == rank(best)
+        ]
         if len(equal) > 1:
             brief["ties"] = equal[:5] + (["…"] if len(equal) > 5 else [])
         brief["match"] = f"{name}/tasks.md:{source}"
+        # A legacy list with no declared edges calls for a resource check.
+        # This is a question for the planner, never an executable batch.
+        unknown = changes[name].get("unconfirmed", [])
+        if number in unknown and len(unknown) > 1:
+            peers = [other for other in unknown if other != number]
+            brief["parallel_review"] = {
+                "change": name,
+                "task": number,
+                "compare": peers[:5],
+                "question": (
+                    "Какие из этих задач можно вести одновременно с первой? "
+                    "Сверь зависимости по смыслу. Для независимых укажи оба варианта "
+                    "при отдельных и при общих ресурсах."
+                ),
+            }
         state = project.read(name)
         review = assess(state, build=build)
-        brief["checks"] = review["issues"]
-        for file, count in (("proposal.md", 1), ("acceptance/qa-plan.md", 2)):
-            evidence += _passages(state.directory / file, terms, count)
-    result = {k: v for k, v in queue.items() if k not in ("draft", "unranked")}
+        checks = review["issues"]
+        brief["checks"] = checks[:5]
+        if len(checks) > 5:
+            brief["checks"].append(
+                f"… ещё {len(checks) - 5}. Полный список — check readiness --change {name}"
+            )
+        brief["dependencies"] = _path(number, *plans[name])
+        if split := _split_review(state.directory, number, brief["dependencies"]):
+            brief["split_review"] = split
+        prefix = f"openspec/changes/{name}/"
+        evidence += _passages(
+            prefix + "proposal.md",
+            sources.get(state.directory / "proposal.md", []),
+            terms,
+            1,
+            window=6,
+        )
+        qa = "acceptance/qa-plan.md"
+        evidence += _passages(
+            prefix + qa, _lines(state.directory / qa), terms, 2, window=6
+        )
+    orders = sorted(
+        (v for v in draft["roadmaps"].values() if v["excerpt"]),
+        key=lambda v: -len(terms & _terms(v["excerpt"])),
+    )
+    evidence += [f"{v['source']} {_clip(v['excerpt'], 395)}" for v in orders[:4]]
+    if len(orders) > 4:
+        evidence.append("…")
+    evidence += _initiative_evidence(project.planning, sources, terms, initiatives)
+    result = {k: v for k, v in queue.items() if k not in ("draft", "unranked", "next")}
     result["brief"] = brief
+    result["decision"] = {
+        **queue["decision"],
+        "question": "Что первым даст указанный результат и что можно вести параллельно внутри пакета и между инициативами?",
+    }
     result["next"] = (
-        "Ведущий сверяет цель, дерево, связи и приоритеты до допуска. "
-        "match — совпадение слов с целью, ties — равные варианты. checks и выдержки пакета относятся к match. "
+        "match — совпадение слов с целью, ties — равные варианты. checks относятся к match. "
         "groups и tasks.md начинаются с номера строки tasks.md. "
         "unconfirmed — связи уточнить, порядок строк не задаёт зависимость. "
         "overlaps — примеры пересечений явных путей, отсутствие не гарантирует независимость. "
-        "Для таблицы используйте check next --markdown."
+        "Для таблицы используйте check next --markdown. "
+        "Для плана используй уже прочитанные строки changes и evidence. Ссылайся на них напрямую. "
+        "dependencies — условия из tasks.md до отмеченных пунктов. Если есть split_review, покажи конкретный вариант разделения отдельно от текущего плана. "
+        "Если видны задача и проверка результата, закончи план сейчас без повторного чтения. "
+        "Укажи условия параллельности внутри пакета (parallel_review) и между инициативами, "
+        "что блокирует интеграцию и что отложить. "
+        "Расхождения по датам, ролям и макетам обозначь как границы приёмки. "
+        "Дополнительное чтение нужно только для конкретного пробела, меняющего выбор или проверку. "
+        "Тогда запроси в одном вызове только недостающие строки."
     )
     return result

@@ -70,7 +70,7 @@ def priorities(path):
     return goals[0], plan
 
 
-def schedule(project, build):
+def schedule(project, build, *, sources=None):
     project.context()
     listing = project._json("list").get("changes")
     if not isinstance(listing, list) or not all(
@@ -99,7 +99,7 @@ def schedule(project, build):
     if not configured(project):
         from .discovery import draft
 
-        proposal = draft(project.planning, names, holds)
+        proposal = draft(project.planning, names, holds, sources=sources)
         return dict(
             result,
             draft=proposal,

@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 
 from . import trace
-from .state import StateError, identifier, within
+from .state import StateError, identifier, task_paragraph, within
 
 
 def hold(directory):
@@ -99,29 +99,59 @@ def _fields(text):
     for m in re.finditer(r"\bblocked-by:\s*([^;)\n]*)", text, re.IGNORECASE):
         for value in m[1].split(","):
             token = value.strip()
+            if token.startswith("`") and token.endswith("`"):
+                token = token[1:-1]
             if token.lower() not in ("none", "нет", "—"):
                 yield token or "пустое условие"
 
 
 def group_headers(directory, tasks):
-    """Scope each heading to the tracking file that contains it."""
+    """Index headings by group (str), indented task metadata by source line (int)."""
     groups = defaultdict(list)
     if directory is not None:
         directory = directory.resolve()
-        for source in dict.fromkeys(t["sourcePath"] for t in tasks):
+        positions = defaultdict(list)
+        for task in tasks:
+            positions[task["sourcePath"]].append(task["line"])
+        for source, numbers in positions.items():
             path = within(directory, directory / source)
             if path.is_file():
-                for _, line in trace._lines(path):
+                visible = dict(trace._lines(path, preserve_indent=True))
+                for line in visible.values():
                     if match := re.match(
-                        r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line
+                        r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line.lstrip()
                     ):
-                        groups[source, match[1]].append(line)
+                        groups[source, match[1]].append(line.strip())
+                # Preserve native OpenSpec descriptions. Child bullets belong only
+                # to the immediately preceding checkbox, never the entire group.
+                lines = [
+                    visible.get(n, "") for n in range(1, max(visible, default=0) + 1)
+                ]
+                for n in numbers:
+                    if n not in visible:
+                        continue
+                    _, _, end = task_paragraph(lines, n)
+                    indent = len(lines[n - 1]) - len(lines[n - 1].lstrip())
+                    while end < len(lines):
+                        raw = lines[end]
+                        if len(raw) - len(raw.lstrip()) <= indent or not re.match(
+                            r"^[-*+]\s+(?:repository|blocked-by|allowed-paths):",
+                            raw.lstrip(),
+                            re.IGNORECASE,
+                        ):
+                            break
+                        groups[source, n].append(raw.strip())
+                        end += 1
     return groups
 
 
 def annotations(groups, number, task):
     key = task["sourcePath"], number.split(".")[0]
-    return [*groups[key], task["description"]]
+    return [
+        *groups[key],
+        task["description"],
+        *groups.get((task["sourcePath"], task["line"]), ()),
+    ]
 
 
 def fields(groups, number, task):
