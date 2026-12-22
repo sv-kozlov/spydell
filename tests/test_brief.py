@@ -51,6 +51,61 @@ class Brief(Sandbox):
                 validate("execute", {"operation": "next", "brief": "цель", **extra})
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_product_and_outcome_survive_rewording_and_qa_details(self):
+        other = self.change.parent / "desktop"
+        shutil.copytree(self.change, other)
+        write(other / "tasks.md", "- [ ] 8.3 Сборка для раздачи с сайта без входа на компьютере\n")
+        write(self.root / "docs/.spydell/aurora-site/map.md", "# Aurora\n")
+        write(self.change / "proposal.md", "См. docs/.spydell/aurora-site/map.md\n")
+        write(
+            self.tasks,
+            "- [ ] 6.1 Шапка с навигацией и входом. Проверка: меню доступно клавиатурой.\n"
+            "- [ ] 6.2 Страницы новостей и статей\n  - blocked-by: 6.1\n"
+            "- [ ] 9.1 Проверить исходный код Aurora\n",
+        )
+        for goal in (
+            "Посетитель сайта Aurora без входа находит новость или статью на компьютере",
+            "Открыть статью или новость Aurora с доступной клавиатурной навигацией",
+            "Новость или статья с доступной клавиатурной навигацией",
+            "Гость Aurora читает статью на телефоне",
+        ):
+            with self.subTest(goal=goal):
+                result = self.query(goal)
+                self.assertIn("records/tasks.md:2 6.2", result["brief"]["match"])
+                self.assertEqual(result["brief"]["dependencies"]["6.2"]["requires"], ["6.1"])
+                self.assertEqual(result["batch"], [])
+                self.assertFalse(result["authorized"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_scope_is_local_to_each_epic_and_initiative(self):
+        write(self.tasks,
+            "## Инициатива North — Север\n### Эпик Sell — Продажа\n"
+            "- [ ] 1.1 Выдача билета\n"
+            "## Инициатива South — Юг\n### Эпик Show — Просмотр\n"
+            "- [ ] 2.1 Выдача билета\n### Эпик Pay — Оплата\n"
+            "- [ ] 3.1 Выдача билета\n",
+        )
+        for goal, number in (("North выдача билета", "1.1"), ("South оплата билета", "3.1"),
+                             ("просмотр билета", "2.1")):
+            with self.subTest(goal=goal):
+                brief = self.query(goal)["brief"]
+                self.assertIn(number, brief["match"])
+                self.assertNotIn("ties", brief)
+        self.assertEqual(len(self.query()["brief"]["ties"]), 3)
+        self.assertIsNone(self.query("South")["brief"]["match"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_declared_initiative_beats_incidental_cross_reference(self):
+        for name in ("tickets", "mobile"):
+            write(self.root / f"docs/.spydell/{name}/map.md", "# Project\n")
+        other = self.change.parent / "other"
+        shutil.copytree(self.change, other)
+        write(other / "tasks.md", "- [ ] 1.1 Выдача билета онлайн\n")
+        write(other / "proposal.md", "Инициатива docs/.spydell/mobile/map.md\nСм. docs/.spydell/tickets/map.md\n")
+        write(self.change / "proposal.md", "Инициатива docs/.spydell/tickets/map.md\n")
+        self.assertIn("records/", self.query("tickets выдача билета онлайн")["brief"]["match"])
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_unnumbered_row_keeps_match_but_never_unlocks_work(self):
         write(self.tasks, "- [ ] Без номера\n- [ ] 2.3 Выдача билета\n")
         result = self.query()
@@ -127,6 +182,8 @@ class Brief(Sandbox):
         )
         self.assertIn("Вход из меню", str(split))
         self.assertIn("spec-matrix.md:3", str(split))
+        self.assertIn("До согласования действуют исходные связи", split["proposal"])
+        self.assertIn("не задерживает независимые проверки", split["proposal"])
         self.assertEqual(self.snapshot(), before)
         self.assertFalse(result["authorized"])
         self.assertFalse(result["batch"])
@@ -326,6 +383,48 @@ class Brief(Sandbox):
 
 
 class PlanningRoute(unittest.TestCase):
+    def test_execution_follows_plan_only_within_assignment(self):
+        skills = Path(__file__).resolve().parents[1] / "skills"
+        plan = (skills / "spydell-plan/SKILL.md").read_text()
+        self.assertIn("только план, закончи ответом без записи", plan)
+        route = plan.split("## От плана к результату")[1]
+        self.assertIn("в пределах допуска", route)
+        self.assertIn("повтори упавшую проверку", route)
+        self.assertEqual(re.findall(r"\.\./spydell-(\w+)/SKILL.md", route),
+                         ["qa", "implement", "verify"])
+        self.assertIn("проверки готовой сборки продолжай", route)
+        command = "spydell check action --action verify --change NAME"
+        self.assertLess(route.index("повтори упавшую проверку"), route.index(command))
+        verification = (skills / "spydell-verify/SKILL.md").read_text()
+        self.assertLess(verification.index("правилам QA"), verification.index(command))
+        for field in ("strict_valid", "evidence_complete", "progress"):
+            self.assertIn(field, verification)
+        implementation = (skills / "spydell-implement/SKILL.md").read_text()
+        self.assertIn("execution.md#пробная-правка", implementation)
+        self.assertIn("final_check", implementation)
+
+    def test_fallback_keeps_the_same_criterion_and_unverified_result_open(self):
+        skills = Path(__file__).resolve().parents[1] / "skills"
+        for skill in ("plan", "implement", "verify"):
+            text = (skills / f"spydell-{skill}/SKILL.md").read_text()
+            self.assertIn("spydell-qa/SKILL.md#проверка-сценария", text)
+        qa = (skills / "spydell-qa/SKILL.md").read_text()
+        rule = qa.split("## Проверка сценария")[1].split("## ")[0]
+        for phrase in ("разрешённый способ с тем же критерием", "оставь её открытой",
+                       "попытку запуска альтернативы", "конкретный запрет",
+                       "длинный материал", "границы текста", "возврат фокуса",
+                       "по якорю внутри статьи", "дождись видимости",
+                       "ширину самой текстовой колонки", "прокрутку таблиц",
+                       "Перед остановкой браузера", "Tab и Enter", "Escape"):
+            self.assertIn(phrase, rule)
+
+    def test_combined_request_can_enter_through_implementation(self):
+        skill = Path(__file__).resolve().parents[1] / "skills/spydell-implement/SKILL.md"
+        entry = skill.read_text().split("## Готовность задачи")[0]
+        self.assertIn("выбор ещё не сделан", entry)
+        self.assertIn("../spydell-plan/SKILL.md", entry)
+        self.assertIn("spydell-qa/SKILL.md#проверка-сценария", entry)
+
     def test_published_commands_select_the_three_read_only_branches(self):
         skill = Path(__file__).resolve().parents[1] / "skills/spydell-plan/SKILL.md"
         text = skill.read_text(encoding="utf-8")

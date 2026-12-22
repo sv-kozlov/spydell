@@ -96,6 +96,8 @@ class ExecutionTests(Sandbox):
         self.assertFalse(result["authorized"])
         self.assertIn("CLI не выдаёт полномочий", result["next"])
         self.assertIn("поручение текущей сессии", result["next"])
+        self.assertNotIn("trial", result)
+        self.assertIn("verify --change records", result["final_check"])
         self.assertIn("openspec/changes/records/specs/records/spec.md", result["manual"][-1])
         self.assertIn("договор", result["manual"][-1])
         state.apply["contextFiles"]["specs"].append(str(self.change / "specs/b/spec.md"))
@@ -111,7 +113,63 @@ class ExecutionTests(Sandbox):
         self.assertTrue(result["issues"])
         self.assertEqual(result["candidates"], [])
         self.assertTrue(result["next"].startswith("СТОП"))
+        self.assertIn("для правок и отметки", result["next"])
+        self.assertIn("продолжай независимые проверки", result["next"])
+        self.assertIn("препятствие самой проверке", result["next"])
         self.assertFalse(result["authorized"])
+        self.assertNotIn("trial", result)
+
+    def test_isolated_trial_keeps_package_blocked_and_requires_final_check(self):
+        from dataclasses import replace
+        from spydell.actions import check
+
+        write(self.tasks, "- [ ] 1.1 Menu\n  - blocked-by: нет\n"
+                          "- [ ] 1.2 Article\n  - blocked-by: 1.1\n"
+                          "- [ ] Legacy note\n")
+        state = replace(self.project.read("records"), valid=False)
+        before = self.snapshot()
+        result = check(state, "implement", task="1.2")
+        self.assertEqual(result["trial"], {"task": "1.2", "waiting_for": ["1.1"]})
+        self.assertEqual(result["blocked"]["1.2"], ["1.1"])
+        self.assertIn("изолированной копии", result["next"])
+        self.assertIn("интеграция и отметка задачи заблокированы", result["next"])
+        self.assertEqual(list(result)[:3], ["next", "trial", "final_check"])
+        self.assertIn("spydell check action --action verify --change records",
+                      result["final_check"])
+        self.assertFalse(result["candidates"] or result["authorized"])
+        self.assertIn("нет номера", " ".join(result["issues"]))
+        self.assertNotIn("trial", check(state, "implement", task="1.2", proposed="1.2"))
+        self.assertNotIn("trial", check(state, "implement"))
+        final = check(state, "verify")
+        self.assertEqual(list(final)[:3], ["strict_valid", "evidence_complete", "progress"])
+        self.assertFalse(final["strict_valid"] or final["evidence_complete"])
+        self.assertNotIn("trial", final)
+        self.assertNotIn("final_check", final)
+        self.assertEqual(before, self.snapshot())
+
+    def test_trial_respects_holds_questions_and_inherited_blockers(self):
+        from spydell.actions import check
+
+        write(self.tasks, "- [ ] 1.1 Base. blocked-by: нет\n"
+                          "- [ ] 1.2 Screen. blocked-by: 1.1\n- [ ] Note\n")
+        state = self.project.read("records")
+        self.assertIn("trial", check(state, "implement", task="1.2"))
+        for condition in ("Статус: на паузе", "## Open Questions\n- 1.1 Which base?",
+                          "## Open Questions\n- Which contract?",
+                          "Предварительно: задачи не начинаются до архива other"):
+            with self.subTest(condition=condition):
+                write(self.change / "proposal.md", "# Records\n" + condition + "\n")
+                self.assertNotIn("trial", check(state, "implement", task="1.2"))
+
+    def test_trial_never_repairs_unknown_edges_or_cycles(self):
+        from spydell.actions import check
+
+        for parent in ("9.9", "1.2", "other:1.1", "решение владельца"):
+            with self.subTest(parent=parent):
+                write(self.tasks, f"- [ ] 1.1 Base. blocked-by: {parent}\n"
+                                  "- [ ] 1.2 Screen. blocked-by: 1.1\n- [ ] Note\n")
+                state = self.project.read("records")
+                self.assertNotIn("trial", check(state, "implement", task="1.2"))
 
     def test_manual_uses_active_schema_without_delta(self):
         from dataclasses import replace

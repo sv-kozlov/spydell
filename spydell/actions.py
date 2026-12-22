@@ -124,6 +124,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
             proposed=proposed,
             build=build,
             selection=selection,
+            consider_trial=action == "implement",
         )
         if (
             action == "implement"
@@ -133,6 +134,8 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
             from .execution import checkpoint
 
             result["checkpoint"] = checkpoint(state, task or proposed)
+            if not result["checkpoint"]:
+                result.pop("trial", None)
         if action in ("verify", "finish"):
             proof = (
                 evidence(state.directory, result["revision"], build)
@@ -184,11 +187,21 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
         if result["issues"] or (
             (task or proposed) and (task or proposed) not in result["candidates"]
         ):
-            result["next"] = (
-                "СТОП. Не изменять файлы задачи. Сначала устранить препятствия "
-                "из issues, blockers или blocked и повторить проверку. "
-                "Статус cli относится ко всему пакету."
-            )
+            if "trial" in result:
+                result["next"] = (
+                    "Продолжай проверку готового сценария. Для порученного исправления открой "
+                    "skills/spydell/references/execution.md, раздел «Пробная правка». "
+                    "Обоснуй независимость от ожидаемых задач. Если условия соблюдены, "
+                    "исправь дефект в изолированной копии и повтори проверку. "
+                    "Изменение проекта, интеграция и отметка задачи заблокированы."
+                )
+            else:
+                result["next"] = (
+                    "СТОП для правок и отметки задачи. Устрани препятствия и повтори проверку допуска. "
+                    "Если поручена проверка готовой сборки, продолжай независимые проверки сейчас. "
+                    "Перед ответом для каждого критерия предъяви наблюдение или конкретное "
+                    "препятствие самой проверке. Запрет правок сам по себе ей не мешает."
+                )
         specs = state.apply.get("contextFiles", {}).get("specs", [])
         has_delta = any(
             item["id"] == "specs" and item["status"] != "skipped"
@@ -204,6 +217,20 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
             f"До вывода о готовности прочитать {source} и сверить с применимым "
             "договором. Расхождение блокирует задачу даже при ready."
         )
+        # Keep the next step visible even when the issue list fills the console.
+        result = {
+            "next": result["next"],
+            **({"trial": result["trial"]} if "trial" in result else {}),
+            "final_check": (
+                "В полном цикле после QA и разбора trial, даже при блокировке, выполни "
+                f"spydell check action --action verify --change {state.directory.name}"
+            ),
+            **result,
+        }
+    elif action == "verify":
+        fields = ("strict_valid", "evidence_complete", "progress")
+        summary = {k: result[k] for k in fields if k in result}
+        result = {**summary, **result}
     return result
 
 

@@ -2,11 +2,12 @@
 
 import re
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from itertools import combinations
 
 from . import constraints, trace
 from .discovery import _legacy_areas, _lines, _section
-from .focus import areas, overlaps
+from .focus import HEADER, areas, overlaps
 from .graph import _START, analyze
 from .readiness import assess
 from .state import _BOX, task_paragraph
@@ -21,6 +22,35 @@ def _terms(text):
     return {
         word[:5] for word in re.findall(r"\w{4,}", text.casefold().replace("ё", "е"))
     }
+
+
+@dataclass(frozen=True)
+class _Match:
+    change: str
+    source: str
+    number: str
+    scope: tuple
+    outcome: set
+    hits: set
+
+    def rank(self, frequency):
+        return (
+            *self.scope,
+            -len(self.outcome),
+            -len(self.hits),
+            sum(frequency[word] for word in self.hits),
+        )
+
+
+def _scope_words(text):
+    # Keep product identifiers distinct even when their first five letters agree.
+    return set(re.findall(r"[^\W_]{4,}", text.casefold().replace("ё", "е")))
+
+
+def _task_terms(text):
+    # Keep common genitive plurals (гостей / гость, статей / статью)
+    # together without relaxing all words to a four-letter prefix.
+    return _terms(re.sub(r"\b([а-яё]{4})ей\b", r"\1ь", text, flags=re.I))
 
 
 def _passages(path, lines, terms, count, *, window=4):
@@ -87,8 +117,13 @@ def _predecessors(lines, item):
     return [f"{start} {_clip(section['excerpt'], 220)}"]
 
 
-def _backlog(directory, item, terms, matches, scopes, sources, plans):
+def _backlog(directory, item, goal, matches, scopes, sources, plans):
     name = directory.name
+    terms = _task_terms(goal)
+    words = _scope_words(goal)
+    positive = _task_terms(re.sub(r"\bбез\s+\w+", "", goal, flags=re.I))
+    roots = item.get("declared") or item["initiatives"]
+    package = _scope_words(" ".join(roots) if roots else name)
     report = {
         key: item[key]
         for key in ("declared", "epics", "conflicts", "archives", "issues")
@@ -107,8 +142,17 @@ def _backlog(directory, item, terms, matches, scopes, sources, plans):
     visible = dict(lines)
     contents = [visible.get(n, "") for n in range(1, max(visible, default=0) + 1)]
     tasks = []
+    context = {}
+    initiative, epic = package, set()
     for n, text in lines:
-        if _BOX.match(text):
+        if heading := HEADER.fullmatch(text):
+            title = _scope_words(heading[3] + " " + heading[4])
+            if heading[2] == "Инициатива":
+                initiative, epic = title, set()
+            elif heading[2] == "Эпик":
+                epic = title
+        elif _BOX.match(text):
+            context[n] = (words & initiative, words & epic)
             done, description, _ = task_paragraph(contents, n)
             tasks.append(
                 {
@@ -142,9 +186,17 @@ def _backlog(directory, item, terms, matches, scopes, sources, plans):
         group = number.partition(".")[0]
         opened.add(group)
         source = f"{task['line']} {_clip(text, 115)}"
-        hits = terms & _terms(text)
+        initiative_hits, epic_hits = context[task["line"]]
+        # A product name in a review or a path is not a deliverable.
+        subject = _task_terms(" ".join(initiative_hits))
+        hits = (terms - subject) & _task_terms(text)
         if hits and not item["archives"] and not graph["issues"]:
-            matches.append((name, task["line"], source, number, hits))
+            label = re.split(
+                r"\b(?:проверка|проверки|qa|verification):", text, maxsplit=1, flags=re.I
+            )[0]
+            outcome = positive & hits & _task_terms(label)
+            scope = (-len(initiative_hits), -len(epic_hits))
+            matches.append(_Match(name, source, number, scope, outcome, hits))
         if (
             len(details) < 2
             or len(hits) >= 2
@@ -369,10 +421,11 @@ def _split_review(directory, target, path):
                                 "mvp": scenario,
                                 "integration": label,
                                 "proposal": (
-                                    f"Предложи на согласование разделение {task} на две части. "
+                                    f"Покажи вариант разделения {task} на две части. "
                                     f"Для первого сценария — после {cursor}, для второго сохрани зависимость от {skipped[0]}. "
                                     "Назови содержание обеих частей, проверку и условия параллельности. "
-                                    "До согласования действуют исходные связи."
+                                    "До согласования действуют исходные связи. "
+                                    "Предложение не задерживает независимые проверки."
                                 ),
                             }
                     break
@@ -392,7 +445,7 @@ def summarize(project, queue, goal, build, sources):
         name: _backlog(
             project.planning / "openspec/changes" / name,
             item,
-            terms,
+            goal,
             matches,
             scopes,
             sources,
@@ -417,20 +470,19 @@ def summarize(project, queue, goal, build, sources):
     }
     initiatives = set()
     if matches:
-        frequency = Counter(term for *_, hits in matches for term in hits)
+        frequency = Counter(term for match in matches for term in match.hits)
 
         def rank(candidate):
-            hits = candidate[-1]
-            return -len(hits), sum(frequency[word] for word in hits)
+            return candidate.rank(frequency)
 
         best = min(matches, key=rank)
-        name, _, source, number, _ = best
+        name, source, number = best.change, best.source, best.number
         initiatives.update(changes[name]["links"])
         evidence += _progress_context(
             sources.get(project.planning / "docs/PROGRESS.md", []), name, initiatives
         )
         equal = [
-            f"{entry[0]}/tasks.md:{entry[2]}"
+            f"{entry.change}/tasks.md:{entry.source}"
             for entry in matches
             if rank(entry) == rank(best)
         ]
@@ -497,7 +549,8 @@ def summarize(project, queue, goal, build, sources):
         "Для таблицы используйте check next --markdown. "
         "Для плана используй уже прочитанные строки changes и evidence. Ссылайся на них напрямую. "
         "dependencies — условия из tasks.md до отмеченных пунктов. Если есть split_review, покажи конкретный вариант разделения отдельно от текущего плана. "
-        "Если видны задача и проверка результата, закончи план сейчас без повторного чтения. "
+        "Когда задача и проверка ясны, составь план без повторного чтения. "
+        "При поручении выполнить цикл продолжай по навыку spydell-plan в пределах допуска. "
         "Укажи условия параллельности внутри пакета (parallel_review) и между инициативами, "
         "что блокирует интеграцию и что отложить. "
         "Расхождения по датам, ролям и макетам обозначь как границы приёмки. "

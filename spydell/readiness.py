@@ -187,6 +187,7 @@ def assess(
     include_tree=False,
     epic=None,
     selection=None,
+    consider_trial=False,
 ):
     cli = state.apply
     directory = state.directory
@@ -226,12 +227,14 @@ def assess(
     from .focus import branch, hierarchy
 
     tree = None
+    invalid_tree = False
     if tasks and not graph["issues"]:
         try:
             if selection:
                 epic = selection["owners"].get(task, selection["primary"])
             tree = hierarchy(directory, tasks, graph, version, build, epic)
         except ValueError as error:
+            invalid_tree = True
             issues.append(str(error))
     review_issue = None
     if state.schema == "spydell":
@@ -251,15 +254,15 @@ def assess(
             f"{Path(row['sourcePath']).relative_to(directory)}:{row['line']}"
         )
     blockers = {}
-    if reason := constraints.hold(directory) or (selection or {}).get("hold"):
-        issues.insert(0, reason)
+    hold = constraints.hold(directory) or (selection or {}).get("hold")
+    if hold:
+        issues.insert(0, hold)
     links, conditions = constraints.requirements(directory, tasks)
     for num, values in conditions.items():
         blockers[num] = ["Требуется подтверждение " + value for value in values]
+    archives = [] if include_tree else constraints.archives(directory)
     if not include_tree:
-        issues.extend(
-            f"Требуется архив {name}" for name in constraints.archives(directory)
-        )
+        issues.extend(f"Требуется архив {name}" for name in archives)
         for num, values in links.items():
             if not selection:
                 blockers.setdefault(num, []).append(
@@ -267,10 +270,12 @@ def assess(
                 )
             elif num in selection["waiting"]:
                 blockers.setdefault(num, []).append(selection["waiting"][num])
+    general_question = False
     for num, question in open_questions(directory):
         if num in locations:
             blockers.setdefault(num, []).append(question)
         else:
+            general_question = True
             issues.append(question)
     if task and task not in locations:
         issues.append(f"Неизвестная задача {task}")
@@ -296,7 +301,7 @@ def assess(
                 blockers.setdefault(num, []).append(
                     f"{dep} — сверить свидетельство и актуальность общей основы"
                 )
-    if not graph["issues"]:
+    if not graph["issues"] or (consider_trial and graph.get("numbered_valid")):
         from graphlib import TopologicalSorter
 
         for num in TopologicalSorter(graph["dependencies"]).static_order():
@@ -341,6 +346,17 @@ def assess(
     relevant = {task} if task else set(locations)
     if task:
         relevant.update(graph["dependencies"].get(task, []))
+    # This is a question for the lead about a disposable reproduction, never
+    # an execution candidate. Keep every package issue and every real edge.
+    if (
+        consider_trial and task and not proposed and not selection
+        and cli["state"] == "ready" and not cli.get("missingArtifacts")
+        and not (hold or archives or general_question or missing_specs or invalid_tree)
+        and graph.get("numbered_valid") and task in graph["dependencies"]
+        and task not in graph["done"] and task not in graph["unconfirmed"]
+        and task not in blockers and (issues or task in graph["blocked"])
+    ):
+        focus["trial"] = {"task": task, "waiting_for": graph["blocked"].get(task, [])}
     return {
         "change": directory.name,
         "missing_specs": missing_specs,

@@ -25,6 +25,7 @@ def analyze(
     dependencies = {}
     done = set()
     issues = []
+    unnumbered = 0
     unconfirmed = []
     groups = constraints.group_headers(directory, tasks) if headers is None else headers
     local = {}
@@ -33,6 +34,7 @@ def analyze(
         place = f"{task['sourcePath']}:{task['line']}"
         match = _START.match(text)
         if not match:
+            unnumbered += 1
             issues.append(f"{place}: нет номера задачи в начале описания")
             continue
         number = match[1]
@@ -115,6 +117,9 @@ def analyze(
                 ready.append(number)
     return {
         "mode": "explicit" if explicit else "legacy",
+        # A stray checkbox still invalidates readiness. The named edges can
+        # only be used to explain dependencies if no other graph error exists.
+        "numbered_valid": len(issues) == unnumbered,
         "ready": [] if issues else ready,
         "unconfirmed": unconfirmed,
         "dependencies": dependencies,
