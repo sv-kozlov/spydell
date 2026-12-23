@@ -1,6 +1,6 @@
 {
   "revision": "263205f3284bfbcea74a4fed85b8ab6342bdda839d819befea142ee8d888e4fa",
-  "build": "0.8.0.dev21+4de91bd2b480db84b155dfeaaaf0da58d4a9c1e5996159ffc65ab0485abc927a",
+  "build": "0.8.0.dev21+2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -20,7 +20,7 @@
     {
       "id": "test_bundle_task_profile",
       "status": "passed",
-      "proof": "tests/test_transaction.py:144 · unittest test_bundle_task_profile · OK"
+      "proof": "tests/test_transaction.py:172 · unittest test_bundle_task_profile · OK"
     },
     {
       "id": "test_assignment_profiles",
@@ -155,12 +155,12 @@
     {
       "id": "F7-CARDIO",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · 30 сравнений CLI и MCP, воспроизведены 15 сохранённых ответов и 60 вердиктов. Проверено восстановление текста запросов. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Перенос из 4de91bd2. 30 сравнений CLI и MCP, воспроизведены 15 сохранённых ответов и 60 вердиктов. Проверено восстановление текста запросов. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
     },
     {
       "id": "CARDIO-cycles",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Зачёт сохранённых циклов для проверки по именам тестов. Восстановлены запросы девяти принятых планов и исправлений. Новых сессий нет. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Перенос из 4de91bd2. Зачёт сохранённых циклов для проверки по именам тестов. Восстановлены запросы девяти принятых планов и исправлений. Новых сессий нет. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
     },
     {
       "id": "test_local_facts",
@@ -175,7 +175,7 @@
     {
       "id": "CARDIO-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Совпали все девять итоговых текстов и таблиц по сохранённым снимкам. Интеграция остаётся неизвестной. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Совпали все девять итоговых текстов и таблиц по сохранённым снимкам. Интеграция остаётся неизвестной. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
     },
     {
       "id": "test_plan_context",
@@ -195,7 +195,7 @@
     {
       "id": "CARDIO-plan-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Девять планов из прежней серии. Проверены фрагмент, повтор, восстановление после сжатия и статусы. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Девять планов из прежней серии. Проверены фрагмент, повтор, восстановление после сжатия и статусы. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
     },
     {
       "id": "test_go_selection",
@@ -210,42 +210,42 @@
     {
       "id": "test_auto_plan_repeat",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:135 · unittest test_auto_plan_repeat · OK"
+      "proof": "tests/test_assignment_pipeline.py:146 · unittest test_auto_plan_repeat · OK"
     },
     {
       "id": "CARDIO-symbols",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Для трёх задач без ручных границ получены точные совпадения с девятью отпечатками R44. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Для трёх задач без ручных границ получены точные совпадения с девятью отпечатками R44. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
     },
     {
       "id": "test_request_routing",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:45 · unittest test_request_routing · OK"
+      "proof": "tests/test_assignment_pipeline.py:53 · unittest test_request_routing · OK"
     },
     {
       "id": "test_single_snapshot",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:64 · unittest test_single_snapshot · OK"
+      "proof": "tests/test_assignment_pipeline.py:72 · unittest test_single_snapshot · OK"
     },
     {
       "id": "test_shared_materials",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:91 · unittest test_shared_materials · OK"
+      "proof": "tests/test_assignment_pipeline.py:99 · unittest test_shared_materials · OK"
     },
     {
       "id": "CARDIO-snapshot",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · В трёх обращениях по пять вызовов OpenSpec вместо десяти. Для 33 запросов совпали исходные данные после раскрытия ссылок. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Перенос из 4de91bd2. В трёх обращениях по пять вызовов OpenSpec вместо десяти. Для 33 запросов совпали исходные данные после раскрытия ссылок. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
     },
     {
       "id": "test_storage_boundary",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:108 · unittest test_storage_boundary · OK"
+      "proof": "tests/test_assignment_pipeline.py:116 · unittest test_storage_boundary · OK"
     },
     {
       "id": "test_shared_schema",
       "status": "passed",
-      "proof": "tests/test_assignment_pipeline.py:126 · unittest test_shared_schema · OK"
+      "proof": "tests/test_assignment_pipeline.py:137 · unittest test_shared_schema · OK"
     },
     {
       "id": "test_interruption_restores_partial_commit_and_blocks_writers",
@@ -260,7 +260,7 @@
     {
       "id": "test_interruption_after_journal_publication_is_recoverable",
       "status": "passed",
-      "proof": "tests/test_transaction.py:61 · unittest test_interruption_after_journal_publication_is_recoverable · OK"
+      "proof": "tests/test_transaction.py:89 · unittest test_interruption_after_journal_publication_is_recoverable · OK"
     }
   ]
 }

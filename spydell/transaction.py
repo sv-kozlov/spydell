@@ -34,6 +34,19 @@ def _sync(folder):
         os.close(fd)
 
 
+def _document(root, name, seen):
+    if (not isinstance(name, str) or not name.endswith('.md')
+            or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md')):
+        raise StateError('Транзакция доступна только для документов проекта')
+    path = _regular(root, name)
+    info = path.stat()
+    identity = (info.st_dev, info.st_ino)
+    if identity in seen:
+        raise StateError('Повтор документа в транзакции')
+    seen.add(identity)
+    return path
+
+
 def commit(root, changes):
     """Apply existing UTF-8 files; caller owns .resources.lock throughout."""
     folder = _lock_folder(root)
@@ -41,16 +54,13 @@ def commit(root, changes):
     if not changes:
         return {'changed': [], 'complete': True}
     rows = []
+    seen = set()
     for name, old, new in changes:
-        path = _regular(root, name)
-        if not (name.startswith(('openspec/', 'docs/')) or name == 'README.md') or not name.endswith('.md'):
-            raise StateError('Транзакция доступна только для документов проекта')
+        path = _document(root, name, seen)
         if path.read_bytes() != old or not isinstance(new, str):
             raise StateError('Документ изменился во время подготовки')
         rows.append({'path': name, 'before': base64.b64encode(old).decode(),
                      'after': base64.b64encode(new.encode()).decode()})
-    if len({r['path'] for r in rows}) != len(rows):
-        raise StateError('Повтор документа в транзакции')
     payload = json.dumps({'format': 'spydell-transaction/v1', 'rows': rows}, ensure_ascii=False).encode()
     if len(payload) > LIMIT:
         raise StateError('Транзакция слишком велика')
@@ -91,14 +101,14 @@ def recover(project):
             raise StateError('Журнал недоступен или неоднозначен')
         try:
             data = json.loads(journal.read_bytes())
-            if data.get('format') != 'spydell-transaction/v1' or not isinstance(data.get('rows'), list) or not data['rows']:
+            if (not isinstance(data, dict) or data.get('format') != 'spydell-transaction/v1'
+                    or not isinstance(data.get('rows'), list) or not data['rows']):
                 raise ValueError()
             rows = []
+            seen = set()
             for row in data['rows']:
                 name = row['path']
-                if not isinstance(name, str) or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md') or not name.endswith('.md'):
-                    raise ValueError()
-                path = _regular(root, name)
+                path = _document(root, name, seen)
                 before = base64.b64decode(row['before'], validate=True)
                 after = base64.b64decode(row['after'], validate=True)
                 before.decode('utf-8'); after.decode('utf-8')
@@ -106,8 +116,6 @@ def recover(project):
                 if actual not in (before, after):
                     raise StateError(f'{name} изменён после сбоя; автоматическое восстановление остановлено')
                 rows.append((path, actual, before))
-            if len({str(p) for p, _, _ in rows}) != len(rows):
-                raise ValueError()
         except StateError:
             raise
         except (ValueError, KeyError, TypeError, UnicodeError) as exc:

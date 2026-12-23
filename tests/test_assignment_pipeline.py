@@ -42,6 +42,14 @@ class Pipeline(unittest.TestCase):
             with self.assertRaises(ValueError):
                 PlanContext(self.root, dict(self.spec, excerpt=excerpt), view=self.view)
 
+    @unittest.skipUnless(shutil.which("go"), "Go is optional")
+    def test_go_shared_line_is_not_an_excerpt(self):
+        self.code.write_text("package a\nfunc Start() {}; func Extra() {}\n")
+        for symbol in ("Start", "Extra"):
+            spec = dict(self.spec, excerpt=dict(path="a.go", symbol=symbol))
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "целыми строками"):
+                PlanContext(self.root, spec)
+
     def test_request_routing(self):
         from spydell.codex import _options
 
@@ -112,12 +120,15 @@ class Pipeline(unittest.TestCase):
 
         modules = Path(spydell.__file__).parent
         graph = {}
-        for file in modules.glob("*.py"):
+        for file in modules.rglob("*.py"):
+            parts = file.relative_to(modules).with_suffix("").parts
             imports = set()
             for node in ast.walk(ast.parse(file.read_text())):
-                if isinstance(node, ast.ImportFrom) and node.level == 1:
-                    imports.update([node.module] if node.module else [a.name for a in node.names])
-            graph[file.stem] = imports
+                if isinstance(node, ast.ImportFrom) and node.level:
+                    targets = [node.module] if node.module else [a.name for a in node.names]
+                    imports.update(".".join((*parts[:-node.level], name)) for name in targets)
+            graph[".".join(parts)] = imports
+        self.assertIn("experience.cli", graph)
         self.assertIn("storage", graph)
         self.assertIn("storage", graph["transaction"])
         self.assertFalse(graph["storage"] & {"resource_writer", "transaction", "question_resources"})

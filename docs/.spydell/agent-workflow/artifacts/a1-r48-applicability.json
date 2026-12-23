@@ -1,0 +1,603 @@
+{
+  "commit": "f45a28625ef2bb7e86c23d16bfbd174f16d74c62",
+  "build": "0.8.0.dev21+4de91bd2b480db84b155dfeaaaf0da58d4a9c1e5996159ffc65ab0485abc927a",
+  "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "scope": "CARDIO",
+  "model_calls": 0,
+  "release_authorized": false,
+  "stats": {
+    "scenarios": 320,
+    "links": 341,
+    "cases": 225,
+    "technical": 151,
+    "qa": 74,
+    "direct_refs": 66,
+    "changed_refs": 10,
+    "affected_cases": 40,
+    "with_test_refs": 76,
+    "affected_qa": 12
+  },
+  "sources": {
+    "a1-r43-applicability.json": "9828eabb36395b95ce0d2e3bc3e4f98a81209d6fc234a2df08ee6d2517cf9430",
+    "a1-r48.json": "7d4aa83f279b09e05bef64809398dc4aa43342ff9318246b2e813a4338b71ebc",
+    "a1-r43-savant.json": "40c9710750a0f0a5e9a308cda6bdd1c3dfd4e1002bec7bc091d30e47d84ba7dc"
+  },
+  "matrix": "a6f051455f2846330dde31eaf21ccf5c0732b86981a4ffb718fd48c50c04fc12",
+  "changed_refs": {
+    "INSTALL.md": "e26b5868ab400ebc9427877608b71067c6964b760f3eea8e7395ac5ad5106dd6",
+    "spydell/bundle.py": "5b6a8e12ec5d6f4d19d037dddb0c143d0b906b8dec72705e53d012eb4bd06fae",
+    "spydell/cli.py": "7d715bf935ec6e867afc4c1594284ce19f89d22c70b0bc8e11e35f159592f3fe",
+    "spydell/core.py": "548a958c411c2c6ad47be2f3a44a3bbc3237c6a6d15878ded09fde999f9bcb5c",
+    "spydell/doctor.py": "326a0595917df1eefc99f36a0a8176d6cf843a6f31f871de07774d804bc843d7",
+    "spydell/initialize.py": "e683a4ae8a0b121f0eb05d7aced60a5dffa8680ed150fb10bbf677e84074e224",
+    "spydell/question_resources.py": "f12490e2596f39378cb909184ed60bddf0ca116f3b0641a5f9fb77dec9b7e36e",
+    "spydell/relocate.py": "d1b87dfbc33f1c3441902cb8e6a391455e174a33c4dddf625c8244e8016e625a",
+    "spydell/resource_editor.py": "a03e17837413bb6171c6477631a60cf798943fc9e78b107a0c7c364b48764ac7",
+    "spydell/transaction.py": "293a3c11297b4539e05f6bcd7af9666ede5abcf25aec11da2613f03568e2e303"
+  },
+  "delta": {
+    "Установка / состав и маршрутизация": {
+      "changed": [],
+      "basis": "plugin"
+    },
+    "Утилита / неизменность источников": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Q23": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ]
+    },
+    "Утилита / актуальность свидетельств": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Утилита / неполные данные": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Q24": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_context.ContextTests.test_parts_and_invalidation",
+        "test_context.ContextTests.test_limit_keeps_constraints"
+      ]
+    },
+    "Контекст / раскрытие источников": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Контекст / неполная передача": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Q68": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_context.ContextTests.test_automatic_page_cursor_restarts_when_a_condition_changes"
+      ]
+    },
+    "Контекст / неизменная выдача": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Q25": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_context.ContextTests.test_previous_and_recipient",
+        "test_context.ContextTests.test_parts_and_invalidation"
+      ]
+    },
+    "Q26": {
+      "changed": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_artifacts.Artifacts.test_real_cli_and_reader",
+        "test_openspec_reader.NativeTests.test_q67_both_transports"
+      ]
+    },
+    "CLI / автономное выполнение": {
+      "changed": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "basis": "cli"
+    },
+    "MCP / границы операций": {
+      "changed": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "basis": "cli"
+    },
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": {
+      "changed": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init": {
+      "changed": [
+        "spydell/initialize.py",
+        "spydell/resource_editor.py"
+      ],
+      "basis": "unit"
+    },
+    "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved": {
+      "changed": [
+        "spydell/resource_editor.py"
+      ],
+      "basis": "unit"
+    },
+    "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber": {
+      "changed": [
+        "spydell/question_resources.py"
+      ],
+      "basis": "unit"
+    },
+    "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once": {
+      "changed": [
+        "spydell/bundle.py"
+      ],
+      "basis": "unit"
+    },
+    "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers": {
+      "changed": [
+        "spydell/transaction.py"
+      ],
+      "basis": "unit"
+    },
+    "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview": {
+      "changed": [
+        "spydell/relocate.py"
+      ],
+      "basis": "unit"
+    },
+    "Индекс / первый запрос": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_index.ContextTest.test_distinct_roots",
+        "test_index.ContextTest.test_incremental_links"
+      ]
+    },
+    "Индекс / изменения рабочей копии": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Индекс / смена области доступа": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "unit"
+    },
+    "Q35": {
+      "changed": [
+        "INSTALL.md",
+        "spydell/cli.py"
+      ],
+      "basis": "switch"
+    },
+    "Запуск / раздельные корни": {
+      "changed": [
+        "spydell/cli.py"
+      ],
+      "basis": "cli"
+    },
+    "Запуск / автономность пакета": {
+      "changed": [
+        "spydell/cli.py"
+      ],
+      "basis": "cli"
+    },
+    "Диагностика / первый и повторный запрос": {
+      "changed": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": {
+      "changed": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "basis": "unit"
+    },
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": {
+      "changed": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "basis": "unit"
+    },
+    "Q73": {
+      "changed": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_doctor.Diagnostics.test_incomplete_specialist_set",
+        "test_doctor.Diagnostics.test_unavailable_common_entry"
+      ]
+    },
+    "Q37": {
+      "changed": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "Q39": {
+      "changed": [
+        "spydell/core.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_state.StateTests.test_missing_cli"
+      ]
+    },
+    "Q60": {
+      "changed": [
+        "spydell/cli.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_review.Review.test_two_clients_and_isolated_reader",
+        "test_review.Review.test_stdio_cannot_send_or_reserve"
+      ]
+    },
+    "Q14": {
+      "changed": [],
+      "basis": "rollback"
+    },
+    "Q65": {
+      "changed": [],
+      "basis": "rollback"
+    },
+    "Установка / изоляция проектов": {
+      "changed": [
+        "INSTALL.md",
+        "spydell/cli.py"
+      ],
+      "basis": "switch"
+    },
+    "Установка / откат общей команды": {
+      "changed": [
+        "INSTALL.md",
+        "spydell/cli.py"
+      ],
+      "basis": "switch"
+    },
+    "Q36": {
+      "changed": [
+        "spydell/doctor.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Диагностика / ссылки и перекрытие": {
+      "changed": [
+        "spydell/doctor.py"
+      ],
+      "basis": "unit"
+    },
+    "Q72": {
+      "changed": [
+        "spydell/doctor.py"
+      ],
+      "basis": "related_tests",
+      "additional_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Диагностика / совместимость по действию": {
+      "changed": [
+        "spydell/doctor.py"
+      ],
+      "basis": "unit"
+    },
+    "Маршрутизация / 5 × 3": {
+      "changed": [],
+      "basis": "f7"
+    }
+  },
+  "install": {
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "roots": {
+      "project": {
+        "config_status": "unknown",
+        "change": {
+          "name": "own-agent-workflow",
+          "step": "verify",
+          "issues": []
+        }
+      },
+      "cardio": {
+        "config_status": "ok",
+        "change": {
+          "name": "hronos-device-picker",
+          "step": "blocked",
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    },
+    "rollback": [
+      "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "4de91bd2b480db84b155dfeaaaf0da58d4a9c1e5996159ffc65ab0485abc927a",
+      "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb"
+    ],
+    "progress": {
+      "user": [
+        {
+          "total": 9,
+          "complete": 7,
+          "remaining": 2
+        },
+        {
+          "total": 9,
+          "complete": 8,
+          "remaining": 1
+        },
+        {
+          "total": 9,
+          "complete": 8,
+          "remaining": 1
+        }
+      ],
+      "system": [
+        {
+          "total": 12,
+          "complete": 11,
+          "remaining": 1
+        },
+        {
+          "total": 12,
+          "complete": 12,
+          "remaining": 0
+        },
+        {
+          "total": 12,
+          "complete": 12,
+          "remaining": 0
+        }
+      ]
+    }
+  },
+  "post_review": {
+    "build": "0.8.0.dev21+2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c",
+    "changed_runtime": {
+      "spydell/excerpts.py": "5421469643fa4bf886f76f397d3a72b90d26406e946679d7e82699e0694788ac",
+      "spydell/transaction.py": "72e6686fab27b970efd834c4de17e139582d3425a00ef7f943e6491c0a526ff1",
+      "spydell/storage.py": "9eb0678408219fe9542bd5be5464c563dc0111e1e13268d1543795292697f79e",
+      "spydell/goast/main.go": "ad6188f3d2e916347427aa6a103ded7f35c066501cb3c98509fd3aa04295b578"
+    },
+    "regressions": [
+      "test_duplicate_path_spelling_rejected_before_publication",
+      "test_non_object_journal_preserved",
+      "test_owner_edit_during_staging_is_preserved",
+      "test_go_shared_line_is_not_an_excerpt"
+    ],
+    "unit_tests": {
+      "passed": 638,
+      "log_sha256": "828c6a24b52461a470116ed4e83eecb6d37970818dc39b0b0b02573ba56a79b8"
+    },
+    "expanded_import_check": "0c85679e97a1fae13b9d6a649a549d41ecc97c5553690afaf1c0b180548ce109",
+    "replay_matches": [
+      "1-contract",
+      "1-system",
+      "1-user",
+      "2-contract",
+      "2-system",
+      "2-user",
+      "3-contract",
+      "3-system",
+      "3-user"
+    ],
+    "install": {
+      "skills": [
+        "spydell",
+        "spydell-architecture",
+        "spydell-critic",
+        "spydell-grilling",
+        "spydell-implement",
+        "spydell-pencil",
+        "spydell-plan",
+        "spydell-qa",
+        "spydell-retro",
+        "spydell-roadmap",
+        "spydell-spec",
+        "spydell-spec-review",
+        "spydell-ui-design",
+        "spydell-ui-review",
+        "spydell-verify"
+      ],
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "roots": {
+        "project": {
+          "config_status": "unknown",
+          "change": {
+            "name": "own-agent-workflow",
+            "step": "verify",
+            "issues": []
+          }
+        },
+        "cardio": {
+          "config_status": "ok",
+          "change": {
+            "name": "hronos-device-picker",
+            "step": "blocked",
+            "issues": [
+              "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+              "Нет acceptance/spec-matrix.md",
+              "acceptance/spec-review.md — требуется независимое заключение"
+            ]
+          }
+        }
+      },
+      "rollback": [
+        "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+        "2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c",
+        "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb"
+      ],
+      "progress": {
+        "user": [
+          {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          },
+          {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          }
+        ],
+        "system": [
+          {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          },
+          {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          }
+        ]
+      }
+    },
+    "committed_at_test_time": false,
+    "model_calls": 0,
+    "assignments": {
+      "revision": "263205f3284bfbcea74a4fed85b8ab6342bdda839d819befea142ee8d888e4fa",
+      "unit_ids": 46,
+      "replayed": [
+        "CARDIO-replay",
+        "CARDIO-plan-replay",
+        "CARDIO-symbols"
+      ],
+      "carried_from_base": [
+        "F7-CARDIO",
+        "CARDIO-cycles",
+        "CARDIO-snapshot"
+      ],
+      "results_sha256": "c162c20f60d7ecbfd69010f841b9b33b917dcadad0d158d2f75b1b6dccc3ecc6"
+    },
+    "a1": {
+      "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+      "technical": 151,
+      "qa": 74,
+      "direct_test_refs": 76,
+      "changed_direct_refs": [
+        "spydell/transaction.py"
+      ],
+      "fresh_user_sessions": 0
+    }
+  },
+  "report_build": "0.8.0.dev21+2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c"
+}

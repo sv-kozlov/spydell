@@ -7,12 +7,14 @@ import (
 	"go/parser"
 	"go/token"
 	"os"
+	"strings"
 )
 
 type input struct{ Code, Test, Name string }
 type decl struct {
 	Symbol      string
 	First, Last int
+	WholeLines  bool
 }
 
 func ident(expr ast.Expr) string {
@@ -68,7 +70,13 @@ func main() {
 		if f.Recv != nil {
 			name = ident(f.Recv.List[0].Type) + "." + name
 		}
-		defs = append(defs, decl{name, fs.PositionFor(f.Pos(), false).Line, fs.PositionFor(f.End(), false).Line})
+		start := fs.PositionFor(f.Pos(), false)
+		end := fs.PositionFor(f.End(), false)
+		// Physical byte offsets ignore //line directives and preserve UTF-8 boundaries.
+		prefix := in.Code[start.Offset-start.Column+1 : start.Offset]
+		suffix, _, _ := strings.Cut(in.Code[end.Offset:], "\n")
+		whole := strings.TrimSpace(prefix) == "" && strings.TrimSpace(suffix) == ""
+		defs = append(defs, decl{name, start.Line, end.Line, whole})
 	}
 	all, conditions := map[string]bool{}, map[string]bool{}
 	if in.Name != "" {

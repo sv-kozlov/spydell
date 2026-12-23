@@ -39,15 +39,21 @@ def _markdown_files(root, folder):
 
 
 def _atomic(path, original, result):
-    if path.read_bytes() != original:
-        raise StateError('Документ изменился во время записи; повторите')
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise StateError('Недоступный или неоднозначный документ')
     fd, name = tempfile.mkstemp(prefix='.resource-', dir=path.parent)
     try:
-        os.fchmod(fd, stat.S_IMODE(path.stat().st_mode))
         with os.fdopen(fd, 'wb') as out:
+            os.fchmod(out.fileno(), stat.S_IMODE(info.st_mode))
             out.write(result.encode('utf-8'))
             out.flush()
             os.fsync(out.fileno())
+        # External editors do not participate in project_lock. Check after the slow fsync.
+        current = path.lstat()
+        if (not os.path.samestat(info, current) or current.st_nlink != 1
+                or current.st_mode != info.st_mode or path.read_bytes() != original):
+            raise StateError('Документ изменился во время записи; повторите')
         os.replace(name, path)
     finally:
         if os.path.exists(name):

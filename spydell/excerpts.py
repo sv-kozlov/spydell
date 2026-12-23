@@ -88,6 +88,6 @@ def resolve(root, selection, view, read, relative, cache=None):
     start, end = item["First"], item["Last"]
     lines = code.split("\n")
     anchor = lines[start - 1].strip()
-    if not anchor.startswith("func ") or not lines[end - 1].strip().endswith("}"):
+    if not item["WholeLines"]:
         raise ValueError("Нельзя выделить объявление целыми строками. Задайте границы вручную.")
     return dict(path=path, first=start, last=end, anchor=anchor), item["Symbol"], digests, raw

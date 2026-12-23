@@ -58,6 +58,34 @@ class TransactionTests(unittest.TestCase):
         self.assertTrue(transaction.commit(self.root, self.changes)['complete'])
         self.assertIn('new', self.a.read_text())
 
+    def test_owner_edit_during_staging_is_preserved(self):
+        from spydell import storage
+
+        sync = storage.os.fsync
+        def edit(fd):
+            sync(fd)
+            self.a.write_text('owner edit\n')
+
+        with patch.object(storage.os, 'fsync', side_effect=edit), self.assertRaises(StateError):
+            storage._atomic(self.a, b'a\n', 'replacement\n')
+        self.assertEqual(self.a.read_text(), 'owner edit\n')
+        self.assertFalse(list(self.a.parent.glob('.resource-*')))
+
+    def test_duplicate_path_spelling_rejected_before_publication(self):
+        name, old, new = self.changes[0]
+        alias = name.replace('demo/', 'demo/./')
+        with self.assertRaises(StateError):
+            transaction.commit(self.root, self.changes + [(alias, old, new)])
+        self.assertFalse((self.folder.parent / transaction.JOURNAL).exists())
+        self.assertEqual(self.a.read_bytes(), old)
+
+    def test_non_object_journal_preserved(self):
+        journal = self.folder.parent / transaction.JOURNAL
+        journal.write_text('[]')
+        with self.assertRaisesRegex(StateError, 'журнал'):
+            transaction.recover(Project(self.root))
+        self.assertEqual(journal.read_text(), '[]')
+
     def test_interruption_after_journal_publication_is_recoverable(self):
         publish = transaction.os.rename
         def interrupted(src, dst):
