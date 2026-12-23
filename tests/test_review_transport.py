@@ -4,6 +4,7 @@ import json
 import os
 import unittest
 from unittest.mock import patch
+from uuid import UUID
 
 from spydell.review_transport import send
 
@@ -47,6 +48,81 @@ class ReviewTransportTests(unittest.TestCase):
             ],
         }
 
+    def savant(self):
+        route = self.route | {
+            "endpoint": "https://opencode.ai/inference/go/openai/v1/responses",
+            "provider": "opencode.ai",
+            "recipient": "opencode.ai",
+            "model": "subq-savant-1.4-free",
+            "mode": "free",
+            "maximum": 0,
+            "input_per_million": 0,
+            "output_per_million": 0,
+        }
+        result = {
+            "model": route["model"],
+            "usage": {"input_tokens": 110, "output_tokens": 17, "cost": 0},
+            "status": "completed",
+            "output": [
+                {"type": "reasoning"},
+                {
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [{"type": "output_text", "text": json.dumps(
+                        {"status": "changes_requested", "summary": "Missing checks."}
+                    )}],
+                },
+            ],
+        }
+        return route, result
+
+    def test_savant_sessions_and_verdict(self):
+        route, result = self.savant()
+        self.response.read.return_value = json.dumps(result).encode()
+        ids = set()
+        for _ in range(2):
+            self.assertEqual(send(route, self.body), {
+                "status": "changes_requested", "summary": "Missing checks.", "amount": 0,
+            })
+            method, path, body, headers = self.conn.request.call_args.args
+            self.assertEqual((method, path), ("POST", "/inference/go/openai/v1/responses"))
+            session = UUID(headers["x-opencode-session"])
+            self.assertEqual(session.version, 4)
+            ids.add(session)
+            request = json.loads(body)
+            self.assertFalse(request["store"])
+            self.assertFalse(request["stream"])
+            self.assertEqual(request["max_output_tokens"], 200)
+            self.assertEqual(json.loads(request["input"][1]["content"]), self.body)
+        self.assertEqual(len(ids), 2)
+
+    def test_savant_only_pinned_free_route(self):
+        route, _ = self.savant()
+        for opts in (
+            {"endpoint": route["endpoint"] + "?extra=1"},
+            {"endpoint": "https://opencode.ai/v1/responses"},
+            {"model": "subq-savant-latest"},
+            {"mode": "paid"}, {"input_per_million": 1}, {"maximum": 1},
+        ):
+            self.assertEqual(send(route | opts, self.body)["status"], "unavailable")
+        self.https.assert_not_called()
+
+    def test_savant_requires_verified_usage_and_final_message(self):
+        route, result = self.savant()
+        for change in (
+            {"model": "substitute"},
+            {"usage": result["usage"] | {"cost": 1}},
+            {"usage": {"input_tokens": 3, "output_tokens": 4}},
+        ):
+            self.response.read.return_value = json.dumps(result | change).encode()
+            self.assertEqual(send(route, self.body), {"status": "unknown"})
+        for change in (
+            {"status": "incomplete"}, {"output": []},
+            {"output": result["output"] + [{"type": "tool_call"}]},
+        ):
+            self.response.read.return_value = json.dumps(result | change).encode()
+            self.assertEqual(send(route, self.body), {"status": "partial", "amount": 0})
+
     def test_multiline_echo_cannot_hide_a_negative_verdict(self):
         self.body["parts"][0]["code"] = "begin()\nretry(A)\nend()"
         self.result["choices"][0]["message"]["content"] = json.dumps(
@@ -80,6 +156,7 @@ class ReviewTransportTests(unittest.TestCase):
             {"status": "reviewed", "summary": "проверено", "amount": 2},
         )
         data = json.loads(self.conn.request.call_args.args[2])
+        self.assertNotIn("x-opencode-session", self.conn.request.call_args.args[3])
         self.assertEqual(json.loads(data["messages"][1]["content"]), self.body)
         self.assertEqual(data["max_tokens"], 200)
         for override in ({"usage": {}}, {"model": "substitute"}):

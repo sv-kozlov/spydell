@@ -32,6 +32,7 @@ class _Match:
     scope: tuple
     outcome: set
     hits: set
+    source_path: str = 'tasks.md'
 
     def rank(self, frequency):
         return (
@@ -137,31 +138,27 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
     if requirements := _predecessors(proposal, item):
         report["proposal.md"] = requirements
 
-    path = directory / "tasks.md"
-    lines = sources.get(path, [])
-    visible = dict(lines)
-    contents = [visible.get(n, "") for n in range(1, max(visible, default=0) + 1)]
     tasks = []
     context = {}
-    initiative, epic = package, set()
-    for n, text in lines:
-        if heading := HEADER.fullmatch(text):
-            title = _scope_words(heading[3] + " " + heading[4])
-            if heading[2] == "Инициатива":
-                initiative, epic = title, set()
-            elif heading[2] == "Эпик":
-                epic = title
-        elif _BOX.match(text):
-            context[n] = (words & initiative, words & epic)
-            done, description, _ = task_paragraph(contents, n)
-            tasks.append(
-                {
-                    "sourcePath": "tasks.md",
-                    "line": n,
-                    "done": done,
-                    "description": description,
-                }
-            )
+    all_lines = []
+    for relative in item.get('task_files', ['tasks.md']):
+        path = directory / relative
+        lines = sources.get(path, [])
+        all_lines.extend((relative, n, line) for n, line in lines)
+        visible = dict(lines)
+        contents = [visible.get(n, "") for n in range(1, max(visible, default=0) + 1)]
+        initiative, epic = package, set()
+        for n, text in lines:
+            if heading := HEADER.fullmatch(text):
+                title = _scope_words(heading[3] + " " + heading[4])
+                if heading[2] == "Инициатива":
+                    initiative, epic = title, set()
+                elif heading[2] == "Эпик":
+                    epic = title
+            elif _BOX.match(text):
+                context[relative, n] = (words & initiative, words & epic)
+                done, description, _ = task_paragraph(contents, n)
+                tasks.append({"sourcePath": relative, "line": n, "done": done, "description": description})
     headers = constraints.group_headers(directory, tasks)
     graph = analyze(tasks, headers=headers)
     if graph["issues"]:
@@ -186,7 +183,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
         group = number.partition(".")[0]
         opened.add(group)
         source = f"{task['line']} {_clip(text, 115)}"
-        initiative_hits, epic_hits = context[task["line"]]
+        initiative_hits, epic_hits = context[task['sourcePath'], task["line"]]
         # A product name in a review or a path is not a deliverable.
         subject = _task_terms(" ".join(initiative_hits))
         hits = (terms - subject) & _task_terms(text)
@@ -196,7 +193,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
             )[0]
             outcome = positive & hits & _task_terms(label)
             scope = (-len(initiative_hits), -len(epic_hits))
-            matches.append(_Match(name, source, number, scope, outcome, hits))
+            matches.append(_Match(name, source, number, scope, outcome, hits, task['sourcePath']))
         if (
             len(details) < 2
             or len(hits) >= 2
@@ -204,7 +201,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
             or "Зависит от" in text
             or "allowed-paths:" in text.lower()
         ):
-            details.append(source)
+            details.append(source if task['sourcePath'] == 'tasks.md' else task['sourcePath'] + ':' + source)
         field = _legacy_areas(headers, number, task)
         paths = areas(field or text)
         repos = {
@@ -217,20 +214,20 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
                 number
                 if "allowed-paths:" in text.lower()
                 or not field
-                or headers.get(("tasks.md", task["line"]))
+                or headers.get((task['sourcePath'], task["line"]))
                 else group
             )
             scopes[repos.pop()][f"{name}:{key}"].update(paths)
 
     groups = []
-    for n, line in lines:
+    for relative, n, line in all_lines:
         m = re.match(r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line)
         if (
             m
             and m[1] in opened
             and ("blocked-by:" in line.lower() or "repository:" in line.lower())
         ):
-            groups.append(f"{n} {line.lstrip('# ')}")
+            groups.append(f"{relative}:{n} {line.lstrip('# ')}" if relative != 'tasks.md' else f"{n} {line.lstrip('# ')}")
     if groups:
         report["groups"] = groups
     if details:
@@ -485,13 +482,13 @@ def summarize(project, queue, goal, build, sources, *, criterion=None, constrain
             sources.get(project.planning / "docs/PROGRESS.md", []), name, initiatives
         )
         equal = [
-            f"{entry.change}/tasks.md:{entry.source}"
+            f"{entry.change}/{entry.source_path}:{entry.source}"
             for entry in matches
             if rank(entry) == rank(best)
         ]
         if len(equal) > 1:
             brief["ties"] = equal[:5] + (["…"] if len(equal) > 5 else [])
-        brief["match"] = f"{name}/tasks.md:{source}"
+        brief["match"] = f"{name}/{best.source_path}:{source}"
         # A legacy list with no declared edges calls for a resource check.
         # This is a question for the planner, never an executable batch.
         unknown = changes[name].get("unconfirmed", [])

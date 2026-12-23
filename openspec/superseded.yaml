@@ -2,6 +2,21 @@
 # install.py drops a project config entry or context paragraph that equals one of them after whitespace normalization,
 # so reinstalling never leaves an outdated rule beside its replacement. When rewording or removing an entry
 # in config.example.yaml, append its previous text here.
+- >-
+  Link implementation groups to scenarios, dependencies and completion evidence. Include their own tests and
+  docs; in the change that closes a wave, reserve the final group for integrated wave acceptance. Separate build,
+  integration and release order.
+- >-
+  In the change that closes a wave, track ordinary tests, independent code review and fixes, user QA
+  plan/execution/report, code re-review using QA evidence, then independent spec/decision/document review and
+  revalidation of next-wave prerequisites. A single-capability change that closes no wave tracks ordinary tests
+  and independent code review; user QA and the code re-review with its evidence when the QA plan has
+  user-interaction cases; independent spec review when the proposal flags notable risk.
+- >-
+  Keep archive as an untracked follow-up, not a checkbox required before archive. For a wave spanning changes,
+  link one shared acceptance report and identify which change coordinates closure instead of duplicating it.
+- >-
+  Plan acceptance tasks according to the installed Spydell reference wave-review.md, section "Пункты приёмки в плане".
 - 'Verify predecessor outcomes against actual code/build and evidence at their declared boundary: implementation
   start, integration or release. Integration/release-only dependencies do not block independent implementation earlier;
   genuinely dependent next-wave work still waits for wave acceptance. Run ordinary tests and independent exact-diff

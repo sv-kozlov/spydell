@@ -23,7 +23,7 @@ def targets(page):
 
 
 class ProfileRoutes(unittest.TestCase):
-    def test_twelve_paths(self):
+    def test_fifteen_paths(self):
         rows = [
             line.strip("|").split("|")
             for line in CASES.read_text().splitlines()
@@ -31,6 +31,7 @@ class ProfileRoutes(unittest.TestCase):
         ]
         actions = {
             "spydell": "explore",
+            "spydell-plan": None,  # queue selection uses next, not an eighth action
             "spydell-spec": "spec",
             "spydell-implement": "implement",
             "spydell-verify": "verify",
@@ -56,6 +57,10 @@ class ProfileRoutes(unittest.TestCase):
                     branch = GUIDE.with_name(f"profiles-{name}.md")
                     self.assertIn(branch, targets(GUIDE))
                     self.assertTrue(prompt.strip())
+                    if skill.strip() == "spydell-plan":
+                        self.assertTrue(branch.is_file())
+                        self.assertIn("spydell check next", (SKILLS / "spydell-plan/SKILL.md").read_text())
+                        continue
                     result = reader.call(
                         "ask",
                         {

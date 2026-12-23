@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import install
+from spydell.doctor import SKILLS
 
 
 class Update(unittest.TestCase):
@@ -54,7 +55,7 @@ class Update(unittest.TestCase):
         self.assertFalse(self.backup.exists())
         self.invoke(*self.args)
         self.assertFalse(self.old.exists())
-        self.assertEqual(len(list(self.skills.glob("*/SKILL.md"))), 15)
+        self.assertEqual({p.parent.name for p in self.skills.glob("*/SKILL.md")}, set(SKILLS))
         self.assertTrue((self.skills / "spydell-plan/SKILL.md").is_file())
         (backup,) = self.backup.iterdir()
         primary = self.skills / "spydell/SKILL.md"

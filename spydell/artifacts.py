@@ -10,6 +10,8 @@ def matrix(directory, task_ids):
     rows = []
     for item in sorted(links, key=lambda x: (x.path, x.line)):
         for location, data in links[item] or [(None, {})]:
+            if "profile" in data and "профиль" in data:
+                issues.append(f"{location} — оставьте один столбец профиля")
             test = trace.test_name(data)
             checks, notes = trace.check_ids(test) if test else ({}, [])
             raw = data.get("задачи", data.get("tasks", "")).strip()
@@ -23,6 +25,8 @@ def matrix(directory, task_ids):
                 issues.append(f"{source} — проверить номера задач «{raw}»")
             rows.append(
                 {
+                    **({"profile": data.get("profile", data.get("профиль", ""))}
+                       if "profile" in data or "профиль" in data else {}),
                     "path": item.path,
                     "requirement": item.requirement,
                     "scenario": item.title,
@@ -124,6 +128,7 @@ def markdown(view):
     lines = [f"# {kind} · {view['change']}", ""]
     lines += ["- " + _cell(s) for s in view["issues"] + view.get("evidence_issues", [])]
     if kind == "matrix":
+        with_profile = any("profile" in r for r in view["rows"])
         lines += [
             "",
             *_table(
@@ -134,6 +139,7 @@ def markdown(view):
                     "Implementation",
                     "Test",
                     "Tasks",
+                    *(["Profile"] if with_profile else []),
                 ],
                 (
                     (
@@ -143,6 +149,7 @@ def markdown(view):
                         r["implementation"],
                         r["test"] or "TODO",
                         ", ".join(r["tasks"]),
+                        *([r.get("profile", "")] if with_profile else []),
                     )
                     for r in view["rows"]
                 ),
@@ -256,6 +263,9 @@ def _task_view(
     recipient,
     previous,
     selection,
+    action,
+    profiles,
+    include_instructions,
 ):
     from .context import digest
     from .readiness import assess
@@ -266,12 +276,29 @@ def _task_view(
     if selection:
         view["project"] = selection
     issues.extend(i for i in gate["issues"] if i not in issues)
+    if state.apply.get("lifecycleError"):
+        issues.append("OpenSpec: некорректная конфигурация lifecycle; исправьте и повторите допуск")
     rules = _rules(project, issues)
     tasks = {
         r["description"].split()[0]: r
         for r in state.apply.get("tasks", [])
         if r["description"].split()
     }
+
+    from .scope_context import collect
+
+    scope = collect(project.planning, directory, task, tasks.get(task, {}).get("sourcePath"))
+    issues.extend(scope.pop("issues"))
+    view["scope_context"] = scope
+    from .project_guidance import collect as collect_guidance
+
+    guidance, guidance_issues = collect_guidance(state.apply, "apply")
+    issues.extend(guidance_issues)
+    scoped = {item["text"]: index for index, item in enumerate(scope["items"]) if "text" in item}
+    for item in guidance:
+        if item["text"] in scoped:
+            item["scope_ref"] = scoped[item.pop("text")]
+    view["project_guidance"] = {"items": guidance, "source": "openspec instructions apply"}
 
     def summary(number):
         return {
@@ -296,14 +323,31 @@ def _task_view(
         references=[r["source"] for r in selected],
         checks=list(dict.fromkeys(k for r in selected for k in r["checks"])),
     )
+    if action and task in tasks:
+        from .assignments import prepare
+
+        try:
+            view["assignment"] = prepare(
+                action, profiles, tasks[task]["description"], selected, include_instructions
+            )
+        except (OSError, ValueError) as error:
+            issues.append(f"Поручение {task}: {error}")
+            view["candidates"] = []
     if issues or task in gate["blockers"] or task in gate["blocked"]:
         view["next"] = "Устранить препятствия и повторить проверку до правок."
+        cycle = "inspect"
     elif tasks[task]["done"]:
         view["next"] = "Задача отмечена. Сверить результаты и сборку."
+        cycle = "verify"
+    elif task not in gate["candidates"]:
+        view["next"] = "Сверить доступность задачи и основания перед работой."
+        cycle = "inspect"
     else:
         view["next"] = (
             "Сверить поручение, сценарии, договор и актуальность свидетельств."
         )
+        cycle = "act"
+    view["cycle"] = {"step": cycle, "advisory": True}
     # revision normalizes checkboxes and omits review and results. Bind them separately.
     binding = [
         str(project.root),
@@ -329,7 +373,25 @@ def _task_view(
         and not issues
     ):
         view["mode"] = "unchanged"
-    elif view["operation"] == "context":
+        if "assignment" in view:
+            for key in ("instructions", "sources", "criteria", "evidence_rule", "focus_rule"):
+                view["assignment"].pop(key, None)
+            view["assignment"]["delivery"] = "unchanged"
+            view["assignment"]["loading_rule"] = (
+                "Используй прежние инструкции и цели. Если после сжатия не хватает данных, "
+                "запроси restore_context=true или повтори без previous."
+            )
+        items = view["scope_context"]["items"]
+        keep = {item.get("text_ref", index) for index, item in enumerate(items)
+                if item["field"] == "constraints"}
+        for index, item in enumerate(items):
+            if item["field"] != "constraints" and item.get("text_ref", index) not in keep:
+                item.pop("text", None)
+                item["unchanged"] = True
+        for item in view["project_guidance"]["items"]:
+            item.pop("text", None)
+            item["unchanged"] = True
+    elif view["operation"] == "context" or "assignment" in view:
         view["requirements"], view["places"] = _details(directory, selected)
         view["rows"] = selected
 
@@ -350,6 +412,10 @@ def derive(
     goal=None,
     criterion=None,
     constraints=None,
+    action=None,
+    profiles=None,
+    include_instructions=False,
+    restore_context=False,
 ):
     from .graph import analyze
     from .readiness import missing_deltas, revision
@@ -423,10 +489,13 @@ def derive(
                 build,
                 session,
                 recipient,
-                previous,
+                None if restore_context else previous,
                 selection,
+                action,
+                profiles,
+                include_instructions,
             )
-            if view["mode"] == "unchanged":
+            if view["mode"] == "unchanged" and "assignment" not in view:
                 view.pop("observations", None)
         if issues:
             view["evidence_complete"] = False

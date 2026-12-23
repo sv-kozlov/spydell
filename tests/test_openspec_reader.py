@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from spydell.core import Reader
-from spydell.state import Project
+from spydell.state import Project, StateError
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,6 +67,35 @@ class NativeTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8")
 
+    def test_custom_schema_without_tracking(self):
+        target = self.root / "openspec/schemas/qa-design"
+        shutil.copytree(ROOT / "openspec/schemas/spydell-design", target)
+        schema = target / "schema.yaml"
+        schema.write_text(schema.read_text().replace("  tracks: tasks.md\n", "")
+                          .replace("name: spydell-design", "name: qa-design"))
+        self.write(".openspec.yaml", "schema: qa-design\nskip_specs: true\n")
+        shutil.rmtree(self.path / "specs")
+        versions = []
+        for mark in ("x", " "):
+            self.write("tasks.md", f"- [{mark}] 1.1 Model\n")
+            before = snapshot(self.root)
+            result = self.reader.call("execute", {
+                "operation": "action", "action": "verify", "change": "reader-demo",
+            })
+            self.assertEqual(result["mode"], "not_applicable")
+            self.assertFalse(result["candidates"])
+            self.assertFalse(result["authorized"])
+            self.assertFalse(result["evidence_complete"])
+            self.assertEqual(before, snapshot(self.root))
+            versions.append(result["revision"])
+            draft = self.reader.call("execute", {"operation": "next"})["draft"]
+            self.assertEqual(draft["changes"]["reader-demo"]["total"], 0)
+            brief = self.reader.call("execute", {"operation": "next", "brief": "Model"})["brief"]
+            self.assertIsNone(brief["match"])
+            self.assertNotIn("tasks.md", brief["changes"]["reader-demo"])
+            self.assertEqual(before, snapshot(self.root))
+        self.assertNotEqual(*versions)
+
     def test_native_legacy_then_explicit(self):
         for explicit in [False, True]:
             if explicit:
@@ -103,6 +132,120 @@ class NativeTests(unittest.TestCase):
             self.assertEqual("qa-plan" in str(result["issues"]), not explicit)
             self.assertFalse(result["authorized"])
             self.assertEqual(before, snapshot(self.root))
+
+    def test_templates_use_real_ids_and_open_spec_tracks_only_written_tasks(self):
+        from spydell.resource_writer import write
+
+        (self.root / 'docs/.spydell').mkdir(parents=True)
+        templates = ROOT / 'openspec/schemas/spydell/templates'
+        self.write('tasks.md', (templates / 'tasks.md').read_text().replace(
+            '## 1. <!-- Task Group Name --> — <!-- class/effort -->, group A',
+            '## 1. Model — strong/high, group A'))
+        self.write('specs/billing/spec.md', (templates / 'spec.md').read_text())
+        self.write('acceptance/qa-plan.md', (templates / 'qa-plan.md').read_text())
+
+        def native():
+            return json.loads(subprocess.check_output(
+                ['openspec', 'instructions', 'apply', '--change', 'reader-demo', '--json'], cwd=self.root))
+
+        self.assertEqual(native().get('tasks', []), [])
+        name = 'openspec/changes/reader-demo/'
+        req = write(self.reader.project, 'reader-demo', {'kind':'requirement','path':name+'specs/billing/spec.md',
+            'section':'ADDED Requirements','title':'Billing','text':'Billing MUST work.',
+            'scenario':{'title':'Amount','when':'loaded','then':'total is shown'}})
+        task = write(self.reader.project, 'reader-demo', {'kind':'task','path':name+'tasks.md',
+            'section':'1. Model — strong/high, group A','text':'Implement billing.', 'dependencies':[],
+            'references':[{'label':'Requirement','target':req['link'],'type':'req'}]})
+        case = write(self.reader.project, 'reader-demo', {'kind':'qa','path':name+'acceptance/qa-plan.md',
+            'section':'Cases','case':{'role':'Tester','preconditions':'Ready','actions':'Use','expected':'Works',
+                                     'observed':'Inspect','scenario':'Amount','executor':'Agent'}})
+        applied = native()
+        self.assertEqual((req['id'], task['id'], case['id']), ('REQ1', '1.1', 'Q01'))
+        self.assertEqual(len(applied['tasks']), 1)
+        self.assertIn('action=implement', applied['instruction'])
+        self.assertIn('source=guide', applied['instruction'])
+
+    def test_apply_returns_lifecycle_actions_and_stops_on_invalid_configuration(self):
+        import yaml
+
+        config = {'schema': 'spydell', 'lifecycle': {
+            'actions': {'project-check': {'instructions': 'Check project conditions.'}},
+            'triggers': [{'on': 'change.apply.before', 'action': 'project-check', 'mode': 'auto'}]}}
+        path = self.root / 'openspec/config.yaml'
+        path.write_text(yaml.safe_dump(config), encoding='utf-8')
+        request = {'operation': 'action', 'action': 'implement', 'change': 'reader-demo'}
+        valid = self.reader.call('execute', request)
+        self.assertEqual(valid['lifecycle']['before'][0]['id'], 'project-check')
+        self.assertFalse(valid['authorized'])
+        config['lifecycle']['triggers'][0]['mode'] = 'invalid'
+        path.write_text(yaml.safe_dump(config), encoding='utf-8')
+        invalid = self.reader.call('execute', request)
+        self.assertIn('lifecycle_error', invalid)
+        self.assertTrue(any('lifecycle' in item for item in invalid['issues']))
+        self.assertIn('СТОП', invalid['next'])
+
+    def test_finish_refuses_changes_during_archive_guidance(self):
+        original = Project._json
+        for name in ('specs/billing/spec.md', 'acceptance.md', 'tasks.md'):
+            with self.subTest(file=name):
+                def concurrent(project, *args):
+                    if args[:2] == ('instructions', 'archive'):
+                        path = self.path / name
+                        body = path.read_text() if path.exists() else ''
+                        self.write(name, body.replace('[x]', '[ ]') + '\nChanged\n')
+                    return original(project, *args)
+                with patch.object(Project, '_json', concurrent):
+                    with self.assertRaisesRegex(StateError, 'Пакет изменился'):
+                        self.reader.call('execute', dict(operation='action', action='finish',
+                                                         change='reader-demo', build='19'))
+
+    def test_archive_instructions_include_spydell_checks(self):
+        shutil.copyfile(ROOT / 'openspec/config.example.yaml', self.root / 'openspec/config.yaml')
+        payload = json.loads(subprocess.check_output(
+            ['openspec', 'instructions', 'archive', '--change', 'reader-demo', '--json'], cwd=self.root))
+        guidance = '\n'.join(payload['operationGuidance'])
+        self.assertIn('action=verify', guidance)
+        self.assertIn('action=finish', guidance)
+        self.assertIn('source=guide', guidance)
+
+    def test_project_guidance_is_delivered_once_per_recipient_and_changes_are_visible(self):
+        import yaml
+
+        config = {'schema': 'spydell', 'context': 'Keep the original data.',
+                  'operations': {'apply': {'guidance': ['Keep the original data.', 'Run the integration check.']}}}
+        path = self.root / 'openspec/config.yaml'
+        path.write_text(yaml.safe_dump(config), encoding='utf-8')
+        request = {'operation': 'action', 'action': 'implement', 'change': 'reader-demo',
+                   'session': 's1', 'recipient': 'lead'}
+        first = self.reader.call('execute', request)['project_guidance']
+        self.assertTrue(first['complete'], first)
+        self.assertEqual(len(first['hits']), 2)
+        self.assertEqual(first['hits'][0]['roles'], ['context', 'operationGuidance'])
+        repeated = self.reader.call('execute', {**request, 'previous': first['version']})['project_guidance']
+        self.assertEqual(repeated['mode'], 'delta')
+        self.assertEqual(repeated['hits'], [])
+        other = self.reader.call('execute', {**request, 'recipient': 'other', 'previous': first['version']})['project_guidance']
+        self.assertEqual(other['mode'], 'full')
+        config['operations']['apply']['guidance'][1] = 'Run the updated integration check.'
+        path.write_text(yaml.safe_dump(config), encoding='utf-8')
+        changed = self.reader.call('execute', {**request, 'previous': first['version']})['project_guidance']
+        self.assertIn('Run the updated integration check.', str(changed['hits']))
+        self.assertNotIn('Keep the original data.', str(changed['hits']))
+        self.assertTrue(changed['replaced'])
+
+    def test_many_project_rules_are_never_silently_truncated(self):
+        import yaml
+        path = self.root / 'openspec/config.yaml'
+        guidance = [f'rule-{i}' for i in range(300)]
+        path.write_text(yaml.safe_dump({'schema': 'spydell', 'operations': {'apply': {'guidance': guidance}}}))
+        request = {'operation': 'action', 'action': 'implement', 'change': 'reader-demo',
+                   'session': 's-many', 'recipient': 'lead'}
+        first = self.reader.call('execute', request)['project_guidance']
+        self.assertTrue(first['complete'], first)
+        self.assertEqual(len(first['hits']), len(guidance))
+        again = self.reader.call('execute', {**request, 'previous': first['version']})['project_guidance']
+        self.assertTrue(again['complete'], again)
+        self.assertEqual(again['hits'], [])
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "MCP SDK")
     def test_q67_both_transports(self):

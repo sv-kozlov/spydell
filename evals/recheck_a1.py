@@ -19,7 +19,7 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "2e5aa82fd2f820146892e6f50bc8e519c084113de757356af0d8276a4e05fb78"
+REVISION = "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed"
 MIGRATION = "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
 CHECKS = {
     134: [

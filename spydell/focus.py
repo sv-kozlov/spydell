@@ -14,61 +14,74 @@ AREAS = re.compile(r"Области:\s*\[([^\]]+)\]")
 
 def hierarchy(directory, tasks, graph, version, build, epic=None):
     """Keep legacy plans unchanged. Malformed declarations never select a branch."""
-    path = directory / "tasks.md"
-    if not path.is_file():
+    sources = sorted({Path(t['sourcePath']) for t in tasks})
+    if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec':
+        from .task_files import files as task_files
+        sources = sorted(set(sources) | set(task_files(directory.parents[2], directory.name)))
+    if not sources or any(not p.is_file() or not p.is_relative_to(directory) for p in sources):
         return None
-    lines = list(trace._lines(path))
-    if not any(text.startswith(("Главный эпик:", "MVP:")) for _, text in lines):
+    lines = [(path, number, text) for path in sources for number, text in trace._lines(path)]
+    if not any(text.startswith(("Главный эпик:", "MVP:")) for _, _, text in lines):
         return None
     if graph["mode"] != "explicit" or graph["issues"]:
         raise ValueError("Для дерева нужны корректные прямые зависимости")
     at = {
-        t["line"]: t["description"].split()[0]
+        (Path(t["sourcePath"]), t["line"]): t["description"].split()[0]
         for t in tasks
-        if Path(t["sourcePath"]) == path
     }
     parents, paths, nodes = [], {}, {}
     goal = main = None
-    for line, text in lines:
-        if line in at:
+    current_source = None
+    for source, line, text in lines:
+        if source != current_source:
+            parents = []
+            current_source = source
+            local = set()
+        if (source, line) in at:
             if len(parents) != 3:
                 raise ValueError(f"tasks.md:{line} — нет пути от инициативы до задачи")
-            paths[at[line]] = list(parents)
+            paths[at[source, line]] = list(parents)
         elif text.startswith(GOAL_PREFIXES):
-            if goal is not None:
+            value = text.partition(":")[2].strip()
+            if 'goal' in local or (goal is not None and goal != value):
                 raise ValueError("Повтор цели проекта")
-            goal = text.partition(":")[2].strip()
+            local.add('goal')
+            goal = value
         elif text.startswith("Главный эпик:"):
-            if main is not None:
+            value = text.partition(":")[2].strip()
+            if 'main' in local or (main is not None and main != value):
                 raise ValueError("Повтор главного эпика")
-            main = text.partition(":")[2].strip()
+            local.add('main')
+            main = value
         elif match := HEADER.fullmatch(text):
             depth = len(match[1]) - 2
             key = match[3]
-            if HEADINGS[depth] != match[2] or len(parents) < depth or key in nodes:
+            if HEADINGS[depth] != match[2] or len(parents) < depth or ('node', key) in local:
                 raise ValueError(
                     f"tasks.md:{line} — проверьте уровень и уникальность {key}"
                 )
             parents = parents[:depth] + [key]
-            nodes[key] = {
-                "title": match[4],
-                "parent": parents[-2] if depth else None,
-                "kind": match[2],
-            }
+            item = {"title": match[4], "parent": parents[-2] if depth else None, "kind": match[2]}
+            local.add(('node', key))
+            if key in nodes and any(nodes[key][field] != item[field] for field in item):
+                raise ValueError(f"{source.name}:{line} — противоречивый узел {key}")
+            nodes.setdefault(key, item)
         elif text.startswith("Приёмка:"):
-            if len(parents) != 2 or "acceptance" in nodes[parents[1]]:
+            value = [s.strip() for s in text.partition(":")[2].split(",")]
+            if len(parents) != 2 or ('acceptance', parents[1]) in local or ("acceptance" in nodes[parents[1]] and nodes[parents[1]]["acceptance"] != value):
                 raise ValueError(
                     f"tasks.md:{line} — укажите приёмку один раз под эпиком"
                 )
-            nodes[parents[1]]["acceptance"] = [
-                s.strip() for s in text.partition(":")[2].split(",")
-            ]
+            nodes[parents[1]]["acceptance"] = value
+            local.add(('acceptance', parents[1]))
         elif text.startswith("MVP:"):
-            if len(parents) != 2 or "target" in nodes[parents[1]]:
+            value = text.partition(":")[2].strip()
+            if len(parents) != 2 or ('target', parents[1]) in local or ("target" in nodes[parents[1]] and nodes[parents[1]]["target"] != value):
                 raise ValueError(
                     f"tasks.md:{line} — укажите одну приёмку под заголовком эпика"
                 )
-            nodes[parents[1]]["target"] = text.partition(":")[2].strip()
+            nodes[parents[1]]["target"] = value
+            local.add(('target', parents[1]))
         elif re.match(r"^#{1,4} ", text):
             parents = []
     if not goal or not main or nodes.get(main, {}).get("kind") != "Эпик":

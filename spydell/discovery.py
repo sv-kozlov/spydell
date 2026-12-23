@@ -74,7 +74,8 @@ def _documents(root, names, read):
     return maps, links, orders
 
 
-def _tasks(path, lines):
+def _tasks(path, lines, label=None):
+    label = label or path.name
     initiative = epic = None
     epics, opened, issues = {}, [], []
     entries = defaultdict(list)
@@ -86,21 +87,21 @@ def _tasks(path, lines):
             elif match[2] == "Эпик":
                 epic = match[3]
                 if not initiative:
-                    issues.append(f"tasks.md:{line} — проверьте дерево")
+                    issues.append(f"{label}:{line} — проверьте дерево")
                 entries[epic].append(
                     {
                         "initiative": initiative,
                         "title": match[4],
-                        "source": f"tasks.md:{line}",
+                        "source": f"{label}:{line}",
                     }
                 )
         elif text.startswith("MVP:") and epic:
-            entries[epic][-1].setdefault("targets", {})[f"tasks.md:{line}"] = (
+            entries[epic][-1].setdefault("targets", {})[f"{label}:{line}"] = (
                 text.partition(":")[2].strip()
             )
         elif box := _BOX.match(text):
             total += 1
-            if not box[1]:
+            if (box[1] or '').lower() != 'x':
                 opened.append((line, box[2].strip()))
     conflicts = {}
     for key, records in entries.items():
@@ -124,7 +125,7 @@ def _tasks(path, lines):
         "conflicts": conflicts,
         "total": total,
         "remaining": len(opened),
-        "first_open": [f"{path.name}:{n} — {text[:150]}" for n, text in opened[:2]],
+        "first_open": [f"{label}:{n} — {text[:150]}" for n, text in opened[:2]],
         "issues": issues,
     }
 
@@ -137,7 +138,8 @@ def project_goal(root, change=None):
     goals = defaultdict(list)
     files = [*GOAL_FILES, "openspec/priorities.md"]
     if change:
-        files.append(f"openspec/changes/{change}/tasks.md")
+        from .task_files import files as task_files
+        files.extend(p.relative_to(root).as_posix() for p in task_files(root, change))
     for file in files:
         for n, line in _lines(root / file):
             if line.startswith(GOAL_PREFIXES):
@@ -202,17 +204,45 @@ def draft(root, names, holds, *, sources=None):
                     links[name][key].insert(
                         0, f"openspec/changes/{name}/proposal.md:{line}"
                     )
-        path = directory / "tasks.md"
-        lines = read(path)
-        item = _tasks(path, lines)
+        from .task_files import files as task_files
+        task_paths = task_files(root, name)
+        parsed = [(path, read(path)) for path in task_paths]
+        if parsed:
+            first, content = parsed[0]
+            item = _tasks(first, content, first.relative_to(directory).as_posix())
+        else:
+            item = _tasks(directory / 'tasks.md', [])
+            item['task_files'] = []
+        for path, content in parsed[1:]:
+            extra = _tasks(path, content, path.relative_to(directory).as_posix())
+            item['total'] += extra['total']
+            item['remaining'] += extra['remaining']
+            item['first_open'] = (item['first_open'] + extra['first_open'])[:2]
+            item['issues'].extend(extra['issues'])
+            for key, records in extra['conflicts'].items():
+                if previous := item['epics'].pop(key, None):
+                    records = [previous, *records]
+                item['conflicts'].setdefault(key, []).extend(records)
+            for key, epic in extra['epics'].items():
+                previous = item['epics'].get(key)
+                if previous and any(previous.get(k) != epic.get(k) for k in ('initiative', 'title', 'mvp') if previous.get(k) and epic.get(k)):
+                    item['conflicts'][key] = [previous, epic]
+                    del item['epics'][key]
+                    item['issues'].append(f'Противоречивый эпик {key} в файлах задач')
+                elif not previous and key not in item['conflicts']:
+                    item['epics'][key] = epic
+                elif previous and not previous.get('mvp') and epic.get('mvp'):
+                    previous['mvp'] = epic['mvp']
+        if parsed and task_paths != [directory / 'tasks.md']:
+            item['task_files'] = [p.relative_to(directory).as_posix() for p, _ in parsed]
         changes[name] = item
         item["issues"].extend(missing)
         item["prerequisites"] = _section(
             source, {"## Predecessor Outcomes"}, proposal.relative_to(root)
         )
         item["conditions"] = {
-            f"tasks.md:{n}": m[1]
-            for n, t in lines
+            f"{path.relative_to(directory)}:{n}": m[1]
+            for path, lines in parsed for n, t in lines
             if (m := re.search(r"\bblocked-by:\s*([^;)]+)", t, re.IGNORECASE))
             and re.search(r"[a-zа-я]", m[1], re.IGNORECASE)
             and m[1].strip().lower() not in ("нет", "none")
@@ -228,11 +258,12 @@ def draft(root, names, holds, *, sources=None):
         item["hold"] = holds.get(name)
         if item["hold"]:
             continue
-        for n, text in lines:
-            if text.startswith(GOAL_PREFIXES):
-                goals[text.partition(":")[2].strip()].append(
-                    f"openspec/changes/{name}/tasks.md:{n}"
-                )
+        for path, lines in parsed:
+            for n, text in lines:
+                if text.startswith(GOAL_PREFIXES):
+                    goals[text.partition(":")[2].strip()].append(
+                        f"openspec/changes/{name}/{path.relative_to(directory)}:{n}"
+                    )
         if item["epics"] or item["conflicts"]:
             for key in item["conflicts"]:
                 rows.append(("?", name + "/" + key))

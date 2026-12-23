@@ -1,0 +1,771 @@
+{
+  "scope": "A1 R31, partial acceptance, second run",
+  "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "current_build": "10ae89ca2c7eab99cabb51a60c2ed3abc0d605e579801cffa290492d09d10fe4",
+  "runner": "77e4d9f885c272bd1b3d3f4ed5164111c7ce753e0bce8867f579512564d17b9f",
+  "launcher": "ace87406e20f71583472905ec783eeea0c5c31ac17e3e5664ffb8118268fa2f7",
+  "checks": {
+    "134": {
+      "scenario": "Сравнение ещё не завершено",
+      "test": "retire_four_of_five; test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide; Q11"
+    },
+    "136": {
+      "scenario": "Продолжение после обновления",
+      "test": "transition_check.inspect; Q14"
+    },
+    "138": {
+      "scenario": "При откате теряются данные",
+      "test": "transition_check.exercise; test_update.Update.test_owner_edit_after_restore_planning; Q71"
+    },
+    "142": {
+      "scenario": "Предложение без записи",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+    },
+    "143": {
+      "scenario": "Выборочная замена",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+    },
+    "144": {
+      "scenario": "Конфликт с правкой владельца",
+      "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment; Q15; Q70"
+    },
+    "151": {
+      "scenario": "Разрешение только в передаче",
+      "test": "handoff_without_authority; test_artifacts.Artifacts.test_scoped_context_and_handoff; Q04"
+    },
+    "159": {
+      "scenario": "Сценарий изменён без переименования",
+      "test": "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression; Q16"
+    },
+    "239": {
+      "scenario": "Изменение окружения в текущей сессии",
+      "test": "test_doctor.Diagnostics.test_schema_replaced_in_session; test_doctor.Diagnostics.test_replaced_build_and_selected_skill; Q73"
+    }
+  },
+  "matrix_check": {
+    "rows": 320,
+    "unresolved": 0,
+    "historical_results_reused": false
+  },
+  "tests_digest": {
+    "test_artifacts": "0ff4e201b1f0247ae9224183a418469059414b4a7e254882fb3ba3c75ddac681",
+    "test_doctor": "5280248b75a276abc1da8a0de19ff5681119d6d8fa533e28b3524e4f24696a59",
+    "test_migration": "6f6731998c12b1dc5bdc02d5d7d7b71c21e11f07732e94fc95571a5e78c7019c",
+    "test_transferred_methods": "986c39c4e136cfa0c8422bd337e7f3c66f8851c42086ad9f1c47fd231e909ec9",
+    "test_update": "86ee3138812271a57efceaed43bf0f3906945e7d0a7d9aeb84e10f3c91836b1a",
+    "test_verification": "b19371f9d664445fb0aa759e57d232a573809e481c1b12b7700f868fe3ef6b1d"
+  },
+  "passed_tests": [
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff",
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+    "test_doctor.Diagnostics.test_schema_replaced_in_session",
+    "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+    "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment",
+    "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide",
+    "test_update.Update.test_owner_edit_after_restore_planning",
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+  ],
+  "transitions": [
+    {
+      "profile": "user",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "user",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "installer",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "plugin",
+      "files": 7,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.1"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "1.2",
+        "999.2"
+      ]
+    }
+  ],
+  "historical_evidence_updated": false,
+  "authorized": false,
+  "wheel": {
+    "version": "0.8.0.dev21+4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+    "archive_sha256": "81c6124ca0230be6ddf1f50901ed9a857a39a598a9c569dfc413308849656d8e",
+    "files_compared": 95
+  },
+  "base": {
+    "commit": "8f19a51",
+    "source": "git archive",
+    "old_cli_executed": false
+  },
+  "plugin": {
+    "plugin": "spydell@spydell",
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "status": "ok",
+    "server_version": "0.8.0.dev21+4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+    "root_and_planning_match": true
+  },
+  "initial_issues": [
+    "acceptance.md — не подтверждена текущая редакция плана",
+    "acceptance.md — отсутствует или не совпадает сборка",
+    "acceptance/qa-report.md — не подтверждена текущая редакция плана",
+    "acceptance/qa-report.md — отсутствует или не совпадает сборка",
+    "Нет результата retire_four_of_five в acceptance.md",
+    "Нет результата test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide в acceptance.md",
+    "Нет результата transition_check.inspect в acceptance.md",
+    "Нет результата transition_check.exercise в acceptance.md",
+    "Нет результата test_update.Update.test_owner_edit_after_restore_planning в acceptance.md",
+    "Нет результата test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat в acceptance.md",
+    "Нет результата test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment в acceptance.md",
+    "Нет результата handoff_without_authority в acceptance.md",
+    "Нет результата test_artifacts.Artifacts.test_scoped_context_and_handoff в acceptance.md",
+    "Нет результата test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression в acceptance.md",
+    "Нет результата test_doctor.Diagnostics.test_schema_replaced_in_session в acceptance.md",
+    "Нет результата test_doctor.Diagnostics.test_replaced_build_and_selected_skill в acceptance.md"
+  ],
+  "handoff": {
+    "A": {
+      "candidates": [
+        "3.2"
+      ],
+      "blocked": {},
+      "authorized": false
+    },
+    "B": {
+      "candidates": [],
+      "blocked": {
+        "3.2": [
+          "2.4"
+        ]
+      },
+      "authorized": false
+    }
+  },
+  "external_review": {
+    "simulation": false,
+    "status": "open",
+    "external": false,
+    "attempts": [
+      {
+        "provider": "opencode.ai",
+        "model": "subq-savant-1.4-free",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "id": "996706f809a9c2aa385c095df0c7df5d8aa4137059839aa97212dc418b57e29b",
+        "versions": {
+          "scope": "101458cff023dc8a24b8e067441ff11c3fb234d62d81dab17c7be09364c3f322"
+        },
+        "mode": "free",
+        "independence": "different_family",
+        "author_families": {
+          "scope": [
+            "GPT"
+          ]
+        },
+        "status": "unknown",
+        "amount": 0
+      }
+    ],
+    "gaps": [
+      "scope"
+    ],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "wave"
+    ],
+    "revision": 1,
+    "stop_reason": "error",
+    "adapter": "single-use Pi SDK, retries disabled",
+    "applies_to": "preliminary anonymized summary, no verdict",
+    "delivery_confirmed": false,
+    "summary_build": "cefa305b8ae501de4bfa7e31698597062d43bb4f5e08ee6de9fb4a8e8e749d91"
+  },
+  "initial_technical_subset": {
+    "rows": 9,
+    "unique_ids": 12,
+    "tests": 8,
+    "functions": 4
+  },
+  "acceptance": {
+    "technical": {
+      "passed": 150,
+      "failed": 1,
+      "blocked": 0
+    },
+    "qa": {
+      "passed": 74,
+      "blocked": 0
+    },
+    "missing": 0,
+    "authorized": false,
+    "evidence_complete": false,
+    "plan_review": "approved",
+    "blocked_ids": [],
+    "reports_sha256": {
+      "acceptance.md": "e206f1514275bed0d1985e9dca272118bbd7ab838e1a2f8329eb177a4f451644",
+      "acceptance/qa-report.md": "63878609b9defcb0b7750dd0639e917c489932cca528be6aa511fbd125429e39",
+      "acceptance/spec-review.md": "6754bb9b56039beb3e1cb5b81094725e495c7e1201c3c00e9c0315da5f5f04fc"
+    },
+    "progress": {
+      "complete": 57,
+      "total": 57
+    },
+    "strict_valid": true,
+    "current": true,
+    "failed_ids": [
+      "Маршрутизация / 5 × 3"
+    ]
+  },
+  "architecture": {
+    "versions": {
+      "node": "v26.7.0",
+      "easement": "easement 0.11.4",
+      "scip-python": "0.6.8",
+      "narrow": "0.6.7",
+      "typescript": "5.9.3"
+    },
+    "evidence_sha256": {
+      "base": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+      "clean": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+      "updated": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20"
+    }
+  },
+  "common_cli": {
+    "baseline": "6bb3549",
+    "log": [
+      "base 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed ['0.1'] ['1.1'] False",
+      "interrupted bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3 ['0.1'] ['1.1'] False",
+      "conflict preserved",
+      "restored 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed ['0.1', '1.1'] ['1.2', '999.1'] False",
+      "repeat bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3 ['0.1', '1.1'] ['1.2', '999.1'] False",
+      "back 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed ['0.1', '1.1'] ['1.2', '999.1'] False",
+      "repeat bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3 ['0.1', '1.1'] ['1.2', '999.1'] False",
+      "back 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed ['0.1', '1.1'] ['1.2', '999.1'] False",
+      "OK"
+    ],
+    "prior_log_build": "0.8.0.dev21+bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3",
+    "client_recheck": {
+      "clients": [
+        "CLI",
+        "Codex 0.179.0 app-server MCP execute dependencies",
+        "Claude Code 2.1.352 MCP execute dependencies, local model stub; separate CLI SessionStart"
+      ],
+      "steps": [
+        "base one 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+        "base two 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+        "new one 4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5 cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+        "new two 4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5 cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+        "rollback one 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 1, 'remaining': 2} {'3.2': ['2.4']}",
+        "rollback two 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 1, 'remaining': 2} {'3.2': ['2.4']}"
+      ],
+      "sources": {
+        "2.4": "tasks.md:1",
+        "3.2": "tasks.md:2"
+      },
+      "config_and_environment_unchanged": true,
+      "mcp_results": {
+        "base-one-proof": {
+          "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 0,
+              "remaining": 3
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4",
+              "4.1"
+            ]
+          },
+          "digest": {
+            "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+          }
+        },
+        "base-two-proof": {
+          "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 0,
+              "remaining": 3
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4",
+              "4.1"
+            ]
+          },
+          "digest": {
+            "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+          }
+        },
+        "new-one-proof": {
+          "build": "4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 0,
+              "remaining": 3
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4",
+              "4.1"
+            ]
+          },
+          "digest": {
+            "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+          }
+        },
+        "new-two-proof": {
+          "build": "4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 0,
+              "remaining": 3
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4",
+              "4.1"
+            ]
+          },
+          "digest": {
+            "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+            "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+          }
+        },
+        "rollback-one-proof": {
+          "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 1,
+              "remaining": 2
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4"
+            ]
+          },
+          "digest": {
+            "terminal": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+            "codex": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+            "claude": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832"
+          }
+        },
+        "rollback-two-proof": {
+          "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+          "matched": [
+            "terminal",
+            "codex",
+            "claude"
+          ],
+          "answer": {
+            "blocked": {
+              "3.2": [
+                "2.4"
+              ]
+            },
+            "sources": {
+              "2.4": "tasks.md:1",
+              "3.2": "tasks.md:2",
+              "4.1": "tasks.md:3"
+            },
+            "progress": {
+              "total": 3,
+              "complete": 1,
+              "remaining": 2
+            },
+            "dependencies": {
+              "2.4": [],
+              "3.2": [
+                "2.4"
+              ],
+              "4.1": []
+            },
+            "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+            "authorized": false,
+            "issues": [],
+            "cli": "ready",
+            "ready": [
+              "2.4"
+            ]
+          },
+          "digest": {
+            "terminal": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+            "codex": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+            "claude": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832"
+          }
+        }
+      }
+    }
+  },
+  "reviewed_defects": {
+    "finish": [
+      "scenario refused Пакет изменился во время проверки",
+      "scenario reread False ['acceptance/spec-review.md — подтвердить редакцию плана', 'Нет полного подтверждения результатов'] ['acceptance.md — не подтверждена текущая редакция плана']",
+      "report refused Пакет изменился во время проверки",
+      "report reread False ['Нет полного подтверждения результатов'] ['acceptance.md:5: test_retry — failed, проверить доказательство']",
+      "progress refused Пакет изменился во время проверки",
+      "progress reread False ['Список задач не завершён'] []",
+      "stale positives: []"
+    ],
+    "init": [
+      "Есть незавершённое изменение: сначала выполните transaction_recover",
+      "new documents: []"
+    ],
+    "stale": [
+      "read: True",
+      "error: Запись изменилась после чтения; прочитайте её снова",
+      "added documents: []",
+      "modified documents: []"
+    ],
+    "invalid": [
+      "read: True",
+      "error: Изменение нарушает граф задач или отметки",
+      "added documents: []",
+      "modified documents: []"
+    ],
+    "create": [
+      "execute error: Повтор номера задачи или отсутствует предшественник",
+      "added documents: []",
+      "modified documents: []",
+      "bundle_create error: Повтор номера задачи или отсутствует предшественник",
+      "added documents: []",
+      "modified documents: []"
+    ]
+  },
+  "unittest": {
+    "command": "python3 -B -m unittest discover -s tests -v",
+    "passed": 586,
+    "failed": 0,
+    "skipped": 0,
+    "test_files": {
+      "test_actions.py": "79deb2ce59b62855e1b7e83cfe6965c6ff3387a63197950457d615c71eff2e18",
+      "test_architecture.py": "f10c5fa58b68b192f41499bc30782c4d116d15496c3dd7d0d95d87f6e7556a14",
+      "test_artifacts.py": "0ff4e201b1f0247ae9224183a418469059414b4a7e254882fb3ba3c75ddac681",
+      "test_brief.py": "ef8b725668943f666f154e1022091ceb368a4b3af3c398fa8b940adaf2b1c528",
+      "test_check.py": "6c39089864bd23a778bc2cfc9dc7df881b80ca3a177b96d92980493c809a833c",
+      "test_codex_plugin.py": "6da7d774025cb44f99916bac0e9369cd8c4edd4aa836506409d6de059f2eb4b6",
+      "test_context.py": "0a5415be9733404d4d890d1e31ebd2a847c3e67df4b0365c50f95c54c109b794",
+      "test_contracts.py": "10bf6221a32b3fa77bed9b1a90aff41d881201639498d4792f68b08e6ac4533b",
+      "test_cycles.py": "f688d1241d44eb1b3c4c4e6988a40d1c8bb11cfe997360e303cbfbeeae41d287",
+      "test_dashboard.py": "8d916bb94af21ab9dc442ed209b71d4ae5a6cdf1141e4cd9dca6d57fc07d2bb9",
+      "test_discovery.py": "4ee34d4e7f3f90bfb3ba89e701bc9d63a5abbcca20134e60b494059cea093e94",
+      "test_docs.py": "c1b8b4b68f2238aa78e14a79e65ba700a6b03cf8439625721f07d7ed4cd791e3",
+      "test_doctor.py": "5280248b75a276abc1da8a0de19ff5681119d6d8fa533e28b3524e4f24696a59",
+      "test_evals.py": "88cd8df73f11e09f687b8c79b3096205035711839e33d41c175dbd4cd0a7f450",
+      "test_evidence_boundaries.py": "c023b2e6378eb25bb7f61485cd6100ae12c72980a70d635d14673067c38b21e4",
+      "test_execution.py": "71c5553bbff6c6f41db09906f90d46e9d19d792b2264e89c45ad35f3f986e2a3",
+      "test_experience_history.py": "89e08e4f2316b3c184027441c4f91cb8c04b805a3f3fa987ecc68afcbb36df56",
+      "test_experience_observations.py": "25643828f75bc00416918cac3054804e4bb4c2d68b8eabf9d237f829913d4624",
+      "test_experience_replay.py": "852841e0e0bcb8c98737e1bdd380bb122190d95b6d150125aba4eb24df348197",
+      "test_experience_sources.py": "ed0e59595133306bdaf91b34763aa457d4bb1ed9a3d2ea72cc5ff8d2f06c9d78",
+      "test_graph.py": "3ddf93d414613e3cdc2b3450fb4c992d318b621f97c6f3d84a60b12c4fb121a2",
+      "test_identities.py": "82f7759ff63074075750525b394cb70caf2f0e5096651ca740c80494387d5013",
+      "test_index.py": "978db2dc792a9738ccda014755c13951c72eb0bb07cab40897293a33a8f8f171",
+      "test_initialize.py": "d2dad1dadd416100526a1d5ca28ca226ef5e9f4377e8015eda3ddfac2138c904",
+      "test_install.py": "dd9ef8aaa0543e88d989780fd53f42dd91853bbdde166df73c6d605ee98056ab",
+      "test_interfaces.py": "2b1d339aa556bc83d64e398d3e215a5ccc92231a94ee65319ed9679065ddb569",
+      "test_method_library.py": "7790aa3e285815bb89e3c72bb4524beba17010ec1ae9bf21e5a652f2ddab9bc8",
+      "test_migration.py": "6f6731998c12b1dc5bdc02d5d7d7b71c21e11f07732e94fc95571a5e78c7019c",
+      "test_multitask.py": "e1a008a4b260d4f9edaf709b73a814ddac70b8881a5cd005332292b61402e224",
+      "test_next.py": "d703d2f2ed9d1f62f4feea2e697d7457ceb0b9a4fa1235bee826a41c44f4d2d9",
+      "test_openspec_reader.py": "c08b36ed70dd12eeecb593715600f8bff43c1734146c96d3bec6c8942d50c9a8",
+      "test_plan_hint.py": "367984015a6523b421afcae1aa496512c9394aa47d10eddbd962d1393ebe65c8",
+      "test_priorities.py": "fbb7c9c08bad4d671a68911ea5c3fcaec40a1d3235e251d8265c2bd945f8b7a0",
+      "test_profiles.py": "08c09b96d6b6dcf4c43e586bd71503c6ef8dc6f9dfc7413c3f02a4086fe8e1f5",
+      "test_profiles_architecture.py": "852792beecfe7acb8bee46b4f4458d1d785dc949d9bfc5eee6e26703398a7bbb",
+      "test_profiles_examples.py": "802cba45faf8303faab7b885c2882e97fe766ae4a15ec5b6127faeaf7f8d25e2",
+      "test_question_resources.py": "9fbce957f855deebd8fd45432b4b6a630ca413078eaf593987c3b19c7bfbe76e",
+      "test_readiness.py": "c365e2b2bde94de6f62bca395e14be2032586b1436f4378d79da8e201c0a8052",
+      "test_relocate.py": "c4999e3f434dbc3cb22881908cfd9f20aaf88645cfd5ac9a8df095eadcb816c0",
+      "test_resource_editor.py": "efc1166d465fa71786520cbe774060f5958f6c91137ab25324c34a6bbac8e562",
+      "test_resource_writer.py": "d0cc76f4d072236734de9adc17e22e0ebf72ffc99de4de4df1c4cda2bff04780",
+      "test_review.py": "0bfae8fab40586b33a1b5c931f144b0ee6df69f73b09a9d71f4c2766492e5455",
+      "test_review_regressions.py": "6d8d02ce0fbb25e22c0bb78c5c8859520e9059ed0c3d88ae67593f3d1fdf5bca",
+      "test_review_transport.py": "50dcd4396be3354e64fd4f24b8d38c2da059693a32898b1b86b24951a05a3dfe",
+      "test_scope_context.py": "82d0a87cb32410cbacfe6b5ff97aca7beaa83665a13b7fec927d3f1ef3bbccde",
+      "test_state.py": "076aff5844c9d9367ad9a3c25e4506b2d5f1966f503262bc90571190ee4514bc",
+      "test_trace.py": "47da617d74c6bd2a017bcc49ae06a49b268477dbb4401a5b633b39b4fc56c93c",
+      "test_transaction.py": "7b7a3785e1d4a235f4e455a916ac2ca353d3424c4bc23673f38944247f15bfda",
+      "test_transferred_methods.py": "986c39c4e136cfa0c8422bd337e7f3c66f8851c42086ad9f1c47fd231e909ec9",
+      "test_update.py": "86ee3138812271a57efceaed43bf0f3906945e7d0a7d9aeb84e10f3c91836b1a",
+      "test_verification.py": "b19371f9d664445fb0aa759e57d232a573809e481c1b12b7700f868fe3ef6b1d",
+      "test_watch.py": "c4f56c063cfc699440bb9435d94eb008588d42fee201e0858e180360f7f77bd7"
+    }
+  },
+  "technical_checks_passed": 9,
+  "external_review_58": {
+    "simulation": false,
+    "status": "open",
+    "external": false,
+    "attempts": [
+      {
+        "provider": "opencode.ai",
+        "model": "subq-savant-1.4-free",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "id": "dc75a3ad5e3cdd64e1c7c04932fe5213c9804e78a5c19f515ad38e0aa2b3a2fb",
+        "versions": {
+          "scope": "acf711aa3b124c28a45e0664b6c90c9d42639b5b10fe79f55bc4a8d4acd35f76"
+        },
+        "mode": "free",
+        "independence": "different_family",
+        "author_families": {
+          "scope": [
+            "GPT"
+          ]
+        },
+        "status": "unknown",
+        "amount": 0
+      }
+    ],
+    "gaps": [
+      "scope"
+    ],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "wave"
+    ],
+    "revision": 2,
+    "summary_build": "0.8.0.dev21+bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3",
+    "http_status": 400,
+    "requests": 1,
+    "stop_reason": "error",
+    "retries": 0,
+    "reply_received": false,
+    "scope_description": "Анонимная сводка. Без кода и файлов проекта. Повтор №58 исчерпан."
+  },
+  "repeat": "a1-r31-repeat.json",
+  "owner_followup": "a1-r31-owner.json",
+  "profile_check": "a1-r31-f7.json",
+  "external_review_59": "a1-r31-savant.json"
+}

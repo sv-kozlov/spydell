@@ -1,10 +1,11 @@
-"""One allowlist and one read-only dispatcher for both transports."""
+"""One allowlist and dispatcher for both transports."""
 
 import re
 from pathlib import Path
 from threading import Lock
 
 from .actions import GUIDES, check, guide, next_step
+from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
 from .compat import runtime_issue, skill_issue
 from .context import Answers, compare, digest
 from .contracts import Contracts
@@ -17,6 +18,19 @@ TEXT = {"type": "string", "minLength": 1}
 FLAG = {"type": "boolean"}
 VIEWS = ("matrix", "report", "context", "handoff")
 SCHEMAS = {
+    "init": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "ids_export": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "config_check": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "bundle_create": {"type": "object", "additionalProperties": False, "required": ["change", "resources", "matrix"],
+                      "properties": {"change": TEXT, "resources": {"type": "array", "items": {"type": "object"}},
+                                     "matrix": {"type": "array", "items": {"type": "object"}}}},
+    "transaction_recover": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "move_preview": {"type": "object", "additionalProperties": False, "required": ["request"],
+                     "properties": {"request": {"type": "object"}}},
+    "move_apply": {"type": "object", "additionalProperties": False, "required": ["request", "version"],
+                   "properties": {"request": {"type": "object"}, "version": TEXT}},
+    "ids_compare": {"type": "object", "additionalProperties": False, "required": ["left", "right"],
+                    "properties": {"left": {"type": "object"}, "right": {"type": "object"}}},
     "ask": {
         "type": "object",
         "additionalProperties": False,
@@ -44,7 +58,7 @@ SCHEMAS = {
         "type": "object",
         "additionalProperties": False,
         "required": ["operation"],
-        "if": {"properties": {"operation": {"const": "next"}}},
+        "if": {"properties": {"operation": {"enum": ["next", "questions"]}}},
         "else": {"required": ["change"]},
         "properties": {
             "operation": {
@@ -56,6 +70,9 @@ SCHEMAS = {
                     "coverage",
                     "action",
                     "incoming",
+                    "questions",
+                    "resource",
+                    "resource_edit",
                     *VIEWS,
                 ],
             },
@@ -63,12 +80,45 @@ SCHEMAS = {
                 **TEXT,
                 "description": "Цель для краткой сверки проекта до утверждения очереди",
             },
+            "profiles": {**PROFILE_LIST, "description": "Профили поручения для context или handoff"},
+            "include_instructions": {**FLAG, "description": "Вложить инструкции вместо одних ссылок"},
+            "restore_context": {**FLAG, "description": "Восстановить context или handoff после сжатия, даже если передана прежняя версия"},
             "goal": {**TEXT, "description": "Текущая цель поручения для context или handoff"},
             "criterion": {**TEXT, "description": "Как проверить результат поручения"},
             "constraints": {**TEXT, "description": "Ограничения текущего поручения"},
             "change": TEXT,
-            "action": {"type": "string", "enum": list(GUIDES)},
+            "action": {"type": "string", "enum": [*GUIDES, "plan"]},
             "paths": {"type": "array", "items": TEXT},
+            "question": {**TEXT, "description": "Готовый текст вопроса для записи"},
+            "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["label", "target", "type"], "properties": {
+                    "label": TEXT, "target": TEXT,
+                    "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+            "questions": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["text"], "properties": {"text": TEXT,
+                    "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["label", "target", "type"], "properties": {
+                            "label": TEXT, "target": TEXT,
+                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}}}}},
+            "resource": {"type": "object", "description": "Запись задачи, требования или проверки",
+                "required": ["kind", "path"], "additionalProperties": False,
+                "properties": {"kind": {"type": "string", "enum": ["task", "requirement", "qa"]},
+                    "path": TEXT, "section": TEXT, "title": TEXT, "text": TEXT,
+                    "id": TEXT, "mode": {"type": "string", "enum": ["read", "update"]},
+                    "revision": TEXT,
+                    "replacements": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["old", "new"], "properties": {"old": TEXT, "new": {"type": "string"}}}},
+                    "dependencies": {"type": "array", "items": TEXT},
+                    **TASK_FIELDS,
+                    "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["label", "target", "type"], "properties": {
+                            "label": TEXT, "target": TEXT,
+                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+                    "scenario": {"type": "object", "additionalProperties": False, "required": ["title", "when", "then"],
+                        "properties": {"title": TEXT, "when": TEXT, "then": TEXT}},
+                    "case": {"type": "object", "additionalProperties": False,
+                        "required": ["role", "preconditions", "actions", "expected", "observed", "scenario", "executor"],
+                        "properties": {key: TEXT for key in ("role", "preconditions", "actions", "expected", "observed", "scenario", "executor")}}}},
             "task": TEXT,
             "proposed": TEXT,
             "build": TEXT,
@@ -92,7 +142,7 @@ def validate(name, args):
         raise ValueError("Неизвестный вызов, пропущенные или лишние параметры")
     for option, value in args.items():
         field = schema["properties"][option]
-        typ = {"boolean": bool, "integer": int, "string": str, "array": list}[
+        typ = {"boolean": bool, "integer": int, "string": str, "array": list, "object": dict}[
             field["type"]
         ]
         if (
@@ -111,19 +161,33 @@ def validate(name, args):
             raise ValueError("Укажите goal только для context или handoff")
         if {"criterion", "constraints"} & args.keys() and not ({"goal", "brief"} & args.keys()):
             raise ValueError("Для критерия и ограничений укажите goal или brief")
-        if op != "next" and "change" not in args:
+        if op not in ("next", "questions") and "change" not in args:
             raise ValueError("Укажите пакет через --change")
+        if op == "questions":
+            if ("paths" not in args or len(args["paths"]) != 1
+                or ("question" in args) == ("questions" in args)
+                or ("questions" in args and "references" in args)
+                or set(args) - {"operation", "paths", "question", "questions", "references"}):
+                raise ValueError("Для questions укажите одну карту и вопрос или список вопросов")
+        elif {"question", "questions", "references"} & args.keys():
+            raise ValueError("Вопрос и ссылки допустимы только для questions")
+        if op in ("resource", "resource_edit"):
+            if set(args) != {"operation", "change", "resource"}:
+                raise ValueError("Укажите пакет и объект resource")
+        elif "resource" in args:
+            raise ValueError("Объект resource доступен только для операций с ресурсами")
         if op in ("context", "handoff") and "task" not in args:
             raise ValueError("Укажите задачу")
+        if "restore_context" in args and op not in ("context", "handoff"):
+            raise ValueError("Восстановление доступно только для context и handoff")
         if op in VIEWS and "proposed" in args:
             raise ValueError("Представление не принимает предполагаемую отметку")
         if {"case", "section"} & args.keys() and op != "report":
             raise ValueError("Отбор результатов доступен только для report")
-        if {"session", "recipient", "previous"} & args.keys() and op not in (
-            "context",
-            "handoff",
+        if {"session", "recipient", "previous"} & args.keys() and not (
+            op in ("context", "handoff") or (op == "action" and args.get("action") in ("implement", "verify", "finish"))
         ):
-            raise ValueError("Повтор доступен для context и handoff")
+            raise ValueError("Повтор доступен для context, handoff и проверки действия")
         if (
             "build" in args
             and op
@@ -143,9 +207,22 @@ def validate(name, args):
             )
         ):
             raise ValueError("Сборка допустима только при проверке результатов")
-        if (op == "action") != ("action" in args):
-            raise ValueError("Укажите действие только для operation=action")
-        if (op == "incoming") != ("paths" in args) or args.get("paths") == []:
+        assignment = op in ("context", "handoff") and "action" in args
+        if assignment:
+            if args["action"] not in ACTIONS:
+                raise ValueError("Неизвестное действие поручения")
+            if "profiles" in args:
+                from .assignments import task_fields
+
+                task_fields({"profiles": args["profiles"]})
+        elif {"profiles", "include_instructions"} & args.keys():
+            raise ValueError("Укажите действие для context или handoff")
+        elif op == "action":
+            if args.get("action") not in GUIDES:
+                raise ValueError("Укажите действие проверки")
+        elif "action" in args:
+            raise ValueError("Действие доступно для action, context и handoff")
+        if (op in ("incoming", "questions")) != ("paths" in args) or args.get("paths") == []:
             raise ValueError("Укажите старый адрес только для incoming")
         if (
             {"task", "proposed"} & args.keys()
@@ -203,13 +280,41 @@ class Reader:
     def call(self, name, args):
         validate(name, args)
         with self.lock:
-            if (name == "execute" or args.get("source") == "guide") and (
+            if (name != "ask" or args.get("source") == "guide") and (
                 issue := runtime_issue()
                 or (args.get("action") and skill_issue(args["action"]))
             ):
                 return {"issues": [issue], "authorized": False, "complete": False}
             if name == "ask":
                 return self.ask(**args)
+            if name == "init":
+                from .initialize import initialize
+
+                return initialize(self.project)
+            if name == "ids_export":
+                from .identities import export
+
+                return export(self.project)
+            if name == "config_check":
+                from .doctor import openspec_config
+
+                return openspec_config(self.project)
+            if name == "bundle_create":
+                from .bundle import create
+
+                return create(self.project, args['change'], args['resources'], args['matrix'])
+            if name == "transaction_recover":
+                from .transaction import recover
+
+                return recover(self.project)
+            if name in ("move_preview", "move_apply"):
+                from .relocate import run
+
+                return run(self.project, args['request'], args.get('version'))
+            if name == "ids_compare":
+                from .identities import compare as compare_identities
+
+                return compare_identities(args["left"], args["right"])
             return self.execute(**args)
 
     def execute(
@@ -223,6 +328,20 @@ class Reader:
         build=None,
         **options,
     ):
+        if operation == "resource_edit":
+            from .resource_editor import edit
+
+            return edit(self.project, change, options["resource"])
+        if operation == "resource":
+            from .resource_writer import write
+
+            return write(self.project, change, options["resource"])
+        if operation == "questions":
+            from .question_resources import record, record_batch
+
+            if "questions" in options:
+                return record_batch(self.project, paths[0], options["questions"])
+            return record(self.project, paths[0], options["question"], options.get("references", []))
         if operation == "incoming":
             from .verification import incoming
 
@@ -275,13 +394,52 @@ class Reader:
                 self.project,
                 state,
                 operation,
+                action=action,
                 task=task,
                 build=build,
                 selection=selection,
                 **options,
             )
         if operation == "action":
-            return check(state, action, task, proposed, build, selection)
+            result = check(state, action, task, proposed, build, selection)
+            if action in ("implement", "verify", "finish"):
+                from .project_guidance import collect
+
+                source = "archive" if action == "finish" else "apply"
+                payload = self.project._json("instructions", "archive", "--change", change) if source == "archive" else state.apply
+                if source == "archive" and payload.get("changeName") != change:
+                    raise ValueError("OpenSpec вернул инструкции архивирования другого пакета")
+                hits, issues = collect(payload, source)
+                if source == "archive" and payload.get("lifecycleError"):
+                    result["lifecycle_error"] = payload["lifecycleError"]
+                    issues.append("OpenSpec: некорректная конфигурация lifecycle для архивирования")
+                elif source == "archive" and payload.get("lifecycle"):
+                    result["archive_lifecycle"] = payload["lifecycle"]
+                    result["manual"].append("действия lifecycle архивирования проверить по текущим полномочиям")
+                key = (str(self.project.root), str(self.project.planning), self.project.store or "-", change,
+                       "project-guidance", source, action, task or "-", proposed or "-", build or "-",
+                       options.get("session") or "", options.get("recipient") or "")
+                prior = self.answers.cache.get((key, options.get("previous"))) if options.get("previous") else None
+                rendered = self.answers.render(key, hits, issues, budget=1800,
+                                               previous=options.get("previous"), full=True, auto_page=False)
+                if prior is not None:
+                    old = {(path, line): fingerprint for path, line, fingerprint in prior}
+                    replaced = [{"path": hit["path"], "line": hit["line"]} for hit in hits
+                                if (hit["path"], hit["line"]) in old
+                                and old[(hit["path"], hit["line"])] != digest(hit)]
+                    if replaced:
+                        rendered["replaced"] = replaced
+                result["project_guidance"] = rendered
+                if not rendered["complete"]:
+                    result["issues"].extend(i for i in rendered["issues"] if i not in result["issues"])
+                    result["candidates"] = []
+                    result.pop("trial", None)
+                    result["next"] = "СТОП: повторите чтение проектных правил OpenSpec."
+                    result["complete"] = False
+                    if "evidence_complete" in result:
+                        result["evidence_complete"] = False
+            state.check_current()
+            return result
         if operation == "coverage":
             from .trace import EVIDENCE_SCOPE
 

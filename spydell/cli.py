@@ -13,6 +13,18 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
+def format_init(result):
+    goals = {"missing": "не найдена", "declared": "найдена", "conflict": "есть расхождения"}
+    lines = [f"Проект: {result['project_name']}",
+             f"Карта проекта: {result['product_map']}",
+             f"Карты: {', '.join(result['maps'])}",
+             f"Создано документов: {', '.join(result['created']) or 'нет'}",
+             f"Цель: {goals[result['goal']['status']]}; подтверждение не проверено.",
+             f"Дальше: {result['next']}"]
+    lines.extend('Требует внимания: ' + issue for issue in result['issues'])
+    return '\n'.join(lines)
+
+
 async def serve(reader):
     import asyncio
 
@@ -28,8 +40,16 @@ async def serve(reader):
     @server.list_tools()
     async def tools():
         descriptions = {
+            "init": "Создать отсутствующий минимальный индекс проекта и карту Spydell без перезаписи источников.",
+            "ids_export": "Собрать ведомость идентификаторов, созданных утилитой, для сравнения копий проекта.",
+            "config_check": "Проверить локальную конфигурацию OpenSpec и доступность указанных внешних хранилищ без загрузки.",
+            "bundle_create": "Создать связанные ресурсы и строки матрицы как восстанавливаемый набор.",
+            "transaction_recover": "Восстановить исходные документы после прерванной записи набора.",
+            "move_preview": "Показать перенос задачи, требования или проверки и изменения прямых ссылок.",
+            "move_apply": "Применить ранее просмотренный перенос после повторной сверки редакции.",
+            "ids_compare": "Сравнить две ведомости и показать конфликты назначенных идентификаторов.",
             "ask": "Найти контекст и источники в проекте. paths — относительные пути, previous — версия ответа для той же session и recipient.",
-            "execute": "next без change выбирает работу по проекту, с change уточняет шаг пакета. Для остальных операций change обязателен. context и handoff по task, matrix и report по пакету или задаче. Только чтение.",
+            "execute": "Проверки и выборка проекта; questions, resource и resource_edit записывают подготовленные документы.",
         }
         return [
             types.Tool(
@@ -37,7 +57,7 @@ async def serve(reader):
                 description=descriptions[k],
                 inputSchema=v,
                 annotations=types.ToolAnnotations(
-                    readOnlyHint=True, openWorldHint=False
+                    readOnlyHint=(k in ("ask", "ids_export", "ids_compare", "config_check", "move_preview")), openWorldHint=False
                 ),
             )
             for k, v in SCHEMAS.items()
@@ -56,7 +76,7 @@ async def serve(reader):
 
 def parser():
     cli = argparse.ArgumentParser(
-        prog="spydell", description="Чтение проекта и отдельная команда внешнего ревью"
+        prog="spydell", description="Инициализация и ведение проекта через Spydell"
     )
     cli.add_argument("--root", type=Path, default=Path.cwd(), help="Корень исходников")
     cli.add_argument(
@@ -89,7 +109,27 @@ def parser():
     docs.add_argument("--map", type=Path)
 
     commands.add_parser("mcp", help="Локальный MCP по stdio")
+    codex = commands.add_parser("codex", help="Передать поручения JSONL в отдельную сессию Codex")
+    codex.add_argument("--model", help="Модель Codex")
+    codex.add_argument("--workspace-write", dest="writable", action="store_true",
+                       help="Разрешить запись в рабочей папке для порученной реализации")
+    init = commands.add_parser("init", help="Создать отсутствующую структуру Spydell")
+    init.add_argument("--json", action="store_true", dest="init_json", help="Вывести результат в JSON")
+    commands.add_parser("ids-export", help="Собрать ведомость назначенных идентификаторов")
+    bundle = commands.add_parser("bundle-create", help="Записать связанные ресурсы и матрицу")
+    bundle.add_argument("--request", type=Path, required=True, help="JSON с change, resources и matrix")
+    commands.add_parser("transaction-recover", help="Восстановить прерванную запись набора")
+    for mode in ('move-preview', 'move-apply'):
+        move = commands.add_parser(mode, help="Просмотреть или применить перенос записи")
+        move.add_argument('--request', type=Path, required=True)
+        if mode == 'move-apply':
+            move.add_argument('--version', required=True)
+    ids_compare = commands.add_parser("ids-compare", help="Сравнить две ведомости идентификаторов")
+    ids_compare.add_argument("--left", type=Path, required=True)
+    ids_compare.add_argument("--right", type=Path, required=True)
     for name, spec in SCHEMAS.items():
+        if name in ("init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"):
+            continue
         cmd = commands.add_parser(
             "ask" if name == "ask" else "check",
             help="Найти сведения"
@@ -118,11 +158,11 @@ def parser():
                 options["action"] = "append"
             if "enum" in field:
                 options["choices"] = field["enum"]
-            if key in {"question", "operation"}:
+            if key == "operation" or (name == "ask" and key == "question"):
                 cmd.add_argument(key, **options)
             else:
                 cmd.add_argument(
-                    "--" + ("path" if key == "paths" else key.replace("_", "-")),
+                    "--" + ({"paths": "path", "profiles": "profile"}.get(key, key.replace("_", "-"))),
                     dest=key,
                     required=key in spec["required"],
                     **options,
@@ -185,11 +225,55 @@ def main():
 
             print(encode(diagnostics(reader.project, **args)))
             return 0
-        if command == "mcp":
+        if command == "codex":
+            from .codex import run
+
+            return run(reader, sys.stdin, **args)
+        elif command == "mcp":
             import asyncio
 
             asyncio.run(serve(reader))
+        elif command == "init":
+            data = reader.call("init", {})
+            print(encode(data) if args.get("init_json") or not sys.stdout.isatty() or 'project_name' not in data else format_init(data))
+            return 0 if data.get("complete") else 1
+        elif command == "ids-export":
+            data = reader.call("ids_export", {})
+            print(encode(data))
+            return 0 if data.get("complete") else 1
+        elif command == "bundle-create":
+            if args["request"].stat().st_size > 1_000_000:
+                raise ValueError("Запрос набора слишком велик")
+            data = reader.call("bundle_create", json.loads(args["request"].read_text(encoding="utf-8")))
+            print(encode(data))
+            return 0 if data.get("complete") else 1
+        elif command == "transaction-recover":
+            data = reader.call("transaction_recover", {})
+            print(encode(data))
+            return 0 if data.get("complete") else 1
+        elif command in ("move-preview", "move-apply"):
+            if args['request'].stat().st_size > 1_000_000:
+                raise ValueError('Запрос переноса слишком велик')
+            request = json.loads(args['request'].read_text(encoding='utf-8'))
+            data = reader.call(command.replace('-', '_'), {'request': request, **({'version': args['version']} if command == 'move-apply' else {})})
+            print(encode(data))
+            return 0
+        elif command == "ids-compare":
+            for name in ("left", "right"):
+                path = args[name]
+                if path.stat().st_size > 8_000_000:
+                    raise ValueError("Ведомость слишком велика")
+                args[name] = json.loads(path.read_text(encoding="utf-8"))
+            data = reader.call("ids_compare", args)
+            print(encode(data))
+            return 0 if data.get("complete") and not data.get("conflicts") else 1
         else:
+            if args.get("operation") == "questions" and "references" in args:
+                args["references"] = [json.loads(value) for value in args["references"]]
+            if args.get("operation") == "questions" and "questions" in args:
+                args["questions"] = [json.loads(value) for value in args["questions"]]
+            if args.get("operation") in ("resource", "resource_edit") and "resource" in args:
+                args["resource"] = json.loads(args["resource"])
             render = args.pop("markdown", False)
             if render and "brief" in args:
                 raise ValueError("Для краткой сверки уберите --markdown")

@@ -14,6 +14,7 @@ import tempfile
 SOURCE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SOURCE))
 from spydell import migration
+from spydell.doctor import SKILLS
 from spydell.graph import analyze
 from spydell.state import identifier, task_paragraph
 
@@ -54,7 +55,8 @@ def inspect(root, name):
     )
     assert Path(report["root"]["path"]).resolve() == root
     assert report["state"] == "ready" and report["progress"]["complete"] > 0
-    graph = analyze(report["tasks"])
+    # Group headings and child bullets can carry dependencies absent from apply.
+    graph = analyze(report["tasks"], directory=root / "openspec/changes" / name)
     assert not graph["issues"] and graph["ready"], graph["issues"]
     return graph, report["tasks"]
 
@@ -174,7 +176,8 @@ def exercise(project, name, original, base, cli, mode, temp):
                 flags.extend(["--retire", slug])
             output = run(temp, *cmd, *flags)
             backup_id = Path(output.strip().splitlines()[-1].split(": ")[-1]).name
-        assert len(list(skills.glob("*/SKILL.md"))) == 14
+        installed = {path.parent.name for path in skills.glob("*/SKILL.md")}
+        assert installed == set(SKILLS), installed.symmetric_difference(SKILLS)
         assert (skills / "spydell/references/methods/triz/guide.md").is_file()
         assert inspect(root, name)[0] == current
         # Progress made with the new installation active must survive rollback too.

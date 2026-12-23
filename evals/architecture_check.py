@@ -19,7 +19,7 @@ import yaml
 
 SYSTEM_TEMP = tempfile.gettempdir()
 SOURCE = Path(__file__).resolve().parents[1]
-MAIN = {"spydell", "spydell-spec", "spydell-implement", "spydell-verify"}
+MAIN = {"spydell", "spydell-plan", "spydell-spec", "spydell-implement", "spydell-verify"}
 SPECIALISTS = {"spydell-" + s for s in (
     "grilling", "roadmap", "spec-review", "qa", "ui-design", "ui-review",
     "pencil", "critic", "retro", "architecture",

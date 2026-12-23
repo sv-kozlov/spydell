@@ -1,0 +1,9 @@
+#!/bin/sh
+# Keep the caller's working directory: Codex supplies the current project there.
+set -eu
+plugin_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if ! command -v uv >/dev/null 2>&1; then
+    printf '%s\n' 'Spydell MCP: установите uv и Python 3.12+, затем перезапустите клиент Codex.' >&2
+    exit 1
+fi
+exec uv run --no-project --python '>=3.12' --refresh-package spydell --with "$plugin_root" -- spydell mcp

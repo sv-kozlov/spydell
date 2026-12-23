@@ -45,8 +45,11 @@ def _archive_names(directory):
             choices = aliases[name]
             if len(choices) == 1:
                 required[name] = identifier(next(iter(choices)))
-    path = directory / "tasks.md"
-    if path.is_file():
+    from .task_files import files as task_files
+    paths = (task_files(directory.parents[2], directory.name)
+             if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec'
+             else [directory / 'tasks.md'] if (directory / 'tasks.md').is_file() else [])
+    for path in paths:
         for _, text in trace._lines(path):
             if text.startswith("Требует архив:"):
                 name = identifier(text.partition(":")[2].strip())
@@ -85,14 +88,15 @@ def archived(changes, name):
     ]
     if len(matches) != 1:
         return False
-    path = matches[0] / "tasks.md"
-    return (
-        path.resolve() == path
-        and path.is_file()
-        and path.stat().st_nlink == 1
-        and any(re.match(r"[-*+] \[[xX]\] ", text) for _, text in trace._lines(path))
-        and not any(re.match(r"[-*+] \[ \] ", text) for _, text in trace._lines(path))
-    )
+    from .task_files import files as task_files
+    try:
+        paths = task_files(changes.parents[1], name, directory=matches[0])
+        lines = [text for path in paths for _, text in trace._lines(path)]
+    except (StateError, OSError):
+        return False
+    from .state import _BOX
+    boxes = [m for text in lines if (m := _BOX.match(text))]
+    return bool(boxes) and all((m[1] or '').lower() == 'x' for m in boxes)
 
 
 def _fields(text):

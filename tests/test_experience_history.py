@@ -165,17 +165,17 @@ class HistoryTests(unittest.TestCase):
         bound = obs.capture(ROOT, change, build=build)
         report = obs.report(bound, ROOT)["data"]
         self.assertEqual(report["scope"], "full")
-        self.assertFalse(report["current"])
-        self.assertFalse(report["evidence_complete"])
+        self.assertTrue(report["current"])
         self.assertEqual(report["ambiguous_matrix_lines"], [])
-        self.assertEqual(len(report["checks"]), 215)
-        self.assertEqual(
-            sum(v["status"] == "missing" for v in report["checks"].values()), 12
-        )
+        self.assertEqual(len(report["checks"]), 225)
+        self.assertFalse(any(v["status"] == "missing" for v in report["checks"].values()))
         self.assertEqual(
             obs.report(bound, self.root)["data"]["scope_reason"], "different_root"
         )
-        self.assertEqual(obs.summary([obs.report(bound, ROOT)])["observed_checks"], 0)
+        stale = obs.report(obs.capture(ROOT, change, build="dev12"), ROOT)
+        self.assertFalse(stale["data"]["current"])
+        self.assertFalse(stale["data"]["evidence_complete"])
+        self.assertEqual(obs.summary([stale])["observed_checks"], 0)
         other = obs.capture(ROOT, "generate-task-context", build="wrong")
         self.assertTrue(obs.report(other, ROOT)["data"]["build_mismatch"])
 

@@ -13,6 +13,10 @@ from .trace import inspect
 def revision(directory: Path) -> str:
     """Bind the plan to file contents, not timestamps, unchecked progress or a Git ref."""
     digest = hashlib.sha256()
+    tracked = {'tasks.md'}
+    if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec':
+        from .task_files import files as task_files
+        tracked = {p.relative_to(directory).as_posix() for p in task_files(directory.parents[2], directory.name)}
     for path in sorted(directory.rglob("*")):
         name = path.relative_to(directory).as_posix()
         if not path.is_file() or name in {
@@ -23,8 +27,17 @@ def revision(directory: Path) -> str:
         }:
             continue
         data = path.read_bytes()
-        if name == "tasks.md":
-            data = re.sub(rb"(?m)^(\s*-\s+)\[\s*[xX]\s*\]", rb"\1[ ]", data)
+        if name in tracked:
+            from .state import _BOX
+            from . import trace
+            visible = {n for n, _ in trace._lines(path, preserve_indent=True)}
+            lines = data.decode('utf-8').splitlines(keepends=True)
+            for index, line in enumerate(lines):
+                if index + 1 in visible and (box := _BOX.match(line)):
+                    token = re.search(r'\[[^\]\r\n]*\]', line[:box.start(2)])
+                    if token:
+                        lines[index] = line[:token.start()] + '[ ]' + line[token.end():]
+            data = ''.join(lines).encode('utf-8')
         digest.update(name.encode() + b"\0" + data + b"\0")
     return digest.hexdigest()
 

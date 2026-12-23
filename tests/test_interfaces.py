@@ -301,7 +301,7 @@ class Interfaces(unittest.TestCase):
                 await client.initialize()
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
                 )
 
                 async def ask(**options):

@@ -2,6 +2,8 @@
 
 import json
 import shlex
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -157,13 +159,34 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(readiness.revision(d), REVISION)
         result = artifacts.report(d, REVISION, rows, rows, build)
         self.assertEqual(result["unresolved_links"], [])
-        self.assertFalse(result["current"])
-        self.assertFalse(result["evidence_complete"])
-        missing = {k for k, v in result["results"].items() if v["status"] == "missing"}
-        self.assertEqual(missing, {k for keys in CHECKS.values() for k in keys})
-        self.assertEqual(
-            trace.evidence(d, REVISION), trace.evidence(d, REVISION, build)
-        )
+        self.assertTrue(result["current"])
+        self.assertFalse(result["ambiguous_matrix_lines"])
+        self.assertEqual(len(result["results"]), 225)
+        self.assertNotIn("missing", {v["status"] for v in result["results"].values()})
+        self.assertFalse(artifacts.report(d, REVISION, rows, rows, "wrong")["current"])
+        self.assertEqual(trace.evidence(d, REVISION), trace.evidence(d, REVISION, build))
+
+        # Reproduce the original four mismatches and twelve missing IDs
+        # without crediting dev12 for the new plan or any later obligations.
+        archive = ROOT / "docs/.spydell/agent-workflow"
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp)
+            (old / "acceptance").mkdir()
+            required = {}
+            for name, saved in [
+                (trace.TECHNICAL, "acceptance-dev12.md"),
+                (trace.QA, "artifacts/qa-report-dev12.md"),
+            ]:
+                shutil.copyfile(archive / saved, old / name)
+                _, _, records = trace._legacy(old / name, name, [])
+                required.update({record[1]: name for record in records})
+            missing = {k for keys in CHECKS.values() for k in keys}
+            self.assertEqual(len(missing), 12)
+            required.update(dict.fromkeys(missing, trace.TECHNICAL))
+            self.assertEqual(len(required), 215)
+            _, records, issues = trace.results(old, REVISION, required, build)
+            self.assertEqual(required.keys() - records.keys(), missing)
+            self.assertEqual(len(issues), 16)
 
     def test_check_result_is_not_the_fact_of_observation(self):
         query = {

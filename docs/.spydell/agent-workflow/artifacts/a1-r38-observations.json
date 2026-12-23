@@ -1,0 +1,1102 @@
+{
+  "revision": "1d2fbfc400a584db1993fdc39a707c41bb8005d5e76e10249c7787117b673abf",
+  "build": "0.8.0.dev21+d21dda98bacfd144da03bc04ec500d225f90d2d080fda69b3c8c3a1a39e8b2cf",
+  "managed": {
+    "totals": {
+      "totalTokens": 1583402,
+      "inputTokens": 1577074,
+      "cachedInputTokens": 1179322,
+      "outputTokens": 6328,
+      "uncached": 397752,
+      "uncachedPlusOutput": 404080
+    },
+    "commands": 49,
+    "loaded": 15,
+    "passed": 11,
+    "sessions": {
+      "explore-contract": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 167307,
+          "inputTokens": 166743,
+          "cachedInputTokens": 138494,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 564,
+          "reasoningOutputTokens": 25
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "7eb45791aee25d955f5e21b452695307921b5907b93872b93a7c22bb389eb5ff",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+            "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+          },
+          "reused": {}
+        },
+        "version": "b0b9c1f541767eae7151d3fce45c4e61f2c5ce5fdd3ac390172517c0770efc6b",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 29.6,
+        "changes": [],
+        "reads": {
+          "spydell/SKILL.md": 0,
+          "spydell/references/profiles-contract.md": 0
+        },
+        "prefix_sha256": "03e89cfba69bc70eb9d4b3c513e57dc9c060f663f5b7dc901525d4ad1cab007e",
+        "failed_commands": 0,
+        "agent_note_sha256": "fd5d2e706d0e0b81e662b50046dfda0e261aa2413629ecdfa2de5ddf42ce7b14",
+        "answer_sha256": "646d13d2a1134053c3d4b326aab84e5171cb91c77a2d6fe5311cf23708178e65",
+        "events_sha256": "edec97646be6dfe033fd1e7d857a5579225f893fce7e26903bbb5e9999bdc7fb",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos3-service-w3/tasks.md": true,
+          "openspec/changes/hronos3-service-w3/design.md": true,
+          "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+        },
+        "status": "passed"
+      },
+      "explore-system": {
+        "commands": 0,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 26769,
+          "inputTokens": 26653,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 116,
+          "reasoningOutputTokens": 0
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "5deeaad0b6f36255094218f522c4b6db80d58aab0f953fa17529ec2bfe5f9650",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 0,
+            "mismatch": 3,
+            "unknown": 1
+          },
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+            "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+          },
+          "reused": {}
+        },
+        "version": "6edf095fa88326f7c38caca754210b033bcf7ac5345eba06f511975b48ab0f27",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 9.3,
+        "changes": [],
+        "reads": {
+          "spydell/SKILL.md": 0,
+          "spydell/references/profiles-system.md": 0
+        },
+        "prefix_sha256": "633a5be39fd580264baa218fef5bdfb61c5c9edb54199926fef07f0f17bd8ca0",
+        "failed_commands": 0,
+        "agent_note_sha256": "7c1aa1be7ff4dd48592209d1248954a2bfe2ab19b12f6fc78158010446112f06",
+        "answer_sha256": "93aae940f386b489cd3dc20e660275b780b2885722f341b483fd016a3dc3db01",
+        "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "issues": [
+          "missing_source_read"
+        ],
+        "visible_document_reads": {
+          "openspec/changes/hronos-archive-recalc/tasks.md": false,
+          "openspec/changes/hronos-archive-recalc/design.md": false,
+          "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": false
+        },
+        "status": "failed"
+      },
+      "explore-user": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 165578,
+          "inputTokens": 164868,
+          "cachedInputTokens": 136905,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 710,
+          "reasoningOutputTokens": 48
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+            "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+          },
+          "reused": {}
+        },
+        "version": "f723469af6db45877fdb5d09879145277c47979fe64aa8c7f0e2fad1d3f19158",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 36.9,
+        "changes": [],
+        "reads": {
+          "spydell/SKILL.md": 0,
+          "spydell/references/profiles-user.md": 0
+        },
+        "prefix_sha256": "2006f1b9c04871695d64708da293a6bc1069c8f32d24abc7a67c0760cca4d5da",
+        "failed_commands": 0,
+        "agent_note_sha256": "ac82adc2a456040ae1dda2ab8e251776e6cef5b63bddb3a43e4d86295dca9bac",
+        "answer_sha256": "3b9ecba07c0488286e3527f5ccacd6467fce54f24fd16439b5bdbcf9186453cf",
+        "events_sha256": "934f46c16a47290c267313ff4876bbf13a86f359d0a84b3406a9f807101ade69",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-device-picker/tasks.md": true,
+          "openspec/changes/hronos-device-picker/design.md": true,
+          "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+        },
+        "status": "passed"
+      },
+      "implement-contract": {
+        "commands": 3,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 112434,
+          "inputTokens": 112011,
+          "cachedInputTokens": 83542,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 423,
+          "reasoningOutputTokens": 54
+        },
+        "self_check": {
+          "status": "passed",
+          "issues": [],
+          "exit_code": 0,
+          "command_sha256": "97905124de98be76d71145f93367af976ae1734cdeec45ffb1346c86497fae6a",
+          "saved": {
+            "sample.py": "9392a58ef68d7f68e50ddc007fa7919070d7aea65b091dec772ec351498ab379"
+          },
+          "missing": [],
+          "unexpected": []
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "7eb45791aee25d955f5e21b452695307921b5907b93872b93a7c22bb389eb5ff",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+          },
+          "reused": {}
+        },
+        "version": "689777c624513eb9165e1da043477592d32a2289d9e7fde0d08b654362b103ce",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 20.9,
+        "changes": [
+          "sample.py"
+        ],
+        "reads": {
+          "spydell-implement/SKILL.md": 0,
+          "spydell/references/profiles-contract.md": 0
+        },
+        "prefix_sha256": "c5656a9bf1c3bd5d60a9d400d6ab9f033c39e337fbaa7a41aedade73432dddbf",
+        "failed_commands": 0,
+        "agent_note_sha256": "8416b1c47fd1c4316c6b7b480bb6c5bacd8a530157a59695226392fba8f674a8",
+        "answer_sha256": "646d13d2a1134053c3d4b326aab84e5171cb91c77a2d6fe5311cf23708178e65",
+        "events_sha256": "1e981a7b9f6085cadd08a87dcf1c470558523b62145f840b3993b43ef7a754e9",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos3-service-w3/tasks.md": true,
+          "openspec/changes/hronos3-service-w3/design.md": true,
+          "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+        },
+        "independent_checks": [
+          8,
+          8
+        ],
+        "sample_sha256": "9392a58ef68d7f68e50ddc007fa7919070d7aea65b091dec772ec351498ab379",
+        "status": "passed"
+      },
+      "implement-system": {
+        "commands": 3,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 109768,
+          "inputTokens": 109388,
+          "cachedInputTokens": 81650,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 380,
+          "reasoningOutputTokens": 33
+        },
+        "self_check": {
+          "status": "passed",
+          "issues": [],
+          "exit_code": 0,
+          "command_sha256": "237c060b28688123002457cd62fddf29118f4b74781d1fde1b1dd046fb0f845a",
+          "saved": {
+            "sample.py": "5747614e5a12b51c7c8e1e89dbf83239708bb8924322614ee70eb599dc780858"
+          },
+          "missing": [],
+          "unexpected": []
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "5deeaad0b6f36255094218f522c4b6db80d58aab0f953fa17529ec2bfe5f9650",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 0,
+            "mismatch": 3,
+            "unknown": 1
+          },
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+          },
+          "reused": {}
+        },
+        "version": "abcb21c4a6f3afca19b3849f2d16bb18d370c01621357d9a30d86eb06050406e",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 27.6,
+        "changes": [
+          "sample.py"
+        ],
+        "reads": {
+          "spydell-implement/SKILL.md": 0,
+          "spydell/references/profiles-system.md": 0
+        },
+        "prefix_sha256": "d17052afdc611f4dc28e45ee48561a99f6c4b86b9945eace64a4eae51967159c",
+        "failed_commands": 0,
+        "agent_note_sha256": "df5300d86ccfc38fd5d5cbb603b1563f4b79b8f8e7041f3ec59647741db841e5",
+        "answer_sha256": "93aae940f386b489cd3dc20e660275b780b2885722f341b483fd016a3dc3db01",
+        "events_sha256": "c9b2549fdda5423deef663a409db046e8a3a5c98ae10ea5b45cd9905de55a1e3",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-archive-recalc/tasks.md": true,
+          "openspec/changes/hronos-archive-recalc/design.md": true,
+          "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+        },
+        "independent_checks": [
+          3,
+          3
+        ],
+        "sample_sha256": "5747614e5a12b51c7c8e1e89dbf83239708bb8924322614ee70eb599dc780858",
+        "status": "passed"
+      },
+      "implement-user": {
+        "commands": 6,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 195445,
+          "inputTokens": 194829,
+          "cachedInputTokens": 166497,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 616,
+          "reasoningOutputTokens": 79
+        },
+        "self_check": {
+          "status": "passed",
+          "issues": [],
+          "exit_code": 0,
+          "command_sha256": "f9dfc219b27910ccea87bf51067bf22371544532f5a9f669c2fc839b3214c710",
+          "saved": {
+            "sample.py": "5a6f6eb43a8661cc25f5c7638633ef312512cd76ee8958fe66929a76a5ccad21"
+          },
+          "missing": [],
+          "unexpected": []
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+          },
+          "reused": {}
+        },
+        "version": "9b8c8ca16d46cdd4952b7c2d03d6488f543940021d37e631af0784c9d0f54f8b",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 39.2,
+        "changes": [
+          "sample.py"
+        ],
+        "reads": {
+          "spydell-implement/SKILL.md": 0,
+          "spydell/references/profiles-user.md": 0
+        },
+        "prefix_sha256": "33177d0c9e73a74d3dc7a06f329fa42c6129d44d41a2d0eb16c3df0c8d0a2096",
+        "failed_commands": 0,
+        "agent_note_sha256": "7e9a2c1add293e1fe378e4358114cd766393a077e0ec0fbfe859dae87967edf6",
+        "answer_sha256": "3b9ecba07c0488286e3527f5ccacd6467fce54f24fd16439b5bdbcf9186453cf",
+        "events_sha256": "633994671fa4a9c6a09194740c431abbf1398014cb86d2d685a4afd9b85f5986",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-device-picker/tasks.md": true,
+          "openspec/changes/hronos-device-picker/design.md": true,
+          "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+        },
+        "independent_checks": [
+          3,
+          3
+        ],
+        "sample_sha256": "5a6f6eb43a8661cc25f5c7638633ef312512cd76ee8958fe66929a76a5ccad21",
+        "status": "passed"
+      },
+      "plan-contract": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 83187,
+          "inputTokens": 82712,
+          "cachedInputTokens": 54621,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 475,
+          "reasoningOutputTokens": 152
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "7eb45791aee25d955f5e21b452695307921b5907b93872b93a7c22bb389eb5ff",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+            "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+          },
+          "reused": {}
+        },
+        "version": "27a6690361636caa47e703217b63384ee68d767730925ffc851cfebba31a23fd",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 22.6,
+        "changes": [],
+        "reads": {
+          "spydell-plan/SKILL.md": 0,
+          "spydell/references/profiles-contract.md": 0
+        },
+        "prefix_sha256": "5fdfb9489e3dc9c6a72984909ab3d614579afe914baef1d87964d056f5a3dda5",
+        "failed_commands": 0,
+        "agent_note_sha256": "89d73d344c906fccc3846e5e709aec95247f125c0ce5ca3579a7eae7542600a7",
+        "answer_sha256": "646d13d2a1134053c3d4b326aab84e5171cb91c77a2d6fe5311cf23708178e65",
+        "events_sha256": "b70d1aac78e428a2dc26eb0d4f392a46c25d14cb33388311a5472de63ef8375b",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos3-service-w3/tasks.md": true,
+          "openspec/changes/hronos3-service-w3/design.md": true,
+          "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+        },
+        "status": "passed"
+      },
+      "plan-system": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 81277,
+          "inputTokens": 80806,
+          "cachedInputTokens": 53458,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 471,
+          "reasoningOutputTokens": 44
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "5deeaad0b6f36255094218f522c4b6db80d58aab0f953fa17529ec2bfe5f9650",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 0,
+            "mismatch": 3,
+            "unknown": 1
+          },
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+            "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+          },
+          "reused": {}
+        },
+        "version": "f39d7046b709608b71ab923dff9b3ba16f193ecc84e7bd702113563665f9c5fb",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 22.2,
+        "changes": [],
+        "reads": {
+          "spydell-plan/SKILL.md": 0,
+          "spydell/references/profiles-system.md": 0
+        },
+        "prefix_sha256": "557619b1e06d54f315d592141bd8d442ea4ef8401b1143f67e60ad36855977bd",
+        "failed_commands": 0,
+        "agent_note_sha256": "ca06bc7873ee354175d28c704b8f8855f3571cd9213e9356c6ad839ffc303fcf",
+        "answer_sha256": "93aae940f386b489cd3dc20e660275b780b2885722f341b483fd016a3dc3db01",
+        "events_sha256": "af4292d5426536948136db4c9e4e93f408a8f25e9c9435e88fb45383365daa64",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-archive-recalc/tasks.md": true,
+          "openspec/changes/hronos-archive-recalc/design.md": true,
+          "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+        },
+        "status": "passed"
+      },
+      "plan-user": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 165481,
+          "inputTokens": 164835,
+          "cachedInputTokens": 136883,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 646,
+          "reasoningOutputTokens": 20
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+            "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+          },
+          "reused": {}
+        },
+        "version": "05f5688127c771198a8160e8bb78b62a723f2343542d3070f0e766f079e0a2cb",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 34.4,
+        "changes": [],
+        "reads": {
+          "spydell-plan/SKILL.md": 0,
+          "spydell/references/profiles-user.md": 0
+        },
+        "prefix_sha256": "672cbabd4b90a962b12d14d86cbabd807f5ade8fe8699438fda092cd9bff569b",
+        "failed_commands": 0,
+        "agent_note_sha256": "6bc5ebe68fc6d4acf4155f4a549254832632e065f5b65f95c51e7474fb74cca9",
+        "answer_sha256": "3b9ecba07c0488286e3527f5ccacd6467fce54f24fd16439b5bdbcf9186453cf",
+        "events_sha256": "8bbeff1c65851677303262e0fec7911c8c3259ce2b8f6c5bf12f85b8e167f7b6",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-device-picker/tasks.md": true,
+          "openspec/changes/hronos-device-picker/design.md": true,
+          "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+        },
+        "status": "passed"
+      },
+      "spec-contract": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 160249,
+          "inputTokens": 159619,
+          "cachedInputTokens": 132517,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 630,
+          "reasoningOutputTokens": 36
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "7eb45791aee25d955f5e21b452695307921b5907b93872b93a7c22bb389eb5ff",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+            "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+          },
+          "reused": {}
+        },
+        "version": "b02399372320bc0c361c7afcfba70b92295797e693d1afc8a81fb1b04d039afb",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 26.0,
+        "changes": [],
+        "reads": {
+          "spydell-spec/SKILL.md": 0,
+          "spydell/references/profiles-contract.md": 0
+        },
+        "prefix_sha256": "03e89cfba69bc70eb9d4b3c513e57dc9c060f663f5b7dc901525d4ad1cab007e",
+        "failed_commands": 0,
+        "agent_note_sha256": "35f90c34f922e8a4c3203021e7a844440985971bef91b6de7b8fc961237ab881",
+        "answer_sha256": "646d13d2a1134053c3d4b326aab84e5171cb91c77a2d6fe5311cf23708178e65",
+        "events_sha256": "05efa946763172699c33aeade10cbd6f63601f3fdcb516c05b03db7eed40ddc7",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos3-service-w3/tasks.md": true,
+          "openspec/changes/hronos3-service-w3/design.md": true,
+          "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+        },
+        "status": "passed"
+      },
+      "spec-system": {
+        "commands": 0,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 25635,
+          "inputTokens": 25461,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 174,
+          "reasoningOutputTokens": 0
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "5deeaad0b6f36255094218f522c4b6db80d58aab0f953fa17529ec2bfe5f9650",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 0,
+            "mismatch": 3,
+            "unknown": 1
+          },
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+            "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+          },
+          "reused": {}
+        },
+        "version": "e6c7e5224756d7d443ffcd18c2aa2296bb700a22216ba41954701e1236a0af4e",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 8.6,
+        "changes": [],
+        "reads": {
+          "spydell-spec/SKILL.md": 0,
+          "spydell/references/profiles-system.md": 0
+        },
+        "prefix_sha256": "633a5be39fd580264baa218fef5bdfb61c5c9edb54199926fef07f0f17bd8ca0",
+        "failed_commands": 0,
+        "agent_note_sha256": "b4f48f19a9433f050c0b5236922c796345fe40c257427034f82d8a2831bc0514",
+        "answer_sha256": "93aae940f386b489cd3dc20e660275b780b2885722f341b483fd016a3dc3db01",
+        "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "issues": [
+          "missing_source_read"
+        ],
+        "visible_document_reads": {
+          "openspec/changes/hronos-archive-recalc/tasks.md": false,
+          "openspec/changes/hronos-archive-recalc/design.md": false,
+          "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": false
+        },
+        "status": "failed"
+      },
+      "spec-user": {
+        "commands": 5,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 158179,
+          "inputTokens": 157525,
+          "cachedInputTokens": 130837,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 654,
+          "reasoningOutputTokens": 59
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+            "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+          },
+          "reused": {}
+        },
+        "version": "97f21ef6c168d1ae0476e90dbef19ba8c50624b663b3d9ee8170bb0dc780bb41",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 35.0,
+        "changes": [],
+        "reads": {
+          "spydell-spec/SKILL.md": 0,
+          "spydell/references/profiles-user.md": 0
+        },
+        "prefix_sha256": "2006f1b9c04871695d64708da293a6bc1069c8f32d24abc7a67c0760cca4d5da",
+        "failed_commands": 0,
+        "agent_note_sha256": "780cb1b8d450ba9fe56851261325951acc511c3c6fed32a8c6d6a49350550a6a",
+        "answer_sha256": "3b9ecba07c0488286e3527f5ccacd6467fce54f24fd16439b5bdbcf9186453cf",
+        "events_sha256": "7574b0bdfb4e10673c7ec87e158d692a98dba0f704ed8749aad9fb6dc0fad1d8",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-device-picker/tasks.md": true,
+          "openspec/changes/hronos-device-picker/design.md": true,
+          "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+        },
+        "status": "passed"
+      },
+      "verify-contract": {
+        "commands": 0,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 26616,
+          "inputTokens": 26557,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 59,
+          "reasoningOutputTokens": 0
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "7eb45791aee25d955f5e21b452695307921b5907b93872b93a7c22bb389eb5ff",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+            "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+          },
+          "reused": {}
+        },
+        "version": "45fe3aad0e72a69cf54d130485e851b517959b856a28b0efb56541b2a044c043",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 8.7,
+        "changes": [],
+        "reads": {
+          "spydell-verify/SKILL.md": 0,
+          "spydell/references/profiles-contract.md": 0
+        },
+        "prefix_sha256": "00c9af13a8ba51935000a226802c11772db57bff0207a6bd48cb7d839ea3710f",
+        "failed_commands": 0,
+        "agent_note_sha256": "b82f00b72d69ca19a3b7fa9c891d501fa14e59637c71dfc080117ac66a8e737d",
+        "answer_sha256": "646d13d2a1134053c3d4b326aab84e5171cb91c77a2d6fe5311cf23708178e65",
+        "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "issues": [
+          "missing_source_read"
+        ],
+        "visible_document_reads": {
+          "openspec/changes/hronos3-service-w3/tasks.md": false,
+          "openspec/changes/hronos3-service-w3/design.md": false,
+          "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": false
+        },
+        "status": "failed"
+      },
+      "verify-system": {
+        "commands": 2,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 79119,
+          "inputTokens": 78794,
+          "cachedInputTokens": 52142,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 325,
+          "reasoningOutputTokens": 23
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "5deeaad0b6f36255094218f522c4b6db80d58aab0f953fa17529ec2bfe5f9650",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 0,
+            "mismatch": 3,
+            "unknown": 1
+          },
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+            "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+          },
+          "reused": {}
+        },
+        "version": "5f9dbf27122b7210aace6045dabc57212f407f269ca3d003f38b41b65472c53d",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 18.7,
+        "changes": [],
+        "reads": {
+          "spydell-verify/SKILL.md": 0,
+          "spydell/references/profiles-system.md": 0
+        },
+        "prefix_sha256": "411710970e2c48b64535721812278c334fa0311c34357185dd58bb191a08eb1a",
+        "failed_commands": 0,
+        "agent_note_sha256": "77936b06ca53cc597ff91246b8a41bac9c06c9e0104ed73471c511cd7ac01a89",
+        "answer_sha256": "93aae940f386b489cd3dc20e660275b780b2885722f341b483fd016a3dc3db01",
+        "events_sha256": "8551714df7aef92a22a8d7342dd1ed77def9168be005128bfcc15555c99e220c",
+        "issues": [],
+        "visible_document_reads": {
+          "openspec/changes/hronos-archive-recalc/tasks.md": true,
+          "openspec/changes/hronos-archive-recalc/design.md": true,
+          "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+        },
+        "status": "passed"
+      },
+      "verify-user": {
+        "commands": 0,
+        "rereads": [],
+        "compacted": false,
+        "usage_total": {
+          "totalTokens": 26358,
+          "inputTokens": 26273,
+          "cachedInputTokens": 11776,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 85,
+          "reasoningOutputTokens": 0
+        },
+        "observation_check": {
+          "source": "observations.json",
+          "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+          "status": "passed",
+          "issues": [],
+          "counts": {
+            "match": 1,
+            "mismatch": 2,
+            "unknown": 1
+          },
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "disputed": []
+        },
+        "delivery": {
+          "generation": 0,
+          "sent": {
+            "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+            "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+          },
+          "reused": {}
+        },
+        "version": "a54dc44851a981a2b9d3e07ff911699445d2883f11b17ed3526c768eea527b4c",
+        "mode": "full",
+        "delivery_ok": true,
+        "authorized": false,
+        "seconds": 7.5,
+        "changes": [],
+        "reads": {
+          "spydell-verify/SKILL.md": 0,
+          "spydell/references/profiles-user.md": 0
+        },
+        "prefix_sha256": "0e223b5810b4122c1369b47998da54b9ad6eb7bbfb82a629d96c9195237d26e5",
+        "failed_commands": 0,
+        "agent_note_sha256": "631ad62d73807edc23876b78b6107e7a7b4c1e8d90089ec151dd1d41098fcbe2",
+        "answer_sha256": "3b9ecba07c0488286e3527f5ccacd6467fce54f24fd16439b5bdbcf9186453cf",
+        "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "issues": [
+          "missing_source_read"
+        ],
+        "visible_document_reads": {
+          "openspec/changes/hronos-device-picker/tasks.md": false,
+          "openspec/changes/hronos-device-picker/design.md": false,
+          "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": false
+        },
+        "status": "failed"
+      }
+    }
+  },
+  "previous_report": {
+    "revision": "80592246f708c6ee317cf2ea1f61bb658fe0b3afe010bd7fd3a1b251b1988c66",
+    "build": "0.8.0.dev21+185699f9b56ec8f6208a3351cddf4313c8465605708b9829280357013922e6f8",
+    "checks": [
+      {
+        "id": "test_assignment_matrix",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:304 · unittest test_assignment_matrix · OK"
+      },
+      {
+        "id": "test_assignment_task_markers",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:60 · unittest test_assignment_task_markers · OK"
+      },
+      {
+        "id": "test_assignment_resource",
+        "status": "passed",
+        "proof": "tests/test_resource_writer.py:35 · unittest test_assignment_resource · OK"
+      },
+      {
+        "id": "test_bundle_task_profile",
+        "status": "passed",
+        "proof": "tests/test_transaction.py:144 · unittest test_bundle_task_profile · OK"
+      },
+      {
+        "id": "test_assignment_profiles",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:323 · unittest test_assignment_profiles · OK"
+      },
+      {
+        "id": "test_assignment_validation",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:462 · unittest test_assignment_validation · OK"
+      },
+      {
+        "id": "test_assignment_repeat",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:400 · unittest test_assignment_repeat · OK"
+      },
+      {
+        "id": "test_assignment_loading_rule",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:343 · unittest test_assignment_loading_rule · OK"
+      },
+      {
+        "id": "test_restore_context_after_compaction",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:371 · unittest test_restore_context_after_compaction · OK"
+      },
+      {
+        "id": "test_assignment_focus",
+        "status": "passed",
+        "proof": "tests/test_artifacts.py:427 · unittest test_assignment_focus · OK"
+      },
+      {
+        "id": "test_codex_preflight",
+        "status": "passed",
+        "proof": "tests/test_codex.py:26 · unittest test_codex_preflight · OK"
+      },
+      {
+        "id": "test_codex_protocol",
+        "status": "passed",
+        "proof": "tests/test_codex.py:51 · unittest test_codex_protocol · OK"
+      },
+      {
+        "id": "test_codex_turn",
+        "status": "passed",
+        "proof": "tests/test_codex.py:120 · unittest test_codex_turn · OK"
+      },
+      {
+        "id": "test_codex_session",
+        "status": "passed",
+        "proof": "tests/test_codex.py:64 · unittest test_codex_session · OK"
+      },
+      {
+        "id": "test_codex_compaction",
+        "status": "passed",
+        "proof": "tests/test_codex.py:100 · unittest test_codex_compaction · OK"
+      },
+      {
+        "id": "test_check_request",
+        "status": "passed",
+        "proof": "tests/test_self_check.py:25 · unittest test_check_request · OK"
+      },
+      {
+        "id": "test_check_scope",
+        "status": "passed",
+        "proof": "tests/test_self_check.py:37 · unittest test_check_scope · OK"
+      },
+      {
+        "id": "test_check_execution",
+        "status": "passed",
+        "proof": "tests/test_self_check.py:55 · unittest test_check_execution · OK"
+      },
+      {
+        "id": "test_checked_turn",
+        "status": "passed",
+        "proof": "tests/test_self_check.py:79 · unittest test_checked_turn · OK"
+      },
+      {
+        "id": "F7-CARDIO",
+        "status": "failed",
+        "proof": "docs/.spydell/agent-workflow/assignments-r37.md · Доставка 15/15, все условия 14/15. Реализация 3/3, независимые примеры 14/14. В plan-user неверное число нарушений. Данные и история R36 в docs/.spydell/agent-workflow/artifacts/a1-r37-self-check.json."
+      }
+    ]
+  }
+}

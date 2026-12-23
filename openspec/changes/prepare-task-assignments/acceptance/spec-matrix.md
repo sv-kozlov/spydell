@@ -1,0 +1,14 @@
+| Требование | Сценарий | Где реализовано | Тест | Задачи |
+|---|---|---|---|---|
+| F7.1 Подготовка поручения по действию и профилям | Пять действий для трёх профилей | spydell/assignments.py | test_assignment_matrix | 1.1 |
+| F7.1 Подготовка поручения по действию и профилям | Маршрут из плана | spydell/resource_writer.py | test_assignment_task_markers; test_assignment_resource; test_bundle_task_profile | 1.1 |
+| F7.1 Подготовка поручения по действию и профилям | Совместная работа и неоднозначность | spydell/assignments.py | test_assignment_profiles; test_assignment_validation | 1.1 |
+| F7.2 Доставка и проверка поручения | Повтор и смена получателя | spydell/artifacts.py | test_assignment_repeat | 1.2 |
+| F7.2 Доставка и проверка поручения | Поведение агента на CARDIO | spydell/core.py | F7-CARDIO | 1.3, 1.4, 1.5 |
+| F7.2 Доставка и проверка поручения | Однократная загрузка инструкций | spydell/assignments.py, spydell/artifacts.py | test_assignment_loading_rule | 1.4 |
+| F7.2 Доставка и проверка поручения | Восстановление цели после сжатия | spydell/artifacts.py | test_restore_context_after_compaction; test_assignment_focus | 1.4 |
+| F7.2 Доставка и проверка поручения | Подтверждение доставки в Codex | spydell/codex.py | test_codex_preflight; test_codex_protocol; test_codex_turn | 1.5 |
+| F7.2 Доставка и проверка поручения | Повтор и сжатие в управляемой сессии | spydell/codex.py | test_codex_session; test_codex_compaction | 1.5 |
+| F7.2 Доставка и проверка поручения | Самопроверка сохранённой правки | spydell/codex.py, spydell/self_check.py | test_check_request; test_check_scope; test_check_execution; test_checked_turn | 1.6 |
+| F7.2 Доставка и проверка поручения | Сверка выводов с наблюдениями | spydell/observations.py, spydell/codex.py | test_observation_source; test_observation_verdicts; test_observation_drift; test_observation_turn | 1.7 |
+| F7.2 Доставка и проверка поручения | Обязательные источники вывода | spydell/observations.py, spydell/codex.py | test_observation_materials; test_observation_reuse | 1.7 |

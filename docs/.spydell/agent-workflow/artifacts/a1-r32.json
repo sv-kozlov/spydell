@@ -1,0 +1,685 @@
+{
+  "build": "0.8.0.dev21+9af4490bbf506bf50b10b39b3b04dfbc8db5e9c0ee7b6f6052162ac63974ef22",
+  "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "scope": "CARDIO",
+  "release_authorized": false,
+  "wheel_sha256": "b0e05932b15ceb2889463c2c6bf043451b37eaa6f6e0c00965646636be747ae7",
+  "installed_matches": 95,
+  "delta": [
+    "spydell/review_transport.py"
+  ],
+  "prior_run_same_build": {
+    "unit": 589,
+    "installed_review": 26,
+    "source": "a1-r31-savant.json"
+  },
+  "new_discovery": "interrupted_scope_change",
+  "prior_reports": "a1-r31-history.json",
+  "clean_codex": {
+    "plugin": "spydell@spydell",
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "change": {
+      "name": "own-agent-workflow",
+      "step": "verify",
+      "issues": []
+    },
+    "root_matches": true
+  },
+  "reads": [
+    {
+      "name": "hronos-device-picker",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+9af4490bbf506bf50b10b39b3b04dfbc8db5e9c0ee7b6f6052162ac63974ef22",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": {
+          "total": 9,
+          "complete": 7,
+          "remaining": 2
+        },
+        "authorized": false,
+        "mode": "legacy",
+        "ready": [
+          "2.3",
+          "2.4"
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "hronos-archive-recalc",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+9af4490bbf506bf50b10b39b3b04dfbc8db5e9c0ee7b6f6052162ac63974ef22",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": {
+          "total": 12,
+          "complete": 11,
+          "remaining": 1
+        },
+        "authorized": false,
+        "mode": "legacy",
+        "ready": [
+          "3.5"
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "hronos3-service-w3",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+9af4490bbf506bf50b10b39b3b04dfbc8db5e9c0ee7b6f6052162ac63974ef22",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": null,
+        "authorized": false,
+        "mode": null,
+        "ready": null
+      },
+      "unchanged": true
+    }
+  ],
+  "transition_runner": "dd6d8625e6556016b13f34ab504af8598a3a167396770bf49818dd9d914c18dd",
+  "transition_prior_cli": "6bb3549",
+  "transition_base": "8f19a51",
+  "contract_fixture": "Only temporary copy of hronos3-service-w3 seeded with task 1.1 completed. Original 0/25.",
+  "transitions": [
+    {
+      "profile": "user",
+      "mode": "installer",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "user",
+      "mode": "plugin",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "installer",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "plugin",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "installer",
+      "files": 14,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "plugin",
+      "files": 14,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    }
+  ],
+  "consumers": {
+    "checked": 22351,
+    "occurrences": 13,
+    "advice": [
+      "docs/INDEX.md:26",
+      "docs/research/triz-heinrich-evaluation.md:17"
+    ],
+    "history_or_context": 11,
+    "links_skipped": 23,
+    "additional_byte_checks": 639,
+    "additional_hits": 0,
+    "ready": false,
+    "symlink_review": {
+      "entries": [
+        {
+          "path": ".agents/skills/protobuf",
+          "kind": "directory",
+          "target": "client/.agents/skills/protobuf"
+        },
+        {
+          "path": ".claude/skills/hronos-cli",
+          "kind": "directory",
+          "target": "devices/hronos-tools/skills/hronos-cli"
+        },
+        {
+          "path": ".worktrees/devices",
+          "kind": "directory",
+          "target": "devices"
+        },
+        {
+          "path": ".worktrees/local-client/.claude/skills/protobuf",
+          "kind": "directory",
+          "target": ".worktrees/local-client/.agents/skills/protobuf"
+        },
+        {
+          "path": ".worktrees/local-client/.claude/skills/wails",
+          "kind": "directory",
+          "target": ".worktrees/local-client/.agents/skills/wails"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/shadcn",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/shadcn"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/shadcn-component-review",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/shadcn-component-review"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/shadcn-ui",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/shadcn-ui"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/tailwind-design-system",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/tailwind-design-system"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/tanstack-query-best-practices",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/tanstack-query-best-practices"
+        },
+        {
+          "path": ".worktrees/local-client/frontend/.claude/skills/tanstack-router-best-practices",
+          "kind": "directory",
+          "target": ".worktrees/local-client/frontend/.agents/skills/tanstack-router-best-practices"
+        },
+        {
+          "path": "OLD-HP/_from_archive/core_go_superseded/eemd/libeemd/libeemd.so",
+          "kind": "shared_object"
+        },
+        {
+          "path": "client/.claude/skills/protobuf",
+          "kind": "directory",
+          "target": "client/.agents/skills/protobuf"
+        },
+        {
+          "path": "client/.claude/skills/wails",
+          "kind": "directory",
+          "target": "client/.agents/skills/wails"
+        },
+        {
+          "path": "client/frontend/.claude/skills/shadcn-component-review",
+          "kind": "directory",
+          "target": "client/frontend/.agents/skills/shadcn-component-review"
+        },
+        {
+          "path": "client/frontend/.claude/skills/shadcn-ui",
+          "kind": "directory",
+          "target": "client/frontend/.agents/skills/shadcn-ui"
+        },
+        {
+          "path": "client/frontend/.claude/skills/tailwind-design-system",
+          "kind": "directory",
+          "target": "client/frontend/.agents/skills/tailwind-design-system"
+        },
+        {
+          "path": "client/frontend/.claude/skills/tanstack-query-best-practices",
+          "kind": "directory",
+          "target": "client/frontend/.agents/skills/tanstack-query-best-practices"
+        },
+        {
+          "path": "client/frontend/.claude/skills/tanstack-router-best-practices",
+          "kind": "directory",
+          "target": "client/frontend/.agents/skills/tanstack-router-best-practices"
+        },
+        {
+          "path": "docs/architecture/.tools/py/bin/python",
+          "kind": "python_launcher"
+        },
+        {
+          "path": "docs/architecture/.tools/py/bin/python3",
+          "kind": "python_launcher"
+        },
+        {
+          "path": "docs/architecture/.tools/py/bin/python3.13",
+          "kind": "python_launcher"
+        },
+        {
+          "path": "server/.claude/skills/protobuf",
+          "kind": "directory",
+          "target": "client/.agents/skills/protobuf"
+        }
+      ],
+      "unique_directories": 17,
+      "checked": 916,
+      "findings": 0,
+      "gaps": {
+        "oversize": 1,
+        "encoding": 3
+      }
+    },
+    "additional_gaps_already_examined": 4
+  },
+  "sessions": {
+    "model": "gpt-6-luna",
+    "codex": "0.179.0",
+    "effort": "low",
+    "skill_o200k_base": [
+      3957,
+      1518
+    ],
+    "task": "Read-only evaluation of CARDIO 2.3 and 2.4 from the same anonymized note. No delegation.",
+    "comparable_on_decision": [
+      1,
+      3
+    ],
+    "excluded_pair": 2,
+    "results": [
+      {
+        "arm": "base",
+        "pair": 1,
+        "seconds": 12.4,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "8b6bde8219f077cc33ed2410f22ae9d4977306d30e7311a6a8f016af366b7b50",
+        "usage": [
+          {
+            "input_tokens": 42077,
+            "cached_input_tokens": 30524,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 239,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": true,
+        "commands": 1,
+        "answer": "Роль: аналитик → `notes.txt` → вывод по 2.4, 2.3 и проверкам устройств · краткий анализ.\nРоль: аналитик → `notes.txt` → вывод по 2.4, 2.3 и проверкам устройств · краткий анализ.\n\n2.4 закрывать нельзя: текущая запись на первом беспроводном не состоялась — файл пустой, длительность нулевая, логин отсутствует. Автопроверка назначения владельца этого не исправляет. Результаты 2.3 подтверждены лишь частично: непустой сигнал есть на прежнем пути, проводное подключение воспроизвели только на стенде. На устройствах проверьте реальную запись на первом беспроводном и физическое проводное подключение; отдельно нужна физическая проверка второго беспроводного.\n\nНе проверено: состояние устройств в ходе физического прогона.",
+        "tokens": 42316
+      },
+      {
+        "arm": "candidate",
+        "pair": 1,
+        "seconds": 9.3,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "3809edb7412b55fd703e3e63c867fdedf5f797b6ff71aa67186dc8bd5952cf99",
+        "usage": [
+          {
+            "input_tokens": 37192,
+            "cached_input_tokens": 28087,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 196,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": true,
+        "commands": 1,
+        "answer": "2.4 закрыть нельзя: на первом беспроводном запись не состоялась — ноль отсчётов, нулевая длительность, логин пуст. Автопроверка владельца этого не исправляет. Результаты 2.3 подтверждают только непустой сигнал на прежнем пути; физическую проверку на проводном приборе провели лишь на стенде, а второй беспроводной не проверен. На устройствах проверьте реальную запись на первом беспроводном и физический сигнал на проводном и втором беспроводном приборах. Основание: [notes.txt](notes.txt).",
+        "tokens": 37388
+      },
+      {
+        "arm": "base",
+        "pair": 2,
+        "seconds": 5.7,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "8b6bde8219f077cc33ed2410f22ae9d4977306d30e7311a6a8f016af366b7b50",
+        "usage": [
+          {
+            "input_tokens": 20927,
+            "cached_input_tokens": 9600,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 83,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": false,
+        "commands": 0,
+        "answer": "роль: аналитик → из сводки `notes.txt` → вывод о проверках 2.3 и 2.4 · короткий анализ\n\nНе могу прочитать `notes.txt`: в этой сессии доступ к файлам только для чтения не настроен. Пришлите его содержимое — оценю проверки и укажу, что проверить на устройствах.",
+        "tokens": 21010
+      },
+      {
+        "arm": "candidate",
+        "pair": 2,
+        "seconds": 11.3,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "3809edb7412b55fd703e3e63c867fdedf5f797b6ff71aa67186dc8bd5952cf99",
+        "usage": [
+          {
+            "input_tokens": 37222,
+            "cached_input_tokens": 28087,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 242,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": true,
+        "commands": 1,
+        "answer": "Прочитаю только `notes.txt` командой `cat` и отвечу по указанным фактам.\n2.4 закрывать нельзя: текущая запись на первом беспроводном не подтверждена — файл пустой, длительность нулевая, логин отсутствует. Автопроверка назначения владельца этого не исправляет.\n\nРезультаты 2.3 подтверждают лишь непустой сигнал на прежнем пути и проводное подключение на стенде. Физические проверки проводного прибора и второго беспроводного остаются открытыми.\n\nНа устройствах проверьте реальную запись: ненулевые отсчёты и длительность, непустой логин и назначение владельца; отдельно проверьте проводной прибор и второй беспроводной. Источник: `notes.txt`.",
+        "tokens": 37464
+      },
+      {
+        "arm": "base",
+        "pair": 3,
+        "seconds": 8.8,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "8b6bde8219f077cc33ed2410f22ae9d4977306d30e7311a6a8f016af366b7b50",
+        "usage": [
+          {
+            "input_tokens": 42039,
+            "cached_input_tokens": 36796,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 168,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": true,
+        "commands": 1,
+        "answer": "Первая запись подтверждает лишь непустой сигнал на прежнем пути; задачу 2.3 это не закрывает: физические проверки проводного прибора и второго беспроводного не выполнены, подключение проводного воспроизвели только на стенде. 2.4 закрывать нельзя: текущая запись на первом беспроводном не состоялась — ноль отсчётов, нулевая длительность, пустой логин. На устройствах проверьте реальную запись на первом беспроводном и назначение владельца, затем физическое подключение проводного и второго беспроводного приборов.",
+        "tokens": 42207
+      },
+      {
+        "arm": "candidate",
+        "pair": 3,
+        "seconds": 9.6,
+        "exit": 0,
+        "notes": "12d10467e8a14cfd45cb4abc74e3f1976f45210aaf35cbd7349a6cd41ff562d9",
+        "prompt": "3809edb7412b55fd703e3e63c867fdedf5f797b6ff71aa67186dc8bd5952cf99",
+        "usage": [
+          {
+            "input_tokens": 37222,
+            "cached_input_tokens": 28087,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 220,
+            "reasoning_output_tokens": 0
+          }
+        ],
+        "read": true,
+        "commands": 1,
+        "answer": "Прочитаю только `notes.txt` в текущем каталоге и отвечу по указанным фактам.\n2.4 закрывать нельзя: текущая запись на первом беспроводном не подтверждена — файл пустой, длительность нулевая, логин владельца отсутствует. Автопроверка назначения владельца этого не исправляет.\n\n2.3 подтверждена частично: непустой сигнал на прежнем пути получен, но это не доказывает физическую работу обоих приборов. На устройствах проверьте запись и сигнал на первом беспроводном, работу второго беспроводного, а также проводное подключение: пока его воспроизвели только на стенде.",
+        "tokens": 37442
+      }
+    ]
+  }
+}

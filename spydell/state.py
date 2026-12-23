@@ -34,6 +34,11 @@ class Snapshot:
     status: dict
     apply: dict
     valid: bool
+    files: dict | None = None
+
+    def check_current(self):
+        if self.files is not None and stamp(self.directory) != self.files:
+            raise StateError("Пакет изменился во время проверки")
 
 
 @dataclass(frozen=True)
@@ -176,7 +181,7 @@ class Project:
             and items[0].get("type") == "change"
             and items[0].get("valid") is True
         )
-        return Snapshot(directory, schema, status, apply, valid)
+        return Snapshot(directory, schema, status, apply, valid, before)
 
 
 def _fail(error):
@@ -185,7 +190,7 @@ def _fail(error):
 
 def stamp(directory):
     return {
-        f: (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+        f: (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
         for f in directory.rglob("*")
         if f.is_file()
         for stat in [f.stat()]

@@ -41,6 +41,8 @@ def guide(action, question):
     query = question.strip().casefold()
     if re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
         names.append("link-types")
+    elif re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
+        names.append("wave-review")
     elif query == "методики":
         names.append("methods/index")
     elif query.startswith("методика "):
@@ -68,6 +70,9 @@ def guide(action, question):
             continue
         body = file.read_text(encoding="utf-8")
         for section in re.finditer(r"(?ms)^#{1,2} .*?(?=^#{1,2} |\Z)", body):
+            if (name == "wave-review" and query == "пункты приёмки в плане"
+                    and not section[0].startswith("## Пункты приёмки в плане\n")):
+                continue
             hits.append(
                 {
                     "path": path,
@@ -188,6 +193,16 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
         ],
     )
     if action == "implement":
+        lifecycle_error = state.apply.get("lifecycleError")
+        if lifecycle_error:
+            result["lifecycle_error"] = lifecycle_error
+            result["issues"].append("OpenSpec: некорректная конфигурация lifecycle; исправьте и повторите допуск")
+            result["candidates"] = []
+            result.pop("trial", None)
+        elif lifecycle := state.apply.get("lifecycle"):
+            # Actions remain agent guidance; reading them executes nothing and grants no permissions.
+            result["lifecycle"] = lifecycle
+            result["manual"].append("действия lifecycle выполнять по правилам проекта и текущим полномочиям")
         # OpenSpec may report ready even when the dependency graph is invalid.
         if result["issues"] or (
             (task or proposed) and (task or proposed) not in result["candidates"]

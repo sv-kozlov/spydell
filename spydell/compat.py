@@ -50,6 +50,20 @@ def schema_version(file, name, revision):
         artifacts, required = SCHEMAS[name]
         ids = [row["id"] for row in data["artifacts"]]
         apply = data["apply"]
+        tracks = apply.get("tracks") if isinstance(apply, dict) else None
+        if tracks not in ("tasks.md", "**/tasks.md"):
+            raise ValueError(
+                "по apply.tracks нельзя определить полный список задач. "
+                'Для одного файла укажите tasks.md, для нескольких — "**/tasks.md" '
+                "в apply.tracks и в generates артефакта tasks"
+            )
+        if tracks == "**/tasks.md" and any(
+            row.get("generates") != tracks for row in data["artifacts"] if row["id"] == "tasks"
+        ):
+            raise ValueError(
+                'для поиска всех списков задач укажите "**/tasks.md" '
+                "и в generates артефакта tasks, и в apply.tracks"
+            )
         valid = (
             data["name"] == name
             and type(data["version"]) is int
@@ -57,7 +71,6 @@ def schema_version(file, name, revision):
             and artifacts.issubset(ids)
             and len(ids) == len(set(ids))
             and set(apply["requires"]) == required
-            and apply["tracks"] == "tasks.md"
         )
     except (OSError, KeyError, TypeError, UnicodeError, yaml.YAMLError):
         valid = False
@@ -133,6 +146,7 @@ def skill_issue(action):
     if not skills:
         return None
     name = {
+        "plan": "spydell-plan",
         "spec": "spydell-spec",
         "tasks": "spydell-spec",
         "update": "spydell-spec",

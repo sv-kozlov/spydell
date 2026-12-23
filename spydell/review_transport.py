@@ -5,6 +5,28 @@ import json
 import os
 import re
 from urllib.parse import urlsplit
+from uuid import uuid4
+
+
+_GO_ENDPOINT = "https://opencode.ai/inference/go/openai/v1/responses"
+_GO_MODEL = "subq-savant-1.4-free"
+
+
+def _savant_text(result):
+    if result["status"] != "completed" or result.get("error"):
+        return None
+    messages = [item for item in result["output"] if item["type"] != "reasoning"]
+    if len(messages) != 1:
+        return None
+    message = messages[0]
+    if (
+        message["type"] != "message"
+        or message["role"] != "assistant"
+        or message.get("status", "completed") != "completed"
+        or not all(part["type"] == "output_text" for part in message["content"])
+    ):
+        return None
+    return "".join(part["text"] for part in message["content"])
 
 
 def _cost(prompt, completion, route):
@@ -25,11 +47,12 @@ def send(route, payload):
     try:
         url = urlsplit(route["endpoint"])
         host = url.hostname
+        savant = route["endpoint"] == _GO_ENDPOINT
         if not (
             url.scheme == "https"
             and host == url.netloc == route["provider"] == route["recipient"]
             and re.fullmatch(r"[a-z0-9.-]+", host)
-            and re.fullmatch(r"/(?:[\w.-]+/)*chat/completions", url.path)
+            and (savant or re.fullmatch(r"/(?:[\w.-]+/)*chat/completions", url.path))
             and not url.query
             and not url.fragment
             and re.fullmatch(r"[A-Z][A-Z0-9_]*_API_KEY", route["api_key_env"])
@@ -47,6 +70,14 @@ def send(route, payload):
             if type(route[field]) is not int or route[field] < 0:
                 return refused
         cap = route["max_tokens"]
+        if savant and (
+            route["model"] != _GO_MODEL
+            or route["mode"] != "free"
+            or route["maximum"]
+            or route["input_per_million"]
+            or route["output_per_million"]
+        ):
+            return refused
         if not 0 < cap <= 65536 or (
             route["mode"] in ("subscription", "paid")
             and (not route["input_per_million"] or not route["output_per_million"])
@@ -64,9 +95,19 @@ def send(route, payload):
             },
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
         ]
-        body = json.dumps(
-            {"model": route["model"], "max_tokens": cap, "messages": messages}
-        ).encode()
+        headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key}
+        if savant:
+            headers["x-opencode-session"] = str(uuid4())
+            request = {
+                "model": _GO_MODEL,
+                "input": messages,
+                "max_output_tokens": cap,
+                "stream": False,
+                "store": False,
+            }
+        else:
+            request = {"model": route["model"], "max_tokens": cap, "messages": messages}
+        body = json.dumps(request).encode()
         # Approved direct endpoints must bound prompt tokens by wire bytes + framing.
         bound = len(body) + 256
         if _cost(bound, cap, route) > route["maximum"]:
@@ -75,21 +116,18 @@ def send(route, payload):
     except (ValueError, KeyError, TypeError):
         return refused
     try:
-        connection.request(
-            "POST",
-            url.path,
-            body,
-            {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + key,
-            },
-        )
+        connection.request("POST", url.path, body, headers)
         response = connection.getresponse()
         if response.status != 200:
             return uncertain
         result = json.loads(response.read(1_048_577))
         usage = result["usage"]
-        inp, out = usage["prompt_tokens"], usage["completion_tokens"]
+        if savant:
+            if type(usage.get("cost")) not in (int, float) or usage["cost"] != 0:
+                return uncertain
+            inp, out = usage["input_tokens"], usage["output_tokens"]
+        else:
+            inp, out = usage["prompt_tokens"], usage["completion_tokens"]
         if (
             type(inp) is not int
             or type(out) is not int
@@ -101,10 +139,14 @@ def send(route, payload):
         amount = _cost(inp, out, route)
         # A confirmed usage record survives an unusable verdict.
         uncertain = {"status": "partial", "amount": amount}
-        choice = result["choices"][0]
-        if choice["finish_reason"] != "stop":
-            return {"status": "partial", "amount": amount}
-        reply = json.loads(choice["message"]["content"])
+        if savant:
+            content = _savant_text(result)
+        else:
+            choice = result["choices"][0]
+            if choice["finish_reason"] != "stop":
+                return uncertain
+            content = choice["message"]["content"]
+        reply = json.loads(content)
         if reply.get("status") == "changes_requested":
             uncertain["status"] = "changes_requested"
         summary = reply.get("summary")

@@ -57,6 +57,22 @@ The service MUST retry safely.
         path.write_text(data)
         return path
 
+    def test_assignment_task_markers(self):
+        self.tasks.write_text(self.tasks.read_text().replace(
+            "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))
+        review = self.view(action="verify")
+        self.assertTrue(review["complete"], review["issues"])
+        assignment = review["assignment"]
+        self.assertEqual(assignment["profiles"], ["user", "contract"])
+        self.assertEqual(assignment["required_skills"], ["spydell-verify", "spydell-qa"])
+        self.assertNotIn("instructions", assignment)
+        self.assertIn("spydell-qa/SKILL.md", assignment["sources"])
+        self.assertNotIn("spydell-qa", self.view(action="plan")["assignment"]["required_skills"])
+        self.assertFalse(self.view(action="spec", profiles=["user"])["complete"])
+        self.assertFalse(self.view(action="verify", task="1.10")["complete"])
+        self.tasks.write_text(self.tasks.read_text().replace("spydell-qa", "spydell-implement"))
+        self.assertFalse(self.view(action="verify")["complete"])
+
     def test_build_and_plan(self):
         self.assertEqual(self.rev, revision(self.directory))
         self.assertEqual(evidence(self.directory, self.rev, "B7"), [])
@@ -267,7 +283,9 @@ The service MUST retry safely.
                 "done": line[3] == "x",
             }
             for i, line in enumerate(self.tasks.read_text().splitlines(), 1)
+            if line.startswith(("- [ ]", "- [x]"))
         ]
+        extra_apply = kw.pop("apply_extra", {})
         state = Snapshot(
             self.directory,
             "spec-driven",
@@ -277,10 +295,203 @@ The service MUST retry safely.
                 "state": "ready",
                 "taskTrackingConfigured": True,
                 "contextFiles": {},
+                **extra_apply,
             },
             True,
         )
         return derive(Project(self.root), state, kind, task=task, **kw)
+
+    def test_assignment_matrix(self):
+        for action, skill in (("explore", "spydell"), ("plan", "spydell-plan"),
+                              ("spec", "spydell-spec"), ("implement", "spydell-implement"),
+                              ("verify", "spydell-verify")):
+            for profile in ("user", "system", "contract"):
+                for op in ("context", "handoff"):
+                    with self.subTest(op=op, action=action, profile=profile):
+                        v = self.view(op, action=action, profiles=[profile], goal="Review Retry", include_instructions=True)
+                        self.assertTrue(v["complete"], v["issues"])
+                        self.assertFalse(v["authorized"])
+                        a = v["assignment"]
+                        self.assertEqual((a["action"], a["skill"], a["profiles"]), (action, skill, [profile]))
+                        self.assertIn("name: " + skill, a["instructions"][skill + "/SKILL.md"])
+                        self.assertIn("spydell/references/profiles-" + profile + ".md", a["instructions"])
+                        self.assertEqual(list(a["criteria"]), [profile])
+                        self.assertIn("defer", v["rows"][0]["criteria"])
+                        self.assertNotIn("Reject", str(v["rows"]))
+                        self.assertEqual(v["checks"], ["retry"])
+
+    def test_assignment_profiles(self):
+        from spydell.artifacts import markdown
+        self.matrix.write_text(
+            "| Requirement | Scenario | Test | Tasks | Профиль |\n"
+            "|---|---|---|---|---|\n"
+            "| Orders | Retry | retry | 1.1 | system, user |\n"
+            "| Orders | Reject | expired | 1.1, 1.10 | contract |\n"
+        )
+        v = self.view(action="verify")
+        self.assertTrue(v["complete"], v["issues"])
+        self.assertEqual(v["assignment"]["profiles"], ["user", "system", "contract"])
+        self.assertIn("system, user", markdown(self.view("matrix")))
+        self.assertFalse(self.view(action="verify", profiles=["system"])["complete"])
+        self.assertFalse(self.view(action="verify", profiles=["bogus"])["complete"])
+        self.matrix.write_text(self.matrix.read_text().replace("system, user", ""))
+        self.assertFalse(self.view(action="plan")["complete"])
+        self.assertTrue(self.view(action="plan", profiles=["system", "contract"])["complete"])
+        self.matrix.write_text(self.matrix.read_text().replace("contract", "../user"))
+        self.assertFalse(self.view(action="spec", profiles=["user"])["complete"])
+
+    def test_assignment_loading_rule(self):
+        self.tasks.write_text(self.tasks.read_text().replace(
+            "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))
+        options = dict(action="verify", goal="Review", session="s1", recipient="qa")
+        for op in ("context", "handoff"):
+            with self.subTest(op=op):
+                first = self.view(op, **options)
+                a = first["assignment"]
+                self.assertEqual(a["delivery"], "references")
+                self.assertNotIn("instructions", a)
+                self.assertEqual(set(a["sources"]), {
+                    "spydell-verify/SKILL.md", "spydell-qa/SKILL.md",
+                    "spydell/references/profiles-user.md", "spydell/references/profiles-contract.md",
+                })
+                self.assertIn("по одному разу", a["loading_rule"])
+                self.assertIn("assignment.sources", a["loading_rule"])
+                self.assertIn("рабочей папки", a["loading_rule"])
+                same = self.view(op, **options, previous=first["version"])["assignment"]
+                self.assertEqual(same["delivery"], "unchanged")
+                self.assertNotIn("sources", same)
+                self.assertIn("без previous", same["loading_rule"])
+                full = self.view(op, **options, previous=first["version"], include_instructions=True)
+                self.assertEqual(full["assignment"]["delivery"], "inline")
+                self.assertIn("не перечитывай", full["assignment"]["loading_rule"])
+                self.assertEqual(full["assignment"]["instructions"].keys(), a["sources"].keys())
+                fresh = self.view(op, **(options | {"session": "s2"}), previous=first["version"])
+                self.assertEqual(fresh["assignment"], a)
+
+    def test_restore_context_after_compaction(self):
+        from spydell.core import validate
+        from spydell.cli import parser
+
+        self.tasks.write_text(self.tasks.read_text().replace("[ ] 1.1", "[x] 1.1"))
+        args = parser().parse_args(["check", "context", "--task", "1.1", "--restore-context"])
+        self.assertTrue(args.restore_context)
+        with self.assertRaises(ValueError):
+            validate("execute", dict(operation="report", change="demo", restore_context=True))
+        for op in ("context", "handoff"):
+            for inline in (True, False):
+                kw = dict(action="verify", profiles=["system"], build="B7", session="s",
+                          recipient="r", goal="Review", include_instructions=inline)
+                first = self.view(op, **kw)
+                kw["previous"] = first["version"]
+                shortened = self.view(op, **kw)
+                self.assertEqual(shortened["mode"], "unchanged")
+                self.assertIn("restore_context", shortened["assignment"]["loading_rule"])
+                restored = self.view(op, **kw, restore_context=True)
+                self.assertEqual(restored, first)
+                for result in (shortened, restored):
+                    self.assertTrue(result["task"]["done"])
+                    self.assertEqual(result["observations"]["retry"]["status"], "passed")
+                    self.assertFalse(result["authorized"])
+                self.assertEqual(self.view(op, **kw)["mode"], "unchanged")
+                other = self.view(op, **(kw | {"build": "B8"}), restore_context=True)
+                self.assertNotIn("observations", other)
+                self.assertNotEqual(other["version"], first["version"])
+
+    def test_assignment_repeat(self):
+        from unittest.mock import patch
+        from spydell import assignments
+        kw = dict(action="plan", profiles=["user"], include_instructions=True, goal="Check", constraints="No edits",
+                  session="one", recipient="agent")
+        first = self.view("handoff", **kw)
+        kw["previous"] = first["version"]
+        repeat = self.view("handoff", **kw)
+        self.assertEqual(repeat["mode"], "unchanged")
+        self.assertNotIn("instructions", repeat["assignment"])
+        self.assertNotIn("sources", repeat["assignment"])
+        self.assertEqual(repeat["assignment"]["boundary"], first["assignment"]["boundary"])
+        self.assertEqual(repeat["constraints"], "No edits")
+        for diff in (dict(action="verify"), dict(profiles=["system"]), dict(recipient="other")):
+            changed = self.view("handoff", **(kw | diff))
+            self.assertIn("instructions", changed["assignment"])
+            self.assertNotEqual(first["version"], changed["version"])
+        with patch.object(assignments, "instructions", return_value={"source": "changed"}):
+            self.assertEqual(self.view("handoff", **kw)["mode"], "full")
+        with patch.object(assignments, "instructions", side_effect=FileNotFoundError("missing")):
+            incomplete = self.view("handoff", **kw)
+            self.assertFalse(incomplete["complete"])
+            self.assertFalse(incomplete["authorized"])
+            self.assertNotIn("assignment", incomplete)
+        self.assertNotIn("assignment", self.view())
+        self.assertFalse(self.view(action="verify", goal="API")["complete"])
+
+    def test_assignment_focus(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Project goal: Recover orders\nProject constraints: Keep old clients\n")
+        self.tasks.write_text(
+            "## Инициатива I — Records\nGoal: Keep records\n"
+            "### Эпик E — Recovery\nOutcome: Recover once\nConstraints: No duplicates\n"
+            "#### Задача T — Retry\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n  - constraints: Keep API\n"
+            "#### Задача U — Other\nGoal: Other branch\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        opts = dict(action="verify", profiles=["contract"], goal="Check retry",
+                    criterion="One order", constraints="Read only", session="s", recipient="r")
+        for op in ("context", "handoff"):
+            first = self.view(op, **opts)
+            self.assertTrue(first["complete"], first["issues"])
+            self.assertIn("scope_context", first["assignment"]["focus_rule"])
+            self.assertIn("Keep records", str(first["scope_context"]))
+            self.assertIn("Recover once", str(first["scope_context"]))
+            repeat = self.view(op, **opts, previous=first["version"])
+            self.assertEqual(repeat["mode"], "unchanged")
+            for result in (first, repeat):
+                self.assertEqual(result["project_goal"]["text"], "Recover orders")
+                self.assertEqual(result["user_goal"], "Check retry")
+                self.assertEqual(result["criterion"], "One order")
+                self.assertEqual(result["constraints"], "Read only")
+                for constraint in ("Keep API", "Keep old clients", "No duplicates"):
+                    self.assertIn(constraint, str(result["scope_context"]))
+                self.assertNotIn("Other branch", str(result["scope_context"]))
+            self.assertNotIn("Recover once", str(repeat["scope_context"]))
+            changed = self.view(op, **(opts | {"goal": "Check rollback"}), previous=first["version"])
+            self.assertEqual(changed["mode"], "full")
+            self.assertEqual(changed["user_goal"], "Check rollback")
+
+    def test_assignment_validation(self):
+        from spydell.core import validate
+        from spydell.cli import parser
+        args = dict(change="demo", task="1.1", operation="context")
+        for more in (dict(profiles=["contract"]), dict(action="finish"),
+                     dict(action="plan", profiles=[]), dict(action="spec", profiles=[1]),
+                     dict(action="verify", profiles=["other"]), dict(operation="action", action="plan"),
+                     dict(operation="next", profiles=["user"])):
+            with self.assertRaises(ValueError):
+                validate("execute", args | more)
+        parsed = parser().parse_args(["check", "handoff", "--action", "plan",
+                                      "--profile", "user", "--profile", "system"])
+        self.assertEqual(parsed.profiles, ["user", "system"])
+
+    def test_project_guidance_is_in_context_and_bound_to_repeat(self):
+        product = self.root / 'docs/product-map.md'
+        product.parent.mkdir(exist_ok=True)
+        product.write_text('Project constraints: Keep API\n')
+        kwargs = {'session':'s', 'recipient':'agent', 'apply_extra': {
+            'context':'Keep API', 'operationGuidance':['Keep API', 'Check the integration.']}}
+        first = self.view(**kwargs)
+        self.assertTrue(first['complete'], first['issues'])
+        items = first['project_guidance']['items']
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]['scope_ref'], 0)
+        self.assertNotIn('text', items[0])
+        again = self.view(**kwargs, previous=first['version'])
+        self.assertEqual(again['mode'], 'unchanged')
+        self.assertTrue(all('text' not in item for item in again['project_guidance']['items']))
+        kwargs['apply_extra']['operationGuidance'][1] = 'Check the changed integration.'
+        changed = self.view(**kwargs, previous=first['version'])
+        self.assertEqual(changed['mode'], 'full')
+        self.assertIn('Check the changed integration.', str(changed['project_guidance']))
 
     def test_scoped_context_and_handoff(self):
         r = self.view(build="B7")
@@ -350,6 +561,85 @@ The service MUST retry safely.
             else:
                 path.write_text("changed")
             self.assertEqual(self.view(**kw)["mode"], "full")
+
+    def test_project_scope_changes_invalidate_repeat(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Project goal: Keep orders.\nProject constraints: Keep API.\n")
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        self.assertIn("Keep API.", str(first["scope_context"]))
+        kw["previous"] = first["version"]
+        self.assertEqual(self.view("handoff", **kw)["mode"], "unchanged")
+        source.write_text("Project goal: Keep orders.\nProject constraints: Keep data.\n")
+        changed = self.view("handoff", **kw)
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("Keep data.", str(changed["scope_context"]))
+
+    def test_selected_branch_and_changed_outcome(self):
+        self.tasks.write_text(
+            "## Инициатива I — Records\nGoal: Keep records\n"
+            "### Эпик E — Recovery\nOutcome: Recover once\n"
+            "#### Задача T — Retry\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n"
+            "  - constraints: Keep API\n"
+            "#### Задача U — Other\nGoal: Other branch\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        self.assertIn("Recover once", str(first["scope_context"]))
+        self.assertNotIn("Other branch", str(first["scope_context"]))
+        kw["previous"] = first["version"]
+        repeated = self.view("handoff", **kw)
+        self.assertEqual(repeated["mode"], "unchanged")
+        items = repeated["scope_context"]["items"]
+        self.assertTrue(any(x.get("unchanged") and "text" not in x for x in items))
+        self.assertTrue(any(x.get("text") == "Keep API" for x in items))
+        self.tasks.write_text(self.tasks.read_text().replace("Recover once", "Recover safely"))
+        second = self.view("handoff", **kw)
+        self.assertEqual(second["mode"], "full")
+        self.assertIn("Recover safely", str(second["scope_context"]))
+
+    def test_external_source_changes_invalidate_repeat(self):
+        source = self.root / "docs/outcome.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("# Outcome\nFirst outcome\n")
+        self.tasks.write_text(
+            "- [ ] 1.1 Retry. Зависит от — нет.\n"
+            "  - outcome: [Result](../../../docs/outcome.md#outcome)\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        self.assertIn("First outcome", str(first["scope_context"]))
+        kw["previous"] = first["version"]
+        self.assertEqual(self.view("handoff", **kw)["mode"], "unchanged")
+        source.write_text("# Outcome\nChanged outcome\n")
+        changed = self.view("handoff", **kw)
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("Changed outcome", str(changed["scope_context"]))
+
+    def test_shared_text_across_roles_is_sent_once_and_constraint_survives_repeat(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Project goal: Keep orders.\nProject outcome: Shared condition.\n")
+        self.tasks.write_text(
+            "- [ ] 1.1 Retry. Зависит от — нет.\n"
+            "  - constraints: Shared condition.\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        items = first["scope_context"]["items"]
+        self.assertEqual(sum(x.get("text") == "Shared condition." for x in items), 1)
+        constraint = next(x for x in items if x["field"] == "constraints")
+        self.assertEqual(items[constraint["text_ref"]]["text"], "Shared condition.")
+        repeated = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(repeated["mode"], "unchanged")
+        items = repeated["scope_context"]["items"]
+        constraint = next(x for x in items if x["field"] == "constraints")
+        self.assertEqual(items[constraint["text_ref"]]["text"], "Shared condition.")
 
     def test_global_error_is_not_hidden_by_filter(self):
         self.matrix.write_text(self.matrix.read_text().replace("Reject", "Wrong"))
@@ -461,6 +751,10 @@ The service MUST retry safely.
             self.assertTrue(expected["complete"], expected)
             if op != "matrix":
                 self.assertIn("формальная", expected["evidence_scope"])
+        handoff = json.loads(cli("handoff", "--task", "1.1", "--action", "verify",
+                                 "--profile", "user", "--profile", "contract", "--goal", "Review"))
+        self.assertEqual(handoff["assignment"]["profiles"], ["user", "contract"])
+        self.assertNotIn("instructions", handoff["assignment"])
         self.assertIn("logs/retry", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("формальная", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("Retry", cli("matrix", "--markdown"))
@@ -534,7 +828,7 @@ The service MUST retry safely.
                 await client.initialize()
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
                 )
 
                 async def query(op, **kw):
@@ -545,6 +839,13 @@ The service MUST retry safely.
                     return json.loads(response.content[0].text)
 
                 options = {"task": "1.1", "session": "live", "recipient": "lead"}
+                assigned = await query("handoff", **options, goal="Check", action="plan",
+                                       profiles=["contract"], include_instructions=True)
+                self.assertIn("spydell-plan/SKILL.md", assigned["assignment"]["instructions"])
+                restored = await query("handoff", **options, goal="Check", action="plan",
+                                       profiles=["contract"], include_instructions=True,
+                                       previous=assigned["version"], restore_context=True)
+                self.assertEqual(restored, assigned)
                 first = await query("context", **options)
                 self.assertTrue(first["complete"])
                 again = await query("context", previous=first["version"], **options)

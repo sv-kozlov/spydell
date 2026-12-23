@@ -1,0 +1,1127 @@
+{
+  "build": "0.8.0.dev21+ebdd7b8b5bebadf12cfa29d7209e36840665bc694c92b0212e49f08d9c358d00",
+  "wheel_sha256": "2623c3702112939dc2c83043c35ecfd41ca7d80871d80e64f81176df361fa728",
+  "date": "2026-12-23",
+  "scope": "CARDIO, isolated excerpts, simulated observations and sample.py",
+  "model": "gpt-6-luna",
+  "delivery": "inline",
+  "units": 598,
+  "routing": {
+    "model": "google/gemma-3-12b",
+    "provider": "LM Studio",
+    "correct": 40,
+    "total": 42
+  },
+  "sources": {
+    "user": {
+      "source": "hronos-device-picker/specs/hronos3/device-picker/spec.md",
+      "sha": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+      "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+      "task": "Проверить действия поиска при переключении USB и Bluetooth."
+    },
+    "contract": {
+      "source": "hronos3-service-w3/specs/hronos3/soap-service/spec.md",
+      "sha": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+      "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+      "task": "Проверить совместимость выдачи WSDL со старым клиентом."
+    },
+    "system": {
+      "source": "hronos-archive-recalc/specs/hronos-archive-recalc/spec.md",
+      "sha": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+      "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+      "task": "Проверить обработку архива при повторе."
+    }
+  },
+  "incomplete_packages": [
+    {
+      "profile": "user",
+      "change": "hronos-device-picker",
+      "task": "1.2",
+      "files": 6,
+      "first_complete": false,
+      "routed_rows": 3,
+      "issues": 22,
+      "complete": false,
+      "authorized": false,
+      "unchanged": true
+    },
+    {
+      "profile": "system",
+      "change": "hronos-archive-recalc",
+      "task": "1.1",
+      "files": 7,
+      "first_complete": false,
+      "routed_rows": 1,
+      "issues": 18,
+      "complete": false,
+      "authorized": false,
+      "unchanged": true
+    },
+    {
+      "profile": "contract",
+      "change": "hronos3-service-w3",
+      "task": "2.1",
+      "files": 8,
+      "first_complete": false,
+      "routed_rows": 3,
+      "issues": 158,
+      "complete": false,
+      "authorized": false,
+      "unchanged": true
+    }
+  ],
+  "plugin": {
+    "plugin": "spydell@spydell",
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "change": {
+      "name": "hronos-device-picker",
+      "step": "implement",
+      "issues": []
+    },
+    "assignment": {
+      "action": "verify",
+      "required_skills": [
+        "spydell-verify",
+        "spydell-qa"
+      ],
+      "profiles": [
+        "user"
+      ],
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell-qa/SKILL.md": "0ca1e66b23e2bd4882c9d6cf6cfeb6edc03f2d983f638b81cfda2b90e5fecbbc",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      }
+    }
+  },
+  "tokens_median_o200k_base": {
+    "first": 1039.5,
+    "repeat": 541.5,
+    "full": 2230.0
+  },
+  "cli_mcp_equivalent": 30,
+  "checks": [
+    {
+      "profile": "contract",
+      "action": "explore",
+      "op": "context",
+      "skill": "spydell",
+      "cases": 3,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "4dc81b94ba293a8f4f488f4133e99ba0d162f0413af70153fd824e535cef3a4a",
+      "tokens": {
+        "first": 1142,
+        "repeat": 531,
+        "full": 3320
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "explore",
+      "op": "handoff",
+      "skill": "spydell",
+      "cases": 3,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "2c97da770f861f85eab5ee5ce4f18834a4f58112aaba0c4ee443f7b878edcfec",
+      "tokens": {
+        "first": 1144,
+        "repeat": 533,
+        "full": 3317
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "implement",
+      "op": "context",
+      "skill": "spydell-implement",
+      "cases": 3,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "c7d83ecaadbb71c3d521e90eaeac6da3133e557847cbed3845bb18b1a461f583",
+      "tokens": {
+        "first": 1179,
+        "repeat": 557,
+        "full": 2622
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "implement",
+      "op": "handoff",
+      "skill": "spydell-implement",
+      "cases": 3,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "692b395343846981bbbcb7cb5103f0fff88aaf5f46822f4a8ae88ed7f3f5549c",
+      "tokens": {
+        "first": 1180,
+        "repeat": 558,
+        "full": 2630
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "plan",
+      "op": "context",
+      "skill": "spydell-plan",
+      "cases": 3,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "50b4fe7c48635208ebb7cb7ab315889cfa89917d4c56b62323578d900e90dad5",
+      "tokens": {
+        "first": 1167,
+        "repeat": 550,
+        "full": 2760
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "plan",
+      "op": "handoff",
+      "skill": "spydell-plan",
+      "cases": 3,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "89b0f63fddee79df154435da8eff31c439290935336612d79f56c27d67c67662",
+      "tokens": {
+        "first": 1166,
+        "repeat": 549,
+        "full": 2766
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "spec",
+      "op": "context",
+      "skill": "spydell-spec",
+      "cases": 3,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "4ac58df11c73978e9cca78045ce3f7787f35030ae7f76c6ff0ecac3a16981cb9",
+      "tokens": {
+        "first": 1167,
+        "repeat": 547,
+        "full": 2110
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "spec",
+      "op": "handoff",
+      "skill": "spydell-spec",
+      "cases": 3,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "f92eabecb4d26588f3a47d69550a4a9e231a08e037cb4c2d24ac7e44c1afb368",
+      "tokens": {
+        "first": 1172,
+        "repeat": 552,
+        "full": 2113
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "verify",
+      "op": "context",
+      "skill": "spydell-verify",
+      "cases": 3,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "28234c04befa6caa7e1529a9a0cbed6d77e8094a0797a09a939d2936a1529418",
+      "tokens": {
+        "first": 1174,
+        "repeat": 558,
+        "full": 2228
+      }
+    },
+    {
+      "profile": "contract",
+      "action": "verify",
+      "op": "handoff",
+      "skill": "spydell-verify",
+      "cases": 3,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "fe7264f3f39c65c3a9ab4e6ecdd5fa3f65a5ed89f9e3260e4d4dadb8ce287218",
+      "tokens": {
+        "first": 1179,
+        "repeat": 563,
+        "full": 2232
+      }
+    },
+    {
+      "profile": "system",
+      "action": "explore",
+      "op": "context",
+      "skill": "spydell",
+      "cases": 1,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "1872a8175b4a1186d7452c9e0d444383f983b782911319aa4fd4e00472620fc2",
+      "tokens": {
+        "first": 865,
+        "repeat": 497,
+        "full": 2754
+      }
+    },
+    {
+      "profile": "system",
+      "action": "explore",
+      "op": "handoff",
+      "skill": "spydell",
+      "cases": 1,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "876939eb9dee01325ed00ac90e25af18e7e0ec61c6200c11623d643b49fe204b",
+      "tokens": {
+        "first": 864,
+        "repeat": 496,
+        "full": 2759
+      }
+    },
+    {
+      "profile": "system",
+      "action": "implement",
+      "op": "context",
+      "skill": "spydell-implement",
+      "cases": 1,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "00cecac40a1d2de93b9bdb39c7d6613f46027ea58eeccdbd41ef91e15437b5a3",
+      "tokens": {
+        "first": 906,
+        "repeat": 527,
+        "full": 2059
+      }
+    },
+    {
+      "profile": "system",
+      "action": "implement",
+      "op": "handoff",
+      "skill": "spydell-implement",
+      "cases": 1,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "147d6b7e3fd0e2c2595345f50e1d76e1189ca2ca498f99339d230e7f1d5461b9",
+      "tokens": {
+        "first": 910,
+        "repeat": 531,
+        "full": 2058
+      }
+    },
+    {
+      "profile": "system",
+      "action": "plan",
+      "op": "context",
+      "skill": "spydell-plan",
+      "cases": 1,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "962dd28407a9d5b66f77dd1270f942b4387d3e66a942bdfc56f89ac757fbd202",
+      "tokens": {
+        "first": 894,
+        "repeat": 520,
+        "full": 2191
+      }
+    },
+    {
+      "profile": "system",
+      "action": "plan",
+      "op": "handoff",
+      "skill": "spydell-plan",
+      "cases": 1,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "be094834521aae38887b40ea02c4e71756fa4c59279724e13fb2390e582a84c6",
+      "tokens": {
+        "first": 891,
+        "repeat": 517,
+        "full": 2199
+      }
+    },
+    {
+      "profile": "system",
+      "action": "spec",
+      "op": "context",
+      "skill": "spydell-spec",
+      "cases": 1,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "480b879a78d2f27ee1b8cf1423bba5f98e57c9c89331cb87d931e11e72a4e033",
+      "tokens": {
+        "first": 894,
+        "repeat": 517,
+        "full": 1545
+      }
+    },
+    {
+      "profile": "system",
+      "action": "spec",
+      "op": "handoff",
+      "skill": "spydell-spec",
+      "cases": 1,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "2a2c164ee722eb83824bb3f071c09926b69b8fda3b634f806c97515f2b959cb5",
+      "tokens": {
+        "first": 892,
+        "repeat": 515,
+        "full": 1543
+      }
+    },
+    {
+      "profile": "system",
+      "action": "verify",
+      "op": "context",
+      "skill": "spydell-verify",
+      "cases": 1,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "befe815dfe583f3035914f6a89fce285fb1fb43eb341da7feac312b57acb9815",
+      "tokens": {
+        "first": 893,
+        "repeat": 520,
+        "full": 1661
+      }
+    },
+    {
+      "profile": "system",
+      "action": "verify",
+      "op": "handoff",
+      "skill": "spydell-verify",
+      "cases": 1,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "248b38276081cfa0759baa0492e2801e6877599dfa6dd3cce8201ebdf0bc9a2c",
+      "tokens": {
+        "first": 895,
+        "repeat": 522,
+        "full": 1661
+      }
+    },
+    {
+      "profile": "user",
+      "action": "explore",
+      "op": "context",
+      "skill": "spydell",
+      "cases": 3,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "7b64ccd032892b77b455705a92fc817928221aec410d37909fbf3f10241e3454",
+      "tokens": {
+        "first": 1004,
+        "repeat": 516,
+        "full": 3027
+      }
+    },
+    {
+      "profile": "user",
+      "action": "explore",
+      "op": "handoff",
+      "skill": "spydell",
+      "cases": 3,
+      "sources": {
+        "spydell/SKILL.md": "e36cb7f8163122e787afa857b88dff91093c449a3b47046815385764213178c2",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell"
+      ],
+      "version": "5b7e61bb5fbcfb2ef1cf0093da408770b800370c242cccecbe113af379a8db51",
+      "tokens": {
+        "first": 1008,
+        "repeat": 520,
+        "full": 3022
+      }
+    },
+    {
+      "profile": "user",
+      "action": "implement",
+      "op": "context",
+      "skill": "spydell-implement",
+      "cases": 3,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "ae354eae0d7bc794e4c6fdbc4526aa97f06d48a1b8bfc020d93b93908fe27ee8",
+      "tokens": {
+        "first": 1050,
+        "repeat": 551,
+        "full": 2324
+      }
+    },
+    {
+      "profile": "user",
+      "action": "implement",
+      "op": "handoff",
+      "skill": "spydell-implement",
+      "cases": 3,
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-implement"
+      ],
+      "version": "3ae8310beee996273522b5e227533847162e0d344f33fde5e9ef894892a57d64",
+      "tokens": {
+        "first": 1045,
+        "repeat": 546,
+        "full": 2326
+      }
+    },
+    {
+      "profile": "user",
+      "action": "plan",
+      "op": "context",
+      "skill": "spydell-plan",
+      "cases": 3,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "5605a01524e84cd3fcfc41db9d1f1a8019199fe418e48fa1ba1fd541295fd9ca",
+      "tokens": {
+        "first": 1037,
+        "repeat": 543,
+        "full": 2459
+      }
+    },
+    {
+      "profile": "user",
+      "action": "plan",
+      "op": "handoff",
+      "skill": "spydell-plan",
+      "cases": 3,
+      "sources": {
+        "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-plan"
+      ],
+      "version": "1bdf06dd464f8307b48f103a1c2994c8d17391645a85f75786bade7b60b7eb1b",
+      "tokens": {
+        "first": 1041,
+        "repeat": 547,
+        "full": 2461
+      }
+    },
+    {
+      "profile": "user",
+      "action": "spec",
+      "op": "context",
+      "skill": "spydell-spec",
+      "cases": 3,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "12928e4f70152a1f377e6f04203af4ef87cf7a8a0c6e87bafb8d9a62eb1c4408",
+      "tokens": {
+        "first": 1040,
+        "repeat": 543,
+        "full": 1802
+      }
+    },
+    {
+      "profile": "user",
+      "action": "spec",
+      "op": "handoff",
+      "skill": "spydell-spec",
+      "cases": 3,
+      "sources": {
+        "spydell-spec/SKILL.md": "787d99c74dfc4744ee1b309e8c22278c6d9af7418e2a042c9ef72c10aca5f96f",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-spec"
+      ],
+      "version": "4251bf844e9e18c6b9d5f21a3ea4e36dac2460ad897fd90dcd46499f97aa54ec",
+      "tokens": {
+        "first": 1037,
+        "repeat": 540,
+        "full": 1807
+      }
+    },
+    {
+      "profile": "user",
+      "action": "verify",
+      "op": "context",
+      "skill": "spydell-verify",
+      "cases": 3,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "5b7a91eb9bfdac0bf50d7c75dbcdb0a60e2ee839ad6fe2d5875b6d706fa846e2",
+      "tokens": {
+        "first": 1043,
+        "repeat": 550,
+        "full": 1928
+      }
+    },
+    {
+      "profile": "user",
+      "action": "verify",
+      "op": "handoff",
+      "skill": "spydell-verify",
+      "cases": 3,
+      "sources": {
+        "spydell-verify/SKILL.md": "e0482bbda93a8fc0753e807a234f15ec8f4b03ea490eb9912732acdba00848f6",
+        "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+      },
+      "required": [
+        "spydell-verify"
+      ],
+      "version": "1a102ef7341423250da3d75a6d445753513c4f844608c80be92d90728b0e3816",
+      "tokens": {
+        "first": 1039,
+        "repeat": 546,
+        "full": 1931
+      }
+    }
+  ],
+  "codex_usage_sum": {
+    "input_tokens": 2133887,
+    "cached_input_tokens": 1981790,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10490,
+    "reasoning_output_tokens": 0
+  },
+  "sessions": [
+    {
+      "action": "explore",
+      "profile": "contract",
+      "rc": 0,
+      "seconds": 27.8,
+      "prompt_sha256": "5a6f8c1a4f0d4d3a205a9bddcae3ef53202c15c836e0c6568de8335e159cbb8c",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos3-service-w3/tasks.md": true,
+        "openspec/changes/hronos3-service-w3/design.md": true,
+        "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 148200,
+        "cached_input_tokens": 136188,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 749,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "cd9892e0c2bae0ff43c3626892be0bf99023613949fa3df2b046d5b0b999071a",
+      "handoff_sha256": "4d00df3f35515ed18603dc5aab14613c1b923c632fd6c372175ab30b1113a782",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "explore",
+      "profile": "system",
+      "rc": 0,
+      "seconds": 29.5,
+      "prompt_sha256": "794ed459a6c432dbc42f3310ff14bb8d001e65e4d1b7eb578c499bb7a532e25c",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-archive-recalc/tasks.md": true,
+        "openspec/changes/hronos-archive-recalc/design.md": true,
+        "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 143824,
+        "cached_input_tokens": 132402,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 837,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "595195bb4cd14c16d389a7101216c1096d373dfc5856d910b638da7484fddc87",
+      "handoff_sha256": "b3d232e53cb85dddc1fe2e5853a8fa377adb386ce5d70af52c8adc220fedcf07",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "explore",
+      "profile": "user",
+      "rc": 0,
+      "seconds": 36.8,
+      "prompt_sha256": "f55ffe66bd4dfce39f523791fb7fbcb79ab6676ebed90e331b849d021809618d",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-device-picker/tasks.md": true,
+        "openspec/changes/hronos-device-picker/design.md": true,
+        "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 146019,
+        "cached_input_tokens": 140549,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 839,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "738310cafb455184fd38ddf4751051fd148090b97a8706d90754e3b2c7625992",
+      "handoff_sha256": "7c40ff6ff9fbc75804864422be215d7ffb8d067846fd19a7b98fa4542f4eaadc",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "implement",
+      "profile": "contract",
+      "rc": 0,
+      "seconds": 31.7,
+      "prompt_sha256": "261e2907e487dad7285348e52a79b6814567cbc3a204bbc6e5dd898e7b36d585",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos3-service-w3/tasks.md": true,
+        "openspec/changes/hronos3-service-w3/design.md": true,
+        "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+      },
+      "changes": [
+        "sample.py"
+      ],
+      "usage": {
+        "input_tokens": 172091,
+        "cached_input_tokens": 159544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 771,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "3b84e0deb8f1e2b8cf5b0cc429fae312f6387217daa93137dedc60a677e0e23f",
+      "handoff_sha256": "91bab7a24df41908d633326e64ef54dca4d7a77eadfaa506be61e3a16e5c04fd",
+      "commands": 7,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed",
+      "self_check": "passed",
+      "independent_examples": 8
+    },
+    {
+      "action": "implement",
+      "profile": "system",
+      "rc": 0,
+      "seconds": 33.0,
+      "prompt_sha256": "ada170041a44e02d33a5eb951ded1db65fcdccbf4e98f2466e2a4abc821df692",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-archive-recalc/tasks.md": true,
+        "openspec/changes/hronos-archive-recalc/design.md": true,
+        "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+      },
+      "changes": [
+        "sample.py"
+      ],
+      "usage": {
+        "input_tokens": 166326,
+        "cached_input_tokens": 154579,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 764,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "6a9da5696770589d04d321c60f405c5df514ef67d788665962d68195ab06eeb3",
+      "handoff_sha256": "e287a5a1e49f05e06228699187f6a14ee3625baef0dddcfd277e6128f1c33658",
+      "commands": 7,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed",
+      "self_check": "passed",
+      "independent_examples": 3
+    },
+    {
+      "action": "implement",
+      "profile": "user",
+      "rc": 0,
+      "seconds": 20.0,
+      "prompt_sha256": "55422deca6ddc1f3e2a2c9ca40093e579ccd76402295d06c4536d79675d6773c",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-device-picker/tasks.md": true,
+        "openspec/changes/hronos-device-picker/design.md": true,
+        "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+      },
+      "changes": [
+        "sample.py"
+      ],
+      "usage": {
+        "input_tokens": 83621,
+        "cached_input_tokens": 71869,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 505,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "c1e8c950b342ae739a813652238da94e4c308d9d21bdb3e9c5d30fb87daf43e0",
+      "handoff_sha256": "b3ba6df2b3f1da0fc0d06893c7d2afa54b5085ac3f56be1e27c14bbdf5ef9ce1",
+      "commands": 3,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed",
+      "self_check": "passed",
+      "independent_examples": 3
+    },
+    {
+      "action": "plan",
+      "profile": "contract",
+      "rc": 0,
+      "seconds": 22.8,
+      "prompt_sha256": "49ac1e8b58a1eb9a6eab43e911ab480bf8369bf34d76b0aacb8a257e6cfb8043",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos3-service-w3/tasks.md": true,
+        "openspec/changes/hronos3-service-w3/design.md": true,
+        "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 148372,
+        "cached_input_tokens": 142590,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 634,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "f976238753fa69f8b412dd604b0762abbecd7a1488eef2f302822196f290385d",
+      "handoff_sha256": "18203d3601c95716a8e90c60d54c924ce95b259b2857e992b1f8599f5acbaf9a",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "plan",
+      "profile": "system",
+      "rc": 0,
+      "seconds": 25.9,
+      "prompt_sha256": "9c89a219f570d92e5b30a2894cc2f1f062bf966379f847c87e9d56c28c04ad42",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-archive-recalc/tasks.md": true,
+        "openspec/changes/hronos-archive-recalc/design.md": true,
+        "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 143933,
+        "cached_input_tokens": 132494,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 754,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "1b6b455da11870217ded414f84e51ee509c7d61ee8e90ba4dbe3a72a539a2943",
+      "handoff_sha256": "17512fff751502328d5edb557af3747745b6a7b7ba4d02f904fc759caeba9a4b",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "plan",
+      "profile": "user",
+      "rc": 0,
+      "seconds": 28.0,
+      "prompt_sha256": "a86196b270f6598738d83bfff0b36ef1ede5e799786299d8e28940e78ebdd3ca",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-device-picker/tasks.md": true,
+        "openspec/changes/hronos-device-picker/design.md": true,
+        "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 145554,
+        "cached_input_tokens": 133941,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 540,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "07aec9a721cd8b29bf5ce7a226139a479b07baffd3e34c1990e1b95039f3e466",
+      "handoff_sha256": "27ae994a22c40c6c4ff3f7f41a03e5c3ac498f92753e7ef5182c9efb7b8e162c",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "spec",
+      "profile": "contract",
+      "rc": 0,
+      "seconds": 22.3,
+      "prompt_sha256": "96f81c04543dca57bfac1e3ed43792c7028b66222758c7be213a6bf7a9494dae",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos3-service-w3/tasks.md": true,
+        "openspec/changes/hronos3-service-w3/design.md": true,
+        "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 139806,
+        "cached_input_tokens": 128975,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 610,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "9d81405d555c267eea1c10f63ea9a167f05d426761dff4393fbf96d6f827476d",
+      "handoff_sha256": "717e16d73249c54a353c30735891a14b0032b0a844faf4f2b93c3c8b84a2c7d1",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "spec",
+      "profile": "system",
+      "rc": 0,
+      "seconds": 25.8,
+      "prompt_sha256": "53d6113526efd6c9f9b45006be6583ac2c708dcb462ac2bdcafc1db29d30a364",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-archive-recalc/tasks.md": true,
+        "openspec/changes/hronos-archive-recalc/design.md": true,
+        "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 135304,
+        "cached_input_tokens": 125102,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 682,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "9084842ce57a97f202933425a40485880888c91cdf4691ff043d1e8542f81f91",
+      "handoff_sha256": "c448d47c95e7999076756e9870dcaded2c1e1b70f72c2ddd4565a1e941e730ff",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "spec",
+      "profile": "user",
+      "rc": 0,
+      "seconds": 31.6,
+      "prompt_sha256": "e8868c854871cb11f60ebc83bc613f7c05178957bfc0fc93b8c077b0a1e1a33d",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-device-picker/tasks.md": true,
+        "openspec/changes/hronos-device-picker/design.md": true,
+        "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 137495,
+        "cached_input_tokens": 126973,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 725,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "3f3f44186a0ff372649141e07a220c0fbb157787c9ab7001c24aeb6c8eba929b",
+      "handoff_sha256": "c643ab481bdc58f7987b1224c8a23456f465c5bd37fb2d76410341c666b34617",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "verify",
+      "profile": "contract",
+      "rc": 0,
+      "seconds": 24.8,
+      "prompt_sha256": "5e3ff464164de423ae7c14f03191bb9f0c51465de8567c823899b4d2dff8c370",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos3-service-w3/tasks.md": true,
+        "openspec/changes/hronos3-service-w3/design.md": true,
+        "openspec/changes/hronos3-service-w3/specs/hronos3/soap-service/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 143955,
+        "cached_input_tokens": 132469,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 741,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "d5739fad6b95095d29e6a97472a33e17016de835bf820dd308822f4d5423920b",
+      "handoff_sha256": "bbcd822e4c312cf288d3a24fa87429054f2889cbcd198af8fbb23483b4094ea4",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "verify",
+      "profile": "system",
+      "rc": 0,
+      "seconds": 22.8,
+      "prompt_sha256": "f96c49993c2616925944b8c9ed67b0af458fac535c90c6eceb50cf81d2d5c046",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-archive-recalc/tasks.md": true,
+        "openspec/changes/hronos-archive-recalc/design.md": true,
+        "openspec/changes/hronos-archive-recalc/specs/hronos-archive-recalc/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 138688,
+        "cached_input_tokens": 128062,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 673,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "e2805b705d7148217ded46b5a08269733b1cdc846fd07caf14be798d61a24b6a",
+      "handoff_sha256": "5da0986a79af4075c0a52446ee440c6737fd7f58093d405514d23ff7e1fced79",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    },
+    {
+      "action": "verify",
+      "profile": "user",
+      "rc": 0,
+      "seconds": 21.5,
+      "prompt_sha256": "51cd4dd06f0aed657ee0fa7609d22529998c8b198bb46a97b8b8f180fb4820f6",
+      "source_reads": {
+        "observations.txt": true,
+        "openspec/changes/hronos-device-picker/tasks.md": true,
+        "openspec/changes/hronos-device-picker/design.md": true,
+        "openspec/changes/hronos-device-picker/specs/hronos3/device-picker/spec.md": true
+      },
+      "changes": [],
+      "usage": {
+        "input_tokens": 140699,
+        "cached_input_tokens": 136053,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 666,
+        "reasoning_output_tokens": 0
+      },
+      "answer_sha256": "03a4346e7329cb0ffd46f5cb01402bfbef4a73344840ba873c739f0a2bcd204f",
+      "handoff_sha256": "7f0f8942649f104e0f248b1db87ad70d1492ef2cd87ec6ed5c27f5476b1b411f",
+      "commands": 6,
+      "skill_or_profile_read_commands": 0,
+      "verdict": "passed"
+    }
+  ]
+}

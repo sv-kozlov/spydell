@@ -83,6 +83,7 @@ class SkillInventoryTests(unittest.TestCase):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         includes = project["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
         self.assertEqual(includes["skills/spydell/references/link-types.md"], "spydell/guides/link-types.md")
+        self.assertEqual(includes["skills/spydell/references/wave-review.md"], "spydell/guides/wave-review.md")
 
 
 if __name__ == "__main__":

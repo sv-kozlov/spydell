@@ -108,6 +108,53 @@ def commands():
     return list(entries.values())
 
 
+def openspec_config(project):
+    """Report local config scope and references without fetching or trusting stores."""
+    paths = [project.planning / 'openspec' / name for name in ('config.yaml', 'config.yml')]
+    present = [p for p in paths if p.exists() or p.is_symlink()]
+    result = {'status': 'unknown', 'root': str(project.root), 'planning': str(project.planning),
+              'store': project.store, 'scope': 'local config only', 'warnings': [], 'references': []}
+    if not present:
+        return result
+    if (len(present) != 1 or present[0].is_symlink() or present[0].resolve() != present[0]
+        or not present[0].is_file() or present[0].stat().st_nlink != 1):
+        return {**result, 'status': 'problem', 'warnings': ['Неоднозначный файл конфигурации']}
+    try:
+        data = yaml.safe_load(present[0].read_text(encoding='utf-8'))
+        if not isinstance(data, dict):
+            raise ValueError()
+    except (OSError, UnicodeError, yaml.YAMLError, ValueError):
+        return {**result, 'status': 'problem', 'warnings': ['Конфигурация недоступна или неверна']}
+    known = {'schema', 'context', 'rules', 'operations', 'store', 'references', 'skillsScope', 'lifecycle', 'presets'}
+    result['warnings'].extend(f'Неизвестное поле конфигурации: {key}' for key in data if key not in known)
+    refs = data.get('references', [])
+    if not isinstance(refs, list):
+        result['warnings'].append('references должен быть списком')
+        refs = []
+    stores = None
+    if refs:
+        try:
+            command = subprocess.run(['openspec', 'store', 'list', '--json'], cwd=project.planning,
+                                     stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10,
+                                     env={**os.environ, 'OPENSPEC_TELEMETRY': '0', 'DO_NOT_TRACK': '1'}, check=True)
+            stores = {row['id']: row['root'] for row in json.loads(command.stdout)['stores']}
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+            result['warnings'].append('Регистрация внешних хранилищ недоступна')
+    for ref in refs:
+        name = ref if isinstance(ref, str) else ref.get('id') if isinstance(ref, dict) else None
+        if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', name):
+            result['warnings'].append('Некорректная ссылка на хранилище')
+            continue
+        root = stores.get(name) if stores is not None else None
+        specs = Path(root) / 'openspec/specs' if isinstance(root, str) else None
+        result['references'].append({'id': name, 'registered': name in stores if stores is not None else None,
+                                     'available': specs.is_dir() if specs else False if stores is not None else None,
+                                     'content_read': False, 'trusted': False})
+    result['presets_configured'] = isinstance(data.get('presets'), list) and bool(data['presets'])
+    result['status'] = 'warning' if result['warnings'] or any(r['available'] is False for r in result['references']) else 'ok'
+    return result
+
+
 def client(config, kind, current):
     row = dict(config=str(config), status="unknown", live="unknown")
     if not config.is_file():
@@ -120,6 +167,15 @@ def client(config, kind, current):
         if not service:
             return row
         command, args = service.get("command"), service.get("args", [])
+        if (
+            command == "python3"
+            and isinstance(args, list)
+            and args[:-1] in (["-I", "-c"], ["-c"])
+            and isinstance(args[-1], str) and args[-1].strip()
+            and service.get("env", {}).get("SPYDELL_PLUGIN_ROOT") == "${CLAUDE_PLUGIN_ROOT}"
+            and service.get("enabled") is not False
+        ):
+            return dict(row, reason="Запуск через плагин требует проверки в клиенте")
         if (
             not isinstance(command, str)
             or not isinstance(args, list)
@@ -233,7 +289,7 @@ def observed(row, proof, project, current):
     confirmed = (
         proof.get("root") == str(project.root)
         and proof.get("server_version") == expected
-        and proof.get("method") in ("ask", "execute")
+        and proof.get("method") in ("ask", "execute", "init")
         and proof.get("target") == current.get("target")
         and bool(current.get("target"))
         and row.get("configured", {}).get("target") == proof.get("target")
@@ -329,6 +385,7 @@ def diagnostics(
         running=info,
         commands=commands(),
         openspec=native,
+        openspec_config=openspec_config(project),
         schema=schema,
         documents=checks,
         skills=skill_report(project, skills),

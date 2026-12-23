@@ -103,6 +103,18 @@ class InstallTests(unittest.TestCase):
         guidance = yaml.safe_load(config.read_text(encoding="utf-8"))["operations"]["apply"]["guidance"]
         self.assertEqual(guidance, [*current, user])
 
+    def test_upgrade_replaces_old_acceptance_task_rules_without_touching_user_rules(self):
+        example = yaml.safe_load((ROOT / 'openspec/config.example.yaml').read_text(encoding='utf-8'))
+        superseded = yaml.safe_load((ROOT / 'openspec/superseded.yaml').read_text(encoding='utf-8'))
+        old = superseded[:3]
+        self.assertEqual(len(old), 3)
+        config = self.project / 'openspec/config.yaml'
+        config.parent.mkdir()
+        config.write_text(yaml.safe_dump({'rules': {'tasks': old + ['User task rule']}}), encoding='utf-8')
+        self.invoke('--project', self.project, '--project-only')
+        actual = yaml.safe_load(config.read_text(encoding='utf-8'))['rules']['tasks']
+        self.assertEqual(actual, ['User task rule', *example['rules']['tasks']])
+
     def test_upgrade_replaces_superseded_context_and_keeps_user_context(self):
         example = yaml.safe_load((ROOT / "openspec/config.example.yaml").read_text(encoding="utf-8"))
         superseded = yaml.safe_load((ROOT / "openspec/superseded.yaml").read_text(encoding="utf-8"))

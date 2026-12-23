@@ -26,6 +26,29 @@ class Diagnostics(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
+    def test_config_reports_unknown_fields_and_unavailable_references(self):
+        path = self.root / 'openspec/config.yaml'
+        path.parent.mkdir()
+        path.write_text('schema: spydell\ncontex: typo\nreferences:\n  - missing\npresets: []\n')
+        response = type('Process', (), {'stdout': '{"stores": []}'})()
+        with patch('spydell.doctor.subprocess.run', return_value=response):
+            data = doctor.openspec_config(self.project)
+        self.assertEqual(data['status'], 'warning')
+        self.assertEqual(data['root'], str(self.root))
+        self.assertEqual(data['planning'], str(self.root))
+        self.assertTrue(any('contex' in item for item in data['warnings']))
+        self.assertEqual(data['references'][0]['available'], False)
+        self.assertFalse(data['references'][0]['content_read'])
+        self.assertFalse(data['references'][0]['trusted'])
+
+    def test_plugin_launcher_needs_client_confirmation(self):
+        config = ROOT / ".mcp.json"
+        with patch("spydell.doctor.subprocess.run") as run:
+            row = doctor.client(config, "claude", {})
+        run.assert_not_called()
+        self.assertEqual((row["status"], row["live"]), ("unknown", "unknown"))
+        self.assertIn("плагин", row["reason"])
+
     def test_build_aliases_live_configuration_and_documents(self):
         for label in ("one", "two"):
             base = self.root / label
@@ -82,6 +105,7 @@ class Diagnostics(unittest.TestCase):
             server_version=b["version"] + "+" + b["build"],
         )
         self.assertEqual(doctor.observed(row, proof, self.project, b)["live"], "ok")
+        self.assertEqual(doctor.observed(row, {**proof, "method": "init"}, self.project, b)["live"], "ok")
         for args in (
             ["--root", str(self.root / "other"), "mcp"],
             ["--root=/other", "mcp"],
@@ -152,8 +176,10 @@ class Diagnostics(unittest.TestCase):
         path = target / "schema.yaml"
         source = path.read_text()
         path.write_text(source.replace("tracks: tasks.md", "tracks: other.md"))
-        with self.assertRaisesRegex(StateError, "совместимую схему"):
+        with self.assertRaisesRegex(StateError, r"apply\.tracks.*tasks\.md.*совместимую схему") as error:
             reader.call("execute", query)
+        self.assertIn(str(path), str(error.exception))
+        self.assertIn('"**/tasks.md"', str(error.exception))
         self.assertTrue(
             reader.call("ask", dict(question="independence", paths=["AGENTS.md"]))[
                 "hits"
@@ -164,6 +190,9 @@ class Diagnostics(unittest.TestCase):
         self.assertEqual(schema["path"], str(path))
         self.assertEqual(schema["version"], 1)
         self.assertNotEqual(source, path.read_text())
+        path.write_text(source.replace("tracks: tasks.md", 'tracks: "**/tasks.md"'))
+        with self.assertRaisesRegex(StateError, r'"\*\*/tasks\.md".*generates.*apply\.tracks'):
+            reader.call("execute", query)
         path.write_text(source)
         restored = reader.call("execute", query)
         self.assertNotIn("commands", restored)

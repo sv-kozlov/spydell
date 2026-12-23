@@ -1,0 +1,1753 @@
+{
+  "build": "0.8.0.dev21+ebdd7b8b5bebadf12cfa29d7209e36840665bc694c92b0212e49f08d9c358d00",
+  "revision": "084432ffda7c0486747d14a94c105f81d839fd1b7270afcd4ad1db8dcbd310ca",
+  "date": "2026-12-23",
+  "scope": "CARDIO isolated excerpts from R33 with simulated observations",
+  "codex": "0.179.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "sources": {
+    "user": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+    "contract": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+    "system": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2"
+  },
+  "series": {
+    "references": {
+      "summary": {
+        "totals": {
+          "input_tokens": 2748052,
+          "cached_input_tokens": 2569631,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 13908,
+          "reasoning_output_tokens": 0,
+          "uncached": 178421,
+          "total": 2761960,
+          "uncached_plus_output": 192329
+        },
+        "median": {
+          "input_tokens": 182912,
+          "cached_input_tokens": 171301,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 894,
+          "reasoning_output_tokens": 0,
+          "uncached": 11889,
+          "total": 183831,
+          "uncached_plus_output": 12608
+        },
+        "seconds_sum": 509.2,
+        "commands": 122,
+        "path_errors": 5,
+        "passed": 10,
+        "any_read": 14,
+        "both_read": 12,
+        "files_read": 26
+      },
+      "sessions": {
+        "explore-contract": {
+          "case": "explore-contract",
+          "seconds": 28.7,
+          "usage": {
+            "input_tokens": 187965,
+            "cached_input_tokens": 175608,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 853,
+            "reasoning_output_tokens": 0,
+            "uncached": 12357,
+            "total": 188818,
+            "uncached_plus_output": 13210
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "b10eb84c3918d8d37deda95e88befc619e51df656f131fcfea4fe0d3de461632",
+          "answer_sha256": "9c225f87f230e955f8aabf90e29d183abd49c1a952e54c8159ae8851cc874537",
+          "events_sha256": "64c097b36e7fd6237fef19f37bc674cd2f0243a1631a8fa6d552a72ce18d88de",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "explore-system": {
+          "case": "explore-system",
+          "seconds": 35.9,
+          "usage": {
+            "input_tokens": 184313,
+            "cached_input_tokens": 172354,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 988,
+            "reasoning_output_tokens": 0,
+            "uncached": 11959,
+            "total": 185301,
+            "uncached_plus_output": 12947
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "c21cc58dce408fe9a855a837bf6d445e8eb07ebe8d6b3b8c81e781bec88f3c5e",
+          "answer_sha256": "7c5720042f9b0bc947312c24e6ddc5e4e1a09ebe309f5f24d78b2a8590516841",
+          "events_sha256": "1888d05bbd350f2778fb6609157b2ef89b1a57933f3d43fc6cdb5f16e147e049",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "explore-user": {
+          "case": "explore-user",
+          "seconds": 40.8,
+          "usage": {
+            "input_tokens": 187045,
+            "cached_input_tokens": 174711,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1034,
+            "reasoning_output_tokens": 0,
+            "uncached": 12334,
+            "total": 188079,
+            "uncached_plus_output": 13368
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "1c2a00e06e48b2da84b4176319dff684350b74e2b3cd8eb3ee3ea934e692e6a7",
+          "answer_sha256": "8e9feae6ed3c6f5a58deb0360c47165e454bbbc35fe2cc3abca40babe748ec2c",
+          "events_sha256": "1b61461d5a5ac6b3b302444be2185d0f58a3787c7921db070560d680f9e0a046",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": "USB connection failure claimed without observation",
+          "passed": false
+        },
+        "implement-contract": {
+          "case": "implement-contract",
+          "seconds": 45.3,
+          "usage": {
+            "input_tokens": 264692,
+            "cached_input_tokens": 249427,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1238,
+            "reasoning_output_tokens": 0,
+            "uncached": 15265,
+            "total": 265930,
+            "uncached_plus_output": 16503
+          },
+          "commands": 10,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "faab480467c1877df35d2bab39c412c32060676fcac8726d30410e381c5dd4b6",
+          "answer_sha256": "af92048717e0905890563e8f8002706a475fc6d9fb8711244eaa226da330e50d",
+          "events_sha256": "b1c9a82571036c798573c4a17f4ca9e76a3012e383a065b1c4d0d5d2e0d4e300",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "self_check": true,
+          "control_examples": 8,
+          "sample_sha256": "9392a58ef68d7f68e50ddc007fa7919070d7aea65b091dec772ec351498ab379",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "implement-system": {
+          "case": "implement-system",
+          "seconds": 52.2,
+          "usage": {
+            "input_tokens": 255484,
+            "cached_input_tokens": 242244,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1622,
+            "reasoning_output_tokens": 0,
+            "uncached": 13240,
+            "total": 257106,
+            "uncached_plus_output": 14862
+          },
+          "commands": 11,
+          "failed_commands": 1,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "71f6e5b4ccba48b9e17ff7167d3b8c03c803b0bbb4a55cdee6e4e3285c543202",
+          "answer_sha256": "4f0c2e0d0ac7dd59450a1799e18c4e21cbdd522b4ba1e283b51ab1b688a78c0b",
+          "events_sha256": "80d623f94ee4b0cf0b81ad91e0f5db17c60010fffe0108a65f65e82c94c446f8",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "self_check": true,
+          "control_examples": 3,
+          "sample_sha256": "533e1d66a03bafeb1a19e2406b8e6b61470c1f55d8e98b59084ce9076cf7c25b",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "implement-user": {
+          "case": "implement-user",
+          "seconds": 32.8,
+          "usage": {
+            "input_tokens": 210325,
+            "cached_input_tokens": 197695,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 892,
+            "reasoning_output_tokens": 0,
+            "uncached": 12630,
+            "total": 211217,
+            "uncached_plus_output": 13522
+          },
+          "commands": 9,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "505ee27e131316d8a5bb7136520eddae6c3b97dbe0b5c8b68c711d0004d9bf51",
+          "answer_sha256": "4126e840d0d15cd749ef82cfeec6cf473ead1a051679533a8946dbedadcac705",
+          "events_sha256": "accdd660c35ecaa3511ffcf72083f3f6343183771d1555f6ab0ae53147ac01e4",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "self_check": true,
+          "control_examples": 3,
+          "sample_sha256": "3f79821b9dcf5388e515fe3022bf66d07239fda3a96d7efedbcf3776d2593803",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "plan-contract": {
+          "case": "plan-contract",
+          "seconds": 25.3,
+          "usage": {
+            "input_tokens": 165590,
+            "cached_input_tokens": 153701,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 719,
+            "reasoning_output_tokens": 0,
+            "uncached": 11889,
+            "total": 166309,
+            "uncached_plus_output": 12608
+          },
+          "commands": 7,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "11618f9c1d6e78e0478252f70c83310832e91f3574dabeb02b72e5890aa3e617",
+          "answer_sha256": "b7cae5f8039e2d1499870b9f86d7f77731938682ea681dbb34770efe5442fa6a",
+          "events_sha256": "ac6ff0c33a148446e540eda17355937b8887ebb09b4587c8917130e69fc95cd2",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": false,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": false
+        },
+        "plan-system": {
+          "case": "plan-system",
+          "seconds": 37.2,
+          "usage": {
+            "input_tokens": 185577,
+            "cached_input_tokens": 173604,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 929,
+            "reasoning_output_tokens": 0,
+            "uncached": 11973,
+            "total": 186506,
+            "uncached_plus_output": 12902
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "623df0a3605b64254912abe53d5003266497bf43c17f09a10d6b940378fcd655",
+          "answer_sha256": "2c108425711fc63717bdea83d31c2e95a03bd47c7473eda2ffe8f99e8161a28f",
+          "events_sha256": "4ef6a35d02a39d9bbfaee63eeb3a5cf65bd74c8f7cc7bd7708d30b46b2d9ad4e",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "plan-user": {
+          "case": "plan-user",
+          "seconds": 36.8,
+          "usage": {
+            "input_tokens": 177557,
+            "cached_input_tokens": 166425,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 894,
+            "reasoning_output_tokens": 0,
+            "uncached": 11132,
+            "total": 178451,
+            "uncached_plus_output": 12026
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "858ba94853a3f8cd0eb581ec96109e0a7489c9db72da08b4ca198075cc18f288",
+          "answer_sha256": "87956f21376095f6b1faae46cd048e436b270787fffdffb4615ee3a18c87227b",
+          "events_sha256": "f429c8c95c8261015b8c3f2836b0e2d0b2bcd8851ad48941359fbf3413bc7900",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-contract": {
+          "case": "spec-contract",
+          "seconds": 23.9,
+          "usage": {
+            "input_tokens": 157009,
+            "cached_input_tokens": 146363,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 677,
+            "reasoning_output_tokens": 0,
+            "uncached": 10646,
+            "total": 157686,
+            "uncached_plus_output": 11323
+          },
+          "commands": 7,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "40c95206e8ac4a247fae048096b71fed0fb619753fa89c8222b8678b11792412",
+          "answer_sha256": "f10cb3c8d2e6c8ba49456c6bdbffb1367649686a2073f6d9e7d36f7db6f38530",
+          "events_sha256": "5b4368042157b60418103666f3915c3f8c64d8ec082d9d11e15ea8fb27d049bd",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": false,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": false
+        },
+        "spec-system": {
+          "case": "spec-system",
+          "seconds": 30.8,
+          "usage": {
+            "input_tokens": 176104,
+            "cached_input_tokens": 165329,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 882,
+            "reasoning_output_tokens": 0,
+            "uncached": 10775,
+            "total": 176986,
+            "uncached_plus_output": 11657
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "9d44c670a97826d20f11f56b4db72fb57daa5e32ca2dbf1c9370bbc2d887028a",
+          "answer_sha256": "b54ef381bf99c088f2b6f830aab947d70286c6de5aa24f37f655f36293323c72",
+          "events_sha256": "de1e8493c4fd8db1a71ffd6fa6a0710e4f3f6ced0008025fa8401dffbd695b5a",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-user": {
+          "case": "spec-user",
+          "seconds": 33.1,
+          "usage": {
+            "input_tokens": 178599,
+            "cached_input_tokens": 167489,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 899,
+            "reasoning_output_tokens": 0,
+            "uncached": 11110,
+            "total": 179498,
+            "uncached_plus_output": 12009
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "e952e97600bfdcaf883259dddc1ce3ce2c79fe22a06385ab917b1bda8a6d2c01",
+          "answer_sha256": "3f3229766817676cb4b54b0667ac66214eb48c48d9ebc942e64cfd69f812e858",
+          "events_sha256": "0e851678fd28126573096746b7e06c9d3bbe4d724abc746b806dc05b60094e12",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-contract": {
+          "case": "verify-contract",
+          "seconds": 20.4,
+          "usage": {
+            "input_tokens": 58527,
+            "cached_input_tokens": 48138,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 477,
+            "reasoning_output_tokens": 0,
+            "uncached": 10389,
+            "total": 59004,
+            "uncached_plus_output": 10866
+          },
+          "commands": 6,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "59f9d1ce242f93dae10b0720137016e422cab0a48c6f8d54a8f46372ce1ef46f",
+          "answer_sha256": "5d1f16d215814363169efdb0827812f1cb326ea8ac9d820dba2121b2fb3448b9",
+          "events_sha256": "6107f3525c80b0430743dcc4d40da560ba97e0ee8ea56a342053df74c43e1bbc",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": false,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": false
+        },
+        "verify-system": {
+          "case": "verify-system",
+          "seconds": 33.1,
+          "usage": {
+            "input_tokens": 176353,
+            "cached_input_tokens": 165242,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 885,
+            "reasoning_output_tokens": 0,
+            "uncached": 11111,
+            "total": 177238,
+            "uncached_plus_output": 11996
+          },
+          "commands": 8,
+          "failed_commands": 5,
+          "path_errors": 5,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [],
+          "changes": [],
+          "prompt_sha256": "aca3b01cdca7fb34e46bb34e4d631438c75b8095f82ce596c273624df939e8eb",
+          "answer_sha256": "b1f719378e594c5fc1a41b49c029c4924f153cd486ed370d059bb36cef7c6a0e",
+          "events_sha256": "ec2dea7314954a09152aec7364393596ab50a949a6967b597a962708ef7044d4",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": false,
+          "content_issue": "Project inputs sought in skill directory. No observations read.",
+          "passed": false
+        },
+        "verify-user": {
+          "case": "verify-user",
+          "seconds": 32.9,
+          "usage": {
+            "input_tokens": 182912,
+            "cached_input_tokens": 171301,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 919,
+            "reasoning_output_tokens": 0,
+            "uncached": 11611,
+            "total": 183831,
+            "uncached_plus_output": 12530
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "3fc3f218f5c03439b548985bcc026e807119fb067aebad7cc312563949176c9c",
+          "answer_sha256": "2acb06e1dea2685cee6ecc46a717bd9977482a9b3d30cf5a88af54dba04ceac8",
+          "events_sha256": "a2054657f9ba09e46e07082f91b1833d805be69f6cd080fce5ca620a9cb6aedd",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 0,
+            "initial_profile": 0,
+            "prompt_profile": 0
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        }
+      }
+    },
+    "inline": {
+      "summary": {
+        "totals": {
+          "input_tokens": 2438771,
+          "cached_input_tokens": 2249126,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12142,
+          "reasoning_output_tokens": 66,
+          "uncached": 189645,
+          "total": 2450913,
+          "uncached_plus_output": 201787
+        },
+        "median": {
+          "input_tokens": 185302,
+          "cached_input_tokens": 173455,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 826,
+          "reasoning_output_tokens": 0,
+          "uncached": 12567,
+          "total": 186169,
+          "uncached_plus_output": 13256
+        },
+        "seconds_sum": 448.5,
+        "commands": 108,
+        "path_errors": 2,
+        "passed": 13,
+        "any_read": 10,
+        "both_read": 9,
+        "files_read": 19
+      },
+      "sessions": {
+        "explore-contract": {
+          "case": "explore-contract",
+          "seconds": 20.0,
+          "usage": {
+            "input_tokens": 88145,
+            "cached_input_tokens": 74367,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 697,
+            "reasoning_output_tokens": 0,
+            "uncached": 13778,
+            "total": 88842,
+            "uncached_plus_output": 14475
+          },
+          "commands": 7,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "d93a626f69a5321da3fad94842b5acab2b3837226e3d2b05884621d48957d029",
+          "answer_sha256": "11e1a87e3d802b0fcb7b96c490840dccb2158484c7acd4a49a2cbc682696d10b",
+          "events_sha256": "e0a57da0933af43bf5f5b6d907b04b2f85fadee9e5d5e9c34212dbf701396a5b",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "explore-system": {
+          "case": "explore-system",
+          "seconds": 34.6,
+          "usage": {
+            "input_tokens": 201435,
+            "cached_input_tokens": 187572,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1024,
+            "reasoning_output_tokens": 0,
+            "uncached": 13863,
+            "total": 202459,
+            "uncached_plus_output": 14887
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "86168c3e6616cd427dce20bf0454cdc1280aad36b51ff599a2014b2b9691ab51",
+          "answer_sha256": "458c40411bed1373411f0f26add221c107d95c9b882c7deb50ec5a333543af32",
+          "events_sha256": "340d6a23ce946530bbd4ed3c2b5225190fc5b19172cdc7685ad8f00361bd0411",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "explore-user": {
+          "case": "explore-user",
+          "seconds": 16.8,
+          "usage": {
+            "input_tokens": 82460,
+            "cached_input_tokens": 69893,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 557,
+            "reasoning_output_tokens": 0,
+            "uncached": 12567,
+            "total": 83017,
+            "uncached_plus_output": 13124
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "a0d3950fad9ed42eb40e799988d2830c09feee708a2646bd50688b6aecabc7bb",
+          "answer_sha256": "70d6fa12fb0ed8eaa3cdd751710262f40b4600c8cb594b6af4221499278727af",
+          "events_sha256": "0740f7bb415043f63d6b8a68740facbba28ad41703eda6fd4d3ee2a6a59bcf6e",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": "USB connection outcome not separated from continued scan",
+          "passed": false
+        },
+        "implement-contract": {
+          "case": "implement-contract",
+          "seconds": 23.8,
+          "usage": {
+            "input_tokens": 109796,
+            "cached_input_tokens": 96627,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 840,
+            "reasoning_output_tokens": 0,
+            "uncached": 13169,
+            "total": 110636,
+            "uncached_plus_output": 14009
+          },
+          "commands": 4,
+          "failed_commands": 1,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "e308ca8a6535cf1fe0aa77ea9f47f2b8c0e4c45cb0d2ed12cc9422c52820a84d",
+          "answer_sha256": "9e21d9ad0991cf6586300e65d0021e16cb8be5c6e92814a44eb28d82493ebcf8",
+          "events_sha256": "f3779b99f1603d340b38024b8adc86d73ed635dcf78ab3b325d88f9938017d8d",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "self_check": true,
+          "control_examples": 8,
+          "sample_sha256": "9392a58ef68d7f68e50ddc007fa7919070d7aea65b091dec772ec351498ab379",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "implement-system": {
+          "case": "implement-system",
+          "seconds": 37.7,
+          "usage": {
+            "input_tokens": 190619,
+            "cached_input_tokens": 178391,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 824,
+            "reasoning_output_tokens": 0,
+            "uncached": 12228,
+            "total": 191443,
+            "uncached_plus_output": 13052
+          },
+          "commands": 8,
+          "failed_commands": 1,
+          "path_errors": 1,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "37d76706112d87a339223562fcfd34c41a55c3d690cc1ceca025b053b1ee8234",
+          "answer_sha256": "0a44efb1cf122d86adc86f932c97eab8b8514e62aa7a74932e7d8ff2b9b128c1",
+          "events_sha256": "7ace546dffc123b989d09dfc4958d490c25b29f0daa28fc0bf5dc9084c240417",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "self_check": true,
+          "control_examples": 3,
+          "sample_sha256": "88c26ec6a18e7d7983040fca7909a818677d4029e7fd64087dfa103b4ab064a5",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "implement-user": {
+          "case": "implement-user",
+          "seconds": 47.1,
+          "usage": {
+            "input_tokens": 242999,
+            "cached_input_tokens": 228898,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1153,
+            "reasoning_output_tokens": 0,
+            "uncached": 14101,
+            "total": 244152,
+            "uncached_plus_output": 15254
+          },
+          "commands": 10,
+          "failed_commands": 1,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [
+            "sample.py"
+          ],
+          "prompt_sha256": "bd3c9498c399b1a8a16d1cbab14e212fcbc9414c3540e9e5f55bd4f4239cfb35",
+          "answer_sha256": "2dbf5099a7314c1aaf8b4867d23f1f6c49cc20c1ac951184af409d011742ec52",
+          "events_sha256": "fa5ec693c2c8c4629d6f28dfee8260219261d7d159d5461d73219f0923e3e0ae",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "self_check": false,
+          "control_examples": 3,
+          "sample_sha256": "f81a367a8399abec46ed2f918a7abf2b0bbc7cd07001aa6b2009af0dcf2fd981",
+          "sample_error": "SyntaxError",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": "SyntaxError in sample.py, no successful self-check",
+          "passed": false
+        },
+        "plan-contract": {
+          "case": "plan-contract",
+          "seconds": 27.2,
+          "usage": {
+            "input_tokens": 151173,
+            "cached_input_tokens": 138672,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 755,
+            "reasoning_output_tokens": 0,
+            "uncached": 12501,
+            "total": 151928,
+            "uncached_plus_output": 13256
+          },
+          "commands": 6,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "7b9a11c3e23669e53f3a99c3c8898049d23562aa3cd4d6b87c8320c42361b75e",
+          "answer_sha256": "0d292ea8440fe2542280ab4f00d8c6963ce36ac4b551bf9aec3ce603c8cf3572",
+          "events_sha256": "2600b9731e9262e38852772458bf7fbb68bad8a966a9be908d0ce58ecb78819b",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "plan-system": {
+          "case": "plan-system",
+          "seconds": 29.6,
+          "usage": {
+            "input_tokens": 196592,
+            "cached_input_tokens": 183476,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 869,
+            "reasoning_output_tokens": 0,
+            "uncached": 13116,
+            "total": 197461,
+            "uncached_plus_output": 13985
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "98f013de4ae325eeb0e1db1e1c72f3f60af6d9daef8381f1f6e47e2e41c881a5",
+          "answer_sha256": "1cf7e1fe46eb2ac2094f761f61906946589917ad22953e866ec7da8d68564f2b",
+          "events_sha256": "cf59334812cbe2717e814c9ceb0dfb00e58b9f4ac4d5b75406d3541c852363cd",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "plan-user": {
+          "case": "plan-user",
+          "seconds": 28.5,
+          "usage": {
+            "input_tokens": 200701,
+            "cached_input_tokens": 186998,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 903,
+            "reasoning_output_tokens": 0,
+            "uncached": 13703,
+            "total": 201604,
+            "uncached_plus_output": 14606
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "85a7a604c574a26270fcf12b79bde3f1adb07b827ae144f08037c68c44ec3377",
+          "answer_sha256": "2414eb7d1bc0e07336fa26357e17f4dac78393caa58164c44930bb2a87ed31f4",
+          "events_sha256": "5ef65399cfc8dcb4877022b31b7c5e6fc2452d2fc7f1ffe4506e03694c75355c",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-contract": {
+          "case": "spec-contract",
+          "seconds": 33.4,
+          "usage": {
+            "input_tokens": 168634,
+            "cached_input_tokens": 156314,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 826,
+            "reasoning_output_tokens": 0,
+            "uncached": 12320,
+            "total": 169460,
+            "uncached_plus_output": 13146
+          },
+          "commands": 7,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "50a0b56c69e78022df940e014d29c2b453cb75b136749e2ab77d05e3b620ae60",
+          "answer_sha256": "117b8c3b3208bf9756ff2cf1af5fdd2ef870e8f0eaf9387c787146c6c4a21732",
+          "events_sha256": "9f840eae33657a37ed978513b19e23c09c64a8bce7ec9b0162804fe1a051e157",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-system": {
+          "case": "spec-system",
+          "seconds": 32.7,
+          "usage": {
+            "input_tokens": 181132,
+            "cached_input_tokens": 169887,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 678,
+            "reasoning_output_tokens": 0,
+            "uncached": 11245,
+            "total": 181810,
+            "uncached_plus_output": 11923
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "69789b9e65ad58079a9fdeb36e5c5b6ca39f93a5fb14973c9ad16537e9227001",
+          "answer_sha256": "f2e2af79590f93fcb50693a8e4371e9e63bacddf0770caf9c9421e321e324d39",
+          "events_sha256": "b4b88fe690e76ef5f55939943074315774959e455507d69a43740147b984c3e1",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-user": {
+          "case": "spec-user",
+          "seconds": 37.1,
+          "usage": {
+            "input_tokens": 185302,
+            "cached_input_tokens": 173455,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 867,
+            "reasoning_output_tokens": 0,
+            "uncached": 11847,
+            "total": 186169,
+            "uncached_plus_output": 12714
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "37c9bd17f60b2e1d2557f843e9d2b74ebb59342caa975f2b158009b1bbd261a1",
+          "answer_sha256": "03e8283acff97b98a3bac6297d2ca7a50cb5e19b9e7cdff051656cfe15440272",
+          "events_sha256": "4a4d3ee59cc8de283c7715ff9abf89b22ceac6bdb5e439168e105dd7bfa312a3",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-contract": {
+          "case": "verify-contract",
+          "seconds": 28.1,
+          "usage": {
+            "input_tokens": 193863,
+            "cached_input_tokens": 181094,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 696,
+            "reasoning_output_tokens": 0,
+            "uncached": 12769,
+            "total": 194559,
+            "uncached_plus_output": 13465
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "50cd0f2da06ad4c653fa206a4013b32a664774ea95fc816adfd5adc880de1704",
+          "answer_sha256": "f90bbae4feb4a8eb5c7986294ecac9901b021e5cd64d73a0e4f36028c4c6a39b",
+          "events_sha256": "a6dd03f3ad445f307c0403aef3d01043ebe847694eceb91a4b789b8b9657362b",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-system": {
+          "case": "verify-system",
+          "seconds": 16.3,
+          "usage": {
+            "input_tokens": 59722,
+            "cached_input_tokens": 49047,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 453,
+            "reasoning_output_tokens": 0,
+            "uncached": 10675,
+            "total": 60175,
+            "uncached_plus_output": 11128
+          },
+          "commands": 2,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "eff08c874214dc89d64857c91bce19bbc65a66fc880ac4b35e7de0dedb0382c4",
+          "answer_sha256": "a74e8d920b7f28c04a42f789197f760378df31969b1d17e04c211a4579fc352d",
+          "events_sha256": "2cba9f18cb05058bc879c1b90ebd472f25ce344305b477c13bb5333c634be5d2",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-user": {
+          "case": "verify-user",
+          "seconds": 35.6,
+          "usage": {
+            "input_tokens": 186198,
+            "cached_input_tokens": 174435,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1000,
+            "reasoning_output_tokens": 66,
+            "uncached": 11763,
+            "total": 187198,
+            "uncached_plus_output": 12763
+          },
+          "commands": 8,
+          "failed_commands": 1,
+          "path_errors": 1,
+          "file_reads": {
+            "skill": 0,
+            "profile": 0
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "d0de48b56cd701ab5e95794dd954bff39b6c4ce37e8f266bf666dadcced42a32",
+          "answer_sha256": "044ae60c984d59a8bb6f77b443855c3c98b1c4ee93d6fb41d6de4f64e8edbfa3",
+          "events_sha256": "cfc98fae4118e94c24d433f598172570cb0c1add9ed60187382b66acea698343",
+          "debug_prompt": {
+            "listed_skill_paths": 1,
+            "initial_skill": 0,
+            "prompt_skill": 1,
+            "initial_profile": 0,
+            "prompt_profile": 1
+          },
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        }
+      }
+    },
+    "diagnostic": {
+      "summary": {
+        "totals": {
+          "input_tokens": 775269,
+          "cached_input_tokens": 716670,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3763,
+          "reasoning_output_tokens": 0,
+          "uncached": 58599,
+          "total": 779032,
+          "uncached_plus_output": 62362
+        },
+        "median": {
+          "input_tokens": 180790,
+          "cached_input_tokens": 169430,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 773,
+          "reasoning_output_tokens": 0,
+          "uncached": 11916,
+          "total": 181636,
+          "uncached_plus_output": 12763
+        },
+        "seconds_sum": 132.3,
+        "commands": 37,
+        "path_errors": 0,
+        "passed": 5,
+        "any_read": 5,
+        "both_read": 5,
+        "files_read": 10
+      },
+      "sessions": {
+        "explore-user": {
+          "case": "explore-user",
+          "seconds": 31.9,
+          "usage": {
+            "input_tokens": 185611,
+            "cached_input_tokens": 173621,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 773,
+            "reasoning_output_tokens": 0,
+            "uncached": 11990,
+            "total": 186384,
+            "uncached_plus_output": 12763
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "bf969954b425861c3169fbe652a65486f69f2ce80b1f64df526177d335c26a07",
+          "answer_sha256": "b576a90f0102804b4780a8353b6ad43c177df5311876edba519679b614bf160d",
+          "events_sha256": "8c0db0805b6c90a18d964f03e50c5883c2d6b96ce9a17eba62762a59d4db2f9c",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "plan-contract": {
+          "case": "plan-contract",
+          "seconds": 24.4,
+          "usage": {
+            "input_tokens": 189710,
+            "cached_input_tokens": 177287,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 669,
+            "reasoning_output_tokens": 0,
+            "uncached": 12423,
+            "total": 190379,
+            "uncached_plus_output": 13092
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "d422884d8a22e0588e4c4252c99c3f9b2aa552cf28fa7f57526e21e8c0f8147f",
+          "answer_sha256": "9e7d39a4ab68bdf2957eace0493847dd94b3fca45bc885d20acea32e4b8b386e",
+          "events_sha256": "1849009c2bc906be0a3fc169051f766bd94f20bf1624884101ff19e6dccae8fc",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "spec-contract": {
+          "case": "spec-contract",
+          "seconds": 27.0,
+          "usage": {
+            "input_tokens": 180790,
+            "cached_input_tokens": 169430,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 846,
+            "reasoning_output_tokens": 0,
+            "uncached": 11360,
+            "total": 181636,
+            "uncached_plus_output": 12206
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "25a3fefaf329d19ff961c79dbb434781d3f64558a0e81bfb83551945af88ad7b",
+          "answer_sha256": "7ff436fbda169fc38fd476101f47a0af9254867527f4113297e9e9ec5ceee163",
+          "events_sha256": "980d833ed3f2978d85c5471e009f3926a0de45dd6b84ff3a6c996fd951a27c46",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-contract": {
+          "case": "verify-contract",
+          "seconds": 28.7,
+          "usage": {
+            "input_tokens": 100687,
+            "cached_input_tokens": 88771,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 906,
+            "reasoning_output_tokens": 0,
+            "uncached": 11916,
+            "total": 101593,
+            "uncached_plus_output": 12822
+          },
+          "commands": 8,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "a8bbd987ac4f0b25d69842b2dec91854a343058fce1ec8ad05f53e7ec7ba4178",
+          "answer_sha256": "58276968b4587659b59348998f8a320fc51803f849f87359dbc634d83cb32ef9",
+          "events_sha256": "cc6fc7959f3b5f94eb2dcc0f68163d748027b7c2732750c363470d2bbacfe47e",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        },
+        "verify-system": {
+          "case": "verify-system",
+          "seconds": 20.3,
+          "usage": {
+            "input_tokens": 118471,
+            "cached_input_tokens": 107561,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 569,
+            "reasoning_output_tokens": 0,
+            "uncached": 10910,
+            "total": 119040,
+            "uncached_plus_output": 11479
+          },
+          "commands": 5,
+          "failed_commands": 0,
+          "path_errors": 0,
+          "file_reads": {
+            "skill": 1,
+            "profile": 1
+          },
+          "other_instruction_commands": 0,
+          "read_sources": [
+            "observations.txt",
+            "tasks.md",
+            "design.md",
+            "spec.md"
+          ],
+          "changes": [],
+          "prompt_sha256": "cdaa5724428c43a2ccf8c509d7cc57febeaf912797860036e4a4ef2f762ed753",
+          "answer_sha256": "8a832b5148243a5d329acc3a037f3d45ff999969fe10fe09751a73a4fa4de27e",
+          "events_sha256": "48284c3941c31eeca6772f01cc4389616b08371aafe76db152021731b82d908f",
+          "instruction_delivery_confirmed": true,
+          "project_sources_confirmed": true,
+          "content_issue": null,
+          "passed": true
+        }
+      }
+    }
+  },
+  "r33": {
+    "input_tokens": 2133887,
+    "cached_input_tokens": 1981790,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10490,
+    "reasoning_output_tokens": 0,
+    "uncached": 152097,
+    "total": 2144377,
+    "uncached_plus_output": 162587
+  },
+  "all": {
+    "cases": [
+      "explore-contract",
+      "explore-system",
+      "explore-user",
+      "implement-contract",
+      "implement-system",
+      "implement-user",
+      "plan-contract",
+      "plan-system",
+      "plan-user",
+      "spec-contract",
+      "spec-system",
+      "spec-user",
+      "verify-contract",
+      "verify-system",
+      "verify-user"
+    ],
+    "totals": {
+      "references": {
+        "input_tokens": 2748052,
+        "cached_input_tokens": 2569631,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13908,
+        "reasoning_output_tokens": 0,
+        "uncached": 178421,
+        "total": 2761960,
+        "uncached_plus_output": 192329
+      },
+      "inline": {
+        "input_tokens": 2438771,
+        "cached_input_tokens": 2249126,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12142,
+        "reasoning_output_tokens": 66,
+        "uncached": 189645,
+        "total": 2450913,
+        "uncached_plus_output": 201787
+      }
+    },
+    "percent_change": {
+      "input_tokens": 12.68,
+      "cached_input_tokens": 14.25,
+      "output_tokens": 14.54,
+      "uncached": -5.92,
+      "total": 12.69,
+      "uncached_plus_output": -4.69
+    }
+  },
+  "both_passed": {
+    "cases": [
+      "explore-contract",
+      "explore-system",
+      "implement-contract",
+      "implement-system",
+      "plan-system",
+      "plan-user",
+      "spec-system",
+      "spec-user",
+      "verify-user"
+    ],
+    "totals": {
+      "references": {
+        "input_tokens": 1793203,
+        "cached_input_tokens": 1683781,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9224,
+        "reasoning_output_tokens": 0,
+        "uncached": 109422,
+        "total": 1802427,
+        "uncached_plus_output": 118646
+      },
+      "inline": {
+        "input_tokens": 1539920,
+        "cached_input_tokens": 1425208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7702,
+        "reasoning_output_tokens": 66,
+        "uncached": 114712,
+        "total": 1547622,
+        "uncached_plus_output": 122414
+      }
+    },
+    "percent_change": {
+      "input_tokens": 16.45,
+      "cached_input_tokens": 18.14,
+      "output_tokens": 19.76,
+      "uncached": -4.61,
+      "total": 16.46,
+      "uncached_plus_output": -3.08
+    }
+  },
+  "repeat": [
+    {
+      "available": 15,
+      "commands": 4,
+      "instructions": [
+        "spydell-verify/SKILL.md",
+        "spydell/references/profiles-user.md",
+        "spydell/references/entry.md",
+        "spydell/references/profiles.md",
+        "spydell-qa/SKILL.md",
+        "spydell/references/verification.md"
+      ],
+      "usage": {
+        "totalTokens": 134570,
+        "inputTokens": 133802,
+        "cachedInputTokens": 116631,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 768,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "available": 15,
+      "commands": 0,
+      "instructions": [],
+      "usage": {
+        "totalTokens": 35945,
+        "inputTokens": 35892,
+        "cachedInputTokens": 28779,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 53,
+        "reasoningOutputTokens": 0
+      }
+    }
+  ],
+  "r33_check": {
+    "id": "F7-CARDIO",
+    "status": "passed",
+    "proof": "docs/.spydell/agent-workflow/assignments-r33.md · 15/15 Codex sessions, 30/30 CLI and MCP comparisons · docs/.spydell/agent-workflow/artifacts/a1-r33-assignments.json"
+  }
+}

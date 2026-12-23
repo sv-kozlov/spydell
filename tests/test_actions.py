@@ -155,6 +155,21 @@ class Dialogue(unittest.TestCase):
 
 
 class ActionChecks(Sandbox):
+    def test_invalid_lifecycle_clears_previously_ready_candidates_and_trial(self):
+        from types import SimpleNamespace
+        from spydell.actions import check
+
+        state = SimpleNamespace(
+            schema='spec-driven', directory=self.root / 'demo', valid=True,
+            status={'artifacts': []}, apply={'lifecycleError': {'message': 'invalid'}, 'contextFiles': {}})
+        initial = {'issues': [], 'blockers': {}, 'candidates': ['1.1'], 'next': 'ready',
+                   'trial': {'task': '1.1'}}
+        with patch('spydell.actions.assess', return_value=initial):
+            result = check(state, 'implement')
+        self.assertEqual(result['candidates'], [])
+        self.assertNotIn('trial', result)
+        self.assertIn('СТОП', result['next'])
+
     def test_guides_are_scoped_and_recoverable(self):
         reader = Reader(self.project)
         for action in GUIDES:
@@ -175,6 +190,12 @@ class ActionChecks(Sandbox):
         self.assertTrue(links_guide["complete"], links_guide["issues"])
         self.assertIn("link-types.md", {h["path"].split("/")[-1] for h in links_guide["hits"]})
         self.assertIn("spydell:evid", str(links_guide["hits"]))
+        wave_guide = reader.call(
+            "ask", {"source": "guide", "question": "пункты приёмки в плане", "action": "verify"}
+        )
+        self.assertTrue(wave_guide["complete"], wave_guide["issues"])
+        self.assertIn("## Пункты приёмки в плане", str(wave_guide["hits"]))
+        self.assertNotIn("## Уборка git", str(wave_guide["hits"]))
         for args in (
             {"operation": "action", "action": "review"},
             {"operation": "action"},

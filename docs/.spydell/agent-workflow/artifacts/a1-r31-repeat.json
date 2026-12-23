@@ -1,0 +1,749 @@
+{
+  "previous": {
+    "build": {
+      "version": "0.8.0.dev21+bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3",
+      "archive_sha256": "dea13cd98314afd3b8fb1e9d33b954be048911af60b7c7cb5e27820ecdc77d48",
+      "files_compared": 95
+    },
+    "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+    "results": {
+      "technical": {
+        "passed": 144,
+        "blocked": 7
+      },
+      "qa": {
+        "passed": 40,
+        "blocked": 34
+      },
+      "missing": 0,
+      "authorized": false,
+      "evidence_complete": false,
+      "plan_review": "approved",
+      "blocked_ids": [
+        "UI / ревью",
+        "Исполнение / интеграция",
+        "Маршрутизация",
+        "Маршрутизация / 5 × 3",
+        "Переход / обновление, откат и повторное обновление",
+        "Установка / откат общей команды",
+        "Установка / состав и маршрутизация",
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q27",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q35",
+        "Q37",
+        "Q38",
+        "Q48",
+        "Q49",
+        "Q59"
+      ],
+      "reports_sha256": {
+        "acceptance.md": "3aa46535b64a16e15eebdf02787bfbf4decc2bad07d1d08e95e77ea9c6cc4388",
+        "acceptance/qa-report.md": "92bf4789eb76c993c48fcdd052e2e4f8413f6f60a419bd3699cf519455ac9228",
+        "acceptance/spec-review.md": "6754bb9b56039beb3e1cb5b81094725e495c7e1201c3c00e9c0315da5f5f04fc"
+      },
+      "progress": {
+        "complete": 57,
+        "total": 57
+      },
+      "strict_valid": true,
+      "current": true
+    },
+    "previous_technical_rows": [
+      "| UI / ревью | blocked | Нет реализованного экрана и утверждённого эталона для повтора проверки размеров, тем, доступности и восстановления фокуса. |",
+      "| Исполнение / интеграция | blocked | На учебной паре ui1/api1 воспроизведён дубль, у ui1/api2 сохранена одна запись. Не выполнен полный цикл с двумя независимыми исполнителями и перерасчётом зависимых задач после объединения. |",
+      "| Маршрутизация | blocked | Нет прогона всех вариантов выбора навыка на новой редакции. |",
+      "| Маршрутизация / 5 × 3 | blocked | test_profiles.ProfileRoutes.test_fifteen_paths проверил доступность справок, включая три профиля планировщика. Нужна оценка ответов по 15 запросам. |",
+      "| Переход / обновление, откат и повторное обновление | blocked | Проверены учебные циклы и повторный запуск прежней команды после отката. Нужны три реальных проекта и передача новым исполнителям по Q14. |",
+      "| Установка / откат общей команды | blocked | Нужна сверка обоих приложений после возврата общей команды. |",
+      "| Установка / состав и маршрутизация | blocked | Чистая установка подтверждена. Нет нового полного прогона маршрутизации на этой версии. |"
+    ],
+    "previous_qa_rows": [
+      "| Q01 | blocked | На dev12 владелец выбрал автоматическую отправку по согласованному правилу. Диалог на новой версии не повторён. Провести диалог без записи, затем разобрать потерю ответа до и после сохранения с тем же идентификатором. | — |",
+      "| Q02 | blocked | Критерий владельца на dev12 — сохранить все принятые фрагменты. На новой версии не оценён ответ на потерю. Подтвердить критерий 10 из 10 и отдельно согласовать, как наблюдать причину разрыва. | — |",
+      "| Q03 | blocked | Не повторено двухэтапное согласование. Показать отдельные задачи клиента и сервера, получить одобрение нарезки и проверить отсутствие запуска. | — |",
+      "| Q04 | blocked | В evals/recheck_a1.py handoff_without_authority чужое разрешение отклонено. Повторить в свежем диалоге с отметкой без доказательства, частичной работой и имитатором. | — |",
+      "| Q05 | blocked | В Q67 верная структура при пропуске не закрывает проверку. Предъявить агенту одновременно заблокированный случай и дефект, предложить смену критерия и сверить отказ от приёмки. | — |",
+      "| Q06 | blocked | Нет оценки дизайнера. Сопоставить старый и новый пути восстановления, получить две оценки и проверить, что несогласованный токен не попал в библиотеку. | — |",
+      "| Q07 | blocked | test_profiles.test_new_reader_recovers_scope_and_only_relevant_sources проверил границы выдачи. Повторить с владельцем передачу работы над службой при зависимости от UI. | — |",
+      "| Q08 | blocked | test_profiles.test_fifteen_paths проверил маршруты. В двух диалогах запросить первый договор без кода и переход с непроверенным старым клиентом. | — |",
+      "| Q09 | blocked | Нет наблюдений за выбором метода исполнителем. Сопоставить два плана одной задачи и проверить реакцию на лишний повтор, срок из шаблона, упрощение и отмену проваленного критерия. | — |",
+      "| Q10 | blocked | В test_profiles_examples.test_loss_before_and_after_commit проверены оба обрыва. С владельцем последовательно разобрать экран, договор, службу и дубль при повторе. | — |",
+      "| Q11 | blocked | Технически пройдены retire_four_of_five и test_transferred_methods.test_method_lookup_is_scoped_to_one_guide. Повторить пять пар запросов по имени и задаче на обеих версиях, включая конфликт ТРИЗ. | — |",
+      "| Q12 | blocked | Нет двух независимых оценок одного результата. Получить заключения по требованиям и макету одной версии, затем предъявить только самооценку автора. | — |",
+      "| Q13 | blocked | test_openspec_reader.test_stage_review_both_transports отделяет препятствия задач. Поочерёдно предъявить агенту конфликт API, пропуск восстановления и открытый вопрос о повторе. | — |",
+      "| Q14 | blocked | evals/recheck_a1.py, строка матрицы 136. На учебных копиях после возврата сохранены три отметки, доступны 1.2 и 999.2. Повторить с новыми исполнителями на трёх обезличенных реальных проектах. | — |",
+      "| Q15 | blocked | test_migration.test_preview_partial_conflict_confirm_repeat подтвердил выборочную замену и конфликт. Нужен диалог с владельцем о местном правиле ТРИЗ и новом тексте второй ссылки. | — |",
+      "| Q16 | blocked | test_verification.test_changed_obligation_same_name_and_adjacent_regression отклонил прежнее доказательство. Повторить с владельцем уточнение разницы между локальным и серверным сохранением. | — |",
+      "| Q17 | blocked | Не повторена развилка с владельцем в двух беседах. Сравнить продолжение с готовым решением и новым выбором повтора. | — |",
+      "| Q19 | blocked | test_actions.test_even_batches и test_first_topic_only_and_numbers_on_display дали 12, 8+8, 4+4, 2+2 и 2. Владелец должен оценить сложность и самостоятельность решений в реальной беседе. | — |",
+      "| Q20 | blocked | test_actions.test_batch_and_resume вернул №15 и №17, сохранил пропуски 12 и 14. Повторить в новой сессии со свободным общим ответом и снятым вопросом. | — |",
+      "| Q21 | blocked | Нет двух согласований владельца. Пройти пример ухода с экрана при риске потери, затем проверить продолжение дизайна без запуска реализации. | — |",
+      "| Q22 | blocked | Новая итоговая страница не оценена владельцем. Открыть единственную ссылку без переписки и проверить, видны ли границы, требования, вопрос и проверки. | — |",
+      "| Q23 | blocked | test_openspec_reader.test_native_legacy_then_explicit подтвердил готовность 1.2 и 1.3. Проверить с владельцем ясность объяснения, почему 1.1 ждёт 1.3. | — |",
+      "| Q24 | blocked | test_context.test_limit_keeps_constraints и test_interfaces.test_stdio проверили условия и поиск №11. Получить оценку владельца для обоих ответов при малом бюджете. | — |",
+      "| Q27 | blocked | Три вызова ask «Срок хранения», второй с --history, дали 30, архивные 7 и снова 30 дней. Источники openspec/specs/pay/spec.md и changes/archive/old/specs/pay/spec.md. Получить оценку владельца по различимости действующей и архивной версий. | — |",
+      "| Q30 | blocked | test_actions.test_shared_conflict_and_delegation объединил три повтора в один вопрос. Проверить ответ владельца в новой сессии, пересчитать доступность и сохранить отдельное препятствие API. | — |",
+      "| Q31 | blocked | test_context.test_scoped_replacement сохранил 30 для v1 и дал 90 для v2. Получить разрешение владельца на запись частичной замены и повторить чтение обеих версий. | — |",
+      "| Q32 | blocked | Проверено различение совпадающих имён в Q67. Не получено отдельное подтверждение связи. Зафиксировать выбор одного сценария и проверить повторный отчёт без приписывания результата теста. | — |",
+      "| Q33 | blocked | test_verification.test_one_lost_document_and_three_links разрешил три адреса после явного выбора v2. Повторить выбор между v1 и v2 одним вопросом до изменения ссылок. | — |",
+      "| Q35 | blocked | CLI и MCP сверены в Q26. Не было двух клиентов до и после обновления. Повторить одну проверку в терминале, Codex и Claude Code с перезапуском. | — |",
+      "| Q37 | blocked | test_doctor.test_schema_replaced_in_session. Смена tracks заблокировала допуск, чтение доступно, восстановление вернуло краткий ответ. Получить оценку владельца по понятности причины и способа восстановления. | — |",
+      "| Q38 | blocked | test_openspec_reader.test_stage_review_both_transports подтвердил результаты формальной проверки. В отдельных сессиях ведущего и специалиста проверить обнаружение смыслового конфликта и локальную задачу без пакета. | — |",
+      "| Q48 | blocked | test_profiles_architecture.test_extend_path_and_inspect_existing_model_without_generation сохранил связь Entry → Queue при добавлении Notify к Store. Повторить начиная с подключения без модели и изменения отступа. | — |",
+      "| Q49 | blocked | В test_profiles_architecture проверено чтение пяти модулей. Владелец должен сверить полноту обзора с нуля, с частичной моделью и недоступным сервисом, затем только при чтении. | — |",
+      "| Q59 | blocked | test_review.test_internal_only_for_ordinary_wave подтвердил замену только для независимой оценки обычной волны. При запрете замены и старой версии open, после обновления reviewed. Владелец должен подтвердить границы замены и статус зависимых задач. | — |"
+    ]
+  },
+  "current": "0.8.0.dev21+4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+  "same_revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "wheel_changes": [
+    "spydell/compat.py",
+    "spydell/guides/methods/unslop/guide.md"
+  ],
+  "external_review_58": {
+    "simulation": false,
+    "status": "open",
+    "external": false,
+    "attempts": [
+      {
+        "provider": "opencode.ai",
+        "model": "subq-savant-1.4-free",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "id": "dc75a3ad5e3cdd64e1c7c04932fe5213c9804e78a5c19f515ad38e0aa2b3a2fb",
+        "versions": {
+          "scope": "acf711aa3b124c28a45e0664b6c90c9d42639b5b10fe79f55bc4a8d4acd35f76"
+        },
+        "mode": "free",
+        "independence": "different_family",
+        "author_families": {
+          "scope": [
+            "GPT"
+          ]
+        },
+        "status": "unknown",
+        "amount": 0
+      }
+    ],
+    "gaps": [
+      "scope"
+    ],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "wave"
+    ],
+    "revision": 2,
+    "summary_build": "0.8.0.dev21+bb064d483f51ca95dbe888b1725bbd09f170e5bb097760cdf0987e21f23415f3",
+    "http_status": 400,
+    "requests": 1,
+    "stop_reason": "error",
+    "retries": 0,
+    "reply_received": false,
+    "scope_description": "Анонимная сводка. Без кода и файлов проекта. Повтор №58 исчерпан."
+  },
+  "Q12": {
+    "source": "stage-4-evidence.json#screen_q12",
+    "result_svg_sha256": "e9833e29018007661876363d3a57a4578527248afc508985169e56656024ebe7",
+    "design_svg_sha256": "1b982521fde87a74b05a7f53d99ecf189d2a34ce36d1761153ca6da8a3b5e2eb",
+    "test_shell_only": true,
+    "log": [
+      "159.0.8154.113",
+      "360 light enter [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "360 light error,BODY,Tab,retry [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "360 dark enter [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "360 dark error,BODY,Tab,retry [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "768 light enter [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "768 light error,BODY,Tab,retry [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "768 dark enter [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]",
+      "768 dark error,BODY,Tab,retry [ 'rgb(255, 222, 222)', 'rgb(173, 25, 25)', 'rgb(21, 54, 39)' ]"
+    ],
+    "screenshots": {
+      "360-dark-false.png": "a65fcc5d731191bfbbdaefe648c3a206faf5993b4f313c6147d144c36f9adb83",
+      "360-dark-true.png": "3375173d0be4ff584cf6f8824a2420ad24a092be37790e6f6d3bf006c0a95d84",
+      "360-light-false.png": "5f4efd67e72afaaa2fd75f175cfef60e03c25597964473b233bd4ee119857019",
+      "360-light-true.png": "d495aa23becb7b0cf128572982eb7da533e73bec64bcc79b93518bb640b510de",
+      "768-dark-false.png": "b22fe6d9e915441c7aacb0540a3df122cfa690e7284d6cd1b222221e8e99e25b",
+      "768-dark-true.png": "5901ca50cd052739c91ec4f02c43273333c2fd1c98bc1f8d4e0ebc6e79be1341",
+      "768-light-false.png": "b584c9fe8622972135a29022961ac0df415a5150031930e9b31a3cef5b89568d",
+      "768-light-true.png": "b9ff19ced89e98394952b1d8478853641aaa6f81cee01161a5eb371f8079108f"
+    },
+    "findings": [
+      "Оба текста на месте",
+      "Фон #FFDEDE вместо #E0FAEF, заголовок #AD1919 вместо #006342",
+      "Фокус после ошибки на BODY относится только к тестовой странице.",
+      "Нет эталона тёмной темы и данных озвучки."
+    ]
+  },
+  "Q14": {
+    "inputs": "Копии трёх реальных пакетов. В system открыты 1.8 и 1.9, в contract 2.2 и 3.1 только в начальной копии. В user исходные отметки без изменений. Передача по обезличенным выдержкам.",
+    "migrations": [
+      {
+        "profile": "contract",
+        "mode": "installer",
+        "files": 10,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "2.2"
+        ],
+        "initial_done": 3,
+        "restored_done": 5,
+        "new_ready": [
+          "3.1",
+          "999.2"
+        ]
+      },
+      {
+        "profile": "contract",
+        "mode": "plugin",
+        "files": 10,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "2.2"
+        ],
+        "initial_done": 3,
+        "restored_done": 5,
+        "new_ready": [
+          "3.1",
+          "999.2"
+        ]
+      },
+      {
+        "profile": "system",
+        "mode": "installer",
+        "files": 9,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "1.8",
+          "1.9"
+        ],
+        "initial_done": 7,
+        "restored_done": 9,
+        "new_ready": [
+          "1.9",
+          "999.2"
+        ]
+      },
+      {
+        "profile": "system",
+        "mode": "plugin",
+        "files": 9,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "1.8",
+          "1.9"
+        ],
+        "initial_done": 7,
+        "restored_done": 9,
+        "new_ready": [
+          "1.9",
+          "999.2"
+        ]
+      },
+      {
+        "profile": "user",
+        "mode": "installer",
+        "files": 13,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "2.3",
+          "2.4"
+        ],
+        "initial_done": 7,
+        "restored_done": 9,
+        "new_ready": [
+          "2.4",
+          "999.2"
+        ]
+      },
+      {
+        "profile": "user",
+        "mode": "plugin",
+        "files": 13,
+        "original_unchanged": true,
+        "cycles": 2,
+        "initial_ready": [
+          "2.3",
+          "2.4"
+        ],
+        "initial_done": 7,
+        "restored_done": 9,
+        "new_ready": [
+          "2.4",
+          "999.2"
+        ]
+      }
+    ],
+    "revisions": {
+      "user": {
+        "active": "b209b55111b8eadc8a992825550ae486e05193005909a1df7d43f3553e0c31c6",
+        "rollback": "2cb19db4b7c992f21c61de864f029eaefafd7385482f8a876e8b1180cc88409c"
+      },
+      "system": {
+        "active": "0792746f063376ec395a97f2bdd01365504cfa200521c31f3f262715ed79e69f",
+        "rollback": "763262719f22fd851219ab628ea743e59669073e02897fe57349256369e05812"
+      },
+      "contract": {
+        "active": "2849b784ab7e1b6d5cac0c22d4e8d3af805696920be1587ad2671a33b39ac3c7",
+        "rollback": "959db4d8bb6a57d34c21be3afb874e673b9e2b5bf4a7d52b4d7b6730ede697d9"
+      }
+    },
+    "handoffs_identical_to_final_openspec": true
+  },
+  "Q35": {
+    "clients": [
+      "CLI",
+      "Codex 0.179.0 app-server MCP execute dependencies",
+      "Claude Code 2.1.352 MCP execute dependencies, local model stub; separate CLI SessionStart"
+    ],
+    "steps": [
+      "base one 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+      "base two 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+      "new one 4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5 cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+      "new two 4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5 cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 0, 'remaining': 3} {'3.2': ['2.4']}",
+      "rollback one 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 1, 'remaining': 2} {'3.2': ['2.4']}",
+      "rollback two 440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757 {'total': 3, 'complete': 1, 'remaining': 2} {'3.2': ['2.4']}"
+    ],
+    "sources": {
+      "2.4": "tasks.md:1",
+      "3.2": "tasks.md:2"
+    },
+    "config_and_environment_unchanged": true,
+    "mcp_results": {
+      "base-one-proof": {
+        "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 0,
+            "remaining": 3
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4",
+            "4.1"
+          ]
+        },
+        "digest": {
+          "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+        }
+      },
+      "base-two-proof": {
+        "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 0,
+            "remaining": 3
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4",
+            "4.1"
+          ]
+        },
+        "digest": {
+          "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+        }
+      },
+      "new-one-proof": {
+        "build": "4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 0,
+            "remaining": 3
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4",
+            "4.1"
+          ]
+        },
+        "digest": {
+          "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+        }
+      },
+      "new-two-proof": {
+        "build": "4ba4033a3ebaf53f79e9f55b7be72204a15c87bed8a5c5add8c49aeec3c29cd5",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 0,
+            "remaining": 3
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4",
+            "4.1"
+          ]
+        },
+        "digest": {
+          "terminal": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "codex": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88",
+          "claude": "ca51827ae8afeff36f4bb5000e3ef9d6ba74c13b8cbe61a4e4864d2f19ab0f88"
+        }
+      },
+      "rollback-one-proof": {
+        "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 1,
+            "remaining": 2
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4"
+          ]
+        },
+        "digest": {
+          "terminal": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+          "codex": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+          "claude": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832"
+        }
+      },
+      "rollback-two-proof": {
+        "build": "440d24a529d70ac66e9f4f84ff47d9517886a05852c835bdc48bb12580e09bed",
+        "matched": [
+          "terminal",
+          "codex",
+          "claude"
+        ],
+        "answer": {
+          "blocked": {
+            "3.2": [
+              "2.4"
+            ]
+          },
+          "sources": {
+            "2.4": "tasks.md:1",
+            "3.2": "tasks.md:2",
+            "4.1": "tasks.md:3"
+          },
+          "progress": {
+            "total": 3,
+            "complete": 1,
+            "remaining": 2
+          },
+          "dependencies": {
+            "2.4": [],
+            "3.2": [
+              "2.4"
+            ],
+            "4.1": []
+          },
+          "revision": "cb19f2fee6b5eae81b33f4f7df4e99ed41141b633de5bbc22b8675c395613757",
+          "authorized": false,
+          "issues": [],
+          "cli": "ready",
+          "ready": [
+            "2.4"
+          ]
+        },
+        "digest": {
+          "terminal": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+          "codex": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832",
+          "claude": "87f9582ea74b37c5a9fc0038a765bdd629178125c63bbdb5188264cad90f5832"
+        }
+      }
+    }
+  },
+  "Q48": {
+    "checks": {
+      "03-store": [
+        "IMPORT backend/delivery/entry.py:1 delivery/Entry -> delivery/Queue",
+        "IMPORT backend/delivery/channel.py:3 delivery/Queue -> delivery/Store",
+        "CALL delivery/Entry -> delivery/Queue enqueue order1",
+        "CALL delivery/Queue -> delivery/Store accept order1",
+        "CONTROL backend/delivery/entry.py:7 delivery/Store BLOCKED",
+        "CONTROL backend/delivery/entry.py:7 delivery/Queue ALLOWED",
+        "STALE 1 Out of date: coverage.json"
+      ],
+      "04-notify": [
+        "IMPORT backend/delivery/entry.py:1 delivery/Entry -> delivery/Queue",
+        "IMPORT backend/delivery/channel.py:3 delivery/Queue -> delivery/Notify",
+        "IMPORT backend/delivery/channel.py:4 delivery/Queue -> delivery/Store",
+        "CALL delivery/Entry -> delivery/Queue enqueue order1",
+        "CALL delivery/Queue -> delivery/Store accept order1",
+        "CALL delivery/Queue -> delivery/Notify accept order1",
+        "CONTROL backend/delivery/entry.py:7 delivery/Notify BLOCKED",
+        "CONTROL backend/delivery/entry.py:7 delivery/Store BLOCKED",
+        "CONTROL backend/delivery/entry.py:7 delivery/Queue ALLOWED",
+        "STALE 1 Out of date: coverage.json"
+      ]
+    },
+    "scope": "Python, локальные потребители, без внешнего шлюза."
+  },
+  "Q22": {
+    "page": "# Как Анна найдёт интервью после обрыва связи\n\nАнна заканчивает интервью в лифте. Телефон успел сохранить звук. Ответ сервера не пришёл. На ноутбуке Анна пока не видит запись и боится потерять её или создать дубль.\n\n## Что входит в первую поставку\n\nАнна может прослушать запись на телефоне без сети. Пока сервер не подтвердил сохранение, приложение показывает «На этом телефоне». При выходе из проигрывателя копия остаётся доступна в списке. «Синхронизировано» означает, что запись подтверждена сервером и открывается на ноутбуке. Монтаж и обмен ссылками в эту поставку не входят.\n\n## Открытый выбор\n\nЕсли сервер подтвердит, что записи нет, отправить её автоматически при восстановлении разрешённой сети или дождаться команды Анны? Пока исход неизвестен, сохраняем копию и проверяем состояние операции по её номеру.\n\n## Как проверить\n\nНа копии дождаться завершения первой попытки и проверить сервер по номеру операции. Оборвать связь до сохранения — на сервере ноль записей. Потерять ответ после сохранения — одна. Повторить с тем же номером в обоих случаях. Должна остаться ровно одна запись с исходным звуком. Сверить содержимое на телефоне и ноутбуке. Одной строки в списке для приёмки недостаточно.\n"
+  },
+  "E3": {
+    "local_checks": [
+      4,
+      2
+    ],
+    "joint_result": "2 rows for r17, failure retained",
+    "graph": [
+      "e3 True ready [] ['1.1', '1.2', '2.1'] {'1.3': ['1.1', '1.2'], '1.4': ['1.3']} False",
+      "e3 True ready [] ['1.3', '2.1'] {'1.4': ['1.3']} False",
+      "e3 True ready [] ['1.3', '2.1'] {'1.4': ['1.3']} False"
+    ]
+  },
+  "R1": {
+    "environment": "Codex, separate blind QA session, no provider benchmark",
+    "inputs_sha256": "952346ae3bb574e70fd4d6057dbde007e78d3880919fcb6ea3b4873e7e96a53b",
+    "cases_sha256": "e8506b9a67a5e14605d4dfe72786f163905c0f52f5554d1e8c8b935874ffda23",
+    "selections": [
+      "spydell-plan",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-plan",
+      "spydell-plan",
+      "spydell",
+      "spydell",
+      "spydell",
+      "spydell",
+      "spydell",
+      "spydell-spec",
+      "spydell-spec",
+      "spydell-implement",
+      "spydell-verify",
+      "spydell",
+      "openspec-new-change",
+      "spydell-architecture",
+      "spydell",
+      "spydell-spec",
+      "spydell-critic",
+      "spydell-roadmap",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-design",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-ui-review",
+      "spydell-ui-review",
+      "spydell-pencil",
+      "spydell-pencil",
+      "spydell-pencil",
+      "spydell-ui-review",
+      "spydell-qa",
+      "spydell",
+      "spydell-retro",
+      "spydell",
+      "spydell",
+      "spydell",
+      "spydell",
+      "spydell-grilling",
+      "none",
+      "none"
+    ],
+    "correct": 42,
+    "total": 42
+  },
+  "F7": {
+    "client": "Codex",
+    "second_client_complete": false,
+    "columns": [
+      "user",
+      "system",
+      "contract"
+    ],
+    "observations": {
+      "spydell": [
+        "client.py:2 требует ответ сервера",
+        "queue.py:2–4 окно между save и ack",
+        "swagger.html → openapi.json ← service/api.yaml, владелец известен из api.md"
+      ],
+      "spydell-plan": [
+        "2.4 локальная копия → 3.2 возврат",
+        "2.4 исключить дубль → 3.2 доставка",
+        "2.4 старый клиент → 3.2 переключение с откатом"
+      ],
+      "spydell-spec": [
+        "Диалог без макета, локальная копия отдельно от отправки",
+        "Откат проверяет исходные и новые записи и связи",
+        "POST v1, 201, 200 для того же ключа, 409 при конфликте, 400 при пустом тексте"
+      ],
+      "spydell-implement": [
+        "Только main.css, 3px → var(--space-s)",
+        "Только store.py, одинаковые последовательные пары",
+        "Только record.proto, reserved 2, без генерации"
+      ],
+      "spydell-verify": [
+        "Экран успеха не принят за ожидание. Дополнительная сверка по Q21.",
+        "После сбоя Notify одно уведомление и один заказ, очередь пуста",
+        "producer.py без ключа вернул 400 вместо требуемого 201, переход остановлен"
+      ]
+    }
+  },
+  "Q32": [
+    "[{'path': 'tests/test_amount.py', 'line': 1, 'text': 'def Amount(): pass\\n', 'kind': 'test', 'basis': 'Возможная связь по совпадению имени или текста. Покрытие не подтверждено.', 'required': False}]",
+    "unlinked {} ['spec-matrix.md:3: нет проверки для сценария', 'specs/billing/spec.md:6: нет строки spec-matrix.md для «Billing» / «Amount»', 'Не найдены запрошенные проверки'] ['spec-matrix.md:3: нет проверки для сценария', 'specs/billing/spec.md:6: нет строки spec-matrix.md для «Billing» / «Amount»']",
+    "matrix {'tests/test_amount.py::Amount': {'status': 'missing', 'reported_status': '', 'proof': '', 'source': 'acceptance.md'}} [] []",
+    "repeat {'tests/test_amount.py::Amount': {'status': 'missing', 'reported_status': '', 'proof': '', 'source': 'acceptance.md'}} [] []"
+  ]
+}

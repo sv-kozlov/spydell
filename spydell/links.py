@@ -9,7 +9,7 @@ from urllib.parse import unquote
 DECISION = re.compile(r"\bR\d+_Q\d+\b|№\s*\d+\b", re.IGNORECASE)
 NUMBER = re.compile(r"\b[A-Z]+\d+\b|\b\d+(?:\.\d+)+\b", re.IGNORECASE)
 TITLE = re.compile(r"^(#{1,6})\s+(.+)")
-TASK = re.compile(r"^\s*[-*] \[[ xX]\]\s+(\d+(?:\.\d+)*)\b")
+TASK = re.compile(r"^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*[^\]\s]?\s*\](?![([])|\s+\])\s*(\d+(?:\.\d+)*)\b")
 # A bare Markdown destination can contain balanced parentheses.
 DESTINATION = r"[^\s()]"
 for _ in range(32):
@@ -209,13 +209,74 @@ def parse(path: str, text: str):
         yield Fragment(path, i + 1, "\n".join(lines[i:end]).rstrip(), heading, ids)
 
 
+def explicit_anchor_lines(text, anchor):
+    """Find actual HTML anchors, excluding fenced examples and comments."""
+    pattern = re.compile(r'<a\s+id=["\']' + re.escape(anchor) + r'["\']\s*></a>')
+    fence = None
+    comment = False
+    found = []
+    for number, line in enumerate(text.splitlines(), 1):
+        marker = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if marker:
+            if fence is None:
+                fence = marker[1][0]
+            elif marker[1][0] == fence:
+                fence = None
+            continue
+        if fence:
+            continue
+        visible = ''
+        while line:
+            if comment:
+                if '-->' not in line:
+                    break
+                line = line.split('-->', 1)[1]
+                comment = False
+            elif '<!--' in line:
+                before, line = line.split('<!--', 1)
+                visible += before
+                comment = True
+            else:
+                visible += line
+                break
+        visible = re.sub(r'(`+).*?\1', '', visible)
+        found.extend([number] * len(pattern.findall(visible)))
+    return found
+
+
 def address(path, text, parts, anchor):
     """Resolve a file, line range or section. Ambiguous headings stay ambiguous."""
     anchor = unquote(anchor)
     if not anchor:
         return parts
+    # Explicit HTML anchors remain stable when headings or table rows move.
+    lines = text.splitlines()
+    explicit = explicit_anchor_lines(text, anchor)
+    if explicit:
+        if len(explicit) != 1 or any(p.heading and slug(p.heading) == slug(anchor) for p in parts):
+            return []
+        number = explicit[0]
+        containing = [p for p in parts if p.line <= number <= p.line + p.text.count('\n')]
+        if containing and containing[0].line == number:
+            return containing
+        # A stable anchor immediately under a heading belongs to that heading.
+        preceding = containing[0] if containing and containing[0].heading and all(
+            not line.strip() for line in lines[containing[0].line:number - 1]
+        ) else None
+        following = preceding or next((p for p in parts if p.line > number), None)
+        if following and following.heading:
+            start = parts.index(following)
+            title = TITLE.match(following.text.splitlines()[0])
+            depth = len(title[1])
+            end = start + 1
+            while end < len(parts):
+                candidate = TITLE.match(parts[end].text.splitlines()[0]) if parts[end].text else None
+                if candidate and len(candidate[1]) <= depth:
+                    break
+                end += 1
+            return parts[start:end]
+        return [following] if following else containing
     if match := LINES.fullmatch(anchor):
-        lines = text.splitlines()
         start, end = int(match[1]), int(match[2] or match[1])
         if 1 <= start <= end <= len(lines):
             return [Fragment(path, start, "\n".join(lines[start - 1 : end]))]
