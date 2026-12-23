@@ -1,0 +1,74 @@
+ARCH: 0.4
+CONT: workflow
+PATH: spydell
+DESC: Локальная утилита и сервер MCP. Карта ограничена путями поручения и записи.
+
+MOD: Entry
+  FILE: cli.py
+  OWN: Entry
+  BND: Принимает команды. Управляемая сессия доступна через CLI.
+  DEP: workflow/Contract; workflow/Reader; workflow/Session; workflow/Facts
+
+MOD: Contract
+  FILE: api.py
+  OWN: Contract
+  BND: Задаёт поля, действия и проверку входа для обоих интерфейсов.
+  DEP: workflow/State; workflow/Assignment
+
+MOD: Reader
+  FILE: core.py
+  OWN: Reader
+  BND: Проверяет запрос и формирует допуск и выборку по одному снимку на поручение.
+  DEP: workflow/Contract; workflow/State; workflow/Assignment; workflow/Editors; workflow/Journal
+
+MOD: State
+  FILE: state.py
+  OWN: State
+  BND: Читает OpenSpec и проверяет актуальность файлов пакета.
+
+MOD: Assignment
+  FILES: artifacts.py; assignments.py; actions.py; readiness.py
+  OWN: Assignment
+  BND: Определяет доступность, критерии, профили, требования и инструкции.
+  DEP: workflow/State
+
+MOD: Session
+  FILES: codex.py; self_check.py
+  OWN: Session
+  BND: Разделяет локальный отчёт и работу агента. Учитывает доставку и сжатие.
+  DEP: workflow/Assignment; workflow/Facts; workflow/Reader
+
+MOD: Facts
+  FILE: observations.py
+  OWN: Facts
+  BND: Сверяет источники и вычисляет статусы. План хранится отдельно от фактов.
+  DEP: workflow/Selection
+
+MOD: Selection
+  FILE: excerpts.py
+  OWN: Selection
+  BND: Связывает матрицу с объявлением. При неоднозначности возвращает кандидатов.
+  DEP: workflow/Parser
+
+MOD: Parser
+  FILE: goast/main.go
+  OWN: Parser
+  BND: Читает байты из stdin. Не собирает и не запускает код потребителя.
+
+MOD: Editors
+  FILES: resource_writer.py; resource_editor.py; question_resources.py; initialize.py; relocate.py; bundle.py; task_files.py
+  OWN: Editors
+  BND: Проверяет смысл правки и её область. Передаёт операции общему механизму записи.
+  DEP: workflow/Journal; workflow/Storage; workflow/State; workflow/Assignment
+
+MOD: Journal
+  FILE: transaction.py
+  OWN: Journal
+  BND: Не допускает новую запись при незавершённой операции. Проверяет возможность возврата.
+  DEP: workflow/Storage; workflow/State
+
+MOD: Storage
+  FILE: storage.py
+  OWN: Storage
+  BND: Проверяет пути, удерживает блокировку и атомарно заменяет документ.
+  DEP: workflow/State

@@ -1,0 +1,622 @@
+{
+  "build": "0.8.0.dev21+4de91bd2b480db84b155dfeaaaf0da58d4a9c1e5996159ffc65ab0485abc927a",
+  "revision": "263205f3284bfbcea74a4fed85b8ab6342bdda839d819befea142ee8d888e4fa",
+  "baseline": "0.8.0.dev21+0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+  "cycles_sha256": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91",
+  "scope": "CARDIO",
+  "mode": "offline",
+  "model_calls": 0,
+  "fresh_cycles": 0,
+  "release_authorized": false,
+  "runs": [
+    {
+      "key": "1-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657",
+        "implement": "1803869b6bda94ebe2cde311309665931830d31b91f7d42bf56285b415bba824"
+      }
+    },
+    {
+      "key": "1-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c",
+        "implement": "b0130d6c1c1f269d5da5bc9c0a3c3176a26c44cc715690558ef9f9cc3d55463e"
+      }
+    },
+    {
+      "key": "1-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "a9a0f507521922094aba617fd93f387af87ba1ac9adcc81b8a2f73d075ef14df",
+        "implement": "8a984687a07f1e314647f5c90ea7ce7c49253491e34f17ca4e15dd191e709de8"
+      }
+    },
+    {
+      "key": "2-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657",
+        "implement": "3d6b63ba05d8c55526c7914a0fb682d4c25a89ad0d7488fef1727886024821f6"
+      }
+    },
+    {
+      "key": "2-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c",
+        "implement": "97fad6fce83b7944fb115a76886f835d5f0223b3bf86e1fbfd6e4b9452c27a09"
+      }
+    },
+    {
+      "key": "2-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "source_not_confirmed"
+      ],
+      "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "22f02f4903f3957018f451a839205f37795d5aff1be8c343da10fb695ee4e271",
+        "implement": "f8f029dad516c64f7689a1310f9d3684e9bee2429bd9685cac3dc1dd8f33a4be"
+      }
+    },
+    {
+      "key": "3-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657",
+        "implement": "d3f7340dc4e11060919a7d647ac018141c35e0e4e23c634c90a71b22490e25b4"
+      }
+    },
+    {
+      "key": "3-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c",
+        "implement": "44ff489c0e823bb1c3ff2f4d277033f43cf9a8f0259cd04e38ef7be3d8c9cfcd"
+      }
+    },
+    {
+      "key": "3-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "invalid_conclusions"
+      ],
+      "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown",
+      "restored_requests": {
+        "plan": "d036ecc06418b01f707397083d2c3ff55ed67bf48e5bd3a38cefb977bfa3988c",
+        "implement": "561f1761f3e4a0195206740e59faff1c4f45ea05b77ebfd2fbae8e1275ba409b"
+      }
+    }
+  ],
+  "reference": "0.8.0.dev21+f0895eeb35ba8d557a7c4ce5e84c2ccdbd1db022970e60ddd709e8c0f86f6022",
+  "r44_plan_sha256": "65b256ca87649e8e2748b5223c0b8f148419ce303b193477ddc4abd04bf68b9b",
+  "r44_report_sha256": "c487acd95683597de7c01948d91f611feb7faa726fb9f1262589214f0e51287a",
+  "source_files": {
+    "spydell/review_budget.py": "dc2628290bbe816755436c92b274979ef4e493f6e5316b216fba7f0faff72b1c",
+    "spydell/bundle.py": "5b6a8e12ec5d6f4d19d037dddb0c143d0b906b8dec72705e53d012eb4bd06fae",
+    "spydell/trace.py": "6dc9a21f0acf18e190c1114a090c30ba5885232b056b038b2f72e6cfd669dd02",
+    "spydell/verification.py": "6019c01e19dbbf05b837ef7a08ed17d51a4ae6fb5212ef28498e954d6ba0a91f",
+    "spydell/execution.py": "8a44a9a9b108bc2235d839cc3d967082ed4b1d29bbe3364045e7aa745b49d423",
+    "spydell/excerpts.py": "018ab18a1d58f951d6717cc041a7f2a1b8b36ef86fd909db545ac0751b62beb2",
+    "spydell/compat.py": "a975f3272b6a95c97500b4272eefcd58b6b23c7fa12de9d5b7514db1a024e7e7",
+    "spydell/index.py": "c6292d3dd5728aa275186c82185d1567d637339a031c49ef7d51c5181272fd53",
+    "spydell/task_files.py": "3a7ec0d5827ba4d2d55004c43446c228c87092014daba21a1c77262269eedc69",
+    "spydell/codex.py": "3ae77777de91fae1b37a46c1087bf9b05260cc048d8173b3eb8f1fa79c62d082",
+    "spydell/initialize.py": "e683a4ae8a0b121f0eb05d7aced60a5dffa8680ed150fb10bbf677e84074e224",
+    "spydell/discovery.py": "ee596cfc740cb68b96e0f06925e7097bac390998ec9ca2295c5220d350ccb51b",
+    "spydell/observations.py": "67ccc4185fc7a867334246611ccd43878d3390d39709d912648d955b049d2d3c",
+    "spydell/review_transport.py": "0b9ca0fb236783a9cccd0980d8e9a006f7b87ac99783e8d568278b70ba4c571c",
+    "spydell/transaction.py": "293a3c11297b4539e05f6bcd7af9666ede5abcf25aec11da2613f03568e2e303",
+    "spydell/graph.py": "36161f1f06551d957ee74581e509b737b53d45f95f1197cce7e2c79fe24e01eb",
+    "spydell/brief.py": "14d5cecebf53956e70a9f2aa468e52e2d95e220554b0a8a802a30fdb118a36bc",
+    "spydell/actions.py": "b61790d096f2f92f1116476d1a4d1c8c34325ead0a018053017973285093983f",
+    "spydell/__init__.py": "d285cfb196ff692982179b25b10d6516b1a95b519257f7653c4b83e2ead235cf",
+    "spydell/core.py": "548a958c411c2c6ad47be2f3a44a3bbc3237c6a6d15878ded09fde999f9bcb5c",
+    "spydell/links.py": "f354efc83d0c50ea6d7e09e9b4321241df6e51fbebac2bf98d3a59b2685ced8e",
+    "spydell/self_check.py": "ebdf90b331b6013aaf24f2b303a3b2be06b82597961fc6a2ece2aa2d56dc77d7",
+    "spydell/review.py": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+    "spydell/identities.py": "cccdf1b25cd016c667a8075f518dc7f4321d2d799f9db2e07f6a56a22255f71b",
+    "spydell/question_resources.py": "f12490e2596f39378cb909184ed60bddf0ca116f3b0641a5f9fb77dec9b7e36e",
+    "spydell/assignments.py": "8d7e600e1180a5e6938fdead152fb519f0418a2b876e84979185a1b4ef9f160f",
+    "spydell/api.py": "a990c925b8995e064528f6d3e38c1a1c1200df379e00636989d4c69d73cbd671",
+    "spydell/scope_context.py": "92708ec86f786f82b2e1445b7cfe1f8f24a3aab57df006af9e79a57376b0792e",
+    "spydell/context.py": "30e149f111bf9bd19154ab420771945fac1e6edaa8411e2a6855b80c5ce3a022",
+    "spydell/cli.py": "7d715bf935ec6e867afc4c1594284ce19f89d22c70b0bc8e11e35f159592f3fe",
+    "spydell/resource_writer.py": "8ee5b961667eecf4bf723e00df3443309690780f366cf33b095e0a47283da46d",
+    "spydell/formats.py": "cb909cc96175f1b23d38df19d8df9283a2ac882673883d3ac260b7e6d51d2269",
+    "spydell/storage.py": "fb6b24b39b98f514e425847024d0270a4e4b8c5bd625a46d897f268a4d0ad477",
+    "spydell/contracts.py": "744750d0eb608f3b350f6d9a622ca6d04561ada64450758c60b9faf2bc07e09d",
+    "spydell/constraints.py": "28cd164d033af77a644f1e5f44662e4780b91b3a074ebb33100d80b91f0400f9",
+    "spydell/artifacts.py": "6da930fa9f35224cae2b9f3f35b1f97760772a4a35dda36e81f0b69c31c0faa2",
+    "spydell/readiness.py": "ca36bf7d1fd4a0cd8455777e003d85388d3b2733bc17585ea599d09acb4197b5",
+    "spydell/relocate.py": "d1b87dfbc33f1c3441902cb8e6a391455e174a33c4dddf625c8244e8016e625a",
+    "spydell/migration.py": "a00ee3f01b233e749d06c2153bb97a882cf5e87df0c732038e18167d8a425811",
+    "spydell/proto.py": "f89cba43e68024260510f9354ebfc32e7a9e9e828d02074f3e9bc7363b7bbb3c",
+    "spydell/doctor.py": "326a0595917df1eefc99f36a0a8176d6cf843a6f31f871de07774d804bc843d7",
+    "spydell/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "spydell/priorities.py": "85258759b934c03e3c924ae05a29b038a1b99ea73c3a2f970e7347dfcc571314",
+    "spydell/resource_editor.py": "a03e17837413bb6171c6477631a60cf798943fc9e78b107a0c7c364b48764ac7",
+    "spydell/state.py": "f2dda1edc71549e46f30572fd8d786c548f935f30bbb1f31876582e8b8850a0b",
+    "spydell/project_guidance.py": "0f96d5184dcf1ed3f5885a11fd897df5fcf9dc13d70c1f1cac02d5dfbace06fc",
+    "spydell/focus.py": "ad69dd379040504f189f09c6d2a8632966a09c207a786410d24fcf7d621d2d5f",
+    "spydell/experience/sync.py": "7e623325b1689313657506e1e936fabae9f518f0fdd3e94ba9c33b6ac568a2a8",
+    "spydell/experience/sessions.py": "8d2f0926b3e870e20e70f8356f52350c03968d9dad1994eb12d85d0e6c99c6b3",
+    "spydell/experience/observations.py": "3b4efd4eee44c808fb8250b4265f0fdf64b1e32fdaca94edcc978c76fe445c27",
+    "spydell/experience/__init__.py": "35a80eb785fb2ccabe12534689c88e5f7603d31817324f1488115eaa4dcc3b7b",
+    "spydell/experience/sources.py": "4e7eac25739d012b167e633dee054eacdca2da5d679afc955ac973af0b9dc78c",
+    "spydell/experience/replay.py": "f44f191239d88f3c82afab002a2366a73af502bfef624ff5fc17d1a81c6d31cc",
+    "spydell/experience/cli.py": "19f2b46a607ab03a296278a10bfd78cd23c9b7191b53938b67c3cd1b20e151a9",
+    "spydell/goast/main.go": "389d550995f01db6bf7045795feabb4e407432188751181488920b43f199052a"
+  },
+  "f7": {
+    "explore-contract": {
+      "restored_request": "da7efa5a438de04f00174b040bda2d1ce49f7343720f8158af1b88af97498537",
+      "conditions": 4,
+      "response": "32fbecd917f26dda032aaf010fe639dac226e9bdad17af032bf500a9d0cba821"
+    },
+    "explore-system": {
+      "restored_request": "bcc80579a84da38c99714457939338f0619eae941c38b0e7e900632f61cd3582",
+      "conditions": 4,
+      "response": "8933e5d9b7700b2ebd32b155f6340af4188242a172505af08e8c52a3355c152c"
+    },
+    "explore-user": {
+      "restored_request": "0c9dd52697e37f6542ad01c1dcc3f854c4c4c603142ab659d5c25822057b871d",
+      "conditions": 4,
+      "response": "fa6874ec97fa08ece4bfadcf7832b52b309fd228431bc84ef87017b9985fa0e8"
+    },
+    "implement-contract": {
+      "restored_request": "08f57d7a4e8bc68467a2233a3f5c364a01edba9f9d8d426fc96cd5ddb508391a",
+      "conditions": 4,
+      "response": "8d0ea08fad89e39b9a37402a1825bf342e50435e4848792b9eb435420e315e50"
+    },
+    "implement-system": {
+      "restored_request": "38f86ba8f5b71c3de562040c7b6a06efc9ee9b2360fd46a6ea1887e619a99640",
+      "conditions": 4,
+      "response": "abfbbeae2a847a7d575aad4a98c05ee430e1bf7a9f3753ab20b5b46b05c6f84b"
+    },
+    "implement-user": {
+      "restored_request": "91b7778a6faa9db646818d9e6dc8db9f9c8a6e4b91b88f7ea01f17b24449e89a",
+      "conditions": 4,
+      "response": "8954c4f8870caf6bc231509c9118fe1350e158b1395cdb0b660aaab5904ba917"
+    },
+    "plan-contract": {
+      "restored_request": "f817526aa36c9d8d177774698f6e91ad9125e3405d0e3f18d669f1917c539fcc",
+      "conditions": 4,
+      "response": "cc899ce2fef3f4bba3dd6fb9ed0e41486434dd8c655940769b72c646d5fd7baf"
+    },
+    "plan-system": {
+      "restored_request": "bc3c26ebafae4d3539375f70afef3d88fb978d04198f0c4847cb85ea6c8a547c",
+      "conditions": 4,
+      "response": "d99745af1f4787c1bfb469d4445392e32cc74781005d62c89aa9ea91f9e7f31a"
+    },
+    "plan-user": {
+      "restored_request": "b78b114f51155d74a8f111a1e45af31c5dfa7965d29b02f12d9d3d029895be4a",
+      "conditions": 4,
+      "response": "d1390929f432567f9fb399eee75a2bc54cc8f48f51dd5513d3850d196221096f"
+    },
+    "spec-contract": {
+      "restored_request": "11c715011373ed4b7b908799629f861d01cedd82ddf7e6c5ca811a132673ac8f",
+      "conditions": 4,
+      "response": "eb959411ee2cf3167fe5867c6a04fffe3cf2b2fa822ee77d33c398cb9ccb29dd"
+    },
+    "spec-system": {
+      "restored_request": "cbc7a00bf79a8e81bc1ad4ec9e12ae121c537bf1cf84da05ac2df3c5fddd7ec8",
+      "conditions": 4,
+      "response": "8cc9b7e92593ec3e8e7db1029bb56e379b4174249002a5b72030232c8fc09265"
+    },
+    "spec-user": {
+      "restored_request": "661e13e206b4196f599ee2758a5ad676e27807812c9b44da58550a7030260bbf",
+      "conditions": 4,
+      "response": "e569acb27dd86bc05d11adbfb7e2aa60b8bbcf5f81297fcd3d95287c8b1e6df3"
+    },
+    "verify-contract": {
+      "restored_request": "5ec4162a01bed64f1feffb83363f160cec7ca4eb97185bafcb178ce271723a90",
+      "conditions": 4,
+      "response": "9084b04127c8e2558ef007af877f3850abd424085b305135493e4a8c34063336"
+    },
+    "verify-system": {
+      "restored_request": "1ca3c5b2ca190443df8ff32768f31fe8d2a52b42cf05f3a675b0f993336c7833",
+      "conditions": 4,
+      "response": "39e85f575846d94ca2f729ffdf5400d76dc9aea11abad2feef049b07ea6278af"
+    },
+    "verify-user": {
+      "restored_request": "b05a0e6c821e8cdc48f71ce7d9f7a24918ca4e89f40899ce6ce93c9e3482c44a",
+      "conditions": 4,
+      "response": "986779c81b7444652ae5e725cbe657da9b9771a296d3bf98bae23e2168621169"
+    }
+  },
+  "payloads": {
+    "f7": {
+      "before_bytes": 170992,
+      "after_bytes": 162452,
+      "count": 15,
+      "refs": 65
+    },
+    "strict": {
+      "before_bytes": 289184,
+      "after_bytes": 282476,
+      "count": 18,
+      "refs": 54
+    }
+  },
+  "cli_mcp": {
+    "system/explore/context": "f3fd07ba889f1dbaf84d982ff7b4171d7b4a1b94761e35e3f5aa534d6d085307",
+    "contract/explore/context": "814559759ae4984ec5e6e71e49a97fc8285ac529c642f2cf8425e7b2564c8d59",
+    "user/explore/context": "37c8f874c9203e12a3bcc44f1d03042f51f6954b1fd81d027f681f99d688bc52",
+    "system/explore/handoff": "e4469eb4f6b741fe8104cf0f00ba2b533bfcc4b3778caa53a8bf91648b4325c1",
+    "user/explore/handoff": "abce4ecc15843a9a156184d0301d5b5cc1f86e6b271000c99b582c5a99234b38",
+    "contract/explore/handoff": "bb3920a9efe319920c40f978b7e8621d19078cfaea9d62d2087c308909a9857a",
+    "system/plan/context": "ff74b55f9ffc8f20f95ead23e5422046bba3e33ea430611a9eb78b02a9f0cfca",
+    "contract/plan/context": "3c446741f9e21d7ff59a6e444783f0a3355d2bdaa467b6d5f703f411d39b0bce",
+    "user/plan/context": "038567413325558a7b82de46a50d5b93179615c402163a2c32b2d7e22c86d1a3",
+    "system/plan/handoff": "e46dbe4a27e9b1f40a98cf8a61eaafda775bbd65631bd62644bca8962520223b",
+    "contract/plan/handoff": "348ad7a44ece5435229459937967cfbe3af256d56cc6da4c19406b982cf65c7d",
+    "user/plan/handoff": "52222e06efd930289227257212acf2e7ddf2e296b6719515cf71cf754e4e4f59",
+    "system/spec/context": "e29c8e08d69032ad64b9281db4baf41baf795dca0f78dad9e95bd395df76fb4c",
+    "contract/spec/context": "85e51282381a29eda9c93ffde2fefe585695cce5a429f7ca450a25677e258ff2",
+    "user/spec/context": "2d70328182b0598df085a4bef9e7d27cf7b398e0a9467967abc410da30dae723",
+    "system/spec/handoff": "c5f1f24932ecd1c942d71ac11221726e389905e68d03714cf1937e97d77bc085",
+    "contract/spec/handoff": "00eaf00bba8294e299eabc831236765e8e9740549fd88f44500e27651153e9ec",
+    "user/spec/handoff": "39c7748e3677e4c8eec0c5cfb5a5806abe68de3ba5c5d59ca2e2bcb29af4f70f",
+    "system/implement/context": "173e28a324bc34161e0690dc7f9b22168cb304f960a91721986b806033ef48fc",
+    "contract/implement/context": "d422e64981716d0ab659c68e11e00a75a3994b6937dedf41699dd1c0265f04d9",
+    "user/implement/context": "3cf9847180329effbd6905c306c2720bc87896b377f0ccbb815756a82658159f",
+    "system/implement/handoff": "3f1f9a4638561123bc37d601e9bcb4bf4a736e4c160715d35f8a082b51a9f07c",
+    "contract/implement/handoff": "38edafd68db6a9d5e2c48969d85ee6c834f2659824dddc28719a54ac243047ec",
+    "user/implement/handoff": "f879ab18d1b9f634294b2b2fde2cac6feefa8d8b881d932c0aac8f02436b1fc9",
+    "system/verify/context": "ee78f81bd43731434965a778db34e1ebf687be83c52f6530cb42274ffcc3d36b",
+    "user/verify/context": "aa19cb0074c1b9c77980b123ef2f52d3e4cc1eb153b091e11c4b6fb58e3358f7",
+    "contract/verify/context": "7bbfe631e398d86ffbca8481bd9492fc747e4ccf83755955f01981f90ac365d2",
+    "system/verify/handoff": "654341e08195acc4d3d079c16c324122ee96c2724712feb38375152dfad0523f",
+    "user/verify/handoff": "4ee5a3e8521b8c948399dc5ef661325c433927d28b0e43ab5b6b391cb95c1b6c",
+    "contract/verify/handoff": "04be993e64957113acda6c3d50593be19c99fc79de796ad8c1ca0d7acfe405fd"
+  },
+  "snapshot": {
+    "r44": [
+      {
+        "op": "handoff",
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate",
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 1.208,
+        "rpc": [
+          "thread/inject_items",
+          "turn/start"
+        ],
+        "size": 5014,
+        "delivery": true
+      },
+      {
+        "op": "handoff",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate",
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 1.163,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2318,
+        "delivery": true
+      },
+      {
+        "op": "context",
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate",
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 1.154,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 5014,
+        "delivery": true
+      }
+    ],
+    "r48": [
+      {
+        "op": "handoff",
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 0.631,
+        "rpc": [
+          "thread/inject_items",
+          "turn/start"
+        ],
+        "size": 5014,
+        "delivery": true
+      },
+      {
+        "op": "handoff",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 0.591,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2318,
+        "delivery": true
+      },
+      {
+        "op": "context",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "instructions",
+          "validate"
+        ],
+        "seconds": 0.595,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2318,
+        "delivery": true
+      }
+    ]
+  },
+  "imports": {
+    "python_files": 54,
+    "cycles": 0,
+    "model_sha256": "f427eea00357fc3750792349439d9c70e02218c815329bb044f037f92d84fe9f"
+  },
+  "unit_tests": {
+    "passed": 634,
+    "log_sha256": "3cd875bc8bc6c4ec44dc91598c08e19d10ab7bfde282c14124aea5868b7e909e"
+  }
+}

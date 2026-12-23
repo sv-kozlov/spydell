@@ -126,6 +126,7 @@ class CodexDelivery(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.session.turn(reader, opts | bad)
         writable = Harness(self.rpc, "t2", writable=True)
+        reader.prepare_write.return_value = fixture(), Mock()
         with self.assertRaises(ValueError):
             writable.turn(reader, opts)
         with self.assertRaises(ValueError):

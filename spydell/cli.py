@@ -5,7 +5,8 @@ import json
 import sys
 from pathlib import Path
 
-from .core import SCHEMAS, Reader
+from .api import SCHEMAS
+from .core import Reader
 from .state import Project
 
 

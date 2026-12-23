@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import yaml
 
-from .question_resources import _regular
+from .storage import _markdown_files, _regular
 from .state import StateError, identifier
 
 
@@ -55,7 +55,6 @@ def files(root, change, directory=None):
         candidate = base / 'tasks.md'
         names = [candidate] if candidate.exists() or candidate.is_symlink() else []
     elif pattern == '**/tasks.md':
-        from .question_resources import _markdown_files
         names = [p for p in _markdown_files(root, base) if p.name == 'tasks.md']
     else:
         raise StateError('Поддерживаются tracks: tasks.md и **/tasks.md')

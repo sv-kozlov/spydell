@@ -276,3 +276,80 @@ class Observations(unittest.TestCase):
             session.assert_called_once()
             self.assertEqual(client.compact.call_count, 2)
             client.turn.assert_not_called()
+
+    def plan_setup(self):
+        path = self.root / "source.go"
+        path.write_text("hidden\nfunc Start() {\n    run()\n}\nprivate\n")
+        spec = dict(self.spec, excerpt=dict(path=path.name, first=2, last=4, anchor="func Start() {"))
+        reader = Mock()
+        reader.project.root = self.root
+        reader.call.return_value = dict(complete=True, version="v1", mode="full",
+            assignment=assignments.prepare("plan", ["user"], "Task", [], True))
+        client = Harness(Mock(), "thread")
+        client.rpc.request.return_value = dict(turn=dict(id="t"))
+        client._finish = Mock(side_effect=lambda *a, **kw: dict(answer="План", compacted=False, rereads=[]))
+        opts = dict(operation="handoff", change="demo", task="1.1", action="plan",
+                    goal="Plan", plan_context=spec)
+        return path, client, reader, opts
+
+    def test_plan_context(self):
+        path, client, reader, opts = self.plan_setup()
+
+        def run():
+            result = client.turn(reader, opts)
+            params = client.rpc.request.call_args.args[1]
+            self.assertNotIn("outputSchema", params)
+            self.assertEqual(result["agent_note"], "План")
+            self.assertNotIn("План", result["answer"])
+            report = result["observation_check"]
+            self.assertEqual(report["status"], "generated")
+            self.assertEqual(report["verdicts"], self.verdicts)
+            text = params["input"][0]["text"]
+            for field in ("hidden", "private", "только JSON", "verdicts"):
+                self.assertNotIn(field, text)
+            return report["sources"], text
+
+        sources, text = run()
+        self.assertIn("run()", text)
+        self.assertIn(path.name, sources["sent"])
+        reused, text = run()
+        self.assertEqual(reused["reused"], sources["sent"])
+        self.assertNotIn("run()", text)
+        client.compacted(dict(method="thread/compacted", params=dict(threadId="thread")))
+        self.assertIn("run()", run()[1])
+        path.write_text(path.read_text().replace("run()", "save()"))
+        self.assertIn("save()", run()[1])
+        opts["plan_context"]["excerpt"]["last"] = 3
+        self.assertIn("save()", run()[1])
+
+    def test_plan_boundaries(self):
+        path, client, reader, opts = self.plan_setup()
+        (self.root / "other.go").symlink_to(path)
+        spec = opts["plan_context"]
+        for diff in (dict(first=True), dict(last=6), dict(first=0), dict(last=1),
+                     dict(anchor="Start"), dict(path="other.go"), dict(path="../source.go"),
+                     dict(path=str(path)), dict(path=".git/config"), dict(extra=True)):
+            with self.subTest(diff=diff), self.assertRaises(ValueError):
+                client.turn(reader, opts | dict(plan_context=spec | dict(excerpt=spec["excerpt"] | diff)))
+        for diff in (dict(observation_check=self.spec), dict(action="verify"),
+                     dict(plan_context=None), dict(plan_context=self.spec),
+                     dict(plan_context=spec | dict(test_map={})), dict(plan_context=spec | dict(expected={}))):
+            with self.subTest(diff=diff), self.assertRaises(ValueError):
+                client.turn(reader, opts | diff)
+        client.rpc.request.assert_not_called()
+
+    def test_plan_drift(self):
+        path, client, reader, opts = self.plan_setup()
+        client._finish.side_effect = lambda *a, **kw: dict(answer=" ", compacted=False, rereads=[])
+        result = client.turn(reader, opts)
+        self.assertEqual(result["observation_check"]["issues"], ["empty_plan"])
+
+        def change(*args, **kwargs):
+            path.write_text(path.read_text() + "changed\n")
+            return dict(answer="План", compacted=False, rereads=[])
+
+        client._finish.side_effect = change
+        result = client.turn(reader, opts)
+        self.assertEqual(result["observation_check"]["issues"], ["source_changed"])
+        self.assertFalse(result["answer"])
+        self.assertNotIn("agent_note", result)

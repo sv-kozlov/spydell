@@ -1,15 +1,14 @@
 """Edit one existing OpenSpec item without changing its identity or other links."""
 
-import fcntl
 import hashlib
-import os
 import re
-import stat
 from urllib.parse import urlsplit
 
 from . import graph, links, trace
-from .question_resources import _reference, _regular
-from .resource_writer import QA, TASK, _atomic, _lock_folder
+from .question_resources import _reference
+from .storage import _atomic, _regular
+from .resource_writer import QA, TASK
+from .transaction import writing
 from .state import StateError, identifier
 
 _REQUIREMENT = re.compile(r'^###\s+Requirement:\s*(.+?)\s*$', re.I)
@@ -177,15 +176,7 @@ def _tasks(path, replacement=None, at=None):
 def edit(project, change, resource):
     """Read an item or apply a revision-checked change under the project lock."""
     root, path, path_name, kind, code, mode = _validate_path(project, change, resource)
-    folder = _lock_folder(root)
-    fd = os.open(folder / '.resources.lock', os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        from .transaction import pending
-        pending(folder)
+    with writing(root) as folder:
         path = _regular(root, path_name)
         original = path.read_bytes()
         start, end, lines = _locate(path, kind, code)
@@ -290,5 +281,3 @@ def edit(project, change, resource):
         return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'revision': _revision(revised),
                 'changed': result != document, 'complete': not issues, 'issues': issues,
                 **({'initialization': initialization} if initialization else {})}
-    finally:
-        os.close(fd)

@@ -1,0 +1,263 @@
+"""Shared public argument contract for CLI, MCP and managed assignments."""
+
+import re
+from pathlib import Path
+
+from .actions import GUIDES
+from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
+from .state import identifier
+
+TEXT = {"type": "string", "minLength": 1}
+FLAG = {"type": "boolean"}
+VIEWS = ("matrix", "report", "context", "handoff")
+SCHEMAS = {
+    "init": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "ids_export": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "config_check": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "bundle_create": {"type": "object", "additionalProperties": False, "required": ["change", "resources", "matrix"],
+                      "properties": {"change": TEXT, "resources": {"type": "array", "items": {"type": "object"}},
+                                     "matrix": {"type": "array", "items": {"type": "object"}}}},
+    "transaction_recover": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "move_preview": {"type": "object", "additionalProperties": False, "required": ["request"],
+                     "properties": {"request": {"type": "object"}}},
+    "move_apply": {"type": "object", "additionalProperties": False, "required": ["request", "version"],
+                   "properties": {"request": {"type": "object"}, "version": TEXT}},
+    "ids_compare": {"type": "object", "additionalProperties": False, "required": ["left", "right"],
+                    "properties": {"left": {"type": "object"}, "right": {"type": "object"}}},
+    "ask": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["question"],
+        "properties": {
+            "question": TEXT,
+            "change": TEXT,
+            "history": FLAG,
+            "full": FLAG,
+            "defer_evidence": FLAG,
+            "include_evidence": {**FLAG, "description": "Прочитать источники spydell:evid при поиске"},
+            "paths": {"type": "array", "items": TEXT},
+            "session": TEXT,
+            "recipient": TEXT,
+            "previous": TEXT,
+            "action": TEXT,
+            "version": TEXT,
+            "budget": {"type": "integer", "minimum": 1},
+            "limit": {"type": "integer", "minimum": 1},
+            "cursor": TEXT,
+            "source": {"type": "string", "enum": ["planning", "code", "guide"]},
+        },
+    },
+    "execute": {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["operation"],
+        "if": {"properties": {"operation": {"enum": ["next", "questions"]}}},
+        "else": {"required": ["change"]},
+        "properties": {
+            "operation": {
+                "type": "string",
+                "enum": [
+                    "next",
+                    "readiness",
+                    "dependencies",
+                    "coverage",
+                    "action",
+                    "incoming",
+                    "questions",
+                    "resource",
+                    "resource_edit",
+                    *VIEWS,
+                ],
+            },
+            "brief": {
+                **TEXT,
+                "description": "Цель для краткой сверки проекта до утверждения очереди",
+            },
+            "profiles": {**PROFILE_LIST, "description": "Профили поручения для context или handoff"},
+            "include_instructions": {**FLAG, "description": "Вложить инструкции вместо одних ссылок"},
+            "restore_context": {**FLAG, "description": "Восстановить context или handoff после сжатия, даже если передана прежняя версия"},
+            "goal": {**TEXT, "description": "Текущая цель поручения для context или handoff"},
+            "criterion": {**TEXT, "description": "Как проверить результат поручения"},
+            "constraints": {**TEXT, "description": "Ограничения текущего поручения"},
+            "change": TEXT,
+            "action": {"type": "string", "enum": [*GUIDES, "plan"]},
+            "paths": {"type": "array", "items": TEXT},
+            "question": {**TEXT, "description": "Готовый текст вопроса для записи"},
+            "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["label", "target", "type"], "properties": {
+                    "label": TEXT, "target": TEXT,
+                    "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+            "questions": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["text"], "properties": {"text": TEXT,
+                    "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["label", "target", "type"], "properties": {
+                            "label": TEXT, "target": TEXT,
+                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}}}}},
+            "resource": {"type": "object", "description": "Запись задачи, требования или проверки",
+                "required": ["kind", "path"], "additionalProperties": False,
+                "properties": {"kind": {"type": "string", "enum": ["task", "requirement", "qa"]},
+                    "path": TEXT, "section": TEXT, "title": TEXT, "text": TEXT,
+                    "id": TEXT, "mode": {"type": "string", "enum": ["read", "update"]},
+                    "revision": TEXT,
+                    "replacements": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["old", "new"], "properties": {"old": TEXT, "new": {"type": "string"}}}},
+                    "dependencies": {"type": "array", "items": TEXT},
+                    **TASK_FIELDS,
+                    "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                        "required": ["label", "target", "type"], "properties": {
+                            "label": TEXT, "target": TEXT,
+                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+                    "scenario": {"type": "object", "additionalProperties": False, "required": ["title", "when", "then"],
+                        "properties": {"title": TEXT, "when": TEXT, "then": TEXT}},
+                    "case": {"type": "object", "additionalProperties": False,
+                        "required": ["role", "preconditions", "actions", "expected", "observed", "scenario", "executor"],
+                        "properties": {key: TEXT for key in ("role", "preconditions", "actions", "expected", "observed", "scenario", "executor")}}}},
+            "task": TEXT,
+            "proposed": TEXT,
+            "build": TEXT,
+            "case": TEXT,
+            "section": {"type": "string", "enum": ["technical", "qa"]},
+            "session": TEXT,
+            "recipient": TEXT,
+            "previous": TEXT,
+        },
+    },
+}
+
+
+def validate(name, args):
+    schema = SCHEMAS.get(name)
+    if (
+        not schema
+        or not isinstance(args, dict)
+        or not set(schema["required"]) <= args.keys() <= schema["properties"].keys()
+    ):
+        raise ValueError("Неизвестный вызов, пропущенные или лишние параметры")
+    for option, value in args.items():
+        field = schema["properties"][option]
+        typ = {"boolean": bool, "integer": int, "string": str, "array": list, "object": dict}[
+            field["type"]
+        ]
+        if (
+            type(value) is not typ
+            or (typ is int and value < 1)
+            or (typ is str and not value.strip())
+        ):
+            raise ValueError(f"Недопустимый параметр {option}")
+        if "enum" in field and value not in field["enum"]:
+            raise ValueError(f"Неизвестное значение {option}")
+    if name == "execute":
+        op = args["operation"]
+        if "brief" in args and (op != "next" or "change" in args):
+            raise ValueError("Краткая сверка доступна только для next всего проекта")
+        if "goal" in args and op not in ("context", "handoff"):
+            raise ValueError("Укажите goal только для context или handoff")
+        if {"criterion", "constraints"} & args.keys() and not ({"goal", "brief"} & args.keys()):
+            raise ValueError("Для критерия и ограничений укажите goal или brief")
+        if op not in ("next", "questions") and "change" not in args:
+            raise ValueError("Укажите пакет через --change")
+        if op == "questions":
+            if ("paths" not in args or len(args["paths"]) != 1
+                or ("question" in args) == ("questions" in args)
+                or ("questions" in args and "references" in args)
+                or set(args) - {"operation", "paths", "question", "questions", "references"}):
+                raise ValueError("Для questions укажите одну карту и вопрос или список вопросов")
+        elif {"question", "questions", "references"} & args.keys():
+            raise ValueError("Вопрос и ссылки допустимы только для questions")
+        if op in ("resource", "resource_edit"):
+            if set(args) != {"operation", "change", "resource"}:
+                raise ValueError("Укажите пакет и объект resource")
+        elif "resource" in args:
+            raise ValueError("Объект resource доступен только для операций с ресурсами")
+        if op in ("context", "handoff") and "task" not in args:
+            raise ValueError("Укажите задачу")
+        if "restore_context" in args and op not in ("context", "handoff"):
+            raise ValueError("Восстановление доступно только для context и handoff")
+        if op in VIEWS and "proposed" in args:
+            raise ValueError("Представление не принимает предполагаемую отметку")
+        if {"case", "section"} & args.keys() and op != "report":
+            raise ValueError("Отбор результатов доступен только для report")
+        if {"session", "recipient", "previous"} & args.keys() and not (
+            op in ("context", "handoff") or (op == "action" and args.get("action") in ("implement", "verify", "finish"))
+        ):
+            raise ValueError("Повтор доступен для context, handoff и проверки действия")
+        if (
+            "build" in args
+            and op
+            not in (
+                "next",
+                "coverage",
+                "context",
+                "handoff",
+                "report",
+                "readiness",
+                "dependencies",
+            )
+            and args.get("action") not in ("verify", "finish")
+            and not (
+                args.get("action") == "implement"
+                and ("task" in args or "proposed" in args)
+            )
+        ):
+            raise ValueError("Сборка допустима только при проверке результатов")
+        assignment = op in ("context", "handoff") and "action" in args
+        if assignment:
+            if args["action"] not in ACTIONS:
+                raise ValueError("Неизвестное действие поручения")
+            if "profiles" in args:
+                from .assignments import task_fields
+
+                task_fields({"profiles": args["profiles"]})
+        elif {"profiles", "include_instructions"} & args.keys():
+            raise ValueError("Укажите действие для context или handoff")
+        elif op == "action":
+            if args.get("action") not in GUIDES:
+                raise ValueError("Укажите действие проверки")
+        elif "action" in args:
+            raise ValueError("Действие доступно для action, context и handoff")
+        if (op in ("incoming", "questions")) != ("paths" in args) or args.get("paths") == []:
+            raise ValueError("Укажите старый адрес только для incoming")
+        if (
+            {"task", "proposed"} & args.keys()
+            and op not in ("readiness", "dependencies", *VIEWS)
+            and args.get("action") != "implement"
+        ):
+            raise ValueError("Номер допустим при проверке исполнения")
+    if args.get("source") == "guide" and (
+        args.get("action") not in GUIDES
+        or {"change", "paths", "full", "history", "version", "defer_evidence", "include_evidence"} & args.keys()
+    ):
+        raise ValueError("Для справки укажите действие и тему без путей проекта")
+    if "change" in args:
+        identifier(args["change"])
+    for path in args.get("paths", []):
+        if (
+            not isinstance(path, str)
+            or not path
+            or Path(path).is_absolute()
+            or ".." in Path(path).parts
+            or "\0" in path
+        ):
+            raise ValueError("Ожидается относительный путь внутри проекта")
+    if args.get("full") and ("change" not in args or args.get("paths")):
+        raise ValueError("Для полного пакета задайте изменение без ограничения путей")
+    if args.get("defer_evidence") and (
+        args.get("full") or args.get("include_evidence") or args.get("action") in {"verify", "finish"}
+    ):
+        raise ValueError("При проверке, завершении и полном чтении свидетельства не откладываются")
+    if args.get("source") == "code" and args.get("change"):
+        raise ValueError("Состояние изменения доступно только в области planning")
+    if args.get("previous") and not (args.get("recipient") and args.get("session")):
+        raise ValueError("Для повтора укажите сессию и получателя")
+    if args.get("cursor") and not args.get("limit"):
+        raise ValueError("Для продолжения нужен тот же предел")
+    for option in ("task", "proposed"):
+        if option in args and (
+            not re.fullmatch(r"\d+(?:\.\d+)*", args[option])
+            or args.get("operation") == "coverage"
+        ):
+            raise ValueError(
+                "Ожидается номер задачи для проверки зависимостей или допуска"
+            )
+    if "proposed" in args and args.get("task", args["proposed"]) != args["proposed"]:
+        raise ValueError("Проверяйте одну задачу за раз")

@@ -1,21 +1,18 @@
 """Prepare related resources in an isolated copy and commit their files together."""
 
 import copy
-import fcntl
 import hashlib
 import json
-import os
 import re
-import stat
 import tempfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from . import links, trace
-from .question_resources import _markdown_files, _regular
-from .resource_writer import MARK, _lock_folder, write
+from .storage import _markdown_files, _regular
+from .resource_writer import MARK, write
 from .state import Project, StateError, identifier
-from .transaction import commit, pending
+from .transaction import commit, writing
 
 
 def _reference(value, outputs, field):
@@ -146,14 +143,7 @@ def create(project, change, resources, matrix):
     if not isinstance(matrix, list) or len(matrix) > 30:
         raise StateError('Проверьте строки матрицы')
     root = project.planning
-    folder = _lock_folder(root)
-    fd = os.open(folder / '.resources.lock', os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        pending(folder)
+    with writing(root) as folder:
         paths = _markdown_files(root, root / 'openspec') + _markdown_files(root, root / 'docs')
         product = root / 'docs/product-map.md'
         if product.is_file():
@@ -229,5 +219,3 @@ def create(project, change, resources, matrix):
             applied = commit(root, changes)
         return {'resources': outputs, 'matrix_rows': len(matrix), **applied,
                 **({'initialization': initialization} if initialization else {})}
-    finally:
-        os.close(fd)

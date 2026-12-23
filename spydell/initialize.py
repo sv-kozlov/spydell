@@ -1,17 +1,15 @@
 """Initialize a small, source-linked project index without inventing decisions."""
 
-import fcntl
 import json
 import os
 import re
-import stat
 import tempfile
 import tomllib
 import unicodedata
 from pathlib import Path
 
 from . import discovery
-from .resource_writer import _lock_folder
+from .transaction import writing
 from .state import StateError
 
 
@@ -92,18 +90,8 @@ def initialize(project):
     """Create missing index and map once; the user's documents stay authoritative."""
     root = project.planning
     _check_layout(root)
-    folder = _lock_folder(root)
-    fd = os.open(folder / '.resources.lock', os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        from .transaction import pending
-        pending(folder)
+    with writing(root) as folder:
         return _create_maps(project, folder)
-    finally:
-        os.close(fd)
 
 
 def _check_layout(root):
@@ -118,9 +106,16 @@ def _check_layout(root):
         raise StateError('Найдены другие каталоги Spydell; сохраните существующий комплект и сначала разберите расположение: ' + ', '.join(conflicts))
 
 
+def _needs_initialization(root):
+    folder = root / 'docs/.spydell'
+    if folder.is_symlink() or not folder.is_dir() or not (root / 'docs/product-map.md').is_file():
+        return True
+    return not any(path.is_file() and not path.is_symlink() and path.resolve() == path
+                   for path in folder.glob('*/map.md'))
+
+
 def initialize_missing_locked(project, folder):
     """Caller holds the project lock and has validated the requested change."""
-    from .resource_writer import _needs_initialization
     if _needs_initialization(project.planning):
         _check_layout(project.planning)
         return _create_maps(project, folder)

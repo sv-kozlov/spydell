@@ -81,7 +81,7 @@ class SavedChange(unittest.TestCase):
         reader.project.root = self.root
         view = dict(strict_valid=True, candidates=["1.1"], complete=True, mode="full", version="v1",
                     assignment=assignments.prepare("implement", ["user"], "Task", [], True))
-        reader.call.return_value = view
+        reader.prepare_write.return_value = view, Mock()
         opts = dict(operation="handoff", change="demo", task="1.1", action="implement",
                     goal="Fix", self_check=self.request)
         with self.assertRaises(ValueError):

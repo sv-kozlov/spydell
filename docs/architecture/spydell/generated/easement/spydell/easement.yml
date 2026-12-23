@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "components": {
+    "entry": {
+      "in": [
+        "cli.py"
+      ]
+    },
+    "contract": {
+      "in": [
+        "api.py"
+      ]
+    },
+    "reader": {
+      "in": [
+        "core.py"
+      ]
+    },
+    "state": {
+      "in": [
+        "state.py"
+      ]
+    },
+    "assignment": {
+      "in": [
+        "actions.py",
+        "artifacts.py",
+        "assignments.py",
+        "readiness.py"
+      ]
+    },
+    "session": {
+      "in": [
+        "codex.py",
+        "self_check.py"
+      ]
+    },
+    "facts": {
+      "in": [
+        "observations.py"
+      ]
+    },
+    "selection": {
+      "in": [
+        "excerpts.py"
+      ]
+    },
+    "parser": {
+      "in": [
+        "goast/main.go"
+      ]
+    },
+    "editors": {
+      "in": [
+        "bundle.py",
+        "initialize.py",
+        "question_resources.py",
+        "relocate.py",
+        "resource_editor.py",
+        "resource_writer.py",
+        "task_files.py"
+      ]
+    },
+    "journal": {
+      "in": [
+        "transaction.py"
+      ]
+    },
+    "storage": {
+      "in": [
+        "storage.py"
+      ]
+    }
+  },
+  "rules": {
+    "entry": {
+      "may_depend_on": [
+        "contract",
+        "facts",
+        "reader",
+        "session"
+      ],
+      "because": "Разрешены только указанные зависимости компонента entry."
+    },
+    "contract": {
+      "may_depend_on": [
+        "assignment",
+        "state"
+      ],
+      "because": "Разрешены только указанные зависимости компонента contract."
+    },
+    "reader": {
+      "may_depend_on": [
+        "assignment",
+        "contract",
+        "editors",
+        "journal",
+        "state"
+      ],
+      "because": "Разрешены только указанные зависимости компонента reader."
+    },
+    "state": {
+      "may_depend_on": [],
+      "because": "Разрешены только указанные зависимости компонента state."
+    },
+    "assignment": {
+      "may_depend_on": [
+        "state"
+      ],
+      "because": "Разрешены только указанные зависимости компонента assignment."
+    },
+    "session": {
+      "may_depend_on": [
+        "assignment",
+        "facts"
+      ],
+      "because": "Разрешены только указанные зависимости компонента session."
+    },
+    "facts": {
+      "may_depend_on": [
+        "selection"
+      ],
+      "because": "Разрешены только указанные зависимости компонента facts."
+    },
+    "selection": {
+      "may_depend_on": [],
+      "because": "Разрешены только указанные зависимости компонента selection."
+    },
+    "parser": {
+      "may_depend_on": [],
+      "because": "Разрешены только указанные зависимости компонента parser."
+    },
+    "editors": {
+      "may_depend_on": [
+        "assignment",
+        "journal",
+        "state",
+        "storage"
+      ],
+      "because": "Разрешены только указанные зависимости компонента editors."
+    },
+    "journal": {
+      "may_depend_on": [
+        "state",
+        "storage"
+      ],
+      "because": "Разрешены только указанные зависимости компонента journal.",
+      "must_not_depend_on": [
+        {
+          "name": "editors",
+          "because": "Восстановление должно работать независимо от редактора."
+        }
+      ]
+    },
+    "storage": {
+      "may_depend_on": [
+        "state"
+      ],
+      "because": "Разрешены только указанные зависимости компонента storage.",
+      "must_not_depend_on": [
+        {
+          "name": "editors",
+          "because": "Блокировка и замена файлов не должны зависеть от формата документов."
+        }
+      ]
+    }
+  },
+  "exclude": [],
+  "no_cycles": true
+}

@@ -1,14 +1,12 @@
 """Recoverable multi-document commits under the project's shared resource lock."""
 
 import base64
-import fcntl
+from contextlib import contextmanager
 import json
 import os
-import stat
 import tempfile
 
-from .question_resources import _regular
-from .resource_writer import _atomic, _lock_folder
+from .storage import _atomic, _lock_folder, _regular, project_lock
 from .state import StateError
 
 JOURNAL = '.transaction.json'
@@ -19,6 +17,13 @@ def pending(folder):
     path = folder / JOURNAL
     if path.exists() or path.is_symlink():
         raise StateError('Есть незавершённое изменение: сначала выполните transaction_recover')
+
+
+@contextmanager
+def writing(root):
+    with project_lock(root) as folder:
+        pending(folder)
+        yield folder
 
 
 def _sync(folder):
@@ -78,13 +83,7 @@ def commit(root, changes):
 
 def recover(project):
     root = project.planning
-    folder = _lock_folder(root)
-    fd = os.open(folder / '.resources.lock', os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(fd, fcntl.LOCK_EX)
+    with project_lock(root) as folder:
         journal = folder / JOURNAL
         if not journal.exists() and not journal.is_symlink():
             return {'recovered': [], 'complete': True}
@@ -122,5 +121,3 @@ def recover(project):
         journal.unlink()
         _sync(folder)
         return {'recovered': recovered, 'complete': True}
-    finally:
-        os.close(fd)

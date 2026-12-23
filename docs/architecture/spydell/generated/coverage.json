@@ -1,0 +1,91 @@
+{
+  "modules": 12,
+  "relations": 24,
+  "mapped": {
+    "workflow/Entry": [
+      "spydell",
+      "entry"
+    ],
+    "workflow/Contract": [
+      "spydell",
+      "contract"
+    ],
+    "workflow/Reader": [
+      "spydell",
+      "reader"
+    ],
+    "workflow/State": [
+      "spydell",
+      "state"
+    ],
+    "workflow/Assignment": [
+      "spydell",
+      "assignment"
+    ],
+    "workflow/Session": [
+      "spydell",
+      "session"
+    ],
+    "workflow/Facts": [
+      "spydell",
+      "facts"
+    ],
+    "workflow/Selection": [
+      "spydell",
+      "selection"
+    ],
+    "workflow/Parser": [
+      "spydell",
+      "parser"
+    ],
+    "workflow/Editors": [
+      "spydell",
+      "editors"
+    ],
+    "workflow/Journal": [
+      "spydell",
+      "journal"
+    ],
+    "workflow/Storage": [
+      "spydell",
+      "storage"
+    ]
+  },
+  "projected": {},
+  "native_modules": 12,
+  "anchors": {
+    "workflow/Entry": "spydell/cli.py",
+    "workflow/Contract": "spydell/api.py",
+    "workflow/Reader": "spydell/core.py",
+    "workflow/State": "spydell/state.py",
+    "workflow/Assignment": "spydell/artifacts.py",
+    "workflow/Session": "spydell/codex.py",
+    "workflow/Facts": "spydell/observations.py",
+    "workflow/Selection": "spydell/excerpts.py",
+    "workflow/Parser": "spydell/goast/main.go",
+    "workflow/Editors": "spydell/resource_writer.py",
+    "workflow/Journal": "spydell/transaction.py",
+    "workflow/Storage": "spydell/storage.py"
+  },
+  "outside_easement": [],
+  "translated": {
+    "storage-no-editors": [
+      [
+        "spydell",
+        "storage",
+        "must_not_depend_on",
+        "editors"
+      ]
+    ],
+    "journal-no-editors": [
+      [
+        "spydell",
+        "journal",
+        "must_not_depend_on",
+        "editors"
+      ]
+    ]
+  },
+  "deferred": {},
+  "partial_rules": {}
+}

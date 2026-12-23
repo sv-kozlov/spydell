@@ -15,3 +15,8 @@
 | F7.2 Доставка и проверка поручения | Общая часть запроса при сверке | spydell/codex.py, spydell/observations.py | test_stable_observation_prefix; test_observation_turn; F7-CARDIO | 1.8 |
 | F7.2 Доставка и проверка поручения | Сверка по именам тестов | spydell/observations.py, spydell/codex.py | test_named_results; test_named_claims; test_named_input; test_named_turn; CARDIO-cycles | 1.9 |
 | F7.2 Доставка и проверка поручения | Локальный фактический отчёт | spydell/observations.py, spydell/codex.py, spydell/cli.py | test_local_facts; test_local_stream; CARDIO-replay | 1.10 |
+| F7.2 Доставка и проверка поручения | План по фрагменту и локальным фактам | spydell/observations.py, spydell/codex.py | test_plan_context; test_plan_boundaries; test_plan_drift; CARDIO-plan-replay | 1.11 |
+| F7.3 Подготовка поручения и общие границы | Выбор функции | spydell/excerpts.py | test_go_selection; test_go_ambiguity; test_auto_plan_repeat; CARDIO-symbols | 1.12 |
+| F7.3 Подготовка поручения и общие границы | Единая подготовка | spydell/codex.py | test_request_routing; test_local_stream | 1.13 |
+| F7.3 Подготовка поручения и общие границы | Снимок и повтор | spydell/core.py, spydell/codex.py | test_single_snapshot; test_shared_materials; CARDIO-snapshot | 1.14 |
+| F7.3 Подготовка поручения и общие границы | Владение записью | spydell/storage.py, spydell/api.py | test_storage_boundary; test_shared_schema; test_interruption_restores_partial_commit_and_blocks_writers; test_recovery_refuses_to_overwrite_unrelated_edits; test_interruption_after_journal_publication_is_recoverable | 1.15 |

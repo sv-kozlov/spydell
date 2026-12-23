@@ -1,0 +1,114 @@
+ARCH: 0.4
+EXT: 2
+SYS: Spydell
+DESC: Подготовка поручения, проверка фактов и восстановимая запись документов.
+VIEWS: workflow
+
+PROJECT: python
+  ROOT: spydell
+  NO_CYCLES: true
+
+CONT: workflow
+  PROJECT_REF: python
+  PATH: .
+  LABEL: Spydell
+  KIND: app
+  DESC: Локальная утилита и сервер MCP. Карта ограничена путями поручения и записи.
+
+  MOD: Entry
+    LABEL: CLI и MCP
+    FILE: cli.py
+    CHECK: entry
+    BND: Принимает команды. Управляемая сессия доступна через CLI.
+    DEP: workflow/Contract; workflow/Reader; workflow/Session; workflow/Facts
+
+  MOD: Contract
+    LABEL: Контракт
+    FILE: api.py
+    CHECK: contract
+    BND: Задаёт поля, действия и проверку входа для обоих интерфейсов.
+    DEP: workflow/State; workflow/Assignment
+
+  MOD: Reader
+    LABEL: Диспетчер
+    FILE: core.py
+    CHECK: reader
+    BND: Проверяет запрос и формирует допуск и выборку по одному снимку на поручение.
+    DEP: workflow/Contract; workflow/State; workflow/Assignment; workflow/Editors; workflow/Journal
+
+  MOD: State
+    LABEL: Состояние проекта
+    FILE: state.py
+    CHECK: state
+    BND: Читает OpenSpec и проверяет актуальность файлов пакета.
+
+  MOD: Assignment
+    LABEL: Поручение
+    FILE: artifacts.py
+    FILES: assignments.py; actions.py; readiness.py
+    CHECK: assignment
+    BND: Определяет доступность, критерии, профили, требования и инструкции.
+    DEP: workflow/State
+
+  MOD: Session
+    LABEL: Сессия Codex
+    FILE: codex.py
+    FILES: self_check.py
+    CHECK: session
+    BND: Разделяет локальный отчёт и работу агента. Учитывает доставку и сжатие.
+    CALL: workflow/Reader
+    DEP: workflow/Assignment; workflow/Facts
+
+  MOD: Facts
+    LABEL: Факты и выводы
+    FILE: observations.py
+    CHECK: facts
+    BND: Сверяет источники и вычисляет статусы. План хранится отдельно от фактов.
+    DEP: workflow/Selection
+
+  MOD: Selection
+    LABEL: Выбор функции
+    FILE: excerpts.py
+    CHECK: selection
+    BND: Связывает матрицу с объявлением. При неоднозначности возвращает кандидатов.
+    CALL: workflow/Parser
+
+  MOD: Parser
+    LABEL: Синтаксис Go
+    FILE: goast/main.go
+    CHECK: parser
+    BND: Читает байты из stdin. Не собирает и не запускает код потребителя.
+
+  MOD: Editors
+    LABEL: Запись документов
+    FILE: resource_writer.py
+    FILES: resource_editor.py; question_resources.py; initialize.py; relocate.py; bundle.py; task_files.py
+    CHECK: editors
+    BND: Проверяет смысл правки и её область. Передаёт операции общему механизму записи.
+    DEP: workflow/Journal; workflow/Storage; workflow/State; workflow/Assignment
+
+  MOD: Journal
+    LABEL: Журнал изменений
+    FILE: transaction.py
+    CHECK: journal
+    BND: Не допускает новую запись при незавершённой операции. Проверяет возможность возврата.
+    DEP: workflow/Storage; workflow/State
+
+  MOD: Storage
+    LABEL: Файловые операции
+    FILE: storage.py
+    CHECK: storage
+    BND: Проверяет пути, удерживает блокировку и атомарно заменяет документ.
+    DEP: workflow/State
+
+RULE: storage-no-editors
+  TYPE: no_dependency
+  FROM: workflow/Storage
+  TO: workflow/Editors
+  WHY: Блокировка и замена файлов не должны зависеть от формата документов.
+
+RULE: journal-no-editors
+  TYPE: no_dependency
+  FROM: workflow/Journal
+  TO: workflow/Editors
+  WHY: Восстановление должно работать независимо от редактора.

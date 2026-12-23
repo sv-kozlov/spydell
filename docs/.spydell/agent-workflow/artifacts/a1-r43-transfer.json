@@ -1,0 +1,597 @@
+{
+  "build": "0.8.0.dev21+0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+  "model_calls": 0,
+  "mode": "offline_reconstruction",
+  "live_cycles_r43": 0,
+  "live_f7_r43": 0,
+  "cli_mcp": {
+    "contract-explore-context": "217d92093f6947a876cbb9cbb1c9b9d4e7936c5280f88bc3fe2b30ba938d5528",
+    "contract-explore-handoff": "401ce4fb93c42cfb93107106275ebd3bff8d746cfb8b538198cfc557f38e7ec6",
+    "contract-implement-context": "65799568e408e47ded6e022cde41e40a144223ac4cce3aec1eadeb6a3c269496",
+    "contract-implement-handoff": "1bdd503fad0d73f58829ae8db5c09def1d6cf22de3e94f9ec29f7a8ff7703ae0",
+    "contract-plan-context": "e4ef9be61b6ce3bbcb01c38279f178b28c61e09fb78dba1af4974976cc907e24",
+    "contract-plan-handoff": "d74f237293c68ff5f0c8ad725647e8a65092a3c2bd629e78966b904c34ecb81c",
+    "contract-spec-context": "2148264f2b52b4201ff5b18a96d7bb41d3b6b3b0d8d7112fef75ccaea12e8605",
+    "contract-spec-handoff": "0ba643f5a58d9290fff6e728a63ca6efcff020c1380c2ff09ccc687f88964357",
+    "contract-verify-context": "30484a28fa748cbc495cac64caf6f9fda1b62323f8de931161096951b46222f3",
+    "contract-verify-handoff": "301c8d2bc3378af2c09156f8327e007f45a63cf78f3e958700d504f80ff2af2c",
+    "system-explore-context": "48412ef289363acc4624a8ae95edfb47e291abf9feaaf4749e5720ae4a568bed",
+    "system-explore-handoff": "02dae727807629f1e8c2a36e15cd99c6a1b4718bc14523e1922f8d07dd130ebb",
+    "system-implement-context": "576ab33e77a3e1dd4f0842bef83e417efdbd5ab60577e1a56ef072d0dcfe4daa",
+    "system-implement-handoff": "310cf9c3bcf86f7e565b01362ba8c0cbbf67c421accb2906f7d028f1f37291bc",
+    "system-plan-context": "35c6791aff96d28e5f1bf60cd051c3a6f6ba378b2051bc4671dec9f2ff854d56",
+    "system-plan-handoff": "937778366a36298f791021cf7750cb6f95da0e5372353cbeb6fe1670e8b8698c",
+    "system-spec-context": "04d72ae2aeb1e039894d39b6871b600808392b4f7c8ca6208cc7d472ede8dd2a",
+    "system-spec-handoff": "256d7ae40ed7962027cee496e46e35b6b28432d19d17e3b38be104f009380636",
+    "system-verify-context": "e5e7728dc9993883e371cd13fcb9b587ace64994e9d4dd1684b935c31ea24ae5",
+    "system-verify-handoff": "0a41037daa3c826868c05d2b09cc6331e57a4bf7938daae9de7b0745cc2f4513",
+    "user-explore-context": "96a227a46f88d58be53b80f176c0352f64eb475b1b2ef44e4da23dd8625e6b95",
+    "user-explore-handoff": "fee0daa90216e7835767157f2cc94f4ab7eaf8cd2dd68f5dff7d8f2b46aa7fbe",
+    "user-implement-context": "df63da1221d31da1258e47ba1d626b77d4b85977dbce873accfc462c2ebb5285",
+    "user-implement-handoff": "c91d9ca12f5277574a0e9f3107e8d4adb49cf788eeceb970a7c9e617fff67ff9",
+    "user-plan-context": "cba141b12314b89bce8915d8aec3316601ec392d05189d8c9c311b98e719135a",
+    "user-plan-handoff": "3a387300b0f6c24a9dd21e65b5926caa0bb27455660a31cf16890b9f899ca056",
+    "user-spec-context": "4025f3034d70365918d0d152fd7c96734d51a8d7f65dc18e6b011448bcbdb679",
+    "user-spec-handoff": "aa2af38a42669807b4d6167b283a2e0e513ec4c81ea57ff7fa36d6263bea65f3",
+    "user-verify-context": "99280e9fad40731fb360b49fe543370a9fef2f159da228dda73968fefa08b6b0",
+    "user-verify-handoff": "9e9634f4d942cb0c5a2187bc09a7abe18729a22b050e9d864ba2b4f5ea9f2fdc"
+  },
+  "paired_f7": {
+    "explore-contract": {
+      "requests": {
+        "thread/inject_items": "4a58b0263d7caae9cc7345e79e4ed6e8ad8e7a64af4455bfcd1a9b13161290ef",
+        "turn/start": "da7efa5a438de04f00174b040bda2d1ce49f7343720f8158af1b88af97498537"
+      },
+      "record": "32fbecd917f26dda032aaf010fe639dac226e9bdad17af032bf500a9d0cba821",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "explore-system": {
+      "requests": {
+        "thread/inject_items": "b92df16e941b3dbeaffed28b79839547e04b984fd90f80825921c4ab77ba28b8",
+        "turn/start": "bcc80579a84da38c99714457939338f0619eae941c38b0e7e900632f61cd3582"
+      },
+      "record": "8933e5d9b7700b2ebd32b155f6340af4188242a172505af08e8c52a3355c152c",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "explore-user": {
+      "requests": {
+        "thread/inject_items": "a02c5c3d74ad63a06b7516e42d440919417356aaa2cc0874c71485133e6beb1c",
+        "turn/start": "0c9dd52697e37f6542ad01c1dcc3f854c4c4c603142ab659d5c25822057b871d"
+      },
+      "record": "fa6874ec97fa08ece4bfadcf7832b52b309fd228431bc84ef87017b9985fa0e8",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "implement-contract": {
+      "requests": {
+        "thread/inject_items": "a9513f819fdac6baa369a2d7cae08b7a88aadb150ac1c8e9d895d0372cf4792c",
+        "turn/start": "08f57d7a4e8bc68467a2233a3f5c364a01edba9f9d8d426fc96cd5ddb508391a",
+        "command/exec": "e71b5f44034d0379529de378e66fbe702cf2a242555ae6a9d3b4a8174adfa33b"
+      },
+      "record": "8d0ea08fad89e39b9a37402a1825bf342e50435e4848792b9eb435420e315e50",
+      "prefix": "3bf139371bc73ed4b827575ef8b37011f9a1b07c657dea661ddab74df6d65a61"
+    },
+    "implement-system": {
+      "requests": {
+        "thread/inject_items": "ed0ecd035cba956db0d9590408a2d3b1c8331e3beee621577f30c11288422346",
+        "turn/start": "38f86ba8f5b71c3de562040c7b6a06efc9ee9b2360fd46a6ea1887e619a99640",
+        "command/exec": "7e0e7afb870e5af888eb4276567752feab2db2c521720909f9e717afd6d60a3d"
+      },
+      "record": "abfbbeae2a847a7d575aad4a98c05ee430e1bf7a9f3753ab20b5b46b05c6f84b",
+      "prefix": "f8c1f074d573caa630110776ddd7a7a5ea2c47b29897a61e60d99dc7d4468544"
+    },
+    "implement-user": {
+      "requests": {
+        "thread/inject_items": "d400c0a6cb6993b80224677f3c0689b648803ced8de2bf30e190deee765fafee",
+        "turn/start": "91b7778a6faa9db646818d9e6dc8db9f9c8a6e4b91b88f7ea01f17b24449e89a",
+        "command/exec": "682ed0f90ea189b3c07305a095269ca423a54248ef5636f47ea49851a4fbdcc3"
+      },
+      "record": "8954c4f8870caf6bc231509c9118fe1350e158b1395cdb0b660aaab5904ba917",
+      "prefix": "ce3ca6a6ce5c18561bc7cc58d1db02e2306b6a09e0f0c860e1a29b0d989ac144"
+    },
+    "plan-contract": {
+      "requests": {
+        "thread/inject_items": "f85035f42e760b23c4364c478d550c4a122d047475a24853d0c523e2ccaf2c5e",
+        "turn/start": "f817526aa36c9d8d177774698f6e91ad9125e3405d0e3f18d669f1917c539fcc"
+      },
+      "record": "cc899ce2fef3f4bba3dd6fb9ed0e41486434dd8c655940769b72c646d5fd7baf",
+      "prefix": "77586eaa3528d215551bc699bdb003d2aeb105b7f53e8871ad0ed5c7e4e03f06"
+    },
+    "plan-system": {
+      "requests": {
+        "thread/inject_items": "43a684046a5a4b775ff3f78b03ac6e28eb7c99b4431444b70eeda55af4f8b019",
+        "turn/start": "bc3c26ebafae4d3539375f70afef3d88fb978d04198f0c4847cb85ea6c8a547c"
+      },
+      "record": "d99745af1f4787c1bfb469d4445392e32cc74781005d62c89aa9ea91f9e7f31a",
+      "prefix": "05e4a4d0fa2d933b4632eb69935707b8278c941fc15bc7d8780163132ecae883"
+    },
+    "plan-user": {
+      "requests": {
+        "thread/inject_items": "7cb74feac5961734377912a75258e8b872624d6a9cd3c6831b8ee778370e55fb",
+        "turn/start": "b78b114f51155d74a8f111a1e45af31c5dfa7965d29b02f12d9d3d029895be4a"
+      },
+      "record": "d1390929f432567f9fb399eee75a2bc54cc8f48f51dd5513d3850d196221096f",
+      "prefix": "3eee653d33113b3be52b7664ab9fce956225753fa79e69df1f6d1eade7b3969c"
+    },
+    "spec-contract": {
+      "requests": {
+        "thread/inject_items": "72299a5cb80959d93d3604b004e83d2c63af1f70ff30945165ae19b79af7d0f9",
+        "turn/start": "11c715011373ed4b7b908799629f861d01cedd82ddf7e6c5ca811a132673ac8f"
+      },
+      "record": "eb959411ee2cf3167fe5867c6a04fffe3cf2b2fa822ee77d33c398cb9ccb29dd",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "spec-system": {
+      "requests": {
+        "thread/inject_items": "843204177d4e7f424f640d3639e73b13f411797d7a61cf64274081f5b294f6b2",
+        "turn/start": "cbc7a00bf79a8e81bc1ad4ec9e12ae121c537bf1cf84da05ac2df3c5fddd7ec8"
+      },
+      "record": "8cc9b7e92593ec3e8e7db1029bb56e379b4174249002a5b72030232c8fc09265",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "spec-user": {
+      "requests": {
+        "thread/inject_items": "84a328f6936b79ff85137be9cf2f2319ba35329f9cbededef1c99efa72e5dff0",
+        "turn/start": "661e13e206b4196f599ee2758a5ad676e27807812c9b44da58550a7030260bbf"
+      },
+      "record": "e569acb27dd86bc05d11adbfb7e2aa60b8bbcf5f81297fcd3d95287c8b1e6df3",
+      "prefix": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39"
+    },
+    "verify-contract": {
+      "requests": {
+        "thread/inject_items": "162639f6b67279aef2f19b922d13efbc0b583b00aed2c887a8fde9161b131c7c",
+        "turn/start": "5ec4162a01bed64f1feffb83363f160cec7ca4eb97185bafcb178ce271723a90"
+      },
+      "record": "9084b04127c8e2558ef007af877f3850abd424085b305135493e4a8c34063336",
+      "prefix": "9f4b93c981e10bbb4491b3de22aad123546a448ad4a3644e878814449bda8b37"
+    },
+    "verify-system": {
+      "requests": {
+        "thread/inject_items": "2a7936a217e982333b0e983638f83aa1a41c47407fcb9172c7787434684a5501",
+        "turn/start": "1ca3c5b2ca190443df8ff32768f31fe8d2a52b42cf05f3a675b0f993336c7833"
+      },
+      "record": "39e85f575846d94ca2f729ffdf5400d76dc9aea11abad2feef049b07ea6278af",
+      "prefix": "35d803ccfc029630cd1b48bb23ac646c61ebb9634c57c3ba09d2c715b5d2254e"
+    },
+    "verify-user": {
+      "requests": {
+        "thread/inject_items": "a726e4237447ad567424100bb30384f80a64e185335db1cc1fd26f04e67640b1",
+        "turn/start": "b05a0e6c821e8cdc48f71ce7d9f7a24918ca4e89f40899ce6ce93c9e3482c44a"
+      },
+      "record": "986779c81b7444652ae5e725cbe657da9b9771a296d3bf98bae23e2168621169",
+      "prefix": "cead9bb9ca78271e3c24c4b7c26af8ff51e0c46d2efb27e3d52eced33026bf2d"
+    }
+  },
+  "paired_cycle_stages": {
+    "1-contract": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "f85035f42e760b23c4364c478d550c4a122d047475a24853d0c523e2ccaf2c5e"
+        ],
+        [
+          "turn/start",
+          "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "a9513f819fdac6baa369a2d7cae08b7a88aadb150ac1c8e9d895d0372cf4792c"
+        ],
+        [
+          "turn/start",
+          "f4fda12af32c4abfdf531ed9c531de62428b988ac14502994babd81fc73cc6fb"
+        ],
+        [
+          "command/exec",
+          "0b4b719d3098abe6ef057acbbf94c3234c2b6665c72270e51acfdbdfcb067f63"
+        ]
+      ],
+      "verify": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df"
+    },
+    "1-system": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "43a684046a5a4b775ff3f78b03ac6e28eb7c99b4431444b70eeda55af4f8b019"
+        ],
+        [
+          "turn/start",
+          "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "ed0ecd035cba956db0d9590408a2d3b1c8331e3beee621577f30c11288422346"
+        ],
+        [
+          "turn/start",
+          "068b27d2061f4ee0d15089ce122cc01f3154ae721acbe9ef6ee42b885f62c070"
+        ],
+        [
+          "command/exec",
+          "904764b49ae48e51c70463e6c567ee2540bab04bc213500b0eddf13d53abccbd"
+        ]
+      ],
+      "verify": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793"
+    },
+    "1-user": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "7cb74feac5961734377912a75258e8b872624d6a9cd3c6831b8ee778370e55fb"
+        ],
+        [
+          "turn/start",
+          "a9a0f507521922094aba617fd93f387af87ba1ac9adcc81b8a2f73d075ef14df"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "d400c0a6cb6993b80224677f3c0689b648803ced8de2bf30e190deee765fafee"
+        ],
+        [
+          "turn/start",
+          "bd4516f5775f3e4b992936a79397c7e96336115b28171cbbde3b00c481806ed3"
+        ],
+        [
+          "command/exec",
+          "a1c5c8696a511c090d6b7c3be9a167fa02d0ee0415c145806f77e8016d6371ce"
+        ]
+      ],
+      "verify": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3"
+    },
+    "2-contract": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "f85035f42e760b23c4364c478d550c4a122d047475a24853d0c523e2ccaf2c5e"
+        ],
+        [
+          "turn/start",
+          "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "a9513f819fdac6baa369a2d7cae08b7a88aadb150ac1c8e9d895d0372cf4792c"
+        ],
+        [
+          "turn/start",
+          "f7219cea49a48f549cf80fca4325dd28c49cf6efb44c37ab1399f389ac63d32d"
+        ],
+        [
+          "command/exec",
+          "515ce8fbb4ca3dcfbb4efc0fab911c22cee68a40680c315ee2a79486d93c8bd2"
+        ]
+      ],
+      "verify": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df"
+    },
+    "2-system": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "43a684046a5a4b775ff3f78b03ac6e28eb7c99b4431444b70eeda55af4f8b019"
+        ],
+        [
+          "turn/start",
+          "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "ed0ecd035cba956db0d9590408a2d3b1c8331e3beee621577f30c11288422346"
+        ],
+        [
+          "turn/start",
+          "fb27cd5c9e3d1a65e3dcfa0fbb39f8e226a575b20409ee5b0a674d69508f9255"
+        ],
+        [
+          "command/exec",
+          "e25348d6345430962ea7def082a6b566bf22444528e202c22f2ea12ccd9f4f2c"
+        ]
+      ],
+      "verify": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793"
+    },
+    "2-user": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "7cb74feac5961734377912a75258e8b872624d6a9cd3c6831b8ee778370e55fb"
+        ],
+        [
+          "turn/start",
+          "a9a0f507521922094aba617fd93f387af87ba1ac9adcc81b8a2f73d075ef14df"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "d400c0a6cb6993b80224677f3c0689b648803ced8de2bf30e190deee765fafee"
+        ],
+        [
+          "turn/start",
+          "97f738739869aac7af856ea7811035853217db2a185d51f126c4dcd762e332b7"
+        ],
+        [
+          "command/exec",
+          "a87f7d0b943198e8c7dc82182a64d7295808863d1ab955b3e040ba03b1809b7d"
+        ]
+      ],
+      "verify": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3"
+    },
+    "3-contract": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "f85035f42e760b23c4364c478d550c4a122d047475a24853d0c523e2ccaf2c5e"
+        ],
+        [
+          "turn/start",
+          "75285bb631bb56051bc319488ee7e713dc6d899641de457f4e345edfb17a4657"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "a9513f819fdac6baa369a2d7cae08b7a88aadb150ac1c8e9d895d0372cf4792c"
+        ],
+        [
+          "turn/start",
+          "fda23ca70f46ee1c731ae14a0145dc5b4a24dd29f1ba04d26296d9fa5a4230a4"
+        ],
+        [
+          "command/exec",
+          "8a7dffeb7d6aa1ac826bf36a88ab5ec2d0e8cae2e8f4ff8fd96038a892549846"
+        ]
+      ],
+      "verify": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df"
+    },
+    "3-system": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "43a684046a5a4b775ff3f78b03ac6e28eb7c99b4431444b70eeda55af4f8b019"
+        ],
+        [
+          "turn/start",
+          "9843ad3bfdcd2d6d7bc6d4cf322d480c3aa819304eac38e8eb3a59250d207e2c"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "ed0ecd035cba956db0d9590408a2d3b1c8331e3beee621577f30c11288422346"
+        ],
+        [
+          "turn/start",
+          "2c233853add62835b3bc93a4cb967f7e54ed8d3a6d126f95b47ff2c9c47b5012"
+        ],
+        [
+          "command/exec",
+          "9f6ab3d37133cfec82420440b15516a22efdcb2be7847b13982ab5a96640c8ed"
+        ]
+      ],
+      "verify": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793"
+    },
+    "3-user": {
+      "plan": [
+        [
+          "thread/inject_items",
+          "7cb74feac5961734377912a75258e8b872624d6a9cd3c6831b8ee778370e55fb"
+        ],
+        [
+          "turn/start",
+          "a9a0f507521922094aba617fd93f387af87ba1ac9adcc81b8a2f73d075ef14df"
+        ]
+      ],
+      "implement": [
+        [
+          "thread/inject_items",
+          "d400c0a6cb6993b80224677f3c0689b648803ced8de2bf30e190deee765fafee"
+        ],
+        [
+          "turn/start",
+          "880b1e824ba193b29a8ef6af96824a7f55ccbed8d5d700d505589a907a41c56a"
+        ],
+        [
+          "command/exec",
+          "cce7a6056d2f82dae04f5f72a7fb7bd807a0015b0e1935bfadd57bb8c1d49a08"
+        ]
+      ],
+      "verify": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3"
+    }
+  },
+  "isolated_cli": [
+    {
+      "build": "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [
+            "3.5"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    },
+    {
+      "build": "0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    },
+    {
+      "build": "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    }
+  ]
+}

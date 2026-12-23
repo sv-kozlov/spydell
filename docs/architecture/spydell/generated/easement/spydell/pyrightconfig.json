@@ -1,0 +1,26 @@
+{
+  "include": [
+    "actions.py",
+    "api.py",
+    "artifacts.py",
+    "assignments.py",
+    "bundle.py",
+    "cli.py",
+    "codex.py",
+    "core.py",
+    "excerpts.py",
+    "initialize.py",
+    "observations.py",
+    "question_resources.py",
+    "readiness.py",
+    "relocate.py",
+    "resource_editor.py",
+    "resource_writer.py",
+    "self_check.py",
+    "state.py",
+    "storage.py",
+    "task_files.py",
+    "transaction.py"
+  ],
+  "useLibraryCodeForTypes": false
+}

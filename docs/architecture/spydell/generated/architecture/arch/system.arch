@@ -1,0 +1,17 @@
+ARCH: 0.4
+SYS: Spydell
+DESC: Подготовка поручения, проверка фактов и восстановимая запись документов.
+
+CONT: workflow
+
+RULE: storage-no-editors
+  TYPE: no_dependency
+  FROM: workflow/Storage
+  TO: workflow/Editors
+  WHY: Блокировка и замена файлов не должны зависеть от формата документов.
+
+RULE: journal-no-editors
+  TYPE: no_dependency
+  FROM: workflow/Journal
+  TO: workflow/Editors
+  WHY: Восстановление должно работать независимо от редактора.

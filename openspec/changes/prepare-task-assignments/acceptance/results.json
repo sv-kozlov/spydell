@@ -1,6 +1,6 @@
 {
-  "revision": "0e2aab006257b4a1a7f52c0587b45bef4f52acf84dbac092bc5b88355eef706d",
-  "build": "0.8.0.dev21+0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+  "revision": "263205f3284bfbcea74a4fed85b8ab6342bdda839d819befea142ee8d888e4fa",
+  "build": "0.8.0.dev21+4de91bd2b480db84b155dfeaaaf0da58d4a9c1e5996159ffc65ab0485abc927a",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -154,13 +154,13 @@
     },
     {
       "id": "F7-CARDIO",
-      "status": "unknown",
-      "proof": "На R43 матрица из 15 сценариев не повторялась. Предыдущий результат относится к R41 · docs/.spydell/agent-workflow/assignments-r41.md"
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · 30 сравнений CLI и MCP, воспроизведены 15 сохранённых ответов и 60 вердиктов. Проверено восстановление текста запросов. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
     },
     {
       "id": "CARDIO-cycles",
-      "status": "unknown",
-      "proof": "Полные циклы R43 не запускались. Сопоставление R41 и R42 · docs/.spydell/agent-workflow/cycles-r42.md"
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Зачёт сохранённых циклов для проверки по именам тестов. Восстановлены запросы девяти принятых планов и исправлений. Новых сессий нет. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
     },
     {
       "id": "test_local_facts",
@@ -175,7 +175,92 @@
     {
       "id": "CARDIO-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/facts-r43.md · 9 из 9 сохранённых отчётов совпали, обращений к модели 0. Расчёт в docs/.spydell/agent-workflow/artifacts/a1-r43-replay.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Совпали все девять итоговых текстов и таблиц по сохранённым снимкам. Интеграция остаётся неизвестной. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+    },
+    {
+      "id": "test_plan_context",
+      "status": "passed",
+      "proof": "tests/test_observations.py:295 · unittest test_plan_context · OK"
+    },
+    {
+      "id": "test_plan_boundaries",
+      "status": "passed",
+      "proof": "tests/test_observations.py:325 · unittest test_plan_boundaries · OK"
+    },
+    {
+      "id": "test_plan_drift",
+      "status": "passed",
+      "proof": "tests/test_observations.py:341 · unittest test_plan_drift · OK"
+    },
+    {
+      "id": "CARDIO-plan-replay",
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Девять планов из прежней серии. Проверены фрагмент, повтор, восстановление после сжатия и статусы. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+    },
+    {
+      "id": "test_go_selection",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:24 · unittest test_go_selection · OK"
+    },
+    {
+      "id": "test_go_ambiguity",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:36 · unittest test_go_ambiguity · OK"
+    },
+    {
+      "id": "test_auto_plan_repeat",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:135 · unittest test_auto_plan_repeat · OK"
+    },
+    {
+      "id": "CARDIO-symbols",
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Для трёх задач без ручных границ получены точные совпадения с девятью отпечатками R44. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+    },
+    {
+      "id": "test_request_routing",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:45 · unittest test_request_routing · OK"
+    },
+    {
+      "id": "test_single_snapshot",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:64 · unittest test_single_snapshot · OK"
+    },
+    {
+      "id": "test_shared_materials",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:91 · unittest test_shared_materials · OK"
+    },
+    {
+      "id": "CARDIO-snapshot",
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · В трёх обращениях по пять вызовов OpenSpec вместо десяти. Для 33 запросов совпали исходные данные после раскрытия ссылок. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48.json."
+    },
+    {
+      "id": "test_storage_boundary",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:108 · unittest test_storage_boundary · OK"
+    },
+    {
+      "id": "test_shared_schema",
+      "status": "passed",
+      "proof": "tests/test_assignment_pipeline.py:126 · unittest test_shared_schema · OK"
+    },
+    {
+      "id": "test_interruption_restores_partial_commit_and_blocks_writers",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:25 · unittest test_interruption_restores_partial_commit_and_blocks_writers · OK"
+    },
+    {
+      "id": "test_recovery_refuses_to_overwrite_unrelated_edits",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:44 · unittest test_recovery_refuses_to_overwrite_unrelated_edits · OK"
+    },
+    {
+      "id": "test_interruption_after_journal_publication_is_recoverable",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:61 · unittest test_interruption_after_journal_publication_is_recoverable · OK"
     }
   ]
 }

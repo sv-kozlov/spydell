@@ -1,0 +1,92 @@
+// Generated from Arch.
+specification {
+  color navy #244b70
+  color teal #09776d
+  color plum #614699
+  element system { style { color navy } }
+  element app { style { color navy } }
+  element service { style { color teal } }
+  element method { style { color plum } }
+  element store { style { color navy; shape storage } }
+}
+model {
+  spydell = system 'Spydell' 'Подготовка поручения, проверка фактов и восстановимая запись документов.' {
+    workflow = app 'Spydell' 'Локальная утилита и сервер MCP. Карта ограничена путями поручения и записи.' {
+      metadata { path 'spydell' }
+      Entry = app 'CLI и MCP' 'Принимает команды. Управляемая сессия доступна через CLI.' {
+        metadata { path 'spydell/cli.py' }
+      }
+      Contract = app 'Контракт' 'Задаёт поля, действия и проверку входа для обоих интерфейсов.' {
+        metadata { path 'spydell/api.py' }
+      }
+      Reader = app 'Диспетчер' 'Проверяет запрос и формирует допуск и выборку по одному снимку на поручение.' {
+        metadata { path 'spydell/core.py' }
+      }
+      State = app 'Состояние проекта' 'Читает OpenSpec и проверяет актуальность файлов пакета.' {
+        metadata { path 'spydell/state.py' }
+      }
+      Assignment = app 'Поручение' 'Определяет доступность, критерии, профили, требования и инструкции.' {
+        metadata { path 'spydell/artifacts.py' }
+      }
+      Session = app 'Сессия Codex' 'Разделяет локальный отчёт и работу агента. Учитывает доставку и сжатие.' {
+        metadata { path 'spydell/codex.py' }
+      }
+      Facts = app 'Факты и выводы' 'Сверяет источники и вычисляет статусы. План хранится отдельно от фактов.' {
+        metadata { path 'spydell/observations.py' }
+      }
+      Selection = app 'Выбор функции' 'Связывает матрицу с объявлением. При неоднозначности возвращает кандидатов.' {
+        metadata { path 'spydell/excerpts.py' }
+      }
+      Parser = app 'Синтаксис Go' 'Читает байты из stdin. Не собирает и не запускает код потребителя.' {
+        metadata { path 'spydell/goast/main.go' }
+      }
+      Editors = app 'Запись документов' 'Проверяет смысл правки и её область. Передаёт операции общему механизму записи.' {
+        metadata { path 'spydell/resource_writer.py' }
+      }
+      Journal = app 'Журнал изменений' 'Не допускает новую запись при незавершённой операции. Проверяет возможность возврата.' {
+        metadata { path 'spydell/transaction.py' }
+      }
+      Storage = app 'Файловые операции' 'Проверяет пути, удерживает блокировку и атомарно заменяет документ.' {
+        metadata { path 'spydell/storage.py' }
+      }
+    }
+  }
+  spydell.workflow.Assignment -> spydell.workflow.State
+  spydell.workflow.Contract -> spydell.workflow.Assignment
+  spydell.workflow.Contract -> spydell.workflow.State
+  spydell.workflow.Editors -> spydell.workflow.Assignment
+  spydell.workflow.Editors -> spydell.workflow.Journal
+  spydell.workflow.Editors -> spydell.workflow.State
+  spydell.workflow.Editors -> spydell.workflow.Storage
+  spydell.workflow.Entry -> spydell.workflow.Contract
+  spydell.workflow.Entry -> spydell.workflow.Facts
+  spydell.workflow.Entry -> spydell.workflow.Reader
+  spydell.workflow.Entry -> spydell.workflow.Session
+  spydell.workflow.Facts -> spydell.workflow.Selection
+  spydell.workflow.Journal -> spydell.workflow.State
+  spydell.workflow.Journal -> spydell.workflow.Storage
+  spydell.workflow.Reader -> spydell.workflow.Assignment
+  spydell.workflow.Reader -> spydell.workflow.Contract
+  spydell.workflow.Reader -> spydell.workflow.Editors
+  spydell.workflow.Reader -> spydell.workflow.Journal
+  spydell.workflow.Reader -> spydell.workflow.State
+  spydell.workflow.Selection -> spydell.workflow.Parser
+  spydell.workflow.Session -> spydell.workflow.Assignment
+  spydell.workflow.Session -> spydell.workflow.Facts
+  spydell.workflow.Session -> spydell.workflow.Reader
+  spydell.workflow.Storage -> spydell.workflow.State
+}
+views {
+  view index of spydell {
+    title '01 · Spydell · Архитектурные области'
+    description 'Подготовка поручения, проверка фактов и восстановимая запись документов.'
+    include spydell.*
+    autoLayout TopBottom
+  }
+  view detail_workflow of spydell.workflow {
+    title '02 · Spydell'
+    description 'Локальная утилита и сервер MCP. Карта ограничена путями поручения и записи.'
+    include spydell.workflow.*
+    autoLayout TopBottom
+  }
+}

@@ -1,16 +1,14 @@
 """Write stable, source-local OpenSpec resources under a shared project lock."""
 
-import fcntl
 import hashlib
 import json
-import os
 import re
-import stat
-import tempfile
 from pathlib import Path
 
 from . import links, trace
-from .question_resources import _markdown_files, _reference, _regular
+from .question_resources import _reference
+from .storage import _atomic, _markdown_files, _regular
+from .transaction import writing
 from .state import StateError, identifier
 
 MARK = re.compile(r'<!-- spydell:resource:([0-9a-f]{64}):([A-Za-z0-9.-]+) -->')
@@ -40,45 +38,6 @@ def _section(path, document, name):
                 and (m := re.match(r'^(#{1,6})\s+', line)) and len(m[1]) <= level),
                len(document.splitlines()))
     return start, end
-
-
-def _atomic(path, original, result):
-    if path.read_bytes() != original:
-        raise StateError('Документ изменился во время записи; повторите')
-    fd, name = tempfile.mkstemp(prefix='.resource-', dir=path.parent)
-    try:
-        os.fchmod(fd, stat.S_IMODE(path.stat().st_mode))
-        with os.fdopen(fd, 'wb') as out:
-            out.write(result.encode('utf-8'))
-            out.flush()
-            os.fsync(out.fileno())
-        os.replace(name, path)
-    finally:
-        if os.path.exists(name):
-            os.unlink(name)
-
-
-def _lock_folder(root):
-    """Initialize shared local lock storage without following directory symlinks."""
-    parent = root / 'docs'
-    if parent.is_symlink() or (parent.exists() and not parent.is_dir()):
-        raise StateError('Каталог docs недоступен или неоднозначен')
-    parent.mkdir(exist_ok=True)
-    folder = parent / '.spydell'
-    if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
-        raise StateError('Каталог блокировки недоступен или неоднозначен')
-    folder.mkdir(exist_ok=True)
-    if folder.resolve() != folder:
-        raise StateError('Каталог блокировки недоступен или неоднозначен')
-    return folder
-
-
-def _needs_initialization(root):
-    folder = root / 'docs/.spydell'
-    if folder.is_symlink() or not folder.is_dir() or not (root / 'docs/product-map.md').is_file():
-        return True
-    return not any(path.is_file() and not path.is_symlink() and path.resolve() == path
-                   for path in folder.glob('*/map.md'))
 
 
 def write(project, change, resource, *, identity_resource=None):
@@ -118,15 +77,7 @@ def write(project, change, resource, *, identity_resource=None):
     refs = resource.get('references', [])
     if not isinstance(refs, list) or len(refs) > 30:
         raise StateError('Проверьте ссылки')
-    folder = _lock_folder(root)
-    lock = os.open(folder / '.resources.lock', os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        info = os.fstat(lock)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        from .transaction import pending
-        pending(folder)
+    with writing(root) as folder:
         path = _regular(root, path_name)
         original = path.read_bytes()
         document = original.decode('utf-8')
@@ -260,5 +211,3 @@ def write(project, change, resource, *, identity_resource=None):
         return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'created': True,
                 'complete': not issues, 'issues': issues,
                 **({'initialization': initialization} if initialization else {})}
-    finally:
-        os.close(lock)

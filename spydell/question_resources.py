@@ -1,51 +1,22 @@
 """Allocate question identifiers and write a question to its project map."""
 
-import fcntl
 import hashlib
 import json
 import os
 import re
-import stat
-import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import links, trace
+from .transaction import writing
 from .state import StateError
+from .storage import _atomic, _regular, _markdown_files
 
 CODE = re.compile(r'\bR(\d+)_Q(\d+)\b', re.I)
 NUMBER = re.compile(r'№\s*(\d+)')
 NEXT = re.compile(r'(Следующий свободный номер\s*[—:-]\s*)(\d+)', re.I)
 MARKER = re.compile(r'<!-- spydell:question:([0-9a-f]{64}):(R\d+_Q\d+) -->')
 RANGE = re.compile(r'(?:№\s*|R\d+_Q)(\d+)(?:\s*[-–—…]\s*(?:№\s*|(?:R\d+_)?Q)(\d+)|[-–—…](\d+))', re.I)
-
-
-def _regular(root, relative):
-    p = Path(relative)
-    if p.is_absolute() or '..' in p.parts or '\0' in relative:
-        raise StateError('Нужен относительный путь внутри проекта')
-    path = root / p
-    if path.resolve() != path or not path.is_file() or path.stat().st_nlink != 1:
-        raise StateError(f'Недоступный или неоднозначный файл: {relative}')
-    return path
-
-
-def _markdown_files(root, folder):
-    """Scan the entire bounded history without silently skipping linked directories."""
-    def failed(error):
-        raise StateError(f'Нельзя прочитать историю: {error.filename}')
-    files = []
-    for current, dirs, names in os.walk(folder, followlinks=False, onerror=failed):
-        for name in dirs:
-            if (Path(current) / name).is_symlink():
-                raise StateError(f'Ссылка в истории: {Path(current) / name}')
-        for name in names:
-            if (Path(current) / name).is_symlink():
-                raise StateError(f'Ссылка в истории: {Path(current) / name}')
-            if name.endswith('.md'):
-                path = Path(current) / name
-                files.append(_regular(root, path.relative_to(root).as_posix()))
-    return sorted(files)
 
 
 def _reference(root, map_path, ref):
@@ -141,15 +112,7 @@ def record_batch(project, map_name, questions):
             raise StateError('Передайте ссылки отдельными объектами references')
         if not isinstance(refs, (list, tuple)) or len(refs) > 30:
             raise StateError('Проверьте список ссылок')
-    lock_path = folder / '.resources.lock'
-    fd = os.open(lock_path, os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0), 0o600)
-    try:
-        info = os.fstat(fd)
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-            raise StateError('Недоступная блокировка проекта')
-        fcntl.flock(fd, fcntl.LOCK_EX)
-        from .transaction import pending
-        pending(folder)
+    with writing(root) as folder:
         map_path = _regular(root, map_name)
         original = map_path.read_bytes()
         document = original.decode('utf-8')
@@ -225,14 +188,5 @@ def record_batch(project, map_name, questions):
             raw_lines.insert(end, ''.join(blocks))
             if map_path.read_bytes() != original:
                 raise StateError('Карта изменилась во время записи; повторите')
-            tmp_fd, tmp_name = tempfile.mkstemp(prefix='.question-', dir=map_path.parent)
-            try:
-                os.fchmod(tmp_fd, stat.S_IMODE(map_path.stat().st_mode))
-                with os.fdopen(tmp_fd, 'wb') as out:
-                    out.write(''.join(raw_lines).encode('utf-8')); out.flush(); os.fsync(out.fileno())
-                os.replace(tmp_name, map_path)
-            finally:
-                if os.path.exists(tmp_name): os.unlink(tmp_name)
+            _atomic(map_path, original, ''.join(raw_lines))
         return {'questions': results, 'complete': not issues, 'issues': issues, 'sources': sources}
-    finally:
-        os.close(fd)

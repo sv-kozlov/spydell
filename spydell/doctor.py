@@ -51,7 +51,7 @@ def valid_skill(file):
 def fingerprint(folder):
     digest = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
-        if path.suffix not in {".md", ".py", ".yaml", ".json"} or not path.is_file():
+        if path.suffix not in {".md", ".py", ".go", ".yaml", ".json"} or not path.is_file():
             continue
         if not path.resolve().is_relative_to(folder.resolve()):
             raise ValueError("Внешняя ссылка в сборке")

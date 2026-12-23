@@ -6,17 +6,41 @@ import os
 import subprocess
 import threading
 from collections import deque
+from dataclasses import dataclass
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from .assignments import ACTIONS, PROFILES, SPECIALISTS
 from .formats import decode_json
 from .self_check import SelfCheck
-from .observations import ObservationCheck
+from .observations import ObservationCheck, PlanContext
 
 
 def _json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def _shared_context(context, documents):
+    """Replace only unique, exact copies in the outgoing text. Preserve the signed view."""
+    def reference(item, key):
+        value = item.get(key)
+        if not isinstance(value, str) or len(value) < 32:
+            return item
+        hits = [(path, body.index(value)) for path, body in documents.items() if value in body]
+        if len(hits) != 1:
+            return item
+        path, pos = hits[0]
+        if documents[path].find(value, pos + 1) != -1:
+            return item
+        ref = dict(document=path, start=pos, length=len(value))
+        return item | {key: ref} if len(_json(ref).encode()) < len(_json(value).encode()) else item
+
+    if context.get("task"):
+        context["task"] = reference(context["task"], "text")
+    if context.get("rows"):
+        context["rows"] = [reference(row, "criteria") for row in context["rows"]]
+    if context.get("requirements"):
+        context["requirements"] = {k: reference(v, "rule") for k, v in context["requirements"].items()}
 
 
 def _turn_text(payload, prompt, observations):
@@ -28,12 +52,16 @@ def _turn_text(payload, prompt, observations):
     parts = ["Назначение Spydell (assignment):\n" + _json(route)]
     if observations:
         parts.append(observations.instruction())
+        if observations.docs:
+            _shared_context(context, observations.docs)
     if prompt:
         parts.append("Указания ведущего:\n" + prompt)
     if revision is not None:
         context["revision"] = revision
     parts.append("Поручение Spydell:\n" + _json(context))
-    if observations:
+    if isinstance(observations, PlanContext):
+        parts.append("Верни только текст плана. Статусы формирует Spydell.")
+    elif observations:
         parts.append("После работы верни только JSON с work и verdicts. Не заявляй о действиях без подтверждения.")
     return "\n".join(parts)
 
@@ -89,36 +117,58 @@ def _paths(a):
     ]
 
 
+@dataclass(frozen=True)
+class _Request:
+    options: dict
+    prompt: str
+    check: dict | None
+    facts: dict | None
+    planning: bool
+
+    @property
+    def local(self):
+        return self.facts is not None and "test_map" in self.facts
+
+
 def _options(request, writable):
+    """Normalize once, before choosing whether to open a Codex session."""
     opts = dict(request)
-    if "self_check" in opts and not writable:
+    action = opts.get("action")
+    if writable and action != "implement":
+        raise ValueError("Запись доступна только для implement")
+    if "self_check" in opts and (not writable or not isinstance(opts["self_check"], dict)):
         raise ValueError("self_check требует implement и --workspace-write")
-    check_spec = opts.pop("self_check", None)
-    observation_spec = opts.pop("observation_check", None)
+    check = opts.pop("self_check", None)
+    keys = opts.keys() & {"facts", "plan_context", "observation_check"}
+    if len(keys) > 1:
+        raise ValueError("Укажите факты только один раз")
+    key = next(iter(keys), None)
+    facts = opts.pop(key) if key else None
+    if key and not isinstance(facts, dict):
+        raise ValueError("Для фактов нужен объект")
+    if key == "plan_context" and action != "plan":
+        raise ValueError("plan_context доступен только для plan")
+    if facts and "test_map" in facts and action != "verify":
+        raise ValueError("Для test_map нужно действие verify без записи")
+    planning = action == "plan" and key in ("facts", "plan_context")
     prompt = opts.pop("prompt", "")
-    if (not isinstance(prompt, str) or opts.get("operation") not in ("context", "handoff")
-            or not isinstance(opts.get("action"), str) or opts["action"] not in ACTIONS
+    if (not isinstance(prompt, str) or opts.get("operation", "handoff") not in ("context", "handoff")
+            or not isinstance(action, str) or action not in ACTIONS
             or not opts.get("goal") or not opts.get("task") or not opts.get("change")
             or opts.keys() - {"action", "operation", "change", "task", "profiles",
                               "goal", "criterion", "constraints", "build", "restore_context"}):
         raise ValueError("Нужны параметры context или handoff с действием и целью")
-    return opts, check_spec, observation_spec, prompt
+    opts["operation"] = "handoff"
+    return _Request(opts, prompt, check, facts, planning)
 
 
-def _named_report(request):
-    spec = request.get("observation_check")
-    return isinstance(spec, dict) and "test_map" in spec
-
-
-def _local_turn(reader, request, writable):
-    opts, _, spec, prompt = _options(request, writable)
-    if opts["action"] != "verify" or writable:
-        raise ValueError("Для test_map нужно действие verify без записи")
+def _local_turn(reader, request):
+    opts = request.options
     view = reader.call("execute", opts)
     if not view.get("complete") or view.get("issues") or not view.get("version") or not view.get("assignment"):
         raise ValueError(f"Неполное поручение — {view.get('issues', [])}")
-    result = ObservationCheck(reader.project.root, spec).facts()
-    return dict(result, version=view["version"], prompt_ignored=bool(prompt))
+    result = ObservationCheck(reader.project.root, request.facts).facts()
+    return dict(result, version=view["version"], prompt_ignored=bool(request.prompt))
 
 
 class Harness:
@@ -132,6 +182,8 @@ class Harness:
         self.loaded = {}
         self.provided = {}
         self.generation = 0
+        self.bindings = {}
+        self.declarations = {}
 
     def compacted(self, event):
         params = event.get("params", {})
@@ -145,6 +197,8 @@ class Harness:
             self.previous = None
             self.loaded.clear()
             self.provided.clear()
+            self.bindings.clear()
+            self.declarations.clear()
             return True
         return False
 
@@ -227,36 +281,46 @@ class Harness:
         return result
 
     def turn(self, reader, request, *, on_item=None):
-        if _named_report(request):
-            return _local_turn(reader, request, self.writable)
-        opts, check_spec, observation_spec, prompt = _options(request, self.writable)
+        job = _options(request, self.writable)
+        if job.local:
+            return _local_turn(reader, job)
+        return self._turn(reader, job, on_item)
+
+    def _turn(self, reader, job, on_item=None):
+        opts, prompt = job.options.copy(), job.prompt
         check = None
-        if self.writable:
-            if opts["action"] != "implement":
-                raise ValueError("Запись доступна только для implement")
-            gate = reader.call("execute", dict(operation="action", action="implement",
-                               **{k: opts[k] for k in ("change", "task", "build") if k in opts}))
-            if not gate.get("strict_valid") or opts.get("task") not in gate.get("candidates", []):
-                raise ValueError("Нет допуска к реализации задачи")
         opts.update(session=self.thread, recipient="codex", include_instructions=True)
         if self.previous:
             opts["previous"] = self.previous
-        view = reader.call("execute", opts)
-        if self.writable and opts["task"] not in view.get("candidates", []):
-            raise ValueError("Допуск задачи изменился")
-        if "self_check" in request:
-            check = SelfCheck(reader.project.root, check_spec)
+        if self.writable:
+            view, guard = reader.prepare_write(opts)
+            if opts["task"] not in view.get("candidates", []):
+                raise ValueError("Допуск задачи изменился")
+        else:
+            view = reader.call("execute", opts)
+        if job.check is not None:
+            check = SelfCheck(reader.project.root, job.check)
             prompt += "\n" + check.instruction()
         observations = None
-        if "observation_check" in request:
-            observations = ObservationCheck(reader.project.root, observation_spec, self.provided)
+        if job.planning:
+            bindings = self.bindings if view.get("mode") == "unchanged" else view
+            observations = PlanContext(reader.project.root, job.facts, self.provided,
+                                       view=bindings, cache=self.declarations)
+        elif job.facts is not None:
+            observations = ObservationCheck(reader.project.root, job.facts, self.provided)
         payload, receipt = self.prepare(view)
         text = _turn_text(payload, prompt, observations)
         params = dict(threadId=self.thread, effort="medium", input=[dict(type="text", text=text)])
+        if job.planning and not observations._current():
+            raise ValueError("Материалы плана изменились до старта")
+        if self.writable:
+            guard()
         started = self.rpc.request("turn/start", params)
         result = self._finish(started["turn"]["id"], on_item, final_only=bool(observations))
         if not result["compacted"]:
             self.confirm(view, receipt)
+            if view.get("mode") != "unchanged":
+                self.bindings = dict(rows=view.get("rows", []), places=view.get("places", {}))
         if check:
             result["self_check"] = check.run(self.rpc)
         if observations:
@@ -304,16 +368,16 @@ def run(reader, stream, model, writable):
             request = decode_json(line)
             if not isinstance(request, dict):
                 raise ValueError("Ожидается объект JSON в каждой строке")
-            if _named_report(request):
-                result = _local_turn(reader, request, writable)
+            job = None if request == {"compact": True} else _options(request, writable)
+            if job and job.local:
+                result = _local_turn(reader, job)
             else:
                 if client is None:
                     client = stack.enter_context(session(reader.project, model, writable))
                 timer = threading.Timer(600, client.rpc.process.kill)
                 timer.start()
                 try:
-                    result = (client.compact() if request == {"compact": True}
-                              else client.turn(reader, request))
+                    result = client.compact() if job is None else client._turn(reader, job)
                 finally:
                     timer.cancel()
             if any(result.get(k, {}).get("status") == "failed"
