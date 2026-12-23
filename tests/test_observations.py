@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from spydell import assignments
-from spydell.codex import Harness
+from spydell.codex import Harness, _turn_text
 from spydell.observations import ObservationCheck
 
 
@@ -23,6 +23,24 @@ class Observations(unittest.TestCase):
 
     def check(self):
         return ObservationCheck(self.root, self.spec)
+
+    def test_stable_observation_prefix(self):
+        for name in ("b.md", "a.md"):
+            (self.root / name).write_text("text " + name)
+        first = ObservationCheck(self.root, self.spec | dict(required_sources=["b.md", "a.md"]))
+        second = ObservationCheck(self.root, self.spec | dict(
+            required_sources=["a.md", "b.md"], expected={"new_condition": 42}))
+        payload = dict(version="receipt-1", revision="plan-1", assignment={"action": "verify"},
+                       user_goal="goal", constraints="limits", authorized=False)
+        a = _turn_text(payload, "prompt 1", first)
+        b = _turn_text(payload | dict(version="receipt-2", revision="plan-2"), "prompt 2", second)
+        self.assertEqual(a.split('"conditions":')[0], b.split('"conditions":')[0])
+        self.assertLess(a.index("text a.md"), a.index("text b.md"))
+        self.assertLess(a.index("text b.md"), a.index("prompt 1"))
+        self.assertNotIn("receipt-1", a)
+        self.assertEqual(payload["version"], "receipt-1")
+        for field in ("goal", "limits", "plan-1", '"authorized":false'):
+            self.assertIn(field, a)
 
     def test_observation_source(self):
         (self.root / "link.json").symlink_to(self.file)
@@ -83,7 +101,8 @@ class Observations(unittest.TestCase):
         rpc.event.side_effect = [item("checking"), item(raw), dict(method="turn/completed",
             params=dict(threadId="thread", turn=dict(id="t", status="completed")))]
         result = client.turn(reader, opts | dict(observation_check=self.spec))
-        self.assertIn("outputSchema", rpc.request.call_args.args[1])
+        self.assertNotIn("outputSchema", rpc.request.call_args.args[1])
+        self.assertIn("только JSON", rpc.request.call_args.args[1]["input"][0]["text"])
         self.assertTrue(result["delivery_ok"])
         self.assertEqual(result["observation_check"]["disputed"], ["start"])
         self.assertEqual(result["observation_check"]["status"], "failed")

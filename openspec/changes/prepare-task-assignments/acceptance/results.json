@@ -1,6 +1,6 @@
 {
-  "revision": "68e9431e4ad83c88183de019505424a7455725cbdc45bedfc099ff0a46105d65",
-  "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+  "revision": "1b28c97f3ee6e4e346114508ba5a08a7111249959097cc4a8ce3cdf954d357a1",
+  "build": "0.8.0.dev21+c1ffdde35d428a3102607c63851e6d82dbed888598168b1478bf548666ab713e",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -100,37 +100,42 @@
     {
       "id": "test_observation_source",
       "status": "passed",
-      "proof": "tests/test_observations.py:27 · unittest test_observation_source · OK"
+      "proof": "tests/test_observations.py:45 · unittest test_observation_source · OK"
     },
     {
       "id": "test_observation_verdicts",
       "status": "passed",
-      "proof": "tests/test_observations.py:40 · unittest test_observation_verdicts · OK"
+      "proof": "tests/test_observations.py:58 · unittest test_observation_verdicts · OK"
     },
     {
       "id": "test_observation_drift",
       "status": "passed",
-      "proof": "tests/test_observations.py:58 · unittest test_observation_drift · OK"
+      "proof": "tests/test_observations.py:76 · unittest test_observation_drift · OK"
     },
     {
       "id": "test_observation_turn",
       "status": "passed",
-      "proof": "tests/test_observations.py:68 · unittest test_observation_turn · OK"
+      "proof": "tests/test_observations.py:86 · unittest test_observation_turn · OK"
     },
     {
       "id": "test_observation_materials",
       "status": "passed",
-      "proof": "tests/test_observations.py:92 · unittest test_observation_materials · OK"
+      "proof": "tests/test_observations.py:111 · unittest test_observation_materials · OK"
     },
     {
       "id": "test_observation_reuse",
       "status": "passed",
-      "proof": "tests/test_observations.py:107 · unittest test_observation_reuse · OK"
+      "proof": "tests/test_observations.py:126 · unittest test_observation_reuse · OK"
+    },
+    {
+      "id": "test_stable_observation_prefix",
+      "status": "passed",
+      "proof": "tests/test_observations.py:27 · unittest test_stable_observation_prefix · OK"
     },
     {
       "id": "F7-CARDIO",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/assignments-r39.md · Сверены 60/60 выводов. Первая серия 14/15. После исправления макета и отдельного повтора implement-user с исходной заглушкой 15/15. Данные и история в docs/.spydell/agent-workflow/artifacts/a1-r39-observations.json и a1-r38-observations.json."
+      "proof": "docs/.spydell/agent-workflow/assignments-r41.md · 15/15 с первой попытки, 60/60 выводов и 14/14 примеров. Проверены 30 пар CLI и MCP, повтор и сжатие. Счётчики и результаты в docs/.spydell/agent-workflow/artifacts/a1-r41-cache.json."
     }
   ]
 }

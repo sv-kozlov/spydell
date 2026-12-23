@@ -7,3 +7,4 @@
 - [x] 1.5 Передать инструкции через Codex до старта работы, учесть подтверждение, повторы и сжатие. Повторить F7 на копиях CARDIO и сравнить расход. Зависит от 1.4. [profiles: user, system, contract] [required-skills.verify: spydell-qa]
 - [x] 1.6 Автоматизировать самопроверку сохранённой правки в Codex, воспроизвести оба сбоя R36 и повторить F7 на копиях CARDIO. Зависит от 1.5. [profiles: system, contract] [required-skills.verify: spydell-qa]
 - [x] 1.7 Сверять выводы с наблюдениями, воспроизвести ошибку подсчёта R37 и повторить 15 сочетаний F7 на копиях CARDIO. Зависит от 1.6. [profiles: user, system, contract] [required-skills.verify: spydell-qa]
+- [x] 1.8 Упорядочить общую и переменную части поручения, проверить формат локально и сравнить расход F7 на CARDIO. Зависит от 1.7. [profiles: system, contract]

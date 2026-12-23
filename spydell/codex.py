@@ -19,6 +19,25 @@ def _json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
+def _turn_text(payload, prompt, observations):
+    # Keep the session-bound receipt local. Do not reorder project lists or user text.
+    context = dict(payload)
+    context.pop("version", None)
+    route = context.pop("assignment")
+    revision = context.pop("revision", None)
+    parts = ["Назначение Spydell (assignment):\n" + _json(route)]
+    if observations:
+        parts.append(observations.instruction())
+    if prompt:
+        parts.append("Указания ведущего:\n" + prompt)
+    if revision is not None:
+        context["revision"] = revision
+    parts.append("Поручение Spydell:\n" + _json(context))
+    if observations:
+        parts.append("После работы верни только JSON с work и verdicts. Не заявляй о действиях без подтверждения.")
+    return "\n".join(parts)
+
+
 class Protocol:
     """Serialize requests while preserving notifications arriving before their replies."""
 
@@ -209,11 +228,8 @@ class Harness:
         if "observation_check" in request:
             observations = ObservationCheck(reader.project.root, observation_spec, self.provided)
         payload, receipt = self.prepare(view)
-        text = prompt + "\nПоручение Spydell:\n" + _json(payload)
+        text = _turn_text(payload, prompt, observations)
         params = dict(threadId=self.thread, effort="medium", input=[dict(type="text", text=text)])
-        if observations:
-            params["outputSchema"] = observations.schema()
-            params["input"][0]["text"] += observations.instruction()
         started = self.rpc.request("turn/start", params)
         result = self._finish(started["turn"]["id"], on_item, final_only=bool(observations))
         if not result["compacted"]:

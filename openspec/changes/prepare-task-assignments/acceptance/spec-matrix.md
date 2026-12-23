@@ -12,3 +12,4 @@
 | F7.2 Доставка и проверка поручения | Самопроверка сохранённой правки | spydell/codex.py, spydell/self_check.py | test_check_request; test_check_scope; test_check_execution; test_checked_turn | 1.6 |
 | F7.2 Доставка и проверка поручения | Сверка выводов с наблюдениями | spydell/observations.py, spydell/codex.py | test_observation_source; test_observation_verdicts; test_observation_drift; test_observation_turn | 1.7 |
 | F7.2 Доставка и проверка поручения | Обязательные источники вывода | spydell/observations.py, spydell/codex.py | test_observation_materials; test_observation_reuse | 1.7 |
+| F7.2 Доставка и проверка поручения | Общая часть запроса при сверке | spydell/codex.py, spydell/observations.py | test_stable_observation_prefix; test_observation_turn; F7-CARDIO | 1.8 |

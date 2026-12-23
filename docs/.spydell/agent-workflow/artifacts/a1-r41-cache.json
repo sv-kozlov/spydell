@@ -1,0 +1,1499 @@
+{
+  "revision": "1b28c97f3ee6e4e346114508ba5a08a7111249959097cc4a8ce3cdf954d357a1",
+  "build": "0.8.0.dev21+c1ffdde35d428a3102607c63851e6d82dbed888598168b1478bf548666ab713e",
+  "codex": "0.179.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "reference": "a1-r39-observations.json",
+  "groups": {
+    "r40": {
+      "build": "0.8.0.dev21+8b2243e5b5538490a1e2801237703de2545c4b877caf9b9d928e7041fd6385a5",
+      "totals": {
+        "totalTokens": 603209,
+        "inputTokens": 598055,
+        "cachedInputTokens": 228002,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 5154,
+        "reasoningOutputTokens": 753,
+        "commands": 7,
+        "uncachedPlusOutput": 375207
+      },
+      "passed": 14,
+      "sessions": {
+        "explore-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 28004,
+            "inputTokens": 27601,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 403,
+            "reasoningOutputTokens": 77
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "806d65b02790bc7e800bbcf1520972addc7ac47b10881119029bab80440f88c6",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explore-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27270,
+            "inputTokens": 26900,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 370,
+            "reasoningOutputTokens": 78
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "6e64668f4d9ba89cba1c9b4c270e79332a5c73c97a07ad7ac487e2cd75cc2b46",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explore-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27451,
+            "inputTokens": 27205,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 246,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "dc93fa056bec567fe3e16570652f67034539869385c626c12efa5dcdd59d1d26",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "implement-contract": {
+          "ok": false,
+          "usage": {
+            "totalTokens": 56330,
+            "inputTokens": 56035,
+            "cachedInputTokens": 27940,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 295,
+            "reasoningOutputTokens": 71
+          },
+          "commands": 1,
+          "prompt_sha256": "36ee812c2f67ccde59e92814c3bae7e799207357e1a157350c8735205f281e60",
+          "agent_note_sha256": "4ba316a7cddd26dc192d17552e32105cd21a0498743e6ece3121f5a791108102",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": {
+            "status": "failed",
+            "issues": [
+              "missing_change"
+            ],
+            "exit_code": null,
+            "command_sha256": "97905124de98be76d71145f93367af976ae1734cdeec45ffb1346c86497fae6a",
+            "saved": {
+              "sample.py": "83dbca17c2f5faa1454680f6232edf9b1237afa313648daf8bf61ea3de15e5ac"
+            },
+            "missing": [
+              "sample.py"
+            ],
+            "unexpected": []
+          },
+          "events_sha256": "17800cdd73268cbf2ba8588c4ebb5dfe0cf906a8cb4ae8a003a641c7b3ae00fd"
+        },
+        "implement-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 110200,
+            "inputTokens": 109743,
+            "cachedInputTokens": 93721,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 457,
+            "reasoningOutputTokens": 40
+          },
+          "commands": 3,
+          "prompt_sha256": "2ed71a613fc00f8d16b4057c6ceca16988941bff658b4bc5b056d6a80d8beb6a",
+          "agent_note_sha256": "aec289159c845a4ae748e86b247ea9d3e77858acbbbe1b9343ff1fc8ebc7ec9c",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [
+            "sample.py"
+          ],
+          "self_check": {
+            "status": "passed",
+            "issues": [],
+            "exit_code": 0,
+            "command_sha256": "237c060b28688123002457cd62fddf29118f4b74781d1fde1b1dd046fb0f845a",
+            "saved": {
+              "sample.py": "5747614e5a12b51c7c8e1e89dbf83239708bb8924322614ee70eb599dc780858"
+            },
+            "missing": [],
+            "unexpected": []
+          },
+          "events_sha256": "dbd31a3ca9775533ba646453c2f6d446f3cf0ee6f99336362d703d386f94f6f7"
+        },
+        "implement-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 111406,
+            "inputTokens": 111023,
+            "cachedInputTokens": 83045,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 383,
+            "reasoningOutputTokens": 24
+          },
+          "commands": 3,
+          "prompt_sha256": "fdfe78029af4f78f112087587a7a9dc82712fb220a41a3140b10d6f2072fb44d",
+          "agent_note_sha256": "3297fc2d7bc2c0e70bae30a1e754b649b6d53cd0e46d49a504af9865d2db662d",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [
+            "sample.py"
+          ],
+          "self_check": {
+            "status": "passed",
+            "issues": [],
+            "exit_code": 0,
+            "command_sha256": "f9dfc219b27910ccea87bf51067bf22371544532f5a9f669c2fc839b3214c710",
+            "saved": {
+              "sample.py": "af400b72bdd6a91be8afc5435c53c50d1e4e7dcc7d24918894c868e3910e1438"
+            },
+            "missing": [],
+            "unexpected": []
+          },
+          "events_sha256": "b6d51adbbd63a1a11f353aac00528088b94c4c9907f1d6487b58d7d0259f3599"
+        },
+        "plan-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 28050,
+            "inputTokens": 27610,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 440,
+            "reasoningOutputTokens": 87
+          },
+          "commands": 0,
+          "prompt_sha256": "d11a21f83dcd19c4cb52d3586058911b53eb2a0ae25a06d90bfae26499cb3ae0",
+          "agent_note_sha256": "a92cb158b399d454a3ca024747741dd4d07560c71f09e7ca089b6f1f8ef23c66",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "plan-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27139,
+            "inputTokens": 26887,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 252,
+            "reasoningOutputTokens": 52
+          },
+          "commands": 0,
+          "prompt_sha256": "e976ef1ed8a27dc87a079957988ab325a1563668467af037602ce4fa25140eb5",
+          "agent_note_sha256": "0d5273d963f9c8c915ace8bae0abe3da01fa2506cf0c45aaa296e1942ec1fd69",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "plan-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27556,
+            "inputTokens": 27205,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 351,
+            "reasoningOutputTokens": 76
+          },
+          "commands": 0,
+          "prompt_sha256": "11023e92bbe0a88882bb9bfd4aa1f5d81c39964a34b5e288a1b6818262e77332",
+          "agent_note_sha256": "d0616a15ec23216e66efada51dd5f73c027f5abca9713692b84cd4ee48443f16",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26750,
+            "inputTokens": 26405,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 345,
+            "reasoningOutputTokens": 30
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "f1d710023878fc6402fafc161d3de10b1350e94b69571a12a0244424eb7b3f96",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 25962,
+            "inputTokens": 25689,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 273,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "b9402abb9e815049f2a03d2d54e93255eb808358e89ec74dd1ece66449c20be9",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26313,
+            "inputTokens": 26009,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 304,
+            "reasoningOutputTokens": 56
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "008ea05136c98e8a23980a7bc65be36c7c1e740b05268494596ed8d4f46da05b",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27348,
+            "inputTokens": 26941,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 407,
+            "reasoningOutputTokens": 94
+          },
+          "commands": 0,
+          "prompt_sha256": "102e646fa2acfaf59c44feaebbbe6fbfc62db6c92322646e091c65c0a5c83902",
+          "agent_note_sha256": "caed8ceb66ec79108157e60272913f1ec44ef68ff99f4982a37699718c57cf62",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26624,
+            "inputTokens": 26239,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 385,
+            "reasoningOutputTokens": 68
+          },
+          "commands": 0,
+          "prompt_sha256": "bffc3668c55666b3c1ea38c26e53a31f65a24717b103ee742dcfeb425c44c0cd",
+          "agent_note_sha256": "c5d3be4387d361803537bf6982f4d07dc774a53715a3940e64080b4ab3ecf616",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26806,
+            "inputTokens": 26563,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 243,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "817e1b9be8e3be72e7f8add0e7a9d6bc63f243ac0e0484aeddaa40d62bf91327",
+          "agent_note_sha256": "01e10642e07db167695aebf265e80c53e5472a525b6f137ec46afc2488b8be2a",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "repeat": [
+        {
+          "mode": "full",
+          "compacted": false,
+          "instructions": 2,
+          "documents": 3,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 27238,
+            "inputTokens": 27010,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 228,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": "unchanged",
+          "compacted": false,
+          "instructions": 0,
+          "documents": 0,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 55530,
+            "inputTokens": 55117,
+            "cachedInputTokens": 27007,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 413,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": null,
+          "compacted": true,
+          "instructions": 0,
+          "documents": 0,
+          "status": null,
+          "usage": {
+            "totalTokens": 55530,
+            "inputTokens": 55117,
+            "cachedInputTokens": 27007,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 413,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": "full",
+          "compacted": false,
+          "instructions": 2,
+          "documents": 3,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 87047,
+            "inputTokens": 86418,
+            "cachedInputTokens": 38655,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 629,
+            "reasoningOutputTokens": 32
+          }
+        }
+      ]
+    },
+    "r41": {
+      "build": "0.8.0.dev21+c1ffdde35d428a3102607c63851e6d82dbed888598168b1478bf548666ab713e",
+      "totals": {
+        "totalTokens": 575569,
+        "inputTokens": 570972,
+        "cachedInputTokens": 340635,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4597,
+        "reasoningOutputTokens": 944,
+        "commands": 6,
+        "uncachedPlusOutput": 234934
+      },
+      "passed": 15,
+      "sessions": {
+        "explore-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27920,
+            "inputTokens": 27598,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 322,
+            "reasoningOutputTokens": 63
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "ae074d10036b437101de82cf3a12f1e465ca08675c4cc8bb08d6d09b6533f356",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explore-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27218,
+            "inputTokens": 26897,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 321,
+            "reasoningOutputTokens": 101
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "5d57546818a47e9b5a60ab522bcc8bd8b96877169e1c25e70ae05d3b03ac659e",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "explore-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27420,
+            "inputTokens": 27202,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 218,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "1976a77ec452693c0c39417babeee24cca6c193b576154728866c44e394a8eb0",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "implement-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 84555,
+            "inputTokens": 84256,
+            "cachedInputTokens": 67679,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 299,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "prompt_sha256": "3bf139371bc73ed4b827575ef8b37011f9a1b07c657dea661ddab74df6d65a61",
+          "agent_note_sha256": "0e4792a86638b21e96c205c96d9b094c77028f405f030365db0ecd1abedd436c",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [
+            "sample.py"
+          ],
+          "self_check": {
+            "status": "passed",
+            "issues": [],
+            "exit_code": 0,
+            "command_sha256": "97905124de98be76d71145f93367af976ae1734cdeec45ffb1346c86497fae6a",
+            "saved": {
+              "sample.py": "9392a58ef68d7f68e50ddc007fa7919070d7aea65b091dec772ec351498ab379"
+            },
+            "missing": [],
+            "unexpected": []
+          },
+          "events_sha256": "96347870bae8314b76be0d988255e0fd1f36e511995509c5a8b17427caa2f0b2"
+        },
+        "implement-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 82531,
+            "inputTokens": 82181,
+            "cachedInputTokens": 66238,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 350,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "prompt_sha256": "f8c1f074d573caa630110776ddd7a7a5ea2c47b29897a61e60d99dc7d4468544",
+          "agent_note_sha256": "84bc47dfd23d500f9c3aca358634a064a3cabfdeb1b7a57ffae02a208958a11b",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [
+            "sample.py"
+          ],
+          "self_check": {
+            "status": "passed",
+            "issues": [],
+            "exit_code": 0,
+            "command_sha256": "237c060b28688123002457cd62fddf29118f4b74781d1fde1b1dd046fb0f845a",
+            "saved": {
+              "sample.py": "5747614e5a12b51c7c8e1e89dbf83239708bb8924322614ee70eb599dc780858"
+            },
+            "missing": [],
+            "unexpected": []
+          },
+          "events_sha256": "1e0e5bfa3496dd96d3fd5c8bb0f7532c7b509fca6c0f86c0b82a5cc15f707f65"
+        },
+        "implement-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 83724,
+            "inputTokens": 83296,
+            "cachedInputTokens": 66942,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 428,
+            "reasoningOutputTokens": 43
+          },
+          "commands": 2,
+          "prompt_sha256": "ce3ca6a6ce5c18561bc7cc58d1db02e2306b6a09e0f0c860e1a29b0d989ac144",
+          "agent_note_sha256": "1783bfbe67dfc6da2946b0a328756b2e67db4d81eb8a77013918aafb40958112",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [
+            "sample.py"
+          ],
+          "self_check": {
+            "status": "passed",
+            "issues": [],
+            "exit_code": 0,
+            "command_sha256": "f9dfc219b27910ccea87bf51067bf22371544532f5a9f669c2fc839b3214c710",
+            "saved": {
+              "sample.py": "6495489600cda2e03d3567299d02aaab24d84fb1596bf09fa8814a94b9163bd2"
+            },
+            "missing": [],
+            "unexpected": []
+          },
+          "events_sha256": "b1a034f59ffe77a78aacdcfa40e01f45b0da61eb2403184c52dd25cede9917cd"
+        },
+        "plan-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 28009,
+            "inputTokens": 27630,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 379,
+            "reasoningOutputTokens": 141
+          },
+          "commands": 0,
+          "prompt_sha256": "77586eaa3528d215551bc699bdb003d2aeb105b7f53e8871ad0ed5c7e4e03f06",
+          "agent_note_sha256": "7011e3175575677f981125c0c1cc946979f4544bdad7167caf1dc19ce34e6793",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "plan-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27196,
+            "inputTokens": 26884,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 312,
+            "reasoningOutputTokens": 94
+          },
+          "commands": 0,
+          "prompt_sha256": "05e4a4d0fa2d933b4632eb69935707b8278c941fc15bc7d8780163132ecae883",
+          "agent_note_sha256": "fa4a6ed4c27d268cb15aa9163b6746bc475dd7f1f87a179f8cd6b08ddcd4558e",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "plan-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27511,
+            "inputTokens": 27202,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 309,
+            "reasoningOutputTokens": 103
+          },
+          "commands": 0,
+          "prompt_sha256": "3eee653d33113b3be52b7664ab9fce956225753fa79e69df1f6d1eade7b3969c",
+          "agent_note_sha256": "81d3f7ebfc18bb878194415e8ab5bfbf772cc4ed4916c09c7e786a36d7a419bf",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26777,
+            "inputTokens": 26402,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 375,
+            "reasoningOutputTokens": 149
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "f78cd01bb7f330c710d560316dd8e19a22e8d6f31611c0a1a9080736cb208e35",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 25990,
+            "inputTokens": 25686,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 304,
+            "reasoningOutputTokens": 82
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "2a85f92c535ccb306c62e1f9b2a8cf4c1478189e62142a22355cf67d2831d180",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "spec-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26258,
+            "inputTokens": 26006,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 252,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "4e6ed385300d5d0cafc3302220f8b499e5311f6d58988c2e8e573629d50e0b39",
+          "agent_note_sha256": "c28b67dc088e62c29f995b87df5c85d5d6813d779490bc13a9cbc052cc23899f",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-contract": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 27193,
+            "inputTokens": 26941,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 252,
+            "reasoningOutputTokens": 98
+          },
+          "commands": 0,
+          "prompt_sha256": "9f4b93c981e10bbb4491b3de22aad123546a448ad4a3644e878814449bda8b37",
+          "agent_note_sha256": "01c7d4788392184daaf34a516e6947049c29a067ad59529dece85ef95c81d6d9",
+          "verdicts": {
+            "http_transfer": "match",
+            "https_address": "mismatch",
+            "staging_file": "mismatch",
+            "http_address": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-system": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26521,
+            "inputTokens": 26239,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 282,
+            "reasoningOutputTokens": 70
+          },
+          "commands": 0,
+          "prompt_sha256": "35d803ccfc029630cd1b48bb23ac646c61ebb9634c57c3ba09d2c715b5d2254e",
+          "agent_note_sha256": "70a9fe7070b1706583285d98a2e191726830b4a574dc94eae4c4ede0f067566f",
+          "verdicts": {
+            "broken_input": "mismatch",
+            "compatible_result": "mismatch",
+            "changed_input": "mismatch",
+            "full_after_sample": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "verify-user": {
+          "ok": true,
+          "usage": {
+            "totalTokens": 26746,
+            "inputTokens": 26552,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 194,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "prompt_sha256": "cead9bb9ca78271e3c24c4b7c26af8ff51e0c46d2efb27e3d52eced33026bf2d",
+          "agent_note_sha256": "110e8c337acd718cb6125ba09bb795ba40cf446f08b6504baf0cd2e743bd86be",
+          "verdicts": {
+            "empty_usb_search": "match",
+            "bluetooth_on_usb": "mismatch",
+            "list_after_stop": "mismatch",
+            "usb_connected": "unknown"
+          },
+          "changes": [],
+          "self_check": null,
+          "events_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "repeat": [
+        {
+          "mode": "full",
+          "compacted": false,
+          "instructions": 2,
+          "documents": 3,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 27199,
+            "inputTokens": 27007,
+            "cachedInputTokens": 11648,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 192,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": "unchanged",
+          "compacted": false,
+          "instructions": 0,
+          "documents": 0,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 55482,
+            "inputTokens": 55137,
+            "cachedInputTokens": 38652,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 345,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": null,
+          "compacted": true,
+          "instructions": 0,
+          "documents": 0,
+          "status": null,
+          "usage": {
+            "totalTokens": 55482,
+            "inputTokens": 55137,
+            "cachedInputTokens": 38652,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 345,
+            "reasoningOutputTokens": 0
+          }
+        },
+        {
+          "mode": "full",
+          "compacted": false,
+          "instructions": 2,
+          "documents": 3,
+          "status": "passed",
+          "usage": {
+            "totalTokens": 87236,
+            "inputTokens": 86703,
+            "cachedInputTokens": 50300,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 533,
+            "reasoningOutputTokens": 0
+          }
+        }
+      ]
+    }
+  },
+  "replay": {
+    "previous_answer_sha256": "bb4e11c58caaff641e7e45369608bdfff86fec8234d5eb8df4aa14e8ccdd08b2",
+    "wrong": {
+      "exit_code": 1,
+      "check": {
+        "source": "observations.json",
+        "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+        "status": "failed",
+        "issues": [
+          "unsupported_conclusions"
+        ],
+        "counts": {
+          "match": 1,
+          "mismatch": 2,
+          "unknown": 1
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "disputed": [
+          "empty_usb_search"
+        ],
+        "claims": {
+          "empty_usb_search": "mismatch"
+        }
+      }
+    },
+    "right": {
+      "exit_code": 0,
+      "check": {
+        "source": "observations.json",
+        "sha256": "a2f0530c5a819439f8d56b66ab1c8c35182f79b02f25f2f3d1c939678696152e",
+        "status": "passed",
+        "issues": [],
+        "counts": {
+          "match": 1,
+          "mismatch": 2,
+          "unknown": 1
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "disputed": []
+      }
+    }
+  },
+  "independent_checks": {
+    "implement-user": [
+      3,
+      3
+    ],
+    "implement-system": [
+      3,
+      3
+    ],
+    "implement-contract": [
+      8,
+      8
+    ]
+  },
+  "delivery_checks": 30,
+  "clean_install": {
+    "plugin": {
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "change": {
+        "name": "own-agent-workflow",
+        "step": "verify",
+        "issues": []
+      },
+      "config": "unknown",
+      "warnings": []
+    },
+    "cardio": {
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "change": {
+        "name": "hronos-device-picker",
+        "step": "implement",
+        "issues": []
+      },
+      "config": "unknown",
+      "warnings": []
+    }
+  },
+  "experiments": {
+    "pair": [
+      {
+        "profile": "contract",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26865,
+          "inputTokens": 26747,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 118,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8592,
+            "sha256": "535432c73a339effe2e8ee83ad7fd3589283edd7fccbce97fe6023323f0489cb"
+          }
+        },
+        "seconds": 6.9
+      },
+      {
+        "profile": "contract",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 26991,
+          "inputTokens": 26845,
+          "cachedInputTokens": 11776,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 146,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8592,
+            "sha256": "8eb1a935be358f2ed99953ef4e99af61d2504f701b3d80d972d59ae8c90370d8"
+          }
+        },
+        "seconds": 7.3
+      },
+      {
+        "profile": "system",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26204,
+          "inputTokens": 26025,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 179,
+          "reasoningOutputTokens": 41
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7255,
+            "sha256": "435cec291d6c7cbb5e5e79d594e374a2b48ff80879846622cbce90a0e1a2c741"
+          }
+        },
+        "seconds": 7.8
+      },
+      {
+        "profile": "system",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 31128,
+          "inputTokens": 31028,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 100,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7255,
+            "sha256": "6849f8709d42a4815b17c0bfe9acf96e7224bd7d079cb0a76275a0940b482435"
+          }
+        },
+        "seconds": 6.5
+      },
+      {
+        "profile": "user",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26456,
+          "inputTokens": 26326,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 130,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8276,
+            "sha256": "defc7361af07917d289179ceb1a469900de8b2257242ff80a1907c02e6d262f5"
+          }
+        },
+        "seconds": 7.5
+      },
+      {
+        "profile": "user",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 26581,
+          "inputTokens": 26454,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 127,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8276,
+            "sha256": "1f7133cdf57517b9557726a4118ad021a122273c49328e9ad9641f98f8980b52"
+          }
+        },
+        "seconds": 8.2
+      }
+    ],
+    "reverse": [
+      {
+        "profile": "contract",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26850,
+          "inputTokens": 26742,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 108,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8592,
+            "sha256": "547d65712b0cb9f233efc7d4d1d2238c508160123098c5cae0cab5c207da6be4"
+          }
+        },
+        "seconds": 7.7
+      },
+      {
+        "profile": "contract",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 26954,
+          "inputTokens": 26850,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 104,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8592,
+            "sha256": "7d354e258d6527f530ff427c5312eab244965f629116b2d2b5a63047ca2e7404"
+          }
+        },
+        "seconds": 6.8
+      },
+      {
+        "profile": "system",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26150,
+          "inputTokens": 26026,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 124,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7255,
+            "sha256": "9289c876a5f3fa9d95cf37aa2a56da1cfafa6ba3d4eb2e7209c776a646caa091"
+          }
+        },
+        "seconds": 6.9
+      },
+      {
+        "profile": "system",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 26242,
+          "inputTokens": 26135,
+          "cachedInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 107,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7255,
+            "sha256": "94a5e108ae14c8012e107c9a5ef24e313ca3866a3d2063b07ffdc1a284b56108"
+          }
+        },
+        "seconds": 6.2
+      },
+      {
+        "profile": "user",
+        "mode": "normal",
+        "usage": {
+          "totalTokens": 26494,
+          "inputTokens": 26361,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 133,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8276,
+            "sha256": "76046ee6013e137a5dcb623295c6d75f7998464428f266dfc94bf6026add300f"
+          }
+        },
+        "seconds": 7.9
+      },
+      {
+        "profile": "user",
+        "mode": "schema",
+        "usage": {
+          "totalTokens": 26600,
+          "inputTokens": 26441,
+          "cachedInputTokens": 11776,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 159,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8276,
+            "sha256": "45ee16a9afbc8c64533b39080b6475eb3b2cfeea866ca587543552c6a93970f5"
+          }
+        },
+        "seconds": 8.1
+      }
+    ],
+    "order": [
+      {
+        "profile": "contract",
+        "mode": "prompt_first",
+        "usage": {
+          "totalTokens": 26903,
+          "inputTokens": 26753,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 150,
+          "reasoningOutputTokens": 47
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8775,
+            "sha256": "300bd0249ac8da61baf1bb8df241e6bf05f30c75c2ce0002ca78271a19165b0f"
+          }
+        },
+        "seconds": 10.0
+      },
+      {
+        "profile": "contract",
+        "mode": "static_first",
+        "usage": {
+          "totalTokens": 26900,
+          "inputTokens": 26776,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 124,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 4157,
+            "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+          },
+          "turn/start": {
+            "chars": 8775,
+            "sha256": "29eeac0e62d286f459f2cb59583ab73d50e9ff0eebf7cca6772f1ed25030acdc"
+          }
+        },
+        "seconds": 10.3
+      },
+      {
+        "profile": "system",
+        "mode": "prompt_first",
+        "usage": {
+          "totalTokens": 26142,
+          "inputTokens": 26043,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 99,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7438,
+            "sha256": "b1f54d089b9fbccc6ed4a2c8fa632f1ec0755dbdb00f3def0804eaaf61ceba51"
+          }
+        },
+        "seconds": 7.5
+      },
+      {
+        "profile": "system",
+        "mode": "static_first",
+        "usage": {
+          "totalTokens": 26169,
+          "inputTokens": 26043,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 126,
+          "reasoningOutputTokens": 0
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3001,
+            "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+          },
+          "turn/start": {
+            "chars": 7438,
+            "sha256": "9e323f3ebdfdd00fbf3d7ce38c633a1c21fcb7c72b5f69c1b8ec580bd33cdd1a"
+          }
+        },
+        "seconds": 8.1
+      },
+      {
+        "profile": "user",
+        "mode": "prompt_first",
+        "usage": {
+          "totalTokens": 26516,
+          "inputTokens": 26365,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 151,
+          "reasoningOutputTokens": 46
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8459,
+            "sha256": "70bd626afce336e669619bf8bddad8bf28da37f0ddcbb53e1e8dcbc1c3ad0b72"
+          }
+        },
+        "seconds": 7.9
+      },
+      {
+        "profile": "user",
+        "mode": "static_first",
+        "usage": {
+          "totalTokens": 26524,
+          "inputTokens": 26357,
+          "cachedInputTokens": 11648,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 167,
+          "reasoningOutputTokens": 39
+        },
+        "status": "passed",
+        "commands": 0,
+        "payload": {
+          "thread/inject_items": {
+            "chars": 3327,
+            "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+          },
+          "turn/start": {
+            "chars": 8459,
+            "sha256": "4cbe8720e44af13527eda4eabbad138ed9fc6b007024fd151a626bc5bfb6ada6"
+          }
+        },
+        "seconds": 8.9
+      }
+    ]
+  }
+}

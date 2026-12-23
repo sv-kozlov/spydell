@@ -1,0 +1,465 @@
+{
+  "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+  "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "commit": "fdf5bde533dce432417cde05acb2c8431f88773a",
+  "release_authorized": false,
+  "scope": "CARDIO",
+  "wheel_sha256": "d8393f4a343e967bb0e0f02f5ef37c2112d5d7b9fdbbb1408f3a7e0cd0d2e4a7",
+  "wheel_files": 114,
+  "tested_trees": {
+    "spydell": 51,
+    "tests": 56,
+    "evals": 23,
+    "skills": 160,
+    "openspec/schemas": 9
+  },
+  "package_new": [
+    "spydell/assignment_skills/spydell-architecture.md",
+    "spydell/assignment_skills/spydell-critic.md",
+    "spydell/assignment_skills/spydell-grilling.md",
+    "spydell/assignment_skills/spydell-implement.md",
+    "spydell/assignment_skills/spydell-pencil.md",
+    "spydell/assignment_skills/spydell-plan.md",
+    "spydell/assignment_skills/spydell-qa.md",
+    "spydell/assignment_skills/spydell-retro.md",
+    "spydell/assignment_skills/spydell-roadmap.md",
+    "spydell/assignment_skills/spydell-spec-review.md",
+    "spydell/assignment_skills/spydell-spec.md",
+    "spydell/assignment_skills/spydell-ui-design.md",
+    "spydell/assignment_skills/spydell-ui-review.md",
+    "spydell/assignment_skills/spydell-verify.md",
+    "spydell/assignment_skills/spydell.md",
+    "spydell/assignments.py",
+    "spydell/codex.py",
+    "spydell/observations.py",
+    "spydell/self_check.py"
+  ],
+  "package_changed": [
+    "spydell/artifacts.py",
+    "spydell/bundle.py",
+    "spydell/cli.py",
+    "spydell/compat.py",
+    "spydell/core.py",
+    "spydell/guides/execution.md",
+    "spydell/guides/tickets.md",
+    "spydell/resource_editor.py",
+    "spydell/resource_writer.py"
+  ],
+  "package_removed": [],
+  "unit_tests": 616,
+  "installed_review_tests": 38,
+  "installed_observation_tests": 6,
+  "profile": {
+    "version": "0.8.1",
+    "skills": 15,
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "files": 442,
+    "checks": [
+      {
+        "config": "unknown",
+        "warnings": [],
+        "root_ok": true,
+        "planning_ok": true,
+        "change": {
+          "name": "own-agent-workflow",
+          "step": "verify",
+          "issues": []
+        }
+      },
+      {
+        "config": "unknown",
+        "warnings": [],
+        "root_ok": true,
+        "planning_ok": true,
+        "change": {
+          "name": "hronos-device-picker",
+          "step": "implement",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "cli_mcp": [
+    {
+      "name": "hronos-device-picker",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/device-picker/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": {
+          "total": 9,
+          "complete": 7,
+          "remaining": 2
+        },
+        "authorized": false,
+        "mode": "legacy",
+        "ready": [
+          "2.3",
+          "2.4"
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "hronos-archive-recalc",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos-archive-recalc/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": {
+          "total": 12,
+          "complete": 11,
+          "remaining": 1
+        },
+        "authorized": false,
+        "mode": "legacy",
+        "ready": [
+          "3.5"
+        ]
+      },
+      "unchanged": true
+    },
+    {
+      "name": "hronos3-service-w3",
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "root_ok": true,
+      "actions": {
+        "explore": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "tasks": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "spec": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "implement": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        },
+        "verify": {
+          "equal": true,
+          "complete": true,
+          "spec_hits": [
+            "hronos3/service-hosting/spec.md",
+            "hronos3/soap-service/spec.md"
+          ]
+        }
+      },
+      "next": {
+        "progress": null,
+        "authorized": false,
+        "mode": null,
+        "ready": null
+      },
+      "unchanged": true
+    }
+  ],
+  "transitions": [
+    {
+      "profile": "user",
+      "mode": "installer",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "user",
+      "mode": "plugin",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "installer",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "plugin",
+      "files": 13,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "installer",
+      "files": 14,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "plugin",
+      "files": 14,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    }
+  ],
+  "previous_reports": {
+    "acceptance.md": "7e67acceee0b79e14cdac52e9286d65362b8c3b249e15c9fdcc20818f4456884",
+    "acceptance/qa-report.md": "ca0734974e116614b419402995bd4398319d270f19fc193e0ddabb1e45fd12ec"
+  },
+  "evidence": {
+    "a1-r39-cost.json": "6ec7c351a7df078414e951ec412ac393a090ed3bcb23405337ef364caffb2668",
+    "a1-r39-observations.json": "25323e7be95f29405e4f36d28212d1068f7d600f34beee6086341c792ef2fd98",
+    "a1-r38-observations.json": "c5242ded1c9fa5e9f6d1cdb04b787de41a1aec6eef96e7a1cb29abbf2763d250"
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "build": "0.8.0.dev21+40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+  "reference": "r37",
+  "session_metrics": {
+    "r36": {
+      "explore-contract": {
+        "commands": 2,
+        "total": 82274,
+        "cached": 65632,
+        "uncached": 16123,
+        "output": 519,
+        "net": 16642,
+        "seconds": 21.2
+      },
+      "explore-system": {
+        "commands": 6,
+        "total": 189437,
+        "cached": 172841,
+        "uncached": 15817,
+        "output": 779,
+        "net": 16596,
+        "seconds": 54.2
+      },
+      "explore-user": {
+        "commands": 6,
+        "total": 190914,
+        "cached": 174331,
+        "uncached": 15978,
+        "output": 605,
+        "net": 16583,
+        "seconds": 29.9
+      },
+      "implement-contract": {
+        "commands": 4,
+        "total": 140498,
+        "cached": 122499,
+        "uncached": 17008,
+        "output": 991,
+        "net": 17999,
+        "seconds": 37.1
+      },
+      "implement-system": {
+        "commands": 2,
+        "total": 80964,
+        "cached": 64954,
+        "uncached": 15598,
+        "output": 412,
+        "net": 16010,
+        "seconds": 17.8
+      },
+      "implement-user": {
+        "commands": 4,
+        "total": 165816,
+        "cached": 148615,
+        "uncached": 16443,
+        "output": 758,
+        "net": 17201,
+        "seconds": 29.5
+      },
+      "plan-contract": {
+        "commands": 6,
+        "total": 193956,
+        "cached": 176841,
+        "uncached": 16458,
+        "output": 657,
+        "net": 17115,
+        "seconds": 37.6
+      },
+      "plan-system": {
+        "commands": 2,
+        "total": 80528,
+        "cached": 64597,
+        "uncached": 15464,
+        "output": 467,
+        "net": 15931,
+        "seconds": 29.1
+      },
+      "plan-user": {
+        "commands": 6,
+        "total": 190167,
+        "cached": 173824,
+        "uncached": 15837,
+        "output": 506,
+        "net": 16343,
+        "seconds": 41.2
+      },
+      "spec-contract": {
+        "commands": 6,
+        "total": 78549,
+        "cached": 63235,
+        "uncached": 14873,
+        "output": 441,
+        "net": 15314,
+        "seconds": 15.4
+      },
+      "spec-system": {
+        "commands": 6,
+        "total": 180604,
+        "cached": 165451,
+        "uncached": 14507,
+        "output": 646,
+        "net": 15153,
+        "seconds": 28.9
+      },
+      "spec-user": {
+        "commands": 6,
+        "total": 182221,
+        "cached": 166951,
+        "uncached": 14703,
+        "output": 567,
+        "net": 15270,
+        "seconds": 40.2
+      },
+      "verify-contract": {
+        "commands": 6,
+        "total": 188888,
+        "cached": 172544,
+        "uncached": 15720,
+        "output": 624,
+        "net": 16344,
+        "seconds": 34.9
+      },
+      "verify-system": {
+        "commands": 6,
+        "total": 184203,
+        "cached": 168625,
+        "uncached": 15009,
+        "output": 569,
+        "net": 15578,
+        "seconds": 35.4
+      },
+      "verify-user": {
+        "commands": 2,
+        "total": 79301,
+        "cached": 63732,
+        "uncached": 15050,
+        "output": 519,
+        "net": 15569,
+        "seconds": 25.1
+      }
+    },
+    "r37": {
+      "explore-contract": {
+        "commands": 6,
+        "total": 193613,
+        "cached": 176541,
+        "uncached": 16406,
+        "output": 666,
+        "net": 17072,
+        "seconds": 32.0
+      },
+      "explore-system": {
+        "commands": 6,
+        "total": 80391,
+        "cached": 64515,
+        "uncached": 15390,
+        "output": 486,
+        "net": 15876,
+        "seconds": 31.1
+      },
+      "explore-user": {
+        "commands": 6,
+        "total": 191400,
+        "cached": 174532,
+        "uncached": 16107,
+        "output": 761,
+        "net": 16868,
+        "seconds": 50.1
+      },
+      "implement-contract": {
+        "commands": 7,
+        "total": 224293,
+        "cached": 206654,
+        "uncached": 16913,
+        "output": 726,
+        "net": 17639,
+        "seconds": 59.0
+      },
+      "implement-system": {
+        "commands": 3,
+        "total": 108860,
+        "cached": 92430,
+        "uncached": 15907,
+        "output": 523,
+        "net": 16430,
+        "seconds": 39.3
+      },
+      "implement-user": {
+        "commands": 9,
+        "total": 278185,
+        "cached": 260440,
+        "uncached": 16852,
+        "output": 893,
+        "net": 17745,
+        "seconds": 66.4
+      },
+      "plan-contract": {
+        "commands": 6,
+        "total": 194419,
+        "cached": 177089,
+        "uncached": 16570,
+        "output": 760,
+        "net": 17330,
+        "seconds": 53.2
+      },
+      "plan-system": {
+        "commands": 2,
+        "total": 80269,
+        "cached": 64539,
+        "uncached": 15356,
+        "output": 374,
+        "net": 15730,
+        "seconds": 23.0
+      },
+      "plan-user": {
+        "commands": 6,
+        "total": 190651,
+        "cached": 174129,
+        "uncached": 15968,
+        "output": 554,
+        "net": 16522,
+        "seconds": 24.4
+      },
+      "spec-contract": {
+        "commands": 2,
+        "total": 78568,
+        "cached": 63235,
+        "uncached": 14900,
+        "output": 433,
+        "net": 15333,
+        "seconds": 23.2
+      },
+      "spec-system": {
+        "commands": 7,
+        "total": 206810,
+        "cached": 191486,
+        "uncached": 14653,
+        "output": 671,
+        "net": 15324,
+        "seconds": 35.4
+      },
+      "spec-user": {
+        "commands": 6,
+        "total": 182971,
+        "cached": 167370,
+        "uncached": 14904,
+        "output": 697,
+        "net": 15601,
+        "seconds": 36.2
+      },
+      "verify-contract": {
+        "commands": 2,
+        "total": 80194,
+        "cached": 64342,
+        "uncached": 15459,
+        "output": 393,
+        "net": 15852,
+        "seconds": 18.4
+      },
+      "verify-system": {
+        "commands": 6,
+        "total": 184491,
+        "cached": 168765,
+        "uncached": 15056,
+        "output": 670,
+        "net": 15726,
+        "seconds": 40.0
+      },
+      "verify-user": {
+        "commands": 2,
+        "total": 79170,
+        "cached": 63746,
+        "uncached": 15028,
+        "output": 396,
+        "net": 15424,
+        "seconds": 29.5
+      }
+    },
+    "r38": {
+      "explore-contract": {
+        "commands": 5,
+        "total": 167307,
+        "cached": 138494,
+        "uncached": 28249,
+        "output": 564,
+        "net": 28813,
+        "seconds": 29.6
+      },
+      "explore-system": {
+        "commands": 0,
+        "total": 26769,
+        "cached": 0,
+        "uncached": 26653,
+        "output": 116,
+        "net": 26769,
+        "seconds": 9.3
+      },
+      "explore-user": {
+        "commands": 5,
+        "total": 165578,
+        "cached": 136905,
+        "uncached": 27963,
+        "output": 710,
+        "net": 28673,
+        "seconds": 36.9
+      },
+      "implement-contract": {
+        "commands": 3,
+        "total": 112434,
+        "cached": 83542,
+        "uncached": 28469,
+        "output": 423,
+        "net": 28892,
+        "seconds": 20.9
+      },
+      "implement-system": {
+        "commands": 3,
+        "total": 109768,
+        "cached": 81650,
+        "uncached": 27738,
+        "output": 380,
+        "net": 28118,
+        "seconds": 27.6
+      },
+      "implement-user": {
+        "commands": 6,
+        "total": 195445,
+        "cached": 166497,
+        "uncached": 28332,
+        "output": 616,
+        "net": 28948,
+        "seconds": 39.2
+      },
+      "plan-contract": {
+        "commands": 5,
+        "total": 83187,
+        "cached": 54621,
+        "uncached": 28091,
+        "output": 475,
+        "net": 28566,
+        "seconds": 22.6
+      },
+      "plan-system": {
+        "commands": 5,
+        "total": 81277,
+        "cached": 53458,
+        "uncached": 27348,
+        "output": 471,
+        "net": 27819,
+        "seconds": 22.2
+      },
+      "plan-user": {
+        "commands": 5,
+        "total": 165481,
+        "cached": 136883,
+        "uncached": 27952,
+        "output": 646,
+        "net": 28598,
+        "seconds": 34.4
+      },
+      "spec-contract": {
+        "commands": 5,
+        "total": 160249,
+        "cached": 132517,
+        "uncached": 27102,
+        "output": 630,
+        "net": 27732,
+        "seconds": 26.0
+      },
+      "spec-system": {
+        "commands": 0,
+        "total": 25635,
+        "cached": 0,
+        "uncached": 25461,
+        "output": 174,
+        "net": 25635,
+        "seconds": 8.6
+      },
+      "spec-user": {
+        "commands": 5,
+        "total": 158179,
+        "cached": 130837,
+        "uncached": 26688,
+        "output": 654,
+        "net": 27342,
+        "seconds": 35.0
+      },
+      "verify-contract": {
+        "commands": 0,
+        "total": 26616,
+        "cached": 0,
+        "uncached": 26557,
+        "output": 59,
+        "net": 26616,
+        "seconds": 8.7
+      },
+      "verify-system": {
+        "commands": 2,
+        "total": 79119,
+        "cached": 52142,
+        "uncached": 26652,
+        "output": 325,
+        "net": 26977,
+        "seconds": 18.7
+      },
+      "verify-user": {
+        "commands": 0,
+        "total": 26358,
+        "cached": 11776,
+        "uncached": 14497,
+        "output": 85,
+        "net": 14582,
+        "seconds": 7.5
+      }
+    },
+    "r39": {
+      "explore-contract": {
+        "commands": 0,
+        "total": 28085,
+        "cached": 0,
+        "uncached": 27692,
+        "output": 393,
+        "net": 28085,
+        "seconds": 18.0
+      },
+      "explore-system": {
+        "commands": 0,
+        "total": 27351,
+        "cached": 0,
+        "uncached": 26973,
+        "output": 378,
+        "net": 27351,
+        "seconds": 13.7
+      },
+      "explore-user": {
+        "commands": 0,
+        "total": 27615,
+        "cached": 0,
+        "uncached": 27284,
+        "output": 331,
+        "net": 27615,
+        "seconds": 13.8
+      },
+      "implement-contract": {
+        "commands": 3,
+        "total": 113225,
+        "cached": 84406,
+        "uncached": 28373,
+        "output": 446,
+        "net": 28819,
+        "seconds": 36.2
+      },
+      "implement-system": {
+        "commands": 3,
+        "total": 110515,
+        "cached": 82277,
+        "uncached": 27731,
+        "output": 507,
+        "net": 28238,
+        "seconds": 31.5
+      },
+      "implement-user": {
+        "commands": 3,
+        "total": 111665,
+        "cached": 94949,
+        "uncached": 16239,
+        "output": 477,
+        "net": 16716,
+        "seconds": 35.4
+      },
+      "plan-contract": {
+        "commands": 0,
+        "total": 27921,
+        "cached": 11776,
+        "uncached": 15912,
+        "output": 233,
+        "net": 16145,
+        "seconds": 15.6
+      },
+      "plan-system": {
+        "commands": 0,
+        "total": 27169,
+        "cached": 0,
+        "uncached": 26974,
+        "output": 195,
+        "net": 27169,
+        "seconds": 14.9
+      },
+      "plan-user": {
+        "commands": 0,
+        "total": 27478,
+        "cached": 11776,
+        "uncached": 15504,
+        "output": 198,
+        "net": 15702,
+        "seconds": 15.3
+      },
+      "spec-contract": {
+        "commands": 0,
+        "total": 26710,
+        "cached": 0,
+        "uncached": 26485,
+        "output": 225,
+        "net": 26710,
+        "seconds": 11.6
+      },
+      "spec-system": {
+        "commands": 0,
+        "total": 26053,
+        "cached": 11776,
+        "uncached": 14003,
+        "output": 274,
+        "net": 14277,
+        "seconds": 13.8
+      },
+      "spec-user": {
+        "commands": 0,
+        "total": 26305,
+        "cached": 0,
+        "uncached": 26083,
+        "output": 222,
+        "net": 26305,
+        "seconds": 15.2
+      },
+      "verify-contract": {
+        "commands": 0,
+        "total": 27292,
+        "cached": 11776,
+        "uncached": 15252,
+        "output": 264,
+        "net": 15516,
+        "seconds": 13.9
+      },
+      "verify-system": {
+        "commands": 0,
+        "total": 26568,
+        "cached": 0,
+        "uncached": 26313,
+        "output": 255,
+        "net": 26568,
+        "seconds": 13.3
+      },
+      "verify-user": {
+        "commands": 0,
+        "total": 26831,
+        "cached": 0,
+        "uncached": 26634,
+        "output": 197,
+        "net": 26831,
+        "seconds": 10.4
+      }
+    }
+  },
+  "pairs": [
+    {
+      "profile": "contract",
+      "mode": "normal",
+      "usage": {
+        "totalTokens": 26865,
+        "inputTokens": 26747,
+        "cachedInputTokens": 11648,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 118,
+        "reasoningOutputTokens": 0
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 4157,
+          "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+        },
+        "turn/start": {
+          "chars": 8592,
+          "sha256": "535432c73a339effe2e8ee83ad7fd3589283edd7fccbce97fe6023323f0489cb"
+        }
+      },
+      "seconds": 6.9
+    },
+    {
+      "profile": "contract",
+      "mode": "schema",
+      "usage": {
+        "totalTokens": 26991,
+        "inputTokens": 26845,
+        "cachedInputTokens": 11776,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 146,
+        "reasoningOutputTokens": 0
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 4157,
+          "sha256": "283aa0a0ec969eaa9d4833b0f8217d86b9b8633aea88e2788652e7978b204451"
+        },
+        "turn/start": {
+          "chars": 8592,
+          "sha256": "8eb1a935be358f2ed99953ef4e99af61d2504f701b3d80d972d59ae8c90370d8"
+        }
+      },
+      "seconds": 7.3
+    },
+    {
+      "profile": "system",
+      "mode": "normal",
+      "usage": {
+        "totalTokens": 26204,
+        "inputTokens": 26025,
+        "cachedInputTokens": 11648,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 179,
+        "reasoningOutputTokens": 41
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 3001,
+          "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+        },
+        "turn/start": {
+          "chars": 7255,
+          "sha256": "435cec291d6c7cbb5e5e79d594e374a2b48ff80879846622cbce90a0e1a2c741"
+        }
+      },
+      "seconds": 7.8
+    },
+    {
+      "profile": "system",
+      "mode": "schema",
+      "usage": {
+        "totalTokens": 31128,
+        "inputTokens": 31028,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 100,
+        "reasoningOutputTokens": 0
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 3001,
+          "sha256": "967210b95032fcd29af7967965aa4f8936201e86069d3426049f22659f7a43cf"
+        },
+        "turn/start": {
+          "chars": 7255,
+          "sha256": "6849f8709d42a4815b17c0bfe9acf96e7224bd7d079cb0a76275a0940b482435"
+        }
+      },
+      "seconds": 6.5
+    },
+    {
+      "profile": "user",
+      "mode": "normal",
+      "usage": {
+        "totalTokens": 26456,
+        "inputTokens": 26326,
+        "cachedInputTokens": 11648,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 130,
+        "reasoningOutputTokens": 0
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 3327,
+          "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+        },
+        "turn/start": {
+          "chars": 8276,
+          "sha256": "defc7361af07917d289179ceb1a469900de8b2257242ff80a1907c02e6d262f5"
+        }
+      },
+      "seconds": 7.5
+    },
+    {
+      "profile": "user",
+      "mode": "schema",
+      "usage": {
+        "totalTokens": 26581,
+        "inputTokens": 26454,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 127,
+        "reasoningOutputTokens": 0
+      },
+      "status": "passed",
+      "commands": 0,
+      "payload": {
+        "thread/inject_items": {
+          "chars": 3327,
+          "sha256": "db762a0bc253f680e99337beb1aab2ca39c46f0a7174817086534d05595b675e"
+        },
+        "turn/start": {
+          "chars": 8276,
+          "sha256": "1f7133cdf57517b9557726a4118ad021a122273c49328e9ad9641f98f8980b52"
+        }
+      },
+      "seconds": 8.2
+    }
+  ]
+}
