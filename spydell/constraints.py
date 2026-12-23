@@ -164,9 +164,10 @@ def fields(groups, number, task):
     )
 
 
-def requirements(directory, tasks):
+def requirements(directory, tasks, *, groups=None):
     """Keep package-external conditions scoped to their numbered group or task."""
-    groups = group_headers(directory, tasks)
+    if groups is None:
+        groups = group_headers(directory, tasks)
     names = _archive_names(directory)
     links, conditions = defaultdict(list), defaultdict(list)
     for task in tasks:

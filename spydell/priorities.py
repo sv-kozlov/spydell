@@ -8,8 +8,7 @@ from .actions import next_step, pending_artifacts
 from .compat import skill_issue
 from .execution import checkpoint
 from .focus import GOAL_PREFIXES, select_batch, task_checks
-from .graph import analyze
-from .readiness import assess
+from .readiness import Analysis, assess
 from .state import StateError, identifier, stamp
 
 LEAD_STEPS = {"spec", "tasks", "review", "verify"}
@@ -70,14 +69,11 @@ def priorities(path):
     return goals[0], plan
 
 
-def schedule(project, build, *, sources=None):
-    project.context()
-    listing = project._json("list").get("changes")
-    if not isinstance(listing, list) or not all(
-        isinstance(x, dict) and isinstance(x.get("name"), str) for x in listing
-    ):
-        raise StateError("Нет списка пакетов OpenSpec")
-    names = sorted(identifier(x["name"]) for x in listing)
+def schedule(catalog, build, *, sources=None):
+    project = catalog.project
+    names = sorted(identifier(name) for name in catalog.names)
+    if len(set(names)) != len(names):
+        raise StateError("Изменение не найдено однозначно")
     result = {
         "operation": "next",
         "scope": "project",
@@ -100,6 +96,7 @@ def schedule(project, build, *, sources=None):
         from .discovery import draft
 
         proposal = draft(project.planning, names, holds, sources=sources)
+        catalog.check_current()
         return dict(
             result,
             draft=proposal,
@@ -137,11 +134,12 @@ def schedule(project, build, *, sources=None):
         if directory.resolve() != directory:
             raise StateError(f"Неоднозначный каталог {change}")
         before[change] = stamp(directory)
-        states[change] = project.read(change)
+        states[change] = project.read(change, catalog=catalog)
     result["archives"] = {
         name: constraints.archives(state.directory) for name, state in states.items()
     }
-    _order(result, plan, states)
+    analyses = {name: Analysis(state) for name, state in states.items()}
+    _order(result, plan, states, analyses)
     if (
         not configured(project)
         or original != path.read_bytes()
@@ -155,13 +153,14 @@ def schedule(project, build, *, sources=None):
         or any(stamp(s.directory) != before[k] for k, s in states.items())
     ):
         raise StateError("При выборе шага проекта изменились приоритеты или пакеты")
-    return result, states
+    catalog.check_current()
+    return result, analyses
 
 
-def _graph(result, plan, states):
+def _graph(result, plan, states, analyses):
     # Task nodes use change:number. Milestones use change/epic and require proof.
     edges, descriptions, owners, ready, proven = {}, {}, {}, {}, set()
-    titles, paths, links = {}, {}, {}
+    titles, paths, links, dependencies = {}, {}, {}, {}
     unavailable = set()
     eligible = set()
     preparing = {
@@ -191,7 +190,8 @@ def _graph(result, plan, states):
             edges[key] = list(item["requires"])
             ready[key] = set()
             continue
-        gate = assess(state, epic=epic, include_tree=True, build=result["build"])
+        gate = assess(state, epic=epic, include_tree=True, build=result["build"],
+                      analysis=analyses[change])
         if "tree" not in gate:
             issues = gate["issues"] or ["Нет дерева задач"]
             item.update(step="blocked", issues=issues, next=issues[0])
@@ -210,6 +210,7 @@ def _graph(result, plan, states):
             )
         paths[change] = tree["paths"]
         links[change] = gate["links"]
+        dependencies[change] = gate["dependencies"]
         target = f"{change}:{focus['target']}"
         edges[key] = [target]
         item.update(
@@ -239,14 +240,13 @@ def _graph(result, plan, states):
         if change not in paths or change in unavailable:
             continue
         tasks = state.apply["tasks"]
-        graph = analyze(tasks, directory=state.directory)
         for task in tasks:
             text = task["description"]
             n = text.split()[0]
             key = f"{change}:{n}"
             owner = f"{change}/{paths[change][n][1]}"
             descriptions[key], owners[key] = text, owner
-            edges[key] = [f"{change}:{p}" for p in graph["dependencies"][n]]
+            edges[key] = [f"{change}:{p}" for p in dependencies[change][n]]
             edges[key].extend(plan.get(owner, {}).get("requires", []))
     for key, item in plan.items():
         name = item["change"]
@@ -303,13 +303,13 @@ def _graph(result, plan, states):
             cp = checkpoint(states[provider], number)
             if item["issues"] or number in item["blockers"] or not cp or not cp["done"]:
                 continue
-            checks, issues = task_checks(directory, number)
+            checks, issues = task_checks(directory, number, index=analyses[provider].index)
             if (
                 checks
                 and not issues
                 and result["build"]
                 and not trace.results(
-                    directory, item["revision"], checks, result["build"]
+                    directory, item["revision"], checks, result["build"], index=analyses[provider].index
                 )[2]
             ):
                 proven.add(proof)
@@ -377,8 +377,8 @@ def _rank(plan, edges, owners, proven):
     )
 
 
-def _order(result, plan, states):
-    edges, descriptions, owners, ready, proven = _graph(result, plan, states)
+def _order(result, plan, states, analyses):
+    edges, descriptions, owners, ready, proven = _graph(result, plan, states, analyses)
     phase, missing, scores = _rank(plan, edges, owners, proven)
     result["phase"] = phase
     ranked = sorted(plan, key=lambda k: scores.get(k, (plan[k]["priority"], 0, k)))
@@ -462,13 +462,13 @@ def _order(result, plan, states):
         ),
         None,
     ):
-        local = next_step(states[upstream], result["build"])
+        local = next_step(states[upstream], result["build"], analysis=analyses[upstream])
         result["change"] = upstream
         step, reason = local["step"], upstream + " — " + local["next"]
     elif phase != "extensions" or any(t["blockers"] for t in plan.values()):
         step, reason = "blocked", "Проверьте препятствия активных эпиков."
     else:
-        step, reason = _completion(result, states)
+        step, reason = _completion(result, states, analyses)
     if issue := skill_issue(step):
         raise StateError(issue)
     if step in ("blocked", "focus"):
@@ -521,14 +521,14 @@ def _reason(item):
     return item.get("next") or (item["issues"] or item["focus"]["proof_issues"])[0]
 
 
-def _completion(result, states):
+def _completion(result, states, analyses):
     """Reuse the local full acceptance gate after the last active task."""
     completion = {}
     for item in result["epics"].values():
         change = item["change"]
         if change in completion or states[change].apply["state"] != "all_done":
             continue
-        local = next_step(states[change], result["build"])
+        local = next_step(states[change], result["build"], analysis=analyses[change])
         completion[change] = {
             k: local[k] for k in ("step", "next", "issues", "evidence_issues")
         }

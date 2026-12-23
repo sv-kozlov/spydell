@@ -1,0 +1,236 @@
+{
+  "baseline": "5c43a0582f9b516ac4f4eb1d6cbb2ba07c1bfd78",
+  "wheel": "0.8.0.dev21+fb13fafc4ca53192ca23d2ebd422830bbfd42625bffacf1155c3d1f3c9367bac",
+  "platform": "macOS",
+  "python": "3.12.13",
+  "openspec": "2.4.1",
+  "method": "Reader.call execute, perf_counter, integer milliseconds. Sorted JSON keys, normalized temporary fixture roots.",
+  "order": [
+    "base",
+    "final",
+    "final",
+    "base",
+    "base",
+    "final",
+    "final",
+    "base",
+    "base",
+    "final"
+  ],
+  "cases": {
+    "queue": {
+      "response_sha256": "f702ec33065edd009c0be30f33edb1685bbbb6eef583b7bb8a5f762843a5b2b6",
+      "base": {
+        "ms": [
+          1804,
+          1807,
+          1811,
+          1783,
+          1751
+        ],
+        "median_ms": 1804,
+        "calls": {
+          "context": 3,
+          "list": 3,
+          "status": 2,
+          "instructions": 2,
+          "validate": 2
+        }
+      },
+      "final": {
+        "ms": [
+          913,
+          964,
+          924,
+          930,
+          964
+        ],
+        "median_ms": 930,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 2,
+          "validate": 2,
+          "instructions": 2
+        }
+      }
+    },
+    "brief": {
+      "response_sha256": "406d7c81b679921b160205692e62172942a420d8050f7ddf934614460972ac7d",
+      "base": {
+        "ms": [
+          987,
+          970,
+          968,
+          944,
+          930
+        ],
+        "median_ms": 968,
+        "calls": {
+          "context": 2,
+          "list": 2,
+          "status": 1,
+          "instructions": 1,
+          "validate": 1
+        }
+      },
+      "final": {
+        "ms": [
+          533,
+          534,
+          548,
+          565,
+          529
+        ],
+        "median_ms": 534,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "validate": 1,
+          "instructions": 1
+        }
+      }
+    },
+    "cardio": {
+      "response_sha256": "4aae9b2904c1e9026c700fcd08b032d5c9c8c429f76996cfc732a39e06dbb3d4",
+      "base": {
+        "ms": [
+          758,
+          772,
+          776,
+          793,
+          772
+        ],
+        "median_ms": 772,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "instructions": 1,
+          "validate": 1
+        }
+      },
+      "final": {
+        "ms": [
+          624,
+          593,
+          586,
+          583,
+          564
+        ],
+        "median_ms": 586,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "validate": 1,
+          "instructions": 1
+        }
+      }
+    },
+    "report": {
+      "response_sha256": "73d5b60e2bdb56857a9007c3580bdf973a7c7fef83834adf5ffb26ffdf0290f4",
+      "base": {
+        "ms": [
+          793,
+          784,
+          763,
+          783,
+          776
+        ],
+        "median_ms": 783,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "instructions": 1,
+          "validate": 1
+        }
+      },
+      "final": {
+        "ms": [
+          589,
+          611,
+          590,
+          582,
+          587
+        ],
+        "median_ms": 589,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "validate": 1,
+          "instructions": 1
+        }
+      }
+    },
+    "graph": {
+      "response_sha256": "a1843f4308ea26408e9ad9610ca6305b6b664a8455e7f169eb2c02c17ff55787",
+      "base": {
+        "ms": [
+          734,
+          780,
+          794,
+          842,
+          791
+        ],
+        "median_ms": 791,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "instructions": 1,
+          "validate": 1
+        }
+      },
+      "final": {
+        "ms": [
+          616,
+          570,
+          582,
+          572,
+          597
+        ],
+        "median_ms": 582,
+        "calls": {
+          "context": 1,
+          "list": 1,
+          "status": 1,
+          "validate": 1,
+          "instructions": 1
+        }
+      }
+    }
+  },
+  "tests": {
+    "suite_total": 652,
+    "initial_passed": 648,
+    "initial_failures": [
+      "test_changed_continuation",
+      "test_explicit_store_other_schema",
+      "test_wrapped_checkpoint",
+      "test_wrapped_task_and_changed_continuation"
+    ],
+    "recheck_module": "test_state",
+    "recheck_passed": 8,
+    "runtime_changed_after_suite": false
+  },
+  "context": {
+    "change": "own-agent-workflow",
+    "task": "1.1",
+    "action": "verify",
+    "profiles": [
+      "system"
+    ],
+    "build_prefix": "0a0dd04f",
+    "observations": 10,
+    "utf8_bytes": [
+      15256,
+      4535,
+      15256
+    ],
+    "restored_equal": true
+  }
+}

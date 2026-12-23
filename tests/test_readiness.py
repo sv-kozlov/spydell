@@ -41,7 +41,7 @@ class ReadinessTests(unittest.TestCase):
         }
         self.state = Snapshot(self.root, "spydell", {"artifacts": []}, self.data, True)
         self.sign()
-        stub = patch("spydell.readiness.inspect", return_value=[])
+        stub = patch("spydell.trace.inspect", return_value=[])
         stub.start()
         self.addCleanup(stub.stop)
 

@@ -79,9 +79,7 @@ def schema_version(file, name, revision):
     return data["version"]
 
 
-def check_schema(root, name, *, report=None):
-    if name not in SCHEMAS:
-        return None
+def schema_file(root, name):
     local = root / "openspec/schemas" / name
     user = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
     folder = (
@@ -89,9 +87,15 @@ def check_schema(root, name, *, report=None):
         if local.exists() or local.is_symlink()
         else user / "openspec/schemas" / name
     )
-    file = folder / "schema.yaml"
+    return folder / "schema.yaml"
+
+
+def check_schema(root, name, *, report=None):
+    if name not in SCHEMAS:
+        return None
+    file = schema_file(root, name)
     try:
-        if folder == local and not file.resolve().is_relative_to(root):
+        if file.parent == root / "openspec/schemas" / name and not file.resolve().is_relative_to(root):
             raise ValueError("схема за границей проекта")
         if report is not None:
             report["path"] = str(file.resolve())

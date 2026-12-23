@@ -7,7 +7,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from .compat import check_schema
+from . import compat
 
 
 class StateError(ValueError):
@@ -27,6 +27,26 @@ def identifier(value: str) -> str:
     return value
 
 
+def _settings(root):
+    folder = root / "openspec"
+    paths = [folder / name for name in ("config.yaml", "config.yml", "priorities.md", "changes")]
+    paths.extend(compat.schema_file(root, name) for name in compat.SCHEMAS)
+    return tuple((p, compat.stamp(p)) for p in paths)
+
+
+@dataclass(frozen=True)
+class _Catalog:
+    """One native project listing, shared only within the current queue request."""
+
+    project: "Project"
+    names: tuple[str, ...]
+    settings: tuple
+
+    def check_current(self):
+        if self.settings != _settings(self.project.planning):
+            raise StateError("Изменились настройки OpenSpec или состав пакетов. Повторите проверку.")
+
+
 @dataclass(frozen=True)
 class Snapshot:
     directory: Path
@@ -35,9 +55,13 @@ class Snapshot:
     apply: dict
     valid: bool
     files: dict | None = None
+    catalog: _Catalog | None = None
 
-    def check_current(self):
-        if self.files is not None and stamp(self.directory) != self.files:
+    def check_current(self, fallback=None):
+        if self.catalog is not None:
+            self.catalog.check_current()
+        files = self.files if self.files is not None else fallback
+        if files is not None and stamp(self.directory) != files:
             raise StateError("Пакет изменился во время проверки")
 
 
@@ -101,15 +125,39 @@ class Project:
             raise StateError("Хранилище не подтверждено")
         return context
 
-    def read(self, change: str) -> Snapshot:
+    def catalog(self):
+        settings = _settings(self.planning)
+        self.context()
+        listing = self._json("list").get("changes")
+        if not isinstance(listing, list) or not all(
+            isinstance(x, dict) and isinstance(x.get("name"), str) for x in listing
+        ):
+            raise StateError("Нет списка пакетов OpenSpec")
+        # Only the queue uses every name as a path. A single-package read
+        # must remain possible when another directory has a nonstandard name.
+        names = tuple(x["name"] for x in listing)
+        catalog = _Catalog(self, names, settings)
+        catalog.check_current()
+        return catalog
+
+    def read(self, change: str, *, catalog=None) -> Snapshot:
         try:
-            return self._snapshot(change)
+            identifier(change)
+            if catalog is None:
+                catalog = self.catalog()
+            elif catalog.project != self:
+                raise StateError("Список пакетов другого проекта")
+            else:
+                catalog.check_current()
+            if catalog.names.count(change) != 1:
+                raise StateError("Изменение не найдено однозначно")
+            return self._snapshot(change, catalog)
         except (KeyError, AttributeError, TypeError, IndexError) as exc:
             raise StateError("Неполный ответ OpenSpec") from exc
 
-    def _snapshot(self, change: str) -> Snapshot:
-        identifier(change)
-        self.context()
+    def _snapshot(self, change: str, catalog: _Catalog) -> Snapshot:
+        from concurrent.futures import ThreadPoolExecutor
+
         directory = self.planning / "openspec" / "changes" / change
         if not directory.is_dir() or directory.resolve() != directory:
             raise StateError(f"Не найден однозначный каталог изменения {change}")
@@ -120,17 +168,18 @@ class Project:
                     path.is_dir() or path.is_file() and path.stat().st_nlink == 1
                 ):
                     raise StateError(f"Непроверенный путь в пакете: {path}")
-        listing = self._json("list")
-        if sum(x.get("name") == change for x in listing.get("changes", [])) != 1:
-            raise StateError("Изменение не найдено однозначно")
         before = stamp(directory)
         status = self._json("status", "--change", change)
         schema = status.get("schemaName")
         try:
-            check_schema(self.planning, schema)
+            compat.check_schema(self.planning, schema)
         except ValueError as exc:
             raise StateError(str(exc)) from exc
-        apply = self._json("instructions", "apply", "--change", change)
+        # Independent native reads, bounded to two processes per snapshot.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            validation = pool.submit(self._json, "validate", change, "--type", "change", "--strict")
+            apply = self._json("instructions", "apply", "--change", change)
+            check = validation.result()
         for payload, key in [(status, "changeRoot"), (apply, "changeDir")]:
             if (
                 not schema
@@ -171,9 +220,6 @@ class Project:
                 done, description, _ = task_paragraph(contents[source], number)
                 if description != task["description"] or done != task["done"]:
                     raise StateError(f"Строка {source.name}:{number} изменилась")
-        check = self._json("validate", change, "--type", "change", "--strict")
-        if before != stamp(directory):
-            raise StateError("Пакет изменился во время проверки")
         items = check.get("items", [])
         valid = (
             len(items) == 1
@@ -181,7 +227,9 @@ class Project:
             and items[0].get("type") == "change"
             and items[0].get("valid") is True
         )
-        return Snapshot(directory, schema, status, apply, valid, before)
+        snapshot = Snapshot(directory, schema, status, apply, valid, before, catalog)
+        snapshot.check_current()
+        return snapshot
 
 
 def _fail(error):

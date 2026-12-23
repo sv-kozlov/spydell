@@ -2,6 +2,7 @@
 
 import re
 from collections import defaultdict
+from functools import cached_property
 from pathlib import Path
 from typing import NamedTuple
 
@@ -46,7 +47,7 @@ def _lines(path, *, preserve_indent=False):
             yield line, raw.rstrip() if preserve_indent else text
 
 
-def _scenarios(directory, issues):
+def _scenarios(directory, issues, *, headings):
     # Keep every position until a row resolves uniquely, including within a file.
     by_title = defaultdict(list)
     for spec in sorted((directory / "specs").rglob("*.md")):
@@ -54,7 +55,10 @@ def _scenarios(directory, issues):
         removed = False
         requirement = None
         empty = None
+        headings[path] = {}
         for line, text in _lines(spec):
+            if text.startswith(("## ", "### ", "#### ")):
+                headings[path][line] = text
             if text.startswith(("## ", "### Requirement:")):
                 if empty:
                     issues.append(empty)
@@ -146,23 +150,77 @@ def _resolve(row, by_title, location, issues, *, qa_targets=None):
     return None
 
 
-def inspect(directory: Path, *, collect=None) -> list[str]:
+class Trace:
+    """Request-local source facts. Never store a readiness or evidence verdict."""
+
+    def __init__(self, directory):
+        self.directory = directory
+        self.path = directory / "acceptance/spec-matrix.md"
+        self.headings = {}
+        self._checks = {}
+        self._reports = {}
+
+    @cached_property
+    def coverage(self):
+        links = {}
+        issues = inspect(self.directory, collect=links, index=self)
+        return links, issues
+
+    def report(self, name, issues):
+        if name not in self._reports:
+            errors = []
+            path = self.directory / name
+            try:
+                data = _structured(path) if name == RESULTS else _legacy(path, name, errors)
+            except (ValueError, RecursionError):
+                errors.append(f"{name} — неверный формат или повтор ключа")
+                data = None
+            self._reports[name] = data, errors
+        data, errors = self._reports[name]
+        issues.extend(errors)
+        return data
+
+    @cached_property
+    def _parsed(self):
+        issues, rows = [], []
+        if self.path.is_file():
+            for location, row in _rows(self.path, issues):
+                rows.append((location, row, len(issues)))
+        return rows, issues
+
+    def rows(self, issues):
+        # Replay malformed rows in source order among consumer-specific errors.
+        rows, errors = self._parsed
+        start = 0
+        for location, row, stop in rows:
+            issues.extend(errors[start:stop])
+            start = stop
+            yield location, row
+        issues.extend(errors[start:])
+
+    def checks(self, test):
+        if test not in self._checks:
+            self._checks[test] = check_ids(test)
+        return self._checks[test]
+
+
+def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
     """Check matrix rows in both directions and resolve QA references by case."""
     issues = []
-    by_title = _scenarios(directory, issues)
-    matrix = directory / "acceptance/spec-matrix.md"
+    index = index or Trace(directory)
+    by_title = _scenarios(directory, issues, headings=index.headings)
     if collect is not None:
         for group in by_title.values():
             for item in group:
                 collect[item] = []
-    if not matrix.is_file():
+    if not index.path.is_file():
         return [*issues, "Нет acceptance/spec-matrix.md"]
     if not by_title:
         issues.append("Нет сценариев в specs для сверки spec-matrix.md")
 
     covered = set()
     links = defaultdict(dict)
-    for location, row in _rows(matrix, issues):
+    for location, row in index.rows(issues):
         item = _resolve(row, by_title, location, issues)
         if item and collect is not None:
             collect[item].append((location, row))
@@ -170,7 +228,7 @@ def inspect(directory: Path, *, collect=None) -> list[str]:
         if test.strip(" ;—-").lower() in {"", "todo", "tbd", "?"}:
             issues.append(f"{location}: нет проверки для сценария")
         elif item:
-            _, mixed = check_ids(test)
+            _, mixed = index.checks(test)
             for label in mixed:
                 issues.append(
                     f"{location} — разделите техническую проверку и QA точкой с запятой «{label}»"
@@ -278,7 +336,7 @@ def _legacy(path, name, issues):
         return values[0] if len(values) == 1 else ""
 
     rows = []
-    for pos, row in _rows(path, issues, keys=("статус", "status")):
+    for pos, row in _rows(path, issues, keys=("статус", "status"), lines=lines):
         case = row.get("id", row.get("кейс", ""))
         if case:
             rows.append(
@@ -314,8 +372,9 @@ def check_status(value):
     return "missing" if label == "missing" else "unknown"
 
 
-def results(directory, version, required, build=None):
+def results(directory, version, required, build=None, *, index=None):
     """Match the entire matrix before selecting rows for display."""
+    index = index or Trace(directory)
     issues, sources, records = [], {}, {}
     if not required:
         issues.append("Нет проверок в матрице")
@@ -327,13 +386,10 @@ def results(directory, version, required, build=None):
         if not path.is_file():
             issues.append(f"Нет {name}. Подтверждение результатов отсутствует.")
             continue
-        try:
-            rev, actual, rows = (
-                _structured(path) if structured else _legacy(path, name, issues)
-            )
-        except (ValueError, RecursionError):
-            issues.append(f"{name} — неверный формат или повтор ключа")
+        data = index.report(name, issues)
+        if data is None:
             continue
+        rev, actual, rows = data
         sources[name] = {"revision": rev, "build": actual}
         if rev != version:
             issues.append(f"{name} — не подтверждена текущая редакция плана")
@@ -372,17 +428,17 @@ def results(directory, version, required, build=None):
     return sources, records, issues
 
 
-def evidence(directory: Path, version: str, build=None) -> list[str]:
+def evidence(directory: Path, version: str, build=None, *, index=None) -> list[str]:
     """Cross-check a reported run independently of the planning matrix."""
-    matrix = directory / "acceptance/spec-matrix.md"
-    if not matrix.is_file():
+    index = index or Trace(directory)
+    if not index.path.is_file():
         return ["Нет матрицы"]
     issues, required = [], {}
-    for source, row in _rows(matrix, issues):
-        ids, notes = check_ids(test_name(row))
+    for source, row in index.rows(issues):
+        ids, notes = index.checks(test_name(row))
         required.update(ids)
         issues.extend(
             f"acceptance/{source} — уточнить смешанную проверку {label}"
             for label in notes
         )
-    return issues + results(directory, version, required, build)[2]
+    return issues + results(directory, version, required, build, index=index)[2]

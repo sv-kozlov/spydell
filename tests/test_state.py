@@ -18,10 +18,10 @@ class StateTests(unittest.TestCase):
         self.task = self.path / "tasks.md"
         self.task.write_text("- [ ] 1.1 Test\n")
         root = {"root": {"path": str(self.plan), "store_id": "team"}}
-        self.answers = [
-            root,
-            dict(root, changes=[{"name": "item"}]),
-            dict(
+        self.answers = {
+            "context": root,
+            "list": dict(root, changes=[{"name": "item"}]),
+            "status": dict(
                 root,
                 changeName="item",
                 changeRoot=str(self.path),
@@ -29,7 +29,7 @@ class StateTests(unittest.TestCase):
                 artifactPaths={"tasks": {"existingOutputPaths": [str(self.task)]}},
                 artifacts=[{"id": "tasks", "status": "done"}],
             ),
-            dict(
+            "instructions": dict(
                 root,
                 changeName="item",
                 changeDir=str(self.path),
@@ -47,19 +47,20 @@ class StateTests(unittest.TestCase):
                 ],
                 progress={"total": 1, "complete": 0, "remaining": 1},
             ),
-            {"items": [{"id": "item", "type": "change", "valid": True}]},
-        ]
+            "validate": {"items": [{"id": "item", "type": "change", "valid": True}]},
+        }
 
     def run_read(self, project):
         def answer(args, **kw):
             return type(
                 "Response",
                 (),
-                {"stdout": json.dumps(self.answers.pop(0)), "returncode": 0},
+                {"stdout": json.dumps(self.answers.pop(args[1])), "returncode": 0},
             )
 
         with patch("spydell.state.subprocess.run", side_effect=answer) as run:
             state = project.read("item")
+            self.assertFalse(self.answers)
             for c in run.call_args_list:
                 self.assertEqual(c.args[0][-2:], ["--store", "team"])
             return state
@@ -74,7 +75,7 @@ class StateTests(unittest.TestCase):
             self.run_read(Project(self.root))
 
     def test_unrelated_task_file(self):
-        self.answers[3]["tasks"][0]["sourcePath"] = str(self.root / "tasks.md")
+        self.answers["instructions"]["tasks"][0]["sourcePath"] = str(self.root / "tasks.md")
         with self.assertRaises(StateError):
             self.run_read(Project(self.root, self.plan, "team"))
 
@@ -92,14 +93,14 @@ class StateTests(unittest.TestCase):
 
     def test_wrapped_task_and_changed_continuation(self):
         self.task.write_text("- [ ] 1.1 Test\\\n  second\n#2227\n  - note\n")
-        self.answers[3]["tasks"][0]["description"] = "1.1 Test second #2227"
+        self.answers["instructions"]["tasks"][0]["description"] = "1.1 Test second #2227"
         self.run_read(Project(self.root, self.plan, "team"))
 
     def test_wrapped_checkpoint(self):
         from spydell.execution import checkpoint
 
         self.task.write_text("- [ ] 1.1 Test\n  second\n")
-        self.answers[3]["tasks"][0]["description"] = "1.1 Test second"
+        self.answers["instructions"]["tasks"][0]["description"] = "1.1 Test second"
         state = self.run_read(Project(self.root, self.plan, "team"))
         self.assertEqual(checkpoint(state, "1.1")["description"], "1.1 Test second")
         self.task.write_text("- [ ] 1.1 Test\n  changed\n")
@@ -108,6 +109,6 @@ class StateTests(unittest.TestCase):
 
     def test_changed_continuation(self):
         self.task.write_text("- [ ] 1.1 Test\n  changed\n")
-        self.answers[3]["tasks"][0]["description"] = "1.1 Test second"
+        self.answers["instructions"]["tasks"][0]["description"] = "1.1 Test second"
         with self.assertRaisesRegex(StateError, "tasks.md:1"):
             self.run_read(Project(self.root, self.plan, "team"))

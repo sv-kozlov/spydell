@@ -3,17 +3,18 @@
 from . import trace
 
 
-def matrix(directory, task_ids):
+def matrix(directory, task_ids, *, index=None):
     """Retain unresolved scenarios as draft rows, never invent a test or a mapping."""
-    links = {}
-    issues = trace.inspect(directory, collect=links)
+    index = index or trace.Trace(directory)
+    links, structural = index.coverage
+    issues = list(structural)
     rows = []
     for item in sorted(links, key=lambda x: (x.path, x.line)):
         for location, data in links[item] or [(None, {})]:
             if "profile" in data and "профиль" in data:
                 issues.append(f"{location} — оставьте один столбец профиля")
             test = trace.test_name(data)
-            checks, notes = trace.check_ids(test) if test else ({}, [])
+            checks, notes = index.checks(test) if test else ({}, [])
             raw = data.get("задачи", data.get("tasks", "")).strip()
             numbers = [n.strip() for n in raw.split(",")] if raw else []
             source = "acceptance/" + location if location else item.location
@@ -35,7 +36,7 @@ def matrix(directory, task_ids):
                     "tasks": numbers,
                     "test": test,
                     "checks": list(checks),
-                    "unresolved": notes,
+                    "unresolved": list(notes),
                     "implementation": data.get(
                         "где реализовано", data.get("implementation", "")
                     ),
@@ -44,14 +45,15 @@ def matrix(directory, task_ids):
     return rows, issues
 
 
-def report(directory, revision, rows, selected, build=None, case=None, section=None):
+def report(directory, revision, rows, selected, build=None, case=None, section=None, *, index=None):
     """Report only selected checks, while grading every required check."""
+    index = index or trace.Trace(directory)
     required = {}
     notes = []
     ambiguous = set()
     gaps = []
     for row in rows:
-        ids, extra = trace.check_ids(row["test"]) if row["test"] else ({}, [])
+        ids, extra = index.checks(row["test"]) if row["test"] else ({}, [])
         required.update(ids)
         if extra:
             gaps.append(
@@ -67,7 +69,7 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         notes.extend(
             f"{row['source']} — уточнить смешанную проверку {label}" for label in extra
         )
-    sources, records, issues = trace.results(directory, revision, required, build)
+    sources, records, issues = trace.results(directory, revision, required, build, index=index)
     issues.extend(notes)
     wanted = {k: required[k] for row in selected for k in row["checks"]}
     if case is not None:
@@ -209,20 +211,14 @@ def _body(lines, headings, offset):
     return "\n".join(lines[offset:end]).strip()
 
 
-def _details(directory, rows):
+def _details(index, rows):
     """Send each shared requirement and implementation reference once."""
     files, requirements, places = {}, {}, {}
     for row in rows:
         path = row["path"]
         if path not in files:
-            source = directory / path
-            headings = {
-                n: text
-                for n, text in trace._lines(source)
-                if text.startswith(("## ", "### ", "#### "))
-            }
-            files[path] = (source.read_text(encoding="utf-8").splitlines(), headings)
-        lines, headings = files[path]
+            files[path] = (index.directory / path).read_text(encoding="utf-8").splitlines()
+        lines, headings = files[path], index.headings[path]
         start = int(row["spec"].rsplit(":", 1)[1])
         heading = max(
             n
@@ -253,9 +249,9 @@ def _details(directory, rows):
 
 def _task_view(
     project,
-    state,
+    analysis,
+    gate,
     task,
-    graph,
     view,
     selected,
     build,
@@ -268,11 +264,10 @@ def _task_view(
     include_instructions,
 ):
     from .context import digest
-    from .readiness import assess
 
+    state = analysis.state
     directory = state.directory
     issues = view["issues"]
-    gate = assess(state, task=task, build=build, selection=selection)
     if selection:
         view["project"] = selection
     issues.extend(i for i in gate["issues"] if i not in issues)
@@ -290,9 +285,8 @@ def _task_view(
     scope = collect(project.planning, directory, task, tasks.get(task, {}).get("sourcePath"))
     issues.extend(scope.pop("issues"))
     view["scope_context"] = scope
-    from .project_guidance import collect as collect_guidance
-
-    guidance, guidance_issues = collect_guidance(state.apply, "apply")
+    hits, guidance_issues = analysis.guidance
+    guidance = [dict(hit) for hit in hits]
     issues.extend(guidance_issues)
     scoped = {item["text"]: index for index, item in enumerate(scope["items"]) if "text" in item}
     for item in guidance:
@@ -310,7 +304,7 @@ def _task_view(
 
     if "focus" in gate:
         view["focus"] = gate["focus"]
-    parents = graph["dependencies"].get(task, [])
+    parents = analysis.graph["dependencies"].get(task, [])
     view.update(
         task=summary(task) if task in tasks else None,
         dependencies=[summary(n) for n in parents if n in tasks],
@@ -392,7 +386,7 @@ def _task_view(
             item.pop("text", None)
             item["unchanged"] = True
     elif view["operation"] == "context" or "assignment" in view:
-        view["requirements"], view["places"] = _details(directory, selected)
+        view["requirements"], view["places"] = _details(analysis.index, selected)
         view["rows"] = selected
 
 
@@ -416,27 +410,29 @@ def derive(
     profiles=None,
     include_instructions=False,
     restore_context=False,
+    analysis=None,
+    gate=None,
 ):
-    from .graph import analyze
-    from .readiness import missing_deltas, revision
-    from .state import StateError, stamp
+    from .readiness import Analysis, assess
+    from .state import stamp
 
     directory = state.directory
-    before = stamp(directory)
-    graph = analyze(state.apply.get("tasks", []), directory=directory)
-    rows, issues = matrix(directory, graph["dependencies"])
+    before = stamp(directory) if state.files is None else None
+    analysis = analysis or Analysis(state)
+    graph = analysis.graph
+    rows, issues = matrix(directory, graph["dependencies"], index=analysis.index)
     issues.extend(graph["issues"])
     if not state.valid:
         issues.append("Не прошла строгая проверка OpenSpec")
     if state.apply.get("unavailableTrackingFiles"):
         issues.append("Неполный список задач")
-    issues.extend(f"Нет спецификации {f}" for f in missing_deltas(state))
+    issues.extend(f"Нет спецификации {f}" for f in analysis.missing)
     selected = rows if task is None else [r for r in rows if task in r["tasks"]]
     if task and task not in graph["dependencies"]:
         issues.append(f"Неизвестная задача {task}")
     elif task and not selected:
         issues.append(f"Нет связи с задачей {task} в acceptance/spec-matrix.md")
-    version = revision(directory)
+    version = analysis.version
     view = {
         "operation": operation,
         "change": directory.name,
@@ -449,7 +445,7 @@ def derive(
     if operation == "matrix":
         view["rows"] = selected
     else:
-        proof = report(directory, version, rows, selected, build, case, section)
+        proof = report(directory, version, rows, selected, build, case, section, index=analysis.index)
         if operation == "report":
             view.update(proof)
             if not proof["results"]:
@@ -479,11 +475,13 @@ def derive(
                     k: {"status": v["status"], "source": v["source"]}
                     for k, v in proof["results"].items()
                 }
+            if gate is None:
+                gate = assess(state, task=task, build=build, selection=selection, analysis=analysis)
             _task_view(
                 project,
-                state,
+                analysis,
+                gate,
                 task,
-                graph,
                 view,
                 selected,
                 build,
@@ -500,6 +498,5 @@ def derive(
         if issues:
             view["evidence_complete"] = False
     view["complete"] = not issues
-    if stamp(directory) != before:
-        raise StateError("Пакет изменился при подготовке представления")
+    state.check_current(before)
     return view

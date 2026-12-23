@@ -184,6 +184,58 @@ class NativeTests(unittest.TestCase):
         self.assertTrue(any('lifecycle' in item for item in invalid['issues']))
         self.assertIn('СТОП', invalid['next'])
 
+    def test_single_read_ignores_unrelated_nonstandard_name(self):
+        shutil.copytree(self.path, self.path.with_name("new idea"))
+        self.assertTrue(self.reader.project.read("reader-demo").valid)
+        with self.assertRaisesRegex(StateError, "идентификатор"):
+            self.reader.call("execute", dict(operation="next"))
+
+    def test_catalog_cannot_cross_projects_or_survive_listing_change(self):
+        project = self.reader.project
+        catalog = project.catalog()
+        other = self.root.parent / "other"
+        other.mkdir()
+        with self.assertRaisesRegex(StateError, "другого проекта"):
+            Project(other).read("reader-demo", catalog=catalog)
+        self.path.with_name("new-package").mkdir()
+        with self.assertRaisesRegex(StateError, "состав пакетов"):
+            project.read("reader-demo", catalog=catalog)
+
+    def test_reject_schema_change_during_native_read(self):
+        original = Project._json
+        schema = self.root / "openspec/schemas/spydell/schema.yaml"
+
+        def change_tracking(project, *args):
+            result = original(project, *args)
+            if args[0] == "validate":
+                schema.write_text(schema.read_text().replace("tracks: tasks.md", "tracks: other.md"))
+            return result
+
+        with patch.object(Project, "_json", change_tracking):
+            with self.assertRaises(StateError):
+                self.reader.project.read("reader-demo")
+
+    def test_snapshot_expires_on_configuration_change(self):
+        state = self.reader.project.read("reader-demo")
+        (self.root / "openspec/config.yaml").write_text("schema: spydell\n")
+        with self.assertRaises(StateError):
+            state.check_current()
+
+    def test_dependencies_use_one_graph(self):
+        from spydell import graph
+
+        calls = []
+        original = graph.analyze
+
+        def count(*args, **kwargs):
+            calls.append(1)
+            return original(*args, **kwargs)
+
+        with patch("spydell.readiness.analyze", count), patch.object(graph, "analyze", count):
+            result = self.reader.call("execute", dict(operation="dependencies", change="reader-demo"))
+        self.assertIn("1.2", result["dependencies"])
+        self.assertEqual(len(calls), 1)
+
     def test_finish_refuses_changes_during_archive_guidance(self):
         original = Project._json
         for name in ('specs/billing/spec.md', 'acceptance.md', 'tasks.md'):

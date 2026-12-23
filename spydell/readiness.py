@@ -2,12 +2,12 @@
 
 import hashlib
 import re
+from functools import cached_property
 from pathlib import Path
 
-from . import constraints, links
+from . import constraints, links, trace
 from .graph import analyze
 from .state import Snapshot
-from .trace import inspect
 
 
 def revision(directory: Path) -> str:
@@ -223,6 +223,61 @@ def _single_spec_scope(directory, review):
     )
 
 
+class Analysis:
+    """Derived facts for one snapshot in one request. Decisions stay task-specific."""
+
+    def __init__(self, state):
+        self.state = state
+        self.index = trace.Trace(state.directory)
+
+    @cached_property
+    def version(self):
+        return revision(self.state.directory)
+
+    @cached_property
+    def missing(self):
+        return missing_deltas(self.state)
+
+    @cached_property
+    def headers(self):
+        return constraints.group_headers(self.state.directory, self.state.apply.get("tasks", []))
+
+    @cached_property
+    def graph(self):
+        return analyze(self.state.apply.get("tasks", []), directory=self.state.directory,
+                       headers=self.headers)
+
+    @cached_property
+    def review(self):
+        return read(self.state.directory / "acceptance/spec-review.md")
+
+    @cached_property
+    def qa(self):
+        return qa_issues(read(self.state.directory / "acceptance/qa-plan.md"))
+
+    @cached_property
+    def questions(self):
+        return tuple(open_questions(self.state.directory))
+
+    @property
+    def tracked_tasks(self):
+        cli = self.state.apply
+        if not cli["taskTrackingConfigured"] or cli.get("unavailableTrackingFiles"):
+            return []
+        return cli.get("tasks", [])
+
+    @cached_property
+    def requirements(self):
+        tasks = self.tracked_tasks
+        return constraints.requirements(self.state.directory, tasks, groups=self.headers if tasks else {})
+
+    @cached_property
+    def guidance(self):
+        from .project_guidance import collect
+
+        return collect(self.state.apply, "apply")
+
+
 def assess(
     state: Snapshot,
     *,
@@ -233,7 +288,9 @@ def assess(
     epic=None,
     selection=None,
     consider_trial=False,
+    analysis=None,
 ):
+    analysis = analysis or Analysis(state)
     cli = state.apply
     directory = state.directory
     issues = []
@@ -247,13 +304,11 @@ def assess(
         )
     if not state.valid:
         issues.append("Не прошла строгая проверка OpenSpec")
-    missing_specs = missing_deltas(state)
+    missing_specs = analysis.missing
     issues.extend(f"Нет спецификации {f}" for f in missing_specs)
-    tasks = cli.get("tasks", []) if tracking and not missing else []
-    graph = (
-        analyze(tasks, proposed, directory=directory)
-        if tasks
-        else {
+    tasks = analysis.tracked_tasks
+    if not tasks:
+        graph = {
             "mode": "unknown" if tracking else "not_applicable",
             "ready": [],
             "blocked": {},
@@ -261,14 +316,16 @@ def assess(
             "done": [],
             "issues": [],
         }
-    )
+    elif proposed:
+        # A proposed mark has independent validation and must not change the live graph.
+        graph = analyze(tasks, proposed, directory=directory, headers=analysis.headers)
+    else:
+        graph = analysis.graph
     if not tasks and (tracking or proposed or task):
         issues.append("Нет проверяемого списка задач")
     issues.extend(graph["issues"])
-    if graph["issues"]:
-        graph["ready"] = []
-    version = revision(directory)
-    review = read(directory / "acceptance/spec-review.md")
+    version = analysis.version
+    review = analysis.review
     from .focus import branch, hierarchy
 
     tree = None
@@ -277,18 +334,18 @@ def assess(
         try:
             if selection:
                 epic = selection["owners"].get(task, selection["primary"])
-            tree = hierarchy(directory, tasks, graph, version, build, epic)
+            tree = hierarchy(directory, tasks, graph, version, build, epic, index=analysis.index)
         except ValueError as error:
             invalid_tree = True
             issues.append(str(error))
     review_issue = None
     if state.schema == "spydell":
-        issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
+        issues.extend(analysis.qa)
         if not any(
             x["id"] == "specs" and x["status"] == "skipped"
             for x in state.status["artifacts"]
         ):
-            issues.extend(inspect(directory))
+            issues.extend(analysis.index.coverage[1])
         review_issue = _review_issue(directory, review, version)
         if review_issue:
             issues.append(review_issue)
@@ -302,7 +359,7 @@ def assess(
     hold = constraints.hold(directory) or (selection or {}).get("hold")
     if hold:
         issues.insert(0, hold)
-    links, conditions = constraints.requirements(directory, tasks)
+    links, conditions = analysis.requirements
     for num, values in conditions.items():
         blockers[num] = ["Требуется подтверждение " + value for value in values]
     archives = [] if include_tree else constraints.archives(directory)
@@ -316,7 +373,7 @@ def assess(
             elif num in selection["waiting"]:
                 blockers.setdefault(num, []).append(selection["waiting"][num])
     general_question = False
-    for num, question in open_questions(directory):
+    for num, question in analysis.questions:
         if num in locations:
             blockers.setdefault(num, []).append(question)
         else:
@@ -388,6 +445,13 @@ def assess(
                 )
         candidates = [n for n in allowed if n in ready and n not in blockers]
         focus["deferred"] = [n for n in ready if n not in candidates]
+    if include_tree and graph["mode"] not in ("unknown", "not_applicable"):
+        focus["dependencies"] = {
+            k: v for k, v in graph["dependencies"].items() if not task or k == task
+        }
+        focus["graph_issues"] = graph["issues"]
+        if graph["mode"] == "legacy":
+            focus["unconfirmed"] = [n for n in graph["unconfirmed"] if not task or n == task]
     relevant = {task} if task else set(locations)
     if task:
         relevant.update(graph["dependencies"].get(task, []))

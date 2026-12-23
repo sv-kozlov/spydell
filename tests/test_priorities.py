@@ -225,11 +225,105 @@ class ProjectQueue(Sandbox):
             self.query()
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_assignment_shares_one_analysis_per_package(self):
+        from collections import Counter
+        from spydell import constraints, graph, project_guidance, readiness, trace
+
+        reader = Reader(self.project)
+        opts = dict(change="base", task="1.1", action="implement", profiles=["system"],
+                    goal="Записать", build="B1")
+        for operation in ("context", "handoff", "write"):
+            with (
+                self.subTest(operation=operation),
+                patch.object(readiness, "analyze", wraps=graph.analyze) as analyze,
+                patch.object(graph, "analyze", analyze),
+                patch.object(readiness, "revision", wraps=readiness.revision) as revision_call,
+                patch.object(trace, "_rows", wraps=trace._rows) as rows,
+                patch.object(constraints, "group_headers", wraps=constraints.group_headers) as headers,
+                patch.object(project_guidance, "collect", wraps=project_guidance.collect) as guidance,
+            ):
+                if operation == "write":
+                    view, guard = reader.prepare_write(dict(opts, operation="handoff"))
+                    self.assertEqual(view, handoff)
+                    guard()
+                else:
+                    view = reader.call("execute", dict(opts, operation=operation))
+                    if operation == "handoff":
+                        handoff = view
+                self.assertIn("1.1", view["candidates"])
+                self.assertEqual(view["focus"]["epic"], "save")
+                self.assertFalse(view["authorized"])
+                self.assertEqual(guidance.call_count, 1)
+                expected = Counter([self.change, self.base])
+                self.assertEqual(Counter(c.kwargs["directory"] for c in analyze.call_args_list), expected)
+                self.assertEqual(Counter(c.args[0] for c in headers.call_args_list), expected)
+                self.assertEqual(Counter(c.args[0] for c in revision_call.call_args_list), expected)
+                self.assertEqual(Counter(c.args[0].parents[1] for c in rows.call_args_list
+                                         if c.args[0].name == "spec-matrix.md"), expected)
+
+        write(self.change / "tasks.md", RECORDS + "\n")
+        with self.assertRaises(StateError):
+            guard()
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_reuse_report_rows_but_recheck_build_and_full_evidence(self):
+        from spydell import trace
+
+        self.complete(self.base, "1.1", "2.1")
+        reader = Reader(self.project)
+        opts = dict(operation="context", change="base", task="1.1", build="B1")
+        with patch.object(trace, "_structured", wraps=trace._structured) as parse:
+            current = reader.call("execute", opts)
+            self.assertTrue(current["current"])
+            self.assertEqual(current["observations"]["retry"]["status"], "passed")
+            self.assertEqual(parse.call_count, 1)
+            other = reader.call("execute", dict(opts, build="B2"))
+            self.assertFalse(other["current"])
+            self.assertNotIn("observations", other)
+            self.assertEqual(parse.call_count, 2)
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_assignment_keeps_checks_outside_selected_task(self):
+        reader = Reader(self.project)
+        opts = dict(operation="handoff", change="base", task="1.1", action="implement",
+                    profiles=["system"], goal="Записать", build="B1", session="s", recipient="r")
+        before = reader.call("execute", opts)
+        self.assertIn("1.1", before["candidates"])
+        matrix = self.base / "acceptance/spec-matrix.md"
+        write(matrix, matrix.read_text() + "| Missing | Another | other | 1.2 |\n")
+        after = reader.call("execute", dict(opts, previous=before["version"]))
+        self.assertFalse(after["complete"])
+        self.assertFalse(after["candidates"])
+        self.assertEqual(after["mode"], "full")
+        self.assertNotEqual(before["version"], after["version"])
+        with self.assertRaisesRegex(ValueError, "Нет допуска"):
+            reader.prepare_write(opts)
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_shared_catalog_expires_after_one_request(self):
+        from collections import Counter
+
+        calls = Counter()
+        original = Project._json
+
+        def count(project, *args):
+            calls[args[0]] += 1
+            return original(project, *args)
+
+        reader = Reader(self.project)
+        with patch.object(Project, "_json", count):
+            for _ in range(2):
+                calls.clear()
+                result = reader.call("execute", {"operation": "next", "build": "B1"})
+                self.assertEqual(result["step"], "implement")
+                self.assertEqual(calls, dict(context=1, list=1, status=2, instructions=2, validate=2))
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_changes_during_read(self):
         read = self.project.read
 
-        def drift(name):
-            state = read(name)
+        def drift(name, **options):
+            state = read(name, **options)
             if name == "records":
                 write(self.base / "tasks.md", BASE + "\n")
             return state

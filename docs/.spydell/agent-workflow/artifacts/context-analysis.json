@@ -1,0 +1,500 @@
+{
+  "before": "0.8.0.dev21+fb13fafc4ca53192ca23d2ebd422830bbfd42625bffacf1155c3d1f3c9367bac",
+  "after": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+  "platform": "macOS",
+  "python": "3.12.13",
+  "openspec": "2.4.1",
+  "tests": 655,
+  "matched": 19,
+  "method": "Reader.call or prepare_write and guard. Replay native CLI JSON for identical roots. SHA256 of encoded responses including version. Ten timed iterations per case and variant in groups of five, before-after-after-before. No model calls.",
+  "cases": {
+    "A1.context.full": {
+      "sha256": "cf850761f36cbe93e45fd28125c8affd69a08f9b6dcd9d877045ffcf9ccf8dcf",
+      "bytes": 15266,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1,
+        "ms": [
+          90.269,
+          91.499,
+          85.98,
+          90.167,
+          90.204,
+          86.534,
+          95.202,
+          92.104,
+          93.529,
+          96.08
+        ],
+        "median_ms": 90.884
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1,
+        "ms": [
+          65.482,
+          65.742,
+          65.72,
+          62.454,
+          66.592,
+          64.831,
+          68.135,
+          67.033,
+          68.395,
+          67.568
+        ],
+        "median_ms": 66.167
+      },
+      "change_percent": -27.2
+    },
+    "A1.context.repeat": {
+      "sha256": "64166e334f5a01b2306774f672cf5c3f6b1dd19fc2a75c6a57b64ee16490ca13",
+      "bytes": 4545,
+      "mode": "unchanged",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1
+      }
+    },
+    "A1.context.restore": {
+      "sha256": "cf850761f36cbe93e45fd28125c8affd69a08f9b6dcd9d877045ffcf9ccf8dcf",
+      "bytes": 15266,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1
+      }
+    },
+    "A1.handoff.full": {
+      "sha256": "cd2939e699cb67dff0a6f6c382148c85bf21441b0ed3be8db31fb352f523476d",
+      "bytes": 15266,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1
+      }
+    },
+    "A1.handoff.repeat": {
+      "sha256": "1eefb17279c05dad10631a652cf46c485933f7f8428c801648c624bad1140240",
+      "bytes": 4545,
+      "mode": "unchanged",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1,
+        "ms": [
+          90.286,
+          78.668,
+          80.28,
+          85.056,
+          85.304,
+          93.223,
+          92.928,
+          87.838,
+          90.571,
+          91.122
+        ],
+        "median_ms": 89.062
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1,
+        "ms": [
+          66.597,
+          64.956,
+          66.403,
+          66.61,
+          65.728,
+          65.857,
+          66.655,
+          66.968,
+          64.847,
+          65.324
+        ],
+        "median_ms": 66.13
+      },
+      "change_percent": -25.7
+    },
+    "A1.handoff.restore": {
+      "sha256": "cd2939e699cb67dff0a6f6c382148c85bf21441b0ed3be8db31fb352f523476d",
+      "bytes": 15266,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 1280,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 1,
+        "checks": 216,
+        "guidance": 1
+      }
+    },
+    "queue.context.full": {
+      "sha256": "53e01de4c4e85cd0021d53079edec6c1db525585758fb5e163a5e8486ae02a6a",
+      "bytes": 6640,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.context.repeat": {
+      "sha256": "336ff9484d7b9f6c825e99276bb8d600f6c12b689b2aa3d2283a8543ef84c235",
+      "bytes": 4538,
+      "mode": "unchanged",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.context.restore": {
+      "sha256": "53e01de4c4e85cd0021d53079edec6c1db525585758fb5e163a5e8486ae02a6a",
+      "bytes": 6640,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.handoff.full": {
+      "sha256": "7e000588037100023eb37783911e8637dd54314b8a5a1351905275f80a4bf7f0",
+      "bytes": 6640,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.handoff.repeat": {
+      "sha256": "b0cbc7f5c6b9d942849c09851006f84b2ee5005c595df1a29d5020b4c4202613",
+      "bytes": 4538,
+      "mode": "unchanged",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.handoff.restore": {
+      "sha256": "7e000588037100023eb37783911e8637dd54314b8a5a1351905275f80a4bf7f0",
+      "bytes": 6640,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 6,
+        "revisions": 6,
+        "matrices": 11,
+        "checks": 13,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1
+      }
+    },
+    "queue.write": {
+      "sha256": "7e000588037100023eb37783911e8637dd54314b8a5a1351905275f80a4bf7f0",
+      "bytes": 6640,
+      "mode": "full",
+      "issues": 0,
+      "before": {
+        "graphs": 7,
+        "revisions": 7,
+        "matrices": 13,
+        "checks": 15,
+        "guidance": 2,
+        "ms": [
+          200.465,
+          202.82,
+          192.697,
+          202.612,
+          203.222,
+          198.376,
+          199.206,
+          253.901,
+          208.197,
+          198.74
+        ],
+        "median_ms": 201.538
+      },
+      "after": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 2,
+        "checks": 2,
+        "guidance": 1,
+        "ms": [
+          111.293,
+          106.829,
+          108.566,
+          111.456,
+          110.598,
+          117.188,
+          112.12,
+          110.156,
+          111.863,
+          107.272
+        ],
+        "median_ms": 110.946
+      },
+      "change_percent": -45.0
+    },
+    "cardio.context.full": {
+      "sha256": "70567a964d0a1c07405d8142dffaa46bf02b6a110c67e87f6baf94b43f80fc27",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1,
+        "ms": [
+          58.917,
+          62.546,
+          61.957,
+          63.573,
+          63.48,
+          68.865,
+          64.524,
+          62.883,
+          64.919,
+          61.447
+        ],
+        "median_ms": 63.181
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1,
+        "ms": [
+          47.79,
+          50.871,
+          50.803,
+          50.4,
+          49.213,
+          50.279,
+          49.412,
+          50.188,
+          50.532,
+          49.986
+        ],
+        "median_ms": 50.234
+      },
+      "change_percent": -20.5
+    },
+    "cardio.context.repeat": {
+      "sha256": "70567a964d0a1c07405d8142dffaa46bf02b6a110c67e87f6baf94b43f80fc27",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      }
+    },
+    "cardio.context.restore": {
+      "sha256": "70567a964d0a1c07405d8142dffaa46bf02b6a110c67e87f6baf94b43f80fc27",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      }
+    },
+    "cardio.handoff.full": {
+      "sha256": "ef0f16f6fc633fe3b79505039d9be9e2bed646d79e0787a53339c00ca0fadcf1",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      }
+    },
+    "cardio.handoff.repeat": {
+      "sha256": "ef0f16f6fc633fe3b79505039d9be9e2bed646d79e0787a53339c00ca0fadcf1",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      }
+    },
+    "cardio.handoff.restore": {
+      "sha256": "ef0f16f6fc633fe3b79505039d9be9e2bed646d79e0787a53339c00ca0fadcf1",
+      "bytes": 11767,
+      "mode": "full",
+      "issues": 17,
+      "before": {
+        "graphs": 2,
+        "revisions": 2,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      },
+      "after": {
+        "graphs": 1,
+        "revisions": 1,
+        "matrices": 0,
+        "checks": 0,
+        "guidance": 1
+      }
+    }
+  }
+}

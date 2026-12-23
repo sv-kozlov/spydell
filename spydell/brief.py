@@ -430,7 +430,8 @@ def _split_review(directory, target, path):
     return None
 
 
-def summarize(project, queue, goal, build, sources, *, criterion=None, constraints=None):
+def summarize(catalog, queue, goal, build, sources, *, criterion=None, constraints=None):
+    project = catalog.project
     if "draft" not in queue:
         raise ValueError("Очередь уже задана. Используйте check next без --brief")
     draft = queue["draft"]
@@ -504,7 +505,7 @@ def summarize(project, queue, goal, build, sources, *, criterion=None, constrain
                     "при отдельных и при общих ресурсах."
                 ),
             }
-        state = project.read(name)
+        state = project.read(name, catalog=catalog)
         review = assess(state, build=build)
         checks = review["issues"]
         brief["checks"] = checks[:5]
@@ -552,6 +553,10 @@ def summarize(project, queue, goal, build, sources, *, criterion=None, constrain
         )
     else:
         result["next"] += " Совпадений нет. Сверь исходную цель с результатами."
+    if matches:
+        state.check_current()
+    else:
+        catalog.check_current()
     if brief.get("split_review"):
         result["next"] += " Покажи split_review отдельно от действующего плана."
     return result

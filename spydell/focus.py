@@ -12,7 +12,7 @@ HEADER = re.compile(r"(#{2,4}) (Инициатива|Эпик|Задача) ([\w
 AREAS = re.compile(r"Области:\s*\[([^\]]+)\]")
 
 
-def hierarchy(directory, tasks, graph, version, build, epic=None):
+def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None):
     """Keep legacy plans unchanged. Malformed declarations never select a branch."""
     sources = sorted({Path(t['sourcePath']) for t in tasks})
     if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec':
@@ -118,7 +118,8 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
     # to another epic. Its priority follows the outcome that it unlocks.
     phase = "mvp"
     roots = [target]
-    checks, proof_issues = task_checks(directory, target)
+    index = index or trace.Trace(directory)
+    checks, proof_issues = task_checks(directory, target, index=index)
     acceptance = [n for n in nodes[main]["acceptance"] if n not in graph["done"]]
     if not checks or proof_issues:
         raise ValueError(
@@ -129,7 +130,7 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
         if not build:
             proof_issues.append("Укажите сборку MVP через --build")
         else:
-            proof_issues.extend(trace.results(directory, version, checks, build)[2])
+            proof_issues.extend(trace.results(directory, version, checks, build, index=index)[2])
         if not proof_issues:
             phase = "acceptance" if acceptance else "extensions"
             roots = acceptance or [
@@ -158,17 +159,16 @@ def hierarchy(directory, tasks, graph, version, build, epic=None):
     }
 
 
-def task_checks(directory, number):
+def task_checks(directory, number, *, index=None):
     proof_issues = []
-    matrix = directory / "acceptance/spec-matrix.md"
+    index = index or trace.Trace(directory)
     checks = {}
-    if matrix.is_file():
-        for _, row in trace._rows(matrix, proof_issues):
-            ids = row.get("задачи", row.get("tasks", "")).split(",")
-            if number in [n.strip() for n in ids]:
-                keys, mixed = trace.check_ids(trace.test_name(row))
-                checks.update(keys)
-                proof_issues.extend(mixed)
+    for _, row in index.rows(proof_issues):
+        ids = row.get("задачи", row.get("tasks", "")).split(",")
+        if number in [n.strip() for n in ids]:
+            keys, mixed = index.checks(trace.test_name(row))
+            checks.update(keys)
+            proof_issues.extend(mixed)
     return checks, proof_issues
 
 

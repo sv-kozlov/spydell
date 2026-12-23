@@ -9,9 +9,9 @@ from .compat import runtime_issue, skill_issue
 from .context import Answers, compare, digest
 from .contracts import Contracts
 from .index import Index
-from .readiness import assess, missing_deltas, revision
+from .readiness import Analysis, assess
 from .state import Project
-from .trace import evidence, inspect
+from .trace import evidence
 
 
 class Reader:
@@ -61,8 +61,8 @@ class Reader:
                 return compare_identities(args["left"], args["right"])
             return self.execute(**args)
 
-    def _action(self, state, change, action, task, proposed, build, selection, options):
-        result = check(state, action, task, proposed, build, selection)
+    def _action(self, state, change, action, task, proposed, build, selection, options, *, analysis):
+        result = check(state, action, task, proposed, build, selection, analysis=analysis)
         if action in ("implement", "verify", "finish"):
             from .project_guidance import collect
 
@@ -70,7 +70,7 @@ class Reader:
             payload = self.project._json("instructions", "archive", "--change", change) if source == "archive" else state.apply
             if source == "archive" and payload.get("changeName") != change:
                 raise ValueError("OpenSpec вернул инструкции архивирования другого пакета")
-            hits, issues = collect(payload, source)
+            hits, issues = collect(payload, source) if source == "archive" else analysis.guidance
             if source == "archive" and payload.get("lifecycleError"):
                 result["lifecycle_error"] = payload["lifecycleError"]
                 issues.append("OpenSpec: некорректная конфигурация lifecycle для архивирования")
@@ -118,23 +118,26 @@ class Reader:
                 raise ValueError(issue)
             priorities = self.project.planning / "openspec/priorities.md"
             original = priorities.read_bytes() if configured(self.project) else None
-            selection, states = self._selection(change, build)
-            if change not in states:
-                states[change] = self.project.read(change)
-            state = states[change]
+            selection, analyses = self._selection(change, build)
+            if change not in analyses:
+                analyses[change] = Analysis(self.project.read(change))
+            analysis = analyses[change]
+            state = analysis.state
+
+            snapshots = tuple(item.state for item in analyses.values())
 
             def guard():
-                for snapshot in states.values():
+                for snapshot in snapshots:
                     snapshot.check_current()
                 current = priorities.read_bytes() if configured(self.project) else None
                 if current != original:
                     raise ValueError("Приоритеты изменились во время проверки")
 
-            gate = self._action(state, change, "implement", task, None, build, selection, {})
+            gate = self._action(state, change, "implement", task, None, build, selection, {}, analysis=analysis)
             if not gate.get("strict_valid") or task not in gate.get("candidates", []):
                 raise ValueError("Нет допуска к реализации задачи")
             args = {k: v for k, v in options.items() if k != "change"}
-            view = derive(self.project, state, selection=selection, **args)
+            view = derive(self.project, state, selection=selection, analysis=analysis, gate=gate, **args)
             guard()
             return view, guard
 
@@ -143,8 +146,8 @@ class Reader:
 
         if not configured(self.project):
             return None, {}
-        queue, states = schedule(self.project, build)
-        return for_change(queue, change), states
+        queue, analyses = schedule(self.project.catalog(), build)
+        return for_change(queue, change), analyses
 
     def execute(
         self,
@@ -176,7 +179,7 @@ class Reader:
 
             return incoming(self.project, change, paths)
         selection = None
-        states = {}
+        analyses = {}
         if operation in (
             "next",
             "context",
@@ -188,25 +191,27 @@ class Reader:
                 from .priorities import schedule
 
                 sources = {} if "brief" in options else None
-                queue, states = schedule(self.project, build, sources=sources)
+                catalog = self.project.catalog()
+                queue, _ = schedule(catalog, build, sources=sources)
                 if "brief" in options:
                     from .brief import summarize
 
                     return summarize(
-                        self.project, queue, options["brief"], build, sources,
+                        catalog, queue, options["brief"], build, sources,
                         criterion=options.get("criterion"),
                         constraints=options.get("constraints"),
                     )
                 return queue
-            selection, states = self._selection(change, build)
-        state = states.get(change) or self.project.read(change)
+            selection, analyses = self._selection(change, build)
+        analysis = analyses.get(change) or Analysis(self.project.read(change))
+        state = analysis.state
         if operation == "next":
             from .discovery import project_goal
 
             declared = project_goal(self.project.planning, change)
             if declared["status"] == "conflict":
                 raise ValueError(f"Расходятся цели проекта: {declared['candidates']}")
-            result = next_step(state, build, selection)
+            result = next_step(state, build, selection, analysis=analysis)
             if not selection and "focus" not in result:
                 result["project_goal"] = declared
             if selection and result["step"] == "blocked":
@@ -226,17 +231,20 @@ class Reader:
                 task=task,
                 build=build,
                 selection=selection,
+                analysis=analysis,
+                gate=None,
                 **options,
             )
         if operation == "action":
-            return self._action(state, change, action, task, proposed, build, selection, options)
+            return self._action(state, change, action, task, proposed, build, selection, options, analysis=analysis)
         if operation == "coverage":
             from .trace import EVIDENCE_SCOPE
 
-            version = revision(state.directory)
-            issues = inspect(state.directory)
-            issues.extend(f"Нет спецификации {f}" for f in missing_deltas(state))
-            proof = evidence(state.directory, version, build)
+            version = analysis.version
+            issues = list(analysis.index.coverage[1])
+            issues.extend(f"Нет спецификации {f}" for f in analysis.missing)
+            proof = evidence(state.directory, version, build, index=analysis.index)
+            state.check_current()
             structure = state.valid and not issues
             return {
                 "change": change,
@@ -254,26 +262,11 @@ class Reader:
             task=task or proposed,
             proposed=proposed,
             include_tree=operation == "dependencies",
+            analysis=analysis,
             build=build,
             selection=selection,
         )
-        if operation == "dependencies":
-            from .graph import analyze
-
-            if result["mode"] not in ("unknown", "not_applicable"):
-                graph = analyze(
-                    state.apply["tasks"], proposed, directory=state.directory
-                )
-                result["dependencies"] = {
-                    k: v
-                    for k, v in graph["dependencies"].items()
-                    if not task or k == task
-                }
-                result["graph_issues"] = graph["issues"]
-                if graph["mode"] == "legacy":
-                    result["unconfirmed"] = [
-                        n for n in graph["unconfirmed"] if not task or n == task
-                    ]
+        state.check_current()
         return result
 
     def ask(

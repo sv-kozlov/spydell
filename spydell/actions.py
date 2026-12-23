@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from .graph import analyze
-from .readiness import assess, missing_deltas, qa_issues, read, revision
+from .readiness import Analysis, assess, missing_deltas, qa_issues, read, revision
 from .trace import EVIDENCE_SCOPE, evidence
 
 GUIDES = {
@@ -121,12 +121,14 @@ def planning(state, action):
     return result
 
 
-def check(state, action, task=None, proposed=None, build=None, selection=None):
+def check(state, action, task=None, proposed=None, build=None, selection=None, *, analysis=None):
     if action in ("explore", "spec", "update", "tasks"):
         result = planning(state, action)
     else:
+        analysis = analysis or Analysis(state)
         result = assess(
             state,
+            analysis=analysis,
             task=task or proposed,
             proposed=proposed,
             build=build,
@@ -145,7 +147,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None):
                 result.pop("trial", None)
         if action in ("verify", "finish"):
             proof = (
-                evidence(state.directory, result["revision"], build)
+                evidence(state.directory, result["revision"], build, index=analysis.index)
                 if state.schema == "spydell"
                 else []
             )
@@ -261,14 +263,14 @@ def pending_artifacts(state):
     ]
 
 
-def next_step(state, build=None, selection=None):
+def next_step(state, build=None, selection=None, *, analysis=None):
     """Select one next step from this snapshot. Only the lead changes progress."""
     from .compat import skill_issue
     from .execution import checkpoint
     from .focus import batch
     from .state import StateError, stamp
 
-    before = stamp(state.directory)
+    before = stamp(state.directory) if state.files is None else None
     cli = state.apply
     pending = pending_artifacts(state)
     step, task, artifact = "blocked", None, None
@@ -298,7 +300,7 @@ def next_step(state, build=None, selection=None):
     else:
         done = cli["state"] == "all_done"
         result = check(
-            state, "verify" if done else "implement", build=build, selection=selection
+            state, "verify" if done else "implement", build=build, selection=selection, analysis=analysis
         )
         if result["issues"]:
             if result.get("review_issue") and result["issues"] == [
@@ -359,8 +361,7 @@ def next_step(state, build=None, selection=None):
         for field in ("checkpoint", "batch", "checkpoints", "waiting"):
             result.pop(field, None)
         result["candidates"] = []
-    if stamp(state.directory) != before:
-        raise StateError("Пакет изменился при выборе следующего шага")
+    state.check_current(before)
     result.pop("action", None)
     result.pop("review_issue", None)
     return dict(

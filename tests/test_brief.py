@@ -40,6 +40,15 @@ class Brief(Sandbox):
         )
 
     @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_matched_task_reuses_verified_project_list(self):
+        from spydell.state import Project
+
+        with patch.object(Project, "catalog", wraps=self.project.catalog) as catalog:
+            result = self.query()
+        self.assertIn("2.3", result["brief"]["match"])
+        catalog.assert_called_once_with()
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
     def test_brief_preserves_intent_even_without_match(self):
         write(self.root / "docs/product-map.md", "Project goal: Ticket delivery.\n")
         brief = self.query("Unrelated objective")["brief"]
