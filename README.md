@@ -61,7 +61,7 @@ Spydell — набор навыков для ИИ-агента (Claude Code ил
 в файле `.spydell/design-index.md`. [Размещение и формат индекса](skills/spydell-ui-design/references/design-index.md).
 Для ревью макета или сверки реализации с дизайном используйте `spydell-ui-review`.
 Ревью учитывает согласованную точность сравнения. Находки указывают место расхождения и условие повторной проверки.
-Подготовку и ревью компонентных токенов описывает [общий справочник](skills/spydell-ui-design/references/component-tokens.md).
+Работу с экспортом макета, подготовку и ревью компонентных токенов описывает [общий справочник](skills/spydell-ui-design/references/component-tokens.md).
 Пробная массовая правка и проверка макетов на контенте описаны в [методах дизайна и ревью](skills/spydell/references/ux-methods.md#дизайн-и-ревью).
 Для работы с документами Pencil, показа состояний и переноса дизайн-системы в обе стороны используйте
 [spydell-pencil](skills/spydell-pencil/SKILL.md).
@@ -360,7 +360,7 @@ codex plugin add spydell@spydell
 | Путь | Содержание |
 | --- | --- |
 | `skills/` | spydell, grilling, roadmap, spec-review, ui-design, ui-review, pencil, qa, unslop, retro, critic, evaluator, systems, ai-agents, triz — с references и metadata; `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
-| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
+| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером JSON для кнопки |
 | `skills/spydell-pencil/` | Работа с макетами и библиотеками Pencil, перенос `DESIGN.md` и примеры по запросу |
 | `skills/spydell/references/ux-methods.md` | Методы исследования, дизайна и ревью интерфейсов |
 | `openspec/` | Схемы `spydell` и `spydell-design` и образец проектной конфигурации |
@@ -399,6 +399,7 @@ Default существующего проекта сохраняется. Зав
 - Отдельный `spydell-pencil` описывает показ состояний экранов и компонентов, размещение фреймов и перенос между Pencil и `DESIGN.md`. Примеры открываются по ссылке из навыка.
 - В методах UI есть пробная массовая правка на копии и проверка макетов на обычном и пограничном контенте.
 - У `spydell-ui-design` и `spydell-ui-review` есть общий справочник подготовки и проверки компонентных токенов с отдельным примером.
+- Справочник описывает данные экспорта, независимые оси и адаптивные размеры. Пример кнопки можно разобрать как самостоятельный JSON.
 - Карта пути связывает изменения с наблюдаемыми затруднениями. Для экспертного ревью интерфейса
   и проверки удобства на людях доступны [исходные методы и сценарии их применения](skills/spydell/references/ux-methods.md).
 

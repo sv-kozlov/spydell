@@ -6,16 +6,38 @@
 | --- | --- | --- |
 | `size` | `s`, `m` | Высота кнопки |
 | `variant` | `primary`, `secondary` | Оформление основного и второстепенного действия |
-| `state` | `default`, `disabled` | Фон кнопки для выбранного варианта |
+| `state` | `default`, `disabled` | Переопределение фона для недоступной кнопки |
 
-| Путь компонентного токена | Ссылка на алиас |
-| --- | --- |
-| `button.size.s.height` | `{control.height.compact}` |
-| `button.size.m.height` | `{control.height.regular}` |
-| `button.variant.primary.state.default.background` | `{action.primary.background}` |
-| `button.variant.secondary.state.default.background` | `{action.secondary.background}` |
-| `button.variant.primary.state.disabled.background` | `{action.disabled.background}` |
-| `button.variant.secondary.state.disabled.background` | `{action.disabled.background}` |
+Пример полного JSON для проекта с полями `value`, `type` и `description`.
 
-Кнопка `m / primary / disabled` берёт высоту из ветки `size.m`, а фон — из `variant.primary.state.disabled`.
-Видимость иконки задаётся в контракте слота.
+```json
+{
+  "button": {
+    "size": {
+      "s": {
+        "height": { "value": "{control.height.compact}", "type": "sizing", "description": "Высота компактной кнопки" }
+      },
+      "m": {
+        "height": { "value": "{control.height.regular}", "type": "sizing", "description": "Высота обычной кнопки" }
+      }
+    },
+    "variant": {
+      "primary": {
+        "background": { "value": "{action.primary.background}", "type": "color", "description": "Фон основного действия" }
+      },
+      "secondary": {
+        "background": { "value": "{action.secondary.background}", "type": "color", "description": "Фон второстепенного действия" }
+      }
+    },
+    "state": {
+      "disabled": {
+        "background": { "value": "{action.disabled.background}", "type": "color", "description": "Фон недоступного действия" }
+      }
+    }
+  }
+}
+```
+
+Сборщик этого примера берёт высоту по `size` и фон по `variant`. Для `disabled` общий токен состояния заменяет фон.
+Поэтому `m / primary / disabled` получает высоту из `size.m` и фон из `state.disabled`. Видимость иконки задаётся
+в контракте слота. Ширина, которая зависит от текста, остаётся правилом компоновки.
