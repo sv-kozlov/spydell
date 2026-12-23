@@ -1,0 +1,425 @@
+{
+  "build": "0.8.0.dev21+0a0dd04fdaa69edd273ce366f243910c2d1c4c394cf096a3e0d1897f4daf9eed",
+  "base_commit": "f5c26e9e8962d9bce29847e158168d8de2eee227",
+  "previous_build": "0.8.0.dev21+2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c",
+  "changed_runtime": {
+    "spydell/transaction.py": "47790280a2be743fe6454c2f1391e31ed8e38a248600d574d9dad1f1f0dd963f",
+    "spydell/question_resources.py": "8d0e26cbfceb6017011b9f4776eccd17c18e1ea56f33b4e835420a4b1353c4c9",
+    "spydell/resource_writer.py": "7292725810f35a207bf376252405dcb17480666115764b07f24a92e938b60ed7",
+    "spydell/storage.py": "acec895833fde94266bcc12bf60f09070ad532c3280f2f072c8484e0c3f27090",
+    "spydell/migration.py": "f3b73db57287adfb92c52cfa65262e97dfae2bf1e63b2c4e88f0fd2789c47f30",
+    "spydell/resource_editor.py": "63f67d38a80b1f31e13484b64e9390fa289ed80c40c6642b9e228739032b9e7f"
+  },
+  "tests": {
+    "passed": 645,
+    "log_sha256": "94549e34de29b6e5aed2a7c4bbc4e620954c73606b146403c458b257fcb8c9c9",
+    "regressions": [
+      "test_editor_at_commit_exchange",
+      "test_editor_at_recovery_exchange",
+      "test_crash_after_exchange",
+      "test_exchange_unavailable",
+      "test_legacy_recovery",
+      "test_question_conflict_survives_interrupted_exchange",
+      "test_migration_exchange_conflict"
+    ]
+  },
+  "platform": "macOS",
+  "scope": "CARDIO",
+  "original_race": {
+    "editor_saved_before_replace": true,
+    "stored_editor_version": false,
+    "stored_writer_version": true,
+    "journal_retained": false,
+    "commit_complete": true,
+    "original_sha256": "eb123125838fa738313377a8e51a11fc1e868e66d07d369ef598c541384c1365"
+  },
+  "concurrency": [
+    {
+      "operation": "write",
+      "editor": "in_place",
+      "termination": "normal",
+      "passed": 5
+    },
+    {
+      "operation": "write",
+      "editor": "in_place",
+      "termination": "kill",
+      "passed": 5
+    },
+    {
+      "operation": "write",
+      "editor": "rename",
+      "termination": "normal",
+      "passed": 5
+    },
+    {
+      "operation": "write",
+      "editor": "rename",
+      "termination": "kill",
+      "passed": 5
+    },
+    {
+      "operation": "rollback",
+      "editor": "in_place",
+      "termination": "normal",
+      "passed": 5
+    },
+    {
+      "operation": "rollback",
+      "editor": "in_place",
+      "termination": "kill",
+      "passed": 5
+    },
+    {
+      "operation": "rollback",
+      "editor": "rename",
+      "termination": "normal",
+      "passed": 5
+    },
+    {
+      "operation": "rollback",
+      "editor": "rename",
+      "termination": "kill",
+      "passed": 5
+    }
+  ],
+  "attempts_per_conflict": 2,
+  "protocol": "independent editor process, controlled interleaving, real file exchange, abrupt process exit or normal conflict, manual preservation, recovery and idempotent retry",
+  "replay": [
+    {
+      "key": "1-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "source_not_confirmed"
+      ],
+      "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "invalid_conclusions"
+      ],
+      "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    }
+  ],
+  "fresh_cycles": 0,
+  "plugin": {
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "consumer_step": "blocked"
+  },
+  "rollback": {
+    "builds": [
+      "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "0a0dd04fdaa69edd273ce366f243910c2d1c4c394cf096a3e0d1897f4daf9eed",
+      "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb"
+    ],
+    "progress": {
+      "user": [
+        {
+          "total": 9,
+          "complete": 7,
+          "remaining": 2
+        },
+        {
+          "total": 9,
+          "complete": 8,
+          "remaining": 1
+        },
+        {
+          "total": 9,
+          "complete": 8,
+          "remaining": 1
+        }
+      ],
+      "system": [
+        {
+          "total": 12,
+          "complete": 11,
+          "remaining": 1
+        },
+        {
+          "total": 12,
+          "complete": 12,
+          "remaining": 0
+        },
+        {
+          "total": 12,
+          "complete": 12,
+          "remaining": 0
+        }
+      ]
+    }
+  },
+  "assignments_revision": "b283d9390b85359821bb0a80d6144eda660a4cfe95908b39f9a24bf4ca3d018e",
+  "a1_revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "release_authorized": false
+}

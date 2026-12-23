@@ -25,11 +25,11 @@ class TransactionTests(unittest.TestCase):
     def test_interruption_restores_partial_commit_and_blocks_writers(self):
         original = transaction._atomic
         calls = []
-        def fail_second(path, old, new):
+        def fail_second(path, old, new, slot):
             calls.append(path)
             if len(calls) == 2:
                 raise OSError('interrupted')
-            return original(path, old, new)
+            return original(path, old, new, slot)
         with patch.object(transaction, '_atomic', side_effect=fail_second), self.assertRaises(OSError):
             transaction.commit(self.root, self.changes)
         self.assertIn('new', self.a.read_text())
@@ -49,6 +49,113 @@ class TransactionTests(unittest.TestCase):
             transaction.recover(Project(self.root))
         self.assertEqual(self.a.read_text(), 'independent edit\n')
 
+    def _conflict(self, operation, target, *, replace=False):
+        from spydell import storage
+        import subprocess
+        import sys
+
+        # A separate editor saves after the last precondition check. No sleeps.
+        swap = storage._exchange
+        def interleave(source, dest):
+            if dest == target:
+                subprocess.run([sys.executable, '-c', (
+                    'from pathlib import Path; import sys; p=Path(sys.argv[1]); '
+                    't=p.with_suffix(".edit") if sys.argv[2]=="True" else p; '
+                    't.write_bytes(b"editor"); t.replace(p) if t!=p else None'
+                ), str(dest), str(replace)], check=True)
+                self.assertEqual(dest.read_bytes(), b'editor')
+            swap(source, dest)
+
+        with patch.object(storage, '_exchange', side_effect=interleave), self.assertRaises(StateError):
+            operation()
+        self.assertEqual(target.read_bytes(), b'b\nnew\n' if target == self.b else b'a\n')
+        journal = self.folder.parent / transaction.JOURNAL
+        self.assertTrue(journal.is_file())
+        saved, = [p for p in journal.parent.glob('.transaction-*') if p.read_bytes() == b'editor']
+        snapshot = {p: p.read_bytes() for p in (self.a, self.b, saved, journal)}
+        with self.assertRaisesRegex(StateError, 'конфликт|Конфликт'):
+            transaction.recover(Project(self.root))
+        with self.assertRaisesRegex(StateError, 'transaction_recover'):
+            with transaction.writing(self.root):
+                self.fail('unexpected write')
+        self.assertEqual(snapshot, {p: p.read_bytes() for p in snapshot})
+        saved.replace(self.root / 'saved-editor')
+        transaction.recover(Project(self.root))
+        self.assertEqual((self.root / 'saved-editor').read_bytes(), b'editor')
+        self.assertEqual([self.a.read_bytes(), self.b.read_bytes()], [b'a\n', b'b\n'])
+        self.assertFalse(journal.exists())
+        self.assertEqual(transaction.recover(Project(self.root))['recovered'], [])
+
+    def test_editor_at_commit_exchange(self):
+        for replace in (False, True):
+            with self.subTest(replace=replace):
+                self._conflict(lambda: transaction.commit(self.root, self.changes),
+                               self.b, replace=replace)
+
+    def test_editor_at_recovery_exchange(self):
+        # Interrupt after both exchanges, before the commit retires its journal.
+        with patch.object(transaction, '_finish', side_effect=OSError('power off')), self.assertRaises(OSError):
+            transaction.commit(self.root, self.changes)
+        self._conflict(lambda: transaction.recover(Project(self.root)), self.a, replace=True)
+
+    def test_crash_after_exchange(self):
+        from spydell import storage
+        swap = storage._exchange
+        def crash(source, target):
+            swap(source, target)
+            raise OSError('after exchange')
+
+        for operation in (lambda: transaction.commit(self.root, self.changes),
+                          lambda: transaction.recover(Project(self.root))):
+            with patch.object(storage, '_exchange', side_effect=crash), self.assertRaises(OSError):
+                operation()
+        transaction.recover(Project(self.root))
+        self.assertEqual(self.a.read_bytes(), b'a\n')
+        self.assertFalse(list(self.folder.parent.glob('.transaction*')))
+
+    def test_exchange_unavailable(self):
+        with patch('spydell.storage._exchange', side_effect=OSError('unsupported')), self.assertRaises(OSError):
+            transaction.commit(self.root, self.changes)
+        self.assertEqual(self.a.read_bytes(), b'a\n')
+        transaction.recover(Project(self.root))
+        self.assertFalse(list(self.folder.parent.glob('.transaction*')))
+
+    def test_legacy_recovery(self):
+        import json
+        with patch.object(transaction, '_finish', side_effect=OSError), self.assertRaises(OSError):
+            transaction.commit(self.root, self.changes)
+        journal = self.folder.parent / transaction.JOURNAL
+        for slot in journal.parent.glob('.transaction-*'):
+            slot.unlink()
+        data = json.loads(journal.read_bytes())
+        data['format'] = 'spydell-transaction/v1'
+        journal.write_text(json.dumps(data))
+        self.assertEqual(len(transaction.recover(Project(self.root))['recovered']), 2)
+        self.assertEqual(self.b.read_bytes(), b'b\n')
+
+    def test_question_conflict_survives_interrupted_exchange(self):
+        from spydell import storage
+        path = self.folder / 'map.md'
+        path.write_text('# Map\n\n## Открытые вопросы\n')
+        original = path.read_bytes()
+        swap = storage._exchange
+
+        def crash(slot, target):
+            target.write_bytes(b'editor')
+            swap(slot, target)
+            raise OSError('crash')
+
+        with patch.object(storage, '_exchange', side_effect=crash), self.assertRaises(OSError):
+            record(Project(self.root), 'docs/.spydell/work/map.md', 'Question?')
+        with self.assertRaisesRegex(StateError, 'Конфликт'):
+            transaction.recover(Project(self.root))
+        saved, = path.parent.parent.glob('.transaction-*')
+        self.assertEqual(saved.read_bytes(), b'editor')
+        self.assertIn('Question?', path.read_text())
+        saved.rename(self.root / 'saved-editor')
+        transaction.recover(Project(self.root))
+        self.assertEqual(path.read_bytes(), original)
+
     def test_success_and_stale_precondition(self):
         self.b.write_text('changed\n')
         with self.assertRaises(StateError):
@@ -67,9 +174,9 @@ class TransactionTests(unittest.TestCase):
             self.a.write_text('owner edit\n')
 
         with patch.object(storage.os, 'fsync', side_effect=edit), self.assertRaises(StateError):
-            storage._atomic(self.a, b'a\n', 'replacement\n')
+            storage._atomic(self.a, b'a\n', b'replacement\n', self.folder / '.transaction-test')
         self.assertEqual(self.a.read_text(), 'owner edit\n')
-        self.assertFalse(list(self.a.parent.glob('.resource-*')))
+        self.assertEqual((self.folder / '.transaction-test').read_bytes(), b'replacement\n')
 
     def test_duplicate_path_spelling_rejected_before_publication(self):
         name, old, new = self.changes[0]

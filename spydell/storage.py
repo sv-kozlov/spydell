@@ -3,7 +3,6 @@
 import fcntl
 import os
 import stat
-import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -38,26 +37,62 @@ def _markdown_files(root, folder):
     return sorted(files)
 
 
-def _atomic(path, original, result):
+def _sync(folder):
+    fd = os.open(folder, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _exchange(source, target, *, dir_fd=None):
+    """Atomically exchange two existing names. Never fall back to a blind replace."""
+    import ctypes
+    import sys
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    name = {'darwin': 'renameatx_np', 'linux': 'renameat2'}.get(sys.platform)
+    swap = getattr(libc, name, None) if name else None
+    if swap is None:
+        raise StateError('Система не поддерживает атомарный обмен файлов')
+    swap.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    swap.restype = ctypes.c_int
+    if dir_fd is None:
+        # Absolute paths ignore the directory descriptor.
+        if not Path(source).is_absolute() or not Path(target).is_absolute():
+            raise StateError('Для обмена нужны полные пути')
+        dir_fd = -1
+    # Darwin RENAME_SWAP and Linux RENAME_EXCHANGE are both 0x02.
+    if swap(dir_fd, os.fsencode(source), dir_fd, os.fsencode(target), 2):
+        error = ctypes.get_errno()
+        raise OSError(error, f'Атомарный обмен не выполнен: {os.strerror(error)}')
+
+
+def _matches(path, expected, info):
+    current = path.lstat()
+    return (os.path.samestat(info, current) and current.st_nlink == 1
+            and current.st_mode == info.st_mode and path.read_bytes() == expected)
+
+
+def _atomic(path, original, result, slot):
+    """The journal owns slot even if an exception interrupts the exchange."""
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
         raise StateError('Недоступный или неоднозначный документ')
-    fd, name = tempfile.mkstemp(prefix='.resource-', dir=path.parent)
-    try:
-        with os.fdopen(fd, 'wb') as out:
-            os.fchmod(out.fileno(), stat.S_IMODE(info.st_mode))
-            out.write(result.encode('utf-8'))
-            out.flush()
-            os.fsync(out.fileno())
-        # External editors do not participate in project_lock. Check after the slow fsync.
-        current = path.lstat()
-        if (not os.path.samestat(info, current) or current.st_nlink != 1
-                or current.st_mode != info.st_mode or path.read_bytes() != original):
-            raise StateError('Документ изменился во время записи; повторите')
-        os.replace(name, path)
-    finally:
-        if os.path.exists(name):
-            os.unlink(name)
+    with os.fdopen(os.open(slot, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'wb') as out:
+        os.fchmod(out.fileno(), stat.S_IMODE(info.st_mode))
+        out.write(result)
+        out.flush()
+        os.fsync(out.fileno())
+    _sync(slot.parent)
+    if not _matches(path, original, info):
+        raise StateError('Документ изменился во время записи; повторите')
+    _exchange(slot, path)
+    _sync(slot.parent)
+    if path.parent != slot.parent:
+        _sync(path.parent)
+    if not _matches(slot, original, info):
+        raise StateError(f'Конфликт записи {path}. Вытесненная версия сохранена в {slot}')
 
 
 def _lock_folder(root):

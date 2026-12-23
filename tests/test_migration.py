@@ -36,6 +36,20 @@ class MigrationTests(unittest.TestCase):
             [self.a], ids, compatible=ids, backup=backup or self.backup, **self.scope
         )
 
+    def test_migration_exchange_conflict(self):
+        from spydell import storage
+        self.file.write_text('$spydell-triz\n')
+        swap = storage._exchange
+        def interleave(*args, **kwargs):
+            self.file.write_text('editor\n')
+            swap(*args, **kwargs)
+        with patch.object(storage, '_exchange', side_effect=interleave), self.assertRaises(ValueError):
+            self.edit(*m.scan([self.a])['findings'])
+        saved, = self.a.glob('.spydell-*')
+        self.assertEqual(saved.read_text(), 'editor\n')
+        self.assertTrue((self.backup / 'manifest.json').exists())
+        self.assertIn('spydell', self.file.read_text())
+
     def test_preview_partial_conflict_confirm_repeat(self):
         before = "Правило владельца\r\n$spydell-triz\r\n[Метод](skills/spydell-triz/SKILL.md)\r\n"
         self.file.write_bytes(before.encode())

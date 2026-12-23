@@ -1,6 +1,6 @@
 {
-  "revision": "263205f3284bfbcea74a4fed85b8ab6342bdda839d819befea142ee8d888e4fa",
-  "build": "0.8.0.dev21+2852cdeaef0d8bdfdca1cf158f5ecc8c3976a1ea65f26652a8c00ac7327abd7c",
+  "revision": "b283d9390b85359821bb0a80d6144eda660a4cfe95908b39f9a24bf4ca3d018e",
+  "build": "0.8.0.dev21+0a0dd04fdaa69edd273ce366f243910c2d1c4c394cf096a3e0d1897f4daf9eed",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -20,7 +20,7 @@
     {
       "id": "test_bundle_task_profile",
       "status": "passed",
-      "proof": "tests/test_transaction.py:172 · unittest test_bundle_task_profile · OK"
+      "proof": "tests/test_transaction.py:279 · unittest test_bundle_task_profile · OK"
     },
     {
       "id": "test_assignment_profiles",
@@ -175,7 +175,7 @@
     {
       "id": "CARDIO-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Совпали все девять итоговых текстов и таблиц по сохранённым снимкам. Интеграция остаётся неизвестной. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 0a0dd04f. Совпали все девять итоговых текстов и таблиц по сохранённым снимкам. Интеграция остаётся неизвестной. Протокол в docs/.spydell/agent-workflow/artifacts/a1-e3.json."
     },
     {
       "id": "test_plan_context",
@@ -195,7 +195,7 @@
     {
       "id": "CARDIO-plan-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Девять планов из прежней серии. Проверены фрагмент, повтор, восстановление после сжатия и статусы. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 0a0dd04f. Девять планов из прежней серии. Проверены фрагмент, повтор, восстановление после сжатия и статусы. Протокол в docs/.spydell/agent-workflow/artifacts/a1-e3.json."
     },
     {
       "id": "test_go_selection",
@@ -215,7 +215,7 @@
     {
       "id": "CARDIO-symbols",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 2852cdea. Для трёх задач без ручных границ получены точные совпадения с девятью отпечатками R44. Протокол в docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json."
+      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 0a0dd04f. Для трёх задач без ручных границ получены точные совпадения с девятью отпечатками R44. Протокол в docs/.spydell/agent-workflow/artifacts/a1-e3.json."
     },
     {
       "id": "test_request_routing",
@@ -260,7 +260,42 @@
     {
       "id": "test_interruption_after_journal_publication_is_recoverable",
       "status": "passed",
-      "proof": "tests/test_transaction.py:89 · unittest test_interruption_after_journal_publication_is_recoverable · OK"
+      "proof": "tests/test_transaction.py:196 · unittest test_interruption_after_journal_publication_is_recoverable · OK"
+    },
+    {
+      "id": "test_editor_at_commit_exchange",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:89 · unittest test_editor_at_commit_exchange · OK"
+    },
+    {
+      "id": "test_editor_at_recovery_exchange",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:95 · unittest test_editor_at_recovery_exchange · OK"
+    },
+    {
+      "id": "test_crash_after_exchange",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:101 · unittest test_crash_after_exchange · OK"
+    },
+    {
+      "id": "test_exchange_unavailable",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:116 · unittest test_exchange_unavailable · OK"
+    },
+    {
+      "id": "test_legacy_recovery",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:123 · unittest test_legacy_recovery · OK"
+    },
+    {
+      "id": "test_question_conflict_survives_interrupted_exchange",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:136 · unittest test_question_conflict_survives_interrupted_exchange · OK"
+    },
+    {
+      "id": "test_migration_exchange_conflict",
+      "status": "passed",
+      "proof": "tests/test_migration.py:39 · unittest test_migration_exchange_conflict · OK"
     }
   ]
 }

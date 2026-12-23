@@ -7,8 +7,8 @@ from pathlib import Path
 
 from . import links, trace
 from .question_resources import _reference
-from .storage import _atomic, _markdown_files, _regular
-from .transaction import writing
+from .storage import _markdown_files, _regular
+from .transaction import commit, writing
 from .state import StateError, identifier
 
 MARK = re.compile(r'<!-- spydell:resource:([0-9a-f]{64}):([A-Za-z0-9.-]+) -->')
@@ -207,7 +207,7 @@ def write(project, change, resource, *, identity_resource=None):
             raise StateError('Созданный адрес не разрешается однозначно')
         from .initialize import initialize_missing_locked
         initialization = initialize_missing_locked(project, folder)
-        _atomic(path, original, updated)
+        commit(root, [(path_name, original, updated)])
         return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'created': True,
                 'complete': not issues, 'issues': issues,
                 **({'initialization': initialization} if initialization else {})}

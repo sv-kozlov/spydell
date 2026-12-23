@@ -2,11 +2,12 @@
 
 import base64
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 import tempfile
 
-from .storage import _atomic, _lock_folder, _regular, project_lock
+from .storage import _atomic, _lock_folder, _regular, _sync, project_lock
 from .state import StateError
 
 JOURNAL = '.transaction.json'
@@ -26,14 +27,6 @@ def writing(root):
         yield folder
 
 
-def _sync(folder):
-    fd = os.open(folder, os.O_RDONLY)
-    try:
-        os.fsync(fd)
-    finally:
-        os.close(fd)
-
-
 def _document(root, name, seen):
     if (not isinstance(name, str) or not name.endswith('.md')
             or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md')):
@@ -45,6 +38,34 @@ def _document(root, name, seen):
         raise StateError('Повтор документа в транзакции')
     seen.add(identity)
     return path
+
+
+def _slot(folder, digest, index):
+    # Derive reserved names from the journal, never trust paths supplied by its rows.
+    return folder / f'.transaction-{digest}-{index}'
+
+
+def _check_slot(slot, before, after):
+    if not slot.exists() and not slot.is_symlink():
+        return
+    if (slot.is_symlink() or not slot.is_file() or slot.stat().st_nlink != 1
+            or slot.stat().st_size not in (len(before), len(after))
+            or slot.read_bytes() not in (before, after)):
+        raise StateError(f'Конфликт: сохраните стороннюю версию {slot} отдельно до восстановления')
+
+
+def _finish(journal, records, *, rollback):
+    # Verify the entire set before retiring any displaced file or the journal.
+    for path, before, after, slot in records:
+        _check_slot(slot, before, after)
+        if (path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1
+                or path.read_bytes() != (before if rollback else after)):
+            raise StateError(f'Конфликт: {path} изменён, журнал сохранён')
+    for _, _, _, slot in records:
+        slot.unlink(missing_ok=True)
+    _sync(journal.parent)
+    journal.unlink()
+    _sync(journal.parent)
 
 
 def commit(root, changes):
@@ -61,7 +82,7 @@ def commit(root, changes):
             raise StateError('Документ изменился во время подготовки')
         rows.append({'path': name, 'before': base64.b64encode(old).decode(),
                      'after': base64.b64encode(new.encode()).decode()})
-    payload = json.dumps({'format': 'spydell-transaction/v1', 'rows': rows}, ensure_ascii=False).encode()
+    payload = json.dumps({'format': 'spydell-transaction/v2', 'rows': rows}, ensure_ascii=False).encode()
     if len(payload) > LIMIT:
         raise StateError('Транзакция слишком велика')
     file = folder / JOURNAL
@@ -80,14 +101,16 @@ def commit(root, changes):
         if os.path.exists(temporary):
             os.unlink(temporary)
     _sync(folder)
-    for row in rows:
+    records = []
+    digest = hashlib.sha256(payload).hexdigest()
+    for i, row in enumerate(rows):
         path = _regular(root, row['path'])
         before = base64.b64decode(row['before'], validate=True)
-        after = base64.b64decode(row['after'], validate=True).decode('utf-8')
-        _atomic(path, before, after)
-        _sync(path.parent)
-    file.unlink()
-    _sync(folder)
+        after = base64.b64decode(row['after'], validate=True)
+        slot = _slot(folder, digest, i)
+        records.append((path, before, after, slot))
+        _atomic(path, before, after, slot)
+    _finish(file, records, rollback=False)
     return {'changed': [row['path'] for row in rows], 'complete': True}
 
 
@@ -100,32 +123,36 @@ def recover(project):
         if journal.is_symlink() or not journal.is_file() or journal.stat().st_nlink != 1 or journal.stat().st_size > LIMIT:
             raise StateError('Журнал недоступен или неоднозначен')
         try:
-            data = json.loads(journal.read_bytes())
-            if (not isinstance(data, dict) or data.get('format') != 'spydell-transaction/v1'
+            payload = journal.read_bytes()
+            digest = hashlib.sha256(payload).hexdigest()
+            data = json.loads(payload)
+            if (not isinstance(data, dict) or data.get('format') not in ('spydell-transaction/v1', 'spydell-transaction/v2')
                     or not isinstance(data.get('rows'), list) or not data['rows']):
                 raise ValueError()
             rows = []
             seen = set()
-            for row in data['rows']:
+            for i, row in enumerate(data['rows']):
                 name = row['path']
                 path = _document(root, name, seen)
                 before = base64.b64decode(row['before'], validate=True)
                 after = base64.b64decode(row['after'], validate=True)
                 before.decode('utf-8'); after.decode('utf-8')
+                slot = _slot(folder, digest, i)
+                _check_slot(slot, before, after)
                 actual = path.read_bytes()
                 if actual not in (before, after):
                     raise StateError(f'{name} изменён после сбоя; автоматическое восстановление остановлено')
-                rows.append((path, actual, before))
+                rows.append((path, before, after, slot))
         except StateError:
             raise
         except (ValueError, KeyError, TypeError, UnicodeError) as exc:
             raise StateError('Некорректный журнал транзакции') from exc
         recovered = []
-        for path, actual, before in rows:
-            if actual != before:
-                _atomic(path, actual, before.decode('utf-8'))
-                _sync(path.parent)
+        for path, before, after, slot in rows:
+            if path.read_bytes() != before:
+                _check_slot(slot, before, after)
+                slot.unlink(missing_ok=True)
+                _atomic(path, after, before, slot)
                 recovered.append(path.relative_to(root).as_posix())
-        journal.unlink()
-        _sync(folder)
+        _finish(journal, rows, rollback=True)
         return {'recovered': recovered, 'complete': True}

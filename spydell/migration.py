@@ -418,10 +418,13 @@ def _write(fd, name, data, mode):
 
 
 def _replace(target, before, after, info):
+    from . import storage
+
     with _directory(target.parent) as fd:
         temporary = ".spydell-" + uuid.uuid4().hex
+        _write(fd, temporary, after, info.st_mode & 0o777)
+        cleanup = True
         try:
-            _write(fd, temporary, after, info.st_mode & 0o777)
             current, actual = _read(fd, target.name)
             if (
                 current != before
@@ -429,14 +432,22 @@ def _replace(target, before, after, info):
                 or info.st_mode != actual.st_mode
             ):
                 raise ValueError(f"Конфликт при записи: {target}")
-            os.replace(temporary, target.name, src_dir_fd=fd, dst_dir_fd=fd)
+            cleanup = False
+            storage._exchange(temporary, target.name, dir_fd=fd)
+            os.fsync(fd)
+            displaced, previous = _read(fd, temporary)
+            if (displaced != before or not os.path.samestat(info, previous)
+                    or previous.st_mode != info.st_mode):
+                raise ValueError(f"Конфликт при записи {target}. Сохранена версия {target.parent / temporary}")
+            cleanup = True
             if _read(fd, target.name)[0] != after:
                 raise ValueError(f"Не подтверждена запись: {target}")
         finally:
-            try:
-                os.unlink(temporary, dir_fd=fd)
-            except FileNotFoundError:
-                pass
+            if cleanup:
+                try:
+                    os.unlink(temporary, dir_fd=fd)
+                except FileNotFoundError:
+                    pass
 
 
 def _change(roots, backup, groups=None, *, excluded=()):

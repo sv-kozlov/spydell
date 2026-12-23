@@ -8,9 +8,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import links, trace
-from .transaction import writing
+from .transaction import commit, writing
 from .state import StateError
-from .storage import _atomic, _regular, _markdown_files
+from .storage import _regular, _markdown_files
 
 CODE = re.compile(r'\bR(\d+)_Q(\d+)\b', re.I)
 NUMBER = re.compile(r'№\s*(\d+)')
@@ -188,5 +188,5 @@ def record_batch(project, map_name, questions):
             raw_lines.insert(end, ''.join(blocks))
             if map_path.read_bytes() != original:
                 raise StateError('Карта изменилась во время записи; повторите')
-            _atomic(map_path, original, ''.join(raw_lines))
+            commit(root, [(map_name, original, ''.join(raw_lines))])
         return {'questions': results, 'complete': not issues, 'issues': issues, 'sources': sources}

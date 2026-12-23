@@ -6,9 +6,9 @@ from urllib.parse import urlsplit
 
 from . import graph, links, trace
 from .question_resources import _reference
-from .storage import _atomic, _regular
+from .storage import _regular
 from .resource_writer import QA, TASK
-from .transaction import writing
+from .transaction import commit, writing
 from .state import StateError, identifier
 
 _REQUIREMENT = re.compile(r'^###\s+Requirement:\s*(.+?)\s*$', re.I)
@@ -275,7 +275,7 @@ def edit(project, change, resource):
         if result != document:
             from .initialize import initialize_missing_locked
             initialization = initialize_missing_locked(project, folder)
-            _atomic(path, original, result)
+            commit(root, [(path_name, original, result)])
         a, b, after = _locate(path, kind, code)
         revised = ''.join(after[a:b])
         return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'revision': _revision(revised),
