@@ -109,6 +109,7 @@ def parser():
     docs.add_argument("--map", type=Path)
 
     commands.add_parser("mcp", help="Локальный MCP по stdio")
+    commands.add_parser("facts", help="Сформировать отчёт по снимку тестов и условиям из stdin без модели")
     codex = commands.add_parser("codex", help="Передать поручения JSONL в отдельную сессию Codex")
     codex.add_argument("--model", help="Модель Codex")
     codex.add_argument("--workspace-write", dest="writable", action="store_true",
@@ -225,6 +226,13 @@ def main():
 
             print(encode(diagnostics(reader.project, **args)))
             return 0
+        if command == "facts":
+            from .formats import decode_json
+            from .observations import ObservationCheck
+
+            result = ObservationCheck(reader.project.root, decode_json(sys.stdin.read())).facts()
+            print(encode(result))
+            return int(result["observation_check"]["status"] == "failed")
         if command == "codex":
             from .codex import run
 

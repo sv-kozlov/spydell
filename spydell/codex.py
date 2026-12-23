@@ -6,7 +6,7 @@ import os
 import subprocess
 import threading
 from collections import deque
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 from .assignments import ACTIONS, PROFILES, SPECIALISTS
@@ -87,6 +87,38 @@ def _paths(a):
     return [f"{s}/SKILL.md" for s in skills] + [
         f"spydell/references/profiles-{p}.md" for p in profiles
     ]
+
+
+def _options(request, writable):
+    opts = dict(request)
+    if "self_check" in opts and not writable:
+        raise ValueError("self_check требует implement и --workspace-write")
+    check_spec = opts.pop("self_check", None)
+    observation_spec = opts.pop("observation_check", None)
+    prompt = opts.pop("prompt", "")
+    if (not isinstance(prompt, str) or opts.get("operation") not in ("context", "handoff")
+            or not isinstance(opts.get("action"), str) or opts["action"] not in ACTIONS
+            or not opts.get("goal") or not opts.get("task") or not opts.get("change")
+            or opts.keys() - {"action", "operation", "change", "task", "profiles",
+                              "goal", "criterion", "constraints", "build", "restore_context"}):
+        raise ValueError("Нужны параметры context или handoff с действием и целью")
+    return opts, check_spec, observation_spec, prompt
+
+
+def _named_report(request):
+    spec = request.get("observation_check")
+    return isinstance(spec, dict) and "test_map" in spec
+
+
+def _local_turn(reader, request, writable):
+    opts, _, spec, prompt = _options(request, writable)
+    if opts["action"] != "verify" or writable:
+        raise ValueError("Для test_map нужно действие verify без записи")
+    view = reader.call("execute", opts)
+    if not view.get("complete") or view.get("issues") or not view.get("version") or not view.get("assignment"):
+        raise ValueError(f"Неполное поручение — {view.get('issues', [])}")
+    result = ObservationCheck(reader.project.root, spec).facts()
+    return dict(result, version=view["version"], prompt_ignored=bool(prompt))
 
 
 class Harness:
@@ -195,19 +227,10 @@ class Harness:
         return result
 
     def turn(self, reader, request, *, on_item=None):
-        opts = dict(request)
+        if _named_report(request):
+            return _local_turn(reader, request, self.writable)
+        opts, check_spec, observation_spec, prompt = _options(request, self.writable)
         check = None
-        if "self_check" in opts and not self.writable:
-            raise ValueError("self_check требует implement и --workspace-write")
-        check_spec = opts.pop("self_check", None)
-        observation_spec = opts.pop("observation_check", None)
-        prompt = opts.pop("prompt", "")
-        if (not isinstance(prompt, str) or opts.get("operation") not in ("context", "handoff")
-                or not isinstance(opts.get("action"), str) or opts["action"] not in ACTIONS
-                or not opts.get("goal") or not opts.get("task") or not opts.get("change")
-                or opts.keys() - {"action", "operation", "change", "task", "profiles",
-                                  "goal", "criterion", "constraints", "build", "restore_context"}):
-            raise ValueError("Нужны параметры context или handoff с действием и целью")
         if self.writable:
             if opts["action"] != "implement":
                 raise ValueError("Запись доступна только для implement")
@@ -275,20 +298,26 @@ def session(project, model=None, writable=False):
 
 def run(reader, stream, model, writable):
     failed = False
-    with session(reader.project, model, writable) as client:
+    client = None
+    with ExitStack() as stack:
         for line in stream:
             request = decode_json(line)
             if not isinstance(request, dict):
                 raise ValueError("Ожидается объект JSON в каждой строке")
-            timer = threading.Timer(600, client.rpc.process.kill)
-            timer.start()
-            try:
-                result = (client.compact() if request == {"compact": True}
-                          else client.turn(reader, request))
-                if any(result.get(k, {}).get("status") == "failed"
-                       for k in ("self_check", "observation_check")):
-                    failed = True
-                print(_json(result), flush=True)
-            finally:
-                timer.cancel()
+            if _named_report(request):
+                result = _local_turn(reader, request, writable)
+            else:
+                if client is None:
+                    client = stack.enter_context(session(reader.project, model, writable))
+                timer = threading.Timer(600, client.rpc.process.kill)
+                timer.start()
+                try:
+                    result = (client.compact() if request == {"compact": True}
+                              else client.turn(reader, request))
+                finally:
+                    timer.cancel()
+            if any(result.get(k, {}).get("status") == "failed"
+                   for k in ("self_check", "observation_check")):
+                failed = True
+            print(_json(result), flush=True)
     return int(failed)

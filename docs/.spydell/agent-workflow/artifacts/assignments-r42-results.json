@@ -1,0 +1,166 @@
+{
+  "revision": "cc8ed8c5dda9c5873eb82aaa4ded0663ba9d7c8eb80a7a937212fd8cd2caa4b9",
+  "build": "0.8.0.dev21+da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156",
+  "checks": [
+    {
+      "id": "test_assignment_matrix",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:304 · unittest test_assignment_matrix · OK"
+    },
+    {
+      "id": "test_assignment_task_markers",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:60 · unittest test_assignment_task_markers · OK"
+    },
+    {
+      "id": "test_assignment_resource",
+      "status": "passed",
+      "proof": "tests/test_resource_writer.py:35 · unittest test_assignment_resource · OK"
+    },
+    {
+      "id": "test_bundle_task_profile",
+      "status": "passed",
+      "proof": "tests/test_transaction.py:144 · unittest test_bundle_task_profile · OK"
+    },
+    {
+      "id": "test_assignment_profiles",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:323 · unittest test_assignment_profiles · OK"
+    },
+    {
+      "id": "test_assignment_validation",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:462 · unittest test_assignment_validation · OK"
+    },
+    {
+      "id": "test_assignment_repeat",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:400 · unittest test_assignment_repeat · OK"
+    },
+    {
+      "id": "test_assignment_loading_rule",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:343 · unittest test_assignment_loading_rule · OK"
+    },
+    {
+      "id": "test_restore_context_after_compaction",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:371 · unittest test_restore_context_after_compaction · OK"
+    },
+    {
+      "id": "test_assignment_focus",
+      "status": "passed",
+      "proof": "tests/test_artifacts.py:427 · unittest test_assignment_focus · OK"
+    },
+    {
+      "id": "test_codex_preflight",
+      "status": "passed",
+      "proof": "tests/test_codex.py:26 · unittest test_codex_preflight · OK"
+    },
+    {
+      "id": "test_codex_protocol",
+      "status": "passed",
+      "proof": "tests/test_codex.py:51 · unittest test_codex_protocol · OK"
+    },
+    {
+      "id": "test_codex_turn",
+      "status": "passed",
+      "proof": "tests/test_codex.py:120 · unittest test_codex_turn · OK"
+    },
+    {
+      "id": "test_codex_session",
+      "status": "passed",
+      "proof": "tests/test_codex.py:64 · unittest test_codex_session · OK"
+    },
+    {
+      "id": "test_codex_compaction",
+      "status": "passed",
+      "proof": "tests/test_codex.py:100 · unittest test_codex_compaction · OK"
+    },
+    {
+      "id": "test_check_request",
+      "status": "passed",
+      "proof": "tests/test_self_check.py:25 · unittest test_check_request · OK"
+    },
+    {
+      "id": "test_check_scope",
+      "status": "passed",
+      "proof": "tests/test_self_check.py:37 · unittest test_check_scope · OK"
+    },
+    {
+      "id": "test_check_execution",
+      "status": "passed",
+      "proof": "tests/test_self_check.py:55 · unittest test_check_execution · OK"
+    },
+    {
+      "id": "test_checked_turn",
+      "status": "passed",
+      "proof": "tests/test_self_check.py:79 · unittest test_checked_turn · OK"
+    },
+    {
+      "id": "test_observation_source",
+      "status": "passed",
+      "proof": "tests/test_observations.py:45 · unittest test_observation_source · OK"
+    },
+    {
+      "id": "test_observation_verdicts",
+      "status": "passed",
+      "proof": "tests/test_observations.py:58 · unittest test_observation_verdicts · OK"
+    },
+    {
+      "id": "test_observation_drift",
+      "status": "passed",
+      "proof": "tests/test_observations.py:76 · unittest test_observation_drift · OK"
+    },
+    {
+      "id": "test_observation_turn",
+      "status": "passed",
+      "proof": "tests/test_observations.py:86 · unittest test_observation_turn · OK"
+    },
+    {
+      "id": "test_observation_materials",
+      "status": "passed",
+      "proof": "tests/test_observations.py:111 · unittest test_observation_materials · OK"
+    },
+    {
+      "id": "test_observation_reuse",
+      "status": "passed",
+      "proof": "tests/test_observations.py:126 · unittest test_observation_reuse · OK"
+    },
+    {
+      "id": "test_stable_observation_prefix",
+      "status": "passed",
+      "proof": "tests/test_observations.py:27 · unittest test_stable_observation_prefix · OK"
+    },
+    {
+      "id": "test_named_claims",
+      "status": "passed",
+      "proof": "tests/test_observations.py:186 · unittest test_named_claims · OK"
+    },
+    {
+      "id": "test_named_input",
+      "status": "passed",
+      "proof": "tests/test_observations.py:208 · unittest test_named_input · OK"
+    },
+    {
+      "id": "test_named_results",
+      "status": "passed",
+      "proof": "tests/test_observations.py:162 · unittest test_named_results · OK"
+    },
+    {
+      "id": "test_named_turn",
+      "status": "passed",
+      "proof": "tests/test_observations.py:221 · unittest test_named_turn · OK"
+    },
+    {
+      "id": "F7-CARDIO",
+      "status": "unknown",
+      "proof": "На R42b матрица из 15 сценариев не повторялась. Предыдущий результат относится к R41 · docs/.spydell/agent-workflow/assignments-r41.md"
+    },
+    {
+      "id": "CARDIO-cycles",
+      "status": "passed",
+      "proof": "docs/.spydell/agent-workflow/cycles-r42.md · Сравнение с R41 завершено. R42b прошла 3 полных цикла и 2 сверки, локально проверены 9 сохранённых снимков. Общая серия из 9 циклов включает R42a. Счётчики в docs/.spydell/agent-workflow/artifacts/a1-r42-cycles.json."
+    }
+  ]
+}

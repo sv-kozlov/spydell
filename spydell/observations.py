@@ -9,6 +9,38 @@ from pathlib import Path
 from .formats import decode_json
 
 LABELS = {"match": "совпало", "mismatch": "расхождение", "unknown": "нет данных"}
+TEST_LABELS = {"pass": "пройден", "fail": "ошибка", "skip": "пропущен",
+               "missing": "нет результата в отчёте", "unassigned": "тест не назначен"}
+
+
+def _identifier(key):
+    return isinstance(key, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}", key)
+
+
+def _line(text):
+    return isinstance(text, str) and text.isprintable() and text.strip() and len(text) <= 512
+
+
+def _test_table(mapping, facts, expected):
+    """Only explicit bindings may turn a named result into evidence for a condition."""
+    results, code = facts.get("results"), facts.get("exit")
+    if (not isinstance(mapping, dict) or not mapping or mapping.keys() & expected.keys()
+            or type(code) is not int or not isinstance(results, dict)
+            or any(not _line(k) or v not in ("pass", "fail", "skip") for k, v in results.items())):
+        raise ValueError("Нужны test_map, код exit и результаты тестов pass, fail или skip")
+    suite = {status: sum(v == status for v in results.values()) for status in ("pass", "fail", "skip")}
+    if not code and suite["fail"]:
+        raise ValueError("Успешный код выхода противоречит упавшим тестам")
+    table = {}
+    for key in sorted(mapping):
+        row = mapping[key]
+        if (not _identifier(key) or not isinstance(row, dict) or set(row) != {"condition", "test"}
+                or not _line(row["condition"]) or (row["test"] is not None and not _line(row["test"]))):
+            raise ValueError("Для каждого условия нужны condition и точное имя test либо null")
+        name = row["test"]
+        status = results.get(name, "missing") if name is not None else "unassigned"
+        table[key] = dict(condition=row["condition"], test=name, result=status)
+    return table, dict(suite, exit=code)
 
 
 def _scalar(value):
@@ -44,16 +76,17 @@ def _materials(root, names):
 
 class ObservationCheck:
     def __init__(self, root, spec, previous=None):
-        if not isinstance(spec, dict) or set(spec) - {"required_sources"} != {"source", "expected"}:
-            raise ValueError("Для observation_check нужны source и expected")
-        source, expected = spec["source"], spec["expected"]
+        if (not isinstance(spec, dict) or "source" not in spec
+                or spec.keys() - {"required_sources", "source", "expected", "test_map"}):
+            raise ValueError("Для observation_check нужны source и expected или test_map")
+        source, expected = spec["source"], spec.get("expected", {})
         if not isinstance(source, str) or not source.endswith(".json") or "\0" in source:
             raise ValueError("Для наблюдений нужен относительный путь к JSON")
         path = Path(source)
         if path.is_absolute() or ".." in path.parts or ".git" in path.parts:
             raise ValueError("Источник наблюдений должен быть внутри проекта")
-        if (not isinstance(expected, dict) or not expected
-                or any(not re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}", key) or not _scalar(value)
+        if (not isinstance(expected, dict) or (not expected and "test_map" not in spec)
+                or any(not _identifier(key) or not _scalar(value)
                        for key, value in expected.items())):
             raise ValueError("Нужны идентификаторы условий и ожидаемые скалярные значения")
         self.path = root / path
@@ -83,6 +116,16 @@ class ObservationCheck:
                 self.verdicts[key] = "match"
             else:
                 self.verdicts[key] = "mismatch"
+        self.table = {}
+        if "test_map" in spec:
+            self.table, self.suite = _test_table(spec["test_map"], facts, expected)
+            for key, row in self.table.items():
+                self.verdicts[key] = {"pass": "match", "fail": "mismatch"}.get(row["result"], "unknown")
+            values = self.verdicts.values()
+            if self.suite["exit"] or "mismatch" in values:
+                self.conclusion = "mismatch"
+            else:
+                self.conclusion = "unknown" if "unknown" in values else "match"
 
     def instruction(self):
         data = {}
@@ -103,10 +146,8 @@ class ObservationCheck:
             + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         )
 
-    def evaluate(self, message):
+    def _report(self):
         report = dict(source=self.source, sha256=self.digest, status="failed", issues=[])
-        if self.docs:
-            report["sources"] = self.sources
         result = dict(answer="", observation_check=report)
         try:
             current = hashlib.sha256(_read(self.path)).hexdigest()
@@ -123,24 +164,66 @@ class ObservationCheck:
         report.update(counts=counts, verdicts=self.verdicts)
         lines = [f"По данным {self.source} совпадений {counts['match']}, "
                  f"расхождений {counts['mismatch']}, без наблюдения {counts['unknown']}."]
-        lines.extend(f"- {key} — {LABELS[value]}" for key, value in self.verdicts.items())
+        for key, pair in self.conditions.items():
+            observed = json.dumps(pair["observed"], ensure_ascii=False) if self.table else ""
+            detail = f" · наблюдение {observed}" if observed else ""
+            lines.append(f"- {key}{detail} — {LABELS[self.verdicts[key]]}")
+        if self.table:
+            report.update(table=self.table, suite=self.suite, conclusion=self.conclusion)
+            lines.append("В пакете пройдено {pass}, ошибок {fail}, пропущено {skip}, код выхода {exit}.".format(**self.suite))
+            for key, row in self.table.items():
+                lines.append(f"- {key} · {row['condition']} → {row['test'] or '—'} → {TEST_LABELS[row['result']]}")
+            conclusion = {"match": "Условия подтверждены.", "mismatch": "Есть расхождение или ошибка запуска.",
+                          "unknown": "Не все условия подтверждены."}
+            lines.append(conclusion[self.conclusion])
         result["answer"] = "\n".join(lines)
+        return result
+
+    def facts(self):
+        """Generate evidence only. No agent response or delivery is implied."""
+        if not self.table:
+            raise ValueError("Для фактического отчёта нужен test_map")
+        result = self._report()
+        report = result["observation_check"]
+        if not report["issues"]:
+            report["status"] = "generated"
+            if self.hashes:
+                report["source_hashes"] = self.hashes
+        return dict(result, mode="local", model_called=False, authorized=False)
+
+    def evaluate(self, message):
+        result = self._report()
+        report = result["observation_check"]
+        if self.docs:
+            report["sources"] = self.sources
+        if report["issues"]:
+            return result
         try:
             data = decode_json(message)
         except (ValueError, RecursionError):
             data = None
-        if (not isinstance(data, dict) or set(data) != {"work", "verdicts"}
-                or not isinstance(data["work"], str) or not data["work"].strip()
+        if (not isinstance(data, dict) or not self._valid_fields(data)
                 or not isinstance(data["verdicts"], dict)
                 or data["verdicts"].keys() != self.verdicts.keys()
                 or any(not isinstance(v, str) or v not in LABELS for v in data["verdicts"].values())):
             report["issues"].append("invalid_conclusions")
             return result
-        result["agent_note"] = data["work"]
+        if not self.table:
+            result["agent_note"] = data["work"]
+        elif "work" in data and data["work"] != self.conclusion:
+            report["claimed_conclusion"] = data["work"]
+            report["issues"].append("unsupported_summary")
         report["disputed"] = [k for k, v in self.verdicts.items() if data["verdicts"][k] != v]
         if report["disputed"]:
             report["issues"].append("unsupported_conclusions")
             report["claims"] = {k: data["verdicts"][k] for k in report["disputed"]}
-        else:
+        if not report["issues"]:
             report["status"] = "passed"
         return result
+
+    def _valid_fields(self, data):
+        if self.table and set(data) == {"verdicts"}:
+            return True
+        if set(data) != {"work", "verdicts"} or not isinstance(data["work"], str):
+            return False
+        return data["work"] in LABELS if self.table else bool(data["work"].strip())

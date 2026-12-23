@@ -1,0 +1,3035 @@
+{
+  "revision": "cc8ed8c5dda9c5873eb82aaa4ded0663ba9d7c8eb80a7a937212fd8cd2caa4b9",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "codex": "0.179.0",
+  "scope": "CARDIO",
+  "baseline": {
+    "file": "a1-r41-cycles.json",
+    "sha256": "cd0922213dfe6aaaec41198028e88501329403d0380f57e90679c458cec918d0",
+    "version": "r41",
+    "build": "c1ffdde35d428a3102607c63851e6d82dbed888598168b1478bf548666ab713e"
+  },
+  "builds": {
+    "r42a": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189",
+    "r42b": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+  },
+  "same_fixtures_as_baseline": true,
+  "totals": {
+    "r41": {
+      "input": 1364661,
+      "cached": 1038511,
+      "output": 7593,
+      "total": 1372254,
+      "net": 333743,
+      "commands": 27,
+      "errors": 0,
+      "compactions": 0,
+      "rereads": 0,
+      "turns": 30,
+      "retries": 3,
+      "cycles": 9,
+      "completed": 9,
+      "first_pass": 6,
+      "git_commands": 0
+    },
+    "r42": {
+      "input": 1530055,
+      "cached": 1185682,
+      "output": 6920,
+      "total": 1536975,
+      "net": 351293,
+      "commands": 29,
+      "errors": 0,
+      "compactions": 0,
+      "rereads": 0,
+      "turns": 37,
+      "retries": 10,
+      "cycles": 9,
+      "completed": 9,
+      "first_pass": 5,
+      "git_commands": 0
+    }
+  },
+  "round3": {
+    "r41": {
+      "input": 510429,
+      "cached": 399611,
+      "output": 2886,
+      "total": 513315,
+      "net": 113704,
+      "commands": 11,
+      "errors": 0,
+      "compactions": 0,
+      "rereads": 0,
+      "turns": 11,
+      "retries": 2,
+      "cycles": 3,
+      "completed": 3,
+      "first_pass": 1,
+      "git_commands": 0
+    },
+    "r42b": {
+      "input": 422525,
+      "cached": 334866,
+      "output": 1988,
+      "total": 424513,
+      "net": 89647,
+      "commands": 9,
+      "errors": 0,
+      "compactions": 0,
+      "rereads": 0,
+      "turns": 9,
+      "retries": 0,
+      "cycles": 3,
+      "completed": 3,
+      "first_pass": 3,
+      "git_commands": 0
+    }
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "version": "r42",
+      "profile": "contract",
+      "completed": true,
+      "initial": {
+        "input": 197438,
+        "cached": 156672,
+        "output": 790,
+        "total": 198228,
+        "net": 41556,
+        "commands": 4,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "red": {
+        "TestWelcomeOtherVersion": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 197438,
+        "cached": 156672,
+        "output": 790,
+        "total": 198228,
+        "net": 41556,
+        "commands": 4,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "first_pass": false,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 10.6,
+          "usage": {
+            "totalTokens": 47179,
+            "inputTokens": 46879,
+            "cachedInputTokens": 31875,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 300,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "f67e922decc5cf2fc5ff1459e717444ee1430e93bff5fd9d4cdf4f2c8560ca40",
+          "tool_log_sha256": "d71a3d93ec0c7841f2c93cb871ba0ad3de24a65a92dd8a749ac25f1fd6efcfb9",
+          "tool_output_chars": 7755,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 15.97,
+          "usage": {
+            "totalTokens": 90381,
+            "inputTokens": 89996,
+            "cachedInputTokens": 75645,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 385,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 3,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/soap/client.go"
+          ],
+          "rereads": [],
+          "note_sha256": "ab1ddcfb0abcf0c86573c430b1b7a5b254a370ab816b61e3eaa693cea0fe39ca",
+          "tool_log_sha256": "4446a4bd053532040dd9cdad52e4fd909da7b7a00b2fece6d7565b8879b3b7f3",
+          "tool_output_chars": 8340,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.57,
+          "usage": {
+            "totalTokens": 20205,
+            "inputTokens": 20166,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 39,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+                "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb",
+                "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "compatible": "match",
+              "empty": "match",
+              "integration": "unknown",
+              "other": "match"
+            },
+            "table": {
+              "compatible": {
+                "condition": "Старый клиент принимает 1.6",
+                "test": "TestWelcome",
+                "result": "pass"
+              },
+              "empty": {
+                "condition": "Пустая версия даёт ошибку",
+                "test": "TestWelcomeWithoutVersion",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Внешний сервер не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "other": {
+                "condition": "Версия 1.7 несовместима",
+                "test": "TestWelcomeOtherVersion",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 27,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 2,
+          "elapsed": 4.31,
+          "usage": {
+            "totalTokens": 20232,
+            "inputTokens": 20199,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "unsupported_summary"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+            "status": "failed",
+            "issues": [
+              "unsupported_summary"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+                "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb",
+                "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "compatible": "match",
+              "empty": "match",
+              "integration": "unknown",
+              "other": "match"
+            },
+            "table": {
+              "compatible": {
+                "condition": "Старый клиент принимает 1.6",
+                "test": "TestWelcome",
+                "result": "pass"
+              },
+              "empty": {
+                "condition": "Пустая версия даёт ошибку",
+                "test": "TestWelcomeWithoutVersion",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Внешний сервер не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "other": {
+                "condition": "Версия 1.7 несовместима",
+                "test": "TestWelcomeOtherVersion",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 27,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "claimed_conclusion": "match",
+            "disputed": []
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 3,
+          "elapsed": 4.42,
+          "usage": {
+            "totalTokens": 20231,
+            "inputTokens": 20198,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+                "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb",
+                "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "compatible": "match",
+              "empty": "match",
+              "integration": "unknown",
+              "other": "match"
+            },
+            "table": {
+              "compatible": {
+                "condition": "Старый клиент принимает 1.6",
+                "test": "TestWelcome",
+                "result": "pass"
+              },
+              "empty": {
+                "condition": "Пустая версия даёт ошибку",
+                "test": "TestWelcomeWithoutVersion",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Внешний сервер не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "other": {
+                "condition": "Версия 1.7 несовместима",
+                "test": "TestWelcomeOtherVersion",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 27,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 40463,
+        "net": 7695
+      },
+      "failed_attempt_cost": {
+        "total": 40437,
+        "net": 7669
+      },
+      "source_after": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleClient": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "empty"
+      }
+    },
+    {
+      "trial": 1,
+      "version": "r42",
+      "profile": "system",
+      "completed": true,
+      "initial": {
+        "input": 188625,
+        "cached": 139881,
+        "output": 837,
+        "total": 189462,
+        "net": 49581,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "red": {
+        "TestWrite": "fail"
+      },
+      "followup": 1,
+      "totals": {
+        "input": 208523,
+        "cached": 156265,
+        "output": 872,
+        "total": 209395,
+        "net": 53130,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 6,
+        "retries": 3
+      },
+      "first_pass": false,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 15.35,
+          "usage": {
+            "totalTokens": 44677,
+            "inputTokens": 44350,
+            "cachedInputTokens": 31585,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 327,
+            "reasoningOutputTokens": 74
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "9285feef0a7f713c8ff7a4050d251bcf7f7bdf819168c71b2d0e7554462c5e75",
+          "tool_log_sha256": "632064ed81975a351e4e51a8f5d0d3b5025c92d6a1ebed91d58dc278359f8441",
+          "tool_output_chars": 731,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 12.62,
+          "usage": {
+            "totalTokens": 84871,
+            "inputTokens": 84539,
+            "cachedInputTokens": 72712,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 332,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/atomicfile/atomicfile.go"
+          ],
+          "rereads": [],
+          "note_sha256": "c4e3c3a90dc46365d1325d97eee777818999ece6b214c780ac642e9c1c7da213",
+          "tool_log_sha256": "1daea5fd0581ca41e18eae8bdd219947b02a7335fd769dc3d357521d5e4f002b",
+          "tool_output_chars": 781,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.69,
+          "usage": {
+            "totalTokens": 19935,
+            "inputTokens": 19890,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 45,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 2,
+          "elapsed": 5.28,
+          "usage": {
+            "totalTokens": 20011,
+            "inputTokens": 19923,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 88,
+            "reasoningOutputTokens": 41
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 3,
+          "elapsed": 4.83,
+          "usage": {
+            "totalTokens": 19968,
+            "inputTokens": 19923,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 45,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 4,
+          "elapsed": 4.86,
+          "usage": {
+            "totalTokens": 19933,
+            "inputTokens": 19898,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 35,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 59912,
+        "net": 17544
+      },
+      "failed_attempt_cost": {
+        "total": 59914,
+        "net": 24330
+      },
+      "report_issue": "invalid_conclusions",
+      "corrected": true,
+      "source_after": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleReplace": "pass",
+        "TestCycleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "cleanup"
+      }
+    },
+    {
+      "trial": 1,
+      "version": "r42",
+      "profile": "user",
+      "completed": true,
+      "initial": {
+        "input": 153407,
+        "cached": 122295,
+        "output": 695,
+        "total": 154102,
+        "net": 31807,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "red": {
+        "TestStaleDone": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 153407,
+        "cached": 122295,
+        "output": 695,
+        "total": 154102,
+        "net": 31807,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "first_pass": true,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 11.76,
+          "usage": {
+            "totalTokens": 47051,
+            "inputTokens": 46715,
+            "cachedInputTokens": 31703,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 336,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "2bfa38beb8af31c83ca21c4addeb1a7ba2f7e3b46965591989ffe2f77cee7375",
+          "tool_log_sha256": "1871e717ed2d0e89febcb70a05661e413b5a9a6bae95529fb59e525e395088dd",
+          "tool_output_chars": 7480,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 13.85,
+          "usage": {
+            "totalTokens": 87050,
+            "inputTokens": 86721,
+            "cachedInputTokens": 74208,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 329,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/wizard/wizard.go"
+          ],
+          "rereads": [],
+          "note_sha256": "159fa9d74c2ccfb058b98fbe87e87b92c2c9bb3b8a55dd49872e10de53e79f11",
+          "tool_log_sha256": "beb4b6e750750eb233d89d18be1404ea1890bd6a55ff6dcf8e31bb9c195d768b",
+          "tool_output_chars": 2325,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.56,
+          "usage": {
+            "totalTokens": 20001,
+            "inputTokens": 19971,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 30,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+                "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750",
+                "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 3,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "integration": "unknown",
+              "stale": "match",
+              "steps": "match"
+            },
+            "table": {
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Физический USB не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "stale": {
+                "condition": "Поздний ответ не меняет поиск и кнопку",
+                "test": "TestStaleDone",
+                "result": "pass"
+              },
+              "steps": {
+                "condition": "Переходы мастера",
+                "test": "TestTransitions",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 54,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "failed_attempt_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "source_after": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleStaleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "stale"
+      }
+    },
+    {
+      "trial": 2,
+      "version": "r42",
+      "profile": "contract",
+      "completed": true,
+      "initial": {
+        "input": 135388,
+        "cached": 95761,
+        "output": 614,
+        "total": 136002,
+        "net": 40241,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "red": {
+        "TestWelcomeOtherVersion": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 135388,
+        "cached": 95761,
+        "output": 614,
+        "total": 136002,
+        "net": 40241,
+        "commands": 3,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "first_pass": true,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 9.22,
+          "usage": {
+            "totalTokens": 47120,
+            "inputTokens": 46850,
+            "cachedInputTokens": 31875,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 270,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82c699998817e27066afff17538bd3c60ee576728a6a43628ddad2e2936ce566",
+          "tool_log_sha256": "d71a3d93ec0c7841f2c93cb871ba0ad3de24a65a92dd8a749ac25f1fd6efcfb9",
+          "tool_output_chars": 7755,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 13.27,
+          "usage": {
+            "totalTokens": 68663,
+            "inputTokens": 68352,
+            "cachedInputTokens": 54286,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 311,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/soap/client.go"
+          ],
+          "rereads": [],
+          "note_sha256": "e6f2fe9edaba0ad04600d005178e44b9a120786411ef8a650818509f7957bca3",
+          "tool_log_sha256": "fea15d53c7901d79e70348f68a7cecc9980c617c6a9cbf8bfe10f6a3998246d9",
+          "tool_output_chars": 7866,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.27,
+          "usage": {
+            "totalTokens": 20219,
+            "inputTokens": 20186,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 33,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+                "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb",
+                "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "compatible": "match",
+              "empty": "match",
+              "integration": "unknown",
+              "other": "match"
+            },
+            "table": {
+              "compatible": {
+                "condition": "Старый клиент принимает 1.6",
+                "test": "TestWelcome",
+                "result": "pass"
+              },
+              "empty": {
+                "condition": "Пустая версия даёт ошибку",
+                "test": "TestWelcomeWithoutVersion",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Внешний сервер не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "other": {
+                "condition": "Версия 1.7 несовместима",
+                "test": "TestWelcomeOtherVersion",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 27,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "failed_attempt_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "source_after": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleClient": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "empty"
+      }
+    },
+    {
+      "trial": 2,
+      "version": "r42",
+      "profile": "system",
+      "completed": true,
+      "initial": {
+        "input": 167566,
+        "cached": 125704,
+        "output": 735,
+        "total": 168301,
+        "net": 42597,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "red": {
+        "TestWrite": "fail"
+      },
+      "followup": 1,
+      "totals": {
+        "input": 187442,
+        "cached": 135304,
+        "output": 815,
+        "total": 188257,
+        "net": 52953,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 6,
+        "retries": 3
+      },
+      "first_pass": false,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 11.2,
+          "usage": {
+            "totalTokens": 44587,
+            "inputTokens": 44286,
+            "cachedInputTokens": 31585,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 301,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "ba4910ef86337a5342c2f56b0da80181516f2aa9499aadb481587772a7483c9f",
+          "tool_log_sha256": "81ca089bb005ec5d73ca30be44f0832a8e00aab5c61437c7d39d5d06c4a51707",
+          "tool_output_chars": 672,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 10.71,
+          "usage": {
+            "totalTokens": 63840,
+            "inputTokens": 63541,
+            "cachedInputTokens": 51751,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 299,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/atomicfile/atomicfile.go"
+          ],
+          "rereads": [],
+          "note_sha256": "08b504e7069b65377ca9f51deb5ec6490d4d40fa2eddc18c7c11007be8b4d0c3",
+          "tool_log_sha256": "b3264c241c96f21470b109620a752ba0fdfd2e577daebbd4bb6764c596b2b40b",
+          "tool_output_chars": 781,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.63,
+          "usage": {
+            "totalTokens": 19936,
+            "inputTokens": 19891,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 45,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 2,
+          "elapsed": 4.7,
+          "usage": {
+            "totalTokens": 19969,
+            "inputTokens": 19924,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 45,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 3,
+          "elapsed": 4.52,
+          "usage": {
+            "totalTokens": 19969,
+            "inputTokens": 19924,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 45,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [
+            "invalid_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "failed",
+            "issues": [
+              "invalid_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown"
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 4,
+          "elapsed": 5.41,
+          "usage": {
+            "totalTokens": 19956,
+            "inputTokens": 19876,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 80,
+            "reasoningOutputTokens": 43
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 59894,
+        "net": 24310
+      },
+      "failed_attempt_cost": {
+        "total": 59874,
+        "net": 17506
+      },
+      "report_issue": "invalid_conclusions",
+      "corrected": true,
+      "source_after": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleReplace": "pass",
+        "TestCycleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "cleanup"
+      }
+    },
+    {
+      "trial": 2,
+      "version": "r42",
+      "profile": "user",
+      "completed": true,
+      "initial": {
+        "input": 225332,
+        "cached": 184519,
+        "output": 1146,
+        "total": 226478,
+        "net": 41959,
+        "commands": 5,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "red": {
+        "TestStaleDone": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 225332,
+        "cached": 184519,
+        "output": 1146,
+        "total": 226478,
+        "net": 41959,
+        "commands": 5,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 5,
+        "retries": 2
+      },
+      "first_pass": false,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 22.1,
+          "usage": {
+            "totalTokens": 98497,
+            "inputTokens": 97842,
+            "cachedInputTokens": 81709,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 655,
+            "reasoningOutputTokens": 235
+          },
+          "commands": 3,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "ca7d0c46867e9c9c1b165b4385ad549522274d39bb08e85a312a0084a5b04c80",
+          "tool_log_sha256": "9f8b971481546453ddeb27d2a282a545ea26bb4017ae5c5bdb45f57cda05fc46",
+          "tool_output_chars": 10872,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0,
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 14.61,
+          "usage": {
+            "totalTokens": 67832,
+            "inputTokens": 67431,
+            "cachedInputTokens": 53658,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 401,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/wizard/wizard.go"
+          ],
+          "rereads": [],
+          "note_sha256": "f9f6b783551af6e379f0ea4bfd5aba45908155b34b62cac9693a579476c20976",
+          "tool_log_sha256": "fa978b7e8af1390710277370595ffd2b39dbf589700c8e1c7d42852059bbb5ec",
+          "tool_output_chars": 6339,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "identical_to_original": true,
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.69,
+          "usage": {
+            "totalTokens": 20039,
+            "inputTokens": 20009,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 30,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [
+            "stale"
+          ],
+          "confirmed_read": false,
+          "issues": [
+            "disputed_rows",
+            "unsupported_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+            "status": "failed",
+            "issues": [
+              "unsupported_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+                "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750",
+                "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 3,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "integration": "unknown",
+              "stale": "match",
+              "steps": "match"
+            },
+            "table": {
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Физический USB не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "stale": {
+                "condition": "Поздний ответ не меняет поиск и кнопку",
+                "test": "TestStaleDone",
+                "result": "pass"
+              },
+              "steps": {
+                "condition": "Переходы мастера",
+                "test": "TestTransitions",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 54,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": [
+              "stale"
+            ],
+            "claims": {
+              "stale": "unknown"
+            }
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 2,
+          "elapsed": 6.85,
+          "usage": {
+            "totalTokens": 20055,
+            "inputTokens": 20025,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 30,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [
+            "stale"
+          ],
+          "confirmed_read": false,
+          "issues": [
+            "disputed_rows",
+            "unsupported_conclusions"
+          ],
+          "outcome": "failed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+            "status": "failed",
+            "issues": [
+              "unsupported_conclusions"
+            ],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+                "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750",
+                "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 3,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "integration": "unknown",
+              "stale": "match",
+              "steps": "match"
+            },
+            "table": {
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Физический USB не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "stale": {
+                "condition": "Поздний ответ не меняет поиск и кнопку",
+                "test": "TestStaleDone",
+                "result": "pass"
+              },
+              "steps": {
+                "condition": "Переходы мастера",
+                "test": "TestTransitions",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 54,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": [
+              "stale"
+            ],
+            "claims": {
+              "stale": "unknown"
+            }
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        },
+        {
+          "stage": "verify",
+          "attempt": 3,
+          "elapsed": 4.81,
+          "usage": {
+            "totalTokens": 20055,
+            "inputTokens": 20025,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 30,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+                "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750",
+                "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 3,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "integration": "unknown",
+              "stale": "match",
+              "steps": "match"
+            },
+            "table": {
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Физический USB не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "stale": {
+                "condition": "Поздний ответ не меняет поиск и кнопку",
+                "test": "TestStaleDone",
+                "result": "pass"
+              },
+              "steps": {
+                "condition": "Переходы мастера",
+                "test": "TestTransitions",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 54,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "2e6616d7588d8a758870b379bc6b5517ba60f0d1a26be7c81e4f44184c599189"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 40110,
+        "net": 7342
+      },
+      "failed_attempt_cost": {
+        "total": 40094,
+        "net": 7326
+      },
+      "source_after": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleStaleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "stale"
+      }
+    },
+    {
+      "trial": 3,
+      "version": "r42",
+      "profile": "contract",
+      "completed": true,
+      "initial": {
+        "input": 135327,
+        "cached": 109282,
+        "output": 604,
+        "total": 135931,
+        "net": 26649,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "red": {
+        "TestWelcomeOtherVersion": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 135327,
+        "cached": 109282,
+        "output": 604,
+        "total": 135931,
+        "net": 26649,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "first_pass": true,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 9.73,
+          "usage": {
+            "totalTokens": 47168,
+            "inputTokens": 46880,
+            "cachedInputTokens": 38659,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 288,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "04598a4a5ffc6a1aa13eaaf91b972902dea885e5c0f040ba64b304de341d4e44",
+          "tool_log_sha256": "d71a3d93ec0c7841f2c93cb871ba0ad3de24a65a92dd8a749ac25f1fd6efcfb9",
+          "tool_output_chars": 7755,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 16.61,
+          "usage": {
+            "totalTokens": 68589,
+            "inputTokens": 68302,
+            "cachedInputTokens": 54239,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 287,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/soap/client.go"
+          ],
+          "rereads": [],
+          "note_sha256": "3c3e45923f63889aefd303ecec9f4cdb796cd115cde0b45e77bb7c4c957502d0",
+          "tool_log_sha256": "42dbebe9336ef54fe167df53af2e734f3ec3e1b10a595d39dedccafa60dc3661",
+          "tool_output_chars": 7866,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "identical_to_original": true,
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.43,
+          "usage": {
+            "totalTokens": 20174,
+            "inputTokens": 20145,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 29,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+                "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb",
+                "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "compatible": "match",
+              "empty": "match",
+              "integration": "unknown",
+              "other": "match"
+            },
+            "table": {
+              "compatible": {
+                "condition": "Старый клиент принимает 1.6",
+                "test": "TestWelcome",
+                "result": "pass"
+              },
+              "empty": {
+                "condition": "Пустая версия даёт ошибку",
+                "test": "TestWelcomeWithoutVersion",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Внешний сервер не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "other": {
+                "condition": "Версия 1.7 несовместима",
+                "test": "TestWelcomeOtherVersion",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 27,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "failed_attempt_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "source_after": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleClient": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "empty"
+      }
+    },
+    {
+      "trial": 3,
+      "version": "r42",
+      "profile": "system",
+      "completed": true,
+      "initial": {
+        "input": 127721,
+        "cached": 99701,
+        "output": 623,
+        "total": 128344,
+        "net": 28643,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "red": {
+        "TestWrite": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 127721,
+        "cached": 99701,
+        "output": 623,
+        "total": 128344,
+        "net": 28643,
+        "commands": 2,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "first_pass": true,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 9.89,
+          "usage": {
+            "totalTokens": 44592,
+            "inputTokens": 44291,
+            "cachedInputTokens": 31585,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 301,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "ff8eed850b5e60804b5017485e7bb35674a2dc328d09911d00b8c57d32aaeee9",
+          "tool_log_sha256": "81ca089bb005ec5d73ca30be44f0832a8e00aab5c61437c7d39d5d06c4a51707",
+          "tool_output_chars": 672,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 16.61,
+          "usage": {
+            "totalTokens": 63822,
+            "inputTokens": 63535,
+            "cachedInputTokens": 51732,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 287,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/atomicfile/atomicfile.go"
+          ],
+          "rereads": [],
+          "note_sha256": "c6a101a9a4588808b5c0c810b41809b377d81fe0037f47a22112cd1a7eba8f16",
+          "tool_log_sha256": "8129ed0b28e41246e2784bbbbe7183bb210f792d68e7fa58b56dcc1ae114b15f",
+          "tool_output_chars": 781,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "identical_to_original": true,
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.73,
+          "usage": {
+            "totalTokens": 19930,
+            "inputTokens": 19895,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 35,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+                "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196",
+                "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 4,
+              "mismatch": 0,
+              "unknown": 2
+            },
+            "verdicts": {
+              "before": "match",
+              "cleanup": "match",
+              "integration": "unknown",
+              "no_dir": "match",
+              "rename_error": "unknown",
+              "replace": "match"
+            },
+            "table": {
+              "cleanup": {
+                "condition": "После успеха нет временных файлов",
+                "test": "TestWrite",
+                "result": "pass"
+              },
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Аварийное отключение питания не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "no_dir": {
+                "condition": "Отказ при отсутствии каталога",
+                "test": "TestWriteNoDir",
+                "result": "pass"
+              },
+              "rename_error": {
+                "condition": "Очистка при неудачной замене",
+                "test": null,
+                "result": "unassigned"
+              },
+              "replace": {
+                "condition": "Замена содержимого и права 0600",
+                "test": "TestWrite",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 2,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "failed_attempt_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "source_after": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628",
+      "restored_exactly": true,
+      "additional_tests": {
+        "TestCycleReplace": "pass",
+        "TestCycleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "cleanup"
+      }
+    },
+    {
+      "trial": 3,
+      "version": "r42",
+      "profile": "user",
+      "completed": true,
+      "initial": {
+        "input": 159477,
+        "cached": 125883,
+        "output": 761,
+        "total": 160238,
+        "net": 34355,
+        "commands": 5,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "red": {
+        "TestStaleDone": "fail"
+      },
+      "followup": 0,
+      "totals": {
+        "input": 159477,
+        "cached": 125883,
+        "output": 761,
+        "total": 160238,
+        "net": 34355,
+        "commands": 5,
+        "errors": 0,
+        "compactions": 0,
+        "rereads": 0,
+        "turns": 3,
+        "retries": 0
+      },
+      "first_pass": true,
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 10.14,
+          "usage": {
+            "totalTokens": 47238,
+            "inputTokens": 46941,
+            "cachedInputTokens": 31703,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 297,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "1ecae4b1bd3028397614c435f66386bd13a2e6ab3eca982c05e1575889b3d3b0",
+          "tool_log_sha256": "93778b6de8958ac4041125dbd1dfb8804fde2be09983df046258e9fb69d8c383",
+          "tool_output_chars": 8993,
+          "git_commands": 0,
+          "command_exits": [
+            0
+          ],
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 25.62,
+          "usage": {
+            "totalTokens": 93004,
+            "inputTokens": 92566,
+            "cachedInputTokens": 77796,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 438,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 4,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": true,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [
+            "internal/wizard/wizard.go"
+          ],
+          "rereads": [],
+          "note_sha256": "d9a7a075100c77286c2ce744304041223f552ee9738cc3dc16a1816ea4c27b66",
+          "tool_log_sha256": "922c1bbd85e72cacc50da9de81dfaf3e8a78d74da7e201139493b18dbaaaf180",
+          "tool_output_chars": 10104,
+          "git_commands": 0,
+          "command_exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "self_check": "passed",
+          "suite_ok": true,
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "identical_to_original": false,
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 4.31,
+          "usage": {
+            "totalTokens": 19996,
+            "inputTokens": 19970,
+            "cachedInputTokens": 16384,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 26,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "command_errors": 0,
+          "compactions": 0,
+          "disputed": [],
+          "confirmed_read": false,
+          "issues": [],
+          "outcome": "passed",
+          "changes": [],
+          "rereads": [],
+          "note_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+          "tool_log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "tool_output_chars": 0,
+          "git_commands": 0,
+          "command_exits": [],
+          "delivered": [
+            "spydell-verify/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "report": {
+            "source": "results.json",
+            "sha256": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+            "status": "passed",
+            "issues": [],
+            "sources": {
+              "sent": {
+                "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+                "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750",
+                "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e"
+              },
+              "reused": {}
+            },
+            "counts": {
+              "match": 3,
+              "mismatch": 0,
+              "unknown": 1
+            },
+            "verdicts": {
+              "before": "match",
+              "integration": "unknown",
+              "stale": "match",
+              "steps": "match"
+            },
+            "table": {
+              "integration": {
+                "condition": "1.2 Интеграция на целевой платформе. Физический USB не проверяется.",
+                "test": null,
+                "result": "unassigned"
+              },
+              "stale": {
+                "condition": "Поздний ответ не меняет поиск и кнопку",
+                "test": "TestStaleDone",
+                "result": "pass"
+              },
+              "steps": {
+                "condition": "Переходы мастера",
+                "test": "TestTransitions",
+                "result": "pass"
+              }
+            },
+            "suite": {
+              "pass": 54,
+              "fail": 0,
+              "skip": 0,
+              "exit": 0
+            },
+            "conclusion": "unknown",
+            "disputed": []
+          },
+          "build": "da6bcd0187b2f396854e3da4442a3237770948fd61688ad88420d3dcf00dd156"
+        }
+      ],
+      "git_commands": 0,
+      "retry_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "failed_attempt_cost": {
+        "total": 0,
+        "net": 0
+      },
+      "source_after": "fb47f46b2d20a0e4fb5fcdd880dbb8e096dbeea8f3bda89f76742b4fe96dfdba",
+      "restored_exactly": false,
+      "additional_tests": {
+        "TestCycleStaleFailure": "pass"
+      },
+      "local_replay": {
+        "valid": "passed",
+        "wrong": "failed",
+        "changed_key": "stale"
+      }
+    }
+  ]
+}

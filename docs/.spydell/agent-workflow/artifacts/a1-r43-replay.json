@@ -1,0 +1,230 @@
+{
+  "build": "0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+  "revision": "0e2aab006257b4a1a7f52c0587b45bef4f52acf84dbac092bc5b88355eef706d",
+  "baseline": "a1-r42-cycles.json",
+  "baseline_sha256": "f11162659bba9ce15401f928a5b47cdee80b778acf8d18c81b9dcaa2af72f729",
+  "method": "saved_observations_only",
+  "totals": {
+    "measured": {
+      "sessions": 37,
+      "retries": 10,
+      "input": 1530055,
+      "cached": 1185682,
+      "output": 6920,
+      "total": 1536975,
+      "net": 351293
+    },
+    "excluded": {
+      "sessions": 19,
+      "retries": 10,
+      "input": 380038,
+      "cached": 277376,
+      "output": 776,
+      "total": 380814,
+      "net": 103438
+    },
+    "estimated": {
+      "sessions": 18,
+      "retries": 0,
+      "input": 1150017,
+      "cached": 908306,
+      "output": 6144,
+      "total": 1156161,
+      "net": 247855
+    }
+  },
+  "round3": {
+    "measured": {
+      "sessions": 9,
+      "retries": 0,
+      "input": 422525,
+      "cached": 334866,
+      "output": 1988,
+      "total": 424513,
+      "net": 89647
+    },
+    "excluded": {
+      "sessions": 3,
+      "retries": 0,
+      "input": 60010,
+      "cached": 49152,
+      "output": 90,
+      "total": 60100,
+      "net": 10948
+    },
+    "estimated": {
+      "sessions": 6,
+      "retries": 0,
+      "input": 362515,
+      "cached": 285714,
+      "output": 1898,
+      "total": 364413,
+      "net": 78699
+    }
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "profile": "contract",
+      "entry": "facts",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+      "answer_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 3,
+        "retries": 2,
+        "input": 60563,
+        "cached": 49152,
+        "output": 105,
+        "total": 60668,
+        "net": 11516
+      }
+    },
+    {
+      "trial": 1,
+      "profile": "system",
+      "entry": "facts",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+      "answer_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 4,
+        "retries": 3,
+        "input": 79634,
+        "cached": 51968,
+        "output": 213,
+        "total": 79847,
+        "net": 27879
+      }
+    },
+    {
+      "trial": 1,
+      "profile": "user",
+      "entry": "facts",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+      "answer_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 1,
+        "retries": 0,
+        "input": 19971,
+        "cached": 16384,
+        "output": 30,
+        "total": 20001,
+        "net": 3617
+      }
+    },
+    {
+      "trial": 2,
+      "profile": "contract",
+      "entry": "handoff",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+      "answer_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 1,
+        "retries": 0,
+        "input": 20186,
+        "cached": 9600,
+        "output": 33,
+        "total": 20219,
+        "net": 10619
+      }
+    },
+    {
+      "trial": 2,
+      "profile": "system",
+      "entry": "handoff",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+      "answer_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 4,
+        "retries": 3,
+        "input": 79615,
+        "cached": 51968,
+        "output": 215,
+        "total": 79830,
+        "net": 27862
+      }
+    },
+    {
+      "trial": 2,
+      "profile": "user",
+      "entry": "handoff",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+      "answer_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 3,
+        "retries": 2,
+        "input": 60059,
+        "cached": 49152,
+        "output": 90,
+        "total": 60149,
+        "net": 10997
+      }
+    },
+    {
+      "trial": 3,
+      "profile": "contract",
+      "entry": "context",
+      "snapshot": "1c9e78ce2183769ee7edcd96b3073a3881b97c776e3801df95f8b6c99eecd5df",
+      "answer_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 1,
+        "retries": 0,
+        "input": 20145,
+        "cached": 16384,
+        "output": 29,
+        "total": 20174,
+        "net": 3790
+      }
+    },
+    {
+      "trial": 3,
+      "profile": "system",
+      "entry": "context",
+      "snapshot": "f8cae3acbfd14b5348ef3e12581b56b010615ad9d0012d0474cfd883d2155793",
+      "answer_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 1,
+        "retries": 0,
+        "input": 19895,
+        "cached": 16384,
+        "output": 35,
+        "total": 19930,
+        "net": 3546
+      }
+    },
+    {
+      "trial": 3,
+      "profile": "user",
+      "entry": "context",
+      "snapshot": "5fe110f528b0c9bf4e2ea9a0a776cacc44e915bc243f7343047669df11af01d3",
+      "answer_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "matched": true,
+      "conclusion": "unknown",
+      "excluded": {
+        "sessions": 1,
+        "retries": 0,
+        "input": 19970,
+        "cached": 16384,
+        "output": 26,
+        "total": 19996,
+        "net": 3612
+      }
+    }
+  ],
+  "model_calls": 0
+}
