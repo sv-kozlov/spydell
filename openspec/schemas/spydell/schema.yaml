@@ -66,6 +66,7 @@ artifacts:
       Create specification files that define WHAT the system should do.
 
       A spec is a behavior contract, not an implementation plan.
+      For terminology and phrasing follow skills/spydell/references/language.md in the Spydell distribution.
 
       For each new ADDED requirement and its first scenario, create the spec shell from the template,
       then call Spydell MCP execute with operation=resource and kind=requirement. Use its ID and link.

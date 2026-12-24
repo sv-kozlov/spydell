@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spydell Glossary"
+  short_description: "Формирование и проверка предметного глоссария"
+  default_prompt: "Используй $spydell-glossary для уточнения понятий на примерах проекта и записи установленных терминов."

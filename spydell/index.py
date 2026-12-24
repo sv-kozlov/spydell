@@ -8,6 +8,7 @@ from pathlib import Path
 from . import links
 from .contracts import is_contract, structured_source_allowed
 from .state import identifier
+from .document_paths import allowed, safe
 
 RULES = {
     "AGENTS.md",
@@ -51,10 +52,6 @@ DESIGN = re.compile(
     r"(?:^|[/._-])(cjm|ux|ui|design|scenarios?|components?|tokens?|screens?|макеты|сценарии)(?:[/._-]|$)",
     re.IGNORECASE,
 )
-PRIVATE = re.compile(
-    r"(?:^|[-_.])(secrets?|credentials?|passwords?|passwd|private|api[-_]?key|id_rsa|env)(?:$|[-_.])",
-    re.IGNORECASE,
-)
 CONDITION = re.compile(
     r"\b(must|shall|never|нельзя|запрещ\w*|обязател\w*|не допуска\w*|ограничени\w*|совместим\w*)\b",
     re.IGNORECASE,
@@ -85,14 +82,6 @@ def kind(path):
     if Path(path).name == "map.md":
         return "decision"
     return "design" if DESIGN.search(path) else "doc"
-
-
-def allowed(name):
-    return (
-        (not name.startswith(".") or name in {".spydell", ".openspec.yaml"})
-        and not PRIVATE.search(name)
-        and name not in {"node_modules", "vendor", "__pycache__", "dist", "build"}
-    )
 
 
 def terms(text):
@@ -202,16 +191,7 @@ class _Query:
                     yield path
 
     def safe(self, path):
-        if Path(path).is_absolute() or "\x00" in path:
-            return False
-        current = self.root
-        for name in Path(path).parts:
-            if not allowed(name):
-                return False
-            current = current / name
-            if current.is_symlink() or current.is_dir() and (current / ".git").exists():
-                return False
-        return current.is_file() and current.stat().st_nlink == 1
+        return safe(self.root, path)
 
     def read(self, path, anchor="", source="", raw_evidence=False):
         path = str(Path(path))

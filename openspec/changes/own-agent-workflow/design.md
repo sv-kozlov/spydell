@@ -78,7 +78,7 @@
 
 Три [профиля](profiles.md) подключаются из единого источника по потребности. У них нет отдельного списка задач и собственных управляющих навыков.
 
-**Целевой состав — 15 навыков Spydell.** К пяти основным добавляются десять специалистов. Это `spydell-grilling`, `spydell-roadmap`, `spydell-spec-review`, `spydell-qa`, `spydell-ui-design`, `spydell-ui-review`, `spydell-pencil`, `spydell-critic`, `spydell-retro` и `spydell-architecture`. Внешние зависимости учитываются отдельно. Независимость определяется исполнителем и контекстом, одного переименования роли недостаточно.
+**Целевой состав — 16 навыков Spydell.** К пяти основным добавляются одиннадцать специалистов. Это `spydell-glossary`, `spydell-grilling`, `spydell-roadmap`, `spydell-spec-review`, `spydell-qa`, `spydell-ui-design`, `spydell-ui-review`, `spydell-pencil`, `spydell-critic`, `spydell-retro` и `spydell-architecture`. Внешние зависимости учитываются отдельно. Независимость определяется исполнителем и контекстом, одного переименования роли недостаточно.
 
 | Исходный навык | Подключаемая методика | Контрольный результат переноса |
 |---|---|---|

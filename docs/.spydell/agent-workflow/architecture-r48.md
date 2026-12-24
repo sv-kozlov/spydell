@@ -2,6 +2,10 @@
 
 Исходная проверка 23 декабря 2026 года. Изолированная сборка `4de91bd2`. Установлена из локального wheel в отдельном окружении. [Протокол измерений](artifacts/a1-r48.json) · [Результаты по ID](../../../openspec/changes/prepare-task-assignments/acceptance/results.json) · [Предыдущий отчёт R44](artifacts/a1-r44-assignments.json)
 
+## Проверка после Q26
+
+На `e49d87d2` подтверждены [59 позиций пакета поручений](../../../openspec/changes/prepare-task-assignments/acceptance/results.json). [Сверка оснований](applicability-e49d87d2.md) отделяет повтор на копиях CARDIO от проверки архивных записей. Сбой R20 относится к поиску решений в A1.
+
 ## Оптимизация чтения и поручений
 
 На `3f1a53e0` сверены [59 результатов](../../../openspec/changes/prepare-task-assignments/acceptance/results.json). Все 53 именных теста прошли. Шесть проверок CARDIO повторены на копиях и сохранённых данных без вызова моделей. [Объём повторной проверки и ограничения](applicability-3f1a53e0.md).

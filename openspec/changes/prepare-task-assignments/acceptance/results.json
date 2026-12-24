@@ -1,6 +1,6 @@
 {
   "revision": "b283d9390b85359821bb0a80d6144eda660a4cfe95908b39f9a24bf4ca3d018e",
-  "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+  "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -155,12 +155,12 @@
     {
       "id": "F7-CARDIO",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. Совпали 30 пар CLI и MCP, 15 восстановленных запросов и 60 вердиктов по сохранённым ответам R41. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · Совпали 30 пар CLI и MCP. Для 15 запросов и 60 вердиктов сохранено основание 3f1a53e0. Сверены архивные отпечатки запросов, ответов и число условий. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "CARDIO-cycles",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. По девяти сохранённым циклам R43 совпали 18 восстановленных запросов планирования и реализации. Новых сессий нет. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · По девяти циклам R43 сверены 18 архивных отпечатков планирования и реализации с протоколом 3f1a53e0. Новых сессий нет. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "test_local_facts",
@@ -175,7 +175,7 @@
     {
       "id": "CARDIO-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. Для девяти сохранённых циклов совпали таблицы и итоговые тексты. Интеграция остаётся unknown. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · Для девяти сохранённых циклов совпали таблицы и итоговые тексты. Интеграция остаётся unknown. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "test_plan_context",
@@ -195,7 +195,7 @@
     {
       "id": "CARDIO-plan-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. Для девяти сохранённых планов сверены фрагменты, повторное использование и восстановление после сжатия. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · Для девяти сохранённых планов сверены фрагменты, повторное использование и восстановление после сжатия. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "test_go_selection",
@@ -215,7 +215,7 @@
     {
       "id": "CARDIO-symbols",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. Для трёх задач и трёх профилей совпали диапазоны, выбранные по символам, и контрольные суммы фрагментов. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · Для трёх задач и трёх профилей совпали диапазоны, выбранные по символам, и контрольные суммы фрагментов. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "test_request_routing",
@@ -235,7 +235,7 @@
     {
       "id": "CARDIO-snapshot",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/architecture-r48.md · Повтор на 3f1a53e0 без модели. В трёх обращениях по пять вызовов OpenSpec. Сверены режимы full и unchanged, объём и порядок передачи на имитаторе. Протокол docs/.spydell/agent-workflow/artifacts/a1-3f1a53e0.json"
+      "proof": "docs/.spydell/agent-workflow/applicability-e49d87d2.md · В трёх обращениях по пять вызовов OpenSpec. Сверены режимы full и unchanged, объём и порядок передачи на имитаторе. Протокол docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json"
     },
     {
       "id": "test_storage_boundary",

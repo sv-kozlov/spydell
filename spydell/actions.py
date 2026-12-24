@@ -20,6 +20,7 @@ GUIDES = {
 
 def add_profiles(names, question):
     for pattern, page in [
+        ("глоссар|термин|язык специфик|glossary", "language"),
         ("вопрос|опрос|решени|диалог|конфликт", "dialogue"),
         ("профил|cjm|интерфейс|контракт|архитектур", "profiles"),
         ("пользовательск|cjm|экран", "profiles-user"),

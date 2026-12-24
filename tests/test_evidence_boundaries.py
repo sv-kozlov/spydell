@@ -155,9 +155,14 @@ class EvidenceBoundaries(unittest.TestCase):
         rows, _ = artifacts.matrix(d, set())
         first = next(r for r in rows if r["source"].endswith(":17"))
         self.assertEqual(set(first["checks"]), {"CLI / иная схема", "Q69"})
-        build = trace._legacy(d / "acceptance.md", "acceptance.md", [])[1]
+        recorded, build, _ = trace._legacy(d / "acceptance.md", "acceptance.md", [])
         self.assertEqual(readiness.revision(d), REVISION)
-        result = artifacts.report(d, REVISION, rows, rows, build)
+        current = artifacts.report(d, REVISION, rows, rows, build)
+        self.assertEqual(current["current"], recorded == REVISION)
+        if recorded != REVISION:
+            self.assertFalse(current["evidence_complete"])
+            self.assertIn("редакц", str(current["evidence_issues"]))
+        result = artifacts.report(d, recorded, rows, rows, build)
         self.assertEqual(result["unresolved_links"], [])
         self.assertTrue(result["current"])
         self.assertFalse(result["ambiguous_matrix_lines"])

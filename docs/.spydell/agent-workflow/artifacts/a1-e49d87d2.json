@@ -1,0 +1,928 @@
+{
+  "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+  "revision": "b283d9390b85359821bb0a80d6144eda660a4cfe95908b39f9a24bf4ca3d018e",
+  "baseline": "0.8.0.dev21+0b524369b68a88436efbce859b667b1193f0b40eae45e8c45d5fca4e2d82b3dc",
+  "cycles_sha256": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91",
+  "scope": "CARDIO",
+  "mode": "offline",
+  "model_calls": 0,
+  "fresh_cycles": 0,
+  "release_authorized": false,
+  "runs": [
+    {
+      "key": "1-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "source_not_confirmed"
+      ],
+      "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "invalid_conclusions"
+      ],
+      "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    }
+  ],
+  "commit": "eb50217c9da8272cc298ee7d83c29ed8588911aa",
+  "previous_build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+  "changed_runtime": {
+    "spydell/index.py": "e4c5cf19cb03626666b74688276fc16bebd86688fb3d9449db4ea79fba30da46"
+  },
+  "source_files_verified": 55,
+  "tests": {
+    "successful_runs": 657,
+    "log_sha256": "503e42e33b2beb1cdb2adeb2092e1c4f9099a4e6bc63e0bf25e154e57565f31c",
+    "test_files_verified": 56
+  },
+  "a1_revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "assignments_revision": "b283d9390b85359821bb0a80d6144eda660a4cfe95908b39f9a24bf4ca3d018e",
+  "a1": {
+    "original_evidence_sha256": "835129ae6ab7af7c18838cc2a9116949937cd6e11f18b92ddc41f33169c2befb",
+    "ids": 225,
+    "matrix_sha256": "a6f051455f2846330dde31eaf21ccf5c0732b86981a4ffb718fd48c50c04fc12",
+    "matrix_rows": 320,
+    "paths": 66,
+    "test_ids_with_supplements": 89,
+    "direct_change_tests": {
+      "Индекс / выборочное чтение кода": [
+        "test_index.ContextTest.test_code_and_contracts"
+      ],
+      "Индекс / изменения рабочей копии": [
+        "test_index.ContextTest.test_incremental_links"
+      ],
+      "Индекс / недоступный макет": [
+        "test_index.ContextTest.test_cjm"
+      ],
+      "Индекс / область автоматического чтения": [
+        "test_index.ContextTest.test_archive"
+      ],
+      "Индекс / первый запрос": [
+        "test_index.ContextTest.test_distinct_roots",
+        "test_index.ContextTest.test_incremental_links"
+      ],
+      "Индекс / путь человека и дизайн": [
+        "test_index.ContextTest.test_cjm"
+      ],
+      "Индекс / смена области доступа": [
+        "test_index.ContextTest.test_distinct_roots"
+      ],
+      "Индекс / смена статуса документа": [
+        "test_index.ContextTest.test_archive"
+      ],
+      "Связи / неоднозначный номер": [
+        "test_index.ContextTest.test_scoped_decisions"
+      ]
+    },
+    "direct_change_controls": [
+      "Q27",
+      "Связи / существующий Markdown",
+      "Утилита / повторное чтение графа",
+      "Утилита / поиск и изоляция",
+      "Утилита / полнота связей"
+    ],
+    "qa_regraded": 0,
+    "technical_qa_rechecked": [
+      "Q23",
+      "Q24",
+      "Q25",
+      "Q26",
+      "Q27",
+      "Q37",
+      "Q67",
+      "Q68",
+      "Q69",
+      "Q74"
+    ],
+    "qa_cli_mcp_pairs": 23,
+    "q26": {
+      "blockers": {
+        "1.1": [
+          "design.md:2 — - [ ] 1.1 R1_Q2 — срок?"
+        ]
+      },
+      "selected": [
+        {
+          "copy": "partial",
+          "path": "docs/.spydell/topic/map.md",
+          "line": 1,
+          "version": "c483dae34fcb55a2609f559f559c38f8bbe9c30bcdc9cd7db98e0834446385f2",
+          "matched": true
+        },
+        {
+          "copy": "cardio",
+          "path": "docs/.spydell/hronos3-client/map.md",
+          "line": 161,
+          "version": "be1af223276c5cef140e73d0bb961b758f7769a4ce4dfbc68d15fb810b7a9a3b",
+          "matched": true
+        },
+        {
+          "copy": "cardio",
+          "path": "docs/.spydell/kairost-site/map.md",
+          "line": 69,
+          "version": "55dac6cd46174cce77dd6f4354d73057a7896320a303c1ebe79d07b7af9fff43",
+          "matched": true
+        }
+      ]
+    },
+    "adjacent_controls": {
+      "Alpha": [
+        [
+          "openspec/changes/records/tasks.md",
+          1
+        ],
+        [
+          "docs/.spydell/notice.md",
+          1
+        ]
+      ],
+      "Alpha_rule": [
+        [
+          "openspec/changes/records/tasks.md",
+          1
+        ],
+        [
+          "docs/.spydell/notice.md",
+          1
+        ]
+      ],
+      "Beta": [
+        [
+          "openspec/changes/records/tasks.md",
+          1
+        ],
+        [
+          "docs/.spydell/notice.md",
+          1
+        ]
+      ],
+      "Beta_rule": [
+        [
+          "openspec/changes/records/tasks.md",
+          1
+        ],
+        [
+          "docs/.spydell/notice.md",
+          1
+        ]
+      ],
+      "Q27": [
+        [
+          [
+            "openspec/specs/pay/spec.md",
+            1,
+            "# Срок хранения\nСрок хранения: 30 дней"
+          ]
+        ],
+        [
+          [
+            "openspec/changes/archive/old/specs/pay/spec.md",
+            1,
+            "# Срок хранения\nСрок хранения: 7 дней"
+          ],
+          [
+            "openspec/specs/pay/spec.md",
+            1,
+            "# Срок хранения\nСрок хранения: 30 дней"
+          ]
+        ],
+        [
+          [
+            "openspec/specs/pay/spec.md",
+            1,
+            "# Срок хранения\nСрок хранения: 30 дней"
+          ]
+        ]
+      ],
+      "dependencies": [
+        [
+          "1.1",
+          "1.2"
+        ],
+        [
+          "1.1"
+        ],
+        [
+          "1.1"
+        ]
+      ]
+    },
+    "failed": {
+      "id": "Связи / существующий Markdown",
+      "previous": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "ask R10 без метаданных вернул требование, R9_Q11 из map.md:2 и design.md:1 по ссылке ../../design.md#повтор. Позиции сверены, файлы не изменились.",
+        "source": "acceptance.md:197"
+      },
+      "scenario": "R20",
+      "query": "ask R10",
+      "control": "proposal.md links to topic/map.md",
+      "runs": [
+        {
+          "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+          "mode": "bare",
+          "cli_mcp_equal": true,
+          "complete": true,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/topic/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [],
+          "files_unchanged": true,
+          "authorized": false
+        },
+        {
+          "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+          "mode": "linked",
+          "cli_mcp_equal": true,
+          "complete": true,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/topic/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [],
+          "files_unchanged": true,
+          "authorized": false
+        },
+        {
+          "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+          "mode": "bare_again",
+          "cli_mcp_equal": true,
+          "complete": true,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/topic/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [],
+          "files_unchanged": true,
+          "authorized": false
+        },
+        {
+          "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+          "mode": "bare",
+          "cli_mcp_equal": true,
+          "complete": false,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [
+            "openspec/changes/v2/specs/pay/spec.md — не найден однозначный адрес R9_Q11"
+          ],
+          "files_unchanged": true,
+          "authorized": false
+        },
+        {
+          "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+          "mode": "linked",
+          "cli_mcp_equal": true,
+          "complete": true,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/topic/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [],
+          "files_unchanged": true,
+          "authorized": false
+        },
+        {
+          "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+          "mode": "bare_again",
+          "cli_mcp_equal": true,
+          "complete": false,
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "issues": [
+            "openspec/changes/v2/specs/pay/spec.md — не найден однозначный адрес R9_Q11"
+          ],
+          "files_unchanged": true,
+          "authorized": false
+        }
+      ]
+    }
+  },
+  "archived_only": {
+    "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+    "f7_requests": 15,
+    "f7_verdicts": 60,
+    "cycle_requests": 18
+  },
+  "snapshot": [
+    {
+      "op": "handoff",
+      "mode": "full",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.436,
+      "rpc": [
+        "thread/inject_items",
+        "turn/start"
+      ],
+      "size": 5014,
+      "delivery": true
+    },
+    {
+      "op": "handoff",
+      "mode": "unchanged",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.418,
+      "rpc": [
+        "turn/start"
+      ],
+      "size": 2318,
+      "delivery": true
+    },
+    {
+      "op": "context",
+      "mode": "unchanged",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.474,
+      "rpc": [
+        "turn/start"
+      ],
+      "size": 2318,
+      "delivery": true
+    }
+  ],
+  "cli_mcp": {
+    "contract/explore/context": "28f426f6fd5fcf655bfa3ae10e23094e957db0340514216d6b407500e826adf1",
+    "contract/explore/handoff": "f66149fa49eea6f8c63f173a5957355def24f771cd25bf912e54b32cba05e374",
+    "contract/implement/context": "c888c95e20f22efaecf039cb199b135c4dc2343adbda92992751a2b9dfc3ca96",
+    "contract/implement/handoff": "b908e4e6af2c3a19a3feb4bf9c5e0e488a5a44824f14fc29ee0835413c638d72",
+    "contract/plan/context": "5688f729cf27f613239760cec9b9789dcf203ded11d97e1917d1e1562e5c77a7",
+    "contract/plan/handoff": "ef1b3331aaa6a7f6b4cb5219226bc64f65c24916986e48821e6c8b6c4b71cd7e",
+    "contract/spec/context": "2bb4a5c3dd783ae30c2338bfeeddcbeef2cc27455a2033f27f0dc41a0e1eb0b8",
+    "contract/spec/handoff": "a012286812502d3710adff6f53ef394ca72850c5c682d78857e32cb76c379d95",
+    "contract/verify/context": "c3bee2f2b7ff793cdac71e985cd365a46c6b5530b8334a56d3cfa21b724a6e14",
+    "contract/verify/handoff": "e0c075bfc4fc770461e088ca0faba7018c1b2b09b563ed6bc05999eeb7b9146c",
+    "system/explore/context": "c225c9f36e264f89db6391026304e1595a5b096641415087797da6c38757242d",
+    "system/explore/handoff": "7c590b214dbe2185f21990b99ad4b52fe08c1d352b24db3f124b08fda8cb291d",
+    "system/implement/context": "b703d23136e5bd703ea6452b109e3c7068897bbab6c978f788fae7400f6aeec6",
+    "system/implement/handoff": "b673d0965fd9ed60144a6859d7cf17dd9392407b79937eea009616cab2310081",
+    "system/plan/context": "72d940beba8242745083cf0207598b5f2d15505be6963110d735c089f36b5438",
+    "system/plan/handoff": "f1fd7931de470eccccc3129edb270be7ae51a63e074e6e728c3b197f8559c6ff",
+    "system/spec/context": "d723e761077e272c68afd52ab0d80f0b1bbc0b9015789e705b5d1c683a028ce2",
+    "system/spec/handoff": "c2119d630d9697d827231e8c3f1a715d1cb0cf226d92e75f726204eb837cd047",
+    "system/verify/context": "65fc8862c6ed7d9708c1859dc6ea07c7ea0e7a6df0321cdb68e0d92a4aca5f5f",
+    "system/verify/handoff": "775285562696cbfc02c56383d778ec3794eb96591f6e396cdf267198fd5d1642",
+    "user/explore/context": "783b74f7330a39215332f45c33564398eb5736c78d07b569ec422287055fb7db",
+    "user/explore/handoff": "a8f328be66465ae187b9712832bbb4c854b1767d208207f9ee74ede80a0a7ab9",
+    "user/implement/context": "f38515d54ecfbb9eaf9a5df4e1281d967c52256b376c25397c3c52357e61d25a",
+    "user/implement/handoff": "9e9e9556ad2c57d246f0f34cb1c3ca21d27f69b9a687dfd8a5f9c48052de7a18",
+    "user/plan/context": "c474787024da341914b1b959cb300515df3125df24e91fa145226525f2e07a4f",
+    "user/plan/handoff": "e8a731bd51da888d0e62d3678f14021c5873fd13b08fb7edf799419096fdd3b2",
+    "user/spec/context": "700562097f23768e833849ff1fbacddbcb594f6e33e8205e2250ece84c1e9874",
+    "user/spec/handoff": "fb420b0739ec4becc177b5c0ead5fa040f9ee640d236d0b5dd8a8396adb2c5d3",
+    "user/verify/context": "12cf2f14f5222648cdf9fed2e9ff0469770b78f4eec1374505c428e16b794956",
+    "user/verify/handoff": "0ff6ccc0ee34570019faa83bc86b608ed34497a28650457b55f2616d3df3177a"
+  },
+  "plugin": {
+    "version": "0.8.1",
+    "source": "local",
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "changes": [
+      {
+        "name": "own-agent-workflow",
+        "step": "verify",
+        "issues": []
+      },
+      {
+        "name": "hronos-device-picker",
+        "step": "blocked",
+        "issues": [
+          "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+          "Нет acceptance/spec-matrix.md",
+          "acceptance/spec-review.md — требуется независимое заключение"
+        ]
+      }
+    ],
+    "configs": [
+      "unknown",
+      "ok"
+    ],
+    "roots_match": true,
+    "identical_files": 506,
+    "tree_sha256": "badd51185ea9b2d590fd194ae6adfb2ed9ec52e793f7b83eecc5064a8dce22d8"
+  },
+  "rollback": [
+    {
+      "build": "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [
+            "3.5"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    },
+    {
+      "build": "e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    },
+    {
+      "build": "40e4c6eb474cb02baafdd93fe604ed71c5f0091b5f06aa63b44ff96492eafdfb",
+      "projects": {
+        "user": {
+          "ready": [
+            "2.4"
+          ],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "1.3": [],
+            "1.4": [],
+            "1.5": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "2.4": []
+          },
+          "progress": {
+            "total": 9,
+            "complete": 8,
+            "remaining": 1
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        },
+        "system": {
+          "ready": [],
+          "dependencies": {
+            "1.1": [],
+            "1.2": [],
+            "2.1": [],
+            "2.2": [],
+            "2.3": [],
+            "3.1": [],
+            "3.2": [],
+            "3.3": [],
+            "3.4": [],
+            "3.5": [],
+            "4.1": [],
+            "4.2": []
+          },
+          "progress": {
+            "total": 12,
+            "complete": 12,
+            "remaining": 0
+          },
+          "issues": [
+            "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+            "Нет acceptance/spec-matrix.md",
+            "acceptance/spec-review.md — требуется независимое заключение"
+          ]
+        }
+      }
+    }
+  ]
+}

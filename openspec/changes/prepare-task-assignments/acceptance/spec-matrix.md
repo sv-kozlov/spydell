@@ -3,6 +3,9 @@
 | F7.1 Подготовка поручения по действию и профилям | Пять действий для трёх профилей | spydell/assignments.py | test_assignment_matrix | 1.1 |
 | F7.1 Подготовка поручения по действию и профилям | Маршрут из плана | spydell/resource_writer.py | test_assignment_task_markers; test_assignment_resource; test_bundle_task_profile | 1.1 |
 | F7.1 Подготовка поручения по действию и профилям | Совместная работа и неоднозначность | spydell/assignments.py | test_assignment_profiles; test_assignment_validation | 1.1 |
+| F7.1 Подготовка поручения по действию и профилям | Выбор навыков ревью | spydell/assignments.py, spydell/artifacts.py | test_review_selection; test_review_selected_checks_and_terms | 1.1 |
+| F7.1 Подготовка поручения по действию и профилям | Границы словаря при передаче | spydell/glossary.py | test_missing_map_never_replaces_selected_domain | 1.1 |
+| F7.1 Подготовка поручения по действию и профилям | Пример разметки в проверяемом тексте | spydell/glossary.py, spydell/trace.py | test_comment_markers_in_code_preserve_following_prose | 1.1 |
 | F7.2 Доставка и проверка поручения | Повтор и смена получателя | spydell/artifacts.py | test_assignment_repeat | 1.2 |
 | F7.2 Доставка и проверка поручения | Поведение агента на CARDIO | spydell/core.py | F7-CARDIO | 1.3, 1.4, 1.5 |
 | F7.2 Доставка и проверка поручения | Однократная загрузка инструкций | spydell/assignments.py, spydell/artifacts.py | test_assignment_loading_rule | 1.4 |

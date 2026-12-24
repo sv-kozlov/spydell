@@ -21,7 +21,7 @@ SYSTEM_TEMP = tempfile.gettempdir()
 SOURCE = Path(__file__).resolve().parents[1]
 MAIN = {"spydell", "spydell-plan", "spydell-spec", "spydell-implement", "spydell-verify"}
 SPECIALISTS = {"spydell-" + s for s in (
-    "grilling", "roadmap", "spec-review", "qa", "ui-design", "ui-review",
+    "grilling", "glossary", "roadmap", "spec-review", "qa", "ui-design", "ui-review",
     "pencil", "critic", "retro", "architecture",
 )}
 RETIRED = {"spydell-" + s for s in ("ai-agents", "evaluator", "systems", "triz", "unslop")}

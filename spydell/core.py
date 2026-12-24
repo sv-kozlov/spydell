@@ -160,6 +160,18 @@ class Reader:
         build=None,
         **options,
     ):
+        if operation == "glossary":
+            from .glossary import audit
+            from .task_files import files
+
+            root = self.project.planning
+            if not change:
+                return audit(root, domain=options.get("domain"), paths=paths)
+            state = self.project.read(change)
+            sources = sorted((state.directory / "specs").rglob("*.md")) + files(root, change)
+            result = audit(root, state.directory, paths=[str(p.relative_to(root)) for p in sources])
+            state.check_current()
+            return result
         if operation == "resource_edit":
             from .resource_editor import edit
 

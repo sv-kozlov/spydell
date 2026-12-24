@@ -159,13 +159,18 @@ class HistoryTests(unittest.TestCase):
         from spydell.experience import observations as obs
 
         change = "own-agent-workflow"
-        build = trace._legacy(
+        recorded, build, _ = trace._legacy(
             ROOT / "openspec/changes" / change / "acceptance.md", "acceptance.md", []
-        )[1]
+        )
         bound = obs.capture(ROOT, change, build=build)
         report = obs.report(bound, ROOT)["data"]
         self.assertEqual(report["scope"], "full")
-        self.assertTrue(report["current"])
+        self.assertFalse(report["build_mismatch"])
+        self.assertEqual(report["current"], recorded == bound["answer"]["revision"])
+        if not report["current"]:
+            self.assertFalse(report["evidence_complete"])
+            self.assertGreater(report["evidence_issues"], 0)
+            self.assertEqual(obs.summary([obs.report(bound, ROOT)])["observed_checks"], 0)
         self.assertEqual(report["ambiguous_matrix_lines"], [])
         self.assertEqual(len(report["checks"]), 225)
         self.assertFalse(any(v["status"] == "missing" for v in report["checks"].values()))

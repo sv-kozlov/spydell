@@ -17,6 +17,16 @@ def revision(directory: Path) -> str:
     if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec':
         from .task_files import files as task_files
         tracked = {p.relative_to(directory).as_posix() for p in task_files(directory.parents[2], directory.name)}
+        from .glossary import project_file
+
+        try:
+            vocabulary = project_file(directory.parents[2], directory)
+        except (ValueError, OSError):
+            digest.update(b"glossary:unresolved\0")
+        else:
+            if vocabulary:
+                digest.update(b"glossary\0" + vocabulary.relative_to(directory.parents[2]).as_posix().encode()
+                              + b"\0" + vocabulary.read_bytes() + b"\0")
     for path in sorted(directory.rglob("*")):
         name = path.relative_to(directory).as_posix()
         if not path.is_file() or name in {

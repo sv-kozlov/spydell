@@ -19,6 +19,9 @@ CASES = json.loads((ROOT / "evals/methods.json").read_text(encoding="utf-8"))
 
 class TransferredMethods(unittest.TestCase):
     def test_only_supported_calls(self):
+        from evals.architecture_check import MAIN, SPECIALISTS
+        from spydell.doctor import SKILLS as catalog
+
         names = {
             "spydell",
             "spydell-plan",
@@ -26,6 +29,7 @@ class TransferredMethods(unittest.TestCase):
             "spydell-implement",
             "spydell-verify",
             "spydell-grilling",
+            "spydell-glossary",
             "spydell-roadmap",
             "spydell-spec-review",
             "spydell-qa",
@@ -36,6 +40,12 @@ class TransferredMethods(unittest.TestCase):
             "spydell-retro",
             "spydell-architecture",
         }
+        self.assertEqual(MAIN | SPECIALISTS, names)
+        self.assertEqual(set(catalog), names)
+        routing = json.loads((ROOT / "evals/routing.json").read_text(encoding="utf-8"))
+        expected = {case["expect"] for case in routing["cases"]}
+        self.assertEqual({name for name in expected if name.startswith("spydell")}, names)
+        self.assertTrue({"code-review", "ponytail-review"} <= expected & routing["competitors"].keys())
         self.assertEqual(
             {p.parent for p in SKILLS.rglob("SKILL.md")},
             {SKILLS / name for name in names},

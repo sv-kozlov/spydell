@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from .doctor import SKILLS
+from .trace import CASE
 
 # A plan selects work. The existing "tasks" action authors task documents.
 ACTIONS = {
@@ -102,7 +103,20 @@ def instructions(skills, profiles):
     return result
 
 
-def prepare(action, requested, description, rows, include):
+def _review(profiles, rows, required, glossary):
+    """Keep independent reviewers and optional external tools outside the author's load."""
+    if "user" in profiles or any(CASE.fullmatch(k) for row in rows for k in row.get("checks", ())):
+        required.append("spydell-qa")
+    if glossary and (glossary.get("issues") or glossary.get("warnings")):
+        required.append("spydell-glossary")
+    independent = "contract" in profiles or "spydell-spec-review" in required
+    return {
+        "independent": ["spydell-spec-review"] if independent else [],
+        "code_quality": ["ponytail-review", "code-review"],
+    }
+
+
+def prepare(action, requested, description, rows, include, *, glossary=None):
     task_profiles, specialists = task_settings(description)
     declared = set()
     for row in rows:
@@ -124,6 +138,9 @@ def prepare(action, requested, description, rows, include):
     profiles = [p for p in PROFILES if p in declared]
     skill, boundary, _ = MATRIX[action, profiles[0]]
     required = [skill, *specialists.get(action, [])]
+    if action == "verify":
+        review = _review(profiles, rows, required, glossary)
+        required = list(dict.fromkeys(required))
     docs = instructions(required, profiles)
     result = dict(
         action=action, skill=skill, profiles=profiles, required_skills=required,
@@ -152,6 +169,8 @@ def prepare(action, requested, description, rows, include):
         ),
         delivery="inline" if include else "references",
     )
+    if action == "verify":
+        result["review"] = review
     if include:
         result["instructions"] = docs
     return result

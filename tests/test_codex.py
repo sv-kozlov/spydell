@@ -66,7 +66,8 @@ class CodexDelivery(unittest.TestCase):
         initial = copy.deepcopy(v)
         payload, receipt = self.session.prepare(v)
         self.assertEqual(v, initial)
-        self.assertEqual(len(receipt["sent"]), 2)
+        self.assertEqual(set(receipt["sent"]), {"spydell-verify/SKILL.md", "spydell-qa/SKILL.md",
+                                                "spydell/references/profiles-user.md"})
         self.assertNotIn("instructions", payload["assignment"])
         self.assertNotIn("sources", payload["assignment"])
         method, request = self.rpc.request.call_args.args
@@ -86,16 +87,16 @@ class CodexDelivery(unittest.TestCase):
         self.rpc.request.assert_called_once()
         mixed = fixture()
         mixed["assignment"] = assignments.prepare("verify", ["user", "contract"],
-            "[required-skills.verify: spydell-qa]", [], True)
+            "[required-skills.verify: spydell-qa, spydell-ui-review]", [], True)
         mixed["version"] = "v2"
         receipt = self.session.prepare(mixed)[1]
-        self.assertEqual(set(receipt["sent"]), {"spydell-qa/SKILL.md",
+        self.assertEqual(set(receipt["sent"]), {"spydell-ui-review/SKILL.md",
                                                 "spydell/references/profiles-contract.md"})
-        self.assertEqual(len(receipt["reused"]), 2)
+        self.assertEqual(len(receipt["reused"]), 3)
         fresh = Harness(self.rpc, "t2")
         with self.assertRaises(ValueError):
             fresh.prepare(again)
-        self.assertEqual(len(fresh.prepare(fixture())[1]["sent"]), 2)
+        self.assertEqual(len(fresh.prepare(fixture())[1]["sent"]), 3)
 
     def test_codex_compaction(self):
         v = fixture()
@@ -111,7 +112,7 @@ class CodexDelivery(unittest.TestCase):
             self.session.confirm(v, receipt)
             self.assertIsNone(self.session.previous)
             _, receipt = self.session.prepare(v)
-            self.assertEqual(len(receipt["sent"]), 2)
+            self.assertEqual(len(receipt["sent"]), 3)
             self.session.confirm(v, receipt)
         body = next(iter(v["assignment"]["instructions"].values()))
         self.assertEqual(self.session.rereads("ok"), [])

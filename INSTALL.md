@@ -1,6 +1,6 @@
 # Установка
 
-Кандидат A1 проверяется в отдельном окружении клиента. Начните с пустого `--skills-dir`. Для обновления копии есть [защищённый переход](#переход-между-версиями). Общую установку сохраняйте до приёмки.
+Кандидат A1 проверяется в отдельном окружении клиента. Начните с пустого `--skills-dir`. Проверьте 16 навыков (5 основных и 11 специалистов, включая `spydell-glossary`), справочник `spydell/references/language.md` и 10 инструментов MCP. Для обновления копии есть [защищённый переход](#переход-между-версиями). Общую установку сохраняйте до приёмки.
 
 Репозиторий приватный: для установки нужен доступ к `sv-kozlov/spydell` через git
 (`gh auth login` или SSH-ключ GitHub).
@@ -17,7 +17,7 @@
 | Codex | Установка навыков и `codex exec` проверены запуском; навыки Matt, `$wayfinder` и хуки ponytail в Codex не проверялись |
 | Gemini CLI и другие | Не проверялись; имена навыков — по списку доступных в среде, модели — по разведке ([orchestration.md](skills/spydell/references/orchestration.md)) |
 
-Пакет CLI и MCP содержит тексты 15 навыков для [подготовки поручений](docs/reader.md#поручение-задачи). При обновлении используйте одну редакцию программы и навыков.
+Пакет CLI и MCP содержит тексты 16 навыков для [подготовки поручений](docs/reader.md#поручение-задачи). При обновлении используйте одну редакцию программы и навыков.
 
 Для [отчёта по снимку тестов](docs/reader.md#сверка-по-именам-тестов) достаточно CLI Spydell с командой `spydell facts`. Установка Codex и доступ к модели не требуются.
 
@@ -103,9 +103,11 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 [skills/spydell/assets/agents-block.md](skills/spydell/assets/agents-block.md): superpowers сам ставит AGENTS.md
 проекта выше своих навыков.
 
+[Формирование глоссария](skills/spydell-glossary/SKILL.md) входит в Spydell. Отдельная установка `domain-modeling` для этого не требуется. Обновите также схему проекта и блок AGENTS.md по инструкции ниже.
+
 ### Matt Pocock
 
-Spydell использует `research`, `domain-modeling`, `prototype`, `tdd`, `diagnosing-bugs`
+Spydell использует `research`, `prototype`, `tdd`, `diagnosing-bugs`
 и `code-review`; по условиям — `wayfinder`. Они ставятся из marketplace Matt:
 
 ```bash
@@ -126,7 +128,7 @@ codex plugin add mattpocock-skills@mattpocock
 `wayfinder`, `to-spec`, `to-tickets`, `grill-me`, `handoff` и ряд других помечены
 `disable-model-invocation`: агент не может вызвать их сам. Когда процессу нужен Wayfinder,
 Spydell готовит передачу и просит пользователя запустить `/wayfinder` (Claude Code)
-или `$wayfinder` (Codex). `research`, `domain-modeling`, `prototype`, `tdd`,
+или `$wayfinder` (Codex). `research`, `prototype`, `tdd`,
 `diagnosing-bugs` и `code-review` агент вызывает сам.
 Затем выполните `setup-matt-pocock-skills` в проекте для выбора tracker и размещения документов;
 при использовании Spydell согласуйте его с существующими каноническими документами, не создавайте дубли.
@@ -135,8 +137,7 @@ Matt обновляется отдельно; после обновления с
 
 ### Ponytail (по желанию)
 
-Наименьшее полное изменение при реализации, ревью качества кода в приёмке волны (`ponytail-review`
-вместо `code-review`) и реестр осознанных упрощений (`ponytail-debt`):
+Наименьшее полное изменение при реализации, [ревью качества кода](docs/reader.md#выбор-навыков-ревью) в приёмке волны и реестр осознанных упрощений (`ponytail-debt`):
 
 ```bash
 claude plugin marketplace add DietrichGebert/ponytail

@@ -237,7 +237,9 @@ def _fail(error):
 
 
 def stamp(directory):
-    return {
+    from .glossary import project_stamp
+
+    return project_stamp(directory) | {
         f: (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size, stat.st_ino)
         for f in directory.rglob("*")
         if f.is_file()

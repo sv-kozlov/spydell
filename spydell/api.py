@@ -51,7 +51,7 @@ SCHEMAS = {
         "type": "object",
         "additionalProperties": False,
         "required": ["operation"],
-        "if": {"properties": {"operation": {"enum": ["next", "questions"]}}},
+        "if": {"properties": {"operation": {"enum": ["next", "questions", "glossary"]}}},
         "else": {"required": ["change"]},
         "properties": {
             "operation": {
@@ -61,6 +61,7 @@ SCHEMAS = {
                     "readiness",
                     "dependencies",
                     "coverage",
+                    "glossary",
                     "action",
                     "incoming",
                     "questions",
@@ -69,6 +70,7 @@ SCHEMAS = {
                     *VIEWS,
                 ],
             },
+            "domain": {**TEXT, "description": "Имя контекста GLOSSARY-MAP.md для glossary без пакета"},
             "brief": {
                 **TEXT,
                 "description": "Цель для краткой сверки проекта до утверждения очереди",
@@ -154,7 +156,9 @@ def validate(name, args):
             raise ValueError("Укажите goal только для context или handoff")
         if {"criterion", "constraints"} & args.keys() and not ({"goal", "brief"} & args.keys()):
             raise ValueError("Для критерия и ограничений укажите goal или brief")
-        if op not in ("next", "questions") and "change" not in args:
+        if "domain" in args and (op != "glossary" or "change" in args):
+            raise ValueError("Укажите domain только для glossary без пакета")
+        if op not in ("next", "questions", "glossary") and "change" not in args:
             raise ValueError("Укажите пакет через --change")
         if op == "questions":
             if ("paths" not in args or len(args["paths"]) != 1
@@ -215,7 +219,10 @@ def validate(name, args):
                 raise ValueError("Укажите действие проверки")
         elif "action" in args:
             raise ValueError("Действие доступно для action, context и handoff")
-        if (op in ("incoming", "questions")) != ("paths" in args) or args.get("paths") == []:
+        if op == "glossary" and "paths" in args:
+            if "change" in args or not args["paths"]:
+                raise ValueError("Для glossary укажите пакет или список документов")
+        elif (op in ("incoming", "questions")) != ("paths" in args) or args.get("paths") == []:
             raise ValueError("Укажите старый адрес только для incoming")
         if (
             {"task", "proposed"} & args.keys()

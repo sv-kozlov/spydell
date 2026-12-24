@@ -31,18 +31,36 @@ class _Scenario(NamedTuple):
 
 def _lines(path, *, preserve_indent=False):
     """Keep source line numbers while ignoring fenced examples and comments."""
+    return _visible_lines(path.read_text(encoding="utf-8"), preserve_indent=preserve_indent)
+
+
+def _visible_lines(body, *, preserve_indent=False, prose=False):
     fence = None
     comment = False
-    for line, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for line, raw in enumerate(body.splitlines(), 1):
         text = raw.strip()
         if fence:
             if text.startswith(fence) and not text.strip(fence[0]):
                 fence = None
             continue
-        if comment or text.startswith("<!--"):
+        if not comment:
+            if match := re.match(r"```+|~~~+", text):
+                fence = match[0]
+                continue
+        if prose:
+            # Only prose can open a comment. A literal <!-- in code is inert.
+            if comment:
+                _, end, text = text.partition("-->")
+                if not end:
+                    continue
+                comment = False
+            text = re.sub(r"(`+)[^`\n]*\1", " ", text)
+            text = re.sub(r"<!--.*?-->", " ", text)
+            text, start, _ = text.partition("<!--")
+            comment = bool(start)
+            yield line, text.strip()
+        elif comment or text.startswith("<!--"):
             comment = "-->" not in text
-        elif match := re.match(r"```+|~~~+", text):
-            fence = match[0]
         else:
             yield line, raw.rstrip() if preserve_indent else text
 

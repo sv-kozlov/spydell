@@ -1,0 +1,692 @@
+{
+  "build": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+  "base_commit": "da8c5e6",
+  "working_tree": true,
+  "model_calls": 0,
+  "packages": {
+    "own-agent-workflow": {
+      "revision": "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59",
+      "strict_valid": true,
+      "progress": {
+        "total": 57,
+        "complete": 57,
+        "remaining": 0
+      },
+      "issues": [
+        "acceptance/spec-review.md — подтвердить редакцию плана"
+      ],
+      "current": false,
+      "evidence_complete": false,
+      "evidence_issues": [
+        "acceptance.md — не подтверждена текущая редакция плана",
+        "acceptance.md — отсутствует или не совпадает сборка",
+        "acceptance/qa-report.md — не подтверждена текущая редакция плана",
+        "acceptance/qa-report.md — отсутствует или не совпадает сборка",
+        "acceptance.md:199: Связи / существующий Markdown — failed, проверить доказательство"
+      ],
+      "checks": 225
+    },
+    "prepare-task-assignments": {
+      "revision": "60b91a632ffe95aab7d8a0d1c661d768274b5c89cad86597ac232db36292d25b",
+      "strict_valid": true,
+      "progress": {
+        "total": 16,
+        "complete": 16,
+        "remaining": 0
+      },
+      "issues": [],
+      "current": false,
+      "evidence_complete": false,
+      "evidence_issues": [
+        "acceptance/results.json — не подтверждена текущая редакция плана",
+        "acceptance/results.json — отсутствует или не совпадает сборка",
+        "Нет результата test_review_selection в acceptance/results.json",
+        "Нет результата test_review_selected_checks_and_terms в acceptance/results.json",
+        "Нет результата test_missing_map_never_replaces_selected_domain в acceptance/results.json",
+        "Нет результата test_comment_markers_in_code_preserve_following_prose в acceptance/results.json"
+      ],
+      "checks": 63
+    }
+  },
+  "skills": [
+    "spydell",
+    "spydell-architecture",
+    "spydell-critic",
+    "spydell-glossary",
+    "spydell-grilling",
+    "spydell-implement",
+    "spydell-pencil",
+    "spydell-plan",
+    "spydell-qa",
+    "spydell-retro",
+    "spydell-roadmap",
+    "spydell-spec",
+    "spydell-spec-review",
+    "spydell-ui-design",
+    "spydell-ui-review",
+    "spydell-verify"
+  ],
+  "mcp_tools": [
+    "ask",
+    "bundle_create",
+    "config_check",
+    "execute",
+    "ids_compare",
+    "ids_export",
+    "init",
+    "move_apply",
+    "move_preview",
+    "transaction_recover"
+  ],
+  "install": {
+    "matching_files": 163,
+    "origins": [
+      "clean",
+      "8f19a51",
+      "da8c5e6"
+    ],
+    "profiles": [
+      "direct",
+      "user",
+      "system",
+      "contract"
+    ]
+  },
+  "routing": {
+    "cases": 56,
+    "competitors": 7,
+    "mode": "static",
+    "sha256": "52e70402a62f5a9048798def14d6df9b9414280aa33ccb42e74c5a0e1b843980"
+  },
+  "tests": {
+    "discovered": 674,
+    "passed_first": 673,
+    "failed_first": [
+      "test_experience_history.HistoryTests.test_a1_scope_and_matrix"
+    ],
+    "modules_rechecked": {
+      "test_experience_history": 9,
+      "test_transferred_methods": 4
+    },
+    "remaining_failures": 0
+  },
+  "cardio": {
+    "pairs": 67,
+    "delivery_pairs": 30,
+    "requirements": {
+      "user": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+      "system": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+      "contract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5"
+    },
+    "q26_and_r20": {
+      "build": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "checks": [
+        {
+          "stage": "partial",
+          "path": "docs/.spydell/topic/map.md",
+          "line": 1,
+          "version": "4459f0e69b372604f7b1a70c92c7e00ed33e4f3c69038a88f9446fe070e0ab46"
+        },
+        {
+          "stage": "full",
+          "path": "docs/.spydell/topic/map.md",
+          "line": 1,
+          "version": "4459f0e69b372604f7b1a70c92c7e00ed33e4f3c69038a88f9446fe070e0ab46"
+        },
+        {
+          "stage": "full",
+          "path": "docs/.spydell/hronos3-client/map.md",
+          "line": 161,
+          "version": "3fbab8f9d16a63ff2208bfc68ff5951a39153646e80448e6c6073fd154ff8443"
+        },
+        {
+          "stage": "full",
+          "path": "docs/.spydell/kairost-site/map.md",
+          "line": 69,
+          "version": "349106fb9f254d84dd1a9de860ef8256fe342d9834ede6a59fd2eb81666894e8"
+        },
+        {
+          "stage": "reduced",
+          "path": "docs/.spydell/topic/map.md",
+          "line": 1,
+          "version": "4459f0e69b372604f7b1a70c92c7e00ed33e4f3c69038a88f9446fe070e0ab46"
+        }
+      ],
+      "blockers": {
+        "1.1": [
+          "design.md:2 — - [ ] 1.1 R1_Q2 — срок?"
+        ]
+      },
+      "r20": [
+        {
+          "stage": "partial",
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/r20-example/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "complete": true,
+          "issues": []
+        },
+        {
+          "stage": "full",
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/r20-example/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "complete": true,
+          "issues": []
+        },
+        {
+          "stage": "ambiguous",
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ],
+            [
+              "docs/.spydell/r20-example/map.md",
+              2
+            ],
+            [
+              "docs/.spydell/r20-other/map.md",
+              1
+            ]
+          ],
+          "complete": false,
+          "issues": [
+            "openspec/changes/v2/specs/pay/spec.md — не найден однозначный адрес R9_Q11"
+          ]
+        },
+        {
+          "stage": "scoped",
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/r20-example/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "complete": true,
+          "issues": []
+        },
+        {
+          "stage": "reduced",
+          "sources": [
+            [
+              "openspec/changes/v2/specs/pay/spec.md",
+              1
+            ],
+            [
+              "docs/.spydell/r20-example/map.md",
+              2
+            ],
+            [
+              "openspec/changes/v2/design.md",
+              1
+            ]
+          ],
+          "complete": true,
+          "issues": []
+        }
+      ],
+      "model_calls": 0
+    },
+    "glossary_and_assignment": {
+      "simple": {
+        "complete": true,
+        "issues": [],
+        "terms": [
+          {
+            "term": "Запись",
+            "definition": "Строка общего реестра.",
+            "source": "GLOSSARY.md:1"
+          }
+        ],
+        "warnings": [
+          {
+            "source": "review.md:1",
+            "alias": "замер",
+            "term": "Запись"
+          }
+        ]
+      },
+      "comment-in-code": {
+        "complete": true,
+        "issues": [],
+        "terms": [
+          {
+            "term": "Запись",
+            "definition": "Строка общего реестра.",
+            "source": "GLOSSARY.md:1"
+          }
+        ],
+        "warnings": [
+          {
+            "source": "review.md:5",
+            "alias": "замер",
+            "term": "Запись"
+          }
+        ]
+      },
+      "bad-field": {
+        "complete": false,
+        "issues": [
+          "GLOSSARY.md:1 — Нет определения «замер»"
+        ],
+        "terms": [
+          {
+            "term": "Запись",
+            "definition": "Правило. **Замер** Опечатка в заголовке.",
+            "source": "GLOSSARY.md:1"
+          }
+        ],
+        "warnings": []
+      },
+      "domain": {
+        "complete": true,
+        "issues": [],
+        "terms": [
+          {
+            "term": "Запись",
+            "definition": "Сигнал прибора.",
+            "source": "devices/GLOSSARY.md:1"
+          }
+        ],
+        "warnings": []
+      },
+      "mapped": {
+        "complete": true,
+        "issues": [],
+        "terms": [
+          {
+            "term": "Запись",
+            "definition": "Сигнал прибора.",
+            "source": "devices/GLOSSARY.md:1"
+          }
+        ],
+        "warnings": []
+      },
+      "verify": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify"
+        ]
+      },
+      "map-lost": {
+        "complete": false,
+        "issues": [
+          "Для области «Devices» нужна карта GLOSSARY-MAP.md"
+        ],
+        "terms": [],
+        "warnings": []
+      },
+      "handoff-map-lost": {
+        "complete": false,
+        "glossary": {
+          "issues": [
+            "Для области «Devices» нужна карта GLOSSARY-MAP.md"
+          ]
+        },
+        "skills": [
+          "spydell-verify",
+          "spydell-glossary"
+        ]
+      },
+      "verify-markers": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify",
+          "spydell-qa",
+          "spydell-spec-review"
+        ]
+      },
+      "mixed-handoff": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify",
+          "spydell-qa",
+          "spydell-spec-review"
+        ]
+      },
+      "mixed-context": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify",
+          "spydell-qa",
+          "spydell-spec-review"
+        ]
+      },
+      "explore-user": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell"
+        ]
+      },
+      "explore-system": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell"
+        ]
+      },
+      "explore-contract": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell"
+        ]
+      },
+      "plan-user": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-plan"
+        ]
+      },
+      "plan-system": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-plan"
+        ]
+      },
+      "plan-contract": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-plan"
+        ]
+      },
+      "spec-user": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-spec"
+        ]
+      },
+      "spec-system": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-spec"
+        ]
+      },
+      "spec-contract": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-spec"
+        ]
+      },
+      "implement-user": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-implement"
+        ]
+      },
+      "implement-system": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-implement"
+        ]
+      },
+      "implement-contract": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-implement"
+        ]
+      },
+      "verify-user": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify",
+          "spydell-qa"
+        ]
+      },
+      "verify-system": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify"
+        ]
+      },
+      "verify-contract": {
+        "complete": false,
+        "glossary": {
+          "terms": {
+            "devices/GLOSSARY.md": [
+              [
+                1,
+                "Запись",
+                "Сигнал прибора."
+              ]
+            ]
+          }
+        },
+        "skills": [
+          "spydell-verify"
+        ]
+      }
+    }
+  }
+}

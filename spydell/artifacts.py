@@ -317,12 +317,20 @@ def _task_view(
         references=[r["source"] for r in selected],
         checks=list(dict.fromkeys(k for r in selected for k in r["checks"])),
     )
+    from .glossary import for_task
+
+    details = [dict(row) for row in selected]
+    requirements, places = _details(analysis.index, details)
+    vocabulary = for_task(project.planning, directory, view, requirements, details)
+    if any(vocabulary.values()):
+        view["glossary"] = {key: value for key, value in vocabulary.items() if value}
     if action and task in tasks:
         from .assignments import prepare
 
         try:
             view["assignment"] = prepare(
-                action, profiles, tasks[task]["description"], selected, include_instructions
+                action, profiles, tasks[task]["description"], selected, include_instructions,
+                glossary=vocabulary,
             )
         except (OSError, ValueError) as error:
             issues.append(f"Поручение {task}: {error}")
@@ -367,6 +375,10 @@ def _task_view(
         and not issues
     ):
         view["mode"] = "unchanged"
+        if "glossary" in view:
+            view["glossary"].pop("terms", None)
+            if not view["glossary"]:
+                del view["glossary"]
         if "assignment" in view:
             for key in ("instructions", "sources", "criteria", "evidence_rule", "focus_rule"):
                 view["assignment"].pop(key, None)
@@ -386,8 +398,8 @@ def _task_view(
             item.pop("text", None)
             item["unchanged"] = True
     elif view["operation"] == "context" or "assignment" in view:
-        view["requirements"], view["places"] = _details(analysis.index, selected)
-        view["rows"] = selected
+        view["requirements"], view["places"] = requirements, places
+        view["rows"] = details
 
 
 def derive(
