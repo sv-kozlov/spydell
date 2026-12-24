@@ -17,6 +17,20 @@ spec.loader.exec_module(routing)
 
 
 class RoutingEvalTests(unittest.TestCase):
+    def test_openrouter_reasoning_and_free_price_limit(self):
+        body = b'{"choices":[{"finish_reason":"stop","message":{"content":"spydell"}}]}'
+        for model in ("subquadratic/subq-savant-1.5", "meta/muse-ember-1.1",
+                      "nvidia/nemotron-3.5-super-vl:free", "~z-ai/glm-latest:free"):
+            with self.subTest(model=model), patch.object(routing.urllib.request, "urlopen") as send:
+                send.return_value.__enter__.return_value = io.BytesIO(body)
+                self.assertEqual(routing.ask("https://openrouter.ai/api/v1", "test", model, "task"), "spydell")
+                payload = json.loads(send.call_args.args[0].data)
+                self.assertEqual(payload["model"], model)
+                self.assertEqual(payload["reasoning"].get("exclude"), True)
+                self.assertNotEqual(payload["reasoning"].get("enabled"), False)
+                if model.endswith(":free"):
+                    self.assertEqual(payload["provider"]["max_price"], {"prompt": 0, "completion": 0})
+
     def test_every_skill_has_a_description_and_a_case(self):
         skills = routing.descriptions()
         cases = json.loads((ROOT / "evals/routing.json").read_text(encoding="utf-8"))["cases"]

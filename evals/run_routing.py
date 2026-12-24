@@ -62,7 +62,12 @@ def ask(base_url, key, model, content, timeout=120):
     payload = {"model": model, "messages": [{"role": "user", "content": content}],
                "temperature": 0, "max_tokens": 1024}
     if base_url.rstrip("/") == "https://openrouter.ai/api/v1":
-        payload["reasoning"] = {"enabled": False}
+        # Some endpoints require reasoning. Only the final choice belongs in the score.
+        payload["reasoning"] = {"exclude": True}
+        if model in {"meta/muse-ember-1.1", "subquadratic/subq-savant-1.5"}:
+            payload["reasoning"]["effort"] = "low"
+        if model.endswith(":free"):
+            payload["provider"] = {"max_price": {"prompt": 0, "completion": 0}}
     body = json.dumps(payload).encode()
     request = urllib.request.Request(f"{base_url}/chat/completions", data=body, method="POST",
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})

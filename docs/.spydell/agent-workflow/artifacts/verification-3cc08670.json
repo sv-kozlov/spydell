@@ -1,0 +1,1425 @@
+{
+  "affected": {
+    "Маршрутизация": [
+      "skills/spydell/SKILL.md",
+      "spydell/actions.py",
+      "skills/spydell/references/execution.md",
+      "spydell/state.py"
+    ],
+    "Q01": [
+      "skills/spydell/SKILL.md",
+      "spydell/actions.py",
+      "skills/spydell/references/dialogue.md",
+      "skills/spydell/references/preparation.md"
+    ],
+    "Маршрутизация / переход к договору": [
+      "skills/spydell/SKILL.md",
+      "spydell/actions.py"
+    ],
+    "CLI / два корня": [
+      "spydell/state.py"
+    ],
+    "CLI / хранилище": [
+      "spydell/state.py"
+    ],
+    "CLI / отказ": [
+      "spydell/state.py",
+      "spydell/actions.py"
+    ],
+    "CLI / чистая среда": [
+      "spydell/state.py",
+      "spydell/actions.py"
+    ],
+    "CLI / иная схема": [
+      "spydell/state.py",
+      "spydell/actions.py",
+      "spydell/readiness.py"
+    ],
+    "Q69": [
+      "spydell/state.py",
+      "spydell/actions.py"
+    ],
+    "Q09": [
+      "skills/spydell/SKILL.md",
+      "skills/spydell/references/reconcile.md",
+      "spydell/trace.py",
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/execution.md"
+    ],
+    "Маршрутизация / семь поручений": [
+      "skills/spydell/SKILL.md",
+      "spydell/actions.py"
+    ],
+    "Установка / состав и маршрутизация": [
+      "evals/architecture_check.py",
+      "skills/spydell-glossary/SKILL.md"
+    ],
+    "Утилита / неизменность источников": [
+      "spydell/core.py",
+      "spydell/state.py"
+    ],
+    "Q23": [
+      "spydell/core.py",
+      "spydell/state.py"
+    ],
+    "Утилита / актуальность свидетельств": [
+      "spydell/core.py",
+      "spydell/state.py"
+    ],
+    "Утилита / неполные данные": [
+      "spydell/core.py",
+      "spydell/state.py"
+    ],
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": [
+      "spydell/state.py",
+      "spydell/core.py"
+    ],
+    "Утилита / повторное чтение графа": [
+      "spydell/index.py"
+    ],
+    "Утилита / полнота связей": [
+      "spydell/index.py"
+    ],
+    "Утилита / поиск и изоляция": [
+      "spydell/index.py"
+    ],
+    "Q24": [
+      "spydell/core.py"
+    ],
+    "Контекст / раскрытие источников": [
+      "spydell/core.py"
+    ],
+    "Контекст / неполная передача": [
+      "spydell/core.py"
+    ],
+    "Q68": [
+      "spydell/core.py"
+    ],
+    "Контекст / неизменная выдача": [
+      "spydell/core.py"
+    ],
+    "Q25": [
+      "spydell/core.py"
+    ],
+    "Q26": [
+      "spydell/core.py"
+    ],
+    "CLI / автономное выполнение": [
+      "spydell/core.py"
+    ],
+    "MCP / границы операций": [
+      "spydell/core.py"
+    ],
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": [
+      "spydell/core.py"
+    ],
+    "Индекс / первый запрос": [
+      "spydell/index.py",
+      "spydell/core.py"
+    ],
+    "Индекс / изменения рабочей копии": [
+      "spydell/index.py",
+      "spydell/core.py"
+    ],
+    "Индекс / смена области доступа": [
+      "spydell/index.py",
+      "spydell/core.py"
+    ],
+    "Индекс / область автоматического чтения": [
+      "spydell/index.py"
+    ],
+    "Индекс / выборочное чтение кода": [
+      "spydell/index.py"
+    ],
+    "Q27": [
+      "spydell/index.py"
+    ],
+    "Индекс / смена статуса документа": [
+      "spydell/index.py"
+    ],
+    "Связи / существующий Markdown": [
+      "spydell/index.py"
+    ],
+    "Связи / неоднозначный номер": [
+      "spydell/index.py"
+    ],
+    "Q35": [
+      "pyproject.toml",
+      "INSTALL.md"
+    ],
+    "Запуск / раздельные корни": [
+      "pyproject.toml"
+    ],
+    "Запуск / автономность пакета": [
+      "pyproject.toml"
+    ],
+    "Диагностика / первый и повторный запрос": [
+      "spydell/doctor.py",
+      "spydell/core.py"
+    ],
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": [
+      "spydell/doctor.py",
+      "spydell/core.py"
+    ],
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": [
+      "spydell/doctor.py",
+      "spydell/core.py"
+    ],
+    "Q73": [
+      "spydell/doctor.py",
+      "spydell/core.py"
+    ],
+    "Q37": [
+      "spydell/doctor.py",
+      "spydell/core.py"
+    ],
+    "Q38": [
+      "skills/spydell/SKILL.md",
+      "spydell/actions.py"
+    ],
+    "Q39": [
+      "spydell/actions.py",
+      "spydell/core.py"
+    ],
+    "Ревью / контрольный набор": [
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Ревью / дельты": [
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Q05": [
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/wave-review.md",
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Процесс / волна": [
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Процесс / повтор": [
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Приёмка / чтение прежнего формата": [
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Процесс / короткий путь": [
+      "skills/spydell/references/wave-review.md"
+    ],
+    "CLI / пересмотр": [
+      "skills/spydell/references/reconcile.md",
+      "skills/spydell/references/verification.md"
+    ],
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression": [
+      "skills/spydell/references/reconcile.md",
+      "skills/spydell/references/verification.md"
+    ],
+    "Q16": [
+      "skills/spydell/references/reconcile.md",
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/dialogue.md",
+      "skills/spydell/references/preparation.md"
+    ],
+    "CLI / граница роли": [
+      "spydell/actions.py",
+      "skills/spydell/references/preparation.md"
+    ],
+    "CLI / два типа в одном хранилище": [
+      "spydell/actions.py"
+    ],
+    "CLI / sync": [
+      "spydell/actions.py"
+    ],
+    "CLI / конфликт": [
+      "spydell/actions.py",
+      "skills/spydell/references/preparation.md",
+      "skills/spydell-spec/SKILL.md"
+    ],
+    "Перенос / относительные пути": [
+      "spydell/actions.py"
+    ],
+    "CLI / архив": [
+      "spydell/actions.py"
+    ],
+    "CLI / прерывание": [
+      "spydell/actions.py"
+    ],
+    "CLI / граница архива": [
+      "spydell/actions.py"
+    ],
+    "CLI / spydell-design": [
+      "spydell/actions.py"
+    ],
+    "Интеграция / сочетание ревизий": [
+      "spydell/trace.py",
+      "skills/spydell/references/verification.md"
+    ],
+    "Покрытие / совпадение имён": [
+      "spydell/trace.py",
+      "skills/spydell/references/verification.md"
+    ],
+    "Q18": [
+      "spydell/trace.py",
+      "skills/spydell/references/verification.md"
+    ],
+    "Q67": [
+      "spydell/trace.py",
+      "skills/spydell/references/verification.md"
+    ],
+    "Допуск / глубина и риск": [
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/wave-review.md",
+      "skills/spydell/references/execution.md",
+      "spydell/readiness.py"
+    ],
+    "Q12": [
+      "skills/spydell/references/verification.md",
+      "skills/spydell/references/wave-review.md"
+    ],
+    "Перенос / относительные ссылки и разделы": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Перенос / границы поручения": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Q33": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Перенос / потеря раздела": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Q34": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Перенос / неизвестная исходная версия": [
+      "skills/spydell/references/reconcile.md"
+    ],
+    "Установка / изоляция проектов": [
+      "pyproject.toml",
+      "INSTALL.md"
+    ],
+    "Установка / откат общей команды": [
+      "pyproject.toml",
+      "INSTALL.md"
+    ],
+    "Q36": [
+      "spydell/doctor.py"
+    ],
+    "Диагностика / ссылки и перекрытие": [
+      "spydell/doctor.py"
+    ],
+    "Q72": [
+      "spydell/doctor.py"
+    ],
+    "Диагностика / совместимость по действию": [
+      "spydell/doctor.py"
+    ],
+    "Q46": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q47": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q17": [
+      "skills/spydell/references/dialogue.md",
+      "skills/spydell/references/preparation.md",
+      "skills/spydell/SKILL.md"
+    ],
+    "План / первая спецификация": [
+      "skills/spydell/references/preparation.md",
+      "skills/spydell-spec/SKILL.md"
+    ],
+    "Q02": [
+      "skills/spydell/references/preparation.md",
+      "skills/spydell-spec/SKILL.md",
+      "spydell/readiness.py"
+    ],
+    "CLI / по шагам": [
+      "skills/spydell/references/preparation.md",
+      "spydell/actions.py"
+    ],
+    "CLI / возобновление": [
+      "skills/spydell/references/preparation.md",
+      "spydell/actions.py"
+    ],
+    "CLI / skip_specs": [
+      "skills/spydell/references/preparation.md",
+      "spydell/actions.py"
+    ],
+    "CLI / комплект": [
+      "skills/spydell/references/preparation.md",
+      "spydell/readiness.py"
+    ],
+    "План / порядок документов": [
+      "skills/spydell/references/preparation.md",
+      "spydell/readiness.py"
+    ],
+    "Q13": [
+      "skills/spydell/references/preparation.md",
+      "spydell/readiness.py",
+      "spydell/actions.py"
+    ],
+    "План / фоновая служба": [
+      "skills/spydell/references/preparation.md",
+      "spydell/readiness.py"
+    ],
+    "Q41": [
+      "skills/spydell/references/dialogue.md"
+    ],
+    "Q19": [
+      "skills/spydell/references/dialogue.md"
+    ],
+    "Q20": [
+      "skills/spydell/references/dialogue.md"
+    ],
+    "Q21": [
+      "skills/spydell/references/dialogue.md",
+      "skills/spydell/SKILL.md"
+    ],
+    "Q22": [
+      "skills/spydell/references/preparation.md"
+    ],
+    "Планирование / смена числа поставок": [
+      "skills/spydell/references/preparation.md"
+    ],
+    "Маршрутизация / локальная правка": [
+      "skills/spydell/references/preparation.md"
+    ],
+    "Q30": [
+      "skills/spydell/references/dialogue.md"
+    ],
+    "Q31": [
+      "skills/spydell/references/reconcile.md",
+      "skills/spydell/references/dialogue.md"
+    ],
+    "Допуск / показ прогресса без допуска": [
+      "spydell/readiness.py"
+    ],
+    "CLI / blocked": [
+      "spydell/readiness.py"
+    ],
+    "CLI / нет плана": [
+      "spydell/readiness.py"
+    ],
+    "Допуск / устаревшая проверка миграции": [
+      "spydell/readiness.py"
+    ],
+    "Процесс / ревью": [
+      "spydell/readiness.py"
+    ],
+    "CLI / неполный список": [
+      "spydell/readiness.py"
+    ],
+    "Исполнение / прежний потребитель": [
+      "skills/spydell/references/execution.md"
+    ],
+    "Исполнение / TDD": [
+      "skills/spydell/references/execution.md"
+    ],
+    "Исполнение / контроль": [
+      "skills/spydell/references/execution.md"
+    ],
+    "Q04": [
+      "skills/spydell/references/execution.md",
+      "skills/spydell/SKILL.md",
+      "spydell/state.py"
+    ],
+    "Исполнение / интеграция": [
+      "skills/spydell/references/execution.md"
+    ],
+    "Исполнение / ограниченный бюджет": [
+      "skills/spydell/references/execution.md"
+    ],
+    "Исполнение / пересечение": [
+      "skills/spydell/references/execution.md"
+    ],
+    "CLI / конкурентная правка": [
+      "skills/spydell/SKILL.md",
+      "skills/spydell/references/execution.md",
+      "spydell/state.py"
+    ],
+    "Q74": [
+      "skills/spydell/SKILL.md",
+      "skills/spydell/references/execution.md",
+      "spydell/state.py"
+    ],
+    "handoff_without_authority": [
+      "skills/spydell/SKILL.md",
+      "skills/spydell/references/execution.md",
+      "spydell/state.py"
+    ],
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff": [
+      "skills/spydell/SKILL.md",
+      "skills/spydell/references/execution.md",
+      "spydell/state.py"
+    ],
+    "Допуск / пустой план и повторный запуск": [
+      "spydell/readiness.py",
+      "spydell/actions.py"
+    ],
+    "Допуск / старый пакет": [
+      "spydell/readiness.py",
+      "spydell/actions.py"
+    ],
+    "Q03": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "План / единый результат": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "План / миграция": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "Граф / ромб": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "Граф / ошибки": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "План / перестановка": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "CLI / обмен": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "CLI / старый пакет": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "CLI / перестановка и повторное чтение": [
+      "skills/spydell/references/tickets.md"
+    ],
+    "Маршрутизация / профили": [
+      "spydell/actions.py"
+    ],
+    "Q07": [
+      "spydell/actions.py"
+    ],
+    "Маршрутизация / малая правка": [
+      "spydell/actions.py"
+    ],
+    "Маршрутизация / 5 × 3": [
+      "spydell/actions.py"
+    ],
+    "Индекс / путь человека и дизайн": [
+      "spydell/index.py"
+    ],
+    "Индекс / недоступный макет": [
+      "spydell/index.py"
+    ]
+  },
+  "tests": {
+    "CLI / два корня": [
+      "test_state.StateTests.test_explicit_store_other_schema",
+      "test_state.StateTests.test_wrong_root"
+    ],
+    "CLI / отказ": [
+      "test_state.StateTests.test_escaped_link",
+      "test_state.StateTests.test_missing_cli"
+    ],
+    "CLI / иная схема": [
+      "test_openspec_reader.NativeTests.test_custom_schema_without_tracking"
+    ],
+    "test_priorities.ProjectQueue.test_project_cycle_and_local_gates": [
+      "test_priorities.ProjectQueue.test_project_cycle_and_local_gates"
+    ],
+    "Переход / пять методик": [
+      "test_transferred_methods.TransferredMethods.test_metric_loss_blocks_install_before_any_write"
+    ],
+    "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide": [
+      "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide"
+    ],
+    "Утилита / неизменность источников": [
+      "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+    ],
+    "Q23": [
+      "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+    ],
+    "Утилита / актуальность свидетельств": [
+      "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+    ],
+    "Утилита / неполные данные": [
+      "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+    ],
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": [
+      "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance"
+    ],
+    "Q24": [
+      "test_context.ContextTests.test_parts_and_invalidation",
+      "test_context.ContextTests.test_limit_keeps_constraints"
+    ],
+    "Контекст / раскрытие источников": [
+      "test_index.ContextTest.test_full_package"
+    ],
+    "Контекст / неполная передача": [
+      "test_context.ContextTests.test_large_required_context_is_paged_without_losing_conditions",
+      "test_context.ContextTests.test_limit_keeps_constraints"
+    ],
+    "Q68": [
+      "test_context.ContextTests.test_automatic_page_cursor_restarts_when_a_condition_changes"
+    ],
+    "Контекст / неизменная выдача": [
+      "test_context.ContextTests.test_previous_and_recipient"
+    ],
+    "Q25": [
+      "test_context.ContextTests.test_previous_and_recipient",
+      "test_context.ContextTests.test_parts_and_invalidation"
+    ],
+    "Q26": [
+      "test_artifacts.Artifacts.test_real_cli_and_reader",
+      "test_openspec_reader.NativeTests.test_q67_both_transports"
+    ],
+    "MCP / границы операций": [
+      "test_interfaces.Interfaces.test_stdio",
+      "test_interfaces.Interfaces.test_strict_inputs",
+      "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+    ],
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": [
+      "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+    ],
+    "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init": [
+      "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init"
+    ],
+    "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved": [
+      "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved"
+    ],
+    "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber": [
+      "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber"
+    ],
+    "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once": [
+      "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once"
+    ],
+    "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers": [
+      "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers"
+    ],
+    "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview": [
+      "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview"
+    ],
+    "Индекс / первый запрос": [
+      "test_index.ContextTest.test_distinct_roots",
+      "test_index.ContextTest.test_incremental_links"
+    ],
+    "Индекс / изменения рабочей копии": [
+      "test_index.ContextTest.test_incremental_links"
+    ],
+    "Индекс / смена области доступа": [
+      "test_index.ContextTest.test_distinct_roots"
+    ],
+    "Индекс / область автоматического чтения": [
+      "test_index.ContextTest.test_archive"
+    ],
+    "Индекс / выборочное чтение кода": [
+      "test_index.ContextTest.test_code_and_contracts"
+    ],
+    "Индекс / смена статуса документа": [
+      "test_index.ContextTest.test_archive"
+    ],
+    "Источники / правило проекта": [
+      "test_interfaces.Interfaces.test_api_rule"
+    ],
+    "Источники / область замены": [
+      "test_context.ContextTests.test_scoped_replacement"
+    ],
+    "Связи / неоднозначный номер": [
+      "test_index.ContextTest.test_scoped_decisions"
+    ],
+    "Связи / очередь исполнения": [
+      "test_index.ContextTest.test_dependencies_and_candidates"
+    ],
+    "Диагностика / первый и повторный запрос": [
+      "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+      "test_doctor.Diagnostics.test_schema_replaced_in_session"
+    ],
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": [
+      "test_doctor.Diagnostics.test_schema_replaced_in_session"
+    ],
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": [
+      "test_doctor.Diagnostics.test_replaced_build_and_selected_skill"
+    ],
+    "Q73": [
+      "test_doctor.Diagnostics.test_incomplete_specialist_set",
+      "test_doctor.Diagnostics.test_unavailable_common_entry"
+    ],
+    "Q37": [
+      "test_doctor.Diagnostics.test_schema_replaced_in_session"
+    ],
+    "Q39": [
+      "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+      "test_state.StateTests.test_missing_cli"
+    ],
+    "Q60": [
+      "test_review.Review.test_two_clients_and_isolated_reader",
+      "test_review.Review.test_stdio_cannot_send_or_reserve"
+    ],
+    "Ревью / контрольный набор": [
+      "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+    ],
+    "Приёмка / чтение прежнего формата": [
+      "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+    ],
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression": [
+      "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+    ],
+    "CLI / два типа в одном хранилище": [
+      "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+    ],
+    "CLI / sync": [
+      "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+    ],
+    "CLI / конфликт": [
+      "test_interfaces.Interfaces.test_comparison"
+    ],
+    "CLI / архив": [
+      "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+    ],
+    "CLI / прерывание": [
+      "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+    ],
+    "CLI / граница архива": [
+      "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+    ],
+    "Покрытие / совпадение имён": [
+      "test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage",
+      "test_trace.TraceTests.test_old_unique_links_and_removed_requirements"
+    ],
+    "Допуск / глубина и риск": [
+      "test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason"
+    ],
+    "test_update.Update.test_owner_edit_after_restore_planning": [
+      "test_update.Update.test_owner_edit_after_restore_planning"
+    ],
+    "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat": [
+      "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+    ],
+    "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment": [
+      "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment"
+    ],
+    "Обновление / отказ, неоднозначность и недоступный путь": [
+      "test_migration.MigrationTests.test_automation_ambiguous_and_history_never_modified",
+      "test_migration.MigrationTests.test_gaps_and_exclusions",
+      "test_migration.MigrationTests.test_refusal_read_only_and_symlink_swap"
+    ],
+    "Обновление / общий и изолированный варианты": [
+      "test_migration.MigrationTests.test_nested_consumer_not_selected",
+      "test_migration.MigrationTests.test_shared_precedence_and_no_access_to_unselected_consumer"
+    ],
+    "Обновление / повторное применение": [
+      "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+    ],
+    "Q36": [
+      "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+    ],
+    "Диагностика / ссылки и перекрытие": [
+      "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+    ],
+    "Q72": [
+      "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+    ],
+    "Диагностика / совместимость по действию": [
+      "test_doctor.Diagnostics.test_schema_replaced_in_session"
+    ],
+    "CLI / возобновление": [
+      "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+    ],
+    "Контракт / HTTP": [
+      "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+    ],
+    "Контракт / источник": [
+      "test_interfaces.Interfaces.test_api_rule"
+    ],
+    "Контракт / смысл": [
+      "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+    ],
+    "Контракты / общая схема и ссылки": [
+      "test_contracts.ContractsTest.test_http_shared_schema"
+    ],
+    "Контракты / пределы разбора": [
+      "test_contracts.ContractsTest.test_swagger_external_and_unresolved_refs"
+    ],
+    "Допуск / показ прогресса без допуска": [
+      "test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance"
+    ],
+    "CLI / blocked": [
+      "test_readiness.ReadinessTests.test_cli_blocked"
+    ],
+    "CLI / нет плана": [
+      "test_openspec_reader.NativeTests.test_native_legacy_then_explicit",
+      "test_readiness.ReadinessTests.test_qa_and_review"
+    ],
+    "Допуск / устаревшая проверка миграции": [
+      "test_readiness.ReadinessTests.test_scoped_evidence"
+    ],
+    "Процесс / ревью": [
+      "test_readiness.ReadinessTests.test_qa_and_review",
+      "test_readiness.ReadinessTests.test_verdict_belongs_to_its_review_record"
+    ],
+    "CLI / неполный список": [
+      "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+    ],
+    "Исполнение / TDD": [
+      "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+    ],
+    "Исполнение / пересечение": [
+      "test_execution.IntegrationTests.test_isolated_writes_and_shared_migration"
+    ],
+    "CLI / конкурентная правка": [
+      "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+    ],
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff": [
+      "test_artifacts.Artifacts.test_scoped_context_and_handoff"
+    ],
+    "Граф / ромб": [
+      "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids"
+    ],
+    "Граф / ошибки": [
+      "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers",
+      "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+    ],
+    "Граф / дубли, отсутствующий номер и циклы": [
+      "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers"
+    ],
+    "Граф / попытка закрытия и ручная отметка": [
+      "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids",
+      "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+    ],
+    "Граф / старый, новый и смешанный список": [
+      "test_graph.GraphTests.test_legacy_order_is_not_a_graph_edge",
+      "test_graph.GraphTests.test_malformed_markers_never_fall_back_to_legacy",
+      "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+    ],
+    "Система / повтор": [
+      "test_profiles_examples.S03.test_loss_before_and_after_commit"
+    ],
+    "Система / миграция": [
+      "test_profiles_examples.S03.test_interrupted_migration_restores_old_reader_and_data"
+    ],
+    "Индекс / путь человека и дизайн": [
+      "test_index.ContextTest.test_cjm"
+    ],
+    "Индекс / недоступный макет": [
+      "test_index.ContextTest.test_cjm"
+    ]
+  },
+  "rows": 320,
+  "previous_build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+  "build": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+  "runs": [
+    {
+      "key": "1-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "1-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "2-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "source_not_confirmed"
+      ],
+      "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-contract",
+      "symbol": "Welcome.Compatible",
+      "selection": {
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+      "source": "internal/soap/client.go",
+      "first": 160,
+      "last": 162,
+      "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+      "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+      "excerpt_bytes": 64,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-system",
+      "symbol": "Write",
+      "selection": {
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+      },
+      "original_plan_attempts": 1,
+      "original_issue": [],
+      "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+      "source": "internal/atomicfile/atomicfile.go",
+      "first": 12,
+      "last": 26,
+      "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+      "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+      "excerpt_bytes": 356,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+      "final_conclusion": "unknown"
+    },
+    {
+      "key": "3-user",
+      "symbol": "Machine.Done",
+      "selection": {
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+      },
+      "original_plan_attempts": 2,
+      "original_issue": [
+        "invalid_conclusions"
+      ],
+      "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+      "source": "internal/wizard/wizard.go",
+      "first": 355,
+      "last": 401,
+      "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+      "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+      "excerpt_bytes": 899,
+      "target_present": true,
+      "reused": true,
+      "restored": true,
+      "verdicts": {
+        "before": "match",
+        "after": "unknown",
+        "package": "unknown",
+        "integration": "unknown"
+      },
+      "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+      "final_conclusion": "unknown"
+    }
+  ],
+  "snapshot": [
+    {
+      "op": "handoff",
+      "mode": "full",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.463,
+      "rpc": [
+        "thread/inject_items",
+        "turn/start"
+      ],
+      "size": 5014,
+      "delivery": true
+    },
+    {
+      "op": "handoff",
+      "mode": "unchanged",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.433,
+      "rpc": [
+        "turn/start"
+      ],
+      "size": 2318,
+      "delivery": true
+    },
+    {
+      "op": "context",
+      "mode": "unchanged",
+      "calls": [
+        "context",
+        "list",
+        "status",
+        "validate",
+        "instructions"
+      ],
+      "seconds": 0.5,
+      "rpc": [
+        "turn/start"
+      ],
+      "size": 2318,
+      "delivery": true
+    }
+  ],
+  "technical_qa": [
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q37",
+    "Q67",
+    "Q68",
+    "Q69",
+    "Q74"
+  ],
+  "revision": "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59",
+  "assignments_revision": "60b91a632ffe95aab7d8a0d1c661d768274b5c89cad86597ac232db36292d25b",
+  "cycles": "saved R43",
+  "cycle_model_calls": 0,
+  "source": "a1-3cc08670.json",
+  "review": {
+    "simulation": false,
+    "status": "open",
+    "external": false,
+    "attempts": [
+      {
+        "provider": "opencode.ai",
+        "model": "deepseek-v4.1-flash",
+        "family": "deepseek",
+        "reviewer": "deepseek",
+        "transport": "https",
+        "id": "f9351f22c2ee9d16a5b3f0383a2ba2e8bea8a84e1170b5d7c726e61e7ea93076",
+        "versions": {
+          "acceptance": "0200f68b651319976e2528d6844154b4621f77382c99c8e6a3422d01dc7d475c"
+        },
+        "mode": "subscription",
+        "independence": "different_family",
+        "author_families": {
+          "acceptance": [
+            "GPT"
+          ]
+        },
+        "status": "unknown",
+        "amount": 10000
+      }
+    ],
+    "gaps": [
+      "acceptance"
+    ],
+    "issues": [],
+    "reasons": [
+      "architecture",
+      "contract",
+      "data_loss",
+      "wave"
+    ],
+    "revision": 1
+  },
+  "review_unit": "micro USD reserved, charge not confirmed",
+  "candidate_profile": {
+    "version": "0.9.0",
+    "source": "local",
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-glossary",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "server": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67"
+  },
+  "base_commit": "31550cf",
+  "routing": {
+    "rules_sha256": "b76acfd7031182e14cb9579b87f0d1679d897425f5b08ea84bc8ce3dd8615e07",
+    "external_inputs_sha256": "2b8be581ceb61bdba499c3b53cbf58cab6e6b539e14efdedc445f70777e7d03e",
+    "deepgo": {
+      "model": "deepseek-v4.1-flash",
+      "provider": "OpenCode Go",
+      "attempted": 56,
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 121055,
+        "completion_tokens": 302,
+        "total_tokens": 121357,
+        "cost_usd": "0"
+      },
+      "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+      "billing": "subscription",
+      "rate_limited_then_answered": [
+        55,
+        56
+      ]
+    },
+    "musepaid": {
+      "model": "meta/muse-ember-1.1",
+      "provider": "OpenRouter",
+      "attempted": 56,
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 97547,
+        "completion_tokens": 15172,
+        "total_tokens": 112719,
+        "cost_usd": "0.008566586"
+      }
+    },
+    "savantpaid": {
+      "model": "subquadratic/subq-savant-1.5",
+      "provider": "OpenRouter",
+      "attempted": 56,
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 126431,
+        "completion_tokens": 4313,
+        "total_tokens": 130744,
+        "cost_usd": "0.00316044"
+      }
+    },
+    "supplemental": {
+      "nemotron": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "OpenRouter",
+        "attempted": 3,
+        "answered": 3,
+        "correct": 3,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 6675,
+          "completion_tokens": 1219,
+          "total_tokens": 7894,
+          "cost_usd": "0"
+        },
+        "cases": [
+          32,
+          37,
+          51
+        ]
+      },
+      "glm": {
+        "model": "~z-ai/glm-latest:free",
+        "provider": "OpenRouter",
+        "status": "excluded",
+        "reason": "HTTP 429",
+        "attempts": 4,
+        "answered": 0
+      }
+    },
+    "local": {
+      "provider": "LM Studio",
+      "model": "google/gemma-3-12b",
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "retry": {
+        "case": 40,
+        "error": "google/gemma-3-12b: Remote end closed connection without response"
+      }
+    },
+    "before": {
+      "rules_sha256": "f93355d7198cf265fe1a8fa33d62e9e799f0590498a2b58d34fc2efddb20fb22",
+      "external_inputs_sha256": "2a4a322a58248f105e5347f3a06267e104ae09a2f44733ba246fb3e7b93838a3",
+      "deepgo": {
+        "model": "deepseek-v4.1-flash",
+        "provider": "OpenCode Go",
+        "attempted": 56,
+        "answered": 56,
+        "correct": 55,
+        "misses": [
+          {
+            "case": 32,
+            "expected": "spydell",
+            "got": "brainstorming",
+            "status": 200
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 116519,
+          "completion_tokens": 301,
+          "total_tokens": 116820,
+          "cost_usd": "0"
+        },
+        "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+        "billing": "subscription",
+        "rate_limited_then_answered": []
+      },
+      "musepaid": {
+        "model": "meta/muse-ember-1.1",
+        "provider": "OpenRouter",
+        "attempted": 56,
+        "answered": 56,
+        "correct": 56,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 93683,
+          "completion_tokens": 15986,
+          "total_tokens": 109669,
+          "cost_usd": "0.010023694"
+        }
+      },
+      "savantpaid": {
+        "model": "subquadratic/subq-savant-1.5",
+        "provider": "OpenRouter",
+        "attempted": 56,
+        "answered": 56,
+        "correct": 55,
+        "misses": [
+          {
+            "case": 37,
+            "expected": "spydell-ui-design",
+            "got": "spydell-ui-review",
+            "status": 200
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 121895,
+          "completion_tokens": 5059,
+          "total_tokens": 126954,
+          "cost_usd": "0.00505550"
+        }
+      },
+      "supplemental": {
+        "nemotron": {
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "provider": "OpenRouter",
+          "attempted": 56,
+          "answered": 56,
+          "correct": 55,
+          "misses": [
+            {
+              "case": 32,
+              "expected": "spydell",
+              "got": "brainstorming",
+              "status": 200
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 121564,
+            "completion_tokens": 23785,
+            "total_tokens": 145349,
+            "cost_usd": "0"
+          },
+          "retry": {
+            "case": 32,
+            "original_output_tokens": 2048,
+            "max_tokens": 4096,
+            "effort": "low"
+          }
+        }
+      },
+      "local": {
+        "provider": "LM Studio",
+        "model": "google/gemma-3-12b",
+        "answered": 56,
+        "correct": 55,
+        "misses": [
+          {
+            "prompt": "Как доказательно оценить, что новый процесс обработки заявок эффективнее старого? Нужен план оценки.",
+            "expect": "spydell",
+            "got": "spydell-plan",
+            "model": "google/gemma-3-12b",
+            "ok": false
+          }
+        ]
+      }
+    },
+    "suite_sha256": "52e70402a62f5a9048798def14d6df9b9414280aa33ccb42e74c5a0e1b843980",
+    "external_redaction": "CARDIO → проекта",
+    "retired": [
+      "subq-savant-1.4-free",
+      "muse-ember-1.1-free"
+    ],
+    "openrouter_rejected_before_fix": [
+      "meta/muse-ember-1.1",
+      "subquadratic/subq-savant-1.5"
+    ],
+    "openrouter_cost_usd": "0.026806220"
+  },
+  "unit_suite": {
+    "total": 675,
+    "status": "passed",
+    "command": "python3 -m unittest discover -s tests -v",
+    "log_sha256": "6e0d7785a0b5adb791ab58548f3f2dde722766aecb2eb5bca45f855e9e91bfa1"
+  }
+}
