@@ -1,0 +1,157 @@
+{
+  "sources": [
+    "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+    "docs/.spydell/agent-workflow/a1-8ca14818.md",
+    "docs/.spydell/agent-workflow/a1-b70e8a43.md",
+    "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-lock.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-tests.json",
+    "docs/.spydell/agent-workflow/map.md",
+    "docs/.spydell/agent-workflow/roadmap.md",
+    "docs/review.md",
+    "evals/architecture_check.py",
+    "evals/transition_check.py",
+    "openspec/changes/own-agent-workflow/acceptance.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+    "openspec/changes/own-agent-workflow/design.md",
+    "openspec/changes/own-agent-workflow/proposal.md",
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+    "openspec/changes/own-agent-workflow/tasks.md",
+    "openspec/changes/prepare-task-assignments/proposal.md",
+    "pyproject.toml",
+    "skills/spydell-interviewer/SKILL.md"
+  ],
+  "version": "9447c65ca166d18ab52083e86c903c35a9b1b85ebcdfca64302052c9dbfe1751",
+  "revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+  "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+  "clean": "e67ecbc2040af304f9159de4092dabc796f3865bfed2d5190dffb15d0dfc8489",
+  "base_commit": "d5371f6df8020fc8aa2746044163f79cc58a2dbb",
+  "previous_finding": "V5-8.7-01",
+  "scope": "A1 V5 prerequisites for starting 8.7",
+  "excerpts": {
+    "docs/.spydell/agent-workflow/map.md": [
+      109
+    ],
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md": [
+      130,
+      168,
+      173
+    ],
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+      156,
+      175,
+      184,
+      185,
+      189,
+      190,
+      199,
+      200,
+      291,
+      324,
+      329,
+      343
+    ],
+    "openspec/changes/own-agent-workflow/tasks.md": [
+      77,
+      85,
+      86,
+      87,
+      91,
+      93
+    ],
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md": [
+      24,
+      45,
+      54,
+      75,
+      83
+    ],
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md": [
+      136,
+      139,
+      232,
+      255,
+      314,
+      315,
+      330
+    ],
+    "docs/.spydell/agent-workflow/a1-b70e8a43.md": [
+      9,
+      13,
+      15,
+      17,
+      21,
+      25,
+      26,
+      27,
+      29,
+      31,
+      33,
+      37
+    ]
+  },
+  "observed": {
+    "echo": false,
+    "verdict": "changes_requested",
+    "finish": "stop",
+    "usage": {
+      "inp": 5270,
+      "out": 4924,
+      "bound": 73470,
+      "cap": 9000
+    },
+    "parsed": true
+  },
+  "response": {
+    "simulation": false,
+    "status": "changes_requested",
+    "external": false,
+    "attempts": [
+      {
+        "provider": "openrouter.ai",
+        "model": "subquadratic/subq-savant-1.5",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "route_id": "router-savant",
+        "client": "spydell",
+        "upstream": "subquadratic",
+        "via": [],
+        "protocol": "chat_completions",
+        "terms": "247bbb8cc9e5595910167b44eeb0da6157897a69bb3811f7b2d847a9ebcfe872",
+        "id": "eaf8599bf21cef285c8b217c61fce711563621ee6ba9563d64ccafc6ce8c605e",
+        "versions": {
+          "plan": "9447c65ca166d18ab52083e86c903c35a9b1b85ebcdfca64302052c9dbfe1751"
+        },
+        "mode": "paid",
+        "independence": "different_family",
+        "author_families": {
+          "plan": [
+            "gpt"
+          ]
+        },
+        "summary": "Единый кандидат: прежнее замечание о разных сборках устранено. E1–E6 относятся к одному коммиту d5371f6 и пакету b70e8a43; контрольная сборка совпала, старая разносборочная серия не используется. Q14 повторена с тремя новыми исполнителями без истории на трёх профилях (E3, E4), включая состояние после обновления, контрольные отметки и возврат; повторно принятые задачи не предлагались, старые ответы не зачтены. Q44, Q35 и Q65 в E2, E5 и E6 выполнены на том же кандидате; в E5 подтверждена неизменность 465 файлов оригинала. Блокирующее расхождение остаётся по Q65: E5 сообщает о выявленной потере отметки, а E6 фиксирует сохранение только 8 из 10 отметок после разрешения конфликта и повторного обновления. Это не подтверждает требование Q65 об отсутствии потери прогресса и оставляет завершение 8.6, от которого зависит 8.7, неподтверждённым. Нужно устранить потерю либо пояснить, почему сохранение 8 из 10 достаточно, и приложить повторные наблюдения на том же кандидате. Ограничения: 8.7 ещё не начата; перед первой сравнительной сессией должны быть заморожены входы, модель, лимиты и критерии значимости; сравнение полных сессий, общая приёмка и публикация не выполнены; 9.1–9.7 открыты; в E2 по Q44 нет повторного измерения чтений моделью; E3/E4 относятся к временным копиям проект П и не подтверждают фактическую приёмку работ потребителя; полные контрольные суммы и сырые журналы в данном наборе не приведены, а лишь заявлены как хранящиеся в локальном паспорте.",
+        "status": "changes_requested",
+        "amount": 1495
+      }
+    ],
+    "gaps": [
+      "resolve_findings",
+      "plan"
+    ],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "required"
+    ],
+    "revision": 19
+  },
+  "wave_accepted": false
+}

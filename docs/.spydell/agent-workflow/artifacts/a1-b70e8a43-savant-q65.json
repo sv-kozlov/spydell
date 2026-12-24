@@ -1,0 +1,124 @@
+{
+  "sources": [
+    "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+    "docs/.spydell/agent-workflow/a1-8ca14818.md",
+    "docs/.spydell/agent-workflow/a1-b70e8a43-q65.md",
+    "docs/.spydell/agent-workflow/a1-b70e8a43.md",
+    "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-savant.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-lock.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-q65.json",
+    "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-tests.json",
+    "docs/.spydell/agent-workflow/map.md",
+    "docs/.spydell/agent-workflow/roadmap.md",
+    "docs/review.md",
+    "evals/architecture_check.py",
+    "evals/transition_check.py",
+    "openspec/changes/own-agent-workflow/acceptance.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+    "openspec/changes/own-agent-workflow/design.md",
+    "openspec/changes/own-agent-workflow/proposal.md",
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+    "openspec/changes/own-agent-workflow/tasks.md",
+    "openspec/changes/prepare-task-assignments/proposal.md",
+    "pyproject.toml",
+    "skills/spydell-interviewer/SKILL.md"
+  ],
+  "version": "b78ee82941f0b00a1207e4fcd8e476ba603b3200ae3200928e8a84fbbe885e4f",
+  "revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+  "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+  "clean": "0e4441c582a80276dd284c81aab61368d623cfea0d92546f0461a5d71887e140",
+  "base_commit": "d5371f6df8020fc8aa2746044163f79cc58a2dbb",
+  "previous_finding": "V5-8.7-01",
+  "scope": "A1 V5 prerequisites for starting 8.7",
+  "excerpts": {
+    "previous_packet_lines": [
+      "decision/109",
+      "assurance/175",
+      "assurance/184",
+      "assurance/185",
+      "assurance/189",
+      "assurance/190",
+      "assurance/199",
+      "assurance/200",
+      "task/85",
+      "task/86",
+      "task/87",
+      "qa/24",
+      "qa/75",
+      "E/9",
+      "E/13",
+      "E/15",
+      "E/17",
+      "E/21",
+      "E/25",
+      "E/26",
+      "E/27",
+      "E/29",
+      "E/31",
+      "E/33",
+      "E/37"
+    ],
+    "addendum": "a1-b70e8a43-q65.md"
+  },
+  "observed": {
+    "echo": false,
+    "verdict": "reviewed",
+    "finish": "stop",
+    "usage": {
+      "inp": 3322,
+      "out": 1167,
+      "bound": 47870,
+      "cap": 8800
+    },
+    "parsed": true
+  },
+  "response": {
+    "simulation": false,
+    "status": "reviewed",
+    "external": true,
+    "attempts": [
+      {
+        "provider": "openrouter.ai",
+        "model": "subquadratic/subq-savant-1.5",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "route_id": "router-savant",
+        "client": "spydell",
+        "upstream": "subquadratic",
+        "via": [],
+        "protocol": "chat_completions",
+        "terms": "24856b8747554ddb0c910811389ccfdd15976c0c3bafedaf1faef3e74b7fc96e",
+        "id": "c8a71d3def380e285f3d5c8d6c92be26162ef093523bdaae47f64317562513f2",
+        "versions": {
+          "plan": "b78ee82941f0b00a1207e4fcd8e476ba603b3200ae3200928e8a84fbbe885e4f"
+        },
+        "mode": "paid",
+        "independence": "different_family",
+        "author_families": {
+          "plan": [
+            "gpt"
+          ]
+        },
+        "summary": "Q14 подтверждена: используются изолированные копии трёх профилей, новые исполнители без истории, ответы даны отдельно после обновления и перед возвратом, снимки сверены с контрольными (E3, E4; qa/24). Q65 не показывает потери прогресса: конфликт при прерывании остановил замену, после разрешения сохранены правка владельца, связи и отметки; при четырёх последовательных состояниях сохранены одни и те же восемь задач, утрачено ноль отметок, файлы и номера совпали с контрольным снимком (E6, E31, E33; assurance/199–200, qa/75). Замечание E5 относится к намеренному отрицательному контролю чувствительности проверки: отметка была снята самим тестом после успешного сравнения, обнаружена, возвращена и полное совпадение подтверждено; это не свидетельство дефекта кандидата. E6 поясняет число восемь как выполненные задачи из десяти: последовательность начиналась с семи выполненных из девяти, затем отмечена 2.3 и добавлена 999.1, то есть восемь выполненных и две открытые, без утраты отметок. Кандидат и используемый wheel совпадают с ранее проверенными (b70e8a43 из d5371f6; Q65/E5/E6). Оснований блокировать вход в 8.7 для подготовки сравнения не найдено: зависимости 8.5 и 8.6 отмечены выполненными (task/85, task/86), а незавершённые действия относятся к самой 8.7 — фиксация входов, модели, лимитов и критериев значимости (task/87, E37). Готовность к выпуску и запуск сессий в объём не входили.",
+        "status": "reviewed",
+        "amount": 458
+      }
+    ],
+    "gaps": [],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "required"
+    ],
+    "revision": 21
+  },
+  "wave_accepted": false
+}

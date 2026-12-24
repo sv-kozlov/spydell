@@ -1,0 +1,347 @@
+{
+  "base_commit": "c952616b653089eb7ed1c7f33f17982aead0124f",
+  "previous_revision": "6560b2b128152dfcfeec8881bb0bab3214a6762487f613c9c6206e14148286e7",
+  "revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+  "scope": "V5 plan and prerequisites for 8.7",
+  "wave_accepted": false,
+  "attempts": [
+    {
+      "sources": [
+        "docs/.spydell/agent-workflow/a1-8ca14818.md",
+        "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+        "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+        "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+        "docs/.spydell/agent-workflow/map.md",
+        "docs/.spydell/agent-workflow/roadmap.md",
+        "docs/review.md",
+        "openspec/changes/own-agent-workflow/acceptance.md",
+        "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+        "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+        "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+        "openspec/changes/own-agent-workflow/design.md",
+        "openspec/changes/own-agent-workflow/proposal.md",
+        "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+        "openspec/changes/own-agent-workflow/tasks.md",
+        "openspec/changes/prepare-task-assignments/proposal.md"
+      ],
+      "version": "87139d6d5a9e192cc46c1da6b97de143532193ae2290251907009aa12ca0a680",
+      "revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+      "build": "0.9.1+974e3cb2fc83ca028ca262e24877aa9fcffe0ea028288c5ee7cca8ce654423c3",
+      "clean": "b2e00e8ddf5fb1f8302ab4d35ab785c284f1758bdaad866f34cb9539eb4e8f53",
+      "excerpts": {
+        "docs/.spydell/agent-workflow/map.md": [
+          107,
+          108,
+          109
+        ],
+        "openspec/changes/own-agent-workflow/proposal.md": [
+          17,
+          79
+        ],
+        "openspec/changes/prepare-task-assignments/proposal.md": [
+          13
+        ],
+        "openspec/changes/own-agent-workflow/design.md": [
+          81
+        ],
+        "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md": [
+          130,
+          168,
+          172,
+          173,
+          187,
+          188,
+          541
+        ],
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+          156,
+          160,
+          161,
+          175,
+          184,
+          185,
+          189,
+          190,
+          194,
+          195,
+          199,
+          200,
+          291,
+          324,
+          328,
+          329,
+          343,
+          358,
+          363,
+          368,
+          372,
+          503
+        ],
+        "openspec/changes/own-agent-workflow/tasks.md": [
+          77,
+          84,
+          85,
+          86,
+          87,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "openspec/changes/own-agent-workflow/acceptance/qa-plan.md": [
+          24,
+          45,
+          54,
+          55,
+          56,
+          57,
+          74,
+          75,
+          83,
+          86,
+          96
+        ],
+        "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md": [
+          135,
+          136,
+          137,
+          138,
+          139,
+          232,
+          239,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          314,
+          315
+        ]
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "changes_requested",
+        "finish": "stop",
+        "usage": {
+          "inp": 7485,
+          "out": 4419,
+          "bound": 104703,
+          "cap": 16384
+        },
+        "parsed": true
+      },
+      "response": {
+        "simulation": false,
+        "status": "changes_requested",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "2b541ad30b11588658872c8a35f8db6d50718a01a82a291969eda7d0b779a3c6",
+            "id": "84afb3dc0dcb8acd1e1e76739ce55f7d7a74f612b9ffb49bb2ec2782d32ba371",
+            "versions": {
+              "plan": "87139d6d5a9e192cc46c1da6b97de143532193ae2290251907009aa12ca0a680"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "План в целом согласован по составу 17 навыков: owner/108 и owner/109 подтверждают 16 и затем 17 навыков, proposal/17, design/81, routing/130, routing/168 и routing/173 дают непротиворечивый состав «5 основных + 12 специалистов», включая spydell-interviewer. Однако для перехода к шагу 8.7 недостаёт существенных данных и есть несоответствия в доказательствах предшествующих шагов, поэтому план не может быть одобрен для исполнения как есть. Вывод относится только к готовности плана к 8.7, а не к готовности выпуска.",
+            "status": "changes_requested",
+            "amount": 1479
+          }
+        ],
+        "gaps": [
+          "resolve_findings",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 15
+      }
+    },
+    {
+      "sources": [
+        "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+        "docs/.spydell/agent-workflow/a1-8ca14818.md",
+        "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+        "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+        "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+        "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+        "docs/.spydell/agent-workflow/map.md",
+        "docs/.spydell/agent-workflow/roadmap.md",
+        "docs/review.md",
+        "openspec/changes/own-agent-workflow/acceptance.md",
+        "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+        "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+        "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+        "openspec/changes/own-agent-workflow/design.md",
+        "openspec/changes/own-agent-workflow/proposal.md",
+        "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+        "openspec/changes/own-agent-workflow/tasks.md",
+        "openspec/changes/prepare-task-assignments/proposal.md"
+      ],
+      "version": "3e6e3aa6e4e3f769742de492f4b755a0b80cd903015510fcd869ff3e5e690d31",
+      "revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+      "build": "0.9.1+974e3cb2fc83ca028ca262e24877aa9fcffe0ea028288c5ee7cca8ce654423c3",
+      "clean": "5f3dec101778390087a9da23127e785da715d89b294264bc2d12fbccf857651b",
+      "excerpts": {
+        "ids": {
+          "owner": [
+            107,
+            108,
+            109
+          ],
+          "proposal": [
+            17,
+            79
+          ],
+          "linked": [
+            13
+          ],
+          "design": [
+            81
+          ],
+          "routing": [
+            130,
+            168,
+            172,
+            173,
+            541
+          ],
+          "assurance": [
+            156,
+            160,
+            161,
+            175,
+            184,
+            185,
+            189,
+            190,
+            199,
+            200,
+            291,
+            324,
+            328,
+            329,
+            343,
+            372
+          ],
+          "task": [
+            77,
+            84,
+            85,
+            86,
+            87,
+            91,
+            93
+          ],
+          "QA": [
+            24,
+            45,
+            54,
+            74,
+            75,
+            83,
+            86
+          ],
+          "matrix": [
+            136,
+            137,
+            139,
+            232,
+            239,
+            255,
+            314,
+            315
+          ]
+        },
+        "supplement": "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md"
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "changes_requested",
+        "finish": "stop",
+        "usage": {
+          "inp": 6875,
+          "out": 7688,
+          "bound": 97091,
+          "cap": 12288
+        },
+        "parsed": true
+      },
+      "response": {
+        "simulation": false,
+        "status": "changes_requested",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "52df501b01b44869113e778a295f02818d0a1ee41aa33b6cdb90dc6d71e878aa",
+            "id": "f9c504aca8915915c2c2df09f1593b75cd9266de7deba4994f65c993c3a47c3a",
+            "versions": {
+              "plan": "3e6e3aa6e4e3f769742de492f4b755a0b80cd903015510fcd869ff3e5e690d31"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "Требования по составу A1 согласованы: 17 навыков (5 основных и 12 специалистов) и 10 инструментов MCP подтверждаются owner/109, proposal/17, design/81, routing/172–173 и E1; состав из 16 навыков по owner/108 заменён только в этой части. Зависимости 8.7 от 8.5 и 8.6 в целом прослеживаются, но для входа в 8.7 не хватает единого замороженного кандидата, на котором подтверждены оба предшествующих шага. Расхождение: E3 (Q14 с новыми исполнителями на трёх копиях выполнена на снимке 46f9d566) и E4 (на контрольном снимке b70e8a43 заново сопоставлены только ответы; новых запусков агентов не было). E1 подтверждает состав на f51bb92f и b70e8a43, E6 — общую команду на f51bb92f, E5 — плагин и установщик на 46f9d566; E2 вообще не указывает сборку. Поэтому утверждение E7, что 8.5 и 8.6 имеют свидетельства именно для будущего сравнения, неполно: разные снимки нельзя смешивать в замерах, а task/87 требует до первой сессии заморозить одного кандидата, входы, модель, лимиты и критерии. Перед запуском 8.7 необходимо: (1) зафиксировать один полный кандидат и явно привязать к нему E2–E6; (2) выполнить Q14 с новыми исполнителями на трёх копиях именно замороженного кандидата либо оформить отдельное обоснованное принятие эквивалентности E3/E4 с указанием, что изменённая инструкция не участвует в сценарии; (3) только после этого разрешать сравнение полных сессий 0.8.0 и кандидата. Ограничения E2 (повторно не проверялась фактическая загрузка моделью), Q44–Q47/Q64 и остальные случаи QA, а также приёмка в 9.1–9.7 не являются препятствием началу 8.7, но остаются условиями до завершения; это заключение V5 не является ревью кода, приёмкой или разрешением на выпуск.",
+            "status": "changes_requested",
+            "amount": 2266
+          }
+        ],
+        "gaps": [
+          "resolve_findings",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 17
+      }
+    }
+  ],
+  "total_microusd": 3745,
+  "verdict": "changes_requested"
+}
