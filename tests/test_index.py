@@ -55,6 +55,46 @@ class ContextTest(unittest.TestCase):
         result = self.index.search("R9_Q11", paths=[other])
         self.assertEqual([other], [h["path"] for h in result["hits"]])
 
+    def test_r20_unscoped_requirement_follows_code_and_markdown_only_forward(self):
+        self.write(MAP, "# Решения\n| R9_Q11 | Утверждено | Только чтение |")
+        self.write(PROPOSAL, "# Пакет")
+        self.write(DELTA, "### Requirement: R10\n\nОснование R9_Q11. См. [повтор](../../design.md#повтор).")
+        self.write(CHANGE + "design.md", "# Повтор\nПроверить клиент")
+        for options in ({}, {"change": "next"}, {"paths": [DELTA]}):
+            with self.subTest(options=options):
+                result = self.index.search("R10", **options)
+                self.assertEqual([], result["issues"])
+                self.assertEqual(
+                    {(DELTA, 1), (MAP, 2), (CHANGE + "design.md", 1)},
+                    {(h["path"], h["line"]) for h in result["hits"]},
+                )
+        reverse = self.index.search("R9_Q11", paths=[MAP])
+        self.assertEqual([MAP], [h["path"] for h in reverse["hits"]])
+
+    def test_r20_ambiguous_code_or_missing_scoped_map_never_picks_a_winner(self):
+        other = MAP.replace("/pay/", "/other/")
+        for path in (MAP, other):
+            self.write(path, "| R9_Q11 | №11 | Решение |")
+        self.write(DELTA, "### Requirement: R10\nОснование R9_Q11.")
+        proposal = self.write(PROPOSAL, "# Пакет")
+        result = self.index.search("R10")
+        self.assertTrue(result["issues"])
+        self.assertEqual({MAP, other}, {h["path"] for h in result["hits"] if not h["required"]})
+        proposal.write_text("[Карта](../../../" + MAP + ")")
+        (self.root / MAP).unlink()
+        result = self.index.search("R10")
+        self.assertTrue(result["issues"])
+        self.assertEqual([DELTA], [h["path"] for h in result["hits"]])
+
+    def test_r20_local_number_and_navigation_do_not_identify_a_map(self):
+        self.write(MAP, "| R9_Q11 | №11 | Решение |")
+        for mention in ("№11", f'[R9_Q11](../../../../../{MAP} "spydell:nav")'):
+            with self.subTest(mention=mention):
+                self.write(DELTA, f"### Requirement: R10\nСм. {mention}.")
+                result = self.index.search("R10")
+                self.assertTrue(result["issues"])
+                self.assertEqual([DELTA], [h["path"] for h in result["hits"]])
+
     def test_q26_incomplete_copy_does_not_assign_foreign_requirements(self):
         chosen = "docs/.spydell/topic/map.md"
         self.write(chosen, "Решение R1_Q2 — дождаться версии договора.\n")
@@ -62,6 +102,7 @@ class ContextTest(unittest.TestCase):
             "### Requirement: KS1 Анкета\nПоля (KS-27, R1_Q2, R1_Q13).\n"
             "### Requirement: KS2 Карта\nИстория (KS-36, R1_Q2, R1_Q3).\n"
         ))
+        self.write(DELTA, "### Requirement: P1 Оплата\nОснование R1_Q2.")
         for paths in ([chosen], None):
             result = self.index.search("R1_Q2", paths=paths)
             self.assertEqual([], result["issues"])

@@ -499,13 +499,19 @@ class _Query:
             self.proposal_maps[prefix] = set(self._map_links(path, text))
         return self.proposal_maps[prefix]
 
-    def _decision_targets(self, part, code):
-        # A partial checkout can make an unrelated map look globally unique.
-        # Resolve both directions from the referencing document's own scope.
+    def _decision_targets(self, part, code, *, reverse=False):
         maps = set(self._map_links(part.path, part.text, code))
         if not maps and kind(part.path) == "change":
             prefix = "/".join(part.path.split("/")[:3]) + "/"
             maps = self._proposal_maps(prefix)
+            # A bare code in a change requirement can be looked up directly.
+            # It cannot establish ownership in reverse on a partial checkout.
+            if (
+                not maps and not reverse and code.startswith("R")
+                and part.heading.lower().startswith("requirement:")
+                and code in links.decisions(links.LINK.sub(" ", part.text))
+            ):
+                return self.ids[code]
         if len(maps) != 1:
             return []
         return [item for item in self.ids[code] if item.path in maps]
@@ -591,7 +597,7 @@ class _Query:
                     if kind(part.path) == "decision":
                         for key in part.ids:
                             for target in self.references[key]:
-                                if self._decision_targets(target, key) == [part]:
+                                if self._decision_targets(target, key, reverse=True) == [part]:
                                     self.add(
                                         target,
                                         f"Основание {key} из {part.path}:{part.line}",
