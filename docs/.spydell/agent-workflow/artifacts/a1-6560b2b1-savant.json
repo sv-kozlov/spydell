@@ -1,0 +1,167 @@
+{
+  "sources": [
+    "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+    "docs/.spydell/agent-workflow/map.md",
+    "docs/review.md",
+    "openspec/changes/own-agent-workflow/acceptance.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+    "openspec/changes/own-agent-workflow/design.md",
+    "openspec/changes/own-agent-workflow/proposal.md",
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+    "openspec/changes/own-agent-workflow/tasks.md"
+  ],
+  "version": "de95f980f199797e579a9a9fc29c058dcb63b79c04c787e9524354376337a5b6",
+  "revision": "6560b2b128152dfcfeec8881bb0bab3214a6762487f613c9c6206e14148286e7",
+  "build": "0.9.1+974e3cb2fc83ca028ca262e24877aa9fcffe0ea028288c5ee7cca8ce654423c3",
+  "clean": "bb9dc049b5d48419d90bd43a34e4d03d7f85521c0b00f651a3bbdb0222c6f674",
+  "base_commit": "38fc73b3ebb7bebe260054e7afca5018508ea74d",
+  "previous_revision": "5572bb38b0787c6c02eb027ac7cb00020bfd6d1b5041aaa7831172a4914e9899",
+  "scope": "A1 V5 plan changes only",
+  "wave_accepted": false,
+  "previous_finding": "4151caff991d933aa0d850743af427215249dd752d75df000efa68921239ab23",
+  "excerpts": {
+    "docs/.spydell/agent-workflow/map.md": [
+      119,
+      126
+    ],
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md": [
+      300,
+      302,
+      469,
+      470,
+      573,
+      575,
+      579,
+      580,
+      589,
+      590
+    ],
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+      154,
+      156,
+      291,
+      326,
+      328,
+      329,
+      438,
+      440,
+      472,
+      474,
+      501,
+      503,
+      507,
+      508,
+      550,
+      552,
+      584,
+      586,
+      588,
+      590,
+      591,
+      613,
+      615
+    ],
+    "openspec/changes/own-agent-workflow/tasks.md": [
+      12,
+      29,
+      62,
+      63,
+      65,
+      66,
+      68,
+      81,
+      85,
+      86,
+      87,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md": [
+      45,
+      63,
+      69,
+      70,
+      85,
+      86,
+      96
+    ],
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md": [
+      228,
+      232,
+      281,
+      282,
+      301,
+      302,
+      303,
+      329,
+      330,
+      331
+    ],
+    "docs/review.md": [
+      78,
+      80,
+      81,
+      87
+    ]
+  },
+  "response": {
+    "simulation": false,
+    "status": "reviewed",
+    "external": true,
+    "attempts": [
+      {
+        "provider": "openrouter.ai",
+        "model": "subquadratic/subq-savant-1.5",
+        "family": "subquadratic",
+        "reviewer": "savant",
+        "transport": "https",
+        "route_id": "router-savant",
+        "client": "spydell",
+        "upstream": "subquadratic",
+        "via": [],
+        "protocol": "chat_completions",
+        "terms": "97c6197d6fa3001dc3cb713eee6023adaf2aaa60fda2d247d114c8c5c8fee097",
+        "id": "ca0a12ca9619e0ae5135ed3dae1803e44523ebefeea036e596869b188786ab80",
+        "versions": {
+          "plan": "de95f980f199797e579a9a9fc29c058dcb63b79c04c787e9524354376337a5b6"
+        },
+        "mode": "paid",
+        "independence": "different_family",
+        "author_families": {
+          "plan": [
+            "gpt"
+          ]
+        },
+        "summary": "Блокирующих противоречий в текущей редакции не найдено. Предыдущие замечания V5 закрыты: пункт 9.3 прямо требует повторить Q35, Q53 и Q60 по всем связанным строкам матрицы на проверяемой сборке и не принимать прежние отметки за замену; матрица связывает Q35 с R22/V10, Q53 с V16/V20, Q60 с R27, Q75 с V18, Q76 с V12; вводная часть V20 и сценарий V20 задают начальные пределы 0, 10000 и 10000 миллионных долей доллара с сохранением явного предела; пункты 6.7 и 9.6 покрывают Q75 до и после отключения проверяющего, а решения владельца 119 и 126 согласуются с правилами маршрутов и доверенного шлюза. При буквальном исполнении плана пропуск Q35, Q53 и Q60 исключён обязательным пунктом 9.3 и зависимостями 9.4–9.7. Оценка выполнения, журналов и выпуска в этот вывод не входит. Не проверялось фактическое исполнение тестов и заполнение адресов реализации, которое отнесено к 9.2–9.3;оба этих шага являются частью волны и не блокируют готовность плана.",
+        "status": "reviewed",
+        "amount": 770
+      }
+    ],
+    "gaps": [],
+    "issues": [],
+    "reasons": [
+      "contract",
+      "required"
+    ],
+    "revision": 11
+  },
+  "observed": {
+    "echo": false,
+    "verdict": "reviewed",
+    "finish": "stop",
+    "usage": {
+      "inp": 6884,
+      "out": 1700,
+      "bound": 96168,
+      "cap": 32768
+    },
+    "parsed": true
+  }
+}

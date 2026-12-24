@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from evals import compare_cycles, transition_check
@@ -19,7 +20,7 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "5572bb38b0787c6c02eb027ac7cb00020bfd6d1b5041aaa7831172a4914e9899"
+REVISION = "6560b2b128152dfcfeec8881bb0bab3214a6762487f613c9c6206e14148286e7"
 # Independent baseline for the public and anonymized representations of A1.
 HISTORICAL_REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
 ADDED_CASES = frozenset({"Q75", "Q76"})
@@ -28,6 +29,19 @@ EXPECTED_CHECKS = 225 + len(ADDED_CASES)
 
 def expected_gaps(revision):
     return ADDED_CASES if revision == HISTORICAL_REVISION else frozenset()
+
+
+@contextmanager
+def historical_project():
+    """Pair the original A1 reports with today's matrix without changing the project."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        package = root / CHANGE.relative_to(ROOT)
+        shutil.copytree(CHANGE, package)
+        shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
+        archive = ROOT / "docs/.spydell/agent-workflow/artifacts"
+        shutil.copyfile(archive / "qa-report-116c6622.md", package / trace.QA)
+        yield root
 
 
 MIGRATION = "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"

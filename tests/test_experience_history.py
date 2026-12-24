@@ -157,22 +157,23 @@ class HistoryTests(unittest.TestCase):
     def test_a1_scope_and_matrix(self):
         from spydell import trace
         from spydell.experience import observations as obs
+        from evals.recheck_a1 import EXPECTED_CHECKS, expected_gaps, historical_project
 
+        root = self.enterContext(historical_project())
         change = "own-agent-workflow"
         recorded, build, _ = trace._legacy(
-            ROOT / "openspec/changes" / change / "acceptance.md", "acceptance.md", []
+            root / "openspec/changes" / change / "acceptance.md", "acceptance.md", []
         )
-        bound = obs.capture(ROOT, change, build=build)
-        report = obs.report(bound, ROOT)["data"]
+        bound = obs.capture(root, change, build=build)
+        report = obs.report(bound, root)["data"]
         self.assertEqual(report["scope"], "full")
         self.assertFalse(report["build_mismatch"])
         self.assertEqual(report["current"], recorded == bound["answer"]["revision"])
         if not report["current"]:
             self.assertFalse(report["evidence_complete"])
             self.assertGreater(report["evidence_issues"], 0)
-            self.assertEqual(obs.summary([obs.report(bound, ROOT)])["observed_checks"], 0)
+            self.assertEqual(obs.summary([obs.report(bound, root)])["observed_checks"], 0)
         self.assertEqual(report["ambiguous_matrix_lines"], [])
-        from evals.recheck_a1 import EXPECTED_CHECKS, expected_gaps
         checks = report["checks"]
         self.assertEqual(len(checks), EXPECTED_CHECKS)
         self.assertEqual({k for k, v in checks.items() if v["status"] == "missing"},
@@ -180,7 +181,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(
             obs.report(bound, self.root)["data"]["scope_reason"], "different_root"
         )
-        stale = obs.report(obs.capture(ROOT, change, build="dev12"), ROOT)
+        stale = obs.report(obs.capture(root, change, build="dev12"), root)
         self.assertFalse(stale["data"]["current"])
         self.assertFalse(stale["data"]["evidence_complete"])
         self.assertEqual(obs.summary([stale])["observed_checks"], 0)

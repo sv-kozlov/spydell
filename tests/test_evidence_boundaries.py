@@ -148,10 +148,33 @@ class EvidenceBoundaries(unittest.TestCase):
             )
         )
 
-    def test_a1_uses_explicit_ids_without_regrading_history(self):
-        from evals.recheck_a1 import CHECKS, REVISION, EXPECTED_CHECKS, expected_gaps
+    def test_a1_followup_checks_do_not_close_the_wave(self):
+        from evals.recheck_a1 import CHANGE, REVISION
 
-        d = ROOT / "openspec/changes/own-agent-workflow"
+        rows, _ = artifacts.matrix(CHANGE, set())
+        for case, count in (("Q35", 2), ("Q53", 3), ("Q60", 3)):
+            links = [row for row in rows if case in row["checks"]]
+            self.assertEqual(len(links), count)
+            for row in links:
+                self.assertIn("9.3", row["tasks"])
+        version, build, _ = trace._legacy(CHANGE / trace.QA, trace.QA, [])
+        self.assertEqual(version, REVISION)
+        report = artifacts.report(CHANGE, REVISION, rows, rows, build, section="qa")
+        self.assertEqual(len(report["results"]), 76)
+        for case in ("Q75", "Q76"):
+            result = report["results"][case]
+            self.assertEqual(result["status"], "passed")
+            self.assertTrue(trace.has_proof(result["proof"]))
+        technical, prior_build, _ = trace._legacy(CHANGE / trace.TECHNICAL, trace.TECHNICAL, [])
+        self.assertEqual(report["build_mismatch"], prior_build != build)
+        if (technical, prior_build) != (version, build):
+            self.assertFalse(report["current"])
+            self.assertFalse(report["evidence_complete"])
+
+    def test_a1_uses_explicit_ids_without_regrading_history(self):
+        from evals.recheck_a1 import CHECKS, REVISION, EXPECTED_CHECKS, expected_gaps, historical_project
+
+        d = self.enterContext(historical_project()) / "openspec/changes/own-agent-workflow"
         rows, _ = artifacts.matrix(d, set())
         first = next(r for r in rows if r["source"].endswith(":17"))
         self.assertEqual(set(first["checks"]), {"CLI / иная схема", "Q69"})

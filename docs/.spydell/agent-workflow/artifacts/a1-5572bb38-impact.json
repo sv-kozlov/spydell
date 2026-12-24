@@ -1,0 +1,284 @@
+{
+  "base": "165b85b",
+  "target": "38fc73b",
+  "method": "Direct links from implementation column to changed paths, no transitive dependencies or evidence transfer",
+  "total": 227,
+  "direct": 82,
+  "qa": 35,
+  "checks": {
+    "CLI / blocked": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "CLI / автономное выполнение": [
+      "spydell/cli.py",
+      "spydell/core.py"
+    ],
+    "CLI / два корня": [
+      "skills/spydell/references/entry.md"
+    ],
+    "CLI / иная схема": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "CLI / неполный список": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "CLI / нет плана": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "CLI / отказ": [
+      "skills/spydell/references/entry.md"
+    ],
+    "CLI / пересмотр": [
+      "skills/spydell/references/verification.md"
+    ],
+    "CLI / хранилище": [
+      "skills/spydell/references/entry.md"
+    ],
+    "MCP / границы операций": [
+      "spydell/cli.py",
+      "spydell/core.py"
+    ],
+    "Q01": [
+      "skills/spydell/references/entry.md"
+    ],
+    "Q04": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Q05": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q09": [
+      "skills/spydell/references/entry.md",
+      "skills/spydell/references/orchestration.md",
+      "skills/spydell/references/verification.md"
+    ],
+    "Q12": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q16": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q18": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q23": [
+      "spydell/core.py"
+    ],
+    "Q24": [
+      "spydell/core.py"
+    ],
+    "Q25": [
+      "spydell/core.py"
+    ],
+    "Q26": [
+      "spydell/cli.py",
+      "spydell/core.py"
+    ],
+    "Q35": [
+      "INSTALL.md",
+      "spydell/cli.py"
+    ],
+    "Q37": [
+      "spydell/core.py"
+    ],
+    "Q38": [
+      "skills/spydell/references/entry.md"
+    ],
+    "Q39": [
+      "spydell/core.py"
+    ],
+    "Q46": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q47": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q52": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q53": [
+      "spydell/review.py",
+      "spydell/review_budget.py",
+      "spydell/review_transport.py",
+      "tests/test_delegation.py"
+    ],
+    "Q54": [
+      "spydell/review.py",
+      "spydell/review_budget.py"
+    ],
+    "Q55": [
+      "spydell/review.py",
+      "spydell/review_budget.py"
+    ],
+    "Q56": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q57": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q58": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q59": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q60": [
+      "spydell/cli.py",
+      "spydell/review.py",
+      "spydell/review_routes.py",
+      "spydell/review_transport.py"
+    ],
+    "Q61": [
+      "spydell/review.py",
+      "spydell/review_budget.py"
+    ],
+    "Q62": [
+      "spydell/review.py",
+      "spydell/review_budget.py"
+    ],
+    "Q63": [
+      "spydell/review.py",
+      "spydell/review_budget.py"
+    ],
+    "Q66": [
+      "spydell/review.py",
+      "spydell/review_transport.py"
+    ],
+    "Q67": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Q68": [
+      "spydell/core.py"
+    ],
+    "Q73": [
+      "spydell/core.py"
+    ],
+    "Q75": [
+      "skills/spydell/references/verification.md",
+      "spydell/agents.py",
+      "spydell/review.py"
+    ],
+    "Q76": [
+      "spydell/delegate.py"
+    ],
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": [
+      "spydell/core.py"
+    ],
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": [
+      "spydell/core.py"
+    ],
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": [
+      "spydell/core.py"
+    ],
+    "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init": [
+      "spydell/initialize.py"
+    ],
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": [
+      "spydell/cli.py",
+      "spydell/core.py"
+    ],
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Диагностика / первый и повторный запрос": [
+      "spydell/core.py"
+    ],
+    "Допуск / глубина и риск": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Допуск / показ прогресса без допуска": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Допуск / устаревшая проверка миграции": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Запуск / автономность пакета": [
+      "spydell/cli.py"
+    ],
+    "Запуск / раздельные корни": [
+      "spydell/cli.py"
+    ],
+    "Индекс / изменения рабочей копии": [
+      "spydell/core.py"
+    ],
+    "Индекс / первый запрос": [
+      "spydell/core.py"
+    ],
+    "Индекс / смена области доступа": [
+      "spydell/core.py"
+    ],
+    "Интеграция / сочетание ревизий": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Исполнение / TDD": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Исполнение / интеграция": [
+      "skills/spydell/references/orchestration.md"
+    ],
+    "Исполнение / контроль": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Исполнение / ограниченный бюджет": [
+      "skills/spydell/references/orchestration.md"
+    ],
+    "Исполнение / пересечение": [
+      "skills/spydell/references/orchestration.md"
+    ],
+    "Исполнение / прежний потребитель": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Контекст / неизменная выдача": [
+      "spydell/core.py"
+    ],
+    "Контекст / неполная передача": [
+      "spydell/core.py"
+    ],
+    "Контекст / раскрытие источников": [
+      "spydell/core.py"
+    ],
+    "Маршрутизация": [
+      "skills/spydell/references/entry.md"
+    ],
+    "Маршрутизация / 5 × 3": [
+      "tests/test_artifacts.py"
+    ],
+    "Маршрутизация / переход к договору": [
+      "skills/spydell/references/entry.md"
+    ],
+    "Покрытие / совпадение имён": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Процесс / ревью": [
+      "skills/spydell-implement/SKILL.md"
+    ],
+    "Ревью / дельты": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Ревью / контрольный набор": [
+      "skills/spydell/references/verification.md"
+    ],
+    "Установка / изоляция проектов": [
+      "INSTALL.md",
+      "spydell/cli.py"
+    ],
+    "Установка / откат общей команды": [
+      "INSTALL.md",
+      "spydell/cli.py"
+    ],
+    "Утилита / актуальность свидетельств": [
+      "spydell/core.py"
+    ],
+    "Утилита / неизменность источников": [
+      "spydell/core.py"
+    ],
+    "Утилита / неполные данные": [
+      "spydell/core.py"
+    ]
+  }
+}
