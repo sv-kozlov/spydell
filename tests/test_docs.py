@@ -1,10 +1,32 @@
 """Guard documentation invariants that reviews flagged more than once."""
 
+from itertools import product
 from pathlib import Path
 import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class ComponentTokenTests(unittest.TestCase):
+    def test_button_example(self):
+        from spydell.formats import decode_json
+
+        example = ROOT / "skills/spydell-ui-design/references/component-tokens-example.md"
+        block = example.read_text(encoding="utf-8").split("```json\n", 1)[1].split("```", 1)[0]
+        button = decode_json(block)["button"]
+        heights = {"s": "compact", "m": "regular"}
+        for size, variant, state in product(heights, ("primary", "secondary"), ("default", "disabled")):
+            with self.subTest(size=size, variant=variant, state=state):
+                height = button["size"][size]["height"]
+                background = button["state"].get(state, button["variant"][variant])["background"]
+                action = "disabled" if state == "disabled" else variant
+                self.assertEqual(height["value"], f"{{control.height.{heights[size]}}}")
+                self.assertEqual(background["value"], f"{{action.{action}.background}}")
+                self.assertEqual(height["type"], "sizing")
+                self.assertEqual(background["type"], "color")
+                self.assertTrue(height["description"].strip())
+                self.assertTrue(background["description"].strip())
 
 
 class ArtifactPathTests(unittest.TestCase):

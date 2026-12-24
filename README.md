@@ -83,7 +83,7 @@ Spydell — набор навыков для ИИ-агента (Claude Code ил
 в файле `.spydell/design-index.md`. [Размещение и формат индекса](skills/spydell-ui-design/references/design-index.md).
 Для ревью макета или сверки реализации с дизайном используйте `spydell-ui-review`.
 Ревью учитывает согласованную точность сравнения. Находки указывают место расхождения и условие повторной проверки.
-Подготовку и ревью компонентных токенов описывает [общий справочник](skills/spydell-ui-design/references/component-tokens.md).
+Работу с экспортом макета, подготовку и ревью компонентных токенов описывает [общий справочник](skills/spydell-ui-design/references/component-tokens.md).
 Пробная массовая правка и проверка макетов на контенте описаны в [методах дизайна и ревью](skills/spydell/references/ux-methods.md#дизайн-и-ревью).
 Для работы с документами Pencil, показа состояний и переноса дизайн-системы в обе стороны используйте
 [spydell-pencil](skills/spydell-pencil/SKILL.md).
@@ -391,7 +391,7 @@ codex plugin add spydell@spydell
 | [spydell/observations.py](spydell/observations.py) | Фрагмент исходника для плана, локальная проверка ответов и отчёт `spydell facts` |
 | [spydell/self_check.py](spydell/self_check.py) | Проверка состава правок и запуск тестов сохранённого кода |
 | [spydell/codex.py](spydell/codex.py) | Управление доставкой навыков и профилей через Codex app-server |
-| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с примером для кнопки |
+| `skills/spydell-ui-design/references/component-tokens.md` | Общий справочник подготовки и ревью компонентных токенов с [примером JSON для кнопки](skills/spydell-ui-design/references/component-tokens-example.md) |
 | [skills/spydell-architecture/](skills/spydell-architecture/SKILL.md) | Работа с архитектурой, учебная модель, генератор и проверка связей сервисов |
 | `skills/spydell-pencil/` | Работа с макетами и библиотеками Pencil, перенос `DESIGN.md` и примеры по запросу |
 | `skills/spydell/references/methods/` | Пять методик и 30 методов в девяти разделах, от проверки потребности до разбора инцидентов |
@@ -439,6 +439,7 @@ Default существующего проекта сохраняется. Зав
 - Команда ревью отклоняет неоднозначные ответы и сверяет сумму OpenRouter до округления.
 - `spydell review` поддерживает согласованный маршрут Savant 1.5 в OpenRouter и останавливает повторную отправку при неопределённом исходе.
 - Проверка плана отличает решение от примера в Markdown и показывает редакцию устаревшего заключения. Ретро учитывает ранее согласованные ограничения.
+- Справочник компонентных токенов описывает разбор экспорта макета, независимые оси и адаптивные размеры. Пример JSON для кнопки проходит автоматическую проверку.
 
 ### 0.9.1
 
