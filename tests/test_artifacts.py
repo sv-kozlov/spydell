@@ -108,6 +108,34 @@ The service MUST retry safely.
         report.write_text(report.read_text() + "| retry | pass | newer |\n")
         self.assertTrue(evidence(self.directory, self.rev, "B7"))
 
+    def test_markdown_examples_are_not_evidence(self):
+        self.json.unlink()
+        body = (f"Plan revision: {self.rev}\nBuild: B7\n"
+                "| ID | Status | Evidence |\n|---|---|---|\n"
+                "| retry | pass | log |\n| expired | pass | log |\n")
+        for hidden in (
+            "Example <!--\n" + body + "-->\n",
+            "".join("    " + line for line in body.splitlines(True)),
+            body.replace("pass | log", "pass | <!-- pending -->"),
+        ):
+            with self.subTest(hidden=hidden):
+                self.write("acceptance.md", hidden)
+                self.assertTrue(evidence(self.directory, self.rev, "B7"))
+        self.write(
+            "acceptance.md",
+            "Literal `<!--`\n" + body.replace("pass | log", "pass | `log`")
+            + "Example <!--\n| retry | failed | old |\n-->\n",
+        )
+        self.assertEqual(evidence(self.directory, self.rev, "B7"), [])
+
+    def test_indented_matrix_does_not_supply_coverage(self):
+        from spydell.trace import inspect
+
+        matrix = self.directory / "acceptance/spec-matrix.md"
+        self.assertEqual(inspect(self.directory), [])
+        matrix.write_text("".join("    " + line for line in matrix.read_text().splitlines(True)))
+        self.assertTrue(inspect(self.directory))
+
     def test_legacy_statuses_are_normalized_and_original_is_retained(self):
         from spydell.trace import results
 

@@ -111,6 +111,21 @@ class ReadinessTests(unittest.TestCase):
             with self.subTest(body=body):
                 self.assertTrue(qa_issues(body))
 
+    def test_example_only_qa_does_not_allow_implementation(self):
+        plan = ("| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |\n"
+                "|---|---|---|---|---|---|---|---|\n"
+                "| Q01 | user | ready | run | shown | screen | valid | agent |\n")
+        for example in ("~~~md\n" + plan + "~~~\n",
+                        "".join("    " + line for line in plan.splitlines(True)),
+                        "    QA not applicable: isolated batch job."):
+            with self.subTest(example=example):
+                self.qa.write_text(example)
+                self.sign()
+                self.assertFalse(assess(self.state)["candidates"])
+        self.qa.write_text(plan + "\n~~~md\n" + plan + "~~~\n")
+        self.sign()
+        self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+
     def test_low_risk_single_spec_requires_current_scope_and_reason(self):
         spec = self.root / "specs/log/spec.md"
         spec.parent.mkdir(parents=True)

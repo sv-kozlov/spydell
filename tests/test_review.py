@@ -297,6 +297,38 @@ class Review(unittest.TestCase):
         self.call()
         self.assertFalse(self.sent)
 
+    def test_duplicate_request_keys_do_not_start_review(self):
+        self.approve()
+        args = self.args()
+        path = Path(args["request"])
+        path.write_text('{"reasons": [],' + path.read_text()[1:])
+        result = r.run(args)
+        self.assertEqual(result["status"], "open")
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+
+    def test_internal_does_not_replace_missing_wave_inputs(self):
+        self.wave()
+        self.policy["routes"] = []
+        self.policy["internal"] = dict(
+            approved=True, reviewer="independent", integration=True, qa_passed=True,
+            wave="final", versions={"a": self.policy["parts"]["a"]["version"]},
+        )
+        self.approve()
+        material = self.request["parts"]["a"].copy()
+        for field in ("qa", "integration", "final"):
+            for value in (None, " ", 1):
+                with self.subTest(field=field, value=value):
+                    part = self.request["parts"]["a"] = material.copy()
+                    if value is None:
+                        part.pop(field)
+                    else:
+                        part[field] = value
+                    self.assertIn("integration", self.call()["gaps"])
+        self.request["parts"]["a"] = material
+        self.call("internal")
+        self.assertFalse(self.sent)
+
     def test_internal_waits_for_unsettled_wave(self):
         self.wave()
         self.policy["routes"] = [route(result="unknown")]

@@ -8,6 +8,8 @@ from decimal import Decimal, ROUND_CEILING
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from .formats import decode_json
+
 
 _GO_ENDPOINT = "https://opencode.ai/inference/go/openai/v1/responses"
 _GO_MODEL = "subq-savant-1.4-free"
@@ -176,7 +178,7 @@ def send(route, payload):
         response = connection.getresponse()
         if response.status != 200:
             return uncertain
-        result = json.loads(response.read(1_048_577), parse_float=Decimal)
+        result = decode_json(response.read(1_048_577), parse_float=Decimal)
         usage = result["usage"]
         if route["mode"] == "free" and (savant or "cost" in usage):
             if type(usage["cost"]) not in (int, Decimal) or usage["cost"] != 0:
@@ -193,24 +195,30 @@ def send(route, payload):
             or result["model"] != route["model"]
         ):
             return uncertain
-        amount = _cost(inp, out, route)
         if router:
             cost = usage.get("cost")
             if result.get("provider") != "Subquadratic" or type(cost) not in (int, Decimal):
                 return uncertain
-            if not 0 <= cost <= Decimal(amount) / 1_000_000:
+            # Compare USD before rounding to ledger units. The reservation rounds
+            # each direction separately, so it is too loose for a receipt check.
+            maximum = inp * route["input_per_million"] + out * route["output_per_million"]
+            if not 0 <= cost <= Decimal(maximum) / 1_000_000_000_000:
                 return uncertain
-            amount = int((cost * 1_000_000).to_integral_value(rounding=ROUND_CEILING))
+            amount = int((Decimal(cost) * 1_000_000).to_integral_value(rounding=ROUND_CEILING))
+        else:
+            amount = _cost(inp, out, route)
         # A confirmed usage record survives an unusable verdict.
         uncertain = {"status": "partial", "amount": amount}
         if savant:
             content = _savant_text(result)
         else:
-            choice = result["choices"][0]
-            if choice["finish_reason"] != "stop":
+            choice, = result["choices"]
+            message = choice["message"]
+            if (choice["finish_reason"] != "stop" or result.get("error")
+                    or message.get("refusal") or message.get("role", "assistant") != "assistant"):
                 return uncertain
-            content = choice["message"]["content"]
-        reply = json.loads(content)
+            content = message["content"]
+        reply = decode_json(content)
         if reply.get("status") == "changes_requested":
             uncertain["status"] = "changes_requested"
         summary = reply.get("summary")

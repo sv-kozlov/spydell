@@ -34,10 +34,24 @@ def _lines(path, *, preserve_indent=False):
     return _visible_lines(path.read_text(encoding="utf-8"), preserve_indent=preserve_indent)
 
 
-def _visible_lines(body, *, preserve_indent=False, prose=False, inline_placeholder=" ",
-                   skip_indented=False):
+def acceptance_lines(body):
+    """Keep inline IDs and proof links, but never treat code blocks as records."""
+    return _visible_lines(body, prose=True, inline_placeholder=None, skip_indented=True)
+
+
+def _visible_lines(
+    body, *, preserve_indent=False, prose=False, inline_placeholder=" ", skip_indented=False
+):
     fence = None
     comment = False
+
+    def replace(match):
+        nonlocal comment
+        if match[1]:
+            return match[0] if inline_placeholder is None else inline_placeholder
+        comment = not match[0].endswith("-->")
+        return " "
+
     for line, raw in enumerate(body.splitlines(), 1):
         if skip_indented and not comment and raw.expandtabs(4).startswith("    "):
             continue
@@ -57,10 +71,7 @@ def _visible_lines(body, *, preserve_indent=False, prose=False, inline_placehold
                 if not end:
                     continue
                 comment = False
-            text = re.sub(r"(`+)[^`\n]*\1", inline_placeholder, text)
-            text = re.sub(r"<!--.*?-->", " ", text)
-            text, start, _ = text.partition("<!--")
-            comment = bool(start)
+            text = re.sub(r"(`+)[^`\n]*\1|<!--.*?(?:-->|$)", replace, text)
             yield line, text.strip()
         elif comment or text.startswith("<!--"):
             comment = "-->" not in text
@@ -105,7 +116,7 @@ def _scenarios(directory, issues, *, headings):
 def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
     header = []
     if lines is None:
-        lines = list(_lines(path))
+        lines = list(acceptance_lines(path.read_text(encoding="utf-8")))
     for index, (line, text) in enumerate(lines):
         if not text.startswith("|"):
             continue
@@ -346,7 +357,7 @@ def _structured(path):
 
 
 def _legacy(path, name, issues):
-    lines = list(_lines(path))
+    lines = list(acceptance_lines(path.read_text(encoding="utf-8")))
 
     def field(pattern):
         values = [

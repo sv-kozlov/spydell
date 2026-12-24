@@ -102,6 +102,36 @@ class ReviewTransportTests(unittest.TestCase):
         self.assertTrue(request["response_format"]["json_schema"]["strict"])
         self.assertTrue(request["reasoning"]["exclude"])
 
+    @patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only")
+    def test_router_checks_exact_tariff_before_rounding(self):
+        route = self.router_savant()
+        self.result.update(model=route["model"], provider="Subquadratic")
+        # 123 input and 10 output tokens cost at most 8.65 micro-USD.
+        for cost, expected in ((0, 0), (0.00000865, 9), (0.00000866, None)):
+            with self.subTest(cost=cost):
+                self.result["usage"]["cost"] = cost
+                self.response.read.return_value = json.dumps(self.result).encode()
+                reply = send(route, self.body)
+                if expected is None:
+                    self.assertEqual(reply, {"status": "unknown"})
+                else:
+                    self.assertEqual((reply["status"], reply["amount"]), ("reviewed", expected))
+
+    def test_ambiguous_reply_does_not_confirm_review(self):
+        choice = self.result["choices"][0]
+        for changes in (
+            {"choices": [choice, choice]},
+            {"choices": [dict(choice, message=dict(choice["message"], refusal="No"))]},
+            {"choices": [dict(choice, message={"content":
+                '{"status":"partial","status":"reviewed","summary":"OK"}'})]},
+        ):
+            with self.subTest(changes=changes):
+                self.response.read.return_value = json.dumps(self.result | changes).encode()
+                self.assertEqual(send(self.route, self.body), {"status": "partial", "amount": 2})
+        raw = json.dumps(self.result).replace('"prompt_tokens":', '"prompt_tokens": 1, "prompt_tokens":')
+        self.response.read.return_value = raw.encode()
+        self.assertEqual(send(self.route, self.body), {"status": "unknown"})
+
     def test_reject_unapproved_router_combinations_before_send(self):
         route = self.router_savant()
         for change in (dict(model="other/model"), dict(model="subq-savant-1.5"),

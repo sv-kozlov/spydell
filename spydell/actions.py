@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from .graph import analyze
-from .readiness import Analysis, assess, missing_deltas, qa_issues, read, revision
+from .readiness import Analysis, assess, missing_deltas, qa_plan_issues, revision
 from .trace import EVIDENCE_SCOPE, evidence
 
 GUIDES = {
@@ -95,7 +95,7 @@ def planning(state, action):
     if state.schema == "spydell" and (
         artifacts.get("qa-plan") == "done" or action == "tasks"
     ):
-        issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
+        issues.extend(qa_plan_issues(directory))
     missing = missing_deltas(state)
     issues.extend(f"Нет спецификации {f}" for f in missing)
     pending = [k for k, v in artifacts.items() if v not in {"done", "skipped"}]

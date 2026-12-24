@@ -94,8 +94,16 @@ def missing_deltas(state):
     return declared_gaps(state.directory)
 
 
+def qa_plan_issues(directory):
+    path = directory / "acceptance/qa-plan.md"
+    return qa_issues(path.read_text(encoding="utf-8") if path.is_file() else "")
+
+
 def qa_issues(text):
-    nonempty = [line.strip() for line in text.splitlines() if line.strip()]
+    lines = [""] * len(text.splitlines())
+    for number, line in trace.acceptance_lines(text):
+        lines[number - 1] = line
+    nonempty = [line for line in lines if line]
     exception = re.compile(
         r"(?:user |пользовательск\w* )?QA (?:неприменим\w*|not applicable|does not apply)\s*[:.—-]\s*(\w.{5,})",
         re.IGNORECASE,
@@ -120,7 +128,6 @@ def qa_issues(text):
     header = None
     count = 0
     seen = set()
-    lines = text.splitlines()
     for i, line in enumerate(lines, 1):
         if not line.strip().startswith("|"):
             header = None
@@ -275,7 +282,7 @@ class Analysis:
 
     @cached_property
     def qa(self):
-        return qa_issues(read(self.state.directory / "acceptance/qa-plan.md"))
+        return qa_plan_issues(self.state.directory)
 
     @cached_property
     def questions(self):

@@ -1,7 +1,6 @@
 """Separate review command. Callers supply no recipients, rates or permissions."""
 
 import hashlib
-import json
 import re
 import sqlite3
 import sys
@@ -9,6 +8,7 @@ import time
 from pathlib import Path
 
 from . import review_budget as budget
+from .formats import decode_json
 from .review_budget import Blocked, digest, name, require, transaction, units
 
 FAMILY = {"architecture", "contract", "data_loss"}
@@ -89,6 +89,13 @@ def _permission(policy):
     require(policy["start"] <= time.time() < policy["end"], "expired")
 
 
+def _wave_inputs(policy, material):
+    require(policy["wave"] in {"final", "next"}, "integration")
+    for field in ("integration", "qa", policy["wave"]):
+        value = material.get(field)
+        require(isinstance(value, str) and value.strip(), "integration")
+
+
 def _part(root, policy, key, material, reasons):
     item = policy["parts"][name(key)]
     require(version(root, item["sources"]) == item["version"], "version")
@@ -102,8 +109,7 @@ def _part(root, policy, key, material, reasons):
         "authors",
     )
     if "wave" in reasons:
-        require({"integration", "qa", policy["wave"]} <= material.keys(), "integration")
-        require(policy["wave"] in {"final", "next"}, "integration")
+        _wave_inputs(policy, material)
     return item
 
 
@@ -248,7 +254,7 @@ def _attempt(path, root, policy, route, materials, reasons):
     return dict(report, status=status, amount=amount)
 
 
-def _internal(policy, keys, reasons, root):
+def _internal(policy, parts, reasons, root):
     if reasons != {"wave"} or not policy.get("internal"):
         return None
     review = policy["internal"]
@@ -261,7 +267,8 @@ def _internal(policy, keys, reasons, root):
     )
     reviewer = name(review["reviewer"])
     versions = {}
-    for key in keys:
+    for key, material in parts.items():
+        _wave_inputs(policy, material)
         item = policy["parts"][key]
         require(
             isinstance(item["authors"], dict)
@@ -427,7 +434,7 @@ def run(args):
             with Path(source).open(encoding="utf-8") as stream:
                 raw = stream.read(65537)
         require(len(raw) <= 65536)
-        _execute(args["root"], json.loads(raw), report)
+        _execute(args["root"], decode_json(raw), report)
     except Blocked as error:
         report["gaps"].append(str(error))
     except ERRORS:
