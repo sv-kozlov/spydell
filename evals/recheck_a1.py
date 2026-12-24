@@ -20,7 +20,7 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "6560b2b128152dfcfeec8881bb0bab3214a6762487f613c9c6206e14148286e7"
+REVISION = "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4"
 # Independent baseline for the public and anonymized representations of A1.
 HISTORICAL_REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
 ADDED_CASES = frozenset({"Q75", "Q76"})

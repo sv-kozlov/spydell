@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spydell Interviewer"
+  short_description: "Темп интервью, разбор устных ответов и проверка новых целей"
+  default_prompt: "Используй $spydell-interviewer вместе со $spydell-grilling. Подстрой разговор под меня, замечай новые цели и идеи и проверяй их смысл со мной."

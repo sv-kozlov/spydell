@@ -138,6 +138,9 @@ def prepare(action, requested, description, rows, include, *, glossary=None):
     profiles = [p for p in PROFILES if p in declared]
     skill, boundary, _ = MATRIX[action, profiles[0]]
     required = [skill, *specialists.get(action, [])]
+    interview = ("spydell-grilling", "spydell-interviewer")
+    if any(name in required for name in interview):
+        required.extend(name for name in interview if name not in required)
     if action == "verify":
         review = _review(profiles, rows, required, glossary)
         required = list(dict.fromkeys(required))

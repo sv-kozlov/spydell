@@ -22,6 +22,7 @@ SKILLS = (
     "spydell-implement",
     "spydell-verify",
     "spydell-grilling",
+    "spydell-interviewer",
     "spydell-glossary",
     "spydell-roadmap",
     "spydell-spec-review",

@@ -57,6 +57,25 @@ The service MUST retry safely.
         path.write_text(data)
         return path
 
+    def test_interview_pair_is_delivered_once_for_the_selected_action(self):
+        pair = ["spydell-grilling", "spydell-interviewer"]
+        initial = self.tasks.read_text()
+        for selected in (pair[:1], pair[1:], pair):
+            with self.subTest(selected=selected):
+                marker = f"[required-skills.explore: {', '.join(selected)}]"
+                self.tasks.write_text(initial.replace("Save.", f"Save. [profiles: user] {marker}"))
+                for op in ("context", "handoff"):
+                    result = self.view(op, action="explore", goal="Interview", include_instructions=True)
+                    self.assertTrue(result["complete"], result["issues"])
+                    assignment = result["assignment"]
+                    self.assertCountEqual(assignment["required_skills"], ["spydell", *pair])
+                    for name in pair:
+                        key = f"{name}/SKILL.md"
+                        self.assertIn(key, assignment["sources"])
+                        self.assertEqual(assignment["instructions"][key],
+                                         (Path(__file__).resolve().parents[1] / "skills" / key).read_text())
+                self.assertEqual(self.view(action="plan")["assignment"]["required_skills"], ["spydell-plan"])
+
     def test_assignment_task_markers(self):
         self.tasks.write_text(self.tasks.read_text().replace(
             "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))

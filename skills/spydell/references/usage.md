@@ -13,6 +13,7 @@
 - `spydell` — единый вход от концепции к требованиям и координации порученного процесса;
 - `spydell-glossary` — [формирование словаря](../../spydell-glossary/SKILL.md).
 - `spydell-grilling` — опрос владельца раундами по дереву решений: решения и опыт, коды вопросов, запись в карту;
+- `spydell-interviewer` — [ведение беседы и разбор ответов](../../spydell-interviewer/SKILL.md).
 - `spydell-roadmap` — эпики, срезы, зависимости, волны и пересмотр по результатам реализации;
 - `spydell-spec-review` — независимое ревью документов и готовности следующих specs;
 - `spydell-qa` — стратегия, план и прогон пользовательского тестирования, отчёт о дефектах и перепроверка;
@@ -49,12 +50,12 @@
 (`brainstorming`, `writing-plans`) не запускается, даже если его описание требует запуска перед любой работой:
 замысел, требования и план ведёт Spydell.
 
-Опрос ведёт `spydell-grilling`; `grilling` и `grill-me` Matt в работе по Spydell не нужны.
+Опрос ведёт пара `spydell-grilling` и `spydell-interviewer`. Навыки `grilling` и `grill-me` Matt в работе по Spydell не нужны.
 
 `wayfinder` (как и `grill-me`, `to-spec`, `handoff`) помечен `disable-model-invocation`: агент не вызывает его сам.
 Когда нужен Wayfinder, подготовь передачу по [sdd-coordination.md](sdd-coordination.md) (раздел «Переход Spydell → Wayfinder»)
 и попроси пользователя запустить `/wayfinder` (Claude Code) или `$wayfinder` (Codex). Не воспроизводи его процедуру внутри Spydell.
-`spydell-grilling`, `research`, `spydell-glossary`, `prototype`, `tdd`, `diagnosing-bugs` и `spydell-verify` агент вызывает сам.
+`spydell-grilling`, `spydell-interviewer`, `research`, `spydell-glossary`, `prototype`, `tdd`, `diagnosing-bugs` и `spydell-verify` агент вызывает сам.
 
 Для работы с пакетом нужны OpenSpec CLI с выбранной схемой и утилита Spydell. Для реализации подключай компетенцию по технологии и правилам проекта. Сгенерированные навыки OpenSpec необязательны. При прямой просьбе использовать конкретный штатный навык сохраняй выбор. Если он недоступен, назови пробел и не подменяй метод молча.
 

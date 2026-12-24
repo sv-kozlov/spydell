@@ -40,6 +40,7 @@ packages = ["spydell"]
 "skills/spydell-architecture/SKILL.md" = "spydell/assignment_skills/spydell-architecture.md"
 "skills/spydell-critic/SKILL.md" = "spydell/assignment_skills/spydell-critic.md"
 "skills/spydell-grilling/SKILL.md" = "spydell/assignment_skills/spydell-grilling.md"
+"skills/spydell-interviewer/SKILL.md" = "spydell/assignment_skills/spydell-interviewer.md"
 "skills/spydell-implement/SKILL.md" = "spydell/assignment_skills/spydell-implement.md"
 "skills/spydell-pencil/SKILL.md" = "spydell/assignment_skills/spydell-pencil.md"
 "skills/spydell-plan/SKILL.md" = "spydell/assignment_skills/spydell-plan.md"
