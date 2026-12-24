@@ -27,7 +27,7 @@ def audit(delivery, attempt, *, loaded=None, seen=None):
         raise ValueError("Квитанция относится к другому поручению")
     expected = delivery["required"]
     if loaded is None:
-        loaded = dict(delivery["reused"])
+        loaded = delivery["reused"] | delivery.get("provided", {})
     if seen is None:
         seen = set(loaded)
     repeats, denied, mismatches = [], 0, []
@@ -98,13 +98,15 @@ def evaluate(root, contract, record, execute=False):
     if (not isinstance(delivery.get("id"), str) or not isinstance(delivery.get("required"), dict)
             or not isinstance(delivery.get("hashes"), dict) or not isinstance(delivery.get("reused"), dict)
             or "scope" not in delivery or not delivery["reused"].items() <= delivery["required"].items()
+            or not isinstance(delivery.get("provided", {}), dict)
+            or not delivery.get("provided", {}).items() <= delivery["required"].items()
             or not delivery["required"].items() <= delivery["hashes"].items()
             or not (delivery["required"] or delivery.get("inline") is True)
             or ("trial" in contract and not isinstance(contract["trial"], dict))):
         raise ValueError("Неполный договор передачи")
     if any(not isinstance(a, dict) or not isinstance(a.get("content", ""), str) for a in attempts):
         raise ValueError("Проверьте формат попыток")
-    loaded = dict(delivery["reused"])
+    loaded = delivery["reused"] | delivery.get("provided", {})
     seen = set(loaded)
     repeats = denied = 0
     invalidated = False
@@ -126,10 +128,10 @@ def evaluate(root, contract, record, execute=False):
         status = "retry_limit"
     elif invalidated or receipt["missing"]:
         status = "delivery_gap"
-    elif attempt.get("stop") != "stop":
-        status = "length" if attempt.get("stop") == "length" else "interrupted"
+    elif attempt.get("stop") not in ("stop", "length"):
+        status = "interrupted"
     elif "trial" not in contract:
-        status = "manual_review"
+        status = "length" if attempt["stop"] == "length" else "manual_review"
     else:
         if delivery.get("role") != "proposal":
             raise ValueError("Проверка кода доступна только для роли proposal")
@@ -137,7 +139,10 @@ def evaluate(root, contract, record, execute=False):
         expected = delivery["hashes"].get(target)
         if not expected or expected != contract["trial"].get("sha256"):
             raise ValueError("Нужен исходник этой передачи и его отпечаток")
-        result = check(root, contract["trial"], attempt.get("content", ""), execute, delivery["hashes"])
+        prior = attempts[0] if len(attempts) == 2 and attempts[0].get("stop") == "length" else {}
+        result = check(root, contract["trial"], attempt.get("content", ""), execute,
+                       delivery["hashes"], previous=prior.get("content", ""),
+                       truncated=attempt["stop"] == "length")
         status = result["status"]
     action, feedback = decide(status, attempt, result, count >= 2)
     task_id = delivery.get("task_id", delivery["id"])
@@ -146,6 +151,9 @@ def evaluate(root, contract, record, execute=False):
     if action in ("repair", "split", "continue"):
         retry = dict(action=action, instruction=feedback, remaining_attempts=1,
                      failed_tests=[x for x in result.get("tests", {}).values() if x["result"] != "pass"])
+        if action == "continue" and "trial" in contract:
+            retry["remaining"] = result["remaining"]
+            feedback = retry["instruction"] = "Верни функции целиком без Markdown — " + ", ".join(result["remaining"])
         if action == "split" and "trial" in contract:
             retry["parts"] = contract["trial"].get("replace", [])
     return dict(id=delivery["id"], task_id=task_id, previous_id=parent,

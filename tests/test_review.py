@@ -709,6 +709,50 @@ class Review(unittest.TestCase):
         self.call()
         self.assertFalse(self.sent)
 
+    def test_legacy_route_needs_explicit_api_choice(self):
+        self.approve()
+        agents.save(self.root, "review", agents.choice("browser"))
+        result = self.call()
+        self.assertIn({"reason": "client"}, result["issues"])
+        self.assertFalse(result["attempts"])
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+        agents.save(self.root, "review", agents.choice("api"))
+        self.call("reviewed")
+
+    def test_manual_offline_review_example(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        guide = (root / "docs/review.md").read_text()
+        code = guide.split("```python\n", 1)[1].split("```", 1)[0]
+        proc = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, timeout=30)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        first, again = map(json.loads, proc.stdout.splitlines())
+        self.assertEqual(first["status"], "reviewed")
+        self.assertTrue(again["attempts"][0]["reused"])
+
+    def test_manual_probe_setup_without_dispatch(self):
+        from spydell import review_diagnostics as diagnostics
+
+        guide = (Path(__file__).resolve().parents[1] / "docs/review.md").read_text()
+        route = json.loads(guide.split("```json\n", 1)[1].split("```", 1)[0])
+        draft = diagnostics.probe_draft(self.root, "probe", route)
+        code = guide.split("## Синтетическая проверка")[1].split("```python\n")[1].split("```")[0]
+        agents._path(self.root, "review").unlink()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, EMPTY=str(self.root)):
+            from contextlib import chdir
+            with chdir(tmp):
+                Path("draft.json").write_text(json.dumps({"draft": draft}))
+                exec(code, {})
+            with patch.object(diagnostics, "inspect_route", return_value={}) as inspect:
+                report = diagnostics.diagnose(dict(request="doctor", root=self.root, project="probe",
+                                                   route=route["id"]))
+                inspect.assert_called_once()
+            self.assertNotIn("error", report)
+            self.assertEqual(report["review"], "available")
+
     def test_unanswered_review_choice_stops_before_read_and_reserve(self):
         self.approve()
         agents._path(self.root, "review").unlink()

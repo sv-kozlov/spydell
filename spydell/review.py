@@ -210,8 +210,8 @@ def _selected_route(root, route=None):
     if route is None:
         return
     selected = setting["selected"]
-    if "client" in route:
-        require(route["client"] == selected["agent"], "client")
+    # Legacy automatic routes predate client selection and speak API only.
+    require(route.get("client", "api") == selected["agent"], "client")
     for key in ("provider", "model"):
         require(not selected.get(key) or selected[key] == route[key], "provider")
 

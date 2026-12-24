@@ -89,7 +89,38 @@ def _copy(root, folder, files):
     return hashes
 
 
-def check(root, spec, answer, execute, delivery_hashes):
+def _continuation(answer, spec, raw):
+    """Only a subsequent top-level def proves the previous function ended."""
+    replace, add = spec.get("replace", []), spec.get("add", [])
+    if not isinstance(replace, list) or not isinstance(add, list):
+        return "", []
+    names = replace + add
+    if not all(isinstance(n, str) and n.isidentifier() for n in names):
+        return "", []
+    if len(names) < 2 or len(answer.encode()) > 262144:
+        return "", names
+    code = re.sub(r"^```(?:python|py)?[ \t]*\r?\n", "", answer.lstrip("\r\n"))
+    boundary = list(re.finditer(r"(?m)^def[ \t]+", code))
+    if len(boundary) < 2:
+        return "", names
+    prefix = code[:boundary[-1].start()]
+    try:
+        nodes = ast.parse(prefix).body
+    except (SyntaxError, RecursionError, ValueError):
+        return "", names
+    saved = {n.name for n in nodes if isinstance(n, ast.FunctionDef) and not n.decorator_list}
+    if len(saved) != len(nodes) or not saved < set(names):
+        return "", names
+    # Do not spend the only retry on a prefix that already violates the contract.
+    try:
+        if not replacement(raw.decode(), prefix, [n for n in replace if n in saved], add):
+            return "", names
+    except (SyntaxError, RecursionError, ValueError):
+        return "", names
+    return prefix, [n for n in names if n not in saved]
+
+
+def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncated=False):
     if not isinstance(spec, dict) or set(spec) - {"path", "sha256", "replace", "add", "files", "test_map", "hashes"}:
         raise ValueError("Проверьте договор локальной проверки")
     path = _relative_path(spec.get("path"))
@@ -100,11 +131,21 @@ def check(root, spec, answer, execute, delivery_hashes):
     raw = _read(root / path)
     if hashlib.sha256(raw).hexdigest() != spec.get("sha256"):
         return dict(status="stale_source")
+    if truncated:
+        names = _continuation(answer, spec, raw)[1]
+        if not names:
+            raise ValueError("Проверьте список функций в договоре")
+        return dict(status="length", remaining=names)
     fence = re.fullmatch(r"```(?:python|py)?[ \t]*\r?\n(.*)\r?\n```", answer.strip(), re.S)
     code = fence[1] if fence else answer
     report = dict(normalized=bool(fence))
     try:
-        candidate = replacement(raw.decode(), code, spec.get("replace"), spec.get("add", []))
+        prefix = _continuation(previous, spec, raw)[0] if previous else ""
+        candidate = None
+        if prefix and len((prefix + code).encode()) <= 262144:
+            candidate = replacement(raw.decode(), prefix + code, spec["replace"], spec.get("add", []))
+        if candidate is None:
+            candidate = replacement(raw.decode(), code, spec.get("replace"), spec.get("add", []))
     except (SyntaxError, RecursionError):
         return dict(report, status="invalid_python")
     if not candidate:

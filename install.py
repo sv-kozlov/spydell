@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -241,7 +242,48 @@ def restore_plan(args, candidates):
     return result
 
 
+def portable_skill(source, staging):
+    """Keep local manuals in the same backup and rollback unit as the main skill."""
+    entry = source / "SKILL.md"
+    if source.is_symlink() or entry.is_symlink():
+        raise ValueError(f"Symbolic link in source skill: {source}")
+    if source.name != "spydell" and "](../../docs/reader.md" not in entry.read_text(encoding="utf-8"):
+        return source
+    target = staging / source.name
+    shutil.copytree(source, target, symlinks=True)
+    tree_hashes(target)  # Reject links before rewriting any staged file.
+    if source.name == "spydell":
+        manuals = target / "docs"
+        manuals.mkdir()
+        for name in ("reader.md", "review.md"):
+            original = ROOT / "docs" / name
+            if original.resolve() != original or not original.is_file():
+                raise ValueError(f"Missing or linked manual: {original}")
+            text = original.read_text(encoding="utf-8").replace("](../skills/", "](../../")
+            # Source-only references are not part of an offline skills installation.
+            text = re.sub(r"\[([^]\n]+)\]\((\.\./INSTALL\.md|\.\./evals/[^)]+|experience\.md|"
+                          r"product-map\.md)[^)]*\)",
+                          r"\1 (в исходниках `\2`)", text)
+            (manuals / name).write_text(text, encoding="utf-8")
+        for folder in ("assets", "references"):
+            for file in (target / folder).glob("*.md"):
+                text = file.read_text(encoding="utf-8")
+                local = re.sub(r"\]\(\.\./\.\./\.\./docs/((?:reader|review)\.md)", r"](../docs/\1", text)
+                if local != text:
+                    file.write_text(local, encoding="utf-8")
+    else:
+        file = target / "SKILL.md"
+        text = file.read_text(encoding="utf-8").replace("](../../docs/reader.md", "](../spydell/docs/reader.md")
+        file.write_text(text, encoding="utf-8")
+    return target
+
+
 def main():
+    with tempfile.TemporaryDirectory(prefix="spydell-stage-") as staging:
+        _install(Path(staging))
+
+
+def _install(staging):
     """Build an install plan, back up changed targets, and apply it."""
     parser = argparse.ArgumentParser(description=__doc__)
     default_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
@@ -275,7 +317,7 @@ def main():
         if not args.restore:
             candidates.extend(retirements(args))
         for entrypoint in sorted((ROOT / "skills").glob("*/SKILL.md")):
-            source = entrypoint.parent
+            source = entrypoint.parent if args.restore else portable_skill(entrypoint.parent, staging)
             candidates.append((source, args.skills_dir.expanduser().absolute() / source.name, f"skills/{source.name}"))
     if args.user_schema:
         for schema_source in schema_sources:

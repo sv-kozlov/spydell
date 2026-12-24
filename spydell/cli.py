@@ -362,7 +362,9 @@ def main():
             if delegate:
                 from .handoff import prepare
 
-                print(encode(prepare(data, reader.project.root, pi_files, role, **address)))
+                project = reader.project
+                print(encode(prepare(data, project.root, pi_files, role, planning=project.planning,
+                                     store=project.store, **address)))
             elif pi:
                 print(format_pi(data, root=reader.project.root, files=pi_files, role=role, **address))
             elif render:

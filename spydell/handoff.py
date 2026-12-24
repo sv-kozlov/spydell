@@ -14,7 +14,8 @@ ROLES = {
 }
 
 
-def prepare(view, root, filename=None, role=None, *, legacy=False, session=None, recipient=None):
+def prepare(view, root, filename=None, role=None, *, legacy=False, session=None, recipient=None,
+            planning=None, store=None):
     a = view.get("assignment")
     if (not view.get("complete") or view.get("issues") or not a
             or not view.get("version") or not (view.get("user_goal") or "").strip()):
@@ -38,13 +39,18 @@ def prepare(view, root, filename=None, role=None, *, legacy=False, session=None,
     selected = target["selected"] if target else None
     # The caller and the client manifest can have distinct session namespaces.
     binding = (selected, recipient, session, role, legacy) if selected or recipient else None
+    namespace = [str(root)]
+    if (planning and planning != root) or store:
+        namespace.extend([str(planning or root), store])
+        if binding:
+            binding = (binding, namespace)
     request = ""
     receipt = dict(required={}, reused={}, hashes={}, scope=None)
     if filename is not None or not legacy:
         data = manifest(filename) if filename is not None else {"files": []}
-        files, request, receipt = select(root, data, view, binding=binding)
+        files, request, receipt, sources = select(root, data, view, binding=binding)
         field = "pi_files" if legacy else "agent_files"
-        view = dict(view, **{field: files})
+        view = dict(view, assignment=dict(a, sources=sources), **{field: files})
         hint += (f" Читай только из {field}.available (каталог → имена). "
                  "В provided уже есть полный файл (full) или строки [от, до] включительно. "
                  "Тексты reused уже в этой сессии. Не перечитывай их. "
@@ -55,7 +61,7 @@ def prepare(view, root, filename=None, role=None, *, legacy=False, session=None,
     # A refresh changes the delivery, not the unit of work. Reading scope is separate.
     task = (view.get("task") or {}).get("id")
     if task:
-        receipt["task_id"] = digest([str(root), view.get("change"), task, action])
+        receipt["task_id"] = digest([*namespace, view.get("change"), task, action])
         previous = data.get("previous", {}) if filename is not None else {}
         if previous.get("task_id") == receipt["task_id"] and previous.get("next") == "refresh":
             parent = previous.get("delivery_id")

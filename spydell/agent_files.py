@@ -41,7 +41,7 @@ def _ranges(lines, request, anchors):
     return spans
 
 
-def inventory(root, data, assignment, hashes=None):
+def inventory(root, data, assignment, hashes=None, required=None):
     if not isinstance(data, dict) or data.keys() - {"files", "request"}:
         raise ValueError("Для агента нужен объект files и необязательный request")
     names = data.get("files")
@@ -65,6 +65,12 @@ def inventory(root, data, assignment, hashes=None):
         raw = _read(root / path)
         if hashes is not None:
             hashes[name] = hashlib.sha256(raw).hexdigest()
+            if required and name in required and hashes[name] != required[name]:
+                # install.py relocates only this manual link. Audit the actual delivered bytes.
+                original = raw.replace(b"](../spydell/docs/reader.md", b"](../../docs/reader.md")
+                if path.name != "SKILL.md" or hashlib.sha256(original).hexdigest() != required[name]:
+                    raise ValueError(f"Версия {name} расходится с матрицей. Укажите --include-instructions")
+                required[name] = hashes[name]
         total += len(raw)
         if total > 4_000_000 or b"\0" in raw:
             raise ValueError("Для агента нужны текстовые файлы суммарно до 4 МБ")
@@ -117,7 +123,7 @@ def select(root, data, view, *, binding):
         raise ValueError("Ожидается квитанция предыдущего поручения")
     known = prev.get("loaded", {}) if scope and scope == prev.get("scope") else {}
     assignment = view["assignment"]
-    required, reused = {}, {}
+    required, paths = {}, {}
     for rel, expected in assignment["sources"].items():
         if rel in assignment.get("instructions", {}):
             continue
@@ -125,9 +131,8 @@ def select(root, data, view, *, binding):
         if len(hits) != 1:
             raise ValueError(f"Недоступна однозначная инструкция {rel}. Укажите --include-instructions")
         name = hits[0]
+        paths[name] = rel
         required[name] = expected
-        if known.get(name) == expected:
-            reused[name] = expected
     # Match exact relative paths, including path:line and Markdown references.
     context = "\n".join([text, view["user_goal"], view.get("criterion") or "",
                          (view.get("task") or {}).get("text", ""), *view.get("places", {}).values()])
@@ -137,11 +142,14 @@ def select(root, data, view, *, binding):
         n for n in names if re.search(r"(?<![\w/.-])" + re.escape(n) + r"(?![\w/-]|\.\w)", context)
     })
     hashes = {}
-    files, request = inventory(root, dict(files=selected, request=text), assignment, hashes)
-    for name, expected in required.items():
-        if hashes[name] != expected:
-            raise ValueError(f"Версия {name} расходится с матрицей. Укажите --include-instructions")
+    files, request = inventory(root, dict(files=selected, request=text), assignment, hashes, required)
+    reused = {n: h for n, h in required.items() if known.get(n) == h}
     files["omitted"] = len(names) - len(selected)
     if reused:
         files["reused"] = sorted(reused)
-    return files, request, dict(scope=scope, required=required, reused=reused, hashes=hashes)
+    receipt = dict(scope=scope, required=required, reused=reused, hashes=hashes)
+    supplied = {n: h for n, h in required.items() if files["provided"].get(n) == "full"}
+    if supplied:
+        receipt["provided"] = supplied
+    sources = assignment["sources"] | {paths[n]: h for n, h in required.items()}
+    return files, request, receipt, sources

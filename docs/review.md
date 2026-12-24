@@ -17,11 +17,14 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from spydell import review, review_budget as account
+from spydell import agents, review, review_budget as account
 
-with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=str(Path(tmp).resolve())):
+with tempfile.TemporaryDirectory() as tmp, patch.dict(
+    os.environ, HOME=str(Path(tmp).resolve()), XDG_CONFIG_HOME=str(Path(tmp).resolve() / ".config")
+):
     root = Path.home() / "demo"
     root.mkdir()
+    agents.save(root, "review", agents.choice("api"))
     (root / "handler").write_text("retry(A)")
     part = {"description": "Проверить повтор для A", "code": "retry(A)"}
     request = {"project": "demo", "reasons": ["risk"], "parts": {"retry": part}}
@@ -75,6 +78,8 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, HOME=str(Path(
 
 ## Выбор способа подключения
 
+Старый автоматический маршрут без `client` работает только при явном выборе `api` для ревью. При другом выборе проверка останавливается до резервирования средств и вызова клиента.
+
 Пользователь выбирает любой удобный клиент. Подходят прямой API, агрегатор, корпоративный шлюз, приложение, собственный агент и браузер. Spydell применяет одни правила к любому способу. Если автоматического адаптера нет, используйте [подтверждение оператора](#подтверждение-оператора). Не обходите контроль передачи и расходов.
 
 1. Владелец разрешает для конкретной части получателей, материалы и бюджет. Оператор фиксирует в её `routes` список разрешённых идентификаторов. В самом маршруте укажите уникальный `id`, выбранный `client`, узел подключения `provider` и совпадающий `recipient`, конечного обработчика `upstream` и при необходимости список посредников `via`. Поле `via` описывает согласованную цепочку, сетевую настройку оно не меняет. Значения из проекта и наличие ключа не дают согласия.
@@ -107,18 +112,26 @@ spydell review doctor --project demo --route openrouter-savant --auth
 Работайте в отдельном пустом каталоге. Укажите его через `--root`. Сохраните один [автоматический маршрут](#автоматический-вызов) в `route.json` за пределами проекта. Проверьте цену, название переменной ключа и [предел](#начальный-предел). Для новой проверки используйте отдельное имя счёта.
 
 ```sh
+EMPTY=$(mktemp -d) || exit 1
+export EMPTY
 spydell --root "$EMPTY" review configure --project probe < route.json > draft.json
 ```
 
-Команда создаёт на стандартном выводе отключённый черновик на один час с одной машиной `local` и единственным встроенным заданием. Его текст находится в `synthetic`. Просмотрите весь черновик. Убедитесь, что получатели, модель, режим и сумма подтверждены владельцем для этой проверки. Только доверенный оператор в своём окружении может активировать согласованный черновик. Пример для нового счёта
+Команда создаёт на стандартном выводе отключённый черновик на один час с одной машиной `local` и единственным встроенным заданием. Его текст находится в `synthetic`. Просмотрите весь черновик. Убедитесь, что получатели, модель, режим и сумма подтверждены владельцем для этой проверки. Только доверенный оператор в своём окружении может активировать согласованный черновик. В примере владелец выбрал клиент `api` для нового счёта. Выбор сохраняется только для указанного каталога.
 
 ```python
 import json
+import os
 from pathlib import Path
-from spydell import review_budget as account
+from spydell import agents, review, review_budget as account
 
+if not os.environ.get("EMPTY"):
+    raise ValueError("Укажите пустой каталог проверки")
+root = Path(os.environ["EMPTY"]).resolve(strict=True)
 policy = json.loads(Path("draft.json").read_text())["draft"]
+assert policy["roots"] == [review.binding(root)] and policy["routes"][0]["client"] == "api"
 assert policy["probe_only"] and not policy["enabled"] and policy["project"] == "probe"
+agents.save(root, "review", agents.choice("api"))
 policy["enabled"] = True
 account.approve(account.provision("probe", "local"), policy)
 ```

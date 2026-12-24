@@ -48,6 +48,52 @@ class InstallTests(unittest.TestCase):
         after = {p.relative_to(self.skills): p.read_bytes() for p in self.skills.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
 
+    def test_standalone_manual_links(self):
+        import re
+
+        self.invoke()
+        targets = set()
+        for file in self.skills.rglob("*.md"):
+            for name in re.findall(r"\]\(([^)#\s]*/(?:reader|review)\.md)(?:#[^)]*)?\)", file.read_text()):
+                target = (file.parent / name).resolve()
+                self.assertTrue(target.is_relative_to(self.skills.resolve()), (file, name))
+                self.assertTrue(target.is_file(), (file, name))
+                targets.add(target.name)
+        self.assertEqual(targets, {"reader.md", "review.md"})
+        reader = (self.skills / "spydell/docs/reader.md").read_text()
+        self.assertIn('`[Карта](.spydell/experience/map.md "spydell:nav")`', reader)
+        for link in ("../INSTALL.md", "../evals/", "experience.md"):
+            self.assertNotIn("](" + link, reader)
+
+    def test_standalone_rejects_linked_source(self):
+        import install as installer
+        source = self.base / "spydell-plan"
+        source.symlink_to(ROOT / "skills/spydell-plan", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            installer.portable_skill(source, self.base / "stage")
+
+    def test_standalone_instruction_matches_matrix(self):
+        import hashlib
+        import json
+        from spydell import assignments, handoff
+
+        self.invoke()
+        assignment = assignments.prepare("plan", ["system"], "", [], False)
+        files = list(assignment["sources"])
+        view = dict(assignment=assignment, user_goal="plan", mode="full", complete=True, version="v1")
+        packet = self.base.resolve() / "files.json"
+        packet.write_text(json.dumps(dict(files=files)))
+        result = handoff.prepare(view, self.skills.resolve(), packet)
+        receipt = result["delivery"]
+        prompt = json.loads(result["prompt"].split("\n")[1])
+        self.assertEqual(prompt["assignment"]["sources"], receipt["required"])
+        name = "spydell-plan/SKILL.md"
+        path = self.skills / name
+        self.assertEqual(receipt["required"][name], hashlib.sha256(path.read_bytes()).hexdigest())
+        path.write_text(path.read_text() + "additional instruction")
+        with self.assertRaisesRegex(ValueError, "матрицей"):
+            handoff.prepare(view, self.skills.resolve(), packet)
+
     def test_conflict_preflight_and_backed_up_replacement(self):
         target = self.skills / "spydell"
         target.mkdir(parents=True)

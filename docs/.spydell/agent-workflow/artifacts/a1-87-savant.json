@@ -1,0 +1,509 @@
+{
+  "plan_commit": "96fc7dd",
+  "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+  "scope": "8.7 plan and measurement protocol",
+  "attempts": [
+    {
+      "snapshot": {
+        "sources": [
+          "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+          "docs/.spydell/agent-workflow/a1-8ca14818.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43-q65.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43.md",
+          "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-87-inputs.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-lock.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-savant-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-tests.json",
+          "docs/.spydell/agent-workflow/comparison-87.md",
+          "docs/.spydell/agent-workflow/map.md",
+          "docs/.spydell/agent-workflow/openspec-cli.md",
+          "docs/.spydell/agent-workflow/roadmap.md",
+          "docs/review.md",
+          "evals/architecture_check.py",
+          "evals/transition_check.py",
+          "openspec/changes/own-agent-workflow/acceptance.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+          "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+          "openspec/changes/own-agent-workflow/design.md",
+          "openspec/changes/own-agent-workflow/proposal.md",
+          "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+          "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+          "openspec/changes/own-agent-workflow/tasks.md",
+          "openspec/changes/prepare-task-assignments/proposal.md",
+          "pyproject.toml",
+          "skills/spydell-interviewer/SKILL.md"
+        ],
+        "version": "6d9df2698fa792a939f19cc0f90888a7095832b08808a68761efaa558a245568",
+        "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+        "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+        "clean": "1740427e0afca0662ebce32b0462045eb4f243d33e5f0a6be326fc067e1fce7b"
+      },
+      "excerpts": {
+        "docs/.spydell/agent-workflow/map.md": [
+          91,
+          110,
+          111
+        ],
+        "openspec/changes/own-agent-workflow/tasks.md": [
+          85,
+          86,
+          87,
+          91
+        ],
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+          156,
+          175,
+          322,
+          324,
+          326,
+          328,
+          329,
+          331,
+          333,
+          334,
+          336,
+          338,
+          339,
+          341,
+          343,
+          345,
+          347,
+          348,
+          350,
+          352,
+          353,
+          355,
+          357,
+          358,
+          360,
+          362,
+          363,
+          365,
+          367,
+          368
+        ],
+        "docs/.spydell/agent-workflow/comparison-87.md": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "docs/.spydell/agent-workflow/openspec-cli.md": [
+          196
+        ],
+        "docs/.spydell/agent-workflow/a1-b70e8a43.md": [
+          9,
+          13,
+          15,
+          21,
+          29,
+          31,
+          33
+        ]
+      },
+      "observed": {
+        "finish": "length",
+        "usage": {
+          "inp": 5702,
+          "out": 8800,
+          "bound": 84489,
+          "cap": 8800
+        },
+        "parsed": false
+      },
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "3afbc1a32f12425ab3afb733a3c7fc2f68ee5a5ca76523647f0e27eca1e2f97a",
+            "id": "14f40a9faf2bd348d8da4136d78ef0915ca262986a76e370845915f36b09171a",
+            "versions": {
+              "plan": "6d9df2698fa792a939f19cc0f90888a7095832b08808a68761efaa558a245568"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "status": "partial",
+            "amount": 2486
+          }
+        ],
+        "gaps": [
+          "partial",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 25
+      }
+    },
+    {
+      "snapshot": {
+        "sources": [
+          "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+          "docs/.spydell/agent-workflow/a1-8ca14818.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43-q65.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43.md",
+          "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-87-inputs.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-lock.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-savant-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-tests.json",
+          "docs/.spydell/agent-workflow/comparison-87.md",
+          "docs/.spydell/agent-workflow/map.md",
+          "docs/.spydell/agent-workflow/openspec-cli.md",
+          "docs/.spydell/agent-workflow/roadmap.md",
+          "docs/review.md",
+          "evals/architecture_check.py",
+          "evals/transition_check.py",
+          "openspec/changes/own-agent-workflow/acceptance.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+          "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+          "openspec/changes/own-agent-workflow/design.md",
+          "openspec/changes/own-agent-workflow/proposal.md",
+          "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+          "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+          "openspec/changes/own-agent-workflow/tasks.md",
+          "openspec/changes/prepare-task-assignments/proposal.md",
+          "pyproject.toml",
+          "skills/spydell-interviewer/SKILL.md"
+        ],
+        "version": "6d9df2698fa792a939f19cc0f90888a7095832b08808a68761efaa558a245568",
+        "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+        "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+        "clean": "84be9ad4a06243b8213838c50de3dfb2f3fc871cec93b525e437f357e5cdf4c4"
+      },
+      "excerpts": {
+        "docs/.spydell/agent-workflow/map.md": [
+          91,
+          110,
+          111
+        ],
+        "openspec/changes/own-agent-workflow/tasks.md": [
+          87
+        ],
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+          324,
+          329,
+          343,
+          363,
+          368
+        ],
+        "docs/.spydell/agent-workflow/comparison-87.md": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "docs/.spydell/agent-workflow/openspec-cli.md": [
+          196
+        ]
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "changes_requested",
+        "finish": "stop",
+        "usage": {
+          "inp": 3467,
+          "out": 6453,
+          "bound": 52326,
+          "cap": 17000
+        },
+        "parsed": true
+      },
+      "response": {
+        "simulation": false,
+        "status": "changes_requested",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "219405995ae468e52721b7e2031d6a0eeacba1eb8dd498b79503b0a22f115e9e",
+            "id": "34ea86108caea5fa13769d47ea1c437086184795ad0d60acc94391cc8c54666f",
+            "versions": {
+              "plan": "6d9df2698fa792a939f19cc0f90888a7095832b08808a68761efaa558a245568"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "Нужна доработка плана перед запуском 8.7. Рамка соответствует №1048/№1049: только 3cc08670 и b70e8a43, три пары (путь, восстановление, контракт) с чередованием, 175 с на сессию, одна попытка, четвёртая пара только для критичной ошибки, при неясности сохраняется текущая версия; порог 10% и подтверждение в двух парах учтены (plan/9-10, 18-24, 30, 38-40). Однако plan/32 не задаёт обязательные проверки interface/196: первый запрос, повтор, изменение без коммита, потерю версии, неоднозначное имя, одинаковый номер задачи в двух проектах; учёт токенов описаний инструментов, всех обращений и ответов, времени, ошибок выбора операции, каталога и полноты ограничений при прямом вызове. V/329 также требует отдельно показывать расход исполнителя; plan/37 ограничивается общим расходом, кешем и входом/выходом.",
+            "status": "changes_requested",
+            "amount": 1787
+          }
+        ],
+        "gaps": [
+          "resolve_findings",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 27
+      }
+    },
+    {
+      "snapshot": {
+        "sources": [
+          "docs/.spydell/agent-workflow/a1-87-measurements.md",
+          "docs/.spydell/agent-workflow/a1-8ca14818-evidence.md",
+          "docs/.spydell/agent-workflow/a1-8ca14818.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43-q65.md",
+          "docs/.spydell/agent-workflow/a1-b70e8a43.md",
+          "docs/.spydell/agent-workflow/artifacts/a1-5572bb38-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-6560b2b1-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-87-inputs.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-replay.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818-savant.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-8ca14818.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-lock.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-savant-q65.json",
+          "docs/.spydell/agent-workflow/artifacts/a1-b70e8a43-tests.json",
+          "docs/.spydell/agent-workflow/comparison-87.md",
+          "docs/.spydell/agent-workflow/map.md",
+          "docs/.spydell/agent-workflow/openspec-cli.md",
+          "docs/.spydell/agent-workflow/roadmap.md",
+          "docs/review.md",
+          "evals/architecture_check.py",
+          "evals/transition_check.py",
+          "openspec/changes/own-agent-workflow/acceptance.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+          "openspec/changes/own-agent-workflow/acceptance/qa-report.md",
+          "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+          "openspec/changes/own-agent-workflow/design.md",
+          "openspec/changes/own-agent-workflow/proposal.md",
+          "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+          "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+          "openspec/changes/own-agent-workflow/tasks.md",
+          "openspec/changes/prepare-task-assignments/proposal.md",
+          "pyproject.toml",
+          "skills/spydell-interviewer/SKILL.md"
+        ],
+        "version": "ddf58d7fa2d37e4d2972e2966127ffc684e5bae336bbf65439541bcc1c7d3acc",
+        "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+        "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+        "clean": "dca8c5346ebecb632790786d0c741f22bfbb44545e8fd5ed4fe0222413aa0aec"
+      },
+      "excerpts": {
+        "docs/.spydell/agent-workflow/map.md": [
+          110,
+          111
+        ],
+        "openspec/changes/own-agent-workflow/tasks.md": [
+          87
+        ],
+        "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md": [
+          329
+        ],
+        "docs/.spydell/agent-workflow/comparison-87.md": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          26,
+          28,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "docs/.spydell/agent-workflow/openspec-cli.md": [
+          196
+        ],
+        "docs/.spydell/agent-workflow/a1-87-measurements.md": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "reviewed",
+        "finish": "stop",
+        "usage": {
+          "inp": 3553,
+          "out": 1602,
+          "bound": 52729,
+          "cap": 11200
+        },
+        "parsed": true
+      },
+      "response": {
+        "simulation": false,
+        "status": "reviewed",
+        "external": true,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "3ccc1a4c2b62fb14ac663aab10e442ec0e1a2b4a648c930470f333e1451895d5",
+            "id": "3f40fedf578316c810e913e1a161345e2534f8b853da2aea62f043016332eb97",
+            "versions": {
+              "plan": "ddf58d7fa2d37e4d2972e2966127ffc684e5bae336bbf65439541bcc1c7d3acc"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "Оба ранее запрошенных элемента внесены в обязательную ведомость до запуска сессий; новый обязательный пункт по существу не требуется. Сохранены исходные входы и пороги, результаты самих замеров обоснованно отнесены к этапу после запуска (plan/3, plan/31).\n\n1. Перечень измерений интерфейса по interface/196: замечание устранено. В R14 предусмотрены отдельное воспроизведение без генерации и сохранение по каждому случаю запроса, версии, полного ответа, времени и данных CLI/MCP. Покрыты все указанные в interface/196 сценарии: первый запрос, повтор с версией, изменение документа без коммита, потеря версии, неоднозначное имя и совпадение номеров задач в двух проектах. Дополнительно предусмотрены сравнение ограничений, источников и полноты на одной копии, проверка неизменности документов и автономной работы CLI после остановки MCP, учёт описаний инструментов, всех вызовов и ответов, времени, ошибочных выборов операции и расхождений с прямым вызовом; каталог запрашивается однократно, текст оценивается через o200k_base. Это соответствует interface/196 и plan/32. Оговорка о неизвестности частоты ошибок свободного выбора агента корректна и не подменяет программируемый выбор команды.\n\n2. Отдельный расход исполнителя по V12 и Q76: замечание устранено. В разделе «V12 и Q76» для каждого профиля и каждой сборки требуется раздельно показывать расход ведущего и исполнителя, затем сумму; определены роли сессий планирования и реализации, принадлежность повторов и исправлений фактической роли, программное выполнение тестов, сборки поручения и отчёта, а также неполнота учёта при неотслеживаемом вмешательстве модели. Граница цикла и исключение подготовки стенда и независимой проверки плана заданы. Для Q76 предусмотрены связь задачи, роли, доставки и попытки; отдельные показатели входа, кеша, выхода, итога, затрат вне кеша, повторов и доли принятого без правок; включение всех расходов ведущего по серии в числитель среднего на принятую задачу; отдельное представление исполнителя; воспроизведение повторной доставки и пропуска в журнале; запрет вывода об экономии при пропуске или неполной телеметрии. Это согласуется с V/329, plan/36 и plan/37.\n\nИтог: по двум вопросам تغییرات не требуются; ведомость можно считать готовой к запуску после обычной фиксации версий и отпечатков, уже предусмотренной планом (plan/14).",
+            "status": "reviewed",
+            "amount": 579
+          }
+        ],
+        "gaps": [],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 29
+      }
+    }
+  ],
+  "amount_usd": 0.004852,
+  "wave_accepted": false
+}

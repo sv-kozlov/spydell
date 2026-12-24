@@ -149,7 +149,7 @@ class EvidenceBoundaries(unittest.TestCase):
         )
 
     def test_a1_followup_checks_do_not_close_the_wave(self):
-        from evals.recheck_a1 import CHANGE, REVISION
+        from evals.recheck_a1 import CHANGE, QA_REVISION, REVISION
 
         rows, _ = artifacts.matrix(CHANGE, set())
         for case, count in (("Q35", 2), ("Q53", 3), ("Q60", 3)):
@@ -158,8 +158,12 @@ class EvidenceBoundaries(unittest.TestCase):
             for row in links:
                 self.assertIn("9.3", row["tasks"])
         version, build, _ = trace._legacy(CHANGE / trace.QA, trace.QA, [])
-        self.assertEqual(version, REVISION)
-        report = artifacts.report(CHANGE, REVISION, rows, rows, build, section="qa")
+        self.assertEqual(version, QA_REVISION)
+        current = artifacts.report(CHANGE, REVISION, rows, rows, build, section="qa")
+        report = artifacts.report(CHANGE, QA_REVISION, rows, rows, build, section="qa")
+        mismatch = f"{trace.QA} — не подтверждена текущая редакция плана"
+        self.assertIn(mismatch, current["evidence_issues"])
+        self.assertNotIn(mismatch, report["evidence_issues"])
         self.assertEqual(len(report["results"]), 76)
         for case in ("Q75", "Q76"):
             result = report["results"][case]

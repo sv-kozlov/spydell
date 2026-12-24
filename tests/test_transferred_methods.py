@@ -100,6 +100,9 @@ class TransferredMethods(unittest.TestCase):
             shutil.copytree(SKILLS, root / "skills")
             shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
             shutil.copy2(ROOT / "install.py", root)
+            (root / "docs").mkdir()
+            for manual in ("reader.md", "review.md"):
+                shutil.copy2(ROOT / "docs" / manual, root / "docs")
             definition = (
                 root
                 / METHODS.relative_to(ROOT)

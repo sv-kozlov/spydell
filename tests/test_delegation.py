@@ -229,6 +229,89 @@ class Delegation(unittest.TestCase):
         self.assertEqual(r["next"], "repair")
         self.assertIn("demo.Test.test_sum", r["feedback"])
 
+    def test_continue_keeps_complete_functions_only(self):
+        self.file.write_text("def add(x): return x\ndef twice(x): return x\n")
+        c = self.contract()
+        c["trial"]["replace"].append("twice")
+        first = self.attempt(c, content="def add(x): return x + 1\ndef twice(x): return x *", stop="length")
+        retry = self.run_case(c, first)
+        self.assertEqual(retry["next"], "continue")
+        self.assertEqual(retry["retry"]["remaining"], ["twice"])
+        second = self.attempt(c, reads=[], content="def twice(x): return x * 2")
+        result = self.run_case(c, first, second, execute=True)
+        self.assertTrue(result["accepted"], result)
+        self.assertEqual(result["usage"]["totalTokens"], 36)
+        self.assertEqual(result["checks"]["sha256"], hashlib.sha256(
+            b"def add(x): return x + 1\ndef twice(x): return x * 2\n").hexdigest())
+        # A complete second reply must work too, without splicing in a duplicate.
+        all_code = "def add(x): return x + 1\ndef twice(x): return x * 2"
+        self.assertTrue(self.run_case(c, first, dict(second, content=all_code), execute=True)["accepted"])
+        for bad in ("def add(y): return y + 1\ndef twice(x): return x *", "def add(x): return x", "def add(x): return x + 1\nprint(0)\ndef twice("):
+            truncated = dict(first, content=bad)
+            self.assertEqual(self.run_case(c, truncated)["retry"]["remaining"], ["add", "twice"])
+            self.assertFalse(self.run_case(c, truncated, second, execute=True)["accepted"])
+        self.assertFalse(self.run_case(c, first, dict(second, content="def twice(y): return y"), execute=True)["accepted"])
+
+    def test_truncation_checks_source_before_retry(self):
+        c = self.contract()
+        self.file.write_text("def add(x): return x + 7\n")
+        for text in ("", "def add("):
+            result = self.run_case(c, self.attempt(c, content=text, stop="length"))
+            self.assertEqual((result["status"], result["next"]), ("stale_source", "refresh"))
+            delivered = self.packet(previous=result["receipt"])["delivery"]
+            self.assertEqual(delivered["previous_id"], result["id"])
+
+    def test_continue_with_optional_helper(self):
+        c = self.contract()
+        c["trial"]["add"] = ["inc"]
+        first = self.attempt(c, content="def add(x): return inc(x)\ndef inc(x): return x +", stop="length")
+        self.assertEqual(self.run_case(c, first)["retry"]["remaining"], ["inc"])
+        second = self.attempt(c, reads=[], content="def inc(x): return x + 1")
+        self.assertTrue(self.run_case(c, first, second, execute=True)["accepted"])
+
+    def test_profile_in_request_needs_no_read_event(self):
+        name = self.names[-1]
+        text = (self.root / name).read_text()
+        self.data["request"] = "Already delivered:\n" + text
+        c = self.contract()
+        a = self.attempt(c, reads=self.reads[:-1])
+        result = self.run_case(c, a, execute=True)
+        self.assertTrue(result["accepted"], result)
+        self.assertEqual(result["receipt"]["loaded"][name], c["delivery"]["hashes"][name])
+        self.assertEqual(self.run_case(c, self.attempt(c))["repeats"], 1)
+        self.assertEqual(self.run_case(c, dict(a, compacted=True))["next"], "refresh")
+        for partial in (name, text[:len(text)//2], "stale" + text):
+            self.data["request"] = partial
+            c = self.contract()
+            self.assertEqual(self.run_case(c, self.attempt(c, reads=self.reads[:-1]))["status"], "delivery_gap")
+
+    def test_planning_root_and_store_separate_task_and_refresh(self):
+        from io import StringIO
+        from spydell import cli
+
+        def packet(folder, store=None, previous=None):
+            folder.mkdir(exist_ok=True)
+            self.manifest.write_text(json.dumps(dict(self.data, previous=previous or {})))
+            args = ["spydell", "--root", str(self.root), "--planning-root", str(folder)]
+            if store:
+                args.extend(["--store", store])
+            args.extend(["check", "handoff", "--delegate", "--change", "demo", "--task", "1.1",
+                         "--action", "implement", "--agent-files", str(self.manifest)])
+            with patch("sys.argv", args), patch.object(cli.Reader, "call", return_value=self.view), \
+                    patch("sys.stdout", new_callable=StringIO) as out:
+                self.assertEqual(cli.main(), 0)
+                return json.loads(out.getvalue())["delivery"]
+
+        a, b = self.root.parent / "a", self.root.parent / "b"
+        one = packet(a)
+        prev = dict(task_id=one["task_id"], next="refresh", delivery_id=one["id"])
+        self.view["version"] = "v2"
+        self.assertEqual(packet(a, previous=prev)["previous_id"], one["id"])
+        for other in (packet(b, previous=prev), packet(a, "two", prev)):
+            self.assertNotEqual(one["task_id"], other["task_id"])
+            self.assertNotIn("previous_id", other)
+        self.assertNotEqual(packet(a, "first")["task_id"], packet(a, "second")["task_id"])
+
     def test_limits_and_accounting(self):
         c = self.contract()
         a = self.attempt(c, content="", stop="length")
