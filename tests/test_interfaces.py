@@ -312,6 +312,15 @@ class Interfaces(unittest.TestCase):
                     return json.loads(answer.content[0].text)
 
                 self.assertEqual(await ask(), self.cli("ask", "№11"))
+                # Q26: a partial copy can omit the map that owns this reference.
+                foreign = self.root / "openspec/specs/other/spec.md"
+                foreign.parent.mkdir(parents=True)
+                foreign.write_text("### Requirement: F1 Export\nSee R9_Q11.\n")
+                path = self.map.relative_to(self.root).as_posix()
+                scoped = await ask(paths=[path])
+                self.assertEqual(scoped, self.cli("ask", "№11", "--path", path))
+                self.assertTrue(scoped["complete"])
+                self.assertEqual([path], [h["path"] for h in scoped["hits"]])
                 self.assertTrue(
                     (
                         await client.call_tool(

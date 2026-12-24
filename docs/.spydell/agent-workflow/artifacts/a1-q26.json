@@ -1,0 +1,160 @@
+{
+  "base_commit": "fef47922a401bba92b4577f8a29a3f8953eada8d",
+  "base_build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+  "build": "0.8.0.dev21+e49d87d2ad27661689f44b972dd3f217e6958c104a569c2ecc99ce4820c8e968",
+  "runtime_files_checked": 55,
+  "files": {
+    "spydell/index.py": "e4c5cf19cb03626666b74688276fc16bebd86688fb3d9449db4ea79fba30da46",
+    "tests/test_index.py": "6b27e4b4cb7c5bf537f61464fac13059e0448284602c78cf08f3019be8663e91",
+    "tests/test_interfaces.py": "3369e9ca0f4b573dc8f73e3d1232d6e876eb2cbbc48e7c2f2776421a3a0bd141",
+    "evals/check_q26.py": "c4783bef398fccd8dff8d9508f3404332d045d630ad64b0f23aee9f66d6d9731"
+  },
+  "unittest_runs": 657,
+  "log_sha256": "503e42e33b2beb1cdb2adeb2092e1c4f9099a4e6bc63e0bf25e154e57565f31c",
+  "scope": "Q26",
+  "model_calls": 0,
+  "release_authorized": false,
+  "cardio": {
+    "before": [
+      {
+        "maps": false,
+        "name": "topic",
+        "equal": true,
+        "cli": 3,
+        "mcp": 3,
+        "sources": [
+          [
+            "docs/.spydell/topic/map.md",
+            1
+          ],
+          [
+            "openspec/specs/kairost-site/measurements/spec.md",
+            80
+          ],
+          [
+            "openspec/specs/kairost-site/measurements/spec.md",
+            113
+          ]
+        ],
+        "complete": true
+      },
+      {
+        "maps": true,
+        "name": "topic",
+        "equal": true,
+        "cli": 1,
+        "mcp": 1,
+        "sources": [
+          [
+            "docs/.spydell/topic/map.md",
+            1
+          ]
+        ],
+        "complete": true
+      },
+      {
+        "maps": true,
+        "name": "hronos3-client",
+        "equal": true,
+        "cli": 1,
+        "mcp": 1,
+        "sources": [
+          [
+            "docs/.spydell/hronos3-client/map.md",
+            161
+          ]
+        ],
+        "complete": true
+      },
+      {
+        "maps": true,
+        "name": "kairost-site",
+        "equal": true,
+        "cli": 1,
+        "mcp": 1,
+        "sources": [
+          [
+            "docs/.spydell/kairost-site/map.md",
+            69
+          ]
+        ],
+        "complete": true
+      }
+    ],
+    "after": [
+      {
+        "stage": "partial",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "edc0602a4f5b206105c1e99bf9254a8d6119e74ff4263fdc6ff6c5bae172a5bf"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "edc0602a4f5b206105c1e99bf9254a8d6119e74ff4263fdc6ff6c5bae172a5bf"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/hronos3-client/map.md",
+        "line": 161,
+        "version": "a027137fdbb504eed0bb0b96c7aff0cf94afefada7fa19ef669a93262935be7e"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/kairost-site/map.md",
+        "line": 69,
+        "version": "cfee08100f928c907d9f6d9f4fc9336076d585fa4fa24e074cb72231ff232a78"
+      },
+      {
+        "stage": "reduced",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "edc0602a4f5b206105c1e99bf9254a8d6119e74ff4263fdc6ff6c5bae172a5bf"
+      }
+    ],
+    "cli_mcp_equal": true,
+    "no_files_changed": true,
+    "baseline_check_failed": true
+  },
+  "gate": {
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "cli_mcp_equal": true,
+    "blockers": {
+      "1.1": [
+        "design.md:2 — - [ ] 1.1 R1_Q2 — срок?"
+      ]
+    },
+    "authorized": false,
+    "decision": {
+      "path": "docs/.spydell/topic/map.md",
+      "line": 1,
+      "text": "Решение R1_Q2 — дождаться версии договора.",
+      "kind": "decision",
+      "basis": "Код R1_Q2 из Запрос",
+      "required": true
+    },
+    "no_files_changed": true
+  },
+  "positive_control": [
+    {
+      "path": "docs/.spydell/agent-workflow/map.md",
+      "line": 57
+    },
+    {
+      "path": "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+      "line": 190
+    }
+  ]
+}

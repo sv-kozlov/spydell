@@ -143,6 +143,7 @@ class _Query:
         self.evidence_documents = {}
         self.ids = defaultdict(list)
         self.references = defaultdict(list)
+        self.proposal_maps = {}
         self.issues = []
         self.notes = set()
         self.contracts = set()
@@ -480,6 +481,35 @@ class _Query:
                     self.issues.append(f"Не удалось прочитать {path}")
         self.queue.clear()
 
+    @staticmethod
+    def _map_links(path, text, code=None):
+        for ref in links.occurrences(text):
+            if ref.relation in {"nav", "evid"}:
+                continue
+            target = links.target(path, ref.target.partition("#")[0])
+            if Path(target).name != "map.md":
+                continue
+            if code is None or code in links.label_ids(ref.label):
+                yield target
+
+    def _proposal_maps(self, prefix):
+        if prefix not in self.proposal_maps:
+            path = prefix + "proposal.md"
+            text, _ = self.documents.get(path, ("", ()))
+            self.proposal_maps[prefix] = set(self._map_links(path, text))
+        return self.proposal_maps[prefix]
+
+    def _decision_targets(self, part, code):
+        # A partial checkout can make an unrelated map look globally unique.
+        # Resolve both directions from the referencing document's own scope.
+        maps = set(self._map_links(part.path, part.text, code))
+        if not maps and kind(part.path) == "change":
+            prefix = "/".join(part.path.split("/")[:3]) + "/"
+            maps = self._proposal_maps(prefix)
+        if len(maps) != 1:
+            return []
+        return [item for item in self.ids[code] if item.path in maps]
+
     def search(self, question, paths, full):
         fragments = []
         # Literal path queries need global rules, but no global object index.
@@ -494,14 +524,7 @@ class _Query:
         # A proposal identifies its initiative. A design may also cite unrelated
         # maps as historical examples and cannot narrow the scope by itself.
         if self.prefix:
-            maps = {
-                links.target(part.path, target.partition("#")[0])
-                for part in fragments
-                if part.path == self.prefix + "proposal.md"
-                for _, target, title in links.references(part.text)
-                if title != "spydell:nav"
-                if target.partition("#")[0].endswith("map.md")
-            }
+            maps = self._proposal_maps(self.prefix)
             if maps:
                 fragments = [
                     f for f in fragments if kind(f.path) != "decision" or f.path in maps
@@ -567,15 +590,15 @@ class _Query:
                     part = matches[0]
                     if kind(part.path) == "decision":
                         for key in part.ids:
-                            if len(self.ids[key]) == 1:
-                                for target in self.references[key]:
+                            for target in self.references[key]:
+                                if self._decision_targets(target, key) == [part]:
                                     self.add(
                                         target,
                                         f"Основание {key} из {part.path}:{part.line}",
                                     )
                     elif part.heading:
                         for key in dict.fromkeys(links.decisions(part.text)):
-                            self.resolve(key, part.path, self.ids[key])
+                            self.resolve(key, part.path, self._decision_targets(part, key))
             return
         words = terms(question)
         scored = []

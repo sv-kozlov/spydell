@@ -55,6 +55,42 @@ class ContextTest(unittest.TestCase):
         result = self.index.search("R9_Q11", paths=[other])
         self.assertEqual([other], [h["path"] for h in result["hits"]])
 
+    def test_q26_incomplete_copy_does_not_assign_foreign_requirements(self):
+        chosen = "docs/.spydell/topic/map.md"
+        self.write(chosen, "Решение R1_Q2 — дождаться версии договора.\n")
+        self.write("openspec/specs/kairost-site/measurements/spec.md", (
+            "### Requirement: KS1 Анкета\nПоля (KS-27, R1_Q2, R1_Q13).\n"
+            "### Requirement: KS2 Карта\nИстория (KS-36, R1_Q2, R1_Q3).\n"
+        ))
+        for paths in ([chosen], None):
+            result = self.index.search("R1_Q2", paths=paths)
+            self.assertEqual([], result["issues"])
+            self.assertEqual([chosen], [h["path"] for h in result["hits"]])
+        reverse = self.index.search("KS1")
+        self.assertNotIn(chosen, {h["path"] for h in reverse["hits"]})
+        self.assertTrue(reverse["issues"])
+
+    def test_decision_references_follow_their_own_proposal_or_direct_link(self):
+        other = MAP.replace("/pay/", "/other/")
+        for path in (MAP, other):
+            self.write(path, "| R1_Q2 | №2 | Только чтение |")
+        proposal = self.write(PROPOSAL, "[Карта](../../../" + MAP + ")")
+        self.write(DELTA, "### Requirement: P1 Оплата\nОснование R1_Q2.")
+        self.write(SPEC, "### Requirement: P2 Возврат\n[R1_Q2](../../../" + MAP + ")")
+        self.write("openspec/changes/else/specs/pay/spec.md",
+                   "### Requirement: P3 Скидка\nОснование R1_Q2.")
+
+        def sources():
+            return {h["path"] for h in self.index.search("№2", paths=[MAP])["hits"]}
+
+        self.assertEqual({MAP, SPEC, DELTA}, sources())
+        self.assertEqual({MAP, DELTA}, {h["path"] for h in self.index.search("P1")["hits"]})
+        self.assertEqual([other], [h["path"] for h in self.index.search("R1_Q2", paths=[other])["hits"]])
+        proposal.write_text('[Карта](../../../' + MAP + ' "spydell:nav")')
+        self.assertEqual({MAP, SPEC}, sources())
+        proposal.write_text("[A](../../../" + MAP + ") [B](../../../" + other + ")")
+        self.assertEqual({MAP, SPEC}, sources())
+
     def test_incremental_links(self):
         self.write(
             SPEC, "### Requirement: F1 Экран\n[условие](../../../policy.md#для-клиента)"

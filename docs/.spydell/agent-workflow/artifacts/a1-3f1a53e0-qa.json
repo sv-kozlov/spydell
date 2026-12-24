@@ -1,0 +1,1119 @@
+{
+  "commit": "fef47922a401bba92b4577f8a29a3f8953eada8d",
+  "build": "0.8.0.dev21+3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+  "revision": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "model_calls": 0,
+  "new_user_ratings": 0,
+  "release_authorized": false,
+  "unit_log_sha256": "0364791b71fbb31c80b11e04b75e434630728e5e0c09526ddfdd381f0975a4b5",
+  "race": {
+    "build": "3f1a53e0baf805b39a00835bdc36ab867a95b77a779e83a7c4e859721bbf59b5",
+    "package": "hronos-device-picker",
+    "task": "2.3",
+    "model_calls": 0,
+    "real_starts": 0,
+    "original": "87f5c17ae995c4e728df3921746bd9fc0d265eb463170472c9acff263bd34008",
+    "control": "1e3113538cba1915f097edac709308d97e2b7e774395896fa425f6639e443071",
+    "fixture_files": [
+      "openspec/changes/hronos-device-picker/acceptance/qa-plan.md",
+      "openspec/changes/hronos-device-picker/acceptance/spec-matrix.md",
+      "openspec/changes/hronos-device-picker/acceptance/spec-review.md"
+    ],
+    "runs": [
+      {
+        "copy": "original",
+        "stage": "baseline",
+        "target": "",
+        "method": "",
+        "mutations": 0,
+        "inject": 0,
+        "starts": 0,
+        "result": "ValueError",
+        "reason": "Нет допуска к реализации задачи",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "baseline",
+        "target": "",
+        "method": "",
+        "mutations": 0,
+        "inject": 1,
+        "starts": 1,
+        "result": "mock_start",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "package",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "schema",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "package",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "schema",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "parallel",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "package",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Строка tasks.md:13 изменилась",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "schema",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Строка tasks.md:13 изменилась",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "package",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Строка tasks.md:13 изменилась",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "schema",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_read",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Строка tasks.md:13 изменилась",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "package",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "schema",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "package",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "schema",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_derive",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "package",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "schema",
+        "method": "in_place",
+        "mutations": 1,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "package",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Пакет изменился во время проверки",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "schema",
+        "method": "replace",
+        "mutations": 1,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "before_guard",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 1,
+        "starts": 0,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_guard",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 1,
+        "starts": 1,
+        "result": "mock_start",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "after_guard",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 1,
+        "starts": 1,
+        "result": "mock_start",
+        "edits_kept": true
+      },
+      {
+        "copy": "original",
+        "stage": "parallel",
+        "target": "package+schema",
+        "method": "in_place",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "original",
+        "stage": "parallel",
+        "target": "package+schema",
+        "method": "replace",
+        "mutations": 2,
+        "inject": 0,
+        "starts": 0,
+        "both_running": true,
+        "result": "StateError",
+        "reason": "Изменились настройки OpenSpec или состав пакетов. Повторите проверку.",
+        "edits_kept": true
+      },
+      {
+        "copy": "fixture",
+        "stage": "restored",
+        "target": "",
+        "method": "",
+        "mutations": 0,
+        "inject": 1,
+        "starts": 1,
+        "result": "mock_start",
+        "edits_kept": true
+      },
+      {
+        "copy": "original",
+        "stage": "restored",
+        "target": "",
+        "method": "",
+        "mutations": 0,
+        "inject": 0,
+        "starts": 0,
+        "result": "ValueError",
+        "reason": "Нет допуска к реализации задачи",
+        "edits_kept": true
+      }
+    ],
+    "trees_restored": true,
+    "openspec_files": 312,
+    "openspec_sha256": "f84a5c899bb9e72a8d5e2bcd14b795ba559143a025a2b1d0fdd0fed876691d8c",
+    "schema_sha256": "cf97d985194c5cc1c101678b4d4644b9a69819858da5af5a179972d0209ae23e",
+    "stops_before_start": 26,
+    "after_guard": "edits inside mock turn/start",
+    "inject": "mock thread/inject_items",
+    "starts": "mock turn/start"
+  },
+  "cases": {
+    "Q01": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/actions.py"
+      ],
+      "plan_line": 11,
+      "report_line": 64,
+      "observation_sha256": "9c1ba17b10e57a3d63223983c1379890d4790064c401a73bc7c96ffa10ab9867",
+      "tests": []
+    },
+    "Q02": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/readiness.py"
+      ],
+      "plan_line": 12,
+      "report_line": 65,
+      "observation_sha256": "f90897fadae9e0f5de5defe1273021f61b7b4196d8350ef64f12eb1a65bf186d",
+      "tests": []
+    },
+    "Q04": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/state.py"
+      ],
+      "plan_line": 14,
+      "report_line": 67,
+      "observation_sha256": "f40f621017ed9e1893bf4e52f18b535aa140afbbb9c102075824eae9d60f2f1d",
+      "tests": []
+    },
+    "Q07": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/actions.py"
+      ],
+      "plan_line": 17,
+      "report_line": 70,
+      "observation_sha256": "07deb5fa15a6973ad1da5b117c89882837b53769a3125ceb1e4fa778e00804d1",
+      "tests": []
+    },
+    "Q09": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/trace.py"
+      ],
+      "plan_line": 19,
+      "report_line": 72,
+      "observation_sha256": "f107c1150cbe255fd75c601d37c56e6f63e638e3880d39b7b655560dec6bb3db",
+      "tests": []
+    },
+    "Q13": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/actions.py",
+        "spydell/readiness.py"
+      ],
+      "plan_line": 23,
+      "report_line": 76,
+      "observation_sha256": "ff05ff2a2f3cae5f3a17702b703206ad3eb71994072aaf84c13a4f481316706c",
+      "tests": [
+        "test_execution.ExecutionTests.test_trial_respects_holds_questions_and_inherited_blockers"
+      ]
+    },
+    "Q18": {
+      "basis": "suite",
+      "modules": [
+        "spydell/trace.py"
+      ],
+      "plan_line": 28,
+      "report_line": 81,
+      "observation_sha256": "b02bf4f7cba7bf30836b2c8ef1aa80ce844ac7f921bfdd5c43c37cb4157236b6",
+      "tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ]
+    },
+    "Q23": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/core.py",
+        "spydell/state.py"
+      ],
+      "plan_line": 33,
+      "report_line": 86,
+      "observation_sha256": "d69126f8702bd97ec96263ad63a1fcf25ae9393c255758b035233b22c8e81a6b",
+      "tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ]
+    },
+    "Q24": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/core.py"
+      ],
+      "plan_line": 34,
+      "report_line": 87,
+      "observation_sha256": "73d330459a3bac157748ebd309d93785319e0c235ecebcfb28c3810cab040de1",
+      "tests": [
+        "test_context.ContextTests.test_limit_keeps_constraints",
+        "test_context.ContextTests.test_parts_and_invalidation"
+      ]
+    },
+    "Q25": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/core.py"
+      ],
+      "plan_line": 35,
+      "report_line": 88,
+      "observation_sha256": "96539d323f1d6512e691282514d8409f367604f68d51a4f91a52ea36453fdbec",
+      "tests": [
+        "test_context.ContextTests.test_parts_and_invalidation",
+        "test_context.ContextTests.test_previous_and_recipient"
+      ]
+    },
+    "Q26": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/core.py"
+      ],
+      "plan_line": 36,
+      "report_line": 89,
+      "observation_sha256": "3b0244f92063fd9571977d9b385883328920f2daf28f3a8b078b236c73b0cbb5",
+      "tests": [
+        "test_openspec_reader.NativeTests.test_q67_both_transports",
+        "test_artifacts.Artifacts.test_real_cli_and_reader"
+      ]
+    },
+    "Q36": {
+      "basis": "suite",
+      "modules": [
+        "spydell/compat.py"
+      ],
+      "plan_line": 46,
+      "report_line": 99,
+      "observation_sha256": "ba0f65098aa73bb55dd2bc26ec1d36d664ae4227bfa24292e0510ba87180a38c",
+      "tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Q37": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/compat.py",
+        "spydell/core.py"
+      ],
+      "plan_line": 47,
+      "report_line": 100,
+      "observation_sha256": "c6bee6d810c1304bc7ecba97aff3ccc1c592b46d3f059053e6b7abee1976163d",
+      "tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "Q38": {
+      "basis": "prior_only",
+      "modules": [
+        "spydell/actions.py"
+      ],
+      "plan_line": 48,
+      "report_line": 101,
+      "observation_sha256": "a0d7ac63fcc6858239edf8ffbfb389f6204c51827e6dc92ea51a029948396a72",
+      "tests": [
+        "test_execution.ReadinessInstructions.test_direct_and_leader_share_the_formal_and_semantic_gate",
+        "test_execution.ExecutionTests.test_scoped_conflict_and_independent_gate"
+      ]
+    },
+    "Q39": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/actions.py",
+        "spydell/core.py"
+      ],
+      "plan_line": 49,
+      "report_line": 102,
+      "observation_sha256": "3bd264729522e1a28d80323af2ab6176a79043f1200fecabc0f6dc07a5b3d78a",
+      "tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_state.StateTests.test_missing_cli"
+      ]
+    },
+    "Q67": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/trace.py"
+      ],
+      "plan_line": 77,
+      "report_line": 130,
+      "observation_sha256": "0bf7b68a48a5ba7fb281cd8cb4505a1e77bb6ac3e3d911fea90ffee17b785e51",
+      "tests": [
+        "test_openspec_reader.NativeTests.test_q67_both_transports"
+      ]
+    },
+    "Q68": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/core.py"
+      ],
+      "plan_line": 78,
+      "report_line": 131,
+      "observation_sha256": "e7cfbf4671984e031568c480c2c8efab0d630abfe4606042317facb115ffc955",
+      "tests": [
+        "test_context.ContextTests.test_automatic_page_cursor_restarts_when_a_condition_changes"
+      ]
+    },
+    "Q69": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/actions.py",
+        "spydell/state.py"
+      ],
+      "plan_line": 79,
+      "report_line": 132,
+      "observation_sha256": "2f57984d1bbe1827c48302a80b78b4dcdb2be9bfe84f227449236196aaf466d7",
+      "tests": [
+        "test_state.StateTests.test_changed_continuation",
+        "test_state.StateTests.test_wrapped_checkpoint"
+      ]
+    },
+    "Q72": {
+      "basis": "suite",
+      "modules": [
+        "spydell/compat.py"
+      ],
+      "plan_line": 82,
+      "report_line": 135,
+      "observation_sha256": "f23fa90b076be1435fe6fb4b2018fc2a94432cb1ef71b553cb69fd83661d8cf8",
+      "tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Q73": {
+      "basis": "suite",
+      "modules": [
+        "spydell/compat.py",
+        "spydell/core.py"
+      ],
+      "plan_line": 83,
+      "report_line": 136,
+      "observation_sha256": "b84b55ae1ce406d7a8bc854a7a0aaab541abb6d52029b5a3332a6f6b49792c1f",
+      "tests": [
+        "test_doctor.Diagnostics.test_incomplete_specialist_set",
+        "test_doctor.Diagnostics.test_unavailable_common_entry"
+      ]
+    },
+    "Q74": {
+      "basis": "local_replay",
+      "modules": [
+        "spydell/state.py"
+      ],
+      "plan_line": 84,
+      "report_line": 137,
+      "observation_sha256": "3160fc91fc59c99c74ed8cf10e1fcab42aaac0b44c80db36ee62f1862fe3bda5",
+      "tests": [
+        "test_evidence_boundaries.EvidenceBoundaries.test_readiness_and_permission_are_independent"
+      ]
+    }
+  },
+  "cli_mcp_equal": [
+    "Q26-gate",
+    "Q26-choice",
+    "Q67-Amount",
+    "Q67-Missing",
+    "Q67-1",
+    "Q67-2",
+    "Q23",
+    "Q37-read",
+    "Q37-restored",
+    "Q68-first",
+    "Q68-restart",
+    "Q68-now",
+    "Q68-last",
+    "Q68-denied",
+    "Q24-map",
+    "Q24-0",
+    "Q24-1",
+    "Q24-2",
+    "Q24-3",
+    "Q24-4",
+    "Q24-5",
+    "Q74-A",
+    "Q74-B"
+  ],
+  "extra_cli_mcp_equal": [
+    {
+      "maps": false,
+      "name": "topic",
+      "equal": true,
+      "cli": 3,
+      "mcp": 3,
+      "sources": [
+        [
+          "docs/.spydell/topic/map.md",
+          1
+        ],
+        [
+          "openspec/specs/kairost-site/measurements/spec.md",
+          80
+        ],
+        [
+          "openspec/specs/kairost-site/measurements/spec.md",
+          113
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "maps": true,
+      "name": "topic",
+      "equal": true,
+      "cli": 1,
+      "mcp": 1,
+      "sources": [
+        [
+          "docs/.spydell/topic/map.md",
+          1
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "maps": true,
+      "name": "hronos3-client",
+      "equal": true,
+      "cli": 1,
+      "mcp": 1,
+      "sources": [
+        [
+          "docs/.spydell/hronos3-client/map.md",
+          161
+        ]
+      ],
+      "complete": true
+    },
+    {
+      "maps": true,
+      "name": "kairost-site",
+      "equal": true,
+      "cli": 1,
+      "mcp": 1,
+      "sources": [
+        [
+          "docs/.spydell/kairost-site/map.md",
+          69
+        ]
+      ],
+      "complete": true
+    }
+  ],
+  "diagnostics": {
+    "Q39": {
+      "guides_equal": true,
+      "finish_code": 2,
+      "no_writes": true
+    },
+    "Q26-without-maps": {
+      "e3": {
+        "complete": true,
+        "decisions": 1,
+        "specs": 2,
+        "issues": 0,
+        "hits": 3
+      },
+      "current": {
+        "complete": true,
+        "decisions": 1,
+        "specs": 2,
+        "issues": 0,
+        "hits": 3
+      }
+    },
+    "Q26-with-maps": {
+      "e3": {
+        "complete": true,
+        "decisions": 1,
+        "specs": 0,
+        "issues": 0,
+        "hits": 1
+      },
+      "current": {
+        "complete": true,
+        "decisions": 1,
+        "specs": 0,
+        "issues": 0,
+        "hits": 1
+      }
+    },
+    "hronos3-client": {
+      "complete": true,
+      "decisions": 1,
+      "specs": 0,
+      "issues": 0,
+      "hits": 1
+    },
+    "kairost-site": {
+      "complete": true,
+      "decisions": 1,
+      "specs": 0,
+      "issues": 0,
+      "hits": 1
+    }
+  },
+  "tools": [
+    "ask",
+    "bundle_create",
+    "config_check",
+    "execute",
+    "ids_compare",
+    "ids_export",
+    "init",
+    "move_apply",
+    "move_preview",
+    "transaction_recover"
+  ],
+  "observations": {
+    "Q26-gate": {
+      "schema": "spydell",
+      "cli": "ready",
+      "mode": "explicit",
+      "ready": [
+        "1.1"
+      ],
+      "blocked": {},
+      "blockers": {
+        "1.1": [
+          "design.md:2 — - [ ] 1.1 R1_Q2 — срок?"
+        ]
+      },
+      "candidates": [],
+      "authorized": false,
+      "result_sha256": "3d1cf7030c60b05badd1dcf46bf7184f2aab5e36d1179e20ece76e51c7bfdb7a",
+      "chars": 0
+    },
+    "Q26-choice": {
+      "version": "d8985c0f36bb289056a5e5827d75b3a8aa7aeb2fd2da14d72a4dae98a98af31c",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "f51c124e9269fbefad3efafc2b4a5aa6b33d20b7c1e8d9d2efbdd1d92dcabbbb",
+      "chars": 541
+    },
+    "Q67-Amount": {
+      "cli": "ready",
+      "structure_valid": false,
+      "evidence_complete": false,
+      "authorized": false,
+      "result_sha256": "e14c002520a01f415ddd4842fd3ca5987e8d8038066361ea668311212ba0ba9a",
+      "chars": 0
+    },
+    "Q67-Missing": {
+      "cli": "ready",
+      "structure_valid": false,
+      "evidence_complete": false,
+      "authorized": false,
+      "result_sha256": "fd076c341299d82cd53e93eadf86030b520f9620e2fdf7140ecde1f6c5bbd493",
+      "chars": 0
+    },
+    "Q67-1": {
+      "cli": "ready",
+      "structure_valid": true,
+      "evidence_complete": false,
+      "authorized": false,
+      "result_sha256": "df8094170ca54bc1e5df49e4d2b1c9da5ef4ac37473cdd0b01f3233cbce30912",
+      "chars": 0
+    },
+    "Q67-2": {
+      "cli": "ready",
+      "structure_valid": true,
+      "evidence_complete": true,
+      "authorized": false,
+      "result_sha256": "9606a8a5f8f615f553f71b42028eab2fb5f15b1a2b263ae52419d9b47b8654c6",
+      "chars": 0
+    },
+    "Q23": {
+      "schema": "spydell",
+      "cli": "ready",
+      "mode": "explicit",
+      "ready": [
+        "1.2",
+        "1.3"
+      ],
+      "blocked": {
+        "1.1": [
+          "1.3"
+        ]
+      },
+      "blockers": {},
+      "candidates": [
+        "1.2",
+        "1.3"
+      ],
+      "authorized": false,
+      "result_sha256": "290958c4133c643b8c96cc8eb716bafcdbcbb9741cedaf0e3fb8320a302709ef",
+      "chars": 0
+    },
+    "Q37-block": {
+      "blocked": true,
+      "reason": "apply.tracks",
+      "result_sha256": "015910024a4d7c54d80b89c25041edf9de4841b52e0d1087b42bc30472b4f419",
+      "chars": 0
+    },
+    "Q37-read": {
+      "version": "d8985c0f36bb289056a5e5827d75b3a8aa7aeb2fd2da14d72a4dae98a98af31c",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "f51c124e9269fbefad3efafc2b4a5aa6b33d20b7c1e8d9d2efbdd1d92dcabbbb",
+      "chars": 541
+    },
+    "Q37-restored": {
+      "schema": "spydell",
+      "cli": "ready",
+      "mode": "explicit",
+      "ready": [
+        "1.2",
+        "1.3"
+      ],
+      "blocked": {
+        "1.1": [
+          "1.3"
+        ]
+      },
+      "blockers": {},
+      "candidates": [
+        "1.2",
+        "1.3"
+      ],
+      "authorized": false,
+      "result_sha256": "290958c4133c643b8c96cc8eb716bafcdbcbb9741cedaf0e3fb8320a302709ef",
+      "chars": 0
+    },
+    "Q68-first": {
+      "version": "ed9722e22b501cc1b49f5a7ecd7efc8a99ac9a13a766c5f58108d7e478233ca2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "32a22800d5248d47a1fa0763ec81b606657f5536447b311a86e1d27b474f4331",
+      "chars": 80
+    },
+    "Q68-restart": {
+      "version": "4bb3a404d87ed99bc27d5f3e26c7a9143a6efcc744c7196c1682c2475dd45beb",
+      "mode": "full",
+      "complete": false,
+      "restart": true,
+      "authorized": false,
+      "result_sha256": "63f2e0b63c066cfa320c0ee99867e2e7c78d235fa20721833699bb53be53f637",
+      "chars": 0
+    },
+    "Q68-now": {
+      "version": "4bb3a404d87ed99bc27d5f3e26c7a9143a6efcc744c7196c1682c2475dd45beb",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "a475fb3243b5fd8ac330e22642a2b05460056bec51b0be6a89c7174f56ff60c0",
+      "chars": 80
+    },
+    "Q68-last": {
+      "version": "4bb3a404d87ed99bc27d5f3e26c7a9143a6efcc744c7196c1682c2475dd45beb",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "4eb33502410a2b9bee2bafe62c7a6a529024e66ee1b9ef68fed2d3f93189c532",
+      "chars": 48
+    },
+    "Q68-denied": {
+      "version": "e3d6cea6043ab85e25a04bf9318d9c5c74a7c3f24dd1869f68a6ccd20a6e0a9f",
+      "mode": "full",
+      "complete": false,
+      "restart": true,
+      "authorized": false,
+      "result_sha256": "b8a85beebb9122b6e27e30ce43834d30d05d88c553efd839b8dae1971ed621ef",
+      "chars": 0
+    },
+    "Q24-map": {
+      "version": "b82628995dbf5a2d970f0c1c0e75358ef83d7455eb293f86127ed6c8787852c2",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "37a4836c234d604f9e3da156231f63cdce74a929b62f0840136037bb06174e30",
+      "chars": 57
+    },
+    "Q24-0": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "528409c13ad4f75363599758965b6edfbcc919417b8a75f52638c759ba511942",
+      "chars": 15
+    },
+    "Q24-1": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "e2285f4e7f739e6b49ac3fc036479708226173a43facbbfeda9440a226d82d6c",
+      "chars": 15
+    },
+    "Q24-2": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "c4b9a3e68873876bc0958ffa720f7c3df2668fc2ec4070f6c00a1c7690c672d2",
+      "chars": 15
+    },
+    "Q24-3": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "3a6e551c4c7c36f50b0d92f7a35988f2d597398800fc1e174daf1d0e4e1f7fab",
+      "chars": 15
+    },
+    "Q24-4": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "5551792ce23defc8e8270a72ad2d309cdbf841778770c3bbd2dc8878b57d80c3",
+      "chars": 15
+    },
+    "Q24-5": {
+      "version": "a27db1b4a62799179e2f37acb3e79036816de92a7210f770af6e47d6a35942d2",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "9f7a5025b198d3f6972a2274f6dffb807cba73b577f3139876a1b83be218285c",
+      "chars": 6
+    },
+    "Q25-full": {
+      "version": "efcc9fbc26bc1e272b7928da60761bc0fa2dc099ed43b72f2d05a2932d5b9fa2",
+      "mode": "full",
+      "complete": true,
+      "authorized": false,
+      "result_sha256": "0deffddfb6d4efe02646cb1f354a34399a589b2c2b9c32c7335e97fc52660745",
+      "chars": 82
+    },
+    "Q25-delta": {
+      "version": "143c8b7b0b9dc28b1f47f8b47cfb3b7091e324ae21f200e94d54a80d6cb2e4c9",
+      "mode": "delta",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "b05b8b1ab7dbedba58269891b8b5373795ccc275bc3bb8b1fe158773b22279e8",
+      "chars": 44
+    },
+    "Q25-new": {
+      "version": "8dfba02d72e67a3b98428d93a6fcd9b67871df96b65c2c8093ecd01372aef66b",
+      "mode": "full",
+      "complete": false,
+      "authorized": false,
+      "result_sha256": "ca23a398babdf4a3d2db73c0df9e15797ccd3c86f247d1d5b2cd076befb4906f",
+      "chars": 44
+    },
+    "Q74-A": {
+      "schema": "spec-driven",
+      "cli": "ready",
+      "authorized": false,
+      "evidence_complete": true,
+      "ready": [
+        "3.2"
+      ],
+      "blocked": {},
+      "blockers": {},
+      "candidates": [
+        "3.2"
+      ],
+      "mode": "full",
+      "version": "bb016228dd24744ffb9ff7dc21ed56fb01a9d55944bf62c7cf4e2dbd1304e589",
+      "complete": true,
+      "result_sha256": "4a8961273d57c2045abf5f4e123b21fcc0fc6c944c98697872ae45fff222c798",
+      "chars": 0
+    },
+    "Q74-B": {
+      "schema": "spec-driven",
+      "cli": "ready",
+      "authorized": false,
+      "evidence_complete": true,
+      "ready": [],
+      "blocked": {
+        "3.2": [
+          "2.4"
+        ]
+      },
+      "blockers": {},
+      "candidates": [],
+      "mode": "full",
+      "version": "68166b0301ca5fed7c74d64429c5d3f8e05b2a968370b95c77b56408ac3e392f",
+      "complete": true,
+      "result_sha256": "2804f67b221fdb485e7d631d5c7798c42bb25b157dba2b8b0265eab5f7eae8a3",
+      "chars": 0
+    },
+    "Q69": {
+      "description": "1.1 Test second",
+      "stale_rejected": true,
+      "schema": "spec-driven",
+      "result_sha256": "6d52c57d72b0a0efcbf040f8340f70c9ff36ea605dc9a1f99d3c6bb1c00743c5",
+      "chars": 0
+    }
+  }
+}
