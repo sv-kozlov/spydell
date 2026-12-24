@@ -276,6 +276,19 @@ class ActionChecks(Sandbox):
             ]
         )
         self.assertEqual(json.loads(raw), result)
+        review = self.change / "acceptance/spec-review.md"
+        signed = review.read_text()
+        write(review, signed.replace(rev, "a" * 64))
+        stale = Reader(project).call(
+            "execute", {"operation": "action", "action": "verify", "change": "records", "build": "19"}
+        )
+        self.assertEqual(stale["revision"], rev)
+        self.assertEqual(stale["reviewed_revision"], "a" * 64)
+        self.assertEqual(stale["progress"]["remaining"], 0)
+        self.assertEqual(stale["evidence_issues"], [])
+        self.assertEqual(stale["issues"], [stale["review_issue"]])
+        self.assertFalse(stale["evidence_complete"])
+        write(review, signed)
         no_build = Reader(project).call(
             "execute", {"operation": "action", "action": "finish", "change": "records"}
         )

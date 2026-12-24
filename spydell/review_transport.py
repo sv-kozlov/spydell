@@ -4,12 +4,48 @@ import http.client
 import json
 import os
 import re
+from decimal import Decimal, ROUND_CEILING
 from urllib.parse import urlsplit
 from uuid import uuid4
 
 
 _GO_ENDPOINT = "https://opencode.ai/inference/go/openai/v1/responses"
 _GO_MODEL = "subq-savant-1.4-free"
+_ROUTER_MODEL = "subquadratic/subq-savant-1.5"
+
+
+def router_savant(route):
+    """The broker and the only permitted upstream are bound together."""
+    return (
+        route.get("provider") == route.get("recipient") == "openrouter.ai"
+        and route.get("endpoint") == "https://openrouter.ai/api/v1/chat/completions"
+        and route.get("model") == _ROUTER_MODEL
+        and route.get("family") == "subquadratic"
+        and route.get("mode") == "paid"
+        and route.get("api_key_env") == "OPENROUTER_API_KEY"
+    )
+
+
+def _router_options(route):
+    # The operator's tariffs are micro-USD per million tokens.
+    prices = {"prompt": route["input_per_million"] / 1_000_000,
+              "completion": route["output_per_million"] / 1_000_000}
+    schema = {
+        "type": "object",
+        "properties": {
+            "status": {"type": "string", "enum": ["reviewed", "changes_requested", "partial"]},
+            "summary": {"type": "string", "description": "Concise findings with evidence IDs, up to 3000 characters, in the input language."},
+        },
+        "required": ["status", "summary"],
+        "additionalProperties": False,
+    }
+    return {
+        "provider": {"only": ["subquadratic"], "allow_fallbacks": False, "max_price": prices},
+        "reasoning": {"effort": "low", "exclude": True},
+        "response_format": {"type": "json_schema", "json_schema": {
+            "name": "review", "strict": True, "schema": schema,
+        }},
+    }
 
 
 def _savant_text(result):
@@ -27,6 +63,21 @@ def _savant_text(result):
     ):
         return None
     return "".join(part["text"] for part in message["content"])
+
+
+def _echoes_input(summary, parts):
+    folded = summary.casefold()
+    for part in parts:
+        for value in part.values():
+            for line in value.splitlines():
+                fragment = line.strip().casefold()
+                if not fragment or fragment not in folded:
+                    continue
+                if len(fragment) <= 3 and fragment.isidentifier():
+                    if not re.search(rf"(?<!\w){re.escape(fragment)}(?!\w)", folded):
+                        continue
+                return True
+    return False
 
 
 def _cost(prompt, completion, route):
@@ -48,6 +99,9 @@ def send(route, payload):
         url = urlsplit(route["endpoint"])
         host = url.hostname
         savant = route["endpoint"] == _GO_ENDPOINT
+        router = host == "openrouter.ai"
+        if (router or route["model"] == _ROUTER_MODEL) and not router_savant(route):
+            return refused
         if not (
             url.scheme == "https"
             and host == url.netloc == route["provider"] == route["recipient"]
@@ -107,6 +161,8 @@ def send(route, payload):
             }
         else:
             request = {"model": route["model"], "max_tokens": cap, "messages": messages}
+            if router:
+                request.update(_router_options(route))
         body = json.dumps(request).encode()
         # Approved direct endpoints must bound prompt tokens by wire bytes + framing.
         bound = len(body) + 256
@@ -120,11 +176,12 @@ def send(route, payload):
         response = connection.getresponse()
         if response.status != 200:
             return uncertain
-        result = json.loads(response.read(1_048_577))
+        result = json.loads(response.read(1_048_577), parse_float=Decimal)
         usage = result["usage"]
-        if savant:
-            if type(usage.get("cost")) not in (int, float) or usage["cost"] != 0:
+        if route["mode"] == "free" and (savant or "cost" in usage):
+            if type(usage["cost"]) not in (int, Decimal) or usage["cost"] != 0:
                 return uncertain
+        if savant:
             inp, out = usage["input_tokens"], usage["output_tokens"]
         else:
             inp, out = usage["prompt_tokens"], usage["completion_tokens"]
@@ -137,6 +194,13 @@ def send(route, payload):
         ):
             return uncertain
         amount = _cost(inp, out, route)
+        if router:
+            cost = usage.get("cost")
+            if result.get("provider") != "Subquadratic" or type(cost) not in (int, Decimal):
+                return uncertain
+            if not 0 <= cost <= Decimal(amount) / 1_000_000:
+                return uncertain
+            amount = int((cost * 1_000_000).to_integral_value(rounding=ROUND_CEILING))
         # A confirmed usage record survives an unusable verdict.
         uncertain = {"status": "partial", "amount": amount}
         if savant:
@@ -155,13 +219,7 @@ def send(route, payload):
             or not isinstance(summary, str)
             or not summary.strip()
             or len(summary) > 4000
-            or any(
-                line.strip().casefold() in summary.casefold()
-                for part in payload["parts"]
-                for value in part.values()
-                for line in value.splitlines()
-                if line.strip()
-            )
+            or _echoes_input(summary, payload["parts"])
             or key in summary
             or re.search(
                 r"(?i)(bearer\s|sk-|[\x00-\x08\x0b-\x1f]|api[_-]?key)", summary

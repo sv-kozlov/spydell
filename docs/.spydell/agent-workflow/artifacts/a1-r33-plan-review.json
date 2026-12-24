@@ -1,0 +1,320 @@
+{
+  "scope": "plan",
+  "base_commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+  "revision": "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4",
+  "previous_review": "e488635e61303aa6c4ae68be766d0567ae79ada938071524d368148b037f3eed",
+  "build": "0.9.1+2f704f85706c6b916dd4a7e582cbb32a2fd0b87b8d815c990ab6e3d0cf370bef",
+  "strict_valid": true,
+  "progress": {
+    "total": 57,
+    "complete": 57,
+    "remaining": 0
+  },
+  "tests": {
+    "passed": 684,
+    "selected": [
+      "test_artifacts.Artifacts.test_assignment_matrix",
+      "test_artifacts.Artifacts.test_review_selected_checks_and_terms",
+      "test_artifacts.Artifacts.test_review_selection",
+      "test_transaction.TransactionTests.test_editor_at_commit_exchange",
+      "test_transaction.TransactionTests.test_editor_at_recovery_exchange",
+      "test_transaction.TransactionTests.test_crash_after_exchange",
+      "test_readiness.ReadinessTests.test_example_does_not_confirm_or_revoke_review",
+      "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+      "test_review.Review.test_internal_waits_for_unsettled_wave",
+      "test_review.Review.test_savant_review_reserves_and_bills_once"
+    ]
+  },
+  "delivery": {
+    "scope": "CARDIO requirement extracts",
+    "models": false,
+    "matching_cli_mcp": [
+      {
+        "profile": "system",
+        "action": "explore",
+        "operation": "context",
+        "version": "7c1e34229ae54dbc1ba3887c6ace4fe44cb146958842a6b71bcf19a5a9d02384"
+      },
+      {
+        "profile": "user",
+        "action": "explore",
+        "operation": "context",
+        "version": "9636b269fc35a819ca026bf5c7881b988eacb8a62f1127ae79d6c38545268f92"
+      },
+      {
+        "profile": "contract",
+        "action": "explore",
+        "operation": "context",
+        "version": "3dd54edff2f88e399a081de25108fc1272e8d5046a7f066c841669bc2538a719"
+      },
+      {
+        "profile": "system",
+        "action": "explore",
+        "operation": "handoff",
+        "version": "040d536519d136b1a7def2e7ff5b3d4ca87cc1d38814c243415042b91a0efcdd"
+      },
+      {
+        "profile": "contract",
+        "action": "explore",
+        "operation": "handoff",
+        "version": "352d900c23a3b671ca32a1ea5aa74c52240b8b22937c4664d6be9ae14a09596c"
+      },
+      {
+        "profile": "user",
+        "action": "explore",
+        "operation": "handoff",
+        "version": "3c5c0dc6ff38f0894786ec0a3e58e26a58343e902f760874b231d4aff992366c"
+      },
+      {
+        "profile": "system",
+        "action": "plan",
+        "operation": "context",
+        "version": "378c4f0c7a16eea99c2c086647adb089e9a7706d64fa53117926704e4ac1c7da"
+      },
+      {
+        "profile": "contract",
+        "action": "plan",
+        "operation": "context",
+        "version": "ef2a5272f19c1b613fb74bd36c7eac40ac9b3a8d590e9e7e37cb58a3deeb5fae"
+      },
+      {
+        "profile": "user",
+        "action": "plan",
+        "operation": "context",
+        "version": "ba951aecda009db6733e65b467bc359a02d1d1f85541cbdfb87101796a5653ae"
+      },
+      {
+        "profile": "system",
+        "action": "plan",
+        "operation": "handoff",
+        "version": "1ff1e20403fabbda391f110c94ed2c1a893a0d2bc0309371bb4c37dae6fc0482"
+      },
+      {
+        "profile": "user",
+        "action": "plan",
+        "operation": "handoff",
+        "version": "1d7100d73f6649b74cdf678d588e6347b04b724521c8c558b6e82fd0e402171f"
+      },
+      {
+        "profile": "contract",
+        "action": "plan",
+        "operation": "handoff",
+        "version": "e1b64c281f9bb02291c9c387b5aaee7686fd5cb2e2e50a786b09e54688e5cf2f"
+      },
+      {
+        "profile": "system",
+        "action": "spec",
+        "operation": "context",
+        "version": "53067d1cb0ec343faff0de3fd727bee4d394cb14cccc41162c25c2fc281d6c3e"
+      },
+      {
+        "profile": "contract",
+        "action": "spec",
+        "operation": "context",
+        "version": "70bb72783b31d370223e3cf8b5458f6a0849e12a08d0061534785dcf465fc722"
+      },
+      {
+        "profile": "user",
+        "action": "spec",
+        "operation": "context",
+        "version": "58af931a8d2f7b50d7f4cbaa9cfe595851b247e2d950c8a00ffdd358466bf65e"
+      },
+      {
+        "profile": "system",
+        "action": "spec",
+        "operation": "handoff",
+        "version": "79fd210f6f33d40723e0050997036c002b273e814ebbbb2bfa0f7b0e4dc4fe1d"
+      },
+      {
+        "profile": "user",
+        "action": "spec",
+        "operation": "handoff",
+        "version": "e76cedca1e7baedea28162f05d4cdc37b12bde6d97300571d753863ae9740612"
+      },
+      {
+        "profile": "contract",
+        "action": "spec",
+        "operation": "handoff",
+        "version": "4f67dcea90d2e11160e2318a7dabbce08f6930fec4be6ff6cf7e0abf173b6c9a"
+      },
+      {
+        "profile": "system",
+        "action": "implement",
+        "operation": "context",
+        "version": "e678b307c25e5b844bbd109602e943811551e98816b6ec2cb6ef7a5c549c2f98"
+      },
+      {
+        "profile": "contract",
+        "action": "implement",
+        "operation": "context",
+        "version": "026029dd961784f431d0ed081d427f627a8ccb81eb0a7db372a08ca872e112f0"
+      },
+      {
+        "profile": "user",
+        "action": "implement",
+        "operation": "context",
+        "version": "a7f3bd6b3f1b549fddfbedc640c7d2d595b378b0e9328742d9572d4bdd2660ef"
+      },
+      {
+        "profile": "system",
+        "action": "implement",
+        "operation": "handoff",
+        "version": "408e62ec5996fc6253ae2c1ff5b51c37b4cc91557ea5d5e3b7ab56fb01588311"
+      },
+      {
+        "profile": "contract",
+        "action": "implement",
+        "operation": "handoff",
+        "version": "b389f2d7fe9c43ad4a65c5d1ddacb95efe51e0bd9c48eae550d2798aafd9b036"
+      },
+      {
+        "profile": "user",
+        "action": "implement",
+        "operation": "handoff",
+        "version": "619dc40c1e3e773dc7d0d5b49a076d9aca1401fc4b1007b55285d126b92cddd9"
+      },
+      {
+        "profile": "system",
+        "action": "verify",
+        "operation": "context",
+        "version": "2589304d87766a01d5cee1037a26f949c6877fa6f4fd34b08584e20ce76d5327"
+      },
+      {
+        "profile": "contract",
+        "action": "verify",
+        "operation": "context",
+        "version": "6e779c80da3ce4c4ad4dc972688f9854c54caa1f534332bb128416ed16e889b9"
+      },
+      {
+        "profile": "user",
+        "action": "verify",
+        "operation": "context",
+        "version": "a85cb492ac5649b9cae8c839aee413ef812e65a68568702b7d9f09eaaf14d333"
+      },
+      {
+        "profile": "system",
+        "action": "verify",
+        "operation": "handoff",
+        "version": "b2548b8fdcf942a86c40524391e6862d10b45810655021d3f08265b70f8087f6"
+      },
+      {
+        "profile": "user",
+        "action": "verify",
+        "operation": "handoff",
+        "version": "45b03e1637ba886590dac2e181e2496fdd8c8174890265c04b76c69afd67cbaf"
+      },
+      {
+        "profile": "contract",
+        "action": "verify",
+        "operation": "handoff",
+        "version": "cd8a06b85666508009db6a70e6aa55424468f17561ea72d1532263a0f5e94918"
+      }
+    ]
+  },
+  "historical_reports": {
+    "acceptance.md": {
+      "revision": "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67"
+    },
+    "acceptance/qa-report.md": {
+      "revision": "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67"
+    }
+  },
+  "historical_evidence_current": false,
+  "reviews": [
+    {
+      "build": "0.9.1+1f4b01cf9a2425fe142c6346097013f09787dee2f7fe47b72e9735f95abb43dc",
+      "source_version": "d2131e10047395808de6679bffe183611e549f49f024c2ec0edd2abbb363de88",
+      "source_count": 22,
+      "summary_hash": "83d265a64a6078fc4680f3adeaae959caeb2ea289b7fb4a7a212510e7b94ecb8",
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "id": "91706b80a7f3fde55861bf80fc966ce80ec4c60a92fd1c88f356215ef5a497b6",
+            "versions": {
+              "plan": "d2131e10047395808de6679bffe183611e549f49f024c2ec0edd2abbb363de88"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "GPT"
+              ]
+            },
+            "summary": "The supplied material is an anonymized summary of the plan, not the plan itself, code, or test artifacts, so independent verification is limited. Architecture and contract statements are internally coherent at summary level, but cannot be checked against the stated 81 requirements, 57 tasks, 74 scenarios, 16 skills, or 10 tools. The data-loss boundary is not demonstrated: one late-write case is expressly excluded by owner decision, and the summary itself notes this does not prove protection before file exchange. Required verification evidence is missing: exact before/after plan versions, independent non-author conclusions, current-version test and integration results, behavior checks, cost comparisons with version 0.8.0, and a required independent review from another family are not supplied. Evidence references: S1, S2, F7, E3, V1-V5, V6-V7, V12-V13, V16-V21.",
+            "status": "partial",
+            "amount": 437
+          }
+        ],
+        "gaps": [
+          "partial",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "architecture",
+          "contract",
+          "data_loss",
+          "required"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "build": "0.9.1+2f704f85706c6b916dd4a7e582cbb32a2fd0b87b8d815c990ab6e3d0cf370bef",
+      "source_version": "c079cb1467738e239aeecc83deb1607f51bf695e413939b254d023f6b3b1ba34",
+      "source_count": 31,
+      "summary_hash": "7e8b7d6db30381b7373119c3b36636dffb838025812f842c7772c166387506f0",
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "id": "66492bdf932af01613c4b66d96b16fb3a152d02cf4eba38b70b752f55798052f",
+            "versions": {
+              "plan": "c079cb1467738e239aeecc83deb1607f51bf695e413939b254d023f6b3b1ba34"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "GPT"
+              ]
+            },
+            "summary": ">В предоставленной сводке по A1 не обнаружено внутреннего логического противоречия, касающегося предмета оценки. В F7 правило выбора проверяющих задано для обоих путей — сбора контекста и передачи поручения: ведущий обязателен, явные специалисты не дублируются, поведенческая проверка, словарь, проверка плана и навык качества кода подключаются по перечисленным признакам, а назначение не создаёт прав и не заменяет независимость. Ссылка на проверяемый сценарий соседнего пакета и адресные технические тесты закрывают отсутствие отдельного пользовательского примера программного выбора (spec S2–S3, integration F7). >Границы гарантий в E3, E3a и E3b согласованы между собой: потеря сторонней правки до обмена считается дефектом, сценарии конфликта и восстановления имеют проверяемую последовательность действий, а запись через устаревший дескриптор после завершения утилиты вынесена за согласованную гарантию и документирована (qa E3–E3b). >Отсутствовавшие в текущей версии материалы — сравнение полных сессий и итоговое ревью всей волны — относятся к приёмке исполнения по V12–V13 и V16–V21, а не к полноте и согласованности постановки. По A1 это не создаёт требования изменить план; вопрос остаётся открытым для оценки исполнения, а не проекта постановки (final V12–V13, V16–V21). >Полностью независимо подтвердить числовые параметры, точные редакции и отсутствие скрытых расхождений нельзя: в распоряжении рецензента нет первичных документов, матрицы и кода. Проверка ограничена логикой переданных утверждений; для завершённого независимого заключения по V5 необходимы первичные документы и фиксация редакции до и после проверки (spec S3, qa V1–V5).",
+            "status": "partial",
+            "amount": 718
+          }
+        ],
+        "gaps": [
+          "partial",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "architecture",
+          "contract",
+          "data_loss",
+          "required"
+        ],
+        "revision": 3
+      }
+    }
+  ],
+  "billing_unit": "micro_USD"
+}

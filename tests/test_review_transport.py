@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 from uuid import UUID
 
+from spydell import review
 from spydell.review_transport import send
 
 
@@ -76,6 +77,54 @@ class ReviewTransportTests(unittest.TestCase):
         }
         return route, result
 
+    def router_savant(self):
+        return dict(self.route, provider="openrouter.ai", recipient="openrouter.ai",
+                    endpoint="https://openrouter.ai/api/v1/chat/completions",
+                    family="subquadratic", reviewer="savant", transport="https",
+                    model="subquadratic/subq-savant-1.5", api_key_env="OPENROUTER_API_KEY",
+                    input_per_million=50000, output_per_million=250000, maximum=1000)
+
+    def test_openrouter_savant_pins_provider_and_charges_receipt(self):
+        route = self.router_savant()
+        review._route({"live": True}, route)
+        self.result.update(model=route["model"], provider="Subquadratic")
+        self.result["usage"]["cost"] = 0.0000071
+        self.response.read.return_value = json.dumps(self.result).encode()
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"):
+            self.assertEqual(send(route, self.body), {
+                "status": "reviewed", "amount": 8, "summary": "проверено",
+            })
+        request = json.loads(self.conn.request.call_args.args[2])
+        self.assertEqual(request["provider"], {
+            "only": ["subquadratic"], "allow_fallbacks": False,
+            "max_price": {"prompt": 0.05, "completion": 0.25},
+        })
+        self.assertTrue(request["response_format"]["json_schema"]["strict"])
+        self.assertTrue(request["reasoning"]["exclude"])
+
+    def test_reject_unapproved_router_combinations_before_send(self):
+        route = self.router_savant()
+        for change in (dict(model="other/model"), dict(model="subq-savant-1.5"),
+                       dict(endpoint="https://openrouter.ai/other/chat/completions"),
+                       dict(family="other"), dict(api_key_env="EXAMPLE_API_KEY"),
+                       dict(mode="free", maximum=0), dict(recipient="elsewhere"),
+                       dict(provider="example.test", recipient="example.test",
+                            endpoint=self.route["endpoint"])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                review._route({"live": True}, route | change)
+        self.https.assert_not_called()
+
+    def test_unverified_router_receipt_holds_reservation(self):
+        route = self.router_savant()
+        self.result.update(model=route["model"], provider="Subquadratic")
+        usage = self.result["usage"]
+        for change in ({"provider": "other", "usage": usage | {"cost": 0}},
+                       {"usage": usage}, {"usage": usage | {"cost": -1}},
+                       {"usage": usage | {"cost": 0.001}}, {"usage": usage | {"cost": True}}):
+            self.response.read.return_value = json.dumps(self.result | change).encode()
+            with self.subTest(change=change), patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"):
+                self.assertEqual(send(route, self.body), {"status": "unknown"})
+
     def test_savant_sessions_and_verdict(self):
         route, result = self.savant()
         self.response.read.return_value = json.dumps(result).encode()
@@ -122,6 +171,21 @@ class ReviewTransportTests(unittest.TestCase):
         ):
             self.response.read.return_value = json.dumps(result | change).encode()
             self.assertEqual(send(route, self.body), {"status": "partial", "amount": 0})
+
+    def test_free_route_with_positive_receipt_is_unknown(self):
+        route = dict(self.route, mode="free", maximum=0, input_per_million=0, output_per_million=0)
+        self.result["usage"]["cost"] = 0.1
+        self.response.read.return_value = json.dumps(self.result).encode()
+        self.assertEqual(send(route, self.body), {"status": "unknown"})
+
+    def test_short_identifier_only_matches_a_whole_word(self):
+        self.body["parts"][0]["code"] = "A"
+        for text, expected in (("Plan incomplete.", "reviewed"), ("Check A.", "partial")):
+            self.result["choices"][0]["message"]["content"] = json.dumps(
+                {"status": "reviewed", "summary": text}
+            )
+            self.response.read.return_value = json.dumps(self.result).encode()
+            self.assertEqual(send(self.route, self.body)["status"], expected)
 
     def test_multiline_echo_cannot_hide_a_negative_verdict(self):
         self.body["parts"][0]["code"] = "begin()\nretry(A)\nend()"

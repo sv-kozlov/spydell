@@ -34,10 +34,13 @@ def _lines(path, *, preserve_indent=False):
     return _visible_lines(path.read_text(encoding="utf-8"), preserve_indent=preserve_indent)
 
 
-def _visible_lines(body, *, preserve_indent=False, prose=False):
+def _visible_lines(body, *, preserve_indent=False, prose=False, inline_placeholder=" ",
+                   skip_indented=False):
     fence = None
     comment = False
     for line, raw in enumerate(body.splitlines(), 1):
+        if skip_indented and not comment and raw.expandtabs(4).startswith("    "):
+            continue
         text = raw.strip()
         if fence:
             if text.startswith(fence) and not text.strip(fence[0]):
@@ -54,7 +57,7 @@ def _visible_lines(body, *, preserve_indent=False, prose=False):
                 if not end:
                     continue
                 comment = False
-            text = re.sub(r"(`+)[^`\n]*\1", " ", text)
+            text = re.sub(r"(`+)[^`\n]*\1", inline_placeholder, text)
             text = re.sub(r"<!--.*?-->", " ", text)
             text, start, _ = text.partition("<!--")
             comment = bool(start)

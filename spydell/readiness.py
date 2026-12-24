@@ -200,7 +200,7 @@ def _review_fields(review, label):
     return [value.strip() for value in re.findall(pattern, review)]
 
 
-def _review_issue(directory, review, version):
+def _review_status(directory, review, version):
     # A revision belongs only to the decision that introduced its record.
     record = re.split(
         r"(?im)(?=^[ \t]*(?:Независимое ревью|Объём ревью)[ \t]*:)", review
@@ -211,10 +211,14 @@ def _review_issue(directory, review, version):
         _review_fields(record, "Независимое ревью")
         or _single_spec_scope(directory, record)
     ):
-        return "acceptance/spec-review.md — требуется независимое заключение"
-    if _review_fields(record, "Проверенная редакция") != [version]:
-        return "acceptance/spec-review.md — подтвердить редакцию плана"
-    return None
+        return {"review_issue": "acceptance/spec-review.md — требуется независимое заключение"}
+    stamps = _review_fields(record, "Проверенная редакция")
+    if stamps == [version]:
+        return {}
+    status = {"review_issue": "acceptance/spec-review.md — подтвердить редакцию плана"}
+    if len(stamps) == 1 and re.fullmatch(r"[a-f0-9]{64}", stamps[0]):
+        status["reviewed_revision"] = stamps[0]
+    return status
 
 
 def _single_spec_scope(directory, review):
@@ -259,7 +263,15 @@ class Analysis:
 
     @cached_property
     def review(self):
-        return read(self.state.directory / "acceptance/spec-review.md")
+        path = self.state.directory / "acceptance/spec-review.md"
+        if not path.is_file():
+            return ""
+        body = path.read_text(encoding="utf-8")
+        # Removing inline code entirely can turn a qualified verdict into approval.
+        lines = trace._visible_lines(
+            body, prose=True, inline_placeholder="`…`", skip_indented=True
+        )
+        return "\n".join(line for _, line in lines)
 
     @cached_property
     def qa(self):
@@ -348,7 +360,7 @@ def assess(
         except ValueError as error:
             invalid_tree = True
             issues.append(str(error))
-    review_issue = None
+    review_status = {}
     if state.schema == "spydell":
         issues.extend(analysis.qa)
         if not any(
@@ -356,9 +368,9 @@ def assess(
             for x in state.status["artifacts"]
         ):
             issues.extend(analysis.index.coverage[1])
-        review_issue = _review_issue(directory, review, version)
-        if review_issue:
-            issues.append(review_issue)
+        review_status = _review_status(directory, review, version)
+        if review_status:
+            issues.append(review_status["review_issue"])
     locations = {}
     for row in tasks:
         num = row["description"].split()[0] if row["description"].split() else ""
@@ -479,7 +491,7 @@ def assess(
     return {
         "change": directory.name,
         "missing_specs": missing_specs,
-        **({"review_issue": review_issue} if review_issue else {}),
+        **review_status,
         "schema": state.schema,
         "cli": cli["state"],
         "progress": cli.get("progress"),

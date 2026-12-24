@@ -255,6 +255,24 @@ class Review(unittest.TestCase):
         self.assertEqual([p for p, _ in self.sent], ["p", "q"])
         self.assertEqual(self.money(), 6)
 
+    def test_unknown_delivery_stops_fallback_until_reconciled(self):
+        self.policy["routes"] = [route(result="unknown", maximum=4), route("q", maximum=4)]
+        self.approve()
+        for _ in range(2):
+            report = self.call()
+            self.assertIn("pending_attempt", report["gaps"])
+            self.assertEqual(self.money(), 6)
+            self.assertEqual(len(self.sent), 1)
+        attempt = report["attempts"][0]["id"]
+        self.policy["routes"].reverse()
+        self.approve()
+        self.assertIn("pending_attempt", self.call()["gaps"])
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(self.money(), 6)
+        b.settle(self.path, attempt, 0)
+        self.call("reviewed")
+        self.assertEqual([p for p, _ in self.sent], ["p", "q"])
+
     def test_internal_only_for_ordinary_wave(self):
         self.wave()
         self.policy["routes"] = []
@@ -278,6 +296,21 @@ class Review(unittest.TestCase):
         self.approve()
         self.call()
         self.assertFalse(self.sent)
+
+    def test_internal_waits_for_unsettled_wave(self):
+        self.wave()
+        self.policy["routes"] = [route(result="unknown")]
+        self.approve()
+        attempt = self.call()["attempts"][0]["id"]
+        self.policy["routes"] = []
+        self.policy["internal"] = dict(
+            approved=True, reviewer="independent", integration=True, qa_passed=True,
+            wave="final", versions={"a": self.policy["parts"]["a"]["version"]},
+        )
+        self.approve()
+        self.assertIn("pending_attempt", self.call()["gaps"])
+        b.settle(self.path, attempt, 0)
+        self.call("internal")
 
     def test_withdraw_after_reservation_and_before_fallback(self):
         reserve = b.reserve
@@ -497,6 +530,40 @@ class Review(unittest.TestCase):
         self.request["parts"].pop("b")
         self.assertIn("wave_scope", self.call()["gaps"])
         self.assertFalse(self.sent)
+
+    def test_savant_review_reserves_and_bills_once(self):
+        self.policy.update(live=True, routes=[dict(
+            provider="openrouter.ai", recipient="openrouter.ai", family="subquadratic",
+            reviewer="savant", model="subquadratic/subq-savant-1.5", transport="https",
+            endpoint="https://openrouter.ai/api/v1/chat/completions",
+            mode="paid", api_key_env="OPENROUTER_API_KEY", maximum=1000,
+            input_per_million=50000, output_per_million=250000, max_tokens=300,
+        )])
+        self.policy["limits"]["project"] = {"total": 1000, "shares": {"one": 1000}}
+        self.policy["parts"]["a"].update(providers=["openrouter.ai"], sufficient=False)
+        self.request["reasons"] = ["contract"]
+        self.approve()
+        self.dispatch.side_effect = self.real_dispatch
+        reply = {
+            "model": "subquadratic/subq-savant-1.5", "provider": "Subquadratic",
+            "usage": {"cost": 0.0000071, "prompt_tokens": 123, "completion_tokens": 10},
+            "choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps({"status": "reviewed", "summary": "Scope checked."})
+            }}],
+        }
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"), patch(
+            "spydell.review_transport.http.client.HTTPSConnection"
+        ) as https:
+            response = https.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(reply).encode()
+            result = self.call()
+            self.assertIn("insufficient", result["gaps"])
+            self.assertFalse(result["external"])
+            self.assertEqual(result["attempts"][0]["summary"], "Scope checked.")
+            self.assertTrue(self.call()["attempts"][0]["reused"])
+            self.assertEqual(self.money(), 992)
+            https.return_value.request.assert_called_once()
 
     def test_live_boundary_injected_transport(self):
         # Replace the import itself. No HTTPS, API key or provider.

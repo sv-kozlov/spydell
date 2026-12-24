@@ -163,6 +163,25 @@ class ReadinessTests(unittest.TestCase):
         self.review.write_text(old + scope + stamp + "\nНезависимое ревью: готово\n" + stamp)
         self.assertEqual(assess(self.state)["candidates"], ["1.3"])
 
+    def test_example_does_not_confirm_or_revoke_review(self):
+        version = revision(self.root)
+        ready = f"Независимое ревью: готово\nПроверенная редакция: {version}\n"
+        pending = "Независимое ревью: открыто\n"
+        self.review.write_text(pending + f"Пример <!--\n{ready}-->\n")
+        self.assertFalse(assess(self.state)["candidates"])
+        self.review.write_text(ready.replace("готово", "`не` готово"))
+        self.assertFalse(assess(self.state)["candidates"])
+        for indent in ("    ", "\t"):
+            example = "".join(indent + line for line in ready.splitlines(True))
+            self.review.write_text(pending + "\n" + example)
+            self.assertFalse(assess(self.state)["candidates"])
+        for fence in ("```", "~~~"):
+            with self.subTest(fence=fence):
+                self.review.write_text(pending + f"{fence}md\n{ready}{fence}\n")
+                self.assertFalse(assess(self.state)["candidates"])
+                self.review.write_text(ready + f"{fence}\n{pending}{fence}\n")
+                self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+
     def test_cli_blocked(self):
         self.data["state"] = "blocked"
         self.assertFalse(assess(self.state)["candidates"])

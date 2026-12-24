@@ -127,8 +127,14 @@ def _eligible(item, route, reasons):
 
 
 def _route(policy, route):
-    for key in ("provider", "reviewer", "family", "model"):
+    for key in ("provider", "reviewer", "family"):
         name(route[key])
+    if route["provider"] == "openrouter.ai":
+        from .review_transport import router_savant
+
+        require(router_savant(route), "provider")
+    else:
+        name(route["model"])
     require(route["provider"] == route["recipient"], "recipient")
     require(route["transport"] == ("https" if policy["live"] else "mock"), "transport")
     require(route["mode"] in ("free", "subscription", "paid"), "price")
@@ -161,6 +167,17 @@ def _findings(db, policy, keys):
             (subject,),
         ).fetchone()
         require(not match, "resolve_findings")
+
+
+def _require_settled(db, policy, keys):
+    # Route order and generation can change while an older delivery is unresolved.
+    for subject in _subjects(policy, keys):
+        pending = db.execute(
+            "SELECT 1 FROM subjects JOIN attempts USING(id) "
+            "WHERE subject=? AND state IN ('reserved', 'sent', 'unknown')",
+            (subject,),
+        ).fetchone()
+        require(not pending, "pending_attempt")
 
 
 def _attempt(path, root, policy, route, materials, reasons):
@@ -202,6 +219,7 @@ def _attempt(path, root, policy, route, materials, reasons):
         prior = budget.entry(db, attempt)
         if prior:
             return dict(report, status=prior[0], amount=prior[1], reused=True)
+        _require_settled(db, policy, keys)
         budget.reserve(db, policy, attempt, keys, route["maximum"])
         db.executemany(
             "INSERT INTO subjects VALUES(?,?)",
@@ -331,6 +349,9 @@ def _execute(root, request, report):
                 path, root, policy, route, {k: parts[k] for k in selected}, reasons
             )
         except Blocked as error:
+            if str(error) == "pending_attempt":
+                gaps.append("pending_attempt")
+                break
             issues.append({"reason": str(error)})
             if str(error) in {
                 "policy_changed",
@@ -343,7 +364,7 @@ def _execute(root, request, report):
             continue
         report["attempts"].append(result)
         state = result["status"]
-        if state in {"reserved", "sent"}:
+        if state in {"reserved", "sent", "unknown"}:
             gaps.append("pending_attempt")
             break
         if state == "changes_requested":
@@ -367,6 +388,8 @@ def _execute(root, request, report):
         require(current == policy, "policy_changed")
         if report["status"] != "changes_requested":
             _findings(db, current, parts)
+            if not gaps:
+                _require_settled(db, current, parts)
         for key in parts.keys() - pending:
             item = policy["parts"][key]
             require(item["version"] == version(root, item["sources"]), "version")
