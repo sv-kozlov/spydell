@@ -1,13 +1,13 @@
-# A1 · сверка сборки 3cc08670 · 24 декабря 2026 года
+# A1 · сверка 0.9.1 · сборка 3cc08670 · 24 декабря 2026 года
 
-**Приёмка открыта.** На сборке `3cc08670` подтверждены R20, Q26 и 16 навыков по R33_Q61. [Сверка обоих пакетов](../../../docs/.spydell/agent-workflow/verification-3cc08670.md) разделяет повторные проверки и прежние наблюдения. [Оставшиеся проверки](#не-выполнено). Публикация версии по поручению владельца не закрывает A1.
+**Приёмка открыта.** На сборке `3cc08670` подтверждены R20, Q26 и 16 навыков по R33_Q61. [Сверка обоих пакетов для 0.9.1](../../../docs/.spydell/agent-workflow/verification-0.9.1.md) разделяет повторные проверки и прежние наблюдения. [Оставшиеся проверки](#не-выполнено). Публикация версии по поручению владельца не закрывает A1.
 
 ## Ревизии
 
 Сборка технического отчёта и отчёта QA указана ниже. Источники и границы повторного зачёта приведены в разделе «Тесты». [Повторное ревью с исправленным адаптером](#повторное-ревью-savant) зафиксировано отдельно.
 
 Plan revision: aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59
-Build: 0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67
+Build: 0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67
 
 Для проверки E3 взят коммит `f5c26e9` со сборкой `2852cdea`. Сборка до первого ревью — коммит `f45a286` (`4de91bd2`). Промежуточная сборка `2852cdea` указана в поле `post_review.build` протокола. [Ведомость R48](../../../docs/.spydell/agent-workflow/artifacts/a1-r48-applicability.json) содержит изменения оснований по ID, результаты чистой установки и возврата. [Разбор применимости](../../../docs/.spydell/agent-workflow/applicability-r48.md) отделяет исходные наблюдения от новых проверок. Прежнее доказательство R20 хранится в [протоколе](../../../docs/.spydell/agent-workflow/artifacts/a1-e49d87d2.json) в поле `a1.failed.previous`. Остальные строки сохранены.
 
@@ -163,8 +163,8 @@ Build: 0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15
 | Контракт / смысл | passed | `test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type`. |
 | Контракты / общая схема и ссылки | passed | `test_contracts.ContractsTest.test_http_shared_schema`. |
 | Контракты / пределы разбора | passed | `test_contracts.ContractsTest.test_swagger_external_and_unresolved_refs`. |
-| Маршрутизация | passed | deepseek-v4.1-flash 56/56 · meta/muse-ember-1.1 56/56 · subquadratic/subq-savant-1.5 56/56. Полная проверка проведена. В локальном контроле Gemma 3 дала 56/56 с повтором одного запроса после обрыва связи. Подробности в [сверке](../../../docs/.spydell/agent-workflow/verification-3cc08670.md). |
-| Маршрутизация / 5 × 3 | passed | На `3cc08670` все 15 сочетаний в context и handoff дали 30 совпадений CLI и MCP. [Результаты](../../../docs/.spydell/agent-workflow/review-3cc08670.md). Поведение исполнителей оценено ранее на [R39](../../../docs/.spydell/agent-workflow/assignments-r39.md). |
+| Маршрутизация | passed | В 0.9.1 Savant 1.5, Muse Ember 1.1 и DeepSeek V4.1 Flash 1214 дали по 56/56. [Провайдеры, охват и расход](../../../docs/.spydell/agent-workflow/verification-0.9.1.md#выбор-навыка). |
+| Маршрутизация / 5 × 3 | passed | На `3cc08670` все 15 сочетаний в context и handoff дали 30 совпадений CLI и MCP. [Повтор на 0.9.1](../../../docs/.spydell/agent-workflow/verification-0.9.1.md). Поведение исполнителей оценено ранее на [R39](../../../docs/.spydell/agent-workflow/assignments-r39.md). |
 | Маршрутизация / диалог | passed | Разбор по profiles-user.md:7. В учебном текстовом диалоге после «Ответ не получен» предложена повторная проверка с тем же r-17. После подтверждения возвращена своя запись. Для диалога не назначались экран и макеты. |
 | Маршрутизация / локальная правка | passed | Проба в отдельном корне. Только button.css, отступ одного экземпляра переведён на --gap. Сверены содержимое и перечень файлов, лишние документы не появились. |
 | Маршрутизация / малая правка | passed | profiles-user.md:3. Для .item заменены 9px на var(--gap). Проверено определение --gap: 8px и неизменность других правил. Общие компоненты не менялись. |
@@ -207,7 +207,7 @@ Build: 0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15
 | Система / повтор | passed | `test_profiles_examples.S03.test_loss_before_and_after_commit`. |
 | Установка / изоляция проектов | passed | Из локального wheel в пустом HOME через uv pip install --offline установлена общая команда. В alpha и beta разные requirements.txt и pyvenv.cfg. Оба вызова check dependencies дали 1.1, doctor подтвердил разные корни и общую сборку. Снимки файлов до и после совпали. |
 | Установка / откат общей команды | passed | После uv tool install из прежнего wheel и перезапуска терминала, Codex и Claude Code снова 440d24a5. В обоих проектах сохранилась отметка 4.1 и зависимость 3.2 от 2.4. Содержимое настроек и окружений совпало. См. Q35. |
-| Установка / состав и маршрутизация | passed | Три варианта установки дали одинаковые 163 файла в 16 каталогах. В чистом профиле Codex включены 16 навыков и доступны 10 инструментов MCP. Полная проверка проведена. |
+| Установка / состав и маршрутизация | passed | В чистом профиле Codex для 0.9.1 включены 16 навыков и доступны 10 инструментов MCP. Версия и отпечаток MCP совпали с установленным wheel. [Проверка](../../../docs/.spydell/agent-workflow/verification-0.9.1.md#версия-и-установка). |
 | Утилита / актуальность свидетельств | passed | `test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression`. |
 | Утилита / неизменность источников | passed | В reader-demo check next показал implement 1.2, tasks.md:1 и :2, authorized=false. Снимки файлов до и после совпали. test_actions.ActionChecks.test_seven_actions_and_technical_acceptance прошёл. |
 | Утилита / неполные данные | passed | `test_readiness.ReadinessTests.test_incomplete_or_untracked`. |

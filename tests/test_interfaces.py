@@ -287,9 +287,17 @@ class Interfaces(unittest.TestCase):
     @unittest.skipUnless(HAS_MCP, "MCP SDK")
     def test_stdio(self):
         import asyncio
+        import tomllib
 
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+
+        root = Path(__file__).resolve().parents[1]
+        with (root / "pyproject.toml").open("rb") as stream:
+            version = tomllib.load(stream)["project"]["version"]
+        running = self.cli("doctor")["running"]
+        self.assertEqual(running["version"], version)
+        self.assertRegex(running["build"], r"^[0-9a-f]{64}$")
 
         async def run():
             params = StdioServerParameters(
@@ -298,7 +306,8 @@ class Interfaces(unittest.TestCase):
                 env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
             )
             async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
-                await client.initialize()
+                server = (await client.initialize()).serverInfo
+                self.assertEqual(server.version, f"{version}+{running['build']}")
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
                     {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},

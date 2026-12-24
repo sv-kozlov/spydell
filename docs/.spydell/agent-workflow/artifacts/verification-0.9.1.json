@@ -1,0 +1,419 @@
+{
+  "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+  "previous_build": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+  "previous_release": "877112a",
+  "wheel": {
+    "wheel_sha256": "efb4673e9e9bd1464531e32225f73c1f53320d056896a09d4891e4dcbc09e34e",
+    "previous_wheel_sha256": "72551b72aa803174c08d056ec6d76cca21f5765d8e70e8c16ad28dee33e0fd5f",
+    "identical_payload_files": 122,
+    "payload_sha256": "af2b0bab5a0c42ad10a541c2cea9a336aa00ec1e2dff840eff94fd0efb429ba0"
+  },
+  "clean_profile": {
+    "version": "0.9.1",
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-glossary",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "change": "hronos-device-picker",
+    "config": "ok"
+  },
+  "routing": {
+    "suite_sha256": "52e70402a62f5a9048798def14d6df9b9414280aa33ccb42e74c5a0e1b843980",
+    "rules_sha256": "b76acfd7031182e14cb9579b87f0d1679d897425f5b08ea84bc8ce3dd8615e07",
+    "external_redaction": "CARDIO → проекта",
+    "external_inputs_sha256": "2b8be581ceb61bdba499c3b53cbf58cab6e6b539e14efdedc445f70777e7d03e",
+    "deepgo": {
+      "provider": "OpenCode Go",
+      "model": "deepseek-v4.1-flash",
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 121055,
+        "completion_tokens": 301,
+        "total_tokens": 121356
+      },
+      "billing": "subscription",
+      "canonical_id": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "musepaid": {
+      "provider": "OpenRouter",
+      "model": "meta/muse-ember-1.1",
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 97547,
+        "completion_tokens": 15002,
+        "total_tokens": 112549,
+        "cost_usd": "0.006580238"
+      }
+    },
+    "savantpaid": {
+      "provider": "OpenRouter",
+      "model": "subquadratic/subq-savant-1.5",
+      "answered": 56,
+      "correct": 56,
+      "misses": [],
+      "usage": {
+        "prompt_tokens": 126431,
+        "completion_tokens": 3919,
+        "total_tokens": 130350,
+        "cost_usd": "0.00181778"
+      }
+    },
+    "openrouter_cost_usd": "0.008398018"
+  },
+  "cardio": {
+    "cli_mcp_pairs": 30,
+    "delivery_log_sha256": "687f90d3c9a417983929e908684737bc36e463ae8ec78cb0252e48a0af02b12d",
+    "snapshot": [
+      {
+        "op": "handoff",
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "thread/inject_items",
+          "turn/start"
+        ],
+        "size": 5014,
+        "delivery": true
+      },
+      {
+        "op": "handoff",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2318,
+        "delivery": true
+      },
+      {
+        "op": "context",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2318,
+        "delivery": true
+      }
+    ],
+    "offline_cycles": 9,
+    "cycle_model_calls": 0,
+    "archive_sha256": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91",
+    "runs_equal_to": "verification-3cc08670.json#runs",
+    "runs": [
+      {
+        "key": "1-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "source_not_confirmed"
+        ],
+        "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "invalid_conclusions"
+        ],
+        "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      }
+    ]
+  },
+  "unit_suite": {
+    "total": 675,
+    "status": "passed",
+    "command": "python3 -m unittest discover -s tests -v",
+    "log_sha256": "bb4c9d23362b0da929aa3e9162add668f702a414a856927e620dfbe467ab1079",
+    "assignments_named": 57
+  },
+  "revision": "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59",
+  "assignments_revision": "60b91a632ffe95aab7d8a0d1c661d768274b5c89cad86597ac232db36292d25b"
+}

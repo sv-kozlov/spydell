@@ -17,8 +17,9 @@
   в `openspec/superseded.yaml`. Иначе переустановка оставит старое правило рядом с новым.
 - Изменения установки и зависимостей отражаются в [INSTALL.md](INSTALL.md), схемы и конфига OpenSpec —
   в [docs/spydell-openspec-setup.md](docs/spydell-openspec-setup.md).
-- Версия выпуска записана в четырёх местах: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`
-  (дважды) и `.codex-plugin/plugin.json`. Меняй их вместе.
+- Синхронно меняй версию CLI и MCP в `pyproject.toml`, версии в `.claude-plugin/plugin.json`,
+  `.claude-plugin/marketplace.json` (дважды), `.codex-plugin/plugin.json` и заголовок выпуска в README.
+  Проверки согласованности входят в общий набор тестов.
 
 - Правило в нескольких местах (README, шаблон и инструкция схемы, `wave-review.md`, `usage.md`, `INSTALL.md`):
   при правке найди все его копии (`grep`) и приведи к одному смыслу и полноте. Пересказ списка — полный

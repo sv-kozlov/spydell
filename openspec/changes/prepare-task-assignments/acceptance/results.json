@@ -1,6 +1,6 @@
 {
   "revision": "60b91a632ffe95aab7d8a0d1c661d768274b5c89cad86597ac232db36292d25b",
-  "build": "0.8.0.dev21+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+  "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
   "checks": [
     {
       "id": "test_assignment_matrix",
@@ -155,12 +155,12 @@
     {
       "id": "F7-CARDIO",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · Все 15 сочетаний действий и профилей на трёх выдержках из CARDIO. В 30 парах CLI и MCP совпали полные поручения и ссылки. Ответы моделей на реализацию не повторялись."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · Все 15 сочетаний действий и профилей на трёх выдержках из CARDIO. В 30 парах CLI и MCP совпали полные поручения и ссылки. Ответы моделей на реализацию не повторялись."
     },
     {
       "id": "CARDIO-cycles",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · Проверены хеши, условия и результаты девяти сохранённых циклов R43. Оценка качества относится к архивным сессиям."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · Проверены хеши, условия и результаты девяти сохранённых циклов R43. Оценка качества относится к архивным сессиям."
     },
     {
       "id": "test_local_facts",
@@ -175,7 +175,7 @@
     {
       "id": "CARDIO-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · В девяти повторах локальные таблицы и итоговые тексты совпали с архивом без вызовов модели. Интеграция остаётся unknown."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · В девяти повторах локальные таблицы и итоговые тексты совпали с архивом без вызовов модели. Интеграция остаётся unknown."
     },
     {
       "id": "test_plan_context",
@@ -195,7 +195,7 @@
     {
       "id": "CARDIO-plan-replay",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · Для девяти планов проверены выборка исходника, исключение повторов и полное восстановление после сжатия на имитаторе."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · Для девяти планов проверены выборка исходника, исключение повторов и полное восстановление после сжатия на имитаторе."
     },
     {
       "id": "test_go_selection",
@@ -215,7 +215,7 @@
     {
       "id": "CARDIO-symbols",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · Для трёх функций в трёх сериях совпали символы, границы и отпечатки исходных фрагментов."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · Для трёх функций в трёх сериях совпали символы, границы и отпечатки исходных фрагментов."
     },
     {
       "id": "test_request_routing",
@@ -235,7 +235,7 @@
     {
       "id": "CARDIO-snapshot",
       "status": "passed",
-      "proof": "docs/.spydell/agent-workflow/artifacts/verification-3cc08670.json · На имитаторе по пять вызовов OpenSpec в трёх запросах. Режимы full, unchanged и unchanged. Объём и порядок передачи совпали."
+      "proof": "docs/.spydell/agent-workflow/artifacts/verification-0.9.1.json · На имитаторе по пять вызовов OpenSpec в трёх запросах. Режимы full, unchanged и unchanged. Объём и порядок передачи совпали."
     },
     {
       "id": "test_storage_boundary",

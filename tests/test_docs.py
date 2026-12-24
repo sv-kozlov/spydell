@@ -38,6 +38,7 @@ class ReleaseVersionTests(unittest.TestCase):
     def test_plugin_versions_match_latest_release(self):
         import json
         import re
+        import tomllib
 
         def manifest(path):
             return json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -46,6 +47,8 @@ class ReleaseVersionTests(unittest.TestCase):
         release = re.search(r"^### (\d+\.\d+\.\d+)$", changelog, re.M)
         self.assertIsNotNone(release)
         version = release.group(1)
+        with (ROOT / "pyproject.toml").open("rb") as stream:
+            self.assertEqual(tomllib.load(stream)["project"]["version"], version, "CLI/MCP in pyproject.toml")
         for path in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
             with self.subTest(path=path):
                 self.assertEqual(manifest(path)["version"], version)
