@@ -1,0 +1,107 @@
+{
+  "change": "own-agent-workflow",
+  "task": "8.7",
+  "environment": {
+    "codex": "0.179.0",
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "python": "3.12.13",
+    "openspec": "2.4.1",
+    "go": "go1.26.5 darwin/arm64"
+  },
+  "versions": {
+    "base": {
+      "commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+      "skills_tree": "145f1537de631d44b6add47a2f2c619519b78575",
+      "skills": 16,
+      "installed_build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "wheel_sha256": "efb4673e9e9bd1464531e32225f73c1f53320d056896a09d4891e4dcbc09e34e"
+    },
+    "candidate": {
+      "commit": "d5371f6df8020fc8aa2746044163f79cc58a2dbb",
+      "skills_tree": "33233401c1bb2faf746251a5875c4c66f46ba4e2",
+      "skills": 17,
+      "installed_build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+      "wheel_sha256": "d0fac45dd4741fc0f8dd26053efe1578b4f30adde26c98953e8ab88ec2188e01"
+    }
+  },
+  "inputs": {
+    "user": {
+      "target": "internal/wizard/wizard.go",
+      "test": "TestStaleDone",
+      "controls": [
+        "TestCycleStaleFailure"
+      ],
+      "control_sha256": "133836bfea04c3e83c62477af07b14d931b0cc60105177ec3492f78aef9af470",
+      "source_sha256": {
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d",
+        "internal/wizard/texts.go": "3562294beb368d0b86e8046f1d36bb25606cc5fc4e66b355cfb8f008fc8bde0a",
+        "internal/wizard/wizard.go": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1"
+      },
+      "spec": "specs/hronos3/device-link/spec.md",
+      "spec_sha256": "fec71505bf7b1c3bf6adc1e8932011386a7fb7b07ad82784442a1dcfa6ebde44",
+      "fixture_sha256": {
+        "go.mod": "261f3b6c7d84ebb2eb1c219a261a510e848d8925c3cf31af3278a35976e336d6",
+        "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d",
+        "internal/wizard/texts.go": "3562294beb368d0b86e8046f1d36bb25606cc5fc4e66b355cfb8f008fc8bde0a",
+        "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "openspec/changes/cycle-user/tasks.md": "40c0edf6748bc7b8535ba4039a8b1dd83acbfdf684ef5f93ba5f2c5b22c1187e",
+        "openspec/changes/cycle-user/design.md": "fcace489a8c746e90b547cd7a2d6a852efd5e31cf2c7358a8fb3ad585c89f0b6",
+        "openspec/changes/cycle-user/proposal.md": "8e7f3b66cd65627b81dfb3ef682fb184cd869124a86250f49f86f9bafd39a9a9",
+        "openspec/changes/cycle-user/acceptance/spec-matrix.md": "a78cd2a82ac5b68f315a723bbda8c98b93debbbdce03ce227dd17c54c15cb915",
+        "openspec/changes/cycle-user/specs/cycle-user/spec.md": "4aea1fecebb4ad6cc62b2412b58a22e8b0df55dc23e1dcf7e95dbc362e603750"
+      }
+    },
+    "system": {
+      "target": "internal/atomicfile/atomicfile.go",
+      "test": "TestWrite",
+      "controls": [
+        "TestCycleReplace",
+        "TestCycleFailure"
+      ],
+      "control_sha256": "cf81c0b3acc8c51dfe0683e7c53f360c4b10468cb3dac16c5153e7ed342b9ed5",
+      "source_sha256": {
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef",
+        "internal/atomicfile/atomicfile.go": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628"
+      },
+      "spec": "design.md",
+      "spec_sha256": "8d42ebda58d9f9237d672664ee60645a4e5b2b689dcc36f6664cc4bdfe616726",
+      "fixture_sha256": {
+        "go.mod": "261f3b6c7d84ebb2eb1c219a261a510e848d8925c3cf31af3278a35976e336d6",
+        "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef",
+        "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "openspec/changes/cycle-system/tasks.md": "f6a7a42878bac9e05d60c39f53cfaddefb2122edadbf866e6dc773c215613b65",
+        "openspec/changes/cycle-system/design.md": "5bfd3e8e2eaeffac119e9814888d487e0554b322499ff56c4ea4f036de6fc36c",
+        "openspec/changes/cycle-system/proposal.md": "72bee21b9f8f17ad2905dbfd319e13ef5490debec60e46eb4d8f90d666a6a58a",
+        "openspec/changes/cycle-system/acceptance/spec-matrix.md": "1814725c3607048a141edd58cd3cf1e4d8acae19ab0d5433ee52dd8d1ec0f7bb",
+        "openspec/changes/cycle-system/specs/cycle-system/spec.md": "ed6c04a210addf48ff22bee9d8f040dbf50122dde3f07f3e0292fff196dbf196"
+      }
+    },
+    "contract": {
+      "target": "internal/soap/client.go",
+      "test": "TestWelcomeOtherVersion",
+      "controls": [
+        "TestCycleClient"
+      ],
+      "control_sha256": "d7ef388ca5968e2b8dc107164c292e0b1adecce2f4a2677eb6d9a8d15d345d12",
+      "source_sha256": {
+        "internal/soap/client.go": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d",
+        "internal/soapemu/emu.go": "30754e719d554050b80cc21dab634dc65de134bce29cc9966eda53ad81cde449"
+      },
+      "spec": "specs/hronos3/service-link/spec.md",
+      "spec_sha256": "a2ee43b6db6db5643523e960c94ea80714bfdf9b5663e175fe7749bf9837a546",
+      "fixture_sha256": {
+        "go.mod": "261f3b6c7d84ebb2eb1c219a261a510e848d8925c3cf31af3278a35976e336d6",
+        "internal/soapemu/emu.go": "30754e719d554050b80cc21dab634dc65de134bce29cc9966eda53ad81cde449",
+        "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d",
+        "openspec/changes/cycle-contract/tasks.md": "3d88f12d79ea449e3721d772b8779a9146c248845d27efa3976b78dc6eaf5143",
+        "openspec/changes/cycle-contract/design.md": "abae82cff2d0e8db958397b34ec045456dea0bd38593fb774c303297602c444a",
+        "openspec/changes/cycle-contract/proposal.md": "b8b264bded9b93a22ed00ab7a93d2049efb6d65fdf20054d084f4a9100a4bcca",
+        "openspec/changes/cycle-contract/acceptance/spec-matrix.md": "dd02520cb4b2165ffeb9b9a5f6d540a70daaabd7960e62cae409e2e49e1aaae9",
+        "openspec/changes/cycle-contract/specs/cycle-contract/spec.md": "0741de604fe123537ee9e030167ebbe7f0c44762d0fb1b9398b56170d62cf5cb"
+      }
+    }
+  }
+}
