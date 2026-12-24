@@ -1,0 +1,1413 @@
+{
+  "revision": "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d",
+  "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+  "source": "d7017da64405a28492defb989919f14a2c51d1e1",
+  "environment": "macOS arm64, Python 3.12.13, Codex CLI 0.179.0",
+  "qa_model_runs": 0,
+  "tests": {
+    "source": 762,
+    "unique_ids": 750,
+    "installed_subset": 246
+  },
+  "plugin": {
+    "skills": 17,
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f"
+  },
+  "delivery": [
+    "user explore context 21799cd59e1ec8235ca1135db17f5e159d664c4afc8f653f98a81e2fccf2ddc3",
+    "system explore context 5c2c062b44734aca9662f88f0fb489670cc072dee7b4f3990f0fad000c5bbe9b",
+    "contract explore context 3968d3c993266dda87a3f1b662b2ce4510e2c3fef9a9c5829860a34387405020",
+    "system explore handoff bd4c710795e0d7051ee783ab2157d06034c90fd68d7dce0c43274160d3aa86cd",
+    "user explore handoff b587393778d4aae7d0ca7c2d1c5c74207d1dba32178f24e683437da68a816210",
+    "contract explore handoff 38ad6722377943ad37ddb3c00aad50d55ba78a5576100d7169ca9668bfc136a9",
+    "system plan context ae6a4e5daabe4fd55266e4782258ba702ec1116340f9c97c3477eae7849e2d04",
+    "user plan context d2a902f9814041eb2b5278efc2a4ed4dfbb91614f5dbfc34868bc8fcbd4f316d",
+    "contract plan context ee616c1126daa6554767b61e1050da933a7070bd9ac0c791bb85efcfbd07a317",
+    "system plan handoff efe81c67489a6dd9ece8e9d6822c08cc2da72f9fe1cee97a5aee599a5a66afd2",
+    "user plan handoff dfb8b08fee0575810c2bd976f80c428d69a7f3590698d29fbea12ba862ea1748",
+    "contract plan handoff a477a77104c230db3a8b1922d7f7f2781775cb197b3da991997465383f81c65b",
+    "system spec context 56101bb7ca0c4d9946a8d903d8aa25034c51a23084f850204b043651cabf96d3",
+    "user spec context 4cbf711323356de2adcdf86d6ac06684834a2a58067756fe9dec71904e0f7056",
+    "contract spec context 16f3a557a5450ada956447c22a1cf96e62e3e8b2f7789e9ea9ddb3053ff65078",
+    "system spec handoff 0624673e5f2b7b981fa4e442150cc4402a58017b5a6bc56ee29d07049c08d35e",
+    "user spec handoff 8b9384fa7d1fbddec18bc3b798648d0447257272bd0d7c27c651f212c925153d",
+    "contract spec handoff 4b8d5f534d551c21549170ebe421fd79218d3e6356e278035b1213a3e3de4e74",
+    "system implement context 51696b4d6c2ddc7b173494a77aa21eaec8122efd855a335a96116c5e87fafa40",
+    "user implement context 506e2dc679409f95e00bb0d7f7e893845d3778d3af38b89c1a6337ea76a88ae5",
+    "contract implement context 57a84e84666fe098ec47e8534580e04ab99a1e17e25ce1c1ce2cd46541e56513",
+    "user implement handoff 558a3d052d6778cc62f30f179d5c73986e9fe316669490106962e4b86f3da755",
+    "system implement handoff ee7ea328dd7e8bd8970af9a121eb6abe3471a990eed90bc01edb4381db1a99fa",
+    "contract implement handoff 1cd8c2bf3667cde05fa3e7f0373de07f6a4779300b19e0bf438f4a9e6ca393f7",
+    "system verify context 89bda19aa724a156caff510d93cd6fce32fbb8493a21cf7e65a1a33a0ab7fbf0",
+    "user verify context 89ab7a8f7e6d9ce8603bbb333885169870a030e8dca246e6486f0ef50f2b44b7",
+    "contract verify context 8aa8e5ba15e9dfa7baec02bf45b71f2da9581b789796aa36efd1639b1fc09aaa",
+    "system verify handoff 8ec964d532d05267fbbbf3dbe27710dc01fb58c2f987333560e6d3711cf7a425",
+    "user verify handoff 235b1c8de369ab4064f94e774f2a1a408dad9edc5e5eab51ecdec69f2427d305",
+    "contract verify handoff a26911003293cdeb374601dbdae00cd88e652ba40be2321a865595d2aaf32661"
+  ],
+  "Q06": "owner confirmed local, shared and proposed values separately",
+  "Q14": {
+    "states_sha256": "94d5ea9e1f4bb87766eb1dd4242a84c459c2982d567b6e64fc1d6cb8c74f4e5c",
+    "matches_saved_states": 6,
+    "new_agents": 0,
+    "manuals": [
+      "reader.md",
+      "review.md"
+    ]
+  },
+  "Q17": "owner confirmed retry only after confirmed absence",
+  "Q19": [
+    12,
+    8,
+    8,
+    4,
+    4,
+    2,
+    2,
+    2
+  ],
+  "cli_mcp": [
+    "tools",
+    "Q26-gate",
+    "Q26-choice",
+    "Q67-Amount",
+    "Q67-Missing",
+    "Q67-1",
+    "Q67-2",
+    "Q23",
+    "Q37-block",
+    "Q37-read",
+    "Q37-restored",
+    "Q68-first",
+    "Q68-restart",
+    "Q68-now",
+    "Q68-last",
+    "Q68-denied",
+    "Q24-map",
+    "Q24-0",
+    "Q24-1",
+    "Q24-2",
+    "Q24-3",
+    "Q24-4",
+    "Q24-5",
+    "Q25-full",
+    "Q25-delta",
+    "Q25-new",
+    "Q74-A",
+    "Q74-B",
+    "Q69"
+  ],
+  "Q26": {
+    "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+    "checks": [
+      {
+        "stage": "partial",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "1f626f079b7040b71c6dfff070eef4c25d728c7ec76f125b0a71470f9dd730ae"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "1f626f079b7040b71c6dfff070eef4c25d728c7ec76f125b0a71470f9dd730ae"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/hronos3-client/map.md",
+        "line": 161,
+        "version": "acb5f705b387f88f6ddd1a33a46e86f94a3c0fb244bdcf72f5981d25973816c9"
+      },
+      {
+        "stage": "full",
+        "path": "docs/.spydell/kairost-site/map.md",
+        "line": 69,
+        "version": "effc2f3d087858daba6c9b6a8ea2168ebc2058c9498f333a2d967dfd4a5c4579"
+      },
+      {
+        "stage": "reduced",
+        "path": "docs/.spydell/topic/map.md",
+        "line": 1,
+        "version": "1f626f079b7040b71c6dfff070eef4c25d728c7ec76f125b0a71470f9dd730ae"
+      }
+    ],
+    "blockers": {
+      "1.1": [
+        "design.md:2 — - [ ] 1.1 R1_Q2 — срок?"
+      ]
+    },
+    "r20": [
+      {
+        "stage": "partial",
+        "sources": [
+          [
+            "openspec/changes/v2/specs/pay/spec.md",
+            1
+          ],
+          [
+            "docs/.spydell/r20-example/map.md",
+            2
+          ],
+          [
+            "openspec/changes/v2/design.md",
+            1
+          ]
+        ],
+        "complete": true,
+        "issues": []
+      },
+      {
+        "stage": "full",
+        "sources": [
+          [
+            "openspec/changes/v2/specs/pay/spec.md",
+            1
+          ],
+          [
+            "docs/.spydell/r20-example/map.md",
+            2
+          ],
+          [
+            "openspec/changes/v2/design.md",
+            1
+          ]
+        ],
+        "complete": true,
+        "issues": []
+      },
+      {
+        "stage": "ambiguous",
+        "sources": [
+          [
+            "openspec/changes/v2/specs/pay/spec.md",
+            1
+          ],
+          [
+            "openspec/changes/v2/design.md",
+            1
+          ],
+          [
+            "docs/.spydell/r20-example/map.md",
+            2
+          ],
+          [
+            "docs/.spydell/r20-other/map.md",
+            1
+          ]
+        ],
+        "complete": false,
+        "issues": [
+          "openspec/changes/v2/specs/pay/spec.md — не найден однозначный адрес R9_Q11"
+        ]
+      },
+      {
+        "stage": "scoped",
+        "sources": [
+          [
+            "openspec/changes/v2/specs/pay/spec.md",
+            1
+          ],
+          [
+            "docs/.spydell/r20-example/map.md",
+            2
+          ],
+          [
+            "openspec/changes/v2/design.md",
+            1
+          ]
+        ],
+        "complete": true,
+        "issues": []
+      },
+      {
+        "stage": "reduced",
+        "sources": [
+          [
+            "openspec/changes/v2/specs/pay/spec.md",
+            1
+          ],
+          [
+            "docs/.spydell/r20-example/map.md",
+            2
+          ],
+          [
+            "openspec/changes/v2/design.md",
+            1
+          ]
+        ],
+        "complete": true,
+        "issues": []
+      }
+    ],
+    "model_calls": 0
+  },
+  "Q35": [
+    {
+      "step": "published",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "update",
+      "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "repeat",
+      "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "rollback",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "final",
+      "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    }
+  ],
+  "project_files": 465,
+  "Q40": {
+    "base": {
+      "total": 343466,
+      "cached": 259194,
+      "leader": 62318,
+      "profiles": {
+        "user": 107040,
+        "system": 84246,
+        "contract": 152180
+      },
+      "attempts": 7,
+      "accepted": 3
+    },
+    "candidate": {
+      "total": 302982,
+      "cached": 230022,
+      "leader": 62366,
+      "profiles": {
+        "user": 129345,
+        "system": 84243,
+        "contract": 89394
+      },
+      "attempts": 6,
+      "accepted": 3
+    }
+  },
+  "threshold_cases": [
+    "A",
+    "keep",
+    "keep",
+    "keep",
+    "A",
+    "keep",
+    "B",
+    "keep",
+    "keep",
+    "keep",
+    "keep"
+  ],
+  "architecture": {
+    "versions": {
+      "node": "v26.7.0",
+      "easement": "easement 0.11.4",
+      "scip-python": "0.6.8",
+      "narrow": "0.6.7",
+      "typescript": "5.9.3"
+    },
+    "guides": {
+      "user": {
+        "question": "Пользовательский профиль. Экран обходит шлюз",
+        "pages": [
+          "entry.md",
+          "preparation.md",
+          "profiles-user.md",
+          "profiles.md"
+        ],
+        "authorized": false
+      },
+      "system": {
+        "question": "Системный профиль. Сервисы обходят шлюз",
+        "pages": [
+          "entry.md",
+          "preparation.md",
+          "profiles-system.md",
+          "profiles.md"
+        ],
+        "authorized": false
+      },
+      "contract": {
+        "question": "Контрактный профиль. Публичный POST /orders",
+        "pages": [
+          "entry.md",
+          "preparation.md",
+          "profiles-contract.md",
+          "profiles.md"
+        ],
+        "authorized": false
+      },
+      "debt": {
+        "question": "Архитектурный долг",
+        "pages": [
+          "entry.md",
+          "profiles.md",
+          "verification.md"
+        ],
+        "authorized": false
+      },
+      "spacing": {
+        "question": "Поправить отступ у кнопки по действующему токену",
+        "pages": [
+          "entry.md",
+          "execution.md"
+        ],
+        "authorized": false
+      }
+    }
+  },
+  "Q53_Q60": {
+    "test_two_clients_and_isolated_reader": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p"
+      ]
+    },
+    "test_stdio_cannot_send_or_reserve": {
+      "project_unchanged": true,
+      "spendable": 10,
+      "mock_dispatches": []
+    },
+    "test_fallback_limits_and_refusal_to_shop_for_approval": {
+      "project_unchanged": true,
+      "spendable": 6,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_unknown_delivery_stops_fallback_until_reconciled": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_legacy_route_needs_explicit_api_choice": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p"
+      ]
+    },
+    "test_operator_confirmed_external_review_in_any_client": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": []
+    },
+    "test_operator_wrong_receipt_blocks_retry_and_charge_release": {
+      "project_unchanged": true,
+      "spendable": 3,
+      "mock_dispatches": []
+    },
+    "test_hidden_provider_needs_explicit_trust_and_no_strict_guarantees": {
+      "project_unchanged": true,
+      "spendable": 10,
+      "mock_dispatches": []
+    },
+    "test_joint_author_and_material_restrictions": {
+      "project_unchanged": true,
+      "spendable": 6,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_savant_review_reserves_and_bills_once": {
+      "project_unchanged": true,
+      "spendable": 992,
+      "mock_dispatches": []
+    },
+    "retry": {
+      "gaps": [
+        "a"
+      ],
+      "issues": [
+        {
+          "reason": "budget"
+        }
+      ],
+      "remaining": 6,
+      "calls": 1
+    },
+    "insufficient": {
+      "gaps": [
+        "insufficient",
+        "a"
+      ],
+      "external": false,
+      "remaining": 7,
+      "calls": 1
+    },
+    "limits": {
+      "free": [
+        0,
+        0
+      ],
+      "paid": [
+        10000,
+        350
+      ],
+      "subscription": [
+        10000,
+        350
+      ]
+    },
+    "shared": {
+      "api": 1,
+      "browser": 1,
+      "available": [
+        10,
+        7,
+        7,
+        0,
+        4
+      ],
+      "project_unchanged": true
+    }
+  },
+  "Q65": [
+    {
+      "step": "prepare",
+      "progress": {
+        "total": 10,
+        "complete": 8,
+        "remaining": 2
+      },
+      "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+      "ready": [
+        "2.4",
+        "999.1"
+      ],
+      "authorized": false
+    },
+    {
+      "step": "rollback",
+      "progress": {
+        "total": 10,
+        "complete": 8,
+        "remaining": 2
+      },
+      "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+      "ready": [
+        "2.4",
+        "999.1"
+      ],
+      "authorized": false
+    },
+    {
+      "step": "repeat",
+      "progress": {
+        "total": 10,
+        "complete": 8,
+        "remaining": 2
+      },
+      "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+      "ready": [
+        "2.4",
+        "999.1"
+      ],
+      "authorized": false
+    }
+  ],
+  "transitions": [
+    {
+      "profile": "user",
+      "mode": "installer",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "user",
+      "mode": "plugin",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "2.3",
+        "2.4"
+      ],
+      "initial_done": 7,
+      "restored_done": 9,
+      "new_ready": [
+        "2.4",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "installer",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "system",
+      "mode": "plugin",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "3.5"
+      ],
+      "initial_done": 11,
+      "restored_done": 13,
+      "new_ready": [
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "installer",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    },
+    {
+      "profile": "contract",
+      "mode": "plugin",
+      "files": 314,
+      "original_unchanged": true,
+      "cycles": 2,
+      "initial_ready": [
+        "1.2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "initial_done": 1,
+      "restored_done": 3,
+      "new_ready": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6",
+        "999.2"
+      ]
+    }
+  ],
+  "cardio": [
+    {
+      "profile": "user",
+      "steps": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "loss_control": true
+    },
+    {
+      "profile": "system",
+      "steps": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "ready": [
+            "3.5"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "ready": [
+            "3.5"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "loss_control": true
+    },
+    {
+      "profile": "contract",
+      "steps": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "29eff60bbf4a0cb24580c6872535f67f73e0576dd01653b5103ea03b67a5d0f4",
+          "progress": {
+            "total": 25,
+            "complete": 1,
+            "remaining": 24
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "29eff60bbf4a0cb24580c6872535f67f73e0576dd01653b5103ea03b67a5d0f4",
+          "progress": {
+            "total": 25,
+            "complete": 1,
+            "remaining": 24
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "loss_control": true
+    }
+  ],
+  "Q76": {
+    "unit_usage": {
+      "leader": {
+        "input": 7,
+        "cacheRead": 5,
+        "output": 2,
+        "cacheWrite": 1,
+        "totalTokens": 15
+      },
+      "executor": {
+        "input": 11,
+        "cacheRead": 4,
+        "output": 3,
+        "totalTokens": 18
+      }
+    },
+    "restored": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": {
+          "totalTokens": 30.0,
+          "uncached": 20.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "gap": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": null,
+      "manual_edits": 0,
+      "retries": null,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": null,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 11,
+        "output": 3,
+        "cacheRead": 4,
+        "cacheWrite": 0,
+        "totalTokens": 18,
+        "uncached": 14,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 7,
+        "output": 2,
+        "cacheRead": 5,
+        "cacheWrite": 1,
+        "totalTokens": 15,
+        "uncached": 10,
+        "per_accepted": null
+      },
+      "complete": false,
+      "missing_deliveries": [
+        "e04a220565b89f1bd3063b1571b58ed62eb43d3b485735dbbfebf5f2e45f24a4"
+      ],
+      "authorized": false,
+      "model_called": false
+    },
+    "duplicate_rejected": true,
+    "failure": {
+      "tasks": 1,
+      "accepted": 0,
+      "accepted_without_edits": 0,
+      "manual_edits": 0,
+      "retries": 1,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": null
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "mixed": {
+      "tasks": 2,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 2,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 44,
+        "output": 12,
+        "cacheRead": 16,
+        "cacheWrite": 0,
+        "totalTokens": 72,
+        "uncached": 56,
+        "per_accepted": {
+          "totalTokens": 72.0,
+          "uncached": 56.0
+        }
+      },
+      "leader": {
+        "input": 28,
+        "output": 8,
+        "cacheRead": 20,
+        "cacheWrite": 4,
+        "totalTokens": 60,
+        "uncached": 40,
+        "per_accepted": {
+          "totalTokens": 60.0,
+          "uncached": 40.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "no_leader": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": null,
+      "complete": false,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    }
+  }
+}

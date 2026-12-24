@@ -39,10 +39,34 @@ def acceptance_lines(body):
     return _visible_lines(body, prose=True, inline_placeholder=None, skip_indented=True)
 
 
+_LIST_ITEM = re.compile(r"(?:[-+*]|[0-9]{1,9}[.)])( +|$)")
+_THEMATIC_BREAK = re.compile(r"(?:\* *){3,}|(?:- *){3,}")
+_FENCE = re.compile(r"```+|~~~+")
+
+
+def _list_content(line, indent, margins):
+    """Retain the content column of each active list item across blank lines."""
+    while margins[-1] > indent:
+        margins.pop()
+    start = indent
+    while start < margins[-1] + 4 and (item := _LIST_ITEM.match(line, start)):
+        if _THEMATIC_BREAK.fullmatch(line, start):
+            break
+        padding = len(item[1])
+        start = item.end()
+        if not padding or padding > 4:
+            # Empty items and indented code give the marker one space.
+            margins.append(start - padding + 1)
+            break
+        margins.append(start)
+    return start
+
+
 def _visible_lines(
     body, *, preserve_indent=False, prose=False, inline_placeholder=" ", skip_indented=False
 ):
     fence = None
+    margins = [0]
     comment = False
 
     def replace(match):
@@ -53,16 +77,28 @@ def _visible_lines(
         return " "
 
     for line, raw in enumerate(body.splitlines(), 1):
-        if skip_indented and not comment and raw.expandtabs(4).startswith("    "):
-            continue
         text = raw.strip()
+        expanded = raw.expandtabs(4)
+        indent = len(expanded) - len(expanded.lstrip(" "))
         if fence:
-            if text.startswith(fence) and not text.strip(fence[0]):
-                fence = None
-            continue
-        if not comment:
-            if match := re.match(r"```+|~~~+", text):
-                fence = match[0]
+            marker, margin = fence
+            # Dedenting out of a list item ends even an unclosed example.
+            if not text or indent >= margin:
+                if indent < margin + 4 and text.startswith(marker) and not text.strip(marker[0]):
+                    fence = None
+                continue
+            fence = None
+        if not comment and text:
+            start = _list_content(expanded, indent, margins)
+            if skip_indented and start >= margins[-1] + 4:
+                continue
+            match = _FENCE.match(expanded, start)
+            if match and (match[0][0] != "`" or "`" not in expanded[match.end():]):
+                fence = match[0], margins[-1]
+                continue
+            # A list margin may delimit a fence, but cannot promote indented
+            # examples to standalone review fields or evidence records.
+            if skip_indented and indent >= 4:
                 continue
         if prose:
             # Only prose can open a comment. A literal <!-- in code is inert.

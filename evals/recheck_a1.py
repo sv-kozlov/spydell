@@ -41,6 +41,7 @@ def historical_project():
         shutil.copytree(CHANGE, package)
         shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
         archive = ROOT / "docs/.spydell/agent-workflow/artifacts"
+        shutil.copyfile(archive / "technical-116c6622.txt", package / trace.TECHNICAL)
         shutil.copyfile(archive / "qa-report-116c6622.md", package / trace.QA)
         yield root
 

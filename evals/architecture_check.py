@@ -331,7 +331,16 @@ def guides(root, cli):
         assert report["complete"] and not report["authorized"]
         pages = {Path(h["path"]).name for h in report["hits"]}
         for hit in report["hits"]:
-            assert hit["text"] in (root / hit["path"]).read_text()
+            text = hit["text"]
+            assert text in (SOURCE / hit["path"]).read_text()
+            # Standalone installation relocates exactly these two CLI manuals.
+            for name in ("reader.md", "review.md"):
+                link = f"](../../../docs/{name}"
+                if link in text:
+                    manual = root / "skills/spydell/docs" / name
+                    assert manual.is_file() and manual.resolve() == manual
+                    text = text.replace(link, f"](../docs/{name}")
+            assert text in (root / hit["path"]).read_text()
         if key == "spacing":
             assert pages == {"entry.md", "execution.md"}
         elif key == "debt":

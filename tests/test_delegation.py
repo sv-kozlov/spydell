@@ -269,6 +269,39 @@ class Delegation(unittest.TestCase):
         second = self.attempt(c, reads=[], content="def inc(x): return x + 1")
         self.assertTrue(self.run_case(c, first, second, execute=True)["accepted"])
 
+    def test_continue_with_helper_first(self):
+        c = self.contract()
+        c["trial"]["add"] = ["inc"]
+        first = self.attempt(c, content="def inc(x): return x + 1\ndef add(x): return inc(", stop="length")
+        self.assertEqual(self.run_case(c, first)["retry"]["remaining"], ["add"])
+        second = self.attempt(c, reads=[], content="def add(x): return inc(x)")
+        self.assertTrue(self.run_case(c, first, second, execute=True)["accepted"])
+        full = "def inc(x): return x + 1\ndef add(x): return inc(x)"
+        self.assertTrue(self.run_case(c, first, dict(second, content=full), execute=True)["accepted"])
+        self.assertFalse(self.run_case(c, first, dict(second, content="def add(y): return inc(y)"),
+                                       execute=True)["accepted"])
+
+    def test_continue_with_cr_only_answer(self):
+        c = self.contract()
+        c["trial"]["add"] = ["inc"]
+        first = self.attempt(c, content="def inc(x): return x + 1\rdef add(x): ret", stop="length")
+        self.assertEqual(self.run_case(c, first)["retry"]["remaining"], ["add"])
+        second = self.attempt(c, reads=[], content="```python\rdef add(x): return inc(x)\r```")
+        self.assertTrue(self.run_case(c, first, second, execute=True)["accepted"])
+
+    def test_trial_respects_python_line_boundaries(self):
+        from spydell.trial import replacement
+
+        answer = "def add(x): return x + 1"
+        for newline in ("\n", "\r\n", "\r"):
+            with self.subTest(newline=newline):
+                before = newline.join(["TITLE = 'A\u2028B'", "\f", "KEEP = 42", ""])
+                after = "TAIL = True" + newline
+                source = before + "def add(x): return x" + newline + after
+                self.assertEqual(replacement(source, answer, ["add"], []), before + answer + "\n" + after)
+        with self.assertRaises(ValueError):
+            replacement("", answer, [], ["add"])
+
     def test_profile_in_request_needs_no_read_event(self):
         name = self.names[-1]
         text = (self.root / name).read_text()

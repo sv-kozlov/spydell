@@ -2,6 +2,7 @@
 
 import ast
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,7 @@ def _signature(node):
             tuple(ast.dump(param) for param in node.type_params))
 
 
-def replacement(original, answer, replace, add):
+def replacement(original, answer, replace, add, *, partial=False):
     """Replace only complete functions, keeping the rest of the original in place."""
     if (not isinstance(replace, list) or not replace or not isinstance(add, list)
             or not all(isinstance(s, str) and s.isidentifier() for s in replace + add)
@@ -40,10 +41,14 @@ def replacement(original, answer, replace, add):
     if not all(isinstance(n, ast.FunctionDef) and not n.decorator_list for n in parts):
         return None
     new = {n.name: n for n in parts}
+    if partial:
+        # The complete prefix may contain only an allowed helper.
+        replace = [key for key in replace if key in new]
     if (not set(replace) <= new.keys() <= set(replace + add) or len(new) != len(parts)
             or any(_signature(new[k]) != _signature(old[k]) for k in replace)):
         return None
-    lines = original.splitlines(keepends=True)
+    # AST line numbers only count LF, CRLF and CR, even inside string literals.
+    lines = io.StringIO(original, newline="").readlines()
     for k in sorted(replace, key=lambda x: old[x].lineno, reverse=True):
         node = old[k]
         lines[node.lineno-1:node.end_lineno] = [ast.get_source_segment(answer, new[k]) + "\n"]
@@ -99,8 +104,8 @@ def _continuation(answer, spec, raw):
         return "", []
     if len(names) < 2 or len(answer.encode()) > 262144:
         return "", names
-    code = re.sub(r"^```(?:python|py)?[ \t]*\r?\n", "", answer.lstrip("\r\n"))
-    boundary = list(re.finditer(r"(?m)^def[ \t]+", code))
+    code = re.sub(r"^```(?:python|py)?[ \t]*(?:\r\n?|\n)", "", answer.lstrip("\r\n"))
+    boundary = list(re.finditer(r"(?:\A|(?<=[\r\n]))def[ \t]+", code))
     if len(boundary) < 2:
         return "", names
     prefix = code[:boundary[-1].start()]
@@ -113,7 +118,7 @@ def _continuation(answer, spec, raw):
         return "", names
     # Do not spend the only retry on a prefix that already violates the contract.
     try:
-        if not replacement(raw.decode(), prefix, [n for n in replace if n in saved], add):
+        if not replacement(raw.decode(), prefix, replace, add, partial=True):
             return "", names
     except (SyntaxError, RecursionError, ValueError):
         return "", names
@@ -136,7 +141,7 @@ def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncate
         if not names:
             raise ValueError("Проверьте список функций в договоре")
         return dict(status="length", remaining=names)
-    fence = re.fullmatch(r"```(?:python|py)?[ \t]*\r?\n(.*)\r?\n```", answer.strip(), re.S)
+    fence = re.fullmatch(r"```(?:python|py)?[ \t]*(?:\r\n?|\n)(.*?)(?:\r\n?|\n)```", answer.strip(), re.S)
     code = fence[1] if fence else answer
     report = dict(normalized=bool(fence))
     try:

@@ -115,6 +115,12 @@ class ReadinessTests(unittest.TestCase):
         plan = ("| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |\n"
                 "|---|---|---|---|---|---|---|---|\n"
                 "| Q01 | user | ready | run | shown | screen | valid | agent |\n")
+        for marker in ("1. ", "- "):
+            example = marker + "~~~md\n" + "".join(
+                " " * len(marker) + line for line in (plan + "~~~\n").splitlines(True)
+            )
+            self.assertTrue(qa_issues(example))
+            self.assertEqual(qa_issues(example + "\n" + plan), [])
         for example in ("~~~md\n" + plan + "~~~\n",
                         "".join("    " + line for line in plan.splitlines(True)),
                         "    QA not applicable: isolated batch job."):
@@ -196,6 +202,60 @@ class ReadinessTests(unittest.TestCase):
                 self.assertFalse(assess(self.state)["candidates"])
                 self.review.write_text(ready + f"{fence}\n{pending}{fence}\n")
                 self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+
+    def test_examples_in_lists_neither_approve_nor_revoke(self):
+        from textwrap import indent
+
+        ready = f"Независимое ревью: готово\nПроверенная редакция: {revision(self.root)}\n"
+        pending = "Независимое ревью: открыто\n"
+        self.review.write_text(ready + "\n- ```inline```\n\n" + pending)
+        self.assertFalse(assess(self.state)["candidates"])
+        self.review.write_text(ready + "\n- ```md\n  example\n\n" + pending)
+        self.assertFalse(assess(self.state)["candidates"])
+        for marker in ("- ", "* ", "+ ", "1. ", "2) ", "10. ", "- 1. "):
+            for fence in ("```", "~~~"):
+                with self.subTest(marker=marker, fence=fence):
+                    def example(body):
+                        return marker + fence + "md\n" + indent(body + fence + "\n", " " * len(marker))
+
+                    self.review.write_text(pending + "\n" + example(ready))
+                    self.assertFalse(assess(self.state)["candidates"])
+                    self.review.write_text(ready + "\n" + example(pending))
+                    self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+                    self.review.write_text(example(ready) + "\n" + pending)
+                    self.assertFalse(assess(self.state)["candidates"])
+                    self.review.write_text(example(pending) + "\n" + ready)
+                    self.assertEqual(assess(self.state)["candidates"], ["1.3"])
+
+    def test_fence_on_list_continuation_has_list_margin(self):
+        from textwrap import indent
+
+        ready = f"Независимое ревью: готово\nПроверенная редакция: {revision(self.root)}\n"
+        pending = "Независимое ревью: открыто\n"
+        for item, margin in (("- Example", 2), ("1. Example", 3), ("- A\n  - B", 4)):
+            pad = " " * margin
+            for extra in range(4):
+                with self.subTest(item=item, extra=extra):
+                    fence = pad + " " * extra + "~~~"
+                    start = "\n" + item + "\n\n" + fence + "md\n"
+                    self.review.write_text(pending + start + indent(ready, pad) + fence)
+                    self.assertFalse(assess(self.state)["candidates"])
+                    for close in (pad + "  ~~~", ""):
+                        self.review.write_text(ready + start + pad + "example\n" + close + "\n\n" + pending)
+                        self.assertFalse(assess(self.state)["candidates"])
+        # At document level four spaces do not close a fence.
+        self.review.write_text(pending + "\n  ~~~md\n    ~~~\n" + ready + "~~~\n")
+        self.assertFalse(assess(self.state)["candidates"])
+
+    def test_thematic_break_is_not_a_nested_list(self):
+        from textwrap import indent
+
+        ready = f"Независимое ревью: готово\nПроверенная редакция: {revision(self.root)}\n"
+        pending = "Независимое ревью: открыто\n"
+        for rule in ("* * *", "- - -", "- - --", "* * * *", "- * * *"):
+            with self.subTest(rule=rule):
+                self.review.write_text(pending + "\n" + rule + "\n\n" + indent(ready, "    "))
+                self.assertFalse(assess(self.state)["candidates"])
 
     def test_cli_blocked(self):
         self.data["state"] = "blocked"

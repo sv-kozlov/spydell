@@ -1,0 +1,670 @@
+{
+  "revision": "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d",
+  "build": "0.9.1+bebfaf39882cb0c68dcec63a218c571127625dfed0aa1ba253bdc41e4660a59e",
+  "base": "d7017da64405a28492defb989919f14a2c51d1e1",
+  "wheel_sha256": "b9f0b997f3fe8e196e2638efb48edcd9fd4387b73c87fd41d0ba64c5a0889131",
+  "files": 132,
+  "changed_package_file": {
+    "trial.py": "ddeb4d7c6efc8bc957a3179226756b4f2ad1cc4e962e33f57a6ba51b67ffae7b"
+  },
+  "changed_tests": "bf0176c9905fa52dcc26616fb65f2a2fafc94d23e15a312c79c02e7d88f0bce9",
+  "rerun": [
+    "test_delegation.Delegation.test_cli_receipt_is_bound_to_context",
+    "test_delegation.Delegation.test_compact_selection_and_roles",
+    "test_delegation.Delegation.test_compaction_invalidates_the_whole_delivery",
+    "test_delegation.Delegation.test_continue_keeps_complete_functions_only",
+    "test_delegation.Delegation.test_continue_with_cr_only_answer",
+    "test_delegation.Delegation.test_continue_with_helper_first",
+    "test_delegation.Delegation.test_continue_with_optional_helper",
+    "test_delegation.Delegation.test_exact_interventions_and_automatic_acceptance_rates",
+    "test_delegation.Delegation.test_initial_limit_does_not_replace_operator_choice",
+    "test_delegation.Delegation.test_limits_and_accounting",
+    "test_delegation.Delegation.test_missing_and_stale_skills_fail_before_delivery",
+    "test_delegation.Delegation.test_planning_root_and_store_separate_task_and_refresh",
+    "test_delegation.Delegation.test_profile_discovery_is_not_consent",
+    "test_delegation.Delegation.test_profile_in_request_needs_no_read_event",
+    "test_delegation.Delegation.test_receipt_requires_same_recipient_and_role",
+    "test_delegation.Delegation.test_refresh_is_one_task_and_both_costs",
+    "test_delegation.Delegation.test_retry_preserves_reads_and_stops",
+    "test_delegation.Delegation.test_return_annotation_and_type_parameters",
+    "test_delegation.Delegation.test_review_and_other_work_are_independent",
+    "test_delegation.Delegation.test_session_and_compaction",
+    "test_delegation.Delegation.test_trial_and_normalization",
+    "test_delegation.Delegation.test_trial_pins_all_inputs_before_execution",
+    "test_delegation.Delegation.test_trial_private_test_requires_leader_hash",
+    "test_delegation.Delegation.test_trial_rechecks_pinned_files_after_execution",
+    "test_delegation.Delegation.test_trial_respects_python_line_boundaries",
+    "test_delegation.Delegation.test_truncation_checks_source_before_retry",
+    "test_delegation.Delegation.test_unknown_recipient_cannot_reuse_receipt",
+    "test_delegation.Delegation.test_wrong_code_and_red_tests",
+    "test_evidence_boundaries.EvidenceBoundaries.test_a1_followup_checks_keep_the_original_qa_boundary",
+    "test_evidence_boundaries.EvidenceBoundaries.test_a1_uses_explicit_ids_without_regrading_history",
+    "test_evidence_boundaries.EvidenceBoundaries.test_check_result_is_not_the_fact_of_observation",
+    "test_evidence_boundaries.EvidenceBoundaries.test_checkpoint_from_a_different_command_is_not_proof",
+    "test_evidence_boundaries.EvidenceBoundaries.test_exact_cli_and_not_echo",
+    "test_evidence_boundaries.EvidenceBoundaries.test_historical_tool_coverage_and_retries",
+    "test_evidence_boundaries.EvidenceBoundaries.test_mcp_needs_the_requested_server_and_document",
+    "test_evidence_boundaries.EvidenceBoundaries.test_ok_substring_or_empty_suite_is_not_a_test",
+    "test_evidence_boundaries.EvidenceBoundaries.test_preflight_cannot_credit_an_empty_turn",
+    "test_evidence_boundaries.EvidenceBoundaries.test_readiness_and_permission_are_independent",
+    "test_experience_history.HistoryTests.test_a1_scope_and_matrix",
+    "test_experience_history.HistoryTests.test_archive",
+    "test_experience_history.HistoryTests.test_bad_turn_is_not_a_pass",
+    "test_experience_history.HistoryTests.test_denied_archive_and_restart",
+    "test_experience_history.HistoryTests.test_no_raw_answers_or_billing",
+    "test_experience_history.HistoryTests.test_read_error_and_recovery_with_real_archive",
+    "test_experience_history.HistoryTests.test_selected_cycles_record_plan_before_execution",
+    "test_experience_history.HistoryTests.test_short_plan_order_only",
+    "test_experience_history.HistoryTests.test_standalone_session_is_not_a_ledger",
+    "test_review.Review.test_authorization_failure_does_not_spend_or_send",
+    "test_review.Review.test_copied_account_expiry_and_stale_sources",
+    "test_review.Review.test_duplicate_request_keys_do_not_start_review",
+    "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+    "test_review.Review.test_family_and_mandatory_triggers",
+    "test_review.Review.test_gateway_does_not_change_family",
+    "test_review.Review.test_gateway_preflight_keeps_reservation_then_records_http_failure",
+    "test_review.Review.test_go_subscription_does_not_grant_balance_fallback",
+    "test_review.Review.test_hidden_provider_needs_explicit_trust_and_no_strict_guarantees",
+    "test_review.Review.test_internal_does_not_replace_missing_wave_inputs",
+    "test_review.Review.test_internal_only_for_ordinary_wave",
+    "test_review.Review.test_internal_waits_for_unsettled_wave",
+    "test_review.Review.test_isolated_probe_no_project_content_or_implicit_grant",
+    "test_review.Review.test_joint_author_and_material_restrictions",
+    "test_review.Review.test_legacy_route_needs_explicit_api_choice",
+    "test_review.Review.test_limit_added_mid_period",
+    "test_review.Review.test_live_boundary_injected_transport",
+    "test_review.Review.test_manual_offline_review_example",
+    "test_review.Review.test_manual_probe_setup_without_dispatch",
+    "test_review.Review.test_minimal_materials_redaction_and_project_boundary",
+    "test_review.Review.test_operator_confirmed_external_review_in_any_client",
+    "test_review.Review.test_operator_policy_cannot_persist_literal_key",
+    "test_review.Review.test_operator_result_after_owner_disables_review_does_not_close",
+    "test_review.Review.test_operator_wrong_receipt_blocks_retry_and_charge_release",
+    "test_review.Review.test_parallel_limits_across_machines",
+    "test_review.Review.test_prior_findings_survive_route_reordering",
+    "test_review.Review.test_project_permission_change_exception_and_revoke",
+    "test_review.Review.test_reject_incomplete_wave_and_unsafe_combination",
+    "test_review.Review.test_review_choice_removed_before_send",
+    "test_review.Review.test_review_choice_removed_during_delivery",
+    "test_review.Review.test_savant_review_reserves_and_bills_once",
+    "test_review.Review.test_scoped_extension_free_only_and_new_period",
+    "test_review.Review.test_shares_and_interrupted_transfer",
+    "test_review.Review.test_source_change_during_catalogue_check_prevents_post",
+    "test_review.Review.test_stdio_cannot_send_or_reserve",
+    "test_review.Review.test_two_clients_and_isolated_reader",
+    "test_review.Review.test_two_processes_restart_and_settle_once",
+    "test_review.Review.test_unanswered_review_choice_stops_before_read_and_reserve",
+    "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+    "test_review.Review.test_unknown_family_and_case_variants",
+    "test_review.Review.test_wave_rejection_matches_both_paths",
+    "test_review.Review.test_wave_versions_reuse_and_feedback",
+    "test_review.Review.test_withdraw_after_reservation_and_before_fallback",
+    "test_review_regressions.ReportTests.test_blank_evidence_before_hashing",
+    "test_review_regressions.ReportTests.test_cache_cannot_turn_a_series_into_a_call_ledger",
+    "test_review_regressions.ReportTests.test_contradictory_call_position_blocks_saving",
+    "test_review_regressions.ReportTests.test_inconsistent_links_including_explicit_run",
+    "test_review_regressions.ReportTests.test_separate_matrix_columns_keep_distinct_ids",
+    "test_review_regressions.RunnerTests.test_empty_handoff_does_not_count",
+    "test_review_regressions.RunnerTests.test_gate_requires_task_ready",
+    "test_review_regressions.RunnerTests.test_generated_session_plan_round_trip",
+    "test_review_regressions.SessionTests.test_fields_do_not_prove_format",
+    "test_review_regressions.SessionTests.test_gemma_protocol_and_tool_actor",
+    "test_review_regressions.SessionTests.test_new_sessions_detect_plan_drift",
+    "test_review_regressions.SessionTests.test_transport_answer_checked_separately_from_read",
+    "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review",
+    "test_review_transport.ReviewTransportTests.test_amount_and_unverified_result",
+    "test_review_transport.ReviewTransportTests.test_configured_generic_model_slash_and_provider",
+    "test_review_transport.ReviewTransportTests.test_configured_router_model_and_zero_retention",
+    "test_review_transport.ReviewTransportTests.test_exact_recipient_bound_and_no_redirects",
+    "test_review_transport.ReviewTransportTests.test_failures_never_imply_zero_charge_after_post",
+    "test_review_transport.ReviewTransportTests.test_free_route_with_positive_receipt_is_unknown",
+    "test_review_transport.ReviewTransportTests.test_go_paid_chat_and_catalog_exclusions",
+    "test_review_transport.ReviewTransportTests.test_go_requires_listed_model_and_matching_tariff",
+    "test_review_transport.ReviewTransportTests.test_invalid_key_or_revocation_prevents_post",
+    "test_review_transport.ReviewTransportTests.test_multiline_echo_cannot_hide_a_negative_verdict",
+    "test_review_transport.ReviewTransportTests.test_openrouter_savant_pins_provider_and_charges_receipt",
+    "test_review_transport.ReviewTransportTests.test_reject_unapproved_router_combinations_before_send",
+    "test_review_transport.ReviewTransportTests.test_router_changed_model_or_truncated_verdict",
+    "test_review_transport.ReviewTransportTests.test_router_checks_exact_tariff_before_rounding",
+    "test_review_transport.ReviewTransportTests.test_savant_requires_verified_usage_and_final_message",
+    "test_review_transport.ReviewTransportTests.test_savant_sessions_and_verdict",
+    "test_review_transport.ReviewTransportTests.test_short_identifier_only_matches_a_whole_word",
+    "test_review_transport.ReviewTransportTests.test_unverified_router_receipt_holds_reservation",
+    "test_review_transport.RouteContracts.test_authentication_and_account_visibility_separate_from_generation",
+    "test_review_transport.RouteContracts.test_external_model_names_only",
+    "test_review_transport.RouteContracts.test_go_access_fails_closed_on_missing_subscription_or_limit",
+    "test_review_transport.RouteContracts.test_public_diagnostics_never_send_keys_or_generate",
+    "test_review_transport.RouteContracts.test_tls_rejects_missing_explicit_bundle"
+  ],
+  "plugin": {
+    "build": "0.9.1+bebfaf39882cb0c68dcec63a218c571127625dfed0aa1ba253bdc41e4660a59e",
+    "skills": 17,
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ]
+  },
+  "Q35": [
+    {
+      "step": "published",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "update",
+      "build": "0.9.1+bebfaf39882cb0c68dcec63a218c571127625dfed0aa1ba253bdc41e4660a59e",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "repeat",
+      "build": "0.9.1+bebfaf39882cb0c68dcec63a218c571127625dfed0aa1ba253bdc41e4660a59e",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "rollback",
+      "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    },
+    {
+      "step": "final",
+      "build": "0.9.1+bebfaf39882cb0c68dcec63a218c571127625dfed0aa1ba253bdc41e4660a59e",
+      "tools": 10,
+      "blocked": "6.1",
+      "parents": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.2",
+        "3.3",
+        "4.1",
+        "4.2",
+        "5.1"
+      ],
+      "sources": [
+        "tasks.md:37",
+        "tasks.md:15",
+        "tasks.md:16",
+        "tasks.md:17",
+        "tasks.md:22",
+        "tasks.md:23",
+        "tasks.md:27",
+        "tasks.md:28",
+        "tasks.md:32"
+      ],
+      "equal": true,
+      "unchanged": true,
+      "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+    }
+  ],
+  "Q53_Q60": {
+    "test_two_clients_and_isolated_reader": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p"
+      ]
+    },
+    "test_stdio_cannot_send_or_reserve": {
+      "project_unchanged": true,
+      "spendable": 10,
+      "mock_dispatches": []
+    },
+    "test_fallback_limits_and_refusal_to_shop_for_approval": {
+      "project_unchanged": true,
+      "spendable": 6,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_unknown_delivery_stops_fallback_until_reconciled": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_legacy_route_needs_explicit_api_choice": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": [
+        "p"
+      ]
+    },
+    "test_operator_confirmed_external_review_in_any_client": {
+      "project_unchanged": true,
+      "spendable": 7,
+      "mock_dispatches": []
+    },
+    "test_operator_wrong_receipt_blocks_retry_and_charge_release": {
+      "project_unchanged": true,
+      "spendable": 3,
+      "mock_dispatches": []
+    },
+    "test_hidden_provider_needs_explicit_trust_and_no_strict_guarantees": {
+      "project_unchanged": true,
+      "spendable": 10,
+      "mock_dispatches": []
+    },
+    "test_joint_author_and_material_restrictions": {
+      "project_unchanged": true,
+      "spendable": 6,
+      "mock_dispatches": [
+        "p",
+        "q"
+      ]
+    },
+    "test_savant_review_reserves_and_bills_once": {
+      "project_unchanged": true,
+      "spendable": 992,
+      "mock_dispatches": []
+    },
+    "retry": {
+      "gaps": [
+        "a"
+      ],
+      "issues": [
+        {
+          "reason": "budget"
+        }
+      ],
+      "remaining": 6,
+      "calls": 1
+    },
+    "insufficient": {
+      "gaps": [
+        "insufficient",
+        "a"
+      ],
+      "external": false,
+      "remaining": 7,
+      "calls": 1
+    },
+    "limits": {
+      "free": [
+        0,
+        0
+      ],
+      "paid": [
+        10000,
+        350
+      ],
+      "subscription": [
+        10000,
+        350
+      ]
+    },
+    "shared": {
+      "api": 1,
+      "browser": 1,
+      "available": [
+        10,
+        7,
+        7,
+        0,
+        4
+      ],
+      "project_unchanged": true
+    }
+  },
+  "Q76": {
+    "unit_usage": {
+      "leader": {
+        "input": 7,
+        "cacheRead": 5,
+        "output": 2,
+        "cacheWrite": 1,
+        "totalTokens": 15
+      },
+      "executor": {
+        "input": 11,
+        "cacheRead": 4,
+        "output": 3,
+        "totalTokens": 18
+      }
+    },
+    "restored": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": {
+          "totalTokens": 30.0,
+          "uncached": 20.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "gap": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": null,
+      "manual_edits": 0,
+      "retries": null,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": null,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 11,
+        "output": 3,
+        "cacheRead": 4,
+        "cacheWrite": 0,
+        "totalTokens": 18,
+        "uncached": 14,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 7,
+        "output": 2,
+        "cacheRead": 5,
+        "cacheWrite": 1,
+        "totalTokens": 15,
+        "uncached": 10,
+        "per_accepted": null
+      },
+      "complete": false,
+      "missing_deliveries": [
+        "one"
+      ],
+      "authorized": false,
+      "model_called": false
+    },
+    "duplicate_rejected": true,
+    "failure": {
+      "tasks": 1,
+      "accepted": 0,
+      "accepted_without_edits": 0,
+      "manual_edits": 0,
+      "retries": 1,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": null
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "mixed": {
+      "tasks": 2,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 2,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 44,
+        "output": 12,
+        "cacheRead": 16,
+        "cacheWrite": 0,
+        "totalTokens": 72,
+        "uncached": 56,
+        "per_accepted": {
+          "totalTokens": 72.0,
+          "uncached": 56.0
+        }
+      },
+      "leader": {
+        "input": 28,
+        "output": 8,
+        "cacheRead": 20,
+        "cacheWrite": 4,
+        "totalTokens": 60,
+        "uncached": 40,
+        "per_accepted": {
+          "totalTokens": 60.0,
+          "uncached": 40.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "no_leader": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": null,
+      "complete": false,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    }
+  },
+  "replay_87": {
+    "user": {
+      "plan": {
+        "bytes": 19468,
+        "sha256": "7eb8dacf9f8b031ab99208a12b5f8e3ca3692808c0205f5785debb62cbab871f"
+      },
+      "implement": {
+        "bytes": 20284,
+        "sha256": "342fa8e2a8e70a883659dbd09eefa9e86ff3de7c910cdddf72e52b6a20d430c9"
+      },
+      "verify": {
+        "report_identical": true,
+        "answer_identical": true,
+        "model_called": false
+      },
+      "tests": 54,
+      "holdout": 1,
+      "target_sha256": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1"
+    },
+    "system": {
+      "plan": {
+        "bytes": 18269,
+        "sha256": "969763db840bd824894efa085f4d08833f6817968bda3e90cd9cafda6d005e0a"
+      },
+      "implement": {
+        "bytes": 19687,
+        "sha256": "75179efa9b454fecd38b2b24f0d8d40f6ab6cabdd256decf41269d1ab7f05acd"
+      },
+      "verify": {
+        "report_identical": true,
+        "answer_identical": true,
+        "model_called": false
+      },
+      "tests": 2,
+      "holdout": 2,
+      "target_sha256": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628"
+    },
+    "contract": {
+      "plan": {
+        "bytes": 19933,
+        "sha256": "9ec6fe327127dd7a3dbc0582c8a8ed3615d109dc11d8667795602b914b0f8abf"
+      },
+      "implement": {
+        "bytes": 21459,
+        "sha256": "37923c1666e6b0f869a6abdd37cd743f95c1fb869b1e14b66bb613ad59434840"
+      },
+      "verify": {
+        "report_identical": true,
+        "answer_identical": true,
+        "model_called": false
+      },
+      "tests": 27,
+      "holdout": 1,
+      "target_sha256": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e"
+    }
+  },
+  "qa_model_runs": 0,
+  "previous_matrix_sha256": "938dea15bc8a4b119a2dedcf42f9992072b2add93a09eb5af5bc1e9128a4fc54",
+  "active_qa_sha256": "25c9f57250047420291afb55ad90ae3970031afc9b89f50baade2215366d7c3e"
+}
