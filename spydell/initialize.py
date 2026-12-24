@@ -91,7 +91,10 @@ def initialize(project):
     root = project.planning
     _check_layout(root)
     with writing(root) as folder:
-        return _create_maps(project, folder)
+        result = _create_maps(project, folder)
+    from .agents import discover
+
+    return dict(result, delegation=discover(project.root))
 
 
 def _check_layout(root):

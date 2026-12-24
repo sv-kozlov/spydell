@@ -149,7 +149,7 @@ class EvidenceBoundaries(unittest.TestCase):
         )
 
     def test_a1_uses_explicit_ids_without_regrading_history(self):
-        from evals.recheck_a1 import CHECKS, REVISION
+        from evals.recheck_a1 import CHECKS, REVISION, EXPECTED_CHECKS, expected_gaps
 
         d = ROOT / "openspec/changes/own-agent-workflow"
         rows, _ = artifacts.matrix(d, set())
@@ -166,8 +166,9 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(result["unresolved_links"], [])
         self.assertTrue(result["current"])
         self.assertFalse(result["ambiguous_matrix_lines"])
-        self.assertEqual(len(result["results"]), 225)
-        self.assertNotIn("missing", {v["status"] for v in result["results"].values()})
+        checks = result["results"]
+        self.assertEqual(len(checks), EXPECTED_CHECKS)
+        self.assertEqual({k for k, v in checks.items() if v["status"] == "missing"}, expected_gaps(recorded))
         self.assertFalse(artifacts.report(d, REVISION, rows, rows, "wrong")["current"])
         self.assertEqual(trace.evidence(d, REVISION), trace.evidence(d, REVISION, build))
 

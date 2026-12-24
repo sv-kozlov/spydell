@@ -248,7 +248,10 @@ class Reader:
                 **options,
             )
         if operation == "action":
-            return self._action(state, change, action, task, proposed, build, selection, options, analysis=analysis)
+            from .agents import policy
+
+            result = self._action(state, change, action, task, proposed, build, selection, options, analysis=analysis)
+            return dict(result, delegation=policy(self.project.root))
         if operation == "coverage":
             from .trace import EVIDENCE_SCOPE
 

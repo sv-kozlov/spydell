@@ -488,6 +488,34 @@ The service MUST retry safely.
                 self.assertNotIn("observations", other)
                 self.assertNotEqual(other["version"], first["version"])
 
+    def test_pi_selects_only_mandatory_skills_and_preserves_task(self):
+        from spydell.cli import format_pi
+
+        self.tasks.write_text(self.tasks.read_text().replace(
+            "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))
+        for operation, inline in (("context", False), ("handoff", True)):
+            view = self.view(operation, action="verify", goal="Review", include_instructions=inline)
+            hint, payload = format_pi(view).split("\n", 1)
+            self.assertIn("spydell-verify, spydell-qa", hint)
+            self.assertIn("user, contract", hint)
+            self.assertNotIn("spydell-spec-review", hint)
+            self.assertNotIn("ponytail", hint)
+            self.assertEqual(json.loads(payload), view)
+            self.assertEqual(payload.count("name: spydell-qa"), int(inline))
+            self.assertFalse(view["authorized"])
+
+    def test_pi_rejects_missing_blocked_and_short_assignments(self):
+        from spydell.cli import format_pi
+
+        kw = dict(action="implement", profiles=["system"], goal="Save", session="one", recipient="pi")
+        full = self.view(**kw)
+        self.assertIn("spydell-implement", format_pi(full))
+        for invalid in (self.view(), self.view(task="1.10", **kw),
+                        self.view(previous=full["version"], **kw), dict(full, complete=False),
+                        dict(full, user_goal=None)):
+            with self.assertRaises(ValueError):
+                format_pi(invalid)
+
     def test_assignment_repeat(self):
         from unittest.mock import patch
         from spydell import assignments
@@ -846,6 +874,20 @@ The service MUST retry safely.
                                  "--profile", "user", "--profile", "contract", "--goal", "Review"))
         self.assertEqual(handoff["assignment"]["profiles"], ["user", "contract"])
         self.assertNotIn("instructions", handoff["assignment"])
+        hint, payload = cli("handoff", "--pi", "--task", "1.1", "--action", "verify",
+                            "--profile", "user", "--profile", "contract", "--goal", "Review").split("\n", 1)
+        self.assertIn("spydell-verify", hint)
+        self.assertEqual(json.loads(payload), handoff)
+        with tempfile.TemporaryDirectory() as work:
+            manifest = Path(work).resolve() / "files.json"
+            source = self.tasks.relative_to(self.root).as_posix()
+            request = "Check once\n" + self.tasks.read_text()
+            manifest.write_text(json.dumps(dict(files=[source], pin=[source], request=request)))
+            prompt = cli("context", "--pi", "--include-instructions", "--pi-files", str(manifest), "--task", "1.1",
+                         "--action", "verify", "--profile", "user", "--goal", "Review")
+            _, payload, delivered = prompt.split("\n", 2)
+            self.assertEqual(delivered, request + "\n")
+            self.assertEqual(json.loads(payload)["pi_files"]["provided"], {source: "full"})
         self.assertIn("logs/retry", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("формальная", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("Retry", cli("matrix", "--markdown"))

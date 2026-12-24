@@ -1,8 +1,8 @@
 # Покрытие проекта спецификаций
 
-Для каждого сценария приведены места реализации в проверяемой сборке 0.8.0.dev9. Адрес указывает, где проверять поведение. Проверка структуры и наличие инструкции не подтверждают результат. Состояние исполнения и ограничения фиксируются отдельно в отчётах.
+Для каждого сценария приведены места реализации для текущей редакции плана. Адрес указывает, где проверять поведение. Проверка структуры и наличие инструкции не подтверждают результат. Состояние исполнения и ограничения фиксируются отдельно в отчётах.
 
-В столбце «Задачи» указаны [пункты плана](../tasks.md). Q01–Q74 относятся к [плану проверки](qa-plan.md). Остальные названия — идентификаторы отдельных технических проверок из [дизайна](../design.md#test-seams). Ревизии кода и плана определяются отдельно. Связи с проверками не дают разрешения на выпуск.
+В столбце «Задачи» указаны [пункты плана](../tasks.md). Q01–Q76 относятся к [плану проверки](qa-plan.md). Остальные названия — идентификаторы отдельных технических проверок из [дизайна](../design.md#test-seams). Ревизии кода и плана определяются отдельно. Связи с проверками не дают разрешения на выпуск.
 
 | Требование | Сценарий | Где реализовано | Тест | Статус | Задачи |
 |---|---|---|---|---|---|
@@ -225,7 +225,7 @@
 | V9 Сохранение подтверждений при смене адреса | Переименование без изменения условий | [`references/reconcile.md`](../../../../skills/spydell/references/reconcile.md), [`spydell/verification.py`](../../../../spydell/verification.py) | Q34 | ожидает проверки | 5.5 |
 | V9 Сохранение подтверждений при смене адреса | Тот же текст в другой области действия | [`references/reconcile.md`](../../../../skills/spydell/references/reconcile.md), [`spydell/verification.py`](../../../../spydell/verification.py) | Q34 | ожидает проверки | 5.5 |
 | V9 Сохранение подтверждений при смене адреса | Невозможно сопоставить версии после переноса | [`references/reconcile.md`](../../../../skills/spydell/references/reconcile.md), [`spydell/verification.py`](../../../../spydell/verification.py) | Перенос / неизвестная исходная версия | ожидает проверки | 5.5 |
-| R22 Один запуск для CLI и MCP | Три способа вызова одной установки | [`/pyproject.toml`](../../../../pyproject.toml), [`spydell/cli.py`](../../../../spydell/cli.py) | Q35 | ожидает проверки | 2.6, 8.1 |
+| R22 Один запуск для CLI и MCP | CLI и MCP одной установки | [`/pyproject.toml`](../../../../pyproject.toml), [`spydell/cli.py`](../../../../spydell/cli.py) | Q35 | ожидает проверки | 2.6, 8.1 |
 | R22 Один запуск для CLI и MCP | Смена проекта при общей установке | [`/pyproject.toml`](../../../../pyproject.toml), [`spydell/cli.py`](../../../../spydell/cli.py) | Запуск / раздельные корни | ожидает проверки | 2.6, 8.1 |
 | R22 Один запуск для CLI и MCP | Проверки доступны вне исходного репозитория | [`/pyproject.toml`](../../../../pyproject.toml), [`spydell/cli.py`](../../../../spydell/cli.py) | Запуск / автономность пакета | ожидает проверки | 2.6, 8.1 |
 | V10 Пользовательская установка утилиты | Установка без изменений в проектах | [`/pyproject.toml`](../../../../pyproject.toml), [`spydell/cli.py`](../../../../spydell/cli.py), [`/INSTALL.md`](../../../../INSTALL.md) | Установка / изоляция проектов | ожидает проверки | 8.1, 8.6 |
@@ -298,7 +298,7 @@
 | V19 Замена недоступного внешнего ревью | Нет независимого проверяющего для замены | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py) | Q59 | ожидает проверки | 6.5, 9.6 |
 | V19 Замена недоступного внешнего ревью | Внутренняя замена запрещена | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py) | Q59 | ожидает проверки | 6.5, 9.6 |
 | V19 Замена недоступного внешнего ревью | Возобновление после восстановления доступа | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py) | Q59 | ожидает проверки | 6.5, 9.6 |
-| R27 Локальная команда внешнего ревью | Один способ отправки для разных агентов | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py), [`spydell/cli.py`](../../../../spydell/cli.py) | Q60 | ожидает проверки | 6.4 |
+| R27 Локальная команда внешнего ревью | Общий контроль для разных клиентов | [`spydell/review_routes.py`](../../../../spydell/review_routes.py), [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py), [`spydell/cli.py`](../../../../spydell/cli.py) | Q60 | ожидает проверки | 6.4 |
 | R27 Локальная команда внешнего ревью | Запрос на отправку через читающий интерфейс | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py), [`spydell/cli.py`](../../../../spydell/cli.py) | Q60 | ожидает проверки | 6.4 |
 | R27 Локальная команда внешнего ревью | Запасной провайдер под тем же контролем | [`spydell/review.py`](../../../../spydell/review.py), [`spydell/review_transport.py`](../../../../spydell/review_transport.py), [`spydell/cli.py`](../../../../spydell/cli.py) | Q60 | ожидает проверки | 6.4 |
 | V20 Общий бюджет внешнего ревью | Конкуренция за остаток бюджета | [`spydell/review_budget.py`](../../../../spydell/review_budget.py), [`spydell/review.py`](../../../../spydell/review.py) | Q61 | ожидает проверки | 6.2 |
@@ -326,3 +326,6 @@
 | R15 Инструменты MCP и границы записи | Перенос после изменения ссылки | [`spydell/relocate.py`](../../../../spydell/relocate.py) | test_relocate.RelocateTests.test_changed_link_source_invalidates_preview | ожидает проверки | 2.6 |
 | R22 Один запуск для CLI и MCP | MCP из пакета Codex | [`scripts/launch-spydell-mcp`](../../../../scripts/launch-spydell-mcp), [`.mcp.json`](../../../../.mcp.json) | evals.check_codex_mcp | ожидает проверки | 2.6 |
 | R7 Семь действий и планирование очереди | Очередь без запуска | [`spydell-plan`](../../../../skills/spydell-plan/SKILL.md), [`spydell/priorities.py`](../../../../spydell/priorities.py) | test_priorities.ProjectQueue.test_project_cycle_and_local_gates | ожидает проверки | 3.1 |
+| V18 Автоматическое внешнее ревью | Выбор проверяющего отдельно от исполнителя | [`spydell/agents.py`](../../../../spydell/agents.py), [`spydell/review.py`](../../../../spydell/review.py), [правила проверки](../../../../skills/spydell/references/verification.md) | Q75 | ожидает проверки | 6.5, 6.7, 9.6 |
+| V12 Затраты за полную сессию | Расход ведущего на принятую задачу | [`spydell/delegate.py`](../../../../spydell/delegate.py) | Q76 | ожидает проверки | 8.7 |
+| V20 Общий бюджет внешнего ревью | Начальный предел новой попытки | [`spydell/review_budget.py`](../../../../spydell/review_budget.py), [`tests/test_delegation.py`](../../../../tests/test_delegation.py) | Q53 | ожидает проверки | 6.2 |

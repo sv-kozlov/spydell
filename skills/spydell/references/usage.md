@@ -112,17 +112,17 @@
 | Claude Code в терминале | Субагент Claude Code | `claude -p` в фоне | — |
 | Codex | Фича `multi_agent` | `codex exec` | — |
 
-Проверяющий из другого семейства моделей — CLI другой среды: из Claude — `codex exec`, из Codex — `claude -p`.
+Клиент и модель — по [выбору исполнителей](orchestration.md#выбор-исполнителей). Правила ревью — по [внешнему заключению](verification.md#внешнее-заключение). Ниже примеры для конкретных клиентов.
 Ревью кода из Claude: `codex exec -s read-only -C <репозиторий> -o <файл отчёта> "<поручение ревью>"`. У
 `codex exec review` нет `-s` и `-o`, а `--uncommitted` нельзя сочетать со своим поручением — годится только для ревью
 без инструкций.
 
 - `CLAUDE_CODE_TMPDIR=<свой каталог> claude -p "<бриф>" --model <модель> --output-format json
-  --permission-mode acceptEdits --allowedTools "<команды>" --disallowedTools "Bash(git push:*)" --max-budget-usd <лимит>`.
+  --permission-mode acceptEdits --allowedTools "<команды>" --disallowedTools "Bash(git push:*)" --max-budget-usd 0.01`.
   Свой `CLAUDE_CODE_TMPDIR` — чтобы вложенный запуск не трогал временные файлы родительской сессии. Исход — поле
   `is_error` в JSON: код выхода 0 и при ошибке; отказы в разрешениях — `permission_denials`, стоимость —
-  `total_cost_usd`. `--max-budget-usd` ставь выше стоимости старта сессии — около $0.05 даже на лёгкой модели
-  (ноябрь 2026), иначе сессия оборвётся до работы. Значение `--allowedTools` и `--disallowedTools` — одной строкой
+  `total_cost_usd`. Сверь [начальный предел](../../../docs/review.md#начальный-предел) с разрешением владельца.
+  Если лимита не хватает даже на запуск, остановись и назови причину. Значение `--allowedTools` и `--disallowedTools` — одной строкой
   в кавычках.
 - `codex exec -m <модель> -s workspace-write -C <worktree> -o <файл ответа> "<бриф>" < /dev/null`; форму ответа задаёт
   `--output-schema <файл JSON Schema>`. Без `< /dev/null` фоновый запуск висит: при открытом stdin `codex exec`

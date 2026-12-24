@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-24",
+  "provider": "opencode-go",
+  "model": "subq-savant-1.5",
+  "pi": "1.10.0",
+  "source_commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+  "baseline": "savant-development-116c6622.json",
+  "tools": false,
+  "attempts": [
+    {
+      "attempt": "auth-failed",
+      "task": "strict",
+      "request_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+      "stop": "error",
+      "http": 401,
+      "seconds": 1.1,
+      "tokens": {
+        "input": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 0,
+        "reasoning": 0,
+        "totalTokens": 0
+      },
+      "solution_sha256": null
+    },
+    {
+      "attempt": "strict",
+      "task": "strict",
+      "request_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+      "stop": "stop",
+      "http": 200,
+      "seconds": 6.8,
+      "tokens": {
+        "input": 475,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 514,
+        "reasoning": 313,
+        "totalTokens": 989
+      },
+      "solution_sha256": "d3ab27e7ac7e401d0bf593a160f60c5f407637d1172dfee410bce312030b1697"
+    },
+    {
+      "attempt": "wave",
+      "task": "wave",
+      "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "stop": "length",
+      "http": 200,
+      "seconds": 43.2,
+      "tokens": {
+        "input": 125,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "output": 5200,
+        "reasoning": 5200,
+        "totalTokens": 5837
+      },
+      "solution_sha256": null
+    },
+    {
+      "attempt": "markdown",
+      "task": "markdown",
+      "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "stop": "length",
+      "http": 200,
+      "seconds": 39.8,
+      "tokens": {
+        "input": 1097,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 5200,
+        "reasoning": 5200,
+        "totalTokens": 6297
+      },
+      "solution_sha256": null
+    },
+    {
+      "attempt": "wave-retry",
+      "task": "wave",
+      "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "stop": "error",
+      "http": 400,
+      "seconds": 0.8,
+      "tokens": {
+        "input": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 0,
+        "reasoning": 0,
+        "totalTokens": 0
+      },
+      "solution_sha256": null
+    },
+    {
+      "attempt": "wave-second",
+      "task": "wave",
+      "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "stop": "stop",
+      "http": 200,
+      "seconds": 49.6,
+      "tokens": {
+        "input": 637,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 5800,
+        "reasoning": 5316,
+        "totalTokens": 6437
+      },
+      "solution_sha256": "898d42b74c465ec06af2c0b03b56f21ef14a9681268875d146693e01ff477bcd"
+    },
+    {
+      "attempt": "markdown-second",
+      "task": "markdown",
+      "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "stop": "length",
+      "http": 200,
+      "seconds": 65.5,
+      "tokens": {
+        "input": 73,
+        "cacheRead": 1024,
+        "cacheWrite": 0,
+        "output": 8500,
+        "reasoning": 8500,
+        "totalTokens": 9597
+      },
+      "solution_sha256": null
+    }
+  ],
+  "executor_tokens": {
+    "input": 2407,
+    "cacheRead": 1536,
+    "cacheWrite": 0,
+    "output": 25214,
+    "reasoning": 24529,
+    "totalTokens": 29157
+  },
+  "common_tests_passed": [
+    "test_duplicate_request_keys_do_not_start_review",
+    "test_internal_does_not_replace_missing_wave_inputs",
+    "test_internal_only_for_ordinary_wave",
+    "test_legacy_build_and_duplicate",
+    "test_legacy_statuses_are_normalized_and_original_is_retained",
+    "test_minimal_materials_redaction_and_project_boundary",
+    "test_reject_incomplete_wave_and_unsafe_combination",
+    "test_stream",
+    "test_wave_versions_reuse_and_feedback"
+  ],
+  "extra_checks": {
+    "rejected": 36,
+    "expected_reason": "integration",
+    "matching_before": 24,
+    "matching_after": 36,
+    "current_build_matching": 24,
+    "positive_cases": 6,
+    "risk_substitution_denied": 2
+  },
+  "manual_correction": "In _part move the wave material check immediately before the anonymous and clean checks, after the enabled check.",
+  "accepted": [
+    "strict",
+    "wave"
+  ],
+  "accepted_without_edit": [
+    "strict"
+  ],
+  "unresolved": [
+    "markdown"
+  ],
+  "used_for_acceptance": false,
+  "lead": {
+    "model": "gpt-6.3-astra",
+    "previous_from": "10:16:29",
+    "previous_until": "10:24:23",
+    "current_from": "10:28:35",
+    "current_until": "10:34:40",
+    "previous_development_only": [
+      "10:16:29",
+      "10:17:46",
+      "10:18:47",
+      "10:18:50",
+      "10:21:39",
+      "10:22:11",
+      "10:23:08",
+      "10:23:50",
+      "10:24:09",
+      "10:24:23"
+    ],
+    "previous_mixed": [
+      "10:17:22",
+      "10:17:53",
+      "10:18:17",
+      "10:19:35",
+      "10:19:46",
+      "10:19:49",
+      "10:20:04",
+      "10:20:09",
+      "10:20:12",
+      "10:20:43",
+      "10:20:49",
+      "10:20:59",
+      "10:21:11",
+      "10:21:27",
+      "10:21:32",
+      "10:21:36",
+      "10:22:17",
+      "10:22:26",
+      "10:22:53",
+      "10:23:05",
+      "10:24:06"
+    ],
+    "counts": {
+      "previous_separate": {
+        "calls": 10,
+        "input": 1808986,
+        "cache": 1799577,
+        "output": 3579,
+        "total": 1812565,
+        "noncached_plus_output": 12988
+      },
+      "previous_including_mixed": {
+        "calls": 31,
+        "input": 5603803,
+        "cache": 5575022,
+        "output": 7747,
+        "total": 5611550,
+        "noncached_plus_output": 36528
+      },
+      "previous_all_with_v6": {
+        "calls": 50,
+        "input": 8826999,
+        "cache": 8779798,
+        "output": 16532,
+        "total": 8843531,
+        "noncached_plus_output": 63733
+      },
+      "pi": {
+        "calls": 40,
+        "input": 8553512,
+        "cache": 8529633,
+        "output": 9439,
+        "total": 8562951,
+        "noncached_plus_output": 33318
+      }
+    },
+    "cutoff": "end of verification, before writing the report, UTC",
+    "denominator": 2,
+    "pi_per_accepted": {
+      "input_with_cache_plus_output": 4281475.5,
+      "cache_read": 4264816.5,
+      "noncached_plus_output": 16659
+    }
+  }
+}

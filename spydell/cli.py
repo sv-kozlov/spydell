@@ -14,6 +14,12 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
+def format_pi(view, *, root=None, files=None, role=None, session=None, recipient=None):
+    from .handoff import prepare
+
+    return prepare(view, root, files, role, legacy=True, session=session, recipient=recipient)["prompt"]
+
+
 def format_init(result):
     goals = {"missing": "не найдена", "declared": "найдена", "conflict": "есть расхождения"}
     lines = [f"Проект: {result['project_name']}",
@@ -23,6 +29,12 @@ def format_init(result):
              f"Цель: {goals[result['goal']['status']]}; подтверждение не проверено.",
              f"Дальше: {result['next']}"]
     lines.extend('Требует внимания: ' + issue for issue in result['issues'])
+    info = result.get("delegation", {})
+    for purpose, title in (("review", "Внешнее ревью"), ("tasks", "Внешнее исполнение")):
+        if purpose in info:
+            state = info[purpose]
+            lines.append(title + " — " + (state["question"] or (
+                "не требуется" if state["status"] == "unavailable" else state["selected"]["agent"])))
     return '\n'.join(lines)
 
 
@@ -109,6 +121,12 @@ def parser():
     docs.add_argument("path", type=Path)
     docs.add_argument("--map", type=Path)
 
+    delegate = commands.add_parser("delegate", help="Проверить сохранённые ответы исполнителя без обращения к модели")
+    mode = delegate.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--contract", type=Path, help="Договор ведущего из файла JSON")
+    mode.add_argument("--summary", action="store_true", help="Сводка по принятым задачам и расходу")
+    delegate.add_argument("--run-tests", action="store_true",
+                          help="Запустить доверенный Python-код и тесты в копии без системной изоляции")
     commands.add_parser("mcp", help="Локальный MCP по stdio")
     commands.add_parser("facts", help="Сформировать отчёт по снимку тестов и условиям из stdin без модели")
     codex = commands.add_parser("codex", help="Передать поручения JSONL в отдельную сессию Codex")
@@ -116,6 +134,9 @@ def parser():
     codex.add_argument("--workspace-write", dest="writable", action="store_true",
                        help="Разрешить запись в рабочей папке для порученной реализации")
     init = commands.add_parser("init", help="Создать отсутствующую структуру Spydell")
+    for purpose in ("review", "tasks"):
+        init.add_argument("--" + purpose + "-agent", dest=purpose, nargs="+", metavar="NAME",
+                          help="Клиент [провайдер [модель]] либо off при отсутствии исполнителя")
     init.add_argument("--json", action="store_true", dest="init_json", help="Вывести результат в JSON")
     commands.add_parser("ids-export", help="Собрать ведомость назначенных идентификаторов")
     bundle = commands.add_parser("bundle-create", help="Записать связанные ресурсы и матрицу")
@@ -139,7 +160,16 @@ def parser():
             else "Проверить пакет или выбрать шаг проекта через next",
         )
         if name == "execute":
-            cmd.add_argument(
+            output = cmd.add_mutually_exclusive_group()
+            output.add_argument("--pi", action="store_true",
+                                help="Подготовить поручение context или handoff для Pi")
+            output.add_argument("--delegate", action="store_true", help="Подготовить поручение любого клиента в JSON")
+            from .handoff import ROLES
+
+            cmd.add_argument("--role", choices=ROLES)
+            cmd.add_argument("--agent-files", "--pi-files", dest="pi_files", metavar="JSON",
+                             help="Список доступных файлов и задание, - для stdin")
+            output.add_argument(
                 "--markdown",
                 action="store_true",
                 help="Вывести черновик next, matrix или report в Markdown",
@@ -215,10 +245,17 @@ def main():
             print(encode(report))
             return 0 if report["valid"] else 1
         if command == "review":
+            if args["request"] in ("providers", "models", "doctor", "status", "configure"):
+                from .review_diagnostics import diagnose
+
+                result = diagnose(args)
+                print(encode(result))
+                return int("error" in result or any("error" in row for row in result.get("routes", [])))
             from .review import run
 
-            print(encode(run(args)))
-            return 0
+            result = run(args)
+            print(encode(result))
+            return int(args["request"] == "test" and result.get("generation") is not True)
         reader = Reader(
             Project(args.pop("root"), args.pop("planning_root"), args.pop("store"))
         )
@@ -227,6 +264,24 @@ def main():
 
             print(encode(diagnostics(reader.project, **args)))
             return 0
+        if command == "delegate":
+            from .delegate import evaluate, summary
+            from .formats import decode_json
+            from .observations import _read
+
+            raw = sys.stdin.buffer.read(4_000_001)
+            if len(raw) > 4_000_000:
+                raise ValueError("Журнал больше 4 МБ")
+            record = decode_json(raw.decode())
+            if args["summary"]:
+                if args["run_tests"]:
+                    raise ValueError("Для сводки не запускают тесты")
+                result = summary(record)
+            else:
+                contract = decode_json(_read(args["contract"].absolute()).decode())
+                result = evaluate(reader.project.root, contract, record, args["run_tests"])
+            print(encode(result))
+            return 0 if result.get("complete", result.get("accepted")) else 1
         if command == "facts":
             from .formats import decode_json
             from .observations import ObservationCheck
@@ -243,7 +298,12 @@ def main():
 
             asyncio.run(serve(reader))
         elif command == "init":
+            from .agents import configure
+
             data = reader.call("init", {})
+            if "delegation" in data:
+                interactive = sys.stdin.isatty() and sys.stdout.isatty() and not args.get("init_json")
+                configure(reader.project.root, data["delegation"], args, interactive)
             print(encode(data) if args.get("init_json") or not sys.stdout.isatty() or 'project_name' not in data else format_init(data))
             return 0 if data.get("complete") else 1
         elif command == "ids-export":
@@ -284,12 +344,28 @@ def main():
             if args.get("operation") in ("resource", "resource_edit") and "resource" in args:
                 args["resource"] = json.loads(args["resource"])
             render = args.pop("markdown", False)
+            pi = args.pop("pi", False)
+            pi_files = args.pop("pi_files", None)
+            delegate = args.pop("delegate", False)
+            role = args.pop("role", None)
+            if (pi_files is not None or role) and not (pi or delegate):
+                raise ValueError("Для списка файлов или роли нужно --delegate или --pi")
+            if (pi or delegate) and (args.get("operation") not in ("context", "handoff") or "brief" in args):
+                raise ValueError("Передача доступна только для context и handoff задачи")
             if render and "brief" in args:
                 raise ValueError("Для краткой сверки уберите --markdown")
             if render and args.get("operation") not in ("matrix", "report", "next"):
                 raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
-            if render:
+            if delegate or pi:
+                address = dict(session=args.get("session"), recipient=args.get("recipient"))
+            if delegate:
+                from .handoff import prepare
+
+                print(encode(prepare(data, reader.project.root, pi_files, role, **address)))
+            elif pi:
+                print(format_pi(data, root=reader.project.root, files=pi_files, role=role, **address))
+            elif render:
                 from .artifacts import markdown
 
                 if "operation" not in data:

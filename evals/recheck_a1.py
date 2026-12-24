@@ -19,7 +19,17 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
+REVISION = "5572bb38b0787c6c02eb027ac7cb00020bfd6d1b5041aaa7831172a4914e9899"
+# Independent baseline for the public and anonymized representations of A1.
+HISTORICAL_REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
+ADDED_CASES = frozenset({"Q75", "Q76"})
+EXPECTED_CHECKS = 225 + len(ADDED_CASES)
+
+
+def expected_gaps(revision):
+    return ADDED_CASES if revision == HISTORICAL_REVISION else frozenset()
+
+
 MIGRATION = "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
 CHECKS = {
     134: [

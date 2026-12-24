@@ -1,0 +1,1099 @@
+{
+  "date": "2026-12-24",
+  "provider": "opencode-go",
+  "pi": "1.10.0",
+  "source": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+  "delivery": "check handoff --pi",
+  "tools": [
+    "read"
+  ],
+  "catalog": "Spydell 16",
+  "reasoning": "low",
+  "used_for_acceptance": false,
+  "savant": {
+    "attempts": [
+      {
+        "job": "strict",
+        "id": "subq-savant-1.5",
+        "provider": "opencode-go",
+        "request_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+        "prompt_sha256": "3d9e5c8af82aa7570aed1ef4aedcbd186a008c78104ce91608a12e6817f94486",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/review.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+            "chars": 14422,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/formats.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "cb909cc96175f1b23d38df19d8df9283a2ac882673883d3ac260b7e6d51d2269",
+            "chars": 381,
+            "delivered": 2
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 4197
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 10397
+          }
+        ],
+        "stop": "stop",
+        "seconds": 12.8,
+        "usage": {
+          "input": 9389,
+          "output": 1237,
+          "cacheRead": 3968,
+          "cacheWrite": 0,
+          "reasoning": 881,
+          "totalTokens": 14594
+        },
+        "solution_sha256": "368084143e6eb38956e585cefbe49e3867383187d0cf5cee97ab011a516b39ec"
+      },
+      {
+        "job": "wave",
+        "id": "subq-savant-1.5",
+        "provider": "opencode-go",
+        "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+        "prompt_sha256": "5bde58395093ad025eaf3031ca30d2a33d3c76a80ddd6a1426a3f9671494cadc",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-system.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00",
+            "chars": 1173,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/review.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+            "chars": 14422,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 4431
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 11208
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 16433
+          }
+        ],
+        "stop": "length",
+        "seconds": 72.7,
+        "usage": {
+          "input": 11305,
+          "output": 7455,
+          "cacheRead": 13312,
+          "cacheWrite": 0,
+          "reasoning": 7094,
+          "totalTokens": 32072
+        },
+        "solution_sha256": "7f93d29165f4035db37ca1ba6380f4c85b557ef7c2582fe7f69dcdeacd305186"
+      },
+      {
+        "job": "wave-second",
+        "id": "subq-savant-1.5",
+        "provider": "opencode-go",
+        "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+        "prompt_sha256": "5bde58395093ad025eaf3031ca30d2a33d3c76a80ddd6a1426a3f9671494cadc",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 8500,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-system.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00",
+            "chars": 1173,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/review.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+            "chars": 14422,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 4338
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 11934
+          }
+        ],
+        "stop": "stop",
+        "seconds": 28.6,
+        "usage": {
+          "input": 9151,
+          "output": 3025,
+          "cacheRead": 4096,
+          "cacheWrite": 0,
+          "reasoning": 2400,
+          "totalTokens": 16272
+        },
+        "solution_sha256": "db2dbe9fdffc57ebcb1062dce22c10aa25afe532c598255cfe5aebbf32e2c4b9"
+      },
+      {
+        "job": "markdown",
+        "id": "subq-savant-1.5",
+        "provider": "opencode-go",
+        "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+        "prompt_sha256": "f32e43d6c235641e319c667c93960509f3ed2469eac42b67843c63150c09a667",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/trace.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "fde3d3a6f2efb4114900bf122800a14fcd276f736232c86008a6f0b1a87b13c8",
+            "chars": 16695,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 4852
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 11569
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 16860
+          }
+        ],
+        "stop": "length",
+        "seconds": 61.3,
+        "usage": {
+          "input": 11803,
+          "output": 6502,
+          "cacheRead": 14976,
+          "cacheWrite": 0,
+          "reasoning": 6164,
+          "totalTokens": 33281
+        },
+        "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "job": "markdown-second",
+        "id": "subq-savant-1.5",
+        "provider": "opencode-go",
+        "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+        "prompt_sha256": "f32e43d6c235641e319c667c93960509f3ed2469eac42b67843c63150c09a667",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 8500,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/trace.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "fde3d3a6f2efb4114900bf122800a14fcd276f736232c86008a6f0b1a87b13c8",
+            "chars": 16695,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "skills/spydell/references/execution.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "6eacd1fa2ae19d608356e14e7c050fbfe13890d354fdd299e4ea2f2f97c6709e",
+            "chars": 6873,
+            "delivered": 3
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": 120,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 4777
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 10535
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 14484
+          },
+          {
+            "n": 4,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "subq-savant-1.5",
+            "receipt": 23053
+          }
+        ],
+        "stop": "length",
+        "seconds": 88.2,
+        "usage": {
+          "input": 14682,
+          "output": 10647,
+          "cacheRead": 27520,
+          "cacheWrite": 0,
+          "reasoning": 10252,
+          "totalTokens": 52849
+        },
+        "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "executor_tokens": {
+      "input": 56330,
+      "output": 28866,
+      "cacheRead": 63872,
+      "cacheWrite": 0,
+      "reasoning": 26791,
+      "totalTokens": 149068
+    },
+    "common": {
+      "strictOnly": [
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ],
+      "pair": [
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ]
+    },
+    "accepted": [
+      "strict",
+      "wave"
+    ],
+    "accepted_without_edits": [
+      "strict",
+      "wave"
+    ],
+    "external_internal_correct_before": [
+      18,
+      18
+    ],
+    "external_internal_correct_after": [
+      18,
+      18
+    ]
+  },
+  "deepseek": {
+    "attempts": [
+      {
+        "job": "strict",
+        "id": "deepseek-v4.1-flash",
+        "provider": "opencode-go",
+        "request_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+        "prompt_sha256": "3d9e5c8af82aa7570aed1ef4aedcbd186a008c78104ce91608a12e6817f94486",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "spydell/review.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+            "chars": 14422,
+            "delivered": 3
+          },
+          {
+            "path": "spydell/formats.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "cb909cc96175f1b23d38df19d8df9283a2ac882673883d3ac260b7e6d51d2269",
+            "chars": 381,
+            "delivered": 3
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 4178
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 5947
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 10630
+          }
+        ],
+        "stop": "stop",
+        "seconds": 8.6,
+        "usage": {
+          "input": 9732,
+          "output": 1423,
+          "cacheRead": 9600,
+          "cacheWrite": 0,
+          "reasoning": 970,
+          "totalTokens": 20755
+        },
+        "solution_sha256": "06c9f30d2f37089024f96069559cd6a014b263465c2fae30e08d0eebb4e3001d"
+      },
+      {
+        "job": "wave",
+        "id": "deepseek-v4.1-flash",
+        "provider": "opencode-go",
+        "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+        "prompt_sha256": "5bde58395093ad025eaf3031ca30d2a33d3c76a80ddd6a1426a3f9671494cadc",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-system.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00",
+            "chars": 1173,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/review.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "56e03a17405328aab5975ff1b3b319b4cec3c4b2b374b4a599d38e6e6bd35ca4",
+            "chars": 14422,
+            "delivered": 3
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 4329
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 5673
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 11645
+          }
+        ],
+        "stop": "stop",
+        "seconds": 23.9,
+        "usage": {
+          "input": 9162,
+          "output": 2757,
+          "cacheRead": 9728,
+          "cacheWrite": 0,
+          "reasoning": 2166,
+          "totalTokens": 21647
+        },
+        "solution_sha256": "b9a99666f1d3f0582d39887983cea21d39f794a0453e9d196417a8dbe66c4a65"
+      },
+      {
+        "job": "markdown",
+        "id": "deepseek-v4.1-flash",
+        "provider": "opencode-go",
+        "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+        "prompt_sha256": "f32e43d6c235641e319c667c93960509f3ed2469eac42b67843c63150c09a667",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 5200,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/trace.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "fde3d3a6f2efb4114900bf122800a14fcd276f736232c86008a6f0b1a87b13c8",
+            "chars": 16695,
+            "delivered": 3
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 4784
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 6445
+          },
+          {
+            "n": 3,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 12459
+          },
+          {
+            "n": 4,
+            "reasoning": "low",
+            "max": 5200,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 17706
+          }
+        ],
+        "stop": "length",
+        "seconds": 55.9,
+        "usage": {
+          "input": 22613,
+          "output": 7389,
+          "cacheRead": 11392,
+          "cacheWrite": 0,
+          "reasoning": 6669,
+          "totalTokens": 41394
+        },
+        "solution_sha256": "c40d626040383599364836ba7c1ceb3393cc933a8cd6daba02a0322f6c52dbde"
+      },
+      {
+        "job": "markdown-second",
+        "id": "deepseek-v4.1-flash",
+        "provider": "opencode-go",
+        "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+        "prompt_sha256": "f32e43d6c235641e319c667c93960509f3ed2469eac42b67843c63150c09a667",
+        "system_sha256": "8e3f48c8e5d055785d849eae62d2ea46c08fc34a0989f2a3f4b74f01568945a8",
+        "system_chars": 7214,
+        "maxTokens": 8500,
+        "reads": [
+          {
+            "path": "skills/spydell-implement/SKILL.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+            "chars": 3035,
+            "delivered": 2
+          },
+          {
+            "path": "skills/spydell/references/profiles-contract.md",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+            "chars": 2317,
+            "delivered": 2
+          },
+          {
+            "path": "spydell/trace.py",
+            "offset": 1,
+            "limit": null,
+            "ok": true,
+            "full": true,
+            "sha256": "fde3d3a6f2efb4114900bf122800a14fcd276f736232c86008a6f0b1a87b13c8",
+            "chars": 16695,
+            "delivered": 2
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          },
+          {
+            "path": "outside-manifest",
+            "offset": 1,
+            "limit": null,
+            "ok": false
+          }
+        ],
+        "requests": [
+          {
+            "n": 1,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 5138
+          },
+          {
+            "n": 2,
+            "reasoning": "low",
+            "max": 8500,
+            "http": 200,
+            "served": "deepseek-v4.1-flash",
+            "receipt": 16056
+          }
+        ],
+        "stop": "stop",
+        "seconds": 31.6,
+        "usage": {
+          "input": 6233,
+          "output": 5745,
+          "cacheRead": 9216,
+          "cacheWrite": 0,
+          "reasoning": 4474,
+          "totalTokens": 21194
+        },
+        "solution_sha256": "b7d34a8d3eb4c85c63fc5c1b0e0358a27340df7fcf1e817dfecc2fba78b25043"
+      }
+    ],
+    "executor_tokens": {
+      "input": 47740,
+      "output": 17314,
+      "cacheRead": 39936,
+      "cacheWrite": 0,
+      "reasoning": 14279,
+      "totalTokens": 104990
+    },
+    "common": {
+      "raw": [
+        "test_comment",
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_indented_matrix_does_not_supply_coverage",
+        "test_inline",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_markdown_examples_are_not_evidence",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ],
+      "accepted": [
+        "test_comment",
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_indented_matrix_does_not_supply_coverage",
+        "test_inline",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_markdown_examples_are_not_evidence",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ],
+      "corrected": [
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ],
+      "final": [
+        "test_comment",
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_indented_matrix_does_not_supply_coverage",
+        "test_inline",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_markdown_examples_are_not_evidence",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ],
+      "pair": [
+        "test_duplicate_request_keys_do_not_start_review",
+        "test_internal_does_not_replace_missing_wave_inputs",
+        "test_internal_only_for_ordinary_wave",
+        "test_legacy_build_and_duplicate",
+        "test_legacy_statuses_are_normalized_and_original_is_retained",
+        "test_minimal_materials_redaction_and_project_boundary",
+        "test_reject_incomplete_wave_and_unsafe_combination",
+        "test_stream",
+        "test_wave_versions_reuse_and_feedback"
+      ]
+    },
+    "accepted": [
+      "strict",
+      "wave",
+      "markdown"
+    ],
+    "accepted_without_edits": [
+      "strict"
+    ],
+    "external_internal_correct_before": [
+      6,
+      18
+    ],
+    "external_internal_correct_after": [
+      18,
+      18
+    ],
+    "markdown_extra": {
+      "cases": [
+        "<!--\n~~~\n-->\n| real |",
+        "<!--\n    -->\n| real |",
+        "<!--\n~~~\n-->\n| real |\n~~~\n| code |\n~~~"
+      ],
+      "expected": "only nonempty line 4 = | real | except case 2 line 3",
+      "before": 0,
+      "after": 3,
+      "edit": "guard indented lines and fence detection with not comment"
+    },
+    "wave_edit": "check wave fields before clean(material) in _part"
+  },
+  "leader": {
+    "models": [
+      "gpt-6.3-astra"
+    ],
+    "setup": {
+      "start": "10:54:25",
+      "end": "10:56:47",
+      "calls": 13,
+      "input_including_cache": 1183482,
+      "cached_input": 1171057,
+      "output": 5333,
+      "uncached_plus_output": 17758,
+      "total": 1188815
+    },
+    "aggregate": {
+      "start": "11:04:12",
+      "end": "11:04:44",
+      "calls": 3,
+      "input_including_cache": 321146,
+      "cached_input": 318643,
+      "output": 1679,
+      "uncached_plus_output": 4182,
+      "total": 322825
+    },
+    "savant": {
+      "start": "10:56:52",
+      "end": "11:01:26",
+      "calls": 18,
+      "input_including_cache": 1787729,
+      "cached_input": 1783163,
+      "output": 1484,
+      "uncached_plus_output": 6050,
+      "total": 1789213
+    },
+    "deepseek": {
+      "start": "11:01:30",
+      "end": "11:04:03",
+      "calls": 14,
+      "input_including_cache": 1447116,
+      "cached_input": 1442771,
+      "output": 1786,
+      "uncached_plus_output": 6131,
+      "total": 1448902
+    },
+    "all": {
+      "start": "10:54:25",
+      "end": "11:04:44",
+      "calls": 48,
+      "input_including_cache": 4739473,
+      "cached_input": 4715634,
+      "output": 10282,
+      "uncached_plus_output": 34121,
+      "total": 4749755
+    }
+  }
+}

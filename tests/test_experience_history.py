@@ -172,8 +172,11 @@ class HistoryTests(unittest.TestCase):
             self.assertGreater(report["evidence_issues"], 0)
             self.assertEqual(obs.summary([obs.report(bound, ROOT)])["observed_checks"], 0)
         self.assertEqual(report["ambiguous_matrix_lines"], [])
-        self.assertEqual(len(report["checks"]), 225)
-        self.assertFalse(any(v["status"] == "missing" for v in report["checks"].values()))
+        from evals.recheck_a1 import EXPECTED_CHECKS, expected_gaps
+        checks = report["checks"]
+        self.assertEqual(len(checks), EXPECTED_CHECKS)
+        self.assertEqual({k for k, v in checks.items() if v["status"] == "missing"},
+                         {obs.ident(k) for k in expected_gaps(recorded)})
         self.assertEqual(
             obs.report(bound, self.root)["data"]["scope_reason"], "different_root"
         )

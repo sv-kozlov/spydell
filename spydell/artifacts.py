@@ -326,6 +326,9 @@ def _task_view(
         view["glossary"] = {key: value for key, value in vocabulary.items() if value}
     if action and task in tasks:
         from .assignments import prepare
+        from .agents import policy
+
+        view["delegation"] = policy(project.root)
 
         try:
             view["assignment"] = prepare(

@@ -105,8 +105,26 @@ def owner(db):
     return machine, project, json.loads(raw)
 
 
+DEFAULT_MAXIMUM = 10_000  # 0.01 USD in micro-USD
+
+
+def route_defaults(route):
+    """Apply the initial cap to new drafts only. Never amend an active policy."""
+    result = dict(route)
+    result.setdefault("maximum", 0 if result["mode"] == "free" else DEFAULT_MAXIMUM)
+    return result
+
+
 def approve(path, policy):
     """Explicit owner decision, never called from a review or a reader."""
+    for route in policy.get("routes", []):
+        # Only the name of a credential variable belongs in an operator policy.
+        require(not {str(key).lower() for key in route} &
+                {"api_key", "key", "secret", "token", "authorization", "password", "headers"},
+                "secret")
+        if "api_key_env" in route:
+            require(isinstance(route["api_key_env"], str)
+                    and re.fullmatch(r"[A-Z][A-Z0-9_]*_API_KEY", route["api_key_env"]), "key")
     with transaction(path) as db:
         machine, project, raw = _identity(db)
         old = json.loads(raw) if raw else {}

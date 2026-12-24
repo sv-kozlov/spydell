@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-24",
+  "provider": "opencode-go",
+  "model": "subq-savant-1.5",
+  "pi": "1.10.0",
+  "source_commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+  "tools": false,
+  "baseline": "savant-pi-development.json",
+  "catalog": {
+    "total": 131,
+    "spydell": 16,
+    "go": 46
+  },
+  "attempts": [
+    {
+      "attempt": "strict",
+      "task": "strict",
+      "request_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+      "prompt_sha256": "0767f584c7327854de5b23e46b229d44b7cb0ed9f4fa455fd43ddd14f80829da",
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "http": 200,
+      "stop": "stop",
+      "seconds": 10,
+      "content_length": 796,
+      "tokens": {
+        "input": 3095,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 875,
+        "reasoning": 679,
+        "totalTokens": 3970
+      },
+      "solution_sha256": "368084143e6eb38956e585cefbe49e3867383187d0cf5cee97ab011a516b39ec"
+    },
+    {
+      "attempt": "wave",
+      "task": "wave",
+      "request_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "prompt_sha256": "9b28b36357a669c3476b834d774190436206054c676eb6d0acd5644115031151",
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+      },
+      "http": 200,
+      "stop": "stop",
+      "seconds": 32.3,
+      "content_length": 1981,
+      "tokens": {
+        "input": 2918,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 4145,
+        "reasoning": 3670,
+        "totalTokens": 7063
+      },
+      "solution_sha256": "13a950a3e94b354117b75f275d35fcd44af3dacba3fee27b74bdb24a354f2500"
+    },
+    {
+      "attempt": "markdown",
+      "task": "markdown",
+      "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "prompt_sha256": "3ffd38bba4b0433a9c48eb90f775982ccba71d031054ea01b4386601aa4f920e",
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "http": 200,
+      "stop": "length",
+      "seconds": 40.2,
+      "content_length": 0,
+      "tokens": {
+        "input": 3719,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 5200,
+        "reasoning": 5200,
+        "totalTokens": 8919
+      },
+      "solution_sha256": null
+    },
+    {
+      "attempt": "markdown-second",
+      "task": "markdown",
+      "request_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "prompt_sha256": "3ffd38bba4b0433a9c48eb90f775982ccba71d031054ea01b4386601aa4f920e",
+      "sources": {
+        "spydell-implement/SKILL.md": "e4d1e5f2188fe4e1cd5ca1c140db95627defb7c92d2a8fdde28cd1df49303e64",
+        "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+      },
+      "http": 200,
+      "stop": "length",
+      "seconds": 61.7,
+      "content_length": 0,
+      "tokens": {
+        "input": 3719,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 8500,
+        "reasoning": 8500,
+        "totalTokens": 12219
+      },
+      "solution_sha256": null
+    }
+  ],
+  "executor_tokens": {
+    "input": 13451,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 18720,
+    "reasoning": 18049,
+    "totalTokens": 32171
+  },
+  "used_for_acceptance": false,
+  "common_tests_passed": {
+    "corrected": [
+      "test_duplicate_request_keys_do_not_start_review",
+      "test_internal_does_not_replace_missing_wave_inputs",
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_stream",
+      "test_wave_versions_reuse_and_feedback"
+    ],
+    "first": [
+      "test_duplicate_request_keys_do_not_start_review",
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_stream",
+      "test_wave_versions_reuse_and_feedback"
+    ],
+    "pair": [
+      "test_duplicate_request_keys_do_not_start_review",
+      "test_internal_does_not_replace_missing_wave_inputs",
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_stream",
+      "test_wave_versions_reuse_and_feedback"
+    ]
+  },
+  "accepted": [
+    "strict",
+    "wave"
+  ],
+  "accepted_without_edit": [
+    "strict"
+  ],
+  "unresolved": [
+    "markdown"
+  ],
+  "manual_correction": "wave: check required fields before clean(material) in _part, experiment only",
+  "extra_checks": {
+    "wave": {
+      "original": {
+        "integration": 24,
+        "materials": 12
+      },
+      "corrected": {
+        "integration": 36
+      }
+    }
+  },
+  "leader": {
+    "models": [
+      "gpt-6.3-astra"
+    ],
+    "setup": {
+      "start": "10:41:13",
+      "end": "10:45:26",
+      "calls": 24,
+      "input_including_cache": 2096470,
+      "cached_input": 2039408,
+      "output": 9637,
+      "uncached_plus_output": 66699,
+      "total": 2106107
+    },
+    "experiment": {
+      "start": "10:45:34",
+      "end": "10:48:45",
+      "calls": 23,
+      "input_including_cache": 1647539,
+      "cached_input": 1637123,
+      "output": 4225,
+      "uncached_plus_output": 14641,
+      "total": 1651764
+    },
+    "combined": {
+      "start": "10:41:13",
+      "end": "10:48:45",
+      "calls": 47,
+      "input_including_cache": 3744009,
+      "cached_input": 3676531,
+      "output": 13862,
+      "uncached_plus_output": 81340,
+      "total": 3757871
+    }
+  },
+  "limits": {
+    "first": 5200,
+    "second": 8500,
+    "reasoning": "low"
+  },
+  "delivery": "check handoff --pi --include-instructions",
+  "catalog_scope": "Pi resource loader only, no global catalogue in model input",
+  "leader_scope": "UTC, through benchmark validation, excludes report and final message",
+  "input_template": "Pi prompt followed by original task verbatim",
+  "setup_files": {
+    "spydell/cli.py": "27a7dbc15385c69fa6a23e39d70f0f9cf2b89cb0756a2f5a7b9a304d3ce3bb50",
+    "spydell/assignments.py": "bc702aac100880cf7891c6c2f8b270a3ebfee054917e674a8bee58aace104f04"
+  },
+  "offline_read_only": {
+    "requests": 0,
+    "visible_skills": 114,
+    "system_characters": 68450,
+    "references_prompt_characters": 3583,
+    "matched_hashes": [
+      "spydell-implement/SKILL.md",
+      "spydell/references/profiles-contract.md"
+    ],
+    "restored": true
+  }
+}
