@@ -23,6 +23,7 @@ packages = ["spydell"]
 "skills/spydell/references/link-types.md" = "spydell/guides/link-types.md"
 "skills/spydell/references/dialogue.md" = "spydell/guides/dialogue.md"
 "skills/spydell/references/preparation.md" = "spydell/guides/preparation.md"
+"skills/spydell/references/engineering.md" = "spydell/guides/engineering.md"
 "skills/spydell/references/tickets.md" = "spydell/guides/tickets.md"
 "skills/spydell/references/execution.md" = "spydell/guides/execution.md"
 "skills/spydell/references/verification.md" = "spydell/guides/verification.md"

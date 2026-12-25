@@ -94,9 +94,13 @@ class RoutingEvalTests(unittest.TestCase):
         command = run.call_args.args[0]
         self.assertEqual(command[:3], ["pi", "--model", "provider/free"])
         for flag in ("--no-session", "--no-extensions", "--no-mcp", "--no-skills",
-                     "--no-prompt-templates", "--no-context-files", "--no-tools"):
+                     "--no-prompt-templates", "--no-context-files", "--no-tools", "--no-approve"):
             self.assertIn(flag, command)
-        self.assertEqual(command[-1], "запрос")
+        role = command[command.index("--system-prompt") + 1]
+        self.assertIn("Классифицируй", role)
+        self.assertNotIn("spydell", role.lower())
+        self.assertEqual(command[command.index("--thinking") + 1], "medium")
+        self.assertEqual(command[-2:], ["-p", "запрос"])
         self.assertEqual(run.call_args.kwargs["timeout"], 7)
 
     def test_pi_without_api_key_reports_model_and_partial_failure(self):

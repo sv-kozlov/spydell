@@ -113,7 +113,7 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 
 ### Matt Pocock
 
-Spydell использует `research`, `prototype`, `tdd`, `diagnosing-bugs`
+Spydell использует `research`, `prototype`, `codebase-design`, `tdd`, `diagnosing-bugs`
 и `code-review`; по условиям — `wayfinder`. Они ставятся из marketplace Matt:
 
 ```bash
@@ -134,8 +134,7 @@ codex plugin add mattpocock-skills@mattpocock
 `wayfinder`, `to-spec`, `to-tickets`, `grill-me`, `handoff` и ряд других помечены
 `disable-model-invocation`: агент не может вызвать их сам. Когда процессу нужен Wayfinder,
 Spydell готовит передачу и просит пользователя запустить `/wayfinder` (Claude Code)
-или `$wayfinder` (Codex). `research`, `prototype`, `tdd`,
-`diagnosing-bugs` и `code-review` агент вызывает сам.
+или `$wayfinder` (Codex). Агент сам вызывает `research` и `prototype`. Для разработки и проверки действуют [правила подключения навыков](skills/spydell/references/engineering.md#подключение-навыков).
 Затем выполните `setup-matt-pocock-skills` в проекте для выбора tracker и размещения документов;
 при использовании Spydell согласуйте его с существующими каноническими документами, не создавайте дубли.
 Опрос владельца ведут вместе [spydell-grilling](skills/spydell-grilling/SKILL.md) и [spydell-interviewer](skills/spydell-interviewer/SKILL.md). Навыки `grilling` и `grill-me` Matt в работе по Spydell не нужны.

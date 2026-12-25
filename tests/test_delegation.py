@@ -199,11 +199,11 @@ class Delegation(unittest.TestCase):
         c = self.contract()
         r = self.run_case(c, self.attempt(c))
         self.assertEqual(r["status"], "unchecked")
-        self.assertEqual(len(self.packet(previous=r["receipt"])["delivery"]["reused"]), 2)
+        self.assertCountEqual(self.packet(previous=r["receipt"])["delivery"]["reused"], self.names)
         for kwargs in ({"session": "two"}, {"generation": 1}, {"session": None}):
             self.assertFalse(self.packet(previous=r["receipt"], **kwargs)["delivery"]["reused"])
         repeated = self.run_case(c, self.attempt(c, reads=self.reads * 2))
-        self.assertEqual(repeated["repeats"], 2)
+        self.assertEqual(repeated["repeats"], len(self.reads))
         for kw in (dict(reads=[]), dict(compacted=True), dict(reads=[dict(self.reads[0], sha256="stale")])):
             self.assertEqual(self.run_case(c, self.attempt(c, **kw))["next"], "refresh")
         with self.assertRaises(ValueError):
@@ -409,7 +409,7 @@ class Delegation(unittest.TestCase):
         r = self.run_case(c, abort, dict(ok, reads=[]), execute=True)
         self.assertTrue(r["accepted"])
         self.assertEqual(r["repeats"], 0)
-        self.assertEqual(self.run_case(c, abort, ok)["repeats"], 2)
+        self.assertEqual(self.run_case(c, abort, ok)["repeats"], len(self.reads))
         with patch("spydell.delegate.check", side_effect=AssertionError):
             excess = self.run_case(c, abort, abort, ok, execute=True)
         self.assertFalse(excess["accepted"])

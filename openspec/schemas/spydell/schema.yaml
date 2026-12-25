@@ -239,7 +239,9 @@ artifacts:
     instruction: |
       Create the design document that explains HOW to implement the change.
 
-      Write the design after all applicable specs are ready. A full design is needed only when the slice
+      Follow the engineering guide for design (Spydell MCP ask source=guide, action=spec, question=engineering).
+      Write the design after all applicable specs are ready. A full design is needed when the slice
+      introduces an application or service, affects performance or monitoring requirements,
       touches a module boundary, data or migrations, concurrency, an external contract, a new dependency, or
       a choice between structurally different options. Otherwise design.md is one line —
       "No design needed: <reason>, existing mechanism: <reference>" — and nothing else; do not invent
@@ -258,8 +260,7 @@ artifacts:
       the fewer seams the better. A new seam is agreed with the user before tasks. Classify each dependency at a
       seam - in-process, locally substitutable, remote but owned, foreign external - since that decides the adapter
       and how it is tested.
-      - **Observability** (changes with production I/O): 2-4 questions the telemetry must answer, structured logs,
-      correlation IDs.
+      - **Architecture** and **Observability** follow the engineering guide.
       - **Threats** (changes handling untrusted input): a five-minute STRIDE pass - spoofing, tampering,
       repudiation, information disclosure, denial of service, elevation of privilege - and the mitigation for each
       that applies.
@@ -295,6 +296,8 @@ artifacts:
     template: tasks.md
     instruction: |
       Create the task list that breaks down the implementation work.
+      Carry the engineering criteria from design into the tasks. Use Spydell MCP ask
+      source=guide, action=tasks, question=engineering if the guide is missing.
 
       Before writing tasks, check design.md for Open Questions. If any of them
       would change what gets built, resolve them with the user first - do not
@@ -376,9 +379,12 @@ apply:
   tracks: tasks.md
   instruction: |
     Obtain Spydell's implementation rules through MCP ask with source=guide, action=implement and question="допуск".
+    Read all returned pages. Use the engineering guide before starting each task and review
+    the result against the same criteria before marking it complete. If missing, use
+    Spydell MCP ask with source=guide, action=implement and question=engineering.
     Before choosing or editing a task, call Spydell MCP execute with operation=action,
     action=implement and the current change; include task when known. Read the selected task's
-    context through operation=context. Check the returned blockers, source scenarios, current
+    context through operation=context with action=implement and the task's profiles. Check the returned blockers, source scenarios, current
     permissions and applicable project rules. Continue independent work when only a branch is blocked.
     Consider returned OpenSpec lifecycle actions at their checkpoints using current permissions;
     an action is an instruction, not proof it ran. Resolve any lifecycle configuration error.

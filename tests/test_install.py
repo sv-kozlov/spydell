@@ -94,6 +94,21 @@ class InstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "матрицей"):
             handoff.prepare(view, self.skills.resolve(), packet)
 
+    def test_installed_engineering_handoff(self):
+        import json
+        from spydell import assignments, handoff
+
+        self.invoke()
+        packet = self.base.resolve() / "files.json"
+        for action in ("spec", "implement", "verify"):
+            with self.subTest(action=action):
+                assignment = assignments.prepare(action, ["system"], "", [], False)
+                packet.write_text(json.dumps(dict(files=list(assignment["sources"]))))
+                view = dict(assignment=assignment, user_goal=action, mode="full", complete=True,
+                            cycle={"step": "act"}, version="v1")
+                receipt = handoff.prepare(view, self.skills.resolve(), packet)["delivery"]
+                self.assertIn("spydell/references/engineering.md", receipt["required"])
+
     def test_conflict_preflight_and_backed_up_replacement(self):
         target = self.skills / "spydell"
         target.mkdir(parents=True)

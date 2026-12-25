@@ -40,7 +40,9 @@ def guide(action, question):
     hits, issues = [], []
     names = ["entry", GUIDES[action]]
     query = question.strip().casefold()
-    if re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
+    if query in {"engineering", "инженерный справочник"}:
+        names = ["engineering"]
+    elif re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
         names.append("link-types")
     elif re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
         names.append("wave-review")

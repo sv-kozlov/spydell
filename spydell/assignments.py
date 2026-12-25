@@ -83,18 +83,25 @@ def task_settings(text):
     return profiles, skills
 
 
+def instruction_paths(skills, profiles):
+    """Keep delivery and receipt validation on the same list of shipped files."""
+    files = {f"{s}/SKILL.md": f"assignment_skills/{s}.md" for s in skills}
+    if {"spydell-spec", "spydell-spec-review", "spydell-implement", "spydell-verify"}.intersection(skills):
+        files["spydell/references/engineering.md"] = "guides/engineering.md"
+    if "spydell-interviewer/SKILL.md" in files:
+        files["spydell-interviewer/references/card.md"] = "guides/interview-card.md"
+    for profile in profiles:
+        files[f"spydell/references/profiles-{profile}.md"] = f"guides/profiles-{profile}.md"
+    return files
+
+
 def instructions(skills, profiles):
     """Read only allowlisted files shipped with this module, never from project root."""
     package = Path(__file__).resolve().parent
     source = (package.parent / "pyproject.toml").is_file() and not (package / "guides").exists()
     root = package.parent / "skills" if source else package
-    files = {f"{s}/SKILL.md": f"assignment_skills/{s}.md" for s in skills}
-    if "spydell-interviewer/SKILL.md" in files:
-        files["spydell-interviewer/references/card.md"] = "guides/interview-card.md"
-    for profile in profiles:
-        files[f"spydell/references/profiles-{profile}.md"] = f"guides/profiles-{profile}.md"
     result = {}
-    for name, installed in files.items():
+    for name, installed in instruction_paths(skills, profiles).items():
         path = root / (name if source else installed)
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Недоступна инструкция {name}")
@@ -153,7 +160,7 @@ def prepare(action, requested, description, rows, include, *, glossary=None):
             "Примени все тексты assignment.instructions, файлы не перечитывай."
             if include else
             "До работы прочитай по одному разу все недостающие тексты из assignment.sources "
-            "(каждый навык и профиль), по возможности одним вызовом. "
+            "по возможности одним вызовом. "
             "Используй уже полученный текст той же версии. Одного имени недостаточно. "
             "Только пути из assignment.sources отсчитывай от каталога навыков. "
             "Пути проекта считай от рабочей папки с учётом корня планирования. "

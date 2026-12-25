@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
-from .assignments import ACTIONS, PROFILES, SPECIALISTS
+from .assignments import ACTIONS, PROFILES, SPECIALISTS, instruction_paths
 from .formats import decode_json
 from .self_check import SelfCheck
 from .observations import ObservationCheck, PlanContext
@@ -112,9 +112,7 @@ def _paths(a):
             a.get("skill") != ACTIONS[action][0] or skills[0] != a["skill"] or
             not set(skills[1:]) <= set(SPECIALISTS) or not set(profiles) <= PROFILES.keys()):
         raise ValueError("Неверный состав поручения")
-    return [f"{s}/SKILL.md" for s in skills] + [
-        f"spydell/references/profiles-{p}.md" for p in profiles
-    ]
+    return list(instruction_paths(skills, profiles))
 
 
 @dataclass(frozen=True)

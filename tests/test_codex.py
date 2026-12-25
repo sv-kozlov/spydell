@@ -67,6 +67,7 @@ class CodexDelivery(unittest.TestCase):
         payload, receipt = self.session.prepare(v)
         self.assertEqual(v, initial)
         self.assertEqual(set(receipt["sent"]), {"spydell-verify/SKILL.md", "spydell-qa/SKILL.md",
+                                                "spydell/references/engineering.md",
                                                 "spydell/references/profiles-user.md"})
         self.assertNotIn("instructions", payload["assignment"])
         self.assertNotIn("sources", payload["assignment"])
@@ -92,11 +93,11 @@ class CodexDelivery(unittest.TestCase):
         receipt = self.session.prepare(mixed)[1]
         self.assertEqual(set(receipt["sent"]), {"spydell-ui-review/SKILL.md",
                                                 "spydell/references/profiles-contract.md"})
-        self.assertEqual(len(receipt["reused"]), 3)
+        self.assertEqual(set(receipt["reused"]), set(initial["assignment"]["sources"]))
         fresh = Harness(self.rpc, "t2")
         with self.assertRaises(ValueError):
             fresh.prepare(again)
-        self.assertEqual(len(fresh.prepare(fixture())[1]["sent"]), 3)
+        self.assertEqual(set(fresh.prepare(fixture())[1]["sent"]), set(initial["assignment"]["sources"]))
 
     def test_codex_compaction(self):
         v = fixture()
@@ -112,7 +113,7 @@ class CodexDelivery(unittest.TestCase):
             self.session.confirm(v, receipt)
             self.assertIsNone(self.session.previous)
             _, receipt = self.session.prepare(v)
-            self.assertEqual(len(receipt["sent"]), 3)
+            self.assertEqual(set(receipt["sent"]), set(v["assignment"]["sources"]))
             self.session.confirm(v, receipt)
         body = next(iter(v["assignment"]["instructions"].values()))
         self.assertEqual(self.session.rereads("ok"), [])

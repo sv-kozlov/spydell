@@ -426,6 +426,12 @@ The service MUST retry safely.
                         self.assertEqual((a["action"], a["skill"], a["profiles"]), (action, skill, [profile]))
                         self.assertIn("name: " + skill, a["instructions"][skill + "/SKILL.md"])
                         self.assertIn("spydell/references/profiles-" + profile + ".md", a["instructions"])
+                        engineering = "spydell/references/engineering.md"
+                        if action in ("spec", "implement", "verify"):
+                            expected = Path(__file__).resolve().parents[1] / "skills" / engineering
+                            self.assertEqual(a["instructions"][engineering], expected.read_text())
+                        else:
+                            self.assertNotIn(engineering, a["sources"])
                         self.assertEqual(list(a["criteria"]), [profile])
                         self.assertIn("defer", v["rows"][0]["criteria"])
                         self.assertNotIn("Reject", str(v["rows"]))
@@ -463,6 +469,7 @@ The service MUST retry safely.
                 self.assertNotIn("instructions", a)
                 self.assertEqual(set(a["sources"]), {
                     "spydell-verify/SKILL.md", "spydell-qa/SKILL.md",
+                    "spydell/references/engineering.md",
                     "spydell/references/profiles-user.md", "spydell/references/profiles-contract.md",
                 })
                 self.assertIn("по одному разу", a["loading_rule"])

@@ -82,9 +82,11 @@ def ask(base_url, key, model, content, timeout=120):
 
 def ask_pi(executable, model, content, timeout=120):
     """Use a fresh noninteractive Pi session without tools or additional context."""
+    # Disabling tools alone leaves Pi's coding role in the system prompt.
     command = [executable, "--model", model, "--no-session", "--no-extensions", "--no-mcp",
                "--no-skills", "--no-prompt-templates", "--no-context-files", "--no-approve",
-               "--no-tools", "--thinking", "off", "-p", content]
+               "--no-tools", "--system-prompt", "Выбирай навык по переданным правилам. Классифицируй запрос без его выполнения.",
+               "--thinking", "medium", "-p", content]
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
     if result.returncode:
         raise ValueError(f"Pi exited {result.returncode}: {result.stderr.strip()[:500]}")

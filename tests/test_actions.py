@@ -172,6 +172,10 @@ class ActionChecks(Sandbox):
 
     def test_guides_are_scoped_and_recoverable(self):
         reader = Reader(self.project)
+        engineering = reader.call("ask", {"source": "guide", "action": "implement", "question": "engineering"})
+        self.assertTrue(engineering["complete"], engineering["issues"])
+        self.assertEqual({h["path"] for h in engineering["hits"]}, {"skills/spydell/references/engineering.md"})
+        self.assertIn("## Отдельная проверка избыточности", str(engineering["hits"]))
         for action in GUIDES:
             guide = reader.call(
                 "ask", {"source": "guide", "question": "правила", "action": action}

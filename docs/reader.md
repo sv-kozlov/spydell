@@ -222,6 +222,7 @@ MVP: 2.1
 ```bash
 spydell check action --action implement --change own-agent-workflow --task 3.1
 spydell ask 'методики' --source guide --action explore
+spydell ask engineering --source guide --action implement
 spydell ask 'методика ТРИЗ' --source guide --action explore
 spydell ask 'синхронизация' --source guide --action finish
 spydell check incoming --change own-agent-workflow --path openspec/changes/own-agent-workflow/design.md
@@ -408,6 +409,10 @@ Spydell сверяет отобранные файлы с текстом и до
 
 Используйте доверенный список обычных текстовых файлов без ссылок и скрытых путей. До 256 файлов, до 1 МБ каждый и 4 МБ всего. Размер `request` до 64 КиБ. Поручение раскрывает имена и текст задания. Содержимое прочих файлов к нему не добавляется. Список действует для текущей передачи, не заменяет ограничений инструмента и не подтверждает чтение моделью. При изменении исходников или восстановлении контекста сформируйте его заново.
 
+### Инженерный справочник
+
+При подготовке спецификации, реализации, проверке и назначенном ревью спецификаций [справочник](../skills/spydell/references/engineering.md) входит в `assignment.sources`. С `include_instructions=true` агент получает его текст вместе с остальными инструкциями. Для отдельного чтения через CLI используйте `spydell ask engineering --source guide --action implement`, через MCP — `ask` с `source=guide`, `question=engineering` и текущим `action`. Этот запрос возвращает только справочник. Сохраните уже полученные правила этапа.
+
 ### Выбор навыков ревью
 
 При `action=verify` в `context` и `handoff` проверку реализации ведёт `spydell-verify`. Утилита пересчитывает состав по выбранным строкам матрицы, профилям, меткам задачи и замечаниям глоссария.
@@ -416,7 +421,7 @@ Spydell сверяет отобранные файлы с текстом и до
 |---|---|
 | `required_skills` | Ведущий и все специалисты из `required-skills.verify`, например `spydell-ui-review`. Профиль `user` или код сценария QA в проверках добавляет `spydell-qa`. Предупреждение или ошибка глоссария добавляет `spydell-glossary`. Интервью — по [правилам поручения](#поручение-задачи). Каждый навык встречается один раз. |
 | `review.independent` | Профиль `contract` или явное требование `spydell-spec-review` указывает на отдельную проверку согласованности спецификации и плана. Чтение инструкции автором не даёт независимого заключения. |
-| `review.code_quality` | Для качества кода выберите первый доступный навык из `ponytail-review` и `code-review` Matt Pocock. Если оба недоступны, используйте [задание ревьюеру](../skills/spydell/references/wave-review.md#цикл). |
+| `review.code_quality` | Кандидаты для [подключения навыков](../skills/spydell/references/engineering.md#подключение-навыков). Порядок в массиве не задаёт приоритет. Объём проверки определяет [инженерное ревью](../skills/spydell/references/engineering.md#ревью). |
 
 Например, для `system` с проверкой `Q26` обязательны `spydell-verify` и `spydell-qa`. При добавлении `contract` появляется отдельное поручение по спецификации. Список кандидатов не подтверждает установку, не запускает исполнителей и не разрешает передачу данных. Требования к независимости ревью волны сохраняются даже при пустом `review.independent`.
 

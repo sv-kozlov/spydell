@@ -24,9 +24,13 @@
 <!-- Where each spec behavior is verified. Prefer existing and highest seams; a new seam is agreed with the user before tasks.
      Classify dependencies: in-process / locally substitutable / remote but owned / foreign external. -->
 
+## Architecture
+
+<!-- Follow the design section of the Spydell engineering guide (ask source=guide, action=spec, question=engineering). -->
+
 ## Observability
 
-<!-- Production I/O only: 2-4 questions telemetry must answer, structured logs, correlation IDs. Omit otherwise. -->
+<!-- Follow the same engineering guide for observability. -->
 
 ## Threats
 
