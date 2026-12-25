@@ -1,8 +1,9 @@
 # Поставка процесса работы агентов
 
-## Срезы
+## Slices
+<a id="срезы"></a>
 
-| ID | Срез | Волна | Состояние | Предшественники | Change | Репозиторий |
+| ID | Slice | Wave | State | Predecessors | Change | Repository |
 |---|---|---|---|---|---|---|
 | A1 | Продолжение изменения от идеи до архивирования | 1 | implemented | — | own-agent-workflow | spydell |
 
