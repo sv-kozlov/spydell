@@ -115,3 +115,5 @@
   Keep .resources.lock, .transaction.json, .transaction-* and .worktree.json in docs/.spydell/ local.
   Generated docs/.spydell/*/dashboard.html and dashboard.json stay local unless the project versions them.
   Finish recovery in the original worktree and branch before switching. Never copy a document tree across worktrees.
+- >-
+  Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="пункты приёмки в плане".

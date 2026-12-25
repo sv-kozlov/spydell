@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 from . import links, trace
+from .readiness import QA_HEADER, normalize_qa_header
 from .storage import _markdown_files, _regular
 from .resource_editor import _locate
 from .resource_writer import QA, _section
@@ -108,10 +109,10 @@ def _move_matrix(text, code, base, source, destination):
     if issues:
         raise StateError('Матрица неоднозначна; сначала исправьте таблицу')
     for location, row in rows:
-        title = row.get('requirement', row.get('требование', ''))
+        title = row.get('requirement', '')
         if not re.match(r'^' + re.escape(code) + r'(?=\s|$)', title, re.I):
             continue
-        field = next((k for k in ('capability', 'возможность', 'путь возможности', 'путь') if k in row), None)
+        field = next((k for k in ('capability', 'capability path', 'path') if k in row), None)
         if not field:
             continue
         value = row[field]
@@ -231,14 +232,10 @@ def _prepare(root, request):
         section_start, insert = _section(tmp, doc, request['section'])
     target = texts[dest_name].splitlines(keepends=True)
     if kind == 'qa':
-        accepted = [
-            ['id', 'роль', 'предусловие', 'действия', 'ожидаемый результат', 'наблюдение', 'сценарий', 'исполнитель'],
-            ['id', 'role', 'preconditions', 'actions', 'expected result', 'observed by', 'scenario', 'executor'],
-        ]
         tables = []
         for i in range(section_start, insert - 1):
-            columns = [c.strip().casefold() for c in target[i].strip().strip('|').split('|')]
-            if columns in accepted and re.fullmatch(r'\|[ :|\-]+\|\s*', target[i+1]):
+            columns = normalize_qa_header(target[i].strip().strip('|').split('|'))
+            if columns == QA_HEADER and re.fullmatch(r'\|[ :|\-]+\|\s*', target[i+1]):
                 last = i + 2
                 while last < insert and target[last].lstrip().startswith('|'):
                     if not QA.match(target[last]):

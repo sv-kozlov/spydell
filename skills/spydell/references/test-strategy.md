@@ -1,37 +1,39 @@
-# Стратегия и план проверок
+# Test strategy and plan
 
-## Основания
+## Basis
 
-На полном маршруте ведущий вместе с QA составляет [стратегию в дорожной карте](../../spydell-roadmap/SKILL.md#стратегия-тестирования). При изменении границ продукта, пользователей, рисков или инфраструктуры пересмотри её. Свяжи решение владельца и допустимый остаточный риск с обязательными методами, средами, порогами, порядком проверок и основаниями остановки. Для каждой поставки сошлись на применимые правила и пороги с редакцией. Открытый выбор верни владельцу.
+On the full route, the lead and QA write the [strategy in the roadmap](../../spydell-roadmap/SKILL.md#стратегия-тестирования). Revisit it when product boundaries, users, risks or infrastructure change. Link the owner's decision and acceptable residual risk to required methods, environments, thresholds, test order and stop conditions. For each delivery, cite the applicable rules and thresholds with their revision. Return unresolved choices to the owner.
 
-После спецификаций до дизайна составь план по сценариям и [профилям](profiles.md). В схеме Spydell используй `acceptance/qa-plan.md` и ссылки на матрицу и задачи. Свяжи профильные случаи для общего результата. Без пользовательского пути обоснуй неприменимость только пользовательского QA и сохрани технические проверки. На коротком пути достаточно строки со ссылками на нужные проверки. Без спецификации возьми согласованный пример из задачи или ответа владельца. Фактическое поведение не устанавливает ожидание.
+After specification and before design, plan checks by scenario and [profile](profiles.md). In the Spydell schema, use `acceptance/qa-plan.md` and link to the matrix and tasks. Connect cases across profiles to cover the shared outcome. When there is no user journey, explain why only user-facing QA is inapplicable and retain technical checks. On a short route, one line linking to the relevant checks suffices. Without a specification, use an agreed example from the task or the owner's reply. Do not derive the expected result from observed behavior.
 
-## План поставки
+## Delivery plan
 
-Запиши цель решения, базу, версию спецификации, границы поставки, среду, условия начала и завершения. Для каждого сценария назови компонент, свойство качества и последствие ошибки. Под ним заполни строки или дай ссылки на существующие записи. Это рабочая форма, сохраняй формат проекта.
+Record the decision to make, baseline, spec revision, delivery scope, environment and entry and exit criteria. For each scenario, name the component, quality attribute and consequence of failure. Fill in the rows below each scenario or link to existing records. Adapt this working form to the project's format.
 
-| ID | Какой дефект обнаружит | Граница, данные и действие | Исполнитель | Подготовка | Повтор | Наблюдаемый критерий |
+| ID | Defect detected | Boundary, data and action | Who runs it | Setup | Repeat | Observable criterion |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ссылка на проверку | Нарушение свойства | Участники, состояние, шаг | Кто проверит | Ресурсы и время | Стоимость ещё одного запуска | Что и где увидеть, источник ожидания |
+| Link to check | Violation of a property | Participants, state, step | Person or tool | Resources and time | Cost of another run | What to observe, where and why it is expected |
 
-До распределения работ установи, кто обеспечит стенд и доступ, как получить исходное состояние, наблюдать эффект и очистить данные. Оцени отдельно подготовку среды, данных и тестов, машинный прогон, труд людей, ожидание ресурсов и повтор. Укажи единицы и основание оценки. Неизвестную стоимость пометь явно. Учитывай очередь за общим ресурсом и зависимости работ.
+Before assigning work, identify who provides the test environment and access. Specify how to establish the initial state, observe the effect and clean up data. Estimate environment setup, data preparation, test preparation, machine time, human effort, waiting for resources and reruns separately. Give units and the basis for the estimates. Mark unknown costs explicitly. Account for queues for shared resources and dependencies between tasks.
 
-Выбери самую узкую границу, где дефект виден. Сохрани все применимые проверки. При неизвестном риске уточни последствия до сокращения охвата.
+Choose the narrowest boundary where the defect is observable. Keep all applicable checks. If risk is unknown, clarify the consequences before reducing coverage.
 
-- Для изменённого правила подбери быстрый тест и затронутую регрессию. Если изменение только внутреннее, стыки, критические пути и поведение пользователя не затронуты, этого достаточно без нового E2E и пустой карточки. Обязательные проверки проекта сохраняй всегда.
-- Изменённый стык проверь интеграцией с реальным участником в изолированной среде. Назови версии сторон и способ убедиться, что задействован реальный участник. При доступности только имитации укажи её предел и оставь интеграцию открытой.
-- Для критического пути или рискованного стыка добавь отдельный автоматический E2E. Включи применимый отказ и восстановление. Проверь итоговый эффект у потребителя, для записи повтори чтение.
-- Для каждого изменённого пользовательского пути запланируй на общей сборке отдельное прямое прохождение через настоящий интерфейс по карточке. Выдели свой ID и запуск. Один запуск E2E нельзя зачесть дважды.
-- При изменении публичного API запланируй исполняемую коллекцию.
+- For a changed rule, choose a fast test and the relevant regression checks. For an internal change that leaves integration points, critical paths and user behavior untouched, this suffices. Skip a new E2E test and an empty card. Always retain mandatory project checks.
+- Test each changed integration point with a real participant in an isolated environment. Specify the versions on both sides and how to confirm that the real participant took part. If only a simulation is available, state its limits and leave integration verification open.
+- For a critical path or risky integration point, add a separate automated E2E test. Include applicable failure and recovery. Check the final effect at the consumer. After a write, read the data back.
+- For every changed user journey, plan a separate direct run through the real interface using the QA card on the integrated build. Give it its own ID and run. Never count the same E2E run twice.
+- When a public API changes, plan an executable collection.
 
-## Пересмотр по факту
+## Reassess the actual changes
 
-Ведущий перед приёмкой сравнивает фактический diff общей сборки с базой плана. Проследи изменения через общие зависимости до всех потребителей и затронутых путей. При неполных связях сохрани найденное и добавь согласованную запасную регрессию. Если она неизвестна, покажи пробел.
+Before acceptance, the lead compares the actual diff of the integrated build against the plan's baseline. Trace changes through shared dependencies to all consumers and affected paths. If links are incomplete, keep what you found and add the agreed fallback regression suite. If no fallback is known, report the gap.
 
-Сопоставь редакции по ID. Покажи, что сохранено, добавлено, изменено или снято и почему. Дополни план общей сборки по той же форме. Для каждого исключения укажи объект, причину, основание решения и условие пересмотра. При наступлении условия пересмотри исключение и восстанови нужные проверки. Исключение не означает успех и не снимает обязательство без согласованной новой редакции.
+Compare revisions by ID. Show what stayed, what was added, changed or removed, and why. Extend the plan for the integrated build using the same format. For each exception, record its scope, reason, basis for the decision and condition for reconsideration. When that condition occurs, reconsider the exception and reinstate the necessary checks. An exception neither counts as a pass nor removes an obligation without an agreed revision.
 
-## Ревью плана
+<a id="ревью-плана"></a>
 
-По исходному требованию предскажи результат независимо. Для каждого риска покажи пример дефекта и укажи проверку, которая на нём упадёт. Если все проверки могут пройти при потере цели, запиши пропуск и условие закрытия в заключении. Сверь обязательные методы с источниками, выполнимость подготовки, доступность данных, время и полномочия исполнителя. Отличай отсутствие метода от недоступности среды. Разбор плана не подтверждает работу сборки.
+## Plan review
 
-После реализации проследи от каждого изменения до проверок в новой редакции. Для каждого исключения сверь основание на текущей сборке. Если потребитель общей зависимости остался за границей плана, покажи путь до него и непроверенный исход.
+Independently predict the outcome from the original requirement. For each risk, give an example defect and identify the check that would fail on it. If all checks could pass while missing the goal, record the gap and the condition for closing it in the verdict. Verify mandatory methods against their sources. Check the feasibility of setup, data availability, timing and the executor's authority. Distinguish a missing method from an unavailable environment. Reviewing the plan does not verify the build.
+
+After implementation, trace each change to checks in the new revision. Validate the basis for every exception against the current build. If the plan omits a consumer of a shared dependency, show the path to that consumer and the unverified outcome.

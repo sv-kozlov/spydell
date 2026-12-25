@@ -462,9 +462,9 @@ span.relation { cursor:help; border-bottom:1px dashed; }
     put(document.getElementById("panels"),
       panel("Ждёт вашего решения", data.frontier, i => [i.code ? el("span", { class: "code" }, i.code) : null, clean(i)], "Открытых вопросов нет", data.frontier.length > 0),
       data.actions?.length ? panel("Действия",data.actions,i=>[i.code ? el("span",{class:"code"},i.code) : null,clean(i)],"",false) : null,
-      log.length ? panel("Лента прогона", log, r => [el("div", { class: "small" }, [cell(r, "время"), cell(r, "волна", "срез")].filter(Boolean).join(" · ")),
-        el("div", {class:"small"}, [cell(r,"агент","исполнитель"),cell(r,"модел")].filter(Boolean).join(" · ")),
-        el("div", {}, cell(r, "что") || Object.values(r).join(" · ")), cell(r, "результат") ? el("span", { class: "tag" }, cell(r, "результат")) : null], "", true) : null,
+      log.length ? panel("Лента прогона", log, r => [el("div", { class: "small" }, [cell(r, "время", "time"), cell(r, "волна", "срез", "wave", "slice")].filter(Boolean).join(" · ")),
+        el("div", {class:"small"}, [cell(r,"агент","исполнитель"),cell(r,"модел","model")].filter(Boolean).join(" · ")),
+        el("div", {}, cell(r, "что", "what") || Object.values(r).join(" · ")), cell(r, "результат", "result") ? el("span", { class: "tag" }, cell(r, "результат", "result")) : null], "", true) : null,
       panel("Последние решения", [...(data.recentDecisions || [])].reverse(), i => [i.code ? el("span", { class: "code" }, i.code) : null, clean(i)], "Решений нет", false),
       panel("Предупреждения", data.issues, i => [el("span", { class: "tag warn" }, i.code), " ", i.message], "Проверки check.py чистые", false),
       team.length ? panel("Команда", team, p => {

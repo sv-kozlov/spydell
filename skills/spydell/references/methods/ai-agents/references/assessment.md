@@ -1,35 +1,35 @@
-# Оценка целесообразности ИИ-агента
+# AI agent feasibility assessment
 
-## Уровень работы
+## Level of work
 
-- **задача** — одно проверяемое действие;
-- **модуль** — связанная группа задач с локальным результатом;
-- **процесс** — повторяемая последовательность модулей;
-- **проект** — интеграция разных модулей с изменяемыми приоритетами;
-- **интеграция систем** — координация взаимозависимых процессов в динамической среде.
+- **Task** — one verifiable action.
+- **Module** — a related group of tasks with a local result.
+- **Process** — a repeatable sequence of modules.
+- **Project** — integration of different modules with changing priorities.
+- **Systems integration** — coordination of interdependent processes in a dynamic environment.
 
-Успешный пример задачи не подтверждает автономность процесса или проекта.
+One successful task does not establish that a process or project can run autonomously.
 
-## Координаты агента
+## Agent characteristics
 
-- **среда:** терминал или код, API, браузер, графический интерфейс, физический мир;
-- **роль:** помощник, исполнитель, делегат, автономный оператор, координатор других агентов;
-- **топология:** один агент, агент с субагентами, гетерогенная система;
-- **горизонт:** сессионный, процедурный, долгоживущий;
-- **надзор:** подтверждение каждого действия, контрольные точки, выборочный последующий аудит, вмешательство по инциденту.
+- **Environment** — terminal or code, API, browser, graphical interface, physical world.
+- **Role** — assistant, executor, delegate, autonomous operator, coordinator of other agents.
+- **Topology** — single agent, agent with subagents, heterogeneous system.
+- **Horizon** — one session, one procedure or long-lived operation.
+- **Oversight** — confirmation of each action, checkpoints, retrospective spot checks or incident response.
 
-Не называй систему автономной без описания пространства действий, ограничений и человеческого возврата в контур.
+Describe the action space, constraints and how a human regains control before calling a system autonomous.
 
-## Ворота пригодности
+## Suitability gates
 
-Неблагоприятный фактор требует уменьшения автономности, сужения задачи, усиления независимой проверки или пилота. Полный список — [detailed/assessment-gates.md](detailed/assessment-gates.md).
+An adverse factor calls for less autonomy, a narrower task, stronger independent verification or a pilot. See [detailed/assessment-gates.md](detailed/assessment-gates.md) for the full list.
 
-## Решение об автономности
+## Choosing an autonomy level
 
-1. помощник готовит варианты, человек действует;
-2. агент действует только после подтверждения;
-3. агент действует между заранее определёнными контрольными точками;
-4. агент выполняет ограниченный процесс, человек проводит выборочный аудит;
-5. агент работает самостоятельно, человек подключается по инциденту.
+1. An assistant prepares options. A human acts.
+2. The agent acts only after confirmation.
+3. The agent acts between predefined checkpoints.
+4. The agent runs a bounded process. A human conducts spot checks.
+5. The agent works independently. A human intervenes when an incident occurs.
 
-Повышай уровень только после доказательства надёжности предыдущего на репрезентативных данных и в условиях, близких к рабочим. Назови критерии повышения и автоматического понижения.
+Increase autonomy only after the previous level proves reliable on representative data under near-production conditions. Specify criteria for promotion and automatic demotion.

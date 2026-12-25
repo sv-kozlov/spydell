@@ -1,96 +1,100 @@
-# Исполнение и продолжение
+# Execution and resumption
 
-Термины и формулировки — по [языку спецификаций](language.md).
+For terminology and wording, follow the [specification language guide](language.md).
 
-При выборе работы и возобновлении используй [общую цель](entry.md#продолжение-по-цели). Сначала воспроизведи недостающий исход минимального сценария, затем реализуй его и покажи результат на согласованной границе. Для работы после проверки MVP передавай одну и ту же актуальную сборку через `--build` в выборе шага, проверке конкретной задачи и передаче.
+Use the [shared goal](entry.md#continuing-toward-the-goal) when selecting and resuming work. First reproduce the missing outcome of the minimal scenario, then implement it and demonstrate the result at the agreed boundary. For work after MVP verification, pass the same current build via `--build` when selecting a step, checking a specific task and preparing a handoff.
 
-## Допуск
+## Eligibility
 
-До работы по задаче примени [инженерный справочник](engineering.md). Если текста нет в поручении или установленном навыке, получи его через `spydell ask engineering --source guide --action implement`.
+Before working on a task, apply the [engineering guide](engineering.md). If the assignment and installed skill lack the text, retrieve it with `spydell ask engineering --source guide --action implement`.
 
-Перед каждой задачей выполни [повторную оценку исполнения](orchestration.md#перед-каждой-задачей), даже если работа продолжается в той же сессии. При отсутствии раздела запроси `spydell ask 'перед каждой задачей' --source guide --action implement`.
+[Reassess execution](orchestration.md#before-each-task) before every task, even in the same session. If the section is missing, request it with `spydell ask 'before each task' --source guide --action implement`.
 
-Для [выборки задачи](../../../docs/reader.md#выборка-задачи) используй `check context`, для передачи — `check handoff`. Передай `--goal` из `brief.user_goal` или актуального поручения, известные `--criterion` и `--constraints`. Для [поручения задачи](../../../docs/reader.md#поручение-задачи) передай действие. Используй уже полученные инструкции той же версии. При утрате подробностей или смене исполнителя запроси выборку без `--previous`.
+Use `check context` to [retrieve task context](../../../docs/reader.md#выборка-задачи) and `check handoff` for handoff. Pass `--goal` from `brief.user_goal` or the current assignment and any known `--criterion` and `--constraints`. For a [task assignment](../../../docs/reader.md#поручение-задачи), supply the action. Reuse instructions already obtained for the same version. If details are lost or the worker changes, request context without `--previous`.
 
-Сверь полномочия текущей сессии, правила проекта и ответ действия implement. Сохрани отдельно
-статус CLI, редакцию, причины и адреса препятствий. Сбой обязательной проверки, запрет CLI,
-ненадёжный граф или неполный список останавливают исполнение по пакету. Если схема не ведёт задачи,
-опусти `--task`, сверь критерии и доказательства по её документам, отметки неприменимы.
-Для старого пакета Spydell с пропущенным планом QA восстанови его из согласованных источников
-в пределах поручения либо обоснуй неприменимость. Сохрани схему и сделанную работу.
+Check current session permissions, project rules and the response to the implement action. Record CLI status,
+revision, reasons and locations of blockers separately. A failed mandatory check, CLI prohibition, unreliable graph
+or incomplete list halts execution for the package. If the schema does not track tasks, omit `--task`
+and check criteria and evidence against its documents. Completion marks do not apply.
+For a legacy Spydell package missing a QA plan, reconstruct it from agreed sources within the assignment
+or explain why it does not apply. Preserve the schema and completed work.
 
-Для каждого порученного кандидата сверь исходы сценариев, ошибки, восстановление, совместимость
-и условия профиля с решениями, договором и планом QA. Проверь основания исключений.
-Независимое [ревью спецификаций](../../spydell-spec-review/SKILL.md) до кода требуется на полном
-маршруте, при заметном риске, прямом запросе или по правилам проекта. Для одиночной спеки без этих
-условий зафиксируй [обоснование объёма](../../../docs/reader.md#объём-проверки) в текущей редакции.
-Сверь применимость заново перед работой. Проверь авторство, актуальность
-и интеграцию результатов предшественников. Зависимость от общих данных, модуля, миграции или договора
-всегда требует актуального независимого заключения о соответствии этой основы требованиям.
+For each assigned candidate, check scenario outcomes, errors, recovery, compatibility and profile conditions
+against decisions, the contract and the QA plan. Check the grounds for exceptions.
+Independent [spec review](../../spydell-spec-review/SKILL.md) before coding is mandatory on the full route,
+for significant risk, on explicit request or when project rules require it. For a single spec without these
+conditions, record the [scope rationale](../../../docs/reader.md#объём-проверки) for the current revision.
+Reassess applicability immediately before work. Check authorship, currency
+and integration of predecessor results. Dependence on shared data, a module, migration or contract
+always requires a current independent assessment of that foundation against requirements.
 
-Укажи источник, последствия и условие снятия каждого противоречия, пропущенного критерия,
-существенного выбора или недостающей проверки. Приостанови зависящие результаты и общую приёмку.
-Ограничение только выпуска или интеграции действует на соответствующий шаг.
-Например, при спорном ответе старому клиенту покажи оба обещанных исхода. Отдельно порученные
-метрики продолжай после собственной проверки допуска, если подтверждена независимость от договора.
-При сомнении сохрани паузу. После разрешения заново проверь допуск.
+For every contradiction, missing criterion, material choice or missing check, state its source, consequences
+and resolution condition. Pause dependent outcomes and overall acceptance.
+A restriction specific to release or integration applies only to that step.
+For example, if the response to a legacy client is disputed, show both promised outcomes. Continue separately
+assigned metrics work after its own eligibility check if independence from the contract is confirmed.
+When in doubt, keep the pause. Recheck eligibility after resolution.
 
-## Пробная правка
+<a id="пробная-правка"></a>
 
-При остановке исполнения по пакету поле `trial` предлагает проверить независимость исправления.
-Без этого поля продолжай только доступную диагностику. Для пробы нужны все условия.
+## Trial edit
 
-1. Владелец поручил исправление и выделил изолированную копию для испытания. Правила проекта
-   допускают пробу. В ней воспроизведён дефект уже работающего пути. Зафиксируй упавшую проверку.
-2. По исходному сценарию и договору ожидаемый результат однозначен. Назови разрешённые пути
-   и объясни по коду и наблюдениям, почему исправление и его проверка возможны без каждого
-   ожидаемого предшественника. Сверь также неразмеченные пункты и замечания пакета.
-3. Правка локальна и обратима. Она не меняет договоры, доступ, данные, миграции, общую основу
-   или интеграцию. Нет запрета, открытого решения или пропущенного обязательного согласования
-   для самой пробы.
+When package execution stops, the `trial` field suggests checking whether a fix is independent.
+Without this field, continue only with available diagnostics. A trial requires all of the following.
 
-Если всё подтверждено, внеси минимальную правку в этой копии и повтори ту же проверку и регрессию.
-При сомнении оставь пробу открытой. Не переноси изменения в проект, не меняй пакет и отметки.
-Для интеграции нужен новый полный допуск.
+1. The owner assigned the fix and provided an isolated copy for the trial. Project rules permit
+   a trial. You reproduced the defect in that copy on a previously working path. Record the failing check.
+2. The original scenario and contract establish an unambiguous expected result. Identify the allowed paths
+   and use code and observations to explain why the fix and its verification can proceed without each
+   pending predecessor. Also check unmarked items and package comments.
+3. The edit is local and reversible. It leaves contracts, access, data, migrations, shared foundations
+   and integration unchanged. No prohibition, open decision or missing mandatory approval
+   applies to the trial itself.
 
-## Передача и объединение
+If all conditions are confirmed, make the smallest edit in that copy and rerun the same check and regression tests.
+When in doubt, leave the trial open. Keep edits out of the project and leave the package and completion marks unchanged.
+Integration requires a fresh, full eligibility check.
 
-Ведущий выбирает исполнителя по компетенции, полномочиям и риску. Оцени повторную загрузку контекста,
-затраты, выигрыш и риск объединения. В пределах разрешённой работы достаточно одного исполнителя,
-если нет выигрыша от специализации, изоляции или параллельности. Независимую проверку сохрани.
-Внешний каталог должностей и предложенные в нём сроки не задают условий проекта.
+<a id="передача-и-объединение"></a>
 
-Параллельная запись требует разрешения, бюджета и подтверждённой независимости файлов, договоров,
-данных, миграций и сред. Общая миграция, нехватка изоляции или высокая стоимость требуют
-последовательной работы с теми же критериями. Если и она недоступна, назови ограничение.
-По [правилам сборки](orchestration.md) передай каждому свежий контекст, отдельную копию,
-цель, номер, пути и ревизии, ссылки на сценарии, разрешённые правки и критерий с командой проверки.
-У каждой области записи один автор. Для внешних и необратимых действий проверь полномочия
-заново по [контракту прогона](autonomy.md). Пересказ разрешения в передаче недостаточен.
-Перед каждой попыткой внешнего ревью проверь разрешение проекта по [правилам ревью](../../../docs/review.md).
+## Handoff and integration
 
-После каждого разрешённого объединения проверь совместный исход на общей версии и пересчитай допуск.
-При конфликте сохрани обе правки и свидетельства отдельных прогонов, объясни расхождение, согласуй
-изменение смысла, снова собери и проверь затронутые пути. До успеха оставь задачу и зависимые шаги открытыми.
+The lead selects a worker by competence, authority and risk. Assess context reloading,
+costs, benefits and integration risk. Within authorized work, one worker suffices
+when specialization, isolation or parallelism brings no benefit. Retain independent verification.
+An external role catalog and its suggested deadlines cannot set project conditions.
 
-## Тест и продолжение
+Concurrent writes require permission, budget and confirmed independence of files, contracts,
+data, migrations and environments. A shared migration, insufficient isolation or high cost requires
+sequential work with the same criteria. If that too is unavailable, state the limitation.
+Follow the [integration rules](orchestration.md). Give each worker a fresh context, separate copy,
+goal, task number, paths and revisions, scenario links, permitted edits and a criterion with a verification command.
+Assign one writer to each writable area. Recheck authority for external and irreversible actions
+against the [run contract](autonomy.md). A handoff summary of permission is insufficient.
+Before each external review attempt, check project permission under the [review rules](../../../docs/review.md).
 
-1. При возврате сопоставь поручение, задачу, фактическое состояние, версии и доказательства.
-   Пропусти подтверждённое, перепроверь спорную отметку, сохрани частичную работу. Если исход
-   необратимого действия неизвестен, выясни его по первичному источнику до возможного повтора.
-2. На согласованной публичной границе воспроизведи исходный случай. Закрепи сохраняемое поведение
-   проходящим тестом. Для новой функции или исправления зафиксируй падение по ожидаемой причине.
-   На границе двух правил возьми пару примеров с одним отличием. Проверь оба до и после правки.
-   При немедленном успехе или ошибке среды перепроверь гипотезу. Для чистого рефакторинга
-   сохрани исходный результат. Локальная проверка предложенных функций — по [договору проверки](../../../docs/reader.md#исходные-проверки).
-3. После минимальной правки и после упрощения повтори проверку и затронутую регрессию. Приложи
-   команду, версию, ожидание, наблюдения до и после. Для неподтверждённого критерия, включая
-   осмотр человеком или устройство, укажи ответственного и следующий шаг.
-4. До отметки сверь [результат с исходными рамками](engineering.md#рамки-до-и-проверка-после). При незакрытых обязательных проверках оставь задачу открытой.
-   Только ведущий после проверки общей версии и свидетельства повторяет действие implement для
-   того же ID с `--task ID --proposed ID`. Сверь `checkpoint` с текущими `sourcePath`, `line`, номером, текстом, отметкой и
-   редакцией файла. При расхождении отыщи строку заново. Перемещение сохраняет результат при прежних
-   условиях, смена критерия требует перепроверки. При неоднозначности или утрате допуска остановись.
-5. Если отметка поручена, точечной правкой измени только нужный флажок в актуальной строке.
-   Перечитай `openspec instructions apply --change NAME --json`, сверь разницу, текст и счётчики.
-   Сохрани чужие изменения. Разблокировка следующей задачи не расширяет поручение.
+After each authorized merge, verify the combined outcome on the shared version and reassess eligibility.
+On conflict, preserve both edits and evidence from separate runs, explain the discrepancy, obtain agreement
+on any change in meaning, integrate again and check affected paths. Keep the task and dependent steps open until successful.
+
+## Testing and continuation
+
+1. On resumption, compare the assignment, task, actual state, versions and evidence.
+   Skip confirmed work, recheck disputed marks and preserve partial work. If the outcome
+   of an irreversible action is unknown, establish it from the primary source before considering a retry.
+2. Reproduce the original case at the agreed public boundary. Protect behavior to retain
+   with a passing test. For a feature or fix, record a failure for the expected reason.
+   At the boundary between two rules, choose two examples with a single difference. Check both before and after the edit.
+   If a test passes immediately or the environment fails, revisit the hypothesis. For pure refactoring,
+   preserve the initial result. For local checks of proposed functions, follow the [verification contract](../../../docs/reader.md#исходные-проверки).
+3. After the minimal edit and again after simplification, rerun the check and affected regression tests. Include
+   the command, version, expectation and observations before and after. For each unconfirmed criterion, including
+   human inspection or a device check, name the responsible party and next step.
+4. Before marking completion, check the [result against the original scope](engineering.md#set-scope-before-work-and-check-it-afterward). Keep the task open while mandatory checks remain outstanding.
+   Only the lead, after verifying the shared version and evidence, repeats the implement action for
+   the same ID with `--task ID --proposed ID`. Compare `checkpoint` with the current `sourcePath`, `line`, number, text, mark and
+   file revision. On mismatch, locate the line again. A move preserves the result under the same conditions.
+   A changed criterion requires rechecking. Stop on ambiguity or loss of eligibility.
+5. If assigned to mark completion, change only the relevant checkbox on the current line.
+   Reread `openspec instructions apply --change NAME --json` and check the diff, text and counts.
+   Preserve others' changes. Unlocking the next task does not extend the assignment.

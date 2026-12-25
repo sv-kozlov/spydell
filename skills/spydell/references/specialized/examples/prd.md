@@ -1,8 +1,8 @@
-# Документ продуктовых требований. Примеры
+# Product requirements document examples
 
-[К справочнику](../prd.md) · [Лицензия](../LICENSE.txt)
+[Back to the guide](../prd.md) · [License](../LICENSE.txt)
 
-Фрагменты из исходного руководства на английском. Пометки Good и Bad передают оценку автора примера. Это материал для разбора, включая намеренные ошибки. Код не проверен на вашем проекте. Выбор библиотек, сроки и числа в примерах не задают требований.
+These excerpts come from the original English guide. The Good and Bad labels reflect the example author's assessment. The material includes deliberate mistakes for analysis. The code has not been tested in your project. Library choices, timeframes, and numbers in the examples impose no requirements.
 
 ### Good — Measurable goal with threshold
 "Reduce checkout drop-off from payment step by 15pp within 60 days of launch."

@@ -1,57 +1,57 @@
-# Завершение изменения
+# Finishing a change
 
-## Синхронизация
+## Synchronization
 
-Ведущий отдельно устанавливает поручение на перенос в основные спецификации и на
-[архивирование](#архивирование). Разрешение на синхронизацию не даёт разрешения на архивирование.
-Если поручена только проверка, верни заключение без записи.
-В одной и той же области планирования сохраняй выбранный `--store` для поддерживающих его команд.
+The lead establishes separate assignments for applying changes to the main specs and for
+[archiving](#archiving). Permission to sync grants no permission to archive.
+If assigned verification only, return an assessment without writing.
+Within the same planning scope, keep the selected `--store` for commands that support it.
 
-1. До любой записи выполни `spydell check action --action finish --change NAME --build BUILD` с фактической сборкой.
-   Если сборка неизвестна, выполни без `--build` и сохрани пробел. При наличии `openspec/priorities.md`
-   сверяй [приёмку проекта](../../../docs/reader.md#приёмка-проекта). Используй проектные
-   правила и действия архивирования из ответа Spydell; исходный JSON OpenSpec запрашивай для диагностики.
-   Сверь схему, корень, полноту учёта,
-   готовность, фактическую [приёмку](verification.md), базу и разрешения. При обязательном пробеле,
-   конфликте, недоступном списке или предупреждении о незакрытых задачах оставь пакет активным.
-2. По `openspec status --change NAME --json` проверь `planningHome.root`, путь пакета
-   и `artifactPaths.specs.existingOutputPaths`. Для дельт прочитай
-   `openspec instructions specs --change NAME --json`. Для каждой возможности сохрани исходную
-   редакцию или подтверждённое отсутствие, полный путь и ожидаемый итог. Проверь [ссылки](reconcile.md)
-   из будущих мест. Утрата обязательной таблицы блокирует перенос до уточнения текста или ссылки
-   на стабильный источник. Отличай справочные ссылки на историю.
-3. Покажи разницу целиком до записи. Сопоставь по точным именам переименования, удаления, полные
-   замены и добавления. Сохрани незатронутые блоки и один раздел Requirements, для новой возможности
-   перенеси Purpose. При неизвестной базе, неоднозначном пересечении или удалении последнего требования
-   без предусмотренного схемой вывода возможности остановись.
-4. Повторно сверь текущую редакцию с исходной и ожидаемой по всем возможностям. При полном совпадении
-   с ожидаемой повторный перенос пропусти. При частичном применении или постороннем изменении остановись
-   и покажи разницу. Если перенос ещё нужен, получи на него поручение до любой записи.
-5. Если поручены оба действия, перейди к совмещённой операции ниже. Для одной синхронизации внеси
-   только показанные изменения в основные файлы средствами редактирования агента без зависимости
-   от сгенерированных навыков. Оставь изменение активным. Сверь полный итог, ссылки и список изменений.
+1. Before any write, run `spydell check action --action finish --change NAME --build BUILD` with the actual build.
+   If the build is unknown, omit `--build` and record the gap. If `openspec/priorities.md` exists,
+   check [project acceptance](../../../docs/reader.md#приёмка-проекта). Use the project rules
+   and archive actions in the Spydell response. Request raw OpenSpec JSON for diagnostics.
+   Check the schema, root, completeness of records,
+   readiness, actual [acceptance](verification.md), baseline and permissions. If a mandatory item is missing,
+   a conflict exists, a list is unavailable or a warning reports open tasks, keep the package active.
+2. Use `openspec status --change NAME --json` to check `planningHome.root`, the package path
+   and `artifactPaths.specs.existingOutputPaths`. For deltas, read
+   `openspec instructions specs --change NAME --json`. For each capability, preserve the original
+   revision or confirmed absence, full path and expected outcome. Check [links](reconcile.md)
+   from their future locations. Loss of a required table blocks the transfer until the text or a link
+   to a stable source is clarified. Distinguish references provided for historical context.
+3. Show the entire diff before writing. Match renames, removals, complete replacements and additions
+   by exact name. Preserve unaffected blocks and a single Requirements section. For a new capability,
+   carry over Purpose. Stop if the baseline is unknown, an overlap is ambiguous or the last requirement
+   would be removed without a schema-defined way to retire the capability.
+4. Recheck the current revision against the original and expected revisions for every capability. If it fully
+   matches the expected result, skip the repeated transfer. Stop on partial application or unrelated changes
+   and show the diff. If a transfer is still needed, obtain an assignment for it before any write.
+5. If assigned both actions, proceed to the combined operation below. For synchronization alone, apply
+   only the changes shown to the main files using the agent's editing tools without relying
+   on generated skills. Keep the change active. Check the full result, links and change list.
 
-Проверь `openspec validate NAME --type change --strict --json` до перемещения и
-`openspec validate CAPABILITY --type spec --strict --json` для каждого полного пути основной
-спецификации после переноса. При совпадении имён сохрани обе проверки с явным типом.
+Run `openspec validate NAME --type change --strict --json` before moving the change and
+`openspec validate CAPABILITY --type spec --strict --json` for each full main spec path
+after the transfer. When names coincide, keep both checks with explicit types.
 
-## Архивирование
+## Archiving
 
-Сначала пройди [проверки переноса](#синхронизация). При разрешении только на архив и неперенесённых
-дельтах покажи ожидаемые изменения и запроси согласие на перенос. До ответа сохрани обе области.
+First perform the [transfer checks](#synchronization). If authorized only to archive and deltas remain
+unsynced, show the expected changes and request consent to sync. Preserve both areas until the reply.
 
-- Для разрешённого совместного действия на неизменной базе выполни `openspec archive NAME`
-  со штатными проверками и подтверждениями.
-- После доказанной полной синхронизации используй `openspec archive NAME --skip-specs`.
-  Этот же режим применим при допустимом `skip_specs: true` без дельт. Для отдельного
-  `spydell-design` проверь датированное итоговое утверждение. Оно подтверждает только дизайн.
+- For an authorized combined operation on an unchanged baseline, run `openspec archive NAME`
+  with standard checks and confirmations.
+- After confirming a full sync, use `openspec archive NAME --skip-specs`.
+  This mode also applies when `skip_specs: true` is permitted and there are no deltas. For a standalone
+  `spydell-design`, check for dated final approval. It confirms the design only.
 
-После операции проверь историю, единственный архив, отсутствие активного дубля в
-`openspec list --json`, итоговые основные файлы, строгую валидацию и адреса свидетельств.
-Сообщи отдельно добавления, изменения, удаления, переименования, оставшиеся расхождения и пути.
+After the operation, check history, the presence of exactly one archive, the absence of an active duplicate in
+`openspec list --json`, final main files, strict validation and evidence locations.
+Report additions, modifications, removals, renames, remaining discrepancies and paths separately.
 
-После обрыва до повтора перечитай активную область, архив и всю базу, включая незакоммиченное.
-Сверь с сохранённым снимком и ожидаемой редакцией. Завершённую операцию пропусти. При частичном
-переносе, двух копиях, неизвестном исходе или утрате ссылок остановись, покажи фактическое состояние
-и согласуй восстановление. Повтор допустим только после исключения двойного применения и новой
-проверки полномочий и условий оставшейся операции.
+After an interruption, reread the active area, archive and entire baseline, including uncommitted changes, before retrying.
+Compare them with the saved snapshot and expected revision. Skip a completed operation. On partial
+transfer, duplicate copies, an unknown outcome or lost links, stop, show the actual state
+and agree on recovery. Retry only after ruling out double application and rechecking
+permissions and conditions for the remaining operation.

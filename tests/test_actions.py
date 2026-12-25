@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from evals.session_cost import summarize
 from skills.spydell.scripts.questions import preview
-from spydell.actions import GUIDES
+from spydell.actions import GUIDES, guide
 from spydell.core import Reader
 from spydell.readiness import revision
 from spydell.state import Project
@@ -170,20 +170,36 @@ class ActionChecks(Sandbox):
         self.assertNotIn('trial', result)
         self.assertIn('СТОП', result['next'])
 
+    def test_guide_queries_select_the_same_sections_in_both_languages(self):
+        for original, translated in [
+            ("перед каждой задачей", "before each task"),
+            ("пункты приёмки в плане", "acceptance items in the plan"),
+            ("методики", "methods"),
+            ("типы ссылок", "link types"),
+            ("язык спецификаций", "specification language"),
+            ("системный профиль", "system profile"),
+            ("пользовательский профиль", "user profile"),
+            ("контракт", "contract"),
+        ]:
+            with self.subTest(question=translated):
+                hits, issues = guide("verify", original)
+                self.assertFalse(issues)
+                self.assertEqual(guide("verify", translated), (hits, []))
+
     def test_guides_are_scoped_and_recoverable(self):
         reader = Reader(self.project)
         engineering = reader.call("ask", {"source": "guide", "action": "implement", "question": "engineering"})
         self.assertTrue(engineering["complete"], engineering["issues"])
         self.assertEqual({h["path"] for h in engineering["hits"]}, {"skills/spydell/references/engineering.md"})
-        self.assertIn("## Отдельная проверка избыточности", str(engineering["hits"]))
+        self.assertIn("## Separate redundancy check", str(engineering["hits"]))
         for action in ("tasks", "implement"):
             assessment = reader.call("ask", {"source": "guide", "action": action, "question": "перед каждой задачей"})
             self.assertTrue(assessment["complete"], assessment["issues"])
             text = "\n".join(hit["text"] for hit in assessment["hits"])
-            self.assertIn("## Перед каждой задачей", text)
-            self.assertIn("## Раздача работы", text)
-            self.assertIn("**Бриф**", text)
-            self.assertIn("**Изоляция.**", text)
+            self.assertIn("## Before each task", text)
+            self.assertIn("## Assigning work", text)
+            self.assertIn("**Brief.**", text)
+            self.assertIn("**Isolation.**", text)
         for action in GUIDES:
             guide = reader.call(
                 "ask", {"source": "guide", "question": "правила", "action": action}
@@ -194,8 +210,8 @@ class ActionChecks(Sandbox):
                 {"entry.md", GUIDES[action] + ".md"},
             )
             if action == "finish":
-                self.assertIn("## Архивирование", str(guide))
-                self.assertIn("не даёт разрешения", str(guide))
+                self.assertIn("## Archiving", str(guide))
+                self.assertIn("grants no permission", str(guide))
         links_guide = reader.call(
             "ask", {"source": "guide", "question": "типы ссылок", "action": "verify"}
         )
@@ -206,8 +222,8 @@ class ActionChecks(Sandbox):
             "ask", {"source": "guide", "question": "пункты приёмки в плане", "action": "verify"}
         )
         self.assertTrue(wave_guide["complete"], wave_guide["issues"])
-        self.assertIn("## Пункты приёмки в плане", str(wave_guide["hits"]))
-        self.assertNotIn("## Уборка git", str(wave_guide["hits"]))
+        self.assertIn("## Acceptance items in the plan", str(wave_guide["hits"]))
+        self.assertNotIn("## Git cleanup", str(wave_guide["hits"]))
         for args in (
             {"operation": "action", "action": "review"},
             {"operation": "action"},

@@ -187,7 +187,9 @@ class GlossaryTests(unittest.TestCase):
         hits, issues = guide("spec", "глоссарий")
         self.assertFalse(issues)
         self.assertIn("language.md", str(hits))
-        self.assertIn("Сквозной результат", self.check()["index"])
+        self.assertIn("End-to-end outcome", self.check()["index"])
+        terms = load(self.root).select([("task", "Сквозной результат")])["terms"]
+        self.assertEqual([entry["term"] for entry in terms], ["End-to-end outcome"])
         self.assertFalse(self.file.exists())
 
 

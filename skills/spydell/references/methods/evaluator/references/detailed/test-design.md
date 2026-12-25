@@ -1,35 +1,35 @@
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task marked “read the detailed level”, or when the same gate fails twice.
 
-# Дизайн испытаний и метрики
+# Test design and metrics
 
-## Варианты сравнения
+## Comparison options
 
-Сравнивай с:
-- текущим процессом без изменения;
-- человеком или командой с теми же входными данными;
-- обычной детерминированной автоматизацией;
-- альтернативной системой или конфигурацией;
-- отсутствием действия, если оно реально возможно.
+Compare against the following options.
+- The current process without changes.
+- A person or team with the same inputs.
+- Conventional deterministic automation.
+- An alternative system or configuration.
+- Taking no action, if that is a real option.
 
-## Типы тестовых случаев
+## Test case types
 
-- обычные и наиболее частые;
-- сложные, редкие и граничные;
-- неполные, противоречивые или изменившие формат входы;
-- неблагоприятные и злоумышленные входы;
-- отказ зависимости и ограниченный режим;
-- повторные запуски для оценки вариативности;
-- скрытый контрольный набор, не использованный при настройке;
-- реальные случаи после пилота и регрессионный набор выявленных ошибок.
+- Ordinary and most frequent cases.
+- Difficult, rare and boundary cases.
+- Incomplete or contradictory inputs, or inputs in a changed format.
+- Adverse and malicious inputs.
+- Dependency failure and degraded operation.
+- Repeated runs to assess variability.
+- A hidden holdout set excluded from tuning.
+- Real cases after the pilot and a regression set of known errors.
 
-Проверь репрезентативность по участникам, времени, среде и последствиям ошибки. Не смешивай обучающий, настроечный и итоговый контрольный материал.
+Check representativeness across participants, time, environment and consequences of error. Keep training, tuning and final holdout materials separate.
 
-## Дополнительные метрики
+## Additional metrics
 
-- качество и полнота результата;
-- ложноположительные и ложноотрицательные решения;
-- ошибки по тяжести и классу;
-- воспроизводимость решения в заданных допусках;
-- время от постановки до проверенного результата;
-- доля ручной и автоматически проверяемой работы;
-- время обнаружения, локализации и восстановления после ошибки.
+- Quality and completeness of the result.
+- False positives and false negatives.
+- Errors by severity and class.
+- Reproducibility of the decision within specified tolerances.
+- Time from task definition to a verified result.
+- Shares of work that can be checked manually and automatically.
+- Time to detect, contain and recover from an error.

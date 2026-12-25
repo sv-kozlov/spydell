@@ -1,32 +1,32 @@
 ## Spydell
 
-Выбирай навык по цели запроса. Явно запрошенный штатный навык OpenSpec используй напрямую.
+Choose a skill by the requested outcome. If the user explicitly requests a built-in OpenSpec skill, use it directly.
 
-Прямая правка без навыка допустима только для локального исправления кода, теста или опечатки вне пакета без запроса специальной методики. До правки задай границы и критерий, после сверь с ними результат и состав изменений.
+Edit directly without a skill only for a local code fix, test fix or typo outside an OpenSpec change when no specific method was requested. Define the scope and success criterion first. Then check both the result and the diff against them.
 
-### Выбор по результату
+### Choose by outcome
 
-- `spydell` ведёт инициативу. Для проработки идеи продукта или сервиса выбирай его даже при наличии brainstorming. Он же завершает изменение, синхронизирует спецификации или архивирует пакет по отдельному поручению.
-- `spydell` — редактура текста для людей, включая README. Оценка эффективности, выбор метрик и план сравнения процессов. Выбор между ИИ и обычной автоматизацией, проектирование агентных систем под контролем человека.
-- `spydell` — разрешение противоречия без потери нужных свойств по ТРИЗ. Системный анализ процессов, связей, очередей и каскадных рисков.
-- `spydell-architecture` — архитектура ПО по исходному коду, C4 и зависимости модулей.
-- `spydell-grilling` — опрос по развилкам требований. Разобрать опыт собеседника и вместе выбрать правила поведения продукта.
-- `spydell-interviewer` — подача вопросов, темп беседы, выявление новых целей и разбор устных ответов.
-- `spydell-glossary` — формирование и уточнение предметного словаря.
-- `spydell-roadmap` — разбиение требований на эпики, срезы и волны.
-- `spydell-plan` — выбор следующей волны, порядка задач и проверок по существующим пакетам OpenSpec. Для выбора MVP, очереди или планирования с выполнением запроси очередь до обзора файлов, даже если стартовой подсказки нет.
-- `spydell-spec` — создание и обновление спецификаций, документов и задач пакета.
-- `spydell-spec-review` — проверка согласованности требований, спецификаций и плана, включая необходимость их пересмотра после волны.
-- `spydell-critic` — стресс-тест идеи по явной просьбе.
-- `spydell-implement` — реализация задачи из пакета OpenSpec или по плану Spydell вместе с проверкой результата задачи.
-- `spydell-verify` — сверка готовой реализации с требованиями и оценка доказательств по сценариям.
-- `spydell-qa` — карточки QA, коллекции API, прямой прогон сценариев по сборке и воспроизведение сбоев.
-- `spydell-retro` — разбор уроков сессии или волны.
-- `spydell` — отдельная проверка избыточности решений и объёма изменений относительно коммита и upstream.
-- `spydell-ui-design` — описание экрана по снимку или библиотеке компонентов, подготовка и обновление дизайн-системы и токенов.
-- `spydell-ui-review` — проверка готовых компонентных токенов и макетов, визуальная сверка экрана с образцом, включая снимок из Pencil.
-- `spydell-pencil` — работа в документе Pencil `.pen`, включая проверку связей компонентов с библиотекой `.lib.pen`.
+- `spydell` leads an initiative. Use it to develop a product or service idea even if brainstorming is available. It also finishes a change, syncs specs or archives the change on separate instructions.
+- `spydell` edits prose for human readers, including READMEs. For a typo alone, follow the direct-edit rule above and select no skill. It evaluates effectiveness, selects metrics and designs process comparisons. Use it to choose between AI and conventional automation or design agent systems under human supervision.
+- `spydell` uses TRIZ to resolve a contradiction while preserving both required properties. It also analyzes processes, relationships, queues and cascading risks as a system.
+- `spydell-architecture` derives software architecture, C4 views and module dependencies from source code.
+- `spydell-grilling` explores decisions about requirements. Elicit the participant's experience and agree on product behavior together.
+- `spydell-interviewer` handles question wording, pacing, emerging goals and interpretation of spoken answers.
+- `spydell-glossary` builds and refines the domain vocabulary.
+- `spydell-roadmap` breaks requirements into epics, slices and waves.
+- `spydell-plan` selects the next wave, task order and checks across existing OpenSpec changes. When asked to select an MVP, prioritize work or plan and execute, query the queue before inspecting files, even without a startup hint.
+- `spydell-spec` creates and updates specs, documents and tasks for a change.
+- `spydell-spec-review` checks consistency across requirements, specs and plans, including whether they need revision after a wave.
+- `spydell-critic` stress-tests an idea on explicit request.
+- `spydell-implement` implements a task from an OpenSpec change or a Spydell plan and checks the result.
+- `spydell-verify` compares the completed implementation with requirements and evaluates evidence for each scenario.
+- `spydell-qa` prepares QA cards and API collections, runs scenarios directly against a build and reproduces failures.
+- `spydell-retro` reviews lessons from a session or wave.
+- `spydell` conducts a separate review of unnecessary complexity and change scope against a commit and upstream.
+- `spydell-ui-design` describes a screen from a screenshot or component library and creates or updates design systems and tokens.
+- `spydell-ui-review` reviews existing component tokens and layouts and compares a screen visually with a reference, including a Pencil screenshot.
+- `spydell-pencil` works in Pencil `.pen` documents and checks component links to a `.lib.pen` library.
 
-В анализе для ponytail выбирай `lite`. При реализации применяй правила подключения навыков из инженерного справочника Spydell.
+Use ponytail in `lite` mode for analysis. During implementation follow the skill selection rules in the Spydell engineering guide.
 
-Если цель совпадает с одним из пунктов, обязательно выбери соответствующий навык. Это относится и к поручениям без записи файлов.
+When the goal matches an entry, use the corresponding skill. This also applies to read-only assignments.

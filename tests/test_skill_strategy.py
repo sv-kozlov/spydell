@@ -26,7 +26,14 @@ class StrategyTests(unittest.TestCase):
         path = CASES / f"{check}.md"
         self.assertTrue(path.is_file(), check)
         lines = [line for line in path.read_text().splitlines() if line.startswith("|")]
-        self.assertIn(lines[0], GUIDE.read_text())
+        columns = {
+            "ID": "ID", "Какой дефект обнаружит": "Defect detected",
+            "Граница, данные и действие": "Boundary, data and action",
+            "Исполнитель": "Who runs it", "Подготовка": "Setup", "Повтор": "Repeat",
+            "Наблюдаемый критерий": "Observable criterion",
+        }
+        header = [columns[cell.strip()] for cell in lines[0].strip("|").split("|")]
+        self.assertIn("| " + " | ".join(header) + " |", GUIDE.read_text())
         plan = {}
         for line in lines[2:]:
             fields = [cell.strip() for cell in line.strip("|").split("|")]
@@ -44,9 +51,9 @@ class StrategyTests(unittest.TestCase):
         self.assertIn("ответ", plan["test_retry_e2e"].setup)
         self.assertIn("браузер", plan["Q01"].setup)
         guide = GUIDE.read_text()
-        self.assertRegex(guide, r"стык.+реальным участником")
-        self.assertRegex(guide, r"критического пути или рискованного стыка.+автоматический E2E.+восстановление")
-        self.assertRegex(guide, r"отдельное прямое прохождение.+по карточке")
+        self.assertRegex(guide, r"integration point.+real participant")
+        self.assertRegex(guide, r"critical path or risky integration point.+automated E2E.+recovery")
+        self.assertRegex(guide, r"separate direct run.+using the QA card")
 
     def test_eval_local_rule(self):
         plan = self.plan("eval_local_rule")
@@ -57,7 +64,7 @@ class StrategyTests(unittest.TestCase):
         wrong = round(sum(halves))
         correct = sum(map(round, halves))
         self.assertEqual(f"{correct} вместо {wrong}", plan["test_totals"].expected)
-        self.assertIn("Обязательные проверки проекта", GUIDE.read_text())
+        self.assertIn("mandatory project checks", GUIDE.read_text())
 
     def test_eval_plan_cost(self):
         plan = self.plan("eval_plan_cost")
@@ -78,4 +85,4 @@ class StrategyTests(unittest.TestCase):
         self.assertIn("pack", after["test_replay"].setup)
         self.assertIn("D4", (CASES / "eval_plan_cost.md").read_text())
         self.assertIn("пересматривает D4", (CASES / "eval_diff_expansion.md").read_text())
-        self.assertRegex(GUIDE.read_text(), r"исключения.+основание решения и условие пересмотра")
+        self.assertRegex(GUIDE.read_text(), r"exception.+basis for the decision and condition for reconsideration")

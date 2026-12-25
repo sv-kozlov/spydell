@@ -57,7 +57,7 @@ def _matrix(root, directory, source, requested):
             column = next(
                 (
                     k
-                    for k in ("qa", "test", "тест", "test or qa", "тест или qa")
+                    for k in ("qa", "test", "test or qa")
                     if k in row
                 ),
                 None,

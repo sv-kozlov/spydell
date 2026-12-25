@@ -1,60 +1,60 @@
-# Подключение к существующему проекту
+# Adopting Spydell in an existing project
 
-Справочник для первой работы по Spydell в проекте, где уже есть код, история или документы, а комплекта Spydell
-(`map.md` в `.spydell`) и changes по схеме `spydell` ещё нет. Маршрут «код» обходится шагом 1 рабочего цикла
-([SKILL.md](../SKILL.md)); маршруты «спека» и полный проходят шаги ниже один раз, до первого документа.
+Use this guide on first applying Spydell to a project that already has code, history, or documents but lacks both a
+Spydell document set (`map.md` in `.spydell`) and changes using the `spydell` schema. On the code route, step 1 of
+the work cycle ([SKILL.md](../SKILL.md)) suffices. On the spec and full routes, complete the steps below once, before the first document.
 
-Главный риск здесь — изменить поведение, которое никто не описал, но на которое кто-то опирается.
-Поэтому две скорости: новое идёт процессом Spydell, существующее вне области работы остаётся как есть.
+The main risk is changing undocumented behavior that someone relies on.
+Apply the Spydell process to new work and leave existing behavior outside scope intact.
 
-## 1. Разведка области
+## 1. Survey the scope
 
-В границах области работы, не всей системы, собери:
+Limit the survey to the assigned area. Collect the following.
 
-- документы и решения проекта: README, ADR, RFC, roadmap, QA-runbook, закрытые решения в трекере;
-- OpenSpec: `openspec list --json` — changes в работе и их схемы, `openspec list --specs` — что уже описано;
-- проверку: команды сборки и тестов, CI, участки области без тестов;
-- незавершённую работу в области: ветки, открытые PR, активные changes;
-- опасные места: обходы, хрупкие модули, поведение без тестов; дизайн-систему — по [ux-design.md](ux-design.md).
+- Project documents and decisions, including README, ADRs, RFCs, roadmap, QA runbook, and closed decisions in the tracker.
+- OpenSpec changes in progress and their schemas via `openspec list --json`, and existing coverage via `openspec list --specs`.
+- Verification information, including build and test commands, CI, and areas without tests.
+- Work in progress, including branches, open PRs, and active changes.
+- Risk areas, including workarounds, fragile modules, and untested behavior. For the design system, follow [ux-design.md](ux-design.md).
 
-Запиши найденное:
+Record what you found.
 
-- документы проекта — ссылками в раздел карты «Артефакты», без копий ([artifacts.md](artifacts.md));
-- принятые решения проекта в области — в «Принятые решения» кодами `R0_Q<n>` со ссылкой на источник;
-  дальше они действуют как решения владельца, пересматривает их только он;
-- команды, соглашения и опасные места, полезные любой будущей работе, — предложи владельцу дописать в AGENTS.md проекта;
-- на маршруте «спека» карты нет: решения и опасные места области — в proposal, механизмы и швы — в design.
+- Link to project documents in the map's “Artifacts” section without copying them ([artifacts.md](artifacts.md)).
+- Record accepted project decisions in scope under “Accepted decisions” using `R0_Q<n>` codes and source links.
+  Treat these as owner decisions from then on. Only the owner can revisit them.
+- Suggest that the owner add commands, conventions, and risk areas useful for future work to the project AGENTS.md.
+- On the spec route there is no map. Put decisions and risk areas in the proposal, mechanisms and integration points in the design.
 
-Готово, когда каждый пункт списка найден со ссылкой или отмечен «нет».
+Finish when every item has a source link or an explicit indication that none was found.
 
-## 2. Как есть и как задумано
+## 2. Actual and intended behavior
 
-Поведение, найденное в коде, — факт, а не решение. Расхождение между ним и замыслом, документами или ожиданием
-владельца — вопрос во фронтир: оставить, исправить или объявить контрактом. Странное поведение считай несущим,
-пока не нашёл, что его создало и кто на него опирается ([method.md](method.md), раздел «Альтернативы»).
+Behavior observed in code establishes a fact. Keep it separate from decisions. When it differs from intent, documentation, or
+owner expectations, add a question to the open frontier. Should the behavior stay, change, or become contractual?
+Assume unusual behavior matters until you identify what created it and who relies on it ([method.md](method.md), “Alternatives”).
 
-## 3. База specs
+## 3. Baseline specs
 
-База `openspec/specs/` растёт из архивированных changes; описывай только capability, которую меняет срез.
-Описание существующего приходит вместе с первым change, который его затрагивает.
+The `openspec/specs/` baseline grows from archived changes. Describe only the capability the slice changes.
+Document existing behavior with the first change that touches it.
 
-- Capability нет в `openspec list --specs` — первый change пишет её requirements как ADDED: и меняемое поведение,
-  и сохраняемое, которое затронутые requirements должны удержать. MODIFIED и RENAMED требуют базового spec,
-  без него `openspec archive` останавливается с ошибкой.
-- В proposal отметь, какие ADDED закрепляют существующее поведение, а какие его меняют; спорные — по разделу 2.
+- If `openspec list --specs` omits the capability, write its requirements as ADDED in the first change. Include both
+  behavior being changed and behavior that the affected requirements must preserve. MODIFIED and RENAMED require
+  a baseline spec. Without it, `openspec archive` stops with an error.
+- In the proposal, identify which ADDED requirements preserve existing behavior and which change it. For disputes, follow section 2.
 
-## 4. Закрепляющие тесты
+## 4. Characterization tests
 
-Перед изменением поведения без тестов напиши закрепляющий тест (characterization test): он фиксирует, что код делает
-сейчас, правильно или нет. В tasks он стоит до правки кода; сохраняемое поведение остаётся зелёным после неё.
-Покрывай только то, что меняется. Рефакторинг непокрытого кода тоже начинается с закрепляющего теста.
+Before changing untested behavior, write a characterization test capturing what the code does now, whether correct or not.
+Put the test before the code edit in tasks. Tests for preserved behavior must still pass afterward.
+Cover only the affected behavior. Refactoring untested code also starts with a characterization test.
 
-## 5. Незавершённая работа и чужие форматы
+## 5. Work in progress and other formats
 
-- Активный change другой схемы доводи на его схеме. Ворота Spydell (`check.py acceptance`, `qa`, `trace`)
-  проверяют changes по схеме `spydell`.
-- Ветки и PR в области — предшественники срезов или отдельная работа владельца; меняй их только по поручению.
-- `check.py roadmap` и дашборд читают таблицу `## Срезы` или карточки срезов
-  ([spydell-roadmap](../../spydell-roadmap/SKILL.md), «Карточка среза»); roadmap без них даёт `roadmap.empty`.
-  Предложи владельцу добавить таблицу срезов в roadmap проекта или вести срезы инициативы в `roadmap.md` комплекта
-  со ссылкой на roadmap проекта.
+- Finish an active change under its existing schema. Spydell gates (`check.py acceptance`, `qa`, `trace`)
+  check changes using the `spydell` schema.
+- Treat branches and PRs in scope as slice predecessors or separate work owned by the project owner. Change them only when assigned.
+- The `check.py roadmap` command and dashboard read the `## Slices` table or slice cards
+  ([spydell-roadmap](../../spydell-roadmap/SKILL.md), “Slice card”). A roadmap with neither yields `roadmap.empty`.
+  Suggest that the owner add a slice table to the project roadmap or maintain initiative slices in the document set's
+  `roadmap.md` with a link to the project roadmap.

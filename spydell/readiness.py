@@ -113,13 +113,36 @@ def qa_plan_issues(directory):
     return qa_issues(path.read_text(encoding="utf-8") if path.is_file() else "")
 
 
+QA_HEADER = ("id", "role", "preconditions", "actions", "expected result", "observed by", "scenario", "executor")
+_LEGACY_QA_COLUMNS = {
+    "роль": "role",
+    "предусловие": "preconditions",
+    "действия": "actions",
+    "ожидаемый результат": "expected result",
+    "наблюдение": "observed by",
+    "сценарий": "scenario",
+    "исполнитель": "executor",
+}
+
+
+def normalize_qa_header(cells):
+    """Canonicalize column names only, preserving order and duplicate aliases."""
+    names = (cell.strip().casefold() for cell in cells)
+    return tuple(_LEGACY_QA_COLUMNS.get(name, name) for name in names)
+
+
+def _qa_line(line):
+    line = re.sub(r"(?i)^пользовательск\w* (?=QA )", "User ", line)
+    return re.sub(r"(?i)^((?:user )?QA )неприменим\w*", r"\1not applicable", line)
+
+
 def qa_issues(text):
     lines = [""] * len(text.splitlines())
     for number, line in trace.acceptance_lines(text):
         lines[number - 1] = line
-    nonempty = [line for line in lines if line]
+    nonempty = [_qa_line(line) for line in lines if line]
     exception = re.compile(
-        r"(?:user |пользовательск\w* )?QA (?:неприменим\w*|not applicable|does not apply)\s*[:.—-]\s*(\w.{5,})",
+        r"(?:user )?QA (?:not applicable|does not apply)\s*[:.—-]\s*(\w.{5,})",
         re.IGNORECASE,
     )
     exceptions = [match for line in nonempty if (match := exception.fullmatch(line))]
@@ -129,16 +152,6 @@ def qa_issues(text):
         if re.match(r"(?:todo|tbd)\b", exceptions[0][1].strip(), re.IGNORECASE):
             return ["acceptance/qa-plan.md — заполните причину неприменимости QA"]
         return []
-    expected = [
-        ("id",),
-        ("роль", "role"),
-        ("предусловие", "preconditions"),
-        ("действия", "actions"),
-        ("ожидаемый результат", "expected result"),
-        ("наблюдение", "observed by"),
-        ("сценарий", "scenario"),
-        ("исполнитель", "executor"),
-    ]
     header = None
     count = 0
     seen = set()
@@ -147,20 +160,18 @@ def qa_issues(text):
             header = None
             continue
         raw_cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-        cells = [c.lower() for c in raw_cells]
         if header is None:
-            if all(any(name in cells for name in pair) for pair in expected):
+            cells = normalize_qa_header(raw_cells)
+            if all(name in cells for name in QA_HEADER):
                 separator = lines[i].strip() if i < len(lines) else ""
                 sep_cells = [c.strip() for c in re.split(r"(?<!\\)\|", separator.strip("|"))]
                 if (len(set(cells)) != len(cells) or len(sep_cells) != len(cells)
                         or any(not re.fullmatch(r":?-{3,}:?", cell) for cell in sep_cells)):
                     return [f"acceptance/qa-plan.md:{i} — проверьте заголовки и разделитель таблицы"]
-                header = [
-                    next(cells.index(k) for k in pair if k in cells)
-                    for pair in expected
-                ]
+                header = [cells.index(name) for name in QA_HEADER]
                 width = len(cells)
             continue
+        cells = [c.lower() for c in raw_cells]
         if all(not cell.strip("-: ") for cell in cells):
             continue
         if len(cells) != width:
@@ -187,14 +198,22 @@ def qa_issues(text):
     )
 
 
+def _question_line(line):
+    """Translate legacy section and absence markers without touching question text."""
+    if line.startswith("#"):
+        return re.sub(r"(?i)^(#+\s+)(?:Открытые вопросы|Нерешённые вопросы)\b", r"\1Open Questions", line)
+    return re.sub(r"(?i)^(\s*(?:[-*] )?)нет([.!]?)$", r"\1none\2", line)
+
+
 def open_questions(directory):
     for filename in ("design.md", "proposal.md"):
         opened = False
-        for line_no, line in enumerate(read(directory / filename).splitlines(), 1):
+        for line_no, original in enumerate(read(directory / filename).splitlines(), 1):
+            line = _question_line(original)
             if line.startswith("#"):
                 opened = bool(
                     re.match(
-                        r"^#+\s+(Open Questions|Открытые вопросы|Нерешённые вопросы)\b",
+                        r"^#+\s+Open Questions\b",
                         line,
                         re.IGNORECASE,
                     )
@@ -203,7 +222,7 @@ def open_questions(directory):
                 opened
                 and line.strip()
                 and not re.search(
-                    r"^\s*(?:[-*] )?(?:\[[xX]\]|(?:нет|none|n/a)[.!]?$)",
+                    r"^\s*(?:[-*] )?(?:\[[xX]\]|(?:none|n/a)[.!]?$)",
                     line,
                     re.IGNORECASE,
                 )
@@ -211,8 +230,39 @@ def open_questions(directory):
                 scope = re.match(r"^\s*(?:[-*] )?(?:\[ \] )?(\d+\.\d+)\b", line)
                 yield (
                     scope[1] if scope else None,
-                    f"{filename}:{line_no} — {line.strip()}",
+                    f"{filename}:{line_no} — {original.strip()}",
                 )
+
+
+_SINGLE_SPEC_SCOPE = "single spec without risk, request or project requirements"
+_LEGACY_REVIEW_LABELS = {
+    "независимое ревью": "Independent review",
+    "проверенная редакция": "Reviewed revision",
+    "объём ревью": "Review scope",
+    "обоснование": "Rationale",
+}
+_LEGACY_EMPTY_REASONS = {"нет": "none", "неизвестно": "unknown"}
+
+
+def _review_line(line):
+    """Normalize visible legacy fields in memory before splitting review records."""
+    if re.match(r"^Проверено [0-9]+(?:\.[0-9]+)*: ", line):
+        return "Verified " + line.removeprefix("Проверено ")
+    label, colon, content = line.partition(":")
+    if not colon:
+        return line
+    key = label.strip().casefold()
+    field = "Rationale" if key == "rationale" else _LEGACY_REVIEW_LABELS.get(key)
+    if not field:
+        return line
+    value = content.strip()
+    if field == "Independent review":
+        value = {"готово": "pass", "открыто": "open"}.get(value.casefold(), value)
+    elif field == "Review scope" and value == "одиночная спека без риска, запроса и требований проекта":
+        value = _SINGLE_SPEC_SCOPE
+    elif field == "Rationale":
+        value = _LEGACY_EMPTY_REASONS.get(value.casefold(), value)
+    return f"{field}: {value}"
 
 
 def _review_fields(review, label):
@@ -224,16 +274,16 @@ def _review_fields(review, label):
 def _review_status(directory, review, version):
     # A revision belongs only to the decision that introduced its record.
     record = re.split(
-        r"(?im)(?=^[ \t]*(?:Независимое ревью|Объём ревью)[ \t]*:)", review
+        r"(?im)(?=^[ \t]*(?:Independent review|Review scope)[ \t]*:)", review
     )[-1]
-    verdicts = _review_fields(review, "Независимое ревью")
-    approved = not verdicts or verdicts[-1].lower() in ("готово", "pass")
+    verdicts = _review_fields(review, "Independent review")
+    approved = not verdicts or verdicts[-1].lower() == "pass"
     if not approved or not (
-        _review_fields(record, "Независимое ревью")
+        _review_fields(record, "Independent review")
         or _single_spec_scope(directory, record)
     ):
         return {"review_issue": "acceptance/spec-review.md — требуется независимое заключение"}
-    stamps = _review_fields(record, "Проверенная редакция")
+    stamps = _review_fields(record, "Reviewed revision")
     if stamps == [version]:
         return {}
     status = {"review_issue": "acceptance/spec-review.md — подтвердить редакцию плана"}
@@ -244,14 +294,14 @@ def _review_status(directory, review, version):
 
 def _single_spec_scope(directory, review):
     """Check a scoped assessment, never infer low risk from the file count."""
-    scopes = _review_fields(review, "Объём ревью")
-    reasons = _review_fields(review, "Обоснование")
+    scopes = _review_fields(review, "Review scope")
+    reasons = _review_fields(review, "Rationale")
     specs = list((directory / "specs").rglob("spec.md"))
     return (
-        scopes == ["одиночная спека без риска, запроса и требований проекта"]
+        scopes == [_SINGLE_SPEC_SCOPE]
         and len(reasons) == 1
         and any(c.isalpha() for c in reasons[0])
-        and reasons[0].lower() not in {"todo", "tbd", "n/a", "нет", "неизвестно"}
+        and reasons[0].lower() not in {"todo", "tbd", "n/a", "none", "unknown"}
         and len(specs) == 1
         and specs[0].is_file()
         and specs[0].resolve() == directory.resolve() / specs[0].relative_to(directory)
@@ -292,7 +342,7 @@ class Analysis:
         lines = trace._visible_lines(
             body, prose=True, inline_placeholder="`…`", skip_indented=True
         )
-        return "\n".join(line for _, line in lines)
+        return "\n".join(_review_line(line) for _, line in lines)
 
     @cached_property
     def qa(self):
@@ -441,7 +491,7 @@ def assess(
     for num in graph["ready"]:
         for dep in graph["dependencies"].get(num, []):
             if not re.search(
-                rf"(?m)^Проверено {re.escape(dep)}: {version} .+\S$", review
+                rf"(?m)^Verified {re.escape(dep)}: {version} .+\S$", review
             ):
                 blockers.setdefault(num, []).append(
                     f"{dep} — сверить свидетельство и актуальность общей основы"

@@ -58,4 +58,4 @@ class ArchitectureSkill(unittest.TestCase):
         self.assertGreater(measured["elapsed_ms"], 0)
         self.assertEqual(measured["assessment"], "observed")
         self.assertEqual(result["unprotected"]["assessment"], "invalid")
-        self.assertIn("## Бюджет восстановления", (SKILL / "references/recovery.md").read_text())
+        self.assertIn("## Recovery budget", (SKILL / "references/recovery.md").read_text())

@@ -1,8 +1,8 @@
-# Постановка задачи ML и выборка. Примеры
+# ML problem framing and sampling examples
 
-[К справочнику](../ml-problem-framing-and-data-design.md) · [Лицензия](../LICENSE.txt)
+[Back to the guide](../ml-problem-framing-and-data-design.md) · [License](../LICENSE.txt)
 
-Фрагменты из исходного руководства на английском. Пометки Good и Bad передают оценку автора примера. Это материал для разбора, включая намеренные ошибки. Код не проверен на вашем проекте. Выбор библиотек, сроки и числа в примерах не задают требований.
+These excerpts come from the original English guide. The Good and Bad labels reflect the example author's assessment. The material includes deliberate mistakes for analysis. The code has not been tested in your project. Library choices, timeframes, and numbers in the examples impose no requirements.
 
 ### Good — Metric aligned with product outcome
 

@@ -123,6 +123,7 @@ Agents can access the same checks through MCP.
 | Command from the project root | Result |
 | --- | --- |
 | `spydell check next` | The [next task](docs/reader.md#очередь-проекта) or a draft queue if priorities are still open |
+| `spydell migrate` | [Preview English field names](docs/reader.md#миграция-служебных-полей) in active plans and maps. Use `--apply` to write the changes |
 | `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
 | `spydell test plan --change retry-save` | The [test plan](docs/testing.md) without running tests |
 | `spydell test status --change retry-save --build build-18` | A [build summary](docs/testing-report.md) with results and outstanding checks |

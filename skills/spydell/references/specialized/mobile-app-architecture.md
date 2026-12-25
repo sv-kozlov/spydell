@@ -1,11 +1,11 @@
-# Жизненный цикл мобильного приложения
+# Mobile app lifecycle
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Экран теряет данные после пересоздания либо повторяет действие при возвращении.
+A screen loses data after recreation or repeats an action on return.
 
-Раздели длительно хранимые данные, состояние экрана и одноразовые эффекты. Укажи владельца каждого, условия отмены работы и восстановления навигации. Для общего кода платформ проверь, где заканчивается общая логика и начинаются разрешения, навигация и фоновые ограничения устройства.
+Separate persistent data, screen state, and one-time effects. Identify the owner of each, when to cancel work, and how to restore navigation. For cross-platform code, check where shared logic ends and device permissions, navigation, and background restrictions begin.
 
-**Проверка.** Пройди запуск по глубокой ссылке, поворот, уход в фон, завершение процесса и повторный вход. Проверь заново доступ, отсутствие лишней навигации и сохранение только допустимых данных.
+**Check.** Exercise a deep link launch, rotation, backgrounding, process termination, and re-entry. Recheck access, verify that navigation does not repeat unnecessarily, and confirm that only permitted data persists.
 
-[Примеры и контрпримеры](examples/mobile-app-architecture.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/mobile-app-architecture.md) from the source materials. Check assumptions and library versions against the project.

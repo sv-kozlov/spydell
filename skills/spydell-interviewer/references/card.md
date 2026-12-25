@@ -1,56 +1,57 @@
-# Карточка текущего блока
+# Card for the current question block
 
-Вызови `show_interview` на сервере `spydell` для живого интервью на экране,
-когда нужно сопоставить варианты, увидеть схему, ответить на несколько
-независимых вопросов или человек попросил карточку. Для короткого уточнения
-достаточно обычной реплики. При просьбе о тексте, разговоре на слух, паузе
-или разборе записи сохрани [форму ответа](../SKILL.md#форма-ответа).
+Call `show_interview` on the `spydell` server during a live on-screen interview
+when the user needs to compare options, see a diagram, answer several independent
+questions, or explicitly asks for a card. Ask brief clarifying questions in chat.
+For a text request, spoken conversation, pause, or recording review, follow the
+[response format](../SKILL.md#форма-ответа).
 
-## Перед вызовом
+## Before the call
 
-1. Возьми только проверенный текущий блок из [диалога](../../spydell/references/dialogue.md#размер-и-номера).
-   Перенеси выданные `id` и `number` без замены. Вне карты опусти их.
-   Следующую зависимую развилку выбери в Grilling после ответа.
-2. Передай тему в `title`, общее условие в `hint`, вопросы в `questions`.
-   Каждый `text` должен быть понятен при повторном чтении. В `hint` вопроса
-   оставь существенное условие. Для рассказа опусти `options` и подсказки.
-   Для выбора дай разные `label`, последствия в `detail`, обоснованный совет
-   отметь `recommended: true`. Для совместимых вариантов укажи `multiple: true`.
-   Свой ответ и «Решить позже» уже есть. Уникально назови каждый вариант,
-   чтобы его смысл можно было восстановить по подписи в итоге.
-3. Общую схему помести в `diagram` блока, частную — в вопрос, отличия вариантов —
-   в сами варианты. В `steps` передай порядок. Вложенный список означает
-   одновременность. Для направленных связей используй `links` с `from`, `to`
-   и при необходимости `label`. Расшифруй смысл в `caption`. Используй текстовые
-   подписи. Если необходимого различия в этой форме не видно, выбери другой
-   [способ показа](../SKILL.md#как-показать-выбор).
+1. Use only the validated current block from the [dialogue](../../spydell/references/dialogue.md#size-and-numbering).
+   Pass the assigned `id` and `number` unchanged. Omit them outside the map.
+   Choose the next dependent branch in Grilling after the user answers.
+2. Put the topic in `title`, the shared condition in `hint`, and the questions in `questions`.
+   Make each `text` clear on rereading. Use the question's `hint` for an essential condition.
+   For an open narrative, omit `options` and hints. For a choice, give each option a distinct
+   `label`, describe consequences in `detail`, and mark a justified recommendation
+   with `recommended: true`. Set `multiple: true` for compatible options.
+   The card already supports a custom answer and “Decide later”. Give each option
+   a unique label that conveys its meaning in the summary.
+3. Put a shared `diagram` at block level, a question-specific one in the question,
+   and differences between options in the options themselves. Use `steps` for
+   sequencing. A nested list indicates concurrent steps. For directed relationships,
+   use `links` with `from`, `to`, and an optional `label`. Explain the meaning in
+   `caption`. Use text labels. If this format cannot show a necessary distinction,
+   choose another [way to present the choice](../SKILL.md#как-показать-выбор).
 
 ```json
 {
-  "title": "Проверка заказа",
+  "title": "Order validation",
   "questions": [{
-    "text": "Когда начинать проверку адреса?",
+    "text": "When should address validation start?",
     "options": [
-      {"label":"После оплаты","detail":"До оплаты адрес не проверяем.",
-       "diagram":{"steps":["Оплата","Адрес","Отправка"]}},
-      {"label":"Параллельно с оплатой","detail":"При отмене проверка может оказаться лишней.",
-       "diagram":{"steps":[["Оплата","Адрес"],"Отправка"]}}
+      {"label":"After payment","detail":"The address stays unchecked until payment.",
+       "diagram":{"steps":["Payment","Address validation","Shipping"]}},
+      {"label":"Alongside payment","detail":"Validation may be wasted if payment is canceled.",
+       "diagram":{"steps":[["Payment","Address validation"],"Shipping"]}}
     ]
   }]
 }
 ```
 
-## После вызова
+## After the call
 
-Оставь карточку единственной формой опроса. Для клиента без показа используй
-текстовую версию того же блока. Если инструмент недоступен, задай проверенные
-вопросы прямо в беседе. При ошибке данных исправь указанный параметр до показа.
+Use the card as the sole questionnaire. For a client that cannot display it,
+use the text version of the same block. If the tool is unavailable, ask the
+validated questions directly in chat. For data errors, correct the indicated
+parameter before displaying the card.
 
-Результат вызова содержит вопросы. Ответом служит подтверждённый итог
-этой карточки из нового сообщения приложения или явная реплика человека.
-Сверь тему, формулировки и номера. Повторно приложенный контекст старой карточки
-не засчитывай как новый ответ. Если сообщение о продолжении не содержит итога,
-попроси только недостающий результат. Отсрочку оставь открытой. Свободный ответ рассматривай как слова
-человека в рамках вопроса. Передай решения и новые идеи в Grilling, продолжи
-с ближайшего нерешённого вопроса или закончи порученный результат. Подтверждение
-ответов само по себе не даёт разрешения менять проект.
+The tool returns the questions. Accept answers only from a new application message
+containing the confirmed summary for this card or from the user's explicit reply.
+Check the topic, wording, and numbers. Ignore reattached context from an earlier
+card when looking for new answers. If a continuation message lacks the summary,
+ask only for the missing result. Keep deferred decisions open. Treat free text as
+the user's words in the context of the question. Pass decisions and new ideas to
+Grilling, then continue with the next unresolved question or finish the assigned
+deliverable. Confirming answers alone does not authorize project changes.

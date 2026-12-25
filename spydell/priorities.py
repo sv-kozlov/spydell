@@ -2,17 +2,24 @@
 
 import re
 from graphlib import CycleError, TopologicalSorter
+from pathlib import Path
 
 from . import constraints, trace
 from .actions import next_step, pending_artifacts
 from .compat import skill_issue
 from .execution import checkpoint
-from .focus import GOAL_PREFIXES, select_batch, task_checks
+from .focus import GOAL_PREFIX, plan_line, select_batch, task_checks
 from .acceptance import analysis_for
 from .readiness import assess
 from .state import StateError, identifier, stamp
 
 LEAD_STEPS = {"spec", "tasks", "review", "verify"}
+PRIORITY_ALIASES = {
+    "инициатива": "initiative",
+    "эпик": "epic",
+    "приоритет": "priority",
+    "требует mvp": "requires mvp",
+}
 
 
 def configured(project):
@@ -27,30 +34,36 @@ def configured(project):
 
 
 def priorities(path):
+    return priorities_text(path.read_text(encoding="utf-8"))
+
+
+def priorities_text(text):
     goals = [
         s.partition(":")[2].strip()
-        for _, s in trace._lines(path)
-        if s.startswith(GOAL_PREFIXES)
+        for _, s in trace._visible_lines(text)
+        if plan_line(s).startswith(GOAL_PREFIX)
     ]
     if len(goals) != 1 or goals[0] in ("", "?"):
         raise StateError("Укажите одну цель проекта в priorities.md")
     issues, plan, ranks = [], {}, {}
-    for location, row in trace._rows(path, issues, keys=("эпик",)):
-        if set(row) != {"инициатива", "эпик", "приоритет", "требует mvp"}:
+    lines = list(trace.acceptance_lines(text))
+    for location, source in trace._rows(Path("priorities.md"), issues, keys=("epic", "эпик"), lines=lines):
+        row = {PRIORITY_ALIASES.get(k, k): v for k, v in source.items()}
+        if len(row) != len(source) or set(row) != {"initiative", "epic", "priority", "requires mvp"}:
             raise StateError(f"{location} — проверьте заголовки таблицы приоритетов")
-        key, initiative = row["эпик"], row["инициатива"]
+        key, initiative = row["epic"], row["initiative"]
         if initiative in ("", "?"):
             raise StateError(f"{location} — укажите инициативу")
         if not re.fullmatch(r"[\w.-]+/[\w.-]+", key) or key in plan:
             raise StateError(f"{location} — неверный или повторный эпик {key}")
         change, epic = key.split("/")
         identifier(change)
-        if not re.fullmatch(r"[1-9]\d*\.[1-9]\d*", row["приоритет"]):
+        if not re.fullmatch(r"[1-9]\d*\.[1-9]\d*", row["priority"]):
             raise StateError(f"{location} — нужен приоритет вида 1.2")
-        rank = list(map(int, row["приоритет"].split(".")))
+        rank = list(map(int, row["priority"].split(".")))
         if ranks.setdefault(initiative, rank[0]) != rank[0]:
             raise StateError(f"{location} — разные приоритеты инициативы {initiative}")
-        needs = row["требует mvp"]
+        needs = row["requires mvp"]
         requires = [] if needs == "—" else [s.strip() for s in needs.split(",")]
         plan[key] = {
             "change": change,
@@ -118,7 +131,7 @@ def schedule(catalog, build, *, sources=None):
     if declared["status"] == "conflict":
         raise StateError(f"Расходятся цели проекта: {declared['candidates']}")
     for line, text in trace._lines(path):
-        if text.startswith("Пауза:"):
+        if plan_line(text).startswith("Pause:"):
             name, _, reason = text.partition(":")[2].strip().partition(" — ")
             if name not in names or not reason.strip():
                 raise StateError(

@@ -148,8 +148,22 @@ def _scenarios(directory, issues, *, headings):
     return by_title
 
 
+# Normalize only header cells so IDs, user text, evidence and column order survive.
+_LEGACY_COLUMNS = {
+    "сценарий": "scenario", "требование": "requirement", "возможность": "capability",
+    "путь возможности": "capability path", "путь": "path", "задачи": "tasks",
+    "где реализовано": "implementation", "тест": "test", "тест или qa": "test or qa",
+    "кейс": "case", "статус": "status", "доказательство": "evidence", "профиль": "profile",
+}
+
+
+def _column_name(text):
+    label = text.casefold()
+    return _LEGACY_COLUMNS.get(label, label)
+
+
 # Same table conventions as skills/spydell/scripts/check.py, with row locations.
-def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
+def _rows(path, issues, *, keys=("scenario",), lines=None):
     header = []
     if lines is None:
         lines = list(acceptance_lines(path.read_text(encoding="utf-8")))
@@ -161,7 +175,7 @@ def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
             for cell in re.split(r"(?<!\\)\|", text.strip("|"))
         ]
         if index + 1 < len(lines) and re.fullmatch(r"\|[ :|\-]+", lines[index + 1][1]):
-            header = [cell.lower() for cell in cells]
+            header = [_column_name(cell) for cell in cells]
             continue
         if not set(keys).intersection(header) or all(
             set(c) <= set("-: ") for c in cells
@@ -175,15 +189,12 @@ def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
 
 
 def _resolve(row, by_title, location, issues, *, qa_targets=None):
-    title = row.get("сценарий", row.get("scenario", ""))
-    requirement = row.get("требование", row.get("requirement", ""))
+    title = row.get("scenario", "")
+    requirement = row.get("requirement", "")
     path = next(
         (
             row[key]
             for key in (
-                "возможность",
-                "путь возможности",
-                "путь",
                 "capability",
                 "capability path",
                 "path",
@@ -352,7 +363,7 @@ CASE = re.compile(r"\bQ(?:A-)?[0-9]+\b")
 def test_name(row):
     return "; ".join(
         row[k].strip(" —-")
-        for k in ("тест", "test", "qa", "тест или qa", "test or qa")
+        for k in ("test", "qa", "test or qa")
         if row.get(k, "").strip(" —-")
     )
 
@@ -409,15 +420,15 @@ def _legacy(path, name, issues):
         return values[0] if len(values) == 1 else ""
 
     rows = []
-    for pos, row in _rows(path, issues, keys=("статус", "status"), lines=lines):
-        case = row.get("id", row.get("кейс", ""))
+    for pos, row in _rows(path, issues, keys=("status",), lines=lines):
+        case = row.get("id", row.get("case", ""))
         if case:
             rows.append(
                 (
                     name + ":" + pos.rsplit(":", 1)[1],
                     case,
-                    row.get("статус", row.get("status", "")),
-                    row.get("доказательство", row.get("evidence", "")),
+                    row.get("status", ""),
+                    row.get("evidence", ""),
                 )
             )
     return (

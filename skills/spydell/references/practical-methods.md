@@ -1,84 +1,86 @@
-# Как проверить решение до передачи
+# How to check a decision before handoff
 
-Выбери раздел по вопросу, который может изменить решение. Одного контрпримера иногда достаточно. Сохрани итог рядом с требованием, кейсом или проверкой. Не создавай документ и не созывай команду ради этого справочника.
+Choose a section based on a question that could change the decision. One counterexample may suffice. Keep the outcome alongside the requirement, case or check. Do not create a document or convene a team just to use this reference.
 
-| Неизвестное | Приём |
+| Unknown | Technique |
 |---|---|
-| Нужна ли функция, как измерить эффект | [Проверка пользы](#проверка-пользы) |
-| Что увидит человек при сбое | [Путь человека](#путь-человека) |
-| Что передать фронтенду | [Интерфейс](#интерфейс) |
-| Как договориться о данных разных версий | [Контракт](#контракт) |
-| Как доказать целостность после повторной доставки | [Сервис](#сервис) |
-| Что произойдёт при переключении версии | [Переход и восстановление](#переход-и-восстановление) |
-| Где можно пропустить критический дефект | [Проверка результата](#проверка-результата) |
-| Что происходит вне сети или при изменении данных модели | [Специальные случаи](#специальные-случаи) |
+| Is the feature needed and how can we measure impact? | [Checking usefulness](#checking-usefulness) |
+| What will users see on failure? | [User journey](#user-journey) |
+| What should the frontend team receive? | [Interface](#interface) |
+| How can parties agree on data across versions? | [Contract](#contract) |
+| How can we prove integrity after redelivery? | [Service](#service) |
+| What happens during a version switch? | [Migration and recovery](#migration-and-recovery) |
+| Where could a critical defect go unnoticed? | [Verifying the outcome](#verifying-the-outcome) |
+| What happens offline or when model data changes? | [Special cases](#special-cases) |
 
-Более подробные приёмы и подключаемые справочники — в [указателе методов](methods/index.md). Для обмена между системами см. [контракты](methods/contract.md), для хранения и доставки — [данные и сервисы](methods/service.md).
+For more detailed techniques and specialized references, see the [method index](methods/index.md). For exchanges between systems, see [contracts](methods/contract.md). For storage and delivery, see [data and services](methods/service.md).
 
-## Проверка пользы
+## Checking usefulness
 
-Отдели наблюдение, причину и предложенное решение. Если люди уходят со страницы после отправки, проверь сначала, не получили ли они ожидаемый результат другим способом. Интервью проверяет предположение о потребности. Прототип проверяет понятность действия. Измерение на рабочих данных требует отдельного основания и доступа.
+Separate the observation, cause and proposed solution. If people leave a page after submission, first check whether they received the expected outcome another way. Interviews test an assumption about a need. A prototype tests whether people understand an action. Measuring on production data requires separate justification and access.
 
-Задай вопрос, какое решение изменит метрика. Зафиксируй событие, единицу счёта, знаменатель, окно, исключения и признак ухудшения рядом с целевым показателем. Проверь один обычный случай, повтор и потерянное событие. Сравнивай группы с сопоставимым временем наблюдения.
+Ask which decision the metric will change. Record the event, counting unit, denominator, window, exclusions and sign of deterioration alongside the target metric. Check one ordinary case, a retry and a lost event. Compare groups with comparable observation periods.
 
-Пример. Сто человек начали отправку. В журнале 95 событий успеха, из них пять повторных подтверждений тех же операций. Успех подтверждён для 90 человек, если у каждого была одна операция. Отдельно проверь дубли на стороне получателя. Рост числа событий сам по себе не доказывает пользу.
+For example, one hundred people started a submission. The log shows 95 success events, five of which repeat confirmations of the same operations. If each person performed one operation, success is confirmed for 90 people. Check separately for duplicates on the receiving side. A higher event count alone cannot establish benefit.
 
-## Путь человека
+## User journey
 
-Возьми одну роль и один завершённый путь. Для текущего состояния найди наблюдаемое затруднение. Для целевого опиши, как человек поймёт, что достиг цели. При разрыве связи пройди путь от последнего понятного состояния до возвращения к результату. Спроси, куда человек может уйти, что сохранится и когда безопасно вернуться.
+Take one role and one complete journey. Identify an observable difficulty in the current state. For the target state, describe how the person will know they reached their goal. For a disconnection, trace the path from the last understandable state back to the result. Ask where the person can go, what will persist and when it is safe to return.
 
-Пример фрагмента CJM. После отправки нет подтверждения. Человек хочет узнать, сохранилась ли запись. Варианты для обсуждения — оставаться на экране до ответа или уйти и увидеть результат в списке. Решает владелец, если это новое продуктовое правило.
+For example, in one CJM segment, there is no confirmation after submission. The person wants to know whether the record was saved. Discuss staying on the screen until a response arrives or leaving and seeing the result in a list. The owner decides if this introduces a new product rule.
 
-Обсуждай только видимое следствие ограничения. Вопрос о способе обработки повтора оставь для сервиса. Для исследования и сопоставления вариантов используй [методы UX](ux-methods.md).
+The discussion must cover only the visible consequence of the constraint. Leave retry handling to the service discussion. For research and comparison of options, use [UX methods](ux-methods.md).
 
-## Интерфейс
+<a id="интерфейс"></a>
 
-Для каждого изменённого перехода сопоставь действие, состояние компонента, допустимые действия и выход. Проверь различимость пустого результата, загрузки, отсутствия доступа, частичных данных, ошибки и неизвестного исхода там, где они возможны. Если два состояния выглядят одинаково, но в одном повтор опасен, покажи этот конфликт до передачи.
+## Interface
 
-В форме проверь, куда вернётся фокус после ошибки, какие корректные значения останутся и как исправить одно поле без повторного ввода остальных. Проверь клавиатуру, увеличение текста и длинные подписи. При смене темы или варианта переиспользуй назначение токена и проверь соседние применения. Источники и форма передачи — по [правилам дизайна](ux-design.md).
+For each changed transition, map the action, component state, permitted actions and exit. Check that users can distinguish empty results, loading, lack of access, partial data, errors and unknown outcomes wherever these states are possible. If two states look identical but retrying is unsafe in one, flag the conflict before handoff.
 
-## Контракт
+In a form, check where focus returns after an error, which valid values persist and how to correct one field without retyping the others. Test keyboard use, text enlargement and long labels. When changing a theme or variant, preserve the token’s purpose and check related uses. For sources and the handoff format, see the [design rules](ux-design.md).
 
-Построй минимальный пример, на котором два участника могут понять договор по-разному. Согласуй инициатора, права, единицы, отсутствие значения, ошибку и допустимый повтор. Для спорного правила покажи один допустимый и один недопустимый вход. Таблица решений — в [методах уточнения](planning-methods.md#требования-и-правила).
+## Contract
 
-| Пара версий | Проверка |
+Construct a minimal example where two parties could interpret the contract differently. Agree on the initiator, permissions, units, missing values, errors and allowed retries. For a disputed rule, show one valid and one invalid input. See the decision table in [refinement methods](planning-methods.md#requirements-and-rules).
+
+| Version pair | Check |
 |---|---|
-| Прежний потребитель и прежний поставщик | Сохрани контрольный запрос и наблюдаемый эффект |
-| Прежний потребитель и новый поставщик | Повтори запрос без новых полей, проверь трактовку ответа прежним потребителем |
-| Новый потребитель и прежний поставщик | Проверь заявленный порядок обновления и возможность возврата |
-| Обе стороны обновлены | Проверь новый вариант, отказ и повтор после потери ответа |
+| Old consumer and old provider | Save a control request and the observable effect |
+| Old consumer and new provider | Repeat the request without new fields and check how the old consumer interprets the response |
+| New consumer and old provider | Check the stated upgrade order and whether rollback is possible |
+| Both sides updated | Test the new variant, failure and retry after a lost response |
 
-Проверяй только поддерживаемые сочетания. Исключения обоснуй. Неизвестная версия остаётся пробелом. Для OpenAPI найди первичный источник и сопоставь пример с реальным запросом. Для Protobuf сравни старое сообщение и новое чтение, номера полей, присутствие и значения по умолчанию. Отдельно проверь JSON и сгенерированный интерфейс при их использовании. Одинаковый тип поля не спасает от смены секунд на миллисекунды. Условие снятия поддержки определяется данными о потребителях и решением владельца.
+Test only supported combinations. Justify exclusions. An unknown version remains a gap. For OpenAPI, locate the authoritative source and compare the example with a real request. For Protobuf, compare an old message with how the new version reads it, including field numbers, presence and defaults. Check JSON and the generated interface separately when used. An unchanged field type cannot prevent a switch from seconds to milliseconds. Base the condition for ending support on consumer data and the owner’s decision.
 
-## Сервис
+## Service
 
-Задай инвариант предметной области. Например, одна принятая операция даёт одну запись. Размести возможный отказ до и после каждого устойчивого эффекта. Для каждого случая определи, кто повторяет действие, как отличить новую операцию от повтора и через какую разрешённую границу проверить итог.
+Define a domain invariant. For example, one accepted operation produces one record. Consider a failure before and after each durable effect. For each case, identify who retries, how to distinguish a new operation from a retry and which authorized boundary allows you to verify the result.
 
-| Место сбоя | Контрольное наблюдение |
+| Failure point | Expected observation |
 |---|---|
-| До записи | После успешного восстановления и допустимого повтора появилась ровно одна запись |
-| После записи, до получения ответа | Повтор не создал вторую запись |
-| После записи, до доставки события | Доказан итог для получателя, включая возможную повторную доставку |
-| Два одинаковых обращения одновременно | Не возникло двух эффектов одной операции, ответы не противоречат договору |
+| Before the write | Exactly one record appears after successful recovery and a permitted retry |
+| After the write, before the response arrives | Retrying creates no second record |
+| After the write, before event delivery | Evidence establishes the outcome for the recipient, including possible redelivery |
+| Two identical requests at once | One operation produces no duplicate effect and responses comply with the contract |
 
-Если идентификатор тот же, а содержимое другое, выясни правило конфликта до теста. Способ хранения и механизм доставки выбирает проект. Для наблюдения достаточно связать попытку с итогом без публикации личных данных и секретов.
+If the identifier matches but the content differs, clarify the conflict rule before testing. The project chooses the storage and delivery mechanisms. For observation, linking the attempt to the outcome suffices. Keep personal data and secrets private.
 
-## Переход и восстановление
+## Migration and recovery
 
-Выдели последнее состояние, в котором возврат ещё обратим. Укажи, какая пара версий работает во время перехода и что будет с данными, записанными новой версией. Если старый код их уже не читает, простой возврат версии не подтверждает восстановление.
+Identify the last state from which you can still reverse the migration. Specify which pair of versions operates during migration and what happens to data written by the new version. If the old code can no longer read it, rolling back the version alone cannot demonstrate recovery.
 
-Для рискованной миграции определи наблюдаемый признак остановки, ответственного, способ восстановления и проверку целостности после него. Подтверди на разрешённой копии либо оставь как непроверенное. После инцидента различай исходный сбой, причину распространения и причину позднего обнаружения. Для каждого принятого исправления укажи наблюдение, которое опровергнет его достаточность.
+For a risky migration, define an observable stop signal, an owner, a recovery method and a subsequent integrity check. Verify on an authorized copy or mark it unverified. After an incident, distinguish the initial failure, the reason it spread and the reason detection was late. For each accepted fix, name an observation that would show it is insufficient.
 
-## Проверка результата
+## Verifying the outcome
 
-Сначала выбери дефект с высокой ценой пропуска. Покажи, как пройти текущую проверку и всё же получить этот дефект. Добавь недостающий наблюдаемый результат. Для нагрузки укажи модель запросов, длительность, исходное состояние и источник порога. Различай разовый пик, накопление очереди и восстановление после снятия нагрузки.
+First choose a defect that would be costly to miss. Show how the current check could pass while that defect remains. Add the missing observable outcome. For load testing, specify the request model, duration, initial state and source of the threshold. Distinguish a single peak, queue buildup and recovery after removing the load.
 
-Пример совместной приёмки. Владелец видит один результат после повтора. Проверяющий сверяет три свидетельства по одному кейсу — видимый исход, трактовку ответа обеими сторонами и число фактических записей. Дублированная запись опровергает успех даже при верном тексте на экране.
+For example, in joint acceptance, the owner sees one result after a retry. The reviewer reconciles three pieces of evidence for the same case — the visible outcome, both parties’ interpretation of the response and the actual number of records. A duplicate record disproves success even if the screen text is correct.
 
-При передаче достаточно ссылки на результат, версии входов, оставшегося допущения и того, какое решение оно ограничивает. Для дефекта сохрани минимальный пример, ожидаемое и фактическое поведение, версию, влияние и повторную проверку. Общий порядок приёмки — в [проверке волны](wave-review.md).
+For handoff, provide a link to the result, input versions, the remaining assumption and the decision it constrains. For a defect, record a minimal example, expected and actual behavior, version, impact and retest. See [wave review](wave-review.md) for the general acceptance procedure.
 
-## Специальные случаи
+## Special cases
 
-**Мобильный клиент.** Прерви сценарий на копии после локального сохранения, до подтверждения сервера. Проверь перезапуск, повторное подключение и смену аккаунта. Отложенная операция не должна незаметно перейти к другому пользователю. Проверь, как человек различит сохранение на устройстве и подтверждённую отправку.
+**Mobile client.** On a copy, interrupt the scenario after a local save and before server confirmation. Test restart, reconnection and account switching. A pending operation must never silently pass to another user. Check how a person distinguishes local storage from confirmed submission.
 
-**Модели и данные.** Фиксируй версию выборки, разделение по независимым объектам или времени, предобработку, версию модели и базовый вариант. Проверь отсутствие пересечения зависимых наблюдений между обучением и оценкой. Сравни варианты на одних входах, включая случаи отказа. Изменение распределения входов — повод проверить качество на новых примерах, само по себе оно не доказывает падение качества.
+**Models and data.** Record the dataset version, split by independent entities or time, preprocessing, model version and baseline. Check that dependent observations do not overlap between training and evaluation. Compare options on the same inputs, including failure cases. A change in the input distribution warrants checking quality on new examples. By itself, it cannot establish a decline in quality.

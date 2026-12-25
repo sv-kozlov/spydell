@@ -20,8 +20,8 @@ def tasks(root, path):
         stack = []
         section = main = ""
         for line, raw in visible.items():
-            text = raw.strip()
-            if text.startswith("Главный эпик:"):
+            text = focus.plan_line(raw.strip())
+            if text.startswith("Main epic:"):
                 main = text.partition(":")[2].strip()
             elif match := focus.HEADER.fullmatch(text):
                 depth = len(match[1]) - 2
@@ -35,7 +35,7 @@ def tasks(root, path):
             elif re.match(r"^#{1,4} ", text):
                 stack = []
                 section = text.lstrip("# ")
-            elif len(stack) == 2 and text.startswith(("MVP:", "Приёмка:")):
+            elif len(stack) == 2 and text.startswith(("MVP:", "Acceptance:")):
                 key = "mvp" if text.startswith("MVP:") else "acceptance"
                 stack[1][key] = text.partition(":")[2].strip()
             elif _BOX.match(raw):

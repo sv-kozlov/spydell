@@ -1,11 +1,11 @@
-# Сетевой клиент мобильного приложения
+# Mobile app network client
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Несколько запросов одновременно теряют авторизацию или связь.
+Several requests lose authorization or connectivity at the same time.
 
-Раздели потерю сети, тайм-аут, явный отказ, истечение сессии и неизвестный исход записи. Координируй обновление авторизации в пределах одной сессии. Повторяй только разрешённые операции в пределах общего срока, с ограничением попыток и разбросом задержек.
+Distinguish network loss, timeout, explicit rejection, session expiration, and an unknown write outcome. Coordinate authorization refresh within one session. Retry only permitted operations within the overall deadline, with a retry limit and jitter.
 
-**Проверка.** Сымитируй два одновременных отказа, выход из аккаунта во время обновления и отмену запроса. Проверь, что старые данные не применились к новой сессии, ожидание завершилось и одна операция не породила два эффекта.
+**Check.** Simulate two concurrent failures, sign-out during refresh, and request cancellation. Verify that old data stayed out of the new session, waiting ended, and one operation did not produce two effects.
 
-[Примеры и контрпримеры](examples/api-integration-mobile.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/api-integration-mobile.md) from the source materials. Check assumptions and library versions against the project.

@@ -1,81 +1,81 @@
-# Артефакты Spydell Evaluator
+# Spydell Evaluator artifacts
 
-Используй существующий скрытый комплект этой работы. Если его нет, выбери каталог по [единому правилу размещения Spydell](../../../artifacts.md#размещение): `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` или `.spydell/<project-slug>/`. Не создавай legacy-путь `spydell/` без точки и не размножай комплект при обнаружении старого расположения.
+Reuse the existing hidden document set for this work. If none exists, follow the [Spydell placement rule](../../../artifacts.md#location) to choose `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` or `.spydell/<project-slug>/`. Do not create the legacy `spydell/` path without the dot or duplicate a set found at an older location.
 
-Без поручения на запись верни результат в чате. Далее описан состав запрошенных документов. Не создавай и не меняй `map.md` или отдельный `research.md`. Передай ведущему вывод и ссылки на существующие материалы.
+Unless asked to write files, return the result in chat. The sections below describe the requested documents. Do not create or change `map.md` or a separate `research.md`. Send the lead your conclusion and links to existing materials.
 
-## Проектирование
+## Design
 
-При проектировании создай `evaluation-plan.md`:
-
-```markdown
-# План оценки: <объект>
-
-## Решение, которое поддерживает оценка
-## Объект, уровень и границы
-## Требования и проверяемые гипотезы
-## Базовая линия и варианты сравнения
-## Набор испытаний и данные
-## Метрики и допуски
-## Полная стоимость и время до результата
-## Надёжность, ошибки и восстановление
-## Протокол и роли
-## Правила продолжения, изменения и остановки
-## Риски методики
-## Неизвестные
-```
-
-Опускай нерелевантные подразделы, но не скрывай незаполненное решающее поле: пометь его как неизвестное и назначь способ получения.
-
-## Разбор существующей методики
-
-При разборе создай `evaluation-review.md`, не переписывая исходный план без отдельного запроса:
+During design, create `evaluation-plan.md` using this outline.
 
 ```markdown
-# Разбор методики оценки: <объект>
+# Evaluation plan: <subject>
 
-## Вердикт и область применимости
-## Рассматриваемое решение и источник методики
-## Что методика действительно проверяет
-## Прослеживаемость требований и показателей
-## Базовая линия, выборка и протокол
-## Смещения, утечки и возможности настройки под тест
-## Достаточность порогов и правил решения
-## Существенные пробелы и минимальные исправления
-## Условия пересмотра
+## Decision the evaluation supports
+## Subject, level and boundaries
+## Requirements and testable hypotheses
+## Baseline and comparison options
+## Test set and data
+## Metrics and tolerances
+## Total cost and time to result
+## Reliability, errors and recovery
+## Protocol and roles
+## Rules for continuing, changing and stopping
+## Methodological risks
+## Unknowns
 ```
 
-## Интерпретация результатов
+Omit irrelevant subsections. If a decisive field is empty, mark it as unknown and specify how to obtain the missing information.
 
-При наличии наблюдений или запросе на интерпретацию создай `evaluation-results.md` отдельно от плана:
+## Review of an existing method
+
+For a review, create `evaluation-review.md` using this outline. Rewriting the original plan requires a separate request.
 
 ```markdown
-# Результаты оценки: <объект>
+# Evaluation method review: <subject>
 
-## Вердикт и область применимости
-## Фактически выполненный протокол
-## Отклонения от плана
-## Результаты и неопределённость
-## Структура ошибок
-## Время, стоимость и вмешательство человека
-## Сбои и восстановление
-## Ограничения
-## Условия пересмотра
+## Verdict and scope of applicability
+## Decision under consideration and source of the method
+## What the method actually tests
+## Traceability of requirements and metrics
+## Baseline, sample and protocol
+## Biases, leakage and opportunities to tune to the test
+## Adequacy of thresholds and decision rules
+## Material gaps and minimal corrections
+## Conditions for reconsideration
 ```
 
-Для наблюдений за участниками в разделе «Результаты и неопределённость» используй короткую карточку находки:
+## Interpretation of results
 
-- Задача и шаг, на котором возникло затруднение.
-- Что сделали участники и у скольких из выполнявших эту задачу это наблюдалось (n из N).
-- Исход задачи, потребовавшаяся помощь и ссылка на обезличенную запись наблюдения.
-- Какое решение следует из наблюдения и что ещё нужно проверить.
+When observations are available or the user requests interpretation, create `evaluation-results.md` separately from the plan.
 
-Частота в карточке относится к участникам этой проверки. Не переноси её на всю аудиторию без основания.
+```markdown
+# Evaluation results: <subject>
 
-Не переписывай план после получения данных так, будто новые критерии были заданы заранее.
+## Verdict and scope of applicability
+## Protocol actually followed
+## Deviations from the plan
+## Results and uncertainty
+## Error breakdown
+## Time, cost and human intervention
+## Failures and recovery
+## Limitations
+## Conditions for reconsideration
+```
 
-Если предварительного плана не было, не изобретай его задним числом. В `evaluation-results.md` реконструируй фактически выполненный протокол, явно помечая неизвестные и критерии, выбранные после наблюдения результатов.
+For participant observations, use a short finding card in “Results and uncertainty” with the following fields.
 
-## Карта и чат
+- Task and step where the difficulty arose.
+- What participants did and how many of those attempting the task exhibited this behavior (n out of N).
+- Task outcome, assistance needed and link to an anonymized observation record.
+- Decision supported by the observation and what remains to be checked.
 
-В итоговом ответе оставь вердикт, уверенность, главные ограничения, следующий шаг и ссылки.
+The frequency on the card applies to participants in this test. Generalizing to the whole audience requires justification.
+
+Do not rewrite the plan after receiving data to make new criteria look predetermined.
+
+If no prior plan existed, do not invent one retroactively. Reconstruct the actual protocol in `evaluation-results.md`, clearly marking unknowns and criteria chosen after observing results.
+
+## Map and chat
+
+Keep the final answer to the verdict, confidence, main limitations, next step and links.

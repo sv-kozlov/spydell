@@ -6,14 +6,14 @@ Each subcommand takes one or more paths, for example one per repository of a sli
 Subcommands:
   map <map.md>...                       decision codes, required sections, relative links
   roadmap <roadmap.md>... [--map PATH]  no slices, dependency cycles, unknown slices, ready-for-build with open decisions,
-                                        «Исполнение» as <class>/<effort>, «Параллельно с» within the wave and not a predecessor
-  acceptance <acceptance.md>...         required sections, owner and next step for each "Не выполнено" item, every failed
-                                        or blocked case of the sibling qa-report.md listed in "Не выполнено"
+                                        Execution as <class>/<effort>, Parallel with within the wave and not a predecessor
+  acceptance <acceptance.md>...         required sections, owner and next step for each "Not completed" item, every failed
+                                        or blocked case of the sibling qa-report.md listed in "Not completed"
   qa <qa-report.md>...                  status of every case, evidence for passed cases
   trace <change-dir>...                 Requirement and Scenario -> spec-matrix row; scenario names in qa-plan and
                                         spec-matrix exist
-  run <set-dir>...                      every launch in run-log.md matches a launch line of the map's «Контракт
-                                        прогона» in all options except brief, model, effort, directory, output and
+  run <set-dir>...                      every launch in run-log.md matches a launch line of the map's Run contract
+                                        in all options except brief, model, effort, directory, output and
                                         budget; launch tools are claude, codex, start_session and those in ../models.md
 """
 
@@ -32,9 +32,46 @@ for _ in range(32):
     DESTINATION = rf"(?:[^\s()]|\({DESTINATION}*\))"
 LINK = re.compile(rf'''\[[^\]\n]*\]\([ \t]*(?:<([^>]+)>|({DESTINATION}+))(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?[ \t]*\)''')
 HEADING = re.compile(r"^(#{2,3})\s+(.*\S)\s*$")
-MAP_SECTIONS = ["Назначение", "Состояние", "Принятые решения", "Открытый фронтир"]
-ACCEPTANCE_SECTIONS = ["Ревизии", "Тесты", "Ревью", "QA", "Повторившиеся классы", "Не выполнено"]
+MAP_SECTIONS = ["Purpose", "State", "Accepted decisions", "Open frontier"]
+ACCEPTANCE_SECTIONS = ["Revisions", "Tests", "Review", "QA", "Recurring finding classes", "Not completed"]
+READY = "ready-for-build"
+CLASSES = {"strong", "medium", "light"}
+EFFORTS = {"low", "medium", "high", "max"}
 STATUSES = {"passed", "failed", "blocked"}
+
+# Legacy vocabulary is translated only at the input boundary. Keep document prose, IDs,
+# launch commands and the raw table headers exported by the dashboard and watcher intact.
+SECTION_ALIASES = {
+    "назначение": "purpose", "состояние": "state", "принятые решения": "accepted decisions",
+    "область": "scope", "артефакты": "artifacts", "принятые упрощения": "accepted simplifications",
+    "ещё не определено": "still undefined", "вне области": "out of scope",
+    "требования к ревью": "review requirements", "специализированные заключения": "specialist assessments",
+    "открытый фронтир": "open frontier", "следующий шаг": "next step", "общий вердикт": "overall verdict",
+    "контракт прогона": "run contract", "сессии": "sessions", "команда": "team",
+    "открытые вопросы": "open questions", "решения": "decisions", "срезы": "slices",
+    "ревизии": "revisions", "тесты": "tests", "ревью": "review", "ревью по осям": "review",
+    "review by dimension": "review", "повторившиеся классы": "recurring finding classes",
+    "повторившиеся классы находок": "recurring finding classes", "не выполнено": "not completed",
+}
+FIELD_ALIASES = {
+    "код": "code", "срез": "slice", "название": "slice", "title": "slice",
+    "волна": "wave", "состояние": "state", "зависит от": "predecessors", "depends on": "predecessors",
+    "предшественник": "predecessors", "предшественники": "predecessors", "predecessor": "predecessors",
+    "openspec change": "change", "репозиторий": "repository", "repo": "repository",
+    "исполнение": "execution", "параллельно с": "parallel with", "parallel": "parallel with",
+    "статус": "status", "кейс": "case", "доказательство": "evidence", "доказательства": "evidence",
+    "требование": "requirement", "сценарий": "scenario",
+    "среда и запуск": "environment and launch", "запуск": "environment and launch", "что": "what",
+    "тип": "type", "время": "time", "волна и срез": "wave and slice", "результат": "result",
+    "модель, класс и effort": "model, class and effort",
+    "владелец": "owner", "следующий шаг": "next step",
+}
+CLASS_ALIASES = {"сильная": "strong", "средняя": "medium", "лёгкая": "light", "легкая": "light"}
+EFFORT_ALIASES = {"низкий": "low", "средний": "medium", "высокий": "high", "максимальный": "max"}
+VALUE_ALIASES = {
+    "нет": "none", "запуск": "launch", "действие": "action", "отвечен": "answered",
+    "закрыт": "closed", "решён": "closed", "решен": "closed", "решение владельца": "owner decision",
+}
 STATUS_ALIASES = {
     "pass": "passed", "пройден": "passed",
     "fail": "failed", "не пройден": "failed", "провален": "failed",
@@ -45,9 +82,34 @@ STATUS_ALIASES = {
 def qa_status(value):
     label = value.strip().casefold()
     return STATUS_ALIASES.get(label, label)
-READY = "ready-for-build"
-CLASSES = {"сильная", "средняя", "лёгкая", "легкая"}
-EFFORTS = {"низкий", "средний", "высокий", "максимальный"}
+
+
+def section_name(value):
+    label = value.strip().casefold()
+    if label in SECTION_ALIASES:
+        return SECTION_ALIASES[label]
+    # Legacy headings could include qualifiers such as a wave or review dimension.
+    # English names are exact so "State machine" never counts as "State".
+    for alias, canonical in SECTION_ALIASES.items():
+        if not alias.isascii() and label.startswith(alias) and label[len(alias)] in " :—–-(":
+            return canonical
+    return label
+
+
+def field_name(value):
+    label = value.strip().casefold()
+    return FIELD_ALIASES.get(label, label)
+
+
+def field_value(value):
+    label = value.strip(" `").casefold()
+    return VALUE_ALIASES.get(label, label)
+
+
+def execution_parts(value):
+    model, _, effort = value.casefold().partition("/")
+    model, effort = model.strip(), effort.strip()
+    return CLASS_ALIASES.get(model, model), EFFORT_ALIASES.get(effort, effort)
 
 
 def issue(issues, code, message, location=""):
@@ -71,7 +133,9 @@ def sections(text, level=2):
 
 
 def find_section(found, name):
-    return next((body for heading, body in found.items() if name.lower() in heading.lower()), None)
+    # Normalize lookup names too while consumers of the standalone script still use old names.
+    target = section_name(name)
+    return next((body for heading, body in found.items() if section_name(heading) == target), None)
 
 
 def table_rows(text):
@@ -103,6 +167,19 @@ def column(row, *names):
     return next((value for key, value in row.items() if key != "_mismatch" and any(name in key for name in names)), None)
 
 
+def normalized_rows(text):
+    for row in table_rows(text):
+        normalized = {}
+        for key, value in row.items():
+            name = field_name(key)
+            if name in normalized and normalized[name] != value:
+                # Never let a second spelling silently overwrite a check result or launch.
+                normalized["_mismatch"] = " | ".join(row)
+            else:
+                normalized[name] = value
+        yield normalized
+
+
 def check_map(path, issues):
     text = path.read_text(encoding="utf-8")
     found = sections(text)
@@ -112,10 +189,10 @@ def check_map(path, issues):
     for token in sorted(set(CODE.findall(text))):
         if not VALID_CODE.match(token):
             issue(issues, "map.code", f"Код «{token}» не в формате R<n>_Q<n> или R<n>_Q<n>_<буква>", str(path))
-    decisions = find_section(found, "Принятые решения") or ""
+    decisions = find_section(found, "Accepted decisions") or ""
     seen = {}
-    for row in table_rows(decisions):
-        code = next(iter(row.values()), "")
+    for row in normalized_rows(decisions):
+        code = row.get("code", next(iter(row.values()), ""))
         if VALID_CODE.match(code):
             if code in seen:
                 issue(issues, "map.duplicate", f"Код {code} записан в решениях дважды", str(path))
@@ -130,15 +207,15 @@ def check_map(path, issues):
 
 
 FIELD = re.compile(r"^\s*[-*]?\s*\**([^:*|]+?)\**\s*:\s*(.*)$")
-NO_DEPS = {"", "нет", "none", "—", "-"}
+NO_DEPS = {"", "none", "—", "-"}
 
 
 def split_ids(value):
-    return [item.strip(" `") for item in re.split(r"[,;]", value or "") if item.strip(" `").lower() not in NO_DEPS]
+    return [item.strip(" `") for item in re.split(r"[,;]", value or "") if field_value(item) not in NO_DEPS]
 
 
 def parse_roadmap(text):
-    """Return slices by ID from the «Срезы» table and from '### <ID> — title' cards; table fields win.
+    """Return slices by ID from the Slices table and from '### <ID> — title' cards; table fields win.
 
     Each slice: id, title, wave, state, deps, change, repo, body (card lines), heading.
     """
@@ -167,40 +244,40 @@ def parse_roadmap(text):
         field = FIELD.match(line)
         if not field:
             continue
-        label, value = field.group(1).strip().lower(), field.group(2).strip()
-        if label in ("предшественник", "предшественники", "зависит от"):
+        label, value = field_name(field.group(1)), field.group(2).strip()
+        if label == "predecessors":
             current["deps"] += split_ids(value)
-        elif label == "состояние":
+        elif label == "state":
             current["state"] = value.strip(" `")
-        elif label == "волна":
+        elif label == "wave":
             current["wave"] = (value.strip(" `").split() or [""])[0]
-        elif label in ("change", "openspec change"):
+        elif label == "change":
             current["change"] = (re.findall(r"`([^`]+)`", value) or value.split() or [""])[0].strip("`")
-        elif label in ("репозиторий", "repo"):
+        elif label == "repository":
             current["repo"] = value.strip(" `")
-        elif label == "исполнение":
-            current["execution"] = value.strip(" `")
-        elif label == "параллельно с":
+        elif label == "execution":
+            current["execution"] = "" if field_value(value) in NO_DEPS else value.strip(" `")
+        elif label == "parallel with":
             current["parallel"] += split_ids(value)
-    table = find_section(sections(text), "Срезы") or ""
+    table = find_section(sections(text), "Slices") or ""
     ordered = {}
-    for row in table_rows(table):
-        ident = (column(row, "id") or "").strip(" `")
+    for row in normalized_rows(table):
+        ident = row.get("id", "").strip(" `")
         if not ident:
             continue
         if ident in ordered:
             ordered[ident]["duplicate"] = True
             continue
         slice_ = slices.get(ident) or blank(ident)
-        slice_["title"] = (column(row, "срез", "название") or slice_["title"] or ident).strip()
-        slice_["wave"] = (column(row, "волна") or slice_["wave"]).strip(" `")
-        slice_["state"] = (column(row, "состояние") or slice_["state"]).strip(" `")
-        slice_["deps"] = split_ids(column(row, "предшеств", "зависит")) or slice_["deps"]
-        slice_["change"] = (column(row, "change") or slice_["change"]).strip(" `")
-        slice_["repo"] = (column(row, "репозитор") or slice_["repo"]).strip(" `")
-        execution, parallel = column(row, "исполнение"), column(row, "параллельно")
+        slice_["title"] = (row.get("slice") or slice_["title"] or ident).strip()
+        slice_["wave"] = (row.get("wave") or slice_["wave"]).strip(" `")
+        slice_["state"] = (row.get("state") or slice_["state"]).strip(" `")
+        slice_["deps"] = split_ids(row.get("predecessors")) or slice_["deps"]
+        slice_["change"] = (row.get("change") or slice_["change"]).strip(" `")
+        slice_["repo"] = (row.get("repository") or slice_["repo"]).strip(" `")
+        execution, parallel = row.get("execution"), row.get("parallel with")
         if execution is not None:
-            slice_["execution"] = "" if execution.strip(" `").lower() in NO_DEPS else execution.strip(" `")
+            slice_["execution"] = "" if field_value(execution) in NO_DEPS else execution.strip(" `")
         if parallel is not None:
             slice_["parallel"] = split_ids(parallel)
         slice_["body"] = slice_["body"] + [" | ".join(value for key, value in row.items() if key != "_mismatch")]
@@ -227,19 +304,19 @@ def check_roadmap(path, map_path, issues):
         return seen
 
     if not slices:
-        issue(issues, "roadmap.empty", "Срезов нет: ни таблицы «Срезы», ни карточек «### <ID> — название»", str(path))
+        issue(issues, "roadmap.empty", "Срезов нет: ни таблицы «Slices», ни карточек «### <ID> — название»", str(path))
     for name, slice_ in slices.items():
         if slice_.get("duplicate"):
-            issue(issues, "roadmap.duplicate", f"Срез {name} записан в таблице «Срезы» дважды", str(path))
+            issue(issues, "roadmap.duplicate", f"Срез {name} записан в таблице «Slices» дважды", str(path))
         for dep in slice_["deps"]:
             if dep not in slices:
                 issue(issues, "roadmap.unknown", f"{name} зависит от неизвестного среза {dep}", str(path))
         if slice_["execution"]:
-            parts = [part.strip().lower() for part in slice_["execution"].split("/")]
-            if len(parts) != 2 or parts[0] not in CLASSES or parts[1] not in EFFORTS:
+            model, effort = execution_parts(slice_["execution"])
+            if model not in CLASSES or effort not in EFFORTS:
                 issue(issues, "roadmap.execution",
-                      f"{name}: «Исполнение: {slice_['execution']}» — нужно <класс>/<effort>: "
-                      "сильная|средняя|лёгкая / низкий|средний|высокий|максимальный", str(path))
+                      f"{name}: «Execution: {slice_['execution']}» — нужно <class>/<effort>: "
+                      "strong|medium|light / low|medium|high|max", str(path))
         for other in slice_["parallel"]:
             peer = slices.get(other)
             if peer is None:
@@ -273,7 +350,7 @@ def check_roadmap(path, map_path, issues):
             visit(name)
     map_path = map_path or path.parent / "map.md"
     if map_path.exists():
-        frontier = find_section(sections(map_path.read_text(encoding="utf-8")), "Открытый фронтир") or ""
+        frontier = find_section(sections(map_path.read_text(encoding="utf-8")), "Open frontier") or ""
         open_codes = set(CODE.findall(frontier))
         for name, slice_ in slices.items():
             if slice_["state"] == READY:
@@ -283,17 +360,22 @@ def check_roadmap(path, map_path, issues):
                           f"{name} в {READY}, но ссылается на открытые решения: {', '.join(sorted(pending))}", str(path))
 
 
+def qa_rows(path):
+    return [row for row in normalized_rows(path.read_text(encoding="utf-8")) if "status" in row]
+
+
 def check_acceptance(path, issues):
     found = sections(path.read_text(encoding="utf-8"))
     for name in ACCEPTANCE_SECTIONS:
         if find_section(found, name) is None:
             issue(issues, "acceptance.section", f"Нет раздела «{name}»", str(path))
     open_items = []
-    for line in (find_section(found, "Не выполнено") or "").splitlines():
+    for line in (find_section(found, "Not completed") or "").splitlines():
         item = line.strip()
-        if item.startswith(("-", "*")) and item.lstrip("-* ").lower() not in ("нет", "нет."):
-            if "владелец:" not in item.lower() or "следующий шаг:" not in item.lower():
-                issue(issues, "acceptance.open", f"Пункт без «владелец:» и «следующий шаг:»: {item[:80]}", str(path))
+        if item.startswith(("-", "*")) and field_value(item.lstrip("-* ").removesuffix(".")) != "none":
+            labels = {field_name(label) for label in re.findall(r"(?=(\b\w+(?: \w+)?)\s*:)", item)}
+            if not {"owner", "next step"} <= labels:
+                issue(issues, "acceptance.open", f"Пункт без «Owner:» и «Next step:»: {item[:80]}", str(path))
             else:
                 open_items.append(item)
     for report in (path.parent / "acceptance" / "qa-report.md", path.parent / "qa-report.md"):
@@ -301,10 +383,9 @@ def check_acceptance(path, issues):
             continue
         check_qa(report, issues)
         latest = {}  # Duplicate IDs are reported by check_qa, including repeated runs.
-        for row in table_rows(report.read_text(encoding="utf-8")):
-            if column(row, "статус", "status") is not None:
-                case = row.get("id", row.get("кейс", next(iter(row.values()), ""))).strip()
-                latest[case] = qa_status(column(row, "статус", "status") or "")
+        for row in qa_rows(report):
+            case = row.get("id", row.get("case", next(iter(row.values()), ""))).strip()
+            latest[case] = qa_status(row["status"])
         if not latest:
             issue(issues, "acceptance.qa", "В отчёте QA нет таблицы статусов", str(path))
         for case, status in latest.items():
@@ -312,32 +393,32 @@ def check_acceptance(path, issues):
                 issue(issues, "acceptance.qa", f"Проверьте ID и статус QA-кейса «{case}»: {status}", str(path))
             elif status != "passed" and not any(re.search(rf"(?<![\w-]){re.escape(case)}(?![\w-])", item)
                                                  for item in open_items):
-                issue(issues, "acceptance.qa", f"Кейс {case} «{status}», но не записан в «Не выполнено» с владельцем "
+                issue(issues, "acceptance.qa", f"Кейс {case} «{status}», но не записан в «Not completed» с владельцем "
                       "и следующим шагом — ворота не закрываются", str(path))
         break
 
 
 def check_qa(path, issues):
-    rows = [row for row in table_rows(path.read_text(encoding="utf-8")) if column(row, "статус", "status") is not None]
+    rows = qa_rows(path)
     seen = set()
     if not rows:
-        issue(issues, "qa.table", "Нет таблицы кейсов со столбцом «Статус»", str(path))
+        issue(issues, "qa.table", "Нет таблицы кейсов со столбцом «Status»", str(path))
     for row in rows:
         if "_mismatch" in row:
-            issue(issues, "qa.row", f"Число ячеек не совпадает с заголовком (экранируй | как \\|): {row['_mismatch'][:80]}",
+            issue(issues, "qa.row", f"Ячейки не соответствуют заголовку или поля повторяются (экранируй | как \\|): {row['_mismatch'][:80]}",
                   str(path))
             continue
-        case = row.get("id", row.get("кейс", ""))
+        case = row.get("id", row.get("case", ""))
         if not case.strip():
             issue(issues, "qa.id", "У кейса отсутствует ID", str(path))
         elif case.strip().casefold() in seen:
             issue(issues, "qa.duplicate", f"Повторный ID QA-кейса: {case}", str(path))
         else:
             seen.add(case.strip().casefold())
-        status = qa_status(column(row, "статус", "status") or "")
+        status = qa_status(row["status"])
         if status not in STATUSES:
             issue(issues, "qa.status", f"Кейс {case}: статус «{status}» не из {sorted(STATUSES)}", str(path))
-        elif status == "passed" and not (column(row, "доказательств", "evidence") or "").strip(" -—"):
+        elif status == "passed" and not row.get("evidence", "").strip(" -—"):
             issue(issues, "qa.evidence", f"Кейс {case} пройден без доказательства", str(path))
 
 
@@ -359,11 +440,11 @@ def check_trace(change, issues):
         issue(issues, "trace.matrix", "Нет acceptance/spec-matrix.md", str(change))
         matrix = []
     else:
-        matrix = table_rows(matrix_path.read_text(encoding="utf-8"))
-    covered = {column(row, "requirement", "требование") for row in matrix}
+        matrix = list(normalized_rows(matrix_path.read_text(encoding="utf-8")))
+    covered = {column(row, "requirement") for row in matrix}
     for name in sorted(requirements - covered):
         issue(issues, "trace.uncovered", f"Requirement «{name}» нет в spec-matrix", str(matrix_path))
-    matrix_pairs = {(column(row, "requirement", "требование"), column(row, "scenario", "сценарий")) for row in matrix}
+    matrix_pairs = {(column(row, "requirement"), column(row, "scenario")) for row in matrix}
     for requirement, name in sorted(pairs - matrix_pairs):
         issue(issues, "trace.scenario-uncovered", f"Scenario «{name}» требования «{requirement}» нет в spec-matrix",
               str(matrix_path))
@@ -371,16 +452,16 @@ def check_trace(change, issues):
         if "_mismatch" in row:
             issue(issues, "trace.row", f"Число ячеек не совпадает с заголовком: {row['_mismatch'][:80]}", str(matrix_path))
             continue
-        name = column(row, "requirement", "требование")
+        name = column(row, "requirement")
         if name and name not in requirements:
             issue(issues, "trace.unknown", f"spec-matrix ссылается на неизвестный Requirement «{name}»", str(matrix_path))
     plan_path = change / "acceptance/qa-plan.md"
     sources = [(matrix_path, matrix)]
     if plan_path.exists():
-        sources.append((plan_path, table_rows(plan_path.read_text(encoding="utf-8"))))
+        sources.append((plan_path, normalized_rows(plan_path.read_text(encoding="utf-8"))))
     for source, rows in sources:
         for row in rows:
-            name = column(row, "scenario", "сценарий")
+            name = column(row, "scenario")
             if name and name not in scenarios:
                 issue(issues, "trace.scenario", f"Неизвестный Scenario «{name}»", str(source))
 
@@ -484,15 +565,15 @@ def check_run(set_dir, issues):
     if not log_path.exists():
         issue(issues, "run.log", "Нет run-log.md", str(set_dir))
         return
-    contract = find_section(sections(map_path.read_text(encoding="utf-8")), "Контракт прогона") if map_path.exists() else None
+    contract = find_section(sections(map_path.read_text(encoding="utf-8")), "Run contract") if map_path.exists() else None
     if contract is None:
-        issue(issues, "run.contract", "Журнал прогона есть, а раздела «Контракт прогона» в map.md нет", str(map_path))
+        issue(issues, "run.contract", "Журнал прогона есть, а раздела «Run contract» в map.md нет", str(map_path))
         return
     tools = set(LAUNCH_TOOLS)
     models = set_dir.parent / "models.md"
     if models.exists():
-        for row in table_rows(models.read_text(encoding="utf-8")):
-            tools.update(filter(None, map(first_word, CODE_SPAN.findall(column(row, "запуск") or ""))))
+        for row in normalized_rows(models.read_text(encoding="utf-8")):
+            tools.update(filter(None, map(first_word, CODE_SPAN.findall(row.get("environment and launch", "")))))
     fenced = [line for block in FENCE.findall(contract) for line in block.splitlines() if line.strip()]
     tools.update(filter(None, map(first_word, fenced)))  # a contract code block holds launch lines only
     mention = re.compile(r"(?<![\w.-])(" + "|".join(map(re.escape, sorted(tools))) + r")(?![\w.-])")
@@ -507,9 +588,9 @@ def check_run(set_dir, issues):
                   f"за флагом брифа или модели либо перед флагами: {line[:80]}", str(map_path))
             continue
         allowed.setdefault(found[0], set()).add(found[1])
-    for row in table_rows(log_path.read_text(encoding="utf-8")):
+    for row in normalized_rows(log_path.read_text(encoding="utf-8")):
         if "_mismatch" in row:
-            issue(issues, "run.row", f"Число ячеек не совпадает с заголовком: {row['_mismatch'][:80]}", str(log_path))
+            issue(issues, "run.row", f"Ячейки не соответствуют заголовку или поля повторяются: {row['_mismatch'][:80]}", str(log_path))
             continue
         launches = 0
         for span in CODE_SPAN.findall(" ".join(value for key, value in row.items())):
@@ -529,8 +610,9 @@ def check_run(set_dir, issues):
                 issue(issues, "run.launch", f"Запуск «{tool}» без строки запуска в контракте: {span[:80]}", str(log_path))
             elif signature not in allowed[tool]:
                 issue(issues, "run.permissions", f"Флаги запуска расходятся с контрактом: {span[:80]}", str(log_path))
-        if not launches and (column(row, "что") or "").strip().lower().startswith("запуск"):
-            issue(issues, "run.evidence", f"Строка «запуск» без строки запуска кодом: {(column(row, 'что') or '')[:80]}",
+        action = row.get("what", "").strip()
+        if not launches and field_value(re.split(r"\W", action, 1)[0]) == "launch":
+            issue(issues, "run.evidence", f"Строка «launch» без строки запуска кодом: {action[:80]}",
                   str(log_path))
 
 

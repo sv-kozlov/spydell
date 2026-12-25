@@ -64,6 +64,24 @@ class SyncTests(TestingProject):
         self.assertEqual(again["changed"], [])
         self.assertEqual(again["diff"], "")
 
+    def test_empty_preconditions_read_legacy_and_write_english(self):
+        from spydell.testing.plan import digest
+
+        self.card["preconditions"] = []
+        self.save()
+        self.conditions.replace(self.draft)
+        preview = sync(self.project, self.args)
+        sync(self.project, dict(self.args, revision=preview["revision"]), write=True)
+        self.assertIn("| None |", self.cases.read_text())
+        old = self.cases.read_text().replace("| None |", "| Нет |")
+        self.cases.write_text(old)
+        plan = yaml.safe_load(self.conditions.read_text())
+        plan["projection_digest"] = digest(old)
+        self.conditions.write_text(yaml.safe_dump(plan))
+        self.assertTrue(self.query()["revision"])
+        self.assertEqual(self.cases.read_text(), old)
+        self.assertIn("| None |", sync(self.project, {"change": self.change})["diff"])
+
     def test_interrupted_activation(self):
         from unittest.mock import patch
 

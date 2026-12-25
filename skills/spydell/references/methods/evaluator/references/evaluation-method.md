@@ -1,69 +1,69 @@
-# Метод оценки
+# Evaluation method
 
-## 1. Решение и единица результата
+## 1. Decision and unit of outcome
 
-Начни с решения: запустить, продолжить, расширить, скорректировать, остановить или выбрать вариант.
-Уровень: `ответ или действие → задача → модуль → повторяемый процесс → проект → интегрированная система`.
+Start with the decision to launch, continue, expand, adjust, stop or choose an option.
+Identify the level along the sequence `response or action → task → module → repeatable process → project → integrated system`.
 
-Единица результата — работа, доведённая до практического применения. Не переноси успех отдельных шагов на всю зависимую цепочку.
+The unit of outcome is work brought to practical use. Success at individual steps cannot establish success across a dependent sequence.
 
-Разделяй **проверку соответствия** (выполнена ли спецификация) и **проверку полезности** (решена ли реальная проблема).
+Distinguish **compliance testing** (did the system meet the specification?) from **usefulness testing** (did it solve the real problem?).
 
-## 2. Прослеживаемость
+## 2. Traceability
 
-`потребность → требование → гипотеза → показатель → тестовый случай → свидетельство → правило решения`.
+`need → requirement → hypothesis → metric → test case → evidence → decision rule`.
 
-Если звено отсутствует, пометь разрыв. Прокси-показатель допустим только с объяснённой связью с конечным результатом и риском расхождения.
+Mark any missing link. Use a proxy metric only when you can explain its connection to the final outcome and the risk of divergence.
 
-## 3. Базовая линия и сравнение
+## 3. Baseline and comparison
 
-Зафиксируй исходный уровень до вмешательства. Варианты сравнения — [detailed/test-design.md](detailed/test-design.md).
+Record the baseline before intervention. See [detailed/test-design.md](detailed/test-design.md) for comparison options.
 
-## 4. Набор испытаний
+## 4. Test set
 
-Покрой обычные, граничные, неблагоприятные и повторные случаи; включи скрытый контрольный набор. Полный перечень типов — [detailed/test-design.md](detailed/test-design.md).
+Cover common, boundary, adverse and repeated cases. Include a hidden holdout set. See [detailed/test-design.md](detailed/test-design.md) for the full list of case types.
 
-## 5. Метрики результата
+## 5. Outcome metrics
 
-Начни с доли задач, достигших практической готовности по заранее заданным критериям. Дополни:
-- долей принятых без исправления результатов;
-- частотой вмешательств и эскалаций человеку;
-- необратимыми действиями, нарушениями ограничений и пропущенными остановками;
-- сохранением качества при дрейфе данных, среды и требований.
+Start with the share of tasks ready for practical use under predefined criteria. Add the following measures.
+- Share of results accepted without corrections.
+- Frequency of interventions and escalations to a human.
+- Irreversible actions, constraint violations and missed stops.
+- Quality maintained as data, environment and requirements drift.
 
-Не требуй идентичного текста от вероятностной системы — определи допустимую вариативность. Расширенный список — [detailed/test-design.md](detailed/test-design.md).
+Define acceptable variability for probabilistic systems instead of requiring identical text. See [detailed/test-design.md](detailed/test-design.md) for additional metrics.
 
-## 6. Полная стоимость
+## 6. Total cost
 
-Считай стоимость завершённой проверенной работы, включая: формализацию задачи; сбор и подготовку контекста; вычисления, инструменты и внешние сервисы; время ожидания; интеграцию и сопровождение; повторные попытки; автоматическую и ручную проверку; исправление результата; обработку инцидента и восстановление; поддержание тестов при изменении среды.
+Calculate the cost of completed, verified work. Include formalizing the task, collecting and preparing context, computation, tools and external services, waiting time, integration and maintenance, retries, automated and manual verification, corrections, incident handling and recovery, and keeping tests current as the environment changes.
 
-Сравнивай время и стоимость **до приемлемого проверенного результата**, а не скорость отдельного шага. Более слабый вариант может быть выгоднее, если его результат дешёво проверяется и исправляется.
+Compare time and cost **to an acceptable, verified outcome**. The speed of one step can mislead. A weaker option may be more economical if its result is cheap to verify and correct.
 
-## 7. Надёжность цепочки
+## 7. Reliability across dependent steps
 
-Измеряй успех всей зависимой цепочки. Пошаговые показатели используй для диагностики, а не вместо конечного показателя.
+Measure success across the entire sequence of dependent steps. Reserve step-level metrics for diagnosis and retain the final outcome metric.
 
-Отдельно оценивай:
-- вероятность молчаливой ошибки;
-- способность проверяющего механизма заметить её;
-- распространение ошибки на последующие шаги;
-- локализацию и возврат к последнему корректному состоянию;
-- остаточный риск после повторов и проверок.
+Assess each of the following separately.
+- Probability of a silent error.
+- Ability of the verification mechanism to detect it.
+- Propagation of the error to subsequent steps.
+- Containment and return to the last correct state.
+- Residual risk after retries and checks.
 
-## 8. Протокол
+## 8. Protocol
 
-До получения результата зафиксируй конфигурацию, роли, допуски, пороги и правила продолжения/изменения/остановки. Чек-лист — [detailed/selfcheck.md](detailed/selfcheck.md).
+Before receiving results, record the configuration, roles, tolerances, thresholds and rules for continuing, changing or stopping. See the checklist in [detailed/selfcheck.md](detailed/selfcheck.md).
 
-## 9. Интерпретация
+## 9. Interpretation
 
-- Не обобщай за пределы выборки, среды, времени и уровня работы.
-- Отмечай, когда улучшение метрики сопровождается ухудшением стоимости, риска или конечной цели.
-- Указывай сведения и пороги, при которых вывод изменится.
+- Keep conclusions within the sample, environment, time and level of work observed.
+- Flag any metric improvement accompanied by higher cost, greater risk or worse performance against the final goal.
+- Specify the information and thresholds that would change the conclusion.
 
-## Продуктовые измерения и результаты волн
+## Product measurements and wave outcomes
 
-До интерпретации задай три исхода: успех, неуспех и неопределённый результат; для каждого нужны достаточность данных и следующее действие. Качественный discovery не обязан быть A/B-тестом.
+Before interpretation, define success, failure and an inconclusive result. For each, specify how much data suffices and what to do next. Qualitative discovery need not take the form of an A/B test.
 
-Для каждой существенной метрики зафиксируй поля по [detailed/product-metrics.md](detailed/product-metrics.md). Проверь риск улучшения proxy при ухудшении ценности, чувствительность, лаг и guardrails качества/стоимости. Проверяй рандомизацию и sample ratio mismatch только для экспериментального дизайна.
+Record the fields in [detailed/product-metrics.md](detailed/product-metrics.md) for each material metric. Check whether a proxy can improve while value declines. Check sensitivity, lag and guardrails for quality and cost. Check randomization and sample ratio mismatch only for experimental designs.
 
-После волны проверь, не изменились ли смысл события, знаменатель, источник или состав наблюдений. Без доказанной сопоставимости прежнее измерение не подтверждает новый результат. Пользовательский QA доказывает наблюдаемое поведение в проверенных кейсах, а не причинный продуктовый эффект. Метрики не требуют новой telemetry-инфраструктуры, если достаточны существующие или ручные наблюдения.
+After a wave, check for changes in event meaning, denominator, source or composition of observations. Earlier measurements cannot confirm a new outcome without evidence of comparability. User QA establishes observable behavior in tested cases. A causal product effect requires separate evidence. Existing or manual observations can suffice without new telemetry infrastructure.

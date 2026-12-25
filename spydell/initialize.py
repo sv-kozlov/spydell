@@ -124,23 +124,23 @@ def _create_maps(project, folder):
     if product.is_symlink() or (product.exists() and (not product.is_file() or product.stat().st_nlink != 1)):
         raise StateError('Карта проекта недоступна или неоднозначна')
     sources = []
-    for path, label in [('README.md', 'Описание проекта'), ('AGENTS.md', 'Правила проекта'),
-                        ('docs/PROGRESS.md', 'Состояние проекта'),
-                        ('openspec/config.yaml', 'Настройки OpenSpec'), ('openspec/config.yml', 'Настройки OpenSpec')]:
+    for path, label in [('README.md', 'Project overview'), ('AGENTS.md', 'Project rules'),
+                        ('docs/PROGRESS.md', 'Project state'),
+                        ('openspec/config.yaml', 'OpenSpec settings'), ('openspec/config.yml', 'OpenSpec settings')]:
         if _source(root, path, issues):
             sources.append((path, label))
     if name_source and all(path != name_source for path, _ in sources):
-        sources.append((name_source, 'Имя проекта'))
+        sources.append((name_source, 'Project name'))
     goal = discovery.project_goal(root)
     if goal['status'] == 'conflict':
         issues.append('Найдены разные явные цели проекта; требуется сверка источников')
     if not product.exists():
-        body = f'# {name}\n\n## Источники\n\n'
+        body = f'# {name}\n\n## Sources\n\n'
         body += '\n'.join('- ' + _link(product.parent, root, path, label,
                                          'rule' if path == 'AGENTS.md' else 'nav') for path, label in sources)
         if not sources:
-            body += 'Источники проекта пока не найдены.'
-        body += '\n\n## Цель и ограничения\n\nПодтверждение цели и ограничений не проверено; уточнить важные пробелы по источникам проекта.\n'
+            body += 'No project sources found yet.'
+        body += '\n\n## Goal and constraints\n\nThe goal and constraints are unconfirmed. Check project sources for significant gaps.\n'
         if _create(product, body, folder):
             created.append('docs/product-map.md')
     if not _source(root, 'docs/product-map.md', issues):
@@ -183,17 +183,17 @@ def _create_maps(project, folder):
         shown = proposals[:30]
         if len(proposals) > len(shown):
             issues.append(f'В карте показаны первые {len(shown)} из {len(proposals)} предложений OpenSpec')
-        purpose = {'declared': 'Цель указана в проектных источниках; подтверждение человека не проверено.',
-                   'conflict': 'В источниках найдены разные цели; требуется сверка.',
-                   'missing': 'Цель не обнаружена в проверенных источниках; уточнить важные пробелы с владельцем.'}[goal['status']]
-        body = (f'# {name}\n\n## Назначение\n\n{purpose}\n\n## Состояние\n\n'
-                'Начальная карта; фактическое состояние и принятые решения нужно проверить по источникам.\n\n'
-                '## Артефакты\n\n- ' + _link(directory, root, 'docs/product-map.md', 'Карта проекта') + '\n')
-        body += ''.join('- ' + _link(directory, root, path, 'Предложение ' + label) + '\n' for path, label in shown)
-        body += ('\n## Принятые решения\n\nРешения не перенесены; исходные документы остаются источником.\n'
-                 '\n## Открытый фронтир\n\n'
-                 '\n## Ещё не определено\n\nПодтверждение цели, результата и ограничений.\n'
-                 '\n## Следующий шаг\n\nСверить источники и обсудить с владельцем важные неизвестные.\n')
+        purpose = {'declared': 'Project sources state the goal. Human confirmation has not been verified.',
+                   'conflict': 'Project sources disagree on the goal. Reconcile them.',
+                   'missing': 'No goal found in the sources checked. Clarify significant gaps with the owner.'}[goal['status']]
+        body = (f'# {name}\n\n## Purpose\n\n{purpose}\n\n## State\n\n'
+                'Initial map. Verify the current state and accepted decisions against the sources.\n\n'
+                '## Artifacts\n\n- ' + _link(directory, root, 'docs/product-map.md', 'Project map') + '\n')
+        body += ''.join('- ' + _link(directory, root, path, 'Proposal ' + label) + '\n' for path, label in shown)
+        body += ('\n## Accepted decisions\n\nDecisions have not been imported. The original documents remain authoritative.\n'
+                 '\n## Open frontier\n\n'
+                 '\n## Still undefined\n\nConfirmation of the goal, outcome and constraints.\n'
+                 '\n## Next step\n\nCompare sources and discuss important unknowns with the owner.\n')
         if _create(map_path, body, folder):
             created.append(map_path.relative_to(root).as_posix())
         if not _source(root, map_path.relative_to(root).as_posix(), issues):

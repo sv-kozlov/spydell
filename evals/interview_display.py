@@ -29,7 +29,7 @@ def review(source, draft):
 
 def planning(source):
     rules = section("spydell-interviewer/SKILL.md", "## How many questions to present")
-    contract = section("spydell/references/dialogue.md", "## Размер и номера")
+    contract = section("spydell/references/dialogue.md", "## Size and numbering")
     system = ("Подготовь только входной JSON объекта plan для question_plan. "
               "Сам расчёт и выдачу результата выполнит утилита. Без Markdown.\n"
               + rules + "\n" + contract)

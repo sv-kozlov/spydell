@@ -82,7 +82,7 @@ class InitializationTests(unittest.TestCase):
         self.assertEqual(product.read_bytes(), original)
         self.assertEqual(result['confirmation'], 'unknown')
         text = (self.root / result['maps'][0]).read_text()
-        self.assertIn('подтверждение человека не проверено', text)
+        self.assertIn('Human confirmation has not been verified', text)
         self.assertNotIn('Keep one canonical result', text)
 
     def test_existing_empty_map_is_reported_without_replacing(self):

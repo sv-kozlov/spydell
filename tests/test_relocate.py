@@ -65,7 +65,9 @@ class MoveTaskAndQa(unittest.TestCase):
         task['text'] = 'Deliver result.'
         result = write(f.project, 'demo', task)
         path = f.root / result['path']
-        path.write_text(path.read_text().replace('Зависит от 1.1.\n', 'Зависит от 1.1.\n  - goal: Task goal\n'))
+        self.assertIn('Deliver result. Depends on 1.1.\n', path.read_text())
+        path.write_text(path.read_text().replace('Deliver result. Depends on 1.1.\n',
+                                                'Deliver result. Depends on 1.1.\n  - goal: Task goal\n'))
         notes = f.root / 'docs/notes.md'
         notes.write_text('[Task](../'+result['link']+' "spydell:req")\n')
         req = {'change':'demo', 'kind':'task', 'id':result['id'], 'source':result['path'],
@@ -77,16 +79,22 @@ class MoveTaskAndQa(unittest.TestCase):
         self.assertNotIn('Deliver result.', path.read_text())
 
     def test_move_qa_to_second_table_in_same_plan(self):
+        self._move_qa_to_table('| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |')
+
+    def test_move_qa_to_legacy_table_preserves_its_header(self):
+        self._move_qa_to_table('| ID | Роль | Предусловие | Действия | Ожидаемый результат | Наблюдение | Сценарий | Исполнитель |')
+
+    def _move_qa_to_table(self, header):
         f = self.f
         qa = write(f.project, 'demo', f.obj('qa'))
         path = f.root / qa['path']
-        table = '| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
+        table = header + '\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
         path.write_text(path.read_text()+'\n## Later\n\n'+table)
         req = {'change':'demo', 'kind':'qa', 'id':qa['id'], 'source':qa['path'],
                'destination':qa['path'], 'section':'Later'}
         preview = self.reader.call('move_preview', {'request':req})
         self.reader.call('move_apply', {'request':req, 'version':preview['version']})
-        self.assertIn('| Q13 |', path.read_text().split('## Later')[1])
+        self.assertIn(table + '| Q13 |', path.read_text().split('## Later')[1])
 
 class MoveReviewTests(RelocateTests):
     def test_next_resource_marker_is_not_moved(self):

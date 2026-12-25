@@ -1,27 +1,35 @@
-# Интерфейс и путь человека
+# Interface and user journey
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Доступность и локализация
+<a id="доступность-и-локализация"></a>
 
-При изменении экрана пройди действие клавиатурой, проверь имя и роль элемента, порядок фокуса, объявление ошибки и возвращение из диалога. Сверь контраст и масштабирование с требованиями проекта. Для макета отдельно отметь проверки, требующие работающего приложения.
+## Accessibility and localization
 
-Подставь длинный перевод, разные формы числа и локальные даты. Для поддерживаемого письма справа налево проверь порядок чтения и смысл стрелок. Успех — человек может завершить тот же путь, обнаружить ошибку и исправить её без потери данных.
+When you change a screen, complete the action using the keyboard. Check each control’s name and role, focus order, error announcements and where focus returns after a dialog closes. Check contrast and zoom against project requirements. For a mockup, flag checks that need a running application.
 
-## Состояние клиента и API
+Try a long translation, different plural forms and local date formats. If the product supports right-to-left scripts, check reading order and arrow direction. Users must be able to complete the same journey, spot an error and correct it without losing data.
 
-Если экран получает данные асинхронно, опиши, чем отличаются первая загрузка, обновление уже видимых данных, пустой ответ, отказ и неподтверждённое изменение. Проверь ключ кэша с учётом аккаунта, фильтра и страницы.
+<a id="состояние-клиента-и-api"></a>
 
-Открой A, затем B и доставь ответ A последним. Затем отклони первое из двух оптимистических изменений. Проверь, что на экране остаётся B, откат сохраняет второе изменение, а после повторного чтения итог совпадает с подтверждённым. В CJM оставь только видимое поведение и путь восстановления.
+## Client state and the API
 
-## Диагностика клиентского сбоя
+If a screen loads data asynchronously, describe how it distinguishes the initial load, a refresh of visible data, an empty response, a failure and an unconfirmed change. Check that the cache key accounts for the account, filter and page.
 
-Для критичного шага свяжи версию сборки, переход, последнее действие, категорию ошибки и обезличенный идентификатор попытки. Раздели сбой отрисовки, сети и отказ сервиса. Определи, какая часть экрана должна оставаться доступной.
+Open A, then B, and deliver the response for A last. Then reject the first of two optimistic updates. Check that the screen still shows B, the rollback preserves the second change and a fresh read matches the confirmed result. Keep only visible behavior and the recovery path in the CJM.
 
-На тестовом примере проверь восстановление, сопоставление стека с исходниками нужной сборки и связь с запросом. Повторный рендер не должен создавать ложную серию независимых отказов. Проверь, какие случаи теряются при выборочном сборе и нет ли в отчёте значений полей или токенов.
+<a id="диагностика-клиентского-сбоя"></a>
 
-## Работа без сети
+## Diagnosing client failures
 
-Если запись остаётся на устройстве, раздели локальное сохранение, ожидание, конфликт и подтверждение. Обозначь источник истины для каждого состояния и правило разрешения одновременных правок. При переходе по уведомлению повторно проверь актуальность объекта и доступ.
+For a critical step, link the build version, navigation transition, last action, error category and anonymized attempt ID. Distinguish rendering failures, network failures and service rejections. Define which part of the screen must remain available.
 
-Сохрани изменение без сети, перезапусти приложение, измени тот же объект на другом устройстве и верни связь. Проверь результат конфликта, восстановление очереди после обрыва и изоляцию при смене аккаунта. Человек видит, какая версия принята и что ещё можно восстановить.
+Use a test case to check recovery, map the stack trace to the correct build’s source and link it to the request. Make sure rendering again does not produce a false series of independent failures. Check which cases sampling misses and whether reports expose field values or tokens.
+
+<a id="работа-без-сети"></a>
+
+## Offline use
+
+If a record stays on the device, distinguish a local save, a pending change, a conflict and confirmation. Identify the source of truth for each state and the rule for resolving concurrent edits. When a user follows a notification, recheck the object’s current state and access rights.
+
+Save a change offline, restart the app, edit the same object on another device and reconnect. Check the conflict outcome, queue recovery after an interruption and isolation across account switches. Users can see which version the system accepted and what they can still recover.

@@ -50,6 +50,13 @@ def replay(db, *, lost_after_commit, deduplicate=True):
 class S03(unittest.TestCase):
     def test_loss_before_and_after_commit(self):
         guide = GUIDE.read_text()
+        for label, original in (
+            ("Before the write", "До записи"),
+            ("After the write but before the response", "После записи до ответа"),
+            ("Person's own record", "Своя запись"),
+            ("save contract", "договор сохранения"),
+        ):
+            guide = guide.replace(label, original)
         rows = re.findall(
             r"^\| (До записи|После записи до ответа) \| (\d+) \| (\d+) \| (.+?) \|$",
             guide,

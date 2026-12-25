@@ -280,15 +280,15 @@ print(len(records) - len(result))
             (
                 "implement",
                 "execution",
-                ["миграци", "стоимост", "checkpoint", "доказательств"],
+                ["migration", "cost", "checkpoint", "evidence"],
             ),
             (
                 "verify",
                 "verification",
                 [
-                    "самопроверкой",
-                    "Качество кода",
-                    "Соответствие",
+                    "self-check",
+                    "Code quality",
+                    "Compliance",
                     "QA",
                     "spydell-ui-review",
                     "spydell-spec-review",
@@ -303,6 +303,6 @@ print(len(records) - len(result))
             for rule in required:
                 self.assertIn(rule, content)
         finish = (references / "finish.md").read_text()
-        self.assertIn("](#архивирование)", finish)
-        self.assertIn("## Архивирование", finish)
+        self.assertIn("](#archiving)", finish)
+        self.assertIn("## Archiving", finish)
         self.assertIn("--skip-specs", finish)

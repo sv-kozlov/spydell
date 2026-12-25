@@ -1,16 +1,16 @@
-# Один исход за цикл
+# One outcome per cycle
 
-Примени TDD Matt Pocock. Возьми один принятый пример, ближайший контрпример и ожидаемый результат из требования или решения. До кода назови публичную границу, наблюдаемый эффект и конкретную причину ожидаемого падения. Проведи пример через нужные слои. Не пиши весь набор заранее.
+Apply Matt Pocock's TDD approach. Take one accepted example, the closest counterexample, and the expected result from a requirement or decision. Before coding, state the public boundary, observable effect, and specific reason you expect the test to fail. Drive the example through the necessary layers. Build the suite one case at a time.
 
-1. Воспроизведи. Сравни наблюдаемую причину с прогнозом. Сбой стенда до обращения к проверяемому поведению даёт `blocked`. Подготовь среду, повтори, сохрани оба исхода.
-2. Если тест уже зелёный, сверь данные, сборку и чувствительность на известном нарушении. Для исправления ищи различающий пример. При чистом рефакторинге зафиксируй исходный успех сохраняемого поведения.
-3. Внеси минимальное изменение для этого примера и повтори ту же проверку. Сравни новый исход с независимым ожиданием. Если требовался реальный стык, укажи, на каком договоре основан двойник и чего он не подтверждает. Реальную интеграцию оставь открытой до прогона.
-4. На зелёном тесте упрости реализацию, проверь контрпример и регрессию. После исправлений повтори упавший случай и затронутые пути на новой сборке. Сверь область повторно после ревью.
+1. Reproduce the case. Compare the observed cause with the prediction. Mark an environment failure before reaching the behavior under test as `blocked`. Prepare the environment, retry, and save both outcomes.
+2. If the test already passes, check the data, build, and sensitivity to a known violation. For a bug fix, find an example that distinguishes correct and faulty behavior. For pure refactoring, record the initial passing result for the behavior to preserve.
+3. Make the smallest change for this example and repeat the same check. Compare the new outcome with an independent expectation. If a real integration was required, identify the contract behind any test double and what the double leaves unverified. Keep real integration open until exercised.
+4. With a passing test, simplify the implementation, check the counterexample, and run regression checks. After fixes, rerun the failing case and affected paths on the new build. Recheck scope after review.
 
-## Запись в действующем журнале
+## Entry in the existing log
 
-| Сценарий и основание | Данные, граница, эффект | До правки, прогноз и факт | Минимальная правка и факт | Повтор после ревью, версия и ссылка | Осталось |
+| Scenario and basis | Data, boundary, effect | Before the change, predicted and actual | Minimal change and actual result | Rerun after review, version, and link | Remaining work |
 |---|---|---|---|---|---|
-| Повтор сохранения по тому же ключу | После двух вызовов чтение возвращает одну запись | Ожидали и получили две | Ограничение уникальности, получили одну | Указать сборку, повтор и два разных ключа | Проверить потерю ответа на стенде |
+| Repeat a save with the same key | A read after two calls returns one record | Expected and observed two | Added a uniqueness constraint, observed one | Specify the build, retry, and case with two distinct keys | Test a lost response in the test environment |
 
-Пример показывает форму записи. Подставляй факты фактического прогона. Для продолжения оставь команду, способ восстановления тестовых данных и первый неподтверждённый исход.
+The example illustrates the entry format. Use observations from the actual run. To support resumption, leave the command, how to restore test data, and the first unconfirmed outcome.

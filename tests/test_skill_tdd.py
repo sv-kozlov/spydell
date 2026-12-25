@@ -21,8 +21,8 @@ class TDD(unittest.TestCase):
 
     def test_eval_tdd_already_green(self):
         self.assertEqual(self.count([1]), 1)
-        self.assertIn("рефакторинг", self.rules)
-        self.assertIn("контрпример", self.rules)
+        self.assertIn("refactoring", self.rules)
+        self.assertIn("counterexample", self.rules)
 
     def count(self, requests, unique=False):
         self.db.execute("create table notes(id integer"+(" primary key" if unique else "")+")")
@@ -32,7 +32,7 @@ class TDD(unittest.TestCase):
     def test_eval_real_boundary(self):
         self.assertEqual(len(set([1,1])),1)
         self.assertEqual(self.count([1,1]),2)
-        self.assertIn("двойник",self.rules)
+        self.assertIn("test double",self.rules)
 
     def test_eval_tdd_retest(self):
         self.assertEqual(self.count([1,1]),2)
@@ -40,4 +40,4 @@ class TDD(unittest.TestCase):
         self.assertEqual(self.count([1,1],True),1)
         self.db.execute("drop table notes")
         self.assertEqual(self.count([1,2],True),2)
-        self.assertIn("после ревью",self.rules)
+        self.assertIn("after review",self.rules)

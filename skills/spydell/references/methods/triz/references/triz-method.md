@@ -1,125 +1,125 @@
-# Метод Spydell TRIZ
+# Spydell TRIZ method
 
-## 1. Мини-задача и ограничения
+## 1. Mini-problem and constraints
 
-- Система и её главная полезная функция.
-- Цель в измеримых терминах и текущий результат.
-- Что нельзя менять (оборудование, внешние службы, контракты, позиционирование, нормативы) — это граница, а не пожелание.
-- Текущий компромисс: какой параметр сейчас принесён в жертву и чем это плохо.
+- The system and its main useful function.
+- The goal in measurable terms and the current result.
+- What must remain unchanged (equipment, external services, contracts, positioning, regulations). Treat these as hard boundaries.
+- The current trade-off, which parameter it sacrifices and why that matters.
 
-Мини-задача: «Получить <цель> при минимальном изменении системы, не трогая <ограничения>».
+Frame the mini-problem as “Achieve <goal> with minimal change to the system while preserving <constraints>”.
 
-### Цепочка причин недостатков
+### Cause and effect chain of drawbacks
 
-Нужна, когда задача поставлена симптомом. Начни с целевого недостатка и спрашивай «почему это происходит?», пока не дойдёшь до причины, которую нельзя или не нужно разбирать дальше: физический предел, внешнее ограничение, решение вне области.
+Use this when the problem is stated as a symptom. Start with the target drawback and ask “Why does this happen?” until you reach a cause that cannot or need not be analyzed further, such as a physical limit, external constraint or decision outside the scope.
 
-- Связи «И» (недостаток возникает только при совместном действии причин) и «ИЛИ» (хватает любой) различай явно: разрыв одной ветви «И» устраняет недостаток, для «ИЛИ» нужно закрыть все ветви.
-- У каждой причины отметь: подтверждена ли она данными, можно ли её менять в границах задачи.
-- Ключевой недостаток — изменяемая причина с наибольшим охватом цепочки. Если его устранение напрямую ухудшает другое свойство, это и есть техническое противоречие следующего шага; если не ухудшает — задача решается без ТРИЗ, скажи об этом.
+- Explicitly distinguish AND links (the drawback requires all causes together) from OR links (any cause suffices). Breaking one AND branch removes the drawback. For OR, address every branch.
+- For each cause, note whether data confirms it and whether you can change it within scope.
+- The key drawback is the changeable cause that affects the largest part of the chain. If removing it directly degrades another property, that is the technical contradiction for the next step. Otherwise, state that the problem can be solved without TRIZ.
 
 ```text
-симптом
-└─ причина A (ИЛИ)
-   ├─ причина A1 — подтверждена, изменяема → кандидат
-   └─ причина A2 (И) — гипотеза
+symptom
+└─ cause A (OR)
+   ├─ cause A1 — confirmed, changeable → candidate
+   └─ cause A2 (AND) — hypothesis
       ├─ …
 ```
 
-## 2. Ресурсы
+## 2. Resources
 
-Ищи до генерации идей, в том числе «вредное» как ресурс.
+Search for resources before generating ideas. Include harmful factors as potential resources.
 
-| Вид | Что искать |
+| Type | What to look for |
 | --- | --- |
-| Информационные | уже собираемые данные, флаги состояния, метки времени, журналы, качество сигнала, история пользователя, архив |
-| Временные | время до операции (подготовка), паузы, время после (досчёт, уточнение), параллельные интервалы |
-| Пространственные | другие слои, каналы, устройства, клиент/сервер, кэш |
-| Функциональные | подсистема, которая уже делает похожее; побочный продукт существующей обработки |
-| Надсистема | пользователь и его действия, другие пользователи, внешние службы, организационный процесс |
-| Вредные факторы | шум, артефакты, отказы, задержки — как источник информации о состоянии |
+| Information | data already collected, state flags, timestamps, logs, signal quality, user history, archives |
+| Time | time before the operation (preparation), pauses, time afterward (further computation, refinement), parallel intervals |
+| Space | other layers, channels, devices, client/server, cache |
+| Function | a subsystem that already performs a similar function, a byproduct of existing processing |
+| Supersystem | users and their actions, other users, external services, organizational process |
+| Harmful factors | noise, artifacts, failures and delays as sources of information about state |
 
-### Системный оператор
+### System operator
 
-Проверка полноты поиска ресурсов и постановки. Заполни клетки кратко; пустая клетка — место, где не искали.
+Check the coverage of the resource search and problem definition. Fill each cell briefly. An empty cell marks a place nobody searched.
 
-| | До операции (прошлое) | Во время (настоящее) | После операции (будущее) |
+| | Before the operation (past) | During (present) | After the operation (future) |
 | --- | --- | --- | --- |
-| Надсистема | среда, пользователь и процессы до | окружение, другие системы, люди | что происходит с результатом дальше |
-| Система | подготовка, предыдущее поколение | текущая работа | досчёт, хранение, следующее поколение |
-| Подсистема | состояние компонентов и данных до | компоненты, сигналы, флаги | что остаётся в компонентах и журналах |
+| Supersystem | environment, user and prior processes | surroundings, other systems, people | what happens to the result next |
+| System | preparation, previous generation | current operation | further computation, storage, next generation |
+| Subsystem | prior state of components and data | components, signals, flags | what remains in components and logs |
 
-## 3. ИКР
+## 3. IFR
 
-Формула: «X **сам** обеспечивает Y, не ухудшая Z, не усложняя систему». X — по возможности уже существующий ресурс. Затем спроси: что мешает ИКР и какой минимальный шаг к нему возможен.
+Use the formula “X **itself** delivers Y without degrading Z or complicating the system”. Where possible, choose an existing resource for X. Then ask what prevents the ideal final result (IFR) and what smallest step toward it is possible.
 
-## 4. Противоречия
+## 4. Contradictions
 
-- **Административное** — «нужно улучшить, но непонятно как». Не решается — переводится в техническое.
-- **Техническое**: «если A, то улучшается B, но ухудшается C». Формулируй пару ТП1/ТП2 с противоположными состояниями элемента.
-- **Физическое**: «элемент E в оперативной зоне в оперативное время должен быть P (для B) и не-P (для C)». Признак хорошей формулировки — названы конкретный элемент, свойство и момент.
+- **Administrative** — “We need to improve this but do not know how.” Translate it into a technical contradiction before trying to solve it.
+- **Technical** — “If A, then B improves but C deteriorates.” Formulate a TC1/TC2 pair with opposite states of the element.
+- **Physical** — “Element E in the operating zone at the operating time must be P (for B) and non-P (for C).” A good statement identifies a specific element, property and moment.
 
-В программных системах и данных: оперативная зона — компонент, вызов, буфер, канал или участок данных, где конфликт проявляется; оперативное время — такт, запрос, батч или фаза конвейера, в которой нужны обе стороны.
+For software and data, the operating zone is the component, call, buffer, channel or data region where the conflict arises. The operating time is the cycle, request, batch or pipeline phase that requires both sides.
 
-Частые ошибки: противоречие между двумя желаниями без механизма; элемент назван слишком широко («система», «процесс»); оперативное время не выделено; физическая метафора вместо реального свойства («данные должны быть тяжёлыми и лёгкими»). Если реального свойства не находится, остановись на остром техническом противоречии с конкретным компонентом.
+Common mistakes include conflicting wishes without a mechanism, too broad an element (“system”, “process”), missing operating time and a physical metaphor in place of a real property (“the data must be heavy and light”). If no real property emerges, stop at a sharply defined technical contradiction involving a specific component.
 
-## 5. Принципы разделения
+## 5. Separation principles
 
-| Разделение | Вопрос | Примеры в программных системах и данных |
+| Separation | Question | Examples in software and data |
 | --- | --- | --- |
-| Во времени | Можно ли иметь P в один момент и не-P в другой? | накопление вместо непрерывности; предварительный и уточнённый результат; ленивое вычисление; подготовка заранее |
-| В пространстве | Можно ли иметь P в одном месте и не-P в другом? | разные слои, каналы, хранилища; часть данных на клиенте, часть на сервере |
-| По условию | Можно ли иметь P при одном условии и не-P при другом? | адаптивный порог; режимы по качеству входа; разные пути для разных пользователей |
-| Между уровнями | Может ли целое иметь P, а часть не-P (или надсистема)? | агрегат из коротких частей; пул по нескольким сессиям; групповая норма с персональной поправкой |
+| In time | Can we have P at one moment and non-P at another? | accumulation in place of continuous operation, preliminary and refined results, lazy evaluation, advance preparation |
+| In space | Can we have P in one location and non-P in another? | different layers, channels or stores, some data on the client and some on the server |
+| By condition | Can we have P under one condition and non-P under another? | adaptive threshold, modes based on input quality, different paths for different users |
+| Between levels | Can the whole have P and a part (or the supersystem) have non-P? | an aggregate of short segments, a pool across sessions, a group norm with a personal adjustment |
 
-## 6. Перенос из других областей
+## 6. Transfer from other fields
 
-Функционально-ориентированный поиск: решение часто уже существует там, где та же функция — главная.
+Use function-oriented search. A solution often already exists where the same function is central.
 
-1. Сформулируй функцию обобщённо: глагол + объект + условие, без терминов своей отрасли («обеспечить полноту потока данных при потере пакетов», «отделить достоверный результат от недостоверного при коротком наблюдении»).
-2. Найди 2–3 ведущие области, где функцию решают массово и давно (телекоммуникации, распределённые системы, метрология, финансы, авиация, игры, медицина, логистика).
-3. Выпиши их механизмы и условия, при которых механизм работает.
-4. Перенеси механизм и проверь, какое условие той области у нас не выполняется; это и есть риск переноса.
-5. Подтверждай существование и параметры механизма через `research` или документы; без этого аналогия — гипотеза.
+1. Express the function generally as verb + object + condition, without terms specific to your industry (“keep a data stream complete when packets are lost”, “distinguish reliable results from unreliable ones over a short observation period”).
+2. Find 2–3 leading fields where people have performed this function at scale for a long time (telecommunications, distributed systems, metrology, finance, aviation, games, medicine, logistics).
+3. List their mechanisms and the conditions each requires.
+4. Transfer the mechanism and check which condition from the other field fails here. That is the transfer risk.
+5. Confirm the mechanism’s existence and parameters through `research` or documents. Until then, treat the analogy as a hypothesis.
 
-## 7. Приёмы как перебор
+## 7. Exploring inventive principles
 
-Используй после разделения для поиска пропущенных направлений. Интерпретации для ПО, данных и сервисов:
+After separation, use these principles to explore directions you missed. The table interprets them for software, data and services.
 
-| № | Приём | Интерпретация |
+| № | Principle | Interpretation |
 | --- | --- | --- |
-| 1 | Дробление | сегменты, чанки, микрошаги, независимые части |
-| 2 | Вынесение | вынести мешающую часть в другой процесс, слой или время |
-| 3 | Местное качество | разные правила для разных участков данных или пользователей |
-| 4 | Асимметрия | разные схемы для разных направлений потока или подмножеств данных |
-| 10 | Предварительное действие | подготовить заранее: проверка готовности, прогрев, предрасчёт |
-| 11 | Заранее подложенная подушка | запасной путь, буфер, деградация вместо отказа |
-| 13 | Наоборот | работать с «грязным» вместо ожидания чистого; сервер тянет вместо клиент толкает |
-| 15 | Динамичность | адаптивная длительность, порог, частота |
-| 16 | Частичное или избыточное действие | считать с запасом и отбросить худшее; показать частичный результат |
-| 22 | Обратить вред в пользу | артефакты и сбои как признак состояния или качества |
-| 23 | Обратная связь | показывать прогресс и качество в процессе; остановка по критерию |
-| 24 | Посредник | промежуточная модель, калибровка, прокси-показатель |
-| 25 | Самообслуживание | система сама определяет достаточность или качество |
-| 26 | Копирование | использовать архив, симуляцию, синтетические варианты для проверки |
-| 27 | Дешёвая недолговечность | одноразовый прототип, временный прокси, эксперимент, который выбрасывают |
-| 28 | Замена механической схемы | заменить ручное или жёсткое правило вычислением, моделью |
-| 35 | Изменение параметров | сменить единицу учёта (чистые секунды вместо времени), шкалу, окно |
+| 1 | Segmentation | segments, chunks, small steps, independent parts |
+| 2 | Taking out | move the interfering part to another process, layer or time |
+| 3 | Local quality | apply different rules to different data regions or users |
+| 4 | Asymmetry | use different schemes for different flow directions or data subsets |
+| 10 | Preliminary action | prepare in advance with readiness checks, warm-up or precomputation |
+| 11 | Beforehand cushioning | fallback path, buffer, graceful degradation in place of failure |
+| 13 | The other way round | work with dirty data while awaiting clean data, switch from client push to server pull |
+| 15 | Dynamics | adaptive duration, threshold or frequency |
+| 16 | Partial or excessive action | compute extra results and discard the worst, show a partial result |
+| 22 | Turn harm into benefit | use artifacts and failures as signs of state or quality |
+| 23 | Feedback | show progress and quality during operation, stop when a criterion is met |
+| 24 | Intermediary | intermediate model, calibration, proxy metric |
+| 25 | Self-service | the system determines sufficiency or quality itself |
+| 26 | Copying | use archives, simulation or synthetic variants for verification |
+| 27 | Cheap short-lived objects | disposable prototype, temporary proxy, throwaway experiment |
+| 28 | Mechanics substitution | replace a manual or rigid rule with computation or a model |
+| 35 | Parameter changes | change the counting unit (usable seconds in place of elapsed time), scale or window |
 
-Матрица Альтшуллера составлена по патентам механики; для программных систем её ячейки часто нерелевантны. Если используешь её, назови ячейку и не считай её выдачу аргументом в пользу идеи.
+Altshuller’s matrix draws on mechanical patents. Its cells are often irrelevant to software. If you use it, identify the cell and keep the output separate from evidence supporting an idea.
 
-## 8. Проверка предметных фактов
+## 8. Domain fact check
 
-Для каждой сохранённой концепции:
+Use this table for each retained concept.
 
-| Утверждение | Источник или основание | Статус | Что меняется, если неверно |
+| Claim | Source or basis | Status | What changes if false |
 | --- | --- | --- | --- |
 
-Статусы: подтверждено (документом проекта, переданным материалом или `research`), исправлено, гипотеза (с планом проверки), снято. Память модели подтверждает только общеизвестные математические и инженерные факты; остальное без источника — гипотеза. Утверждение о коде («обработчик не зарегистрирован», «поле не используется») подтверждает только код текущей ревизии с указанием файла и строки, а не документ о нём. Особенно проверяй: физические и статистические пределы (разрешение, минимальная длительность, размер выборки), требования методик и стандартов, поведение внешних устройств и API, нормативные и позиционные ограничения. Замени абсолютные обещания условными.
+Use the statuses confirmed (by a project document, supplied material or `research`), corrected, hypothesis (with a verification plan) and withdrawn. Model memory can substantiate only widely known mathematical and engineering facts. Treat any other unsourced claim as a hypothesis. Only code in the current revision, cited by file and line, can confirm a code claim (“the handler is unregistered”, “the field is unused”). Documentation alone is insufficient. Pay particular attention to physical and statistical limits (resolution, minimum duration, sample size), method and standard requirements, external device and API behavior, regulatory constraints and positioning constraints. Make absolute promises conditional.
 
-## 9. Проверка в реальности
+## 9. Reality check
 
-`гипотеза → метрика и порог (до эксперимента) → эксперимент на имеющихся данных → принять / изменить / отбросить`.
+`hypothesis → metric and threshold (before the experiment) → experiment on existing data → accept / revise / discard`.
 
-Порог, выбранный после просмотра результата, подгоняется под него; фиксируй его заранее.
+Set the threshold in advance. Choosing it after seeing the result fits it to the outcome.
 
-Предпочитай эксперимент на архиве, симуляцию с внесёнными искажениями или A/B на малой доле пользователей до изменения контракта.
+Before changing the contract, prefer an experiment on archived data, a simulation with injected distortions or an A/B test on a small share of users.

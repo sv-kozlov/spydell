@@ -131,16 +131,21 @@ def write(project, change, resource, *, identity_resource=None):
             _regular(root, item.relative_to(root).as_posix())
         if kind == 'task':
             text = _text(resource.get('text'), 'текст задачи')
-            from .task_metadata import graph_description, has_assessment
+            from .task_metadata import LABEL, controls, dependency_text, graph_description, has_assessment
             description, metadata_errors = graph_description(text)
             if metadata_errors:
                 raise StateError('; '.join(metadata_errors))
-            if re.search(r'\bЗависит\s+от\b', description, re.I):
+            if LABEL.search(description):
                 raise StateError('Укажите зависимости в dependencies')
-            if has_assessment(text) and text[-1] not in '.;!?':
+            if re.search(r'\bblocked-by:[^;)\n]*$', text, re.I):
+                text += ';'
+            elif has_assessment(text) and text[-1] not in '.;!?':
                 text += '.'
             from .assignments import task_fields, task_settings
-            text += task_fields(resource)
+            from .focus import AREA_LABEL
+            text = controls(text) + task_fields(resource)
+            if len(AREA_LABEL.findall(text)) > 1:
+                raise StateError('Укажите одно поле Areas')
             task_settings(text)
             dependencies = resource.get('dependencies', [])
             if not isinstance(dependencies, list) or any(not isinstance(d, str) or not re.fullmatch(r'\d+(?:\.\d+)*', d) for d in dependencies) or len(set(dependencies)) != len(dependencies):
@@ -166,9 +171,9 @@ def write(project, change, resource, *, identity_resource=None):
                     mentioned += [m[1] for m in re.finditer(r'(?<![\d.])(' + re.escape(group) + r'\.\d+)(?![\d.])', line)]
             number = max((int(t.rsplit('.', 1)[1]) for t in mentioned), default=0) + 1
             code = f'{group}.{number}'
-            dep = ', '.join(dependencies) if dependencies else '— нет'
+            dep = dependency_text(dependencies)
             anchor = f'task-{code.replace(".", "-")}'
-            block = f'<!-- spydell:resource:{key}:{code} -->{newline}- [ ] {code} <a id="{anchor}"></a>{text} Зависит от {dep}. {reftext}'.rstrip() + newline
+            block = f'<!-- spydell:resource:{key}:{code} -->{newline}- [ ] {code} <a id="{anchor}"></a>{text} {dep}. {reftext}'.rstrip() + newline
         elif kind == 'requirement':
             title = _text(resource.get('title'), 'название требования')
             text = _text(resource.get('text'), 'текст требования')
@@ -207,14 +212,11 @@ def write(project, change, resource, *, identity_resource=None):
             values[4] += (' ' + reftext) if reftext else ''
             values[-1] += f' <a id="{anchor}"></a><!-- spydell:resource:{key}:{code} -->'
             block = '| ' + ' | '.join([code, *values]) + ' |' + newline
-            accepted = [
-                ['id', 'роль', 'предусловие', 'действия', 'ожидаемый результат', 'наблюдение', 'сценарий', 'исполнитель'],
-                ['id', 'role', 'preconditions', 'actions', 'expected result', 'observed by', 'scenario', 'executor'],
-            ]
+            from .readiness import QA_HEADER, normalize_qa_header
             tables = []
             for i in range(start, end - 1):
-                columns = [c.strip().casefold() for c in raw[i].strip().strip('|').split('|')]
-                if columns in accepted and re.fullmatch(r'\|[ :|\-]+\|\s*', raw[i + 1]):
+                columns = normalize_qa_header(raw[i].strip().strip('|').split('|'))
+                if columns == QA_HEADER and re.fullmatch(r'\|[ :|\-]+\|\s*', raw[i + 1]):
                     last = i + 2
                     while last < end and raw[last].lstrip().startswith('|'):
                         if not QA.match(raw[last]):

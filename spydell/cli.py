@@ -181,6 +181,12 @@ def parser():
                 request.add_argument(*flags,**options)
     configure(commands)
     configure_experience(commands)
+    migration = commands.add_parser("migrate", help="Preview English labels in active plans and maps")
+    scope = migration.add_mutually_exclusive_group()
+    scope.add_argument("--change", help="Only the tracked task files of this active OpenSpec change")
+    scope.add_argument("--initiative", help="Only the map and roadmap in this docs/.spydell subdirectory")
+    migration.add_argument("--apply", action="store_true", help="Write the changes in one recoverable transaction")
+    migration.add_argument("--json", action="store_true", help="Return a machine-readable report")
     doctor = commands.add_parser("doctor", help="Check the installation and project without making changes")
     doctor.add_argument("--change", help="OpenSpec change to check")
     doctor.add_argument("--observations", type=Path, help="File containing observed client and server information")
@@ -364,6 +370,27 @@ def main():
                 return int(data["state"] in ("failed", "cancelled", "cleanup_failed", "outcome_unknown"))
             if args["operation"] in ("import", "record"):
                 return int(data["result"] == "conflict")
+            return 0
+        if command == "migrate":
+            from .migrate import migrate
+
+            as_json = args.pop("json")
+            report = migrate(reader.project, **args)
+            if as_json:
+                print(encode(report))
+            else:
+                if report.get("diff"):
+                    print(report["diff"])
+                if report["applied"]:
+                    for name in report["files"]:
+                        print("Updated:", name)
+                print(f"Scanned {report['scanned']} files. "
+                      f"{'Updated' if report['applied'] else 'Would update'} {len(report['files'])}.")
+                if report["recheck"]:
+                    print("Recheck plan revisions and approvals after migration:", ", ".join(report["recheck"]))
+                if report["line_shifts"]:
+                    print("Line numbers shift to preserve heading anchors. Check #L links to:",
+                          ", ".join(report["line_shifts"]))
             return 0
         if command == "doctor":
             from .doctor import diagnostics

@@ -1,11 +1,11 @@
-# Пользовательский профиль
+# User profile
 
-Для локальной правки по действующему токену без изменения поведения сверь экземпляр с эталоном. На этом закончи.
+For a local edit using an existing token with no behavior change, check the instance against the reference and stop there.
 
-Для изменения пути найди роль, цель и действующий сценарий. Свяжи затронутые шаги CJM с точками взаимодействия, требованиями и проверками. Для нового потока опиши целевой путь. Для существующего сопоставь его с текущим, отдели наблюдаемую проблему от гипотезы о причине. Пройди от входа и предпосылок через изменённый шаг до понятного результата, включая соседние шаги, отказ, прерывание, возврат и восстановление.
+For a journey change, identify the role, goal, and current scenario. Link affected CJM steps to touchpoints, requirements, and checks. Describe the target journey for a new flow. For an existing flow, compare the target with the current journey and distinguish the observed problem from a hypothesis about its cause. Walk from entry and preconditions through the changed step to a clear outcome. Include adjacent steps, failure, interruption, return, and recovery.
 
-**Текстовый диалог.** Проверь на репликах, как человек понимает исход, исправляет ошибку и продолжает. Для диалога без экрана пропусти макеты, компоненты и визуальные токены.
+**Text dialogue.** Use actual exchanges to check how the person understands the outcome, corrects an error, and continues. For a screenless conversation, skip layouts, components, and visual tokens.
 
-**Графический интерфейс.** Концепция, дизайн-система и согласования — по [шагу дизайна](ux-design.md). При сравнении вариантов учти ограничения и доступность. Передача состояний — по [spydell-ui-design](../../spydell-ui-design/SKILL.md). Для нового общего элемента найди все экраны-потребители. До утверждения оставь его предложением. Если изменился эталон, задержи зависимую передачу до [пересмотра связей и согласования](ux-design.md#обновление-документов-при-изменении-дизайна).
+**Graphical interface.** Follow the [design step](ux-design.md) for the concept, design system, and approvals. Comparisons must account for constraints and accessibility. Follow [spydell-ui-design](../../spydell-ui-design/SKILL.md) for state handoff. For a new shared element, find every screen that consumes it. Keep it a proposal until approved. If the reference changed, hold dependent handoffs until [links and approvals are reviewed](ux-design.md#updating-documents-when-the-design-changes).
 
-**Приёмка экрана.** Сверь реализацию с утверждённой ревизией по [spydell-ui-review](../../spydell-ui-review/SKILL.md). Повтори путь в сборке, проверь переходы, ошибки, доступность, предусмотренные размеры и темы. Для недоступного эталона укажи, что именно осталось непроверенным.
+**Screen acceptance.** Compare the implementation with the approved revision using [spydell-ui-review](../../spydell-ui-review/SKILL.md). Repeat the journey in the build. Check transitions, errors, accessibility, supported sizes, and themes. If the reference is unavailable, specify exactly what remains unverified.

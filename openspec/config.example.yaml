@@ -49,7 +49,7 @@ rules:
       Link implementation groups to scenarios, dependencies and completion evidence. Include their own tests and
       docs. Separate build, integration and release order.
     - >-
-      Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="пункты приёмки в плане".
+      Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="acceptance items in the plan".
     - >-
       Keep archive as an untracked follow-up, not a checkbox required before archive.
 

@@ -71,7 +71,7 @@ Before implementation, a fresh reviewer conducts each repeat round independently
 ## Bind the verdict to the revision
 
 Check the plan revision, including assigned tasks, before review and again before issuing the verdict. Assess only the claims provided in an anonymized summary. Verify the revision against primary materials.
-For a positive independent verdict on this version, write the exact fields `Независимое ревью: готово` and `Проверенная редакция: <revision>` on separate lines in `acceptance/spec-review.md` outside examples and comments. Take the revision from the action check. For a negative verdict use `Независимое ревью: открыто`.
-After verifying the predecessor's integrated result, the lead adds `Проверено 1.1: <revision> <ссылка>` with the actual task number and a link to evidence for the verified version. For read-only work, return these details to the lead. Never carry the verdict over to a changed plan automatically.
+In `acceptance/spec-review.md`, write each field on its own line outside examples and comments. Start a positive independent assessment with `Independent review: pass` followed by exactly one `Reviewed revision: <revision>`. Take the revision from the action check. For a negative verdict use `Independent review: open`. Leave earlier records intact.
+After verifying the predecessor's integrated result, the lead adds `Verified 1.1: <revision> <link>` with the actual task number and a link to evidence for the verified version. For read-only work, return these details to the lead. Never carry the verdict over to a changed plan automatically.
 
 When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

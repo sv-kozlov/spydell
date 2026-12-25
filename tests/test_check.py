@@ -73,6 +73,37 @@ class CheckScriptTests(unittest.TestCase):
         grouped = MAP.replace("| R1_Q2 | Second", "Decisions from another round.\n\n| R1_Q1 | Second")
         self.assertEqual(self.codes(self.check("map", self.write("map.md", grouped))), {"map.duplicate"})
 
+    def test_map_and_launch_checks_read_the_skill_template(self):
+        guide = (SCRIPT.parents[1] / "references/artifacts.md").read_text()
+        template = guide.split("```markdown\n", 1)[1].split("```", 1)[0]
+        headings = [line for line in template.splitlines() if line.startswith("## ")]
+        path = self.write("set/map.md", "\n".join(headings))
+        self.assertTrue(self.check("map", path)["valid"])
+        self.write("models.md", "| Model | Environment and launch |\n|---|---|\n| local | `local-run` |\n")
+        self.write("set/run-log.md", "| What | Evidence |\n|---|---|\n| launch | `local-run` |\n| launch | - |\n")
+        self.assertEqual(self.codes(self.check("run", path.parent)), {"run.launch", "run.evidence"})
+
+    def test_map_uses_exact_english_headings_and_checks_decisions(self):
+        text = ("## Purpose\n## State\n## Accepted decisions\n| Code | Decision |\n|---|---|\n"
+                "| R1_Q1 | original |\n| R1_Q1 | duplicate |\n## Open frontier\n")
+        self.assertEqual(self.codes(self.check("map", self.write("map.md", text))), {"map.duplicate"})
+        invalid = text.replace("## State", "## State machine")
+        self.assertEqual(self.codes(self.check("map", self.write("map.md", invalid))),
+                         {"map.section", "map.duplicate"})
+
+    def test_legacy_readers_keep_qualified_headings_and_original_log_fields(self):
+        from skills.spydell.scripts import check
+
+        found = check.sections("## Открытый фронтир — волна 1\nR1_Q1\n## Сессии (активные)\nS1")
+        self.assertEqual(check.find_section(found, "Open frontier"), "R1_Q1")
+        self.assertEqual(check.find_section(found, "Sessions"), "S1")
+        text = "| Время | Волна и срез | Что | Результат |\n|---|---|---|---|\n| 10:00 | 1 | запуск | PASS |"
+        self.assertEqual(check.table_rows(text)[0]["результат"], "PASS")
+        self.assertEqual(next(check.normalized_rows(text)),
+                         {"time": "10:00", "wave and slice": "1", "what": "запуск", "result": "PASS"})
+        self.assertEqual(check.field_value("Решение владельца"), "owner decision")
+        self.assertEqual(check.field_value("Действие"), "action")
+
     def test_map_accepts_parentheses_in_target(self):
         self.write("roadmap.md", "# Roadmap\n")
         self.write("spec(v2).md", "# Terms\n")
@@ -104,6 +135,35 @@ class CheckScriptTests(unittest.TestCase):
                   "### S3 — c\nСостояние: ready-for-build\nЖдёт R2_Q1\n")
         self.assertEqual(self.codes(self.check("roadmap", self.write("roadmap.md", broken))),
                          {"roadmap.cycle", "roadmap.unknown", "roadmap.ready"})
+
+    def test_english_roadmap_table_and_card_share_the_same_fields(self):
+        from skills.spydell.scripts.check import parse_roadmap
+
+        self.write("map.md", "## Open frontier\n- R2_Q1 Which option?\n")
+        table = ("## Slices\n| ID | Slice | Wave | State | Predecessors | Change | Repository | Execution | Parallel with |\n"
+                 "|---|---|---|---|---|---|---|---|---|\n"
+                 "| A | Base | 1 | candidate | None | base | api | strong/max | C |\n"
+                 "| B | Feature | 2 | ready-for-build | A | feature | app | medium/high | — |\n")
+        card = ("### C — Side\nWave: 1\nState: planned\nPredecessor: none\nChange: side\n"
+                "Repository: ui\nExecution: light/low\nParallel with: A\n")
+        text = table + card
+        rows = parse_roadmap(text)
+        self.assertEqual(list(rows), ["A", "B", "C"])
+        fields = ("title", "wave", "state", "deps", "change", "repo", "execution", "parallel")
+        self.assertEqual([rows["B"][key] for key in fields],
+                         ["Feature", "2", "ready-for-build", ["A"], "feature", "app", "medium/high", []])
+        self.assertEqual([rows["C"][key] for key in fields],
+                         ["Side", "1", "planned", [], "side", "ui", "light/low", ["A"]])
+        self.assertTrue(self.check("roadmap", self.write("roadmap.md", text))["valid"])
+        broken = (text.replace("Predecessor: none", "Predecessor: A, D").replace("strong/max", "strong/slow")
+                  .replace("Feature", "Feature R2_Q1"))
+        self.assertEqual(self.codes(self.check("roadmap", self.write("roadmap.md", broken))),
+                         {"roadmap.parallel", "roadmap.unknown", "roadmap.execution", "roadmap.ready"})
+
+    def test_mixed_roadmap_does_not_drop_legacy_dependencies(self):
+        text = ("## Срезы\n| ID | Slice | Предшественники | Execution |\n|---|---|---|---|\n"
+                "| A | First | B | средняя/high |\n### B — Second\nDepends on: A\nИсполнение: light/низкий\n")
+        self.assertEqual(self.codes(self.check("roadmap", self.write("roadmap.md", text))), {"roadmap.cycle"})
 
     def test_roadmap_table(self):
         self.write("map.md", MAP)
@@ -159,6 +219,18 @@ class CheckScriptTests(unittest.TestCase):
         self.write("qa-report.md", "| ID | Status | Evidence |\n|---|---|---|\n| QA-2 | passed | |\n")
         self.assertIn("qa.evidence", self.codes(self.check("acceptance", self.write("acceptance.md", good))))
 
+    def test_english_acceptance_with_legacy_qa(self):
+        text = "## Revisions\n## Tests\n## Review\n## QA\n## Recurring finding classes\n## Not completed\n"
+        self.assertTrue(self.check("acceptance", self.write("acceptance.md", text + "- None.\n"))["valid"])
+        self.write("acceptance/qa-report.md", "| Кейс | Статус |\n|---|---|\n| Q1 | заблокирован |\n")
+        item = "- Q1 — Owner: Alex; Next step: retry\n"
+        self.assertTrue(self.check("acceptance", self.write("acceptance.md", text + item))["valid"])
+        for invalid in ("- Q1 — Next step: retry\n", "- Q1 — Owner: Alex\n"):
+            self.assertEqual(self.codes(self.check("acceptance", self.write("acceptance.md", text + invalid))),
+                             {"acceptance.open", "acceptance.qa"})
+        self.assertEqual(self.codes(self.check("acceptance", self.write("acceptance.md", text + "- None\n"))),
+                         {"acceptance.qa"})
+
     def test_qa(self):
         good = ("| ID | Статус | Доказательство |\n| --- | --- | --- |\n"
                 "| QA-1 | пройден | screenshot.png |\n| QA-2 | заблокирован | |\n")
@@ -174,6 +246,11 @@ class CheckScriptTests(unittest.TestCase):
         self.assertTrue(self.check("qa", self.write("qa-report.md", escaped))["valid"])
         raw = good.replace("screenshot.png", "https://ci|build.png")
         self.assertEqual(self.codes(self.check("qa", self.write("qa-report.md", raw))), {"qa.row"})
+
+    def test_mixed_aliases_cannot_hide_a_failed_case(self):
+        text = ("| ID | Статус | Status | Evidence |\n|---|---|---|---|\n"
+                "| Q1 | провален | passed | screenshot.png |\n")
+        self.assertEqual(self.codes(self.check("qa", self.write("qa-report.md", text))), {"qa.row"})
 
     def test_run(self):
         claude = ('claude -p "<бриф>" --model <модель> --permission-mode acceptEdits '
@@ -251,6 +328,9 @@ class CheckScriptTests(unittest.TestCase):
                    "| Requirement | Scenario | Где реализовано | Тест | Статус |\n| --- | --- | --- | --- | --- |\n"
                    "| Export works | Export shown | export.py | test_export | покрыто тестом |\n")
         self.write("change/acceptance/qa-plan.md", "| ID | Scenario |\n| --- | --- |\n| QA-1 | Export shown |\n")
+        self.assertTrue(self.check("trace", change)["valid"])
+        self.write("change/acceptance/spec-matrix.md",
+                   "| Требование | Сценарий |\n|---|---|\n| Export works | Export shown |\n")
         self.assertTrue(self.check("trace", change)["valid"])
         self.write("change/acceptance/qa-plan.md", "| ID | Scenario |\n| --- | --- |\n| QA-1 | Export hidden |\n")
         self.write("change/specs/cap/spec.md",

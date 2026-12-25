@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote
 
+from . import trace
+
 DECISION = re.compile(r"\bR\d+_Q\d+\b|№\s*\d+\b", re.IGNORECASE)
 NUMBER = re.compile(r"\b[A-Z]+\d+\b|\b\d+(?:\.\d+)+\b", re.IGNORECASE)
 TITLE = re.compile(r"^(#{1,6})\s+(.+)")
@@ -244,6 +246,24 @@ def explicit_anchor_lines(text, anchor):
     return found
 
 
+def with_anchor(old: str, new: str, text: str) -> str:
+    """Keep links to a renamed section working without editing the referring files."""
+    def heading_slug(line):
+        return slug(TITLE.match(line)[2].rstrip("#").strip())
+
+    before, after = heading_slug(old), heading_slug(new)
+    if before == after:
+        return new
+    headings = [heading_slug(line) for _, line in trace.acceptance_lines(text) if TITLE.match(line)]
+    if (headings.count(before) != 1 or after in headings
+            or any(explicit_anchor_lines(text, value) for value in (before, after))):
+        raise ValueError(f"Ambiguous heading: {old.strip()}")
+    heading = new.rstrip("\r\n")
+    ending = new[len(heading):]
+    newline = ending or ("\r\n" if "\r\n" in text else "\n")
+    return f'{heading}{newline}<a id="{before}"></a>{ending}'
+
+
 def address(path, text, parts, anchor):
     """Resolve a file, line range or section. Ambiguous headings stay ambiguous."""
     anchor = unquote(anchor)
@@ -261,7 +281,8 @@ def address(path, text, parts, anchor):
             return containing
         # A stable anchor immediately under a heading belongs to that heading.
         preceding = containing[0] if containing and containing[0].heading and all(
-            not line.strip() for line in lines[containing[0].line:number - 1]
+            not line.strip() or re.fullmatch(r"""<a\s+id=["'][^"']+["']\s*></a>""", line.strip())
+            for line in lines[containing[0].line:number - 1]
         ) else None
         following = preceding or next((p for p in parts if p.line > number), None)
         if following and following.heading:

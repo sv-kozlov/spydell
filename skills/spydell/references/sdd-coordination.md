@@ -1,95 +1,97 @@
-# Совместная работа Spydell, Wayfinder и OpenSpec
+# Coordinating Spydell, Wayfinder, and OpenSpec
 
-Протокол перехода от анализа к разработке на полном маршруте и передачи в OpenSpec на маршруте «спека»
-(маршрут — [SKILL.md](../SKILL.md)). Подключая другой навык, читай его актуальный `SKILL.md`.
-Срез по нескольким репозиториям и общий контракт — по [multi-repo.md](multi-repo.md).
+Use this protocol to move from analysis to development on the full route and to hand off to OpenSpec on the spec route
+(see [SKILL.md](../SKILL.md) for routes). When engaging another skill, read its current `SKILL.md`.
+For a cross-repository slice or shared contract, follow [multi-repo.md](multi-repo.md).
 
-## Слои
+## Layers
 
-| Слой | Отвечает за | Не является |
+| Layer | Responsibility | Outside its role |
 |---|---|---|
-| Spydell | проблема, исследование, варианты, связные требования или RFC | заменой штатного состояния OpenSpec |
-| Wayfinder | журнал решений, их зависимостей и границы destination | хранилищем исследований, спекой, backlog |
-| OpenSpec | нормативный change contract: capabilities, requirements, scenarios, design, tasks | местом исследования или неявных продуктовых решений |
-| Реализация | код, тесты, доказательства, соответствие artifacts | поводом молча изменить замысел |
+| Spydell | Problem, research, options, coherent requirements or RFC | Replacing native OpenSpec state |
+| Wayfinder | Recording decisions, their dependencies, and destination boundaries | Research storage, specification, backlog |
+| OpenSpec | Normative change contract covering capabilities, requirements, scenarios, design, and tasks | Research or implicit product decisions |
+| Implementation | Code, tests, evidence, and conformance to artifacts | Silently changing the intent |
 
-У факта, решения и требования одно каноническое место; остальные дают следствие и ссылку.
+Give each fact, decision, and requirement one canonical home. Elsewhere, state the consequence and link to it.
 
-## Соседние навыки
+## Related skills
 
-- `spydell-grilling` — материальный выбор пользователя и опыт, который есть только у него.
-- `spydell-interviewer` — [ведение беседы и разбор ответов](../../spydell-interviewer/SKILL.md).
-- Термины и границы — по [языку спецификаций](language.md).
-- `research` — устанавливаемые факты, в фоне; без конвенции проекта — в `research.md` комплекта. Вывод исследования —
-  не решение пользователя.
-- `prototype` — когда без дешёвого конкретного объекта решение не принять; прототип — не реализация. Вопрос и вердикт —
-  коммитом throwaway-ветки или строкой в карте.
-- `spydell-critic` — по явному запросу; finding не становится требованием до решения пользователя.
-- [Оценка полезности, системный анализ и проектирование агентных систем](methods/index.md) — в рамках выбранного действия.
-- [ТРИЗ](methods/index.md) — выбор свёлся к компромиссу двух свойств; концепции становятся требованиями только после решения пользователя.
-- OpenSpec skills — после готовности решений или для изменения существующего change; их CLI-процедуры не воспроизводи.
-- Реализация — профильный навык; [выбор навыков ревью](../../../docs/reader.md#выбор-навыков-ревью) — для проверки результата. Сверь качество кода и соответствие артефактам OpenSpec отдельно.
+- Use `spydell-grilling` for material user choices and experience only the user can supply.
+- Use `spydell-interviewer` for [conducting the conversation and analyzing responses](../../spydell-interviewer/SKILL.md).
+- For terms and boundaries, follow the [specification language guide](language.md).
+- Use `research` in the background for facts that can be established. Without a project convention, record them in the set's `research.md`.
+  Keep research conclusions separate from user decisions.
+- Use `prototype` when the decision requires an inexpensive tangible example. Keep the prototype separate from implementation.
+  Record the question and verdict in a commit on a throwaway branch or a line in the map.
+- Use `spydell-critic` on explicit request. A finding becomes a requirement only after a user decision.
+- Apply [value assessment, systems analysis, and agent system design](methods/index.md) within the chosen action.
+- Apply [TRIZ](methods/index.md) when the choice comes down to a trade-off between two properties. Concepts become requirements only after a user decision.
+- Use OpenSpec skills once decisions are ready or to edit an existing change. Leave CLI procedures to those skills.
+- Use a specialist skill for implementation and [select review skills](../../../docs/reader.md#выбор-навыков-ревью) to check the result. Assess code quality and conformance to OpenSpec artifacts separately.
 
 ## Wayfinder
 
-Предлагай, только если выполнено хотя бы одно: решения не закрыть за сессию (ждут людей, данных, прототипов); решения
-принимают несколько участников асинхронно; нужен журнал решений в трекере проекта; владелец уже ведёт инициативу
-в Wayfinder. Не предлагай для маленького или ясного изменения, когда всё решается в сессии и хватает `map.md`, и когда
-у проекта нет трекера, а владелец не просил. Предлагай один раз, с сработавшим условием и тем, что изменится;
-после отказа решения остаются в `map.md`, повтор — только при новом основании. Не установлен — не требуй.
+Suggest Wayfinder only if decisions must wait beyond the session for people, data, or prototypes,
+if several participants decide asynchronously, if the project needs a decision log in its tracker,
+or if the owner already manages the initiative in Wayfinder. Skip the suggestion for small or clear changes when
+the session and `map.md` suffice. Also skip it if the project has no tracker and the owner has not asked. Suggest it once, identifying the
+trigger and what would change. After a refusal, keep decisions in `map.md` and raise it again only on new grounds.
+If Wayfinder is unavailable, keep it optional.
 
-Запускает его пользователь (`/wayfinder`, `$wayfinder`); карту по его `SKILL.md` вручную не создавай. Передай:
-destination и границы, подтверждённые факты со ссылками, принятые решения, открытый фронтир с зависимостями,
-исключённое. Пока Wayfinder активен, закрытая карточка — каноническое место выбора, `map.md` на неё ссылается;
-`decisions/*.md` для того же решения не заводи. После закрытия фронтира пересобери документы Spydell в связный контракт,
-ранние конфликтующие рекомендации пометь заменёнными.
+The user invokes Wayfinder (`/wayfinder`, `$wayfinder`). Never construct its map manually from its `SKILL.md`. Hand off
+the destination and boundaries, confirmed facts with links, accepted decisions, open frontier with dependencies, and exclusions.
+While Wayfinder is active, the closed card is the canonical record of the choice. Link to it from `map.md` and omit a duplicate
+`decisions/*.md` entry. After closing the frontier, consolidate Spydell documents into a coherent contract and mark earlier
+conflicting recommendations as superseded.
 
-## Передача среза
+## Slice handoff
 
-В OpenSpec передаётся согласованный срез ближайшей волны, не вся инициатива. Proposal фиксирует источник и ревизию,
-ID эпика и среза, требования, решения, предшественников, условия готовности, общие capabilities и отложенный scope —
-это поля документа, не metadata CLI. Различай базу specs и ожидаемое от активных changes; файл предшественника
-не доказывает, что поведение реализовано.
+Hand off only the agreed slice of the next wave to OpenSpec. In the proposal, record the source and revision, epic and
+slice IDs, requirements, decisions, predecessors, readiness conditions, shared capabilities, and deferred scope.
+These fields belong in the document, outside CLI metadata. Distinguish baseline specs from behavior expected of active
+changes. A predecessor file alone cannot prove implementation.
 
-До OpenSpec у среза нет блокирующего продуктового выбора. Для зависимой следующей волны допустим предварительный change:
-proposal и черновые specs с пометкой «предварительный», без tasks; apply ждёт приёмки предшественника и пересмотра specs.
-[Подготовка пакета](preparation.md) и [задачи](tickets.md) выполняются через `spydell-spec`. Сохрани явный выбор штатного навыка.
+Resolve blocking product choices before handing a slice to OpenSpec. For a dependent next wave, a provisional change
+may include a proposal and draft specs marked “provisional”, without tasks. Wait to apply until the predecessor is accepted
+and the specs are reviewed. Use `spydell-spec` for [package preparation](preparation.md) and [tasks](tickets.md).
+Honor an explicit choice of a built-in skill.
 
-Ворота передачи: назначение и наблюдаемый успех определены; контракт поведения подтверждён; блокирующие решения
-закрыты или допущения явно приняты; факты отделены от решений; требования непротиворечивы, проверяемы и имеют приёмку;
-non-goals, отказ, повтор, конкуренция, partial state и rollout известны в применимом объёме. Не выполнено — продолжай
-Spydell или Wayfinder; генерацией artifacts неразрешённый выбор не прячь. Продуктовый выбор, всплывший при написании
-specs, сразу задай пользователю, не заменяя допущением.
+The handoff gate requires a defined purpose and observable success, a confirmed behavior contract, closed blocking decisions
+or explicitly accepted assumptions, facts separated from decisions, and consistent, testable requirements with acceptance
+criteria. Establish non-goals, failure, retry, concurrency, partial state, and rollout as applicable. If the gate fails,
+continue in Spydell or Wayfinder. Never conceal an unresolved choice by generating artifacts. If a product choice arises
+while drafting specs, ask the user immediately and leave it open pending their answer.
 
-## Проверка пакета до реализации
+## Checking the package before implementation
 
-Перед проверкой сверь указанные входы и контракты предшественников с их текущим состоянием, включая несохранённые
-в ревизии изменения. Расхождение оцени по влиянию на срез: пересмотри затронутые артефакты и проверки; неподтверждённый
-вход или существенный открытый конфликт не считай готовой базой. Несвязанные изменения сами по себе не блокируют срез.
+Before the check, compare the cited inputs and predecessor contracts with their current state, including changes absent
+from the recorded revision. Assess discrepancies by their impact on the slice and revisit affected artifacts and checks.
+An unconfirmed input or material open conflict leaves the baseline unready. Unrelated changes alone do not block the slice.
 
-Проверь [допуск](execution.md) и [независимое заключение](../../spydell-spec-review/SKILL.md) на итоговой редакции.
+Check [readiness](execution.md) and the [independent assessment](../../spydell-spec-review/SKILL.md) against the final revision.
 
-## Перенос по слоям
+## Traceability across layers
 
-`потребность → capability → requirement → scenario → design decision → task → test/evidence`. Proposal — зачем и что,
-без исследования; specs — наблюдаемое поведение и граничные сценарии, обоснование остаётся в Spydell или Wayfinder;
-design — механизм и ссылки на основания, без повтора scenarios; tasks — проверяемые шаги, не backlog решений.
-Сохраняй стабильные ID; перед реализацией каждое нетривиальное решение, requirement, scenario, task и принятый риск
-находятся по ссылкам.
+`need → capability → requirement → scenario → design decision → task → test/evidence`. The proposal explains why and what,
+leaving research elsewhere. Specs define observable behavior and boundary scenarios. Keep rationale in Spydell or Wayfinder.
+Design describes the mechanism and links to its basis without repeating scenarios. Tasks define verifiable steps and exclude
+pending decisions. Preserve stable IDs. Before implementation, ensure links lead to every nontrivial decision, requirement,
+scenario, task, and accepted risk.
 
-## Источники истины
+## Sources of truth
 
-До OpenSpec: последнее явное решение пользователя, затем закрытая карточка Wayfinder, затем итоговый документ Spydell;
-research и critique не отменяют более позднее решение. После готовности OpenSpec контракт задают активные artifacts:
+Before OpenSpec, use the latest explicit user decision, then the closed Wayfinder card, then the final Spydell document,
+in that order. Research and critique cannot override a later decision. Once OpenSpec is ready, active artifacts define the contract.
 
-- уточнение формулировки — согласованно обнови artifacts;
-- новый материальный выбор или scope — останови реализацию, верни вопрос пользователю или в Wayfinder, затем синхронизируй;
-- новый технический факт без изменения поведения — обнови evidence или design;
-- дефект реализации — исправь код и тесты, а не спецификацию.
+- For a wording clarification, update artifacts consistently.
+- For a new material choice or scope change, stop implementation, return the question to the user or Wayfinder, then synchronize.
+- For a new technical fact with no behavior change, update evidence or design.
+- For an implementation defect, fix the code and tests. Preserve the specification.
 
-Двух противоречащих канонических документов не оставляй.
-Обновление документов при изменении дизайна — по [справочнику UX/UI](ux-design.md#обновление-документов-при-изменении-дизайна).
+Resolve contradictions between canonical documents.
+For document updates after design changes, follow the [UX/UI guide](ux-design.md#updating-documents-when-the-design-changes).
 
-## Реализация и архивация
+## Implementation and archiving
 
-Исполнение — [spydell-implement](../../spydell-implement/SKILL.md). Проверка — [spydell-verify](../../spydell-verify/SKILL.md). Ведущий отдельно проверяет [условия завершения](finish.md).
+Use [spydell-implement](../../spydell-implement/SKILL.md) for execution and [spydell-verify](../../spydell-verify/SKILL.md) for verification. The lead separately checks [completion conditions](finish.md).

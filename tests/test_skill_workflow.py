@@ -26,7 +26,7 @@ class SkillContracts(unittest.TestCase):
 
         text = skill("roadmap")
         template = text.split("```text\n", 1)[1].split("```", 1)[0]
-        example = re.search(r"`Исполнение: ([^<`]+)`", text)[1]
+        example = re.search(r"`Execution: ([^<`]+)`", text)[1]
         card = template.replace("<class>/<effort>", example).replace("<slice IDs>", "S2")
         row = parse_roadmap("### S1 — Save\n" + card)["S1"]
         self.assertEqual(row["parallel"], ["S2"])
@@ -39,7 +39,9 @@ class SkillContracts(unittest.TestCase):
         from spydell.readiness import _review_status
 
         text = skill("spec-review")
-        fields = re.findall(r"`(Независимое ревью: готово|Проверенная редакция: <revision>)`", text)
+        fields = re.findall(r"`(Independent review: pass|Reviewed revision: <revision>)`", text)
+        self.assertIn("`Independent review: open`", text)
+        self.assertIn("`Verified 1.1: <revision> <link>`", text)
         revision = "a" * 64
         report = "\n".join(fields).replace("<revision>", revision)
         self.assertEqual(_review_status(ROOT, report, revision), {})

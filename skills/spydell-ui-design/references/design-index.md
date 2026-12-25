@@ -1,87 +1,87 @@
-# Индекс дизайн-системы
+# Design system index
 
-`DESIGN.md` хранит принятые роли токенов и правила композиции. Индекс помогает найти их определения
-в библиотеке макетов или в коде. В дереве экрана ссылайся на запись и указывай отличия экземпляра.
-Технический `design.md` в OpenSpec change при необходимости ссылается на эти артефакты.
+`DESIGN.md` holds the accepted token roles and composition rules. The index locates their definitions
+in the design library or code. In the screen tree, link to the entry and specify instance differences.
+The technical `design.md` in an OpenSpec change can reference these artifacts as needed.
 
-## Путь и имя
+## Path and name
 
-Один файл `design-index.md` на проект в общем корне артефактов `.spydell`. Для существующего комплекта
-используй родительский каталог его инициативы. Например, для `docs/.spydell/checkout/map.md` это
-`docs/.spydell/design-index.md`; соседняя инициатива обращается туда же.
+Keep one `design-index.md` file per project in the shared `.spydell` artifact root. For an existing set,
+use the parent of the initiative directory. For example, `docs/.spydell/checkout/map.md` uses
+`docs/.spydell/design-index.md`. A neighboring initiative uses the same index.
 
-Сначала проверь существующий индекс в трёх допустимых местах. Если корень ещё не выбран, следуй
-[правилам размещения](../../spydell/references/artifacts.md): при наличии `docs/` — `docs/.spydell/design-index.md`,
-иначе при наличии `doc/` — `doc/.spydell/design-index.md`, иначе — `.spydell/design-index.md`.
-Если найдено несколько действующих индексов, укажи их владельцу для выбора канонического.
-При наличии каталога внутри `DESIGN.md` или в другом месте проекта укажи его как источник соответствующих
-разделов. Оставь подробные записи в существующем каталоге, а в индексе дай ссылку на него и охват.
+First check all three allowed locations for an existing index. If the root is undecided, follow the
+[placement rules](../../spydell/references/artifacts.md). Use `docs/.spydell/design-index.md` if `docs/` exists,
+otherwise `doc/.spydell/design-index.md` if `doc/` exists, otherwise `.spydell/design-index.md`.
+If several active indexes exist, show them to the owner to select the canonical one.
+If a catalog already exists in `DESIGN.md` or elsewhere in the project, cite it as the source for the
+relevant sections. Keep detailed entries in that catalog and give its link and coverage in the index.
 
-## Формат файла
+## File format
 
-Markdown с заголовком `# Индекс дизайн-систем`. Для каждой системы — один раздел второго уровня под её проектным
-именем, даже если система одна. Одноимённые компоненты разных систем остаются в своих разделах.
-Ниже — образец с обязательными заголовками и колонками. `Пробелы и обходы` добавляй только при находках.
+Use Markdown with the heading `# Design systems index`. Give each system a level-two section under its project
+name, even for a single system. Keep identically named components from different systems in their own sections.
+The example shows the required headings and columns. Include `Gaps and workarounds` only when there are findings.
 
 ```markdown
-# Индекс дизайн-систем
+# Design systems index
 
 ## Web UI
 
-### Источники
-| Источник | Охват | Последняя сверка |
+### Sources
+| Source | Coverage | Last verified |
 | --- | --- | --- |
-| ui/DESIGN.md | Правила именования токенов | v2.1 |
-| ui/library | Цвета | v2.1 |
-| ui/library | Кнопка Button | v2.2 |
+| ui/DESIGN.md | Token naming rules | v2.1 |
+| ui/library | Colors | v2.1 |
+| ui/library | Button component | v2.2 |
 
-### Токены
-| Имя | Роль | Определение | Режимы |
+### Tokens
+| Name | Role | Definition | Modes |
 | --- | --- | --- | --- |
-| action.fill | Фон действия | ui/tokens.json → blue.600 | light (базовый), dark |
+| action.fill | Action background | ui/tokens.json → blue.600 | light (base), dark |
 
-### Компоненты и иконки
-| Имя | Назначение | Оригинал | Свойства и ограничения |
+### Components and icons
+| Name | Purpose | Original | Properties and constraints |
 | --- | --- | --- | --- |
-| Button | Отправка формы | ui/library → Actions/Button | size=S,M; state=ready,busy; label[text]; end[slot] |
+| Button | Submit a form | ui/library → Actions/Button | size=S,M; state=ready,busy; label[text]; end[slot] |
 
-### Пробелы и обходы
-| Запись | Условие и последствие | Обход или вопрос |
+### Gaps and workarounds
+| Entry | Condition and consequence | Workaround or question |
 | --- | --- | --- |
-| Button | При длинной подписи текст заходит на иконку | Открыт вопрос владельцу |
+| Button | A long label overlaps the icon | Open question for the owner |
 ```
 
-В «Источниках» указывай путь или ссылку и проверенную ревизию либо дату в формате `YYYY-MM-DD`.
-Для внешнего каталога достаточно ссылки под заголовком соответствующего раздела вместо таблицы-дубля.
-Если раздел ещё не проверен, укажи это явно. Пустая выборка не доказывает отсутствия компонентов.
+In “Sources”, give the path or link and the verified revision or date in `YYYY-MM-DD` format.
+For an external catalog, link to it under the relevant section heading without duplicating its table.
+Identify unverified sections explicitly. An empty selection cannot establish that no components exist.
 
-## Содержание записей
+## Entry contents
 
-- **Токены.** Сохрани коллекции источника и связи «роль → базовый токен → значение». Если значение зависит
-  от темы или ширины, назови базовый режим и перечисли остальные. Значение для другого режима сверь при использовании.
-  Сохрани точное написание ключей и начертаний, включая регистр. Для устаревших или параллельных коллекций укажи
-  принятый в проекте статус и замену, если она известна.
-- **Компоненты и иконки.** На определение достаточно назначения, адреса оригинала и короткой матрицы свойств.
-  Значения оси разделяй запятыми. В индексе укажи ограничения сочетаний, в дереве — выбор экземпляра.
+- **Tokens.** Preserve source collections and the relationships “role → base token → value”. If a value
+  depends on theme or width, name the base mode and list the others. Verify the value for another mode when
+  using it. Preserve the exact spelling and case of keys and font styles. For obsolete or parallel collections,
+  indicate the project's accepted status and any known replacement.
+- **Components and icons.** For each definition, give its purpose, original location, and a compact property matrix.
+  Separate values on an axis with commas. Record combination constraints in the index and instance choices in the tree.
 
-**До первой сборки** прочитай коллекции токенов и определения компонентов одним обзорным проходом.
-Общему индексу не нужны внутренние слои каждого экземпляра или геометрия векторов. Сразу сверь охват по категориям
-на эталонном экране. Если категория выглядит неполной, раскрой её вложенные группы, добавь пропущенные определения
-и отметь причину пропуска. Для следующих экранов выбирай компонент по индексу. Возвращайся к источнику
-за отсутствующим свойством, для сверки изменений и при сборке самого макета.
+**Before the first assembly**, review token collections and component definitions in a single pass.
+Omit internal layers of individual instances and vector geometry from the shared index. Immediately check coverage
+by category against a reference screen. If a category looks incomplete, expand its nested groups, add missing definitions,
+and record why they were missed. For subsequent screens, select components from the index. Return to the source
+for missing properties, to check changes, and when assembling the layout itself.
 
-**При сборке** используй оригинал компонента в макете или прототипе, заполни слоты и проверь результат визуально.
-Индекс отвечает, какая навигация доступна. Её положение на экране сверь с командным эталоном. Подтверждённое
-правило помести в существующий раздел UX или `DESIGN.md`.
+**During assembly**, use the original component in the layout or prototype, fill its slots, and inspect the result visually.
+The index identifies available navigation. Check its screen placement against the team's reference. Record any confirmed
+rule in the existing UX section or `DESIGN.md`.
 
-**Поддержка.** При изменении библиотеки, перед серией экранов и передачей в разработку сверь используемую часть.
-Сравни определения, оси вариантов, режимы и привязки токенов. Обнови и покажи только разницу: добавлено, изменено,
-подтверждённо удалено. Стабильный ID, если он есть, помогает отличить переименование от замены. При смене адреса
-укажи затронутые ссылки. Если проверена часть строки «Источники», раздели её охват на непересекающиеся части.
-Обнови отметку только для проверенной части. Остальным записям оставь прежнюю ревизию или дату.
+**Maintenance.** Check the relevant subset when the library changes, before a series of screens, and before development
+handoff. Compare definitions, variant axes, modes, and token bindings. Update and show only additions, changes,
+and confirmed removals. A stable ID, when available, helps distinguish a rename from a replacement. If a location
+changes, identify affected links. If only part of a “Sources” row was checked, split its coverage into disjoint parts.
+Update the verification mark only for the checked part. Preserve the previous revision or date on other entries.
 
-**Расхождения.** Ошибку индекса исправь по источнику. Если проблема в самой библиотеке, запиши в существующем
-списке вопросов или рядом с записью: адрес → условие → последствие → согласованный обход или вопрос владельцу.
-Так можно сохранить точное имя шрифта при расхождении регистра, отметить отсутствующее состояние или наложение
-текста на иконку при растяжении. Конфликт с `DESIGN.md` подкрепи ссылками на правило и оригинал.
-Если библиотеку ведёт другая команда, передай ей воспроизводимый пример. После исправления проверь его и сними обход.
+**Discrepancies.** Correct index errors against the source. For library issues, use this format in the existing
+question list or beside the entry. Record location → condition → consequence → agreed workaround or question for the owner.
+This lets you preserve an exact font name when case differs, flag a missing state, or document text overlapping an icon
+when stretched. Support conflicts with `DESIGN.md` by linking to the rule and the original.
+If another team maintains the library, send them a reproducible example. Verify the fix against it and remove the workaround.

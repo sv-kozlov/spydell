@@ -673,6 +673,16 @@ class ContextTest(unittest.TestCase):
         for hit in result["hits"]:
             self.assertEqual((self.root / hit["path"]).read_text(), hit["text"])
 
+    def test_dependency_lookup_uses_the_graph_field_outside_quoted_basis(self):
+        self.write(CHANGE + "tasks.md",
+                   '- [ ] 1.1 First. Зависит от — нет.\n'
+                   '- [ ] 1.2 Other. Depends on none.\n'
+                   '- [ ] 1.3 Last. Execution: light/low; Parallel: none; '
+                   'Basis: "depends on 1.2". Depends on 1.1.')
+        result = self.index.search("1.3")
+        self.assertFalse(result["issues"])
+        self.assertEqual({hit["line"] for hit in result["hits"]}, {1, 3})
+
     def test_dependencies_and_candidates(self):
         tasks = CHANGE + "tasks.md"
         self.write(

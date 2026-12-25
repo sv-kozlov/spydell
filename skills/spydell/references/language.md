@@ -1,28 +1,30 @@
-# Язык спецификаций
+# Specification language
 
-В одной предметной области называй одно понятие одинаково от опроса до приёмки. Сверь, что для одного примера и контрпримера владелец, исполнитель и проверяющий одинаково определяют, наступил ли результат. Для чтения используй `glossary.terms` из выборки задачи (путь файла → строки `[line, term, definition]`). При новом понятии, спорном синониме или изменении границы примени [формирование глоссария](../../spydell-glossary/SKILL.md). Сохрани имена API, цитаты, идентификаторы и названия из внешних договоров.
+Within a domain, use one term for each concept from the first interview through acceptance. Give the owner, implementer and reviewer the same example and counterexample. Check that they agree on whether the result occurred. Read `glossary.terms` in the task context (file path → rows of `[line, term, definition]`). For a new concept, a disputed synonym or a change in scope, use [glossary development](../../spydell-glossary/SKILL.md). Preserve API names, quotes, identifiers and names in external contracts.
 
-## Требования и сценарии
+## Requirements and scenarios
 
-Пиши короткими предложениями. Для одинаковых условий повторяй один оборот. В новой дельте OpenSpec используй форму EARS с нормативным словом схемы.
+Write short sentences. Use the same phrasing for identical conditions. For a new OpenSpec delta, use EARS with the schema's normative keyword.
 
-- Постоянное правило — «Система MUST сохранять номер заказа».
-- Состояние — «Пока заказ открыт, система MUST показывать остаток».
-- Событие — «При отмене позиции система MUST пересчитать сумму заказа».
-- Отказ — «Если оплата отклонена, система MUST сохранить заказ открытым».
+- Ubiquitous rule — “The system MUST store the order number.”
+- State — “While the order is open, the system MUST display the remaining balance.”
+- Event — “When an item is canceled, the system MUST recalculate the order total.”
+- Failure — “If payment is declined, the system MUST keep the order open.”
 
-Различай команду («Отменить заказ»), событие («Заказ отменён») и состояние («Заказ закрыт»). Для инварианта назови объект и условие, которое сохраняется после каждого действия. Например, «Сумма возвратов MUST оставаться в пределах оплаченной суммы». Проверь повтор и одновременные действия на границе. Правило живёт в одном требовании со стабильным идентификатором.
+Distinguish a command (“Cancel order”), an event (“Order canceled”) and a state (“Order closed”). For an invariant, name the object and the condition that holds after each action. For example, “Total refunds MUST stay within the amount paid.” Test repeated and concurrent actions at the boundary. Keep each rule in one requirement with a stable identifier.
 
-Сохраняй действующие SHALL и MUST. Отличай разрешение от возможности и обязанности. В сценарии укажи событие в `WHEN`, наблюдаемый исход в `THEN`. Прямо назови запреты, исключения, границы, единицы и сроки. Оставь полные блоки MODIFIED. Сокращай повторное объяснение только при доступном определении и совпадении смысла. Проверь исходный контрпример после сокращения. Сохрани все проверяемые условия.
+Preserve existing SHALL and MUST clauses. Distinguish permission, capability and obligation. In each scenario, put the event in `WHEN` and the observable outcome in `THEN`. State prohibitions, exceptions, boundaries, units and deadlines explicitly. Keep MODIFIED blocks complete. Shorten repeated explanations only when the definition is accessible and the meanings match. Recheck the original counterexample after shortening. Preserve every testable condition.
 
-## Словарь проекта
+<a id="словарь-проекта"></a>
 
-Формат основан на [domain-modeling Мэтта Покока](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling). Все пути проекта отсчитывай от корня планирования.
+## Project vocabulary
 
-- Прежний `CONTEXT.md` с разделом `## Language` или `## Глоссарий` и тем же форматом записей читается при отсутствии карты и корневого `GLOSSARY.md`. Источники произвольного формата сверь вручную, даже при `complete=true`.
-- Одна область — `GLOSSARY.md`. Несколько областей — `GLOSSARY-MAP.md` со ссылками на словари и описанием связей. В `proposal.md` пакета укажи отдельной строкой `Glossary: Orders`. При неясной границе уточни область.
-- Понятие только для пакета — `openspec/changes/NAME/GLOSSARY.md`. До переноса требований в основную спецификацию обеспечь доступность нужных определений после архивации. Сохрани один источник.
-- Определение занимает одно или два предложения. Выдели связанные понятия жирным. Ссылайся на свой или более общий уровень. В необязательном `_Forms_` перечисли допустимые словоформы, в `_Avoid_` — варианты для проверки. Разделитель — запятая. Пустая строка завершает запись.
+The format follows [Matt Pocock's domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling). Resolve all project paths from the planning root.
+
+- The utility reads a legacy `CONTEXT.md` with a `## Language` or `## Глоссарий` section and the same entry format when both the map and the root `GLOSSARY.md` are absent. Check free-form sources manually even when `complete=true`.
+- For one domain use `GLOSSARY.md`. For several domains use `GLOSSARY-MAP.md` with links to glossaries and descriptions of their relationships. Put `Glossary: Orders` on a separate line in the change's `proposal.md`. Clarify the domain if its boundaries are unclear.
+- Put concepts specific to a change in `openspec/changes/NAME/GLOSSARY.md`. Before merging requirements into the main spec, ensure the definitions will remain available after archiving. Keep one source.
+- Define each concept in one or two sentences. Put related concepts in bold. Refer to the same level or a more general one. Optionally list accepted word forms in `_Forms_` and variants to review in `_Avoid_`. Separate values with commas. A blank line ends an entry.
 
 ```md
 # Glossary Map
@@ -31,34 +33,36 @@
 ```
 
 ```md
-# Заказы
+# Orders
 
 ## Language
 
-**Заказ**:
-Набор позиций, выбранных покупателем для одной покупки.
-_Forms_: заказа, заказу, заказом
+**Order**:
+A set of items a customer selects for one purchase.
+_Forms_: orders
 
-**Позиция заказа**:
-Один товар и его количество в составе **заказа**.
-_Forms_: позиции заказа, позицию заказа
-_Avoid_: строка покупки
+**Order item**:
+One product and its quantity in an **order**.
+_Forms_: order items
+_Avoid_: purchase line
 ```
 
-## Проверка
+<a id="проверка"></a>
 
-Для словаря используй `spydell check glossary`, при наличии карты добавь `--domain Orders`. Для поиска кандидатов до пакета добавь `--path docs/requirements.md` с адресом исходного документа. Для проверки требований и задач — `spydell check glossary --change NAME`. В MCP используй `execute` с `operation=glossary`. Проверь каждое предупреждение в исходной строке. Исправляй только подтверждённое расхождение в пределах поручения. Сверь разные определения с владельцем до зависимого решения. При ревью укажи случай, где изменяется ожидаемый результат. Сам выбор стиля дефектом не считается.
+## Validation
 
-## Общие понятия Spydell
+Run `spydell check glossary` for the vocabulary. If a map exists, add `--domain Orders`. To find candidates before creating a change, pass the source document with `--path docs/requirements.md`. Check requirements and tasks with `spydell check glossary --change NAME`. In MCP use `execute` with `operation=glossary`. Inspect each warning at the source line. Correct only confirmed discrepancies within scope. Resolve inconsistent definitions with the owner before making a decision that depends on them. In a review, cite a case where the expected outcome changes. A style preference alone is no defect.
 
-**Критерий приёмки**:
-Наблюдаемое условие, по которому принимают результат.
-_Forms_: критерии приёмки, критерия приёмки, критериям приёмки, критерий приемки, критерии приемки
+## Shared Spydell concepts
 
-**Прямая зависимость**:
-Связь задачи с непосредственно необходимым результатом другой задачи.
-_Forms_: прямой зависимости, прямые зависимости, прямых зависимостей
+**Acceptance criterion**:
+An observable condition for accepting a result.
+_Forms_: acceptance criteria, критерий приёмки, критерии приёмки, критерия приёмки, критериям приёмки, критерий приемки, критерии приемки
 
-**Сквозной результат**:
-Проверяемый исход одного сценария во всех затронутых слоях.
-_Forms_: сквозного результата, сквозному результату, сквозные результаты, сквозных результатов
+**Direct dependency**:
+A link from a task to a result it needs directly from another task.
+_Forms_: direct dependencies, прямая зависимость, прямой зависимости, прямые зависимости, прямых зависимостей
+
+**End-to-end outcome**:
+The verifiable result of a single scenario across all affected layers.
+_Forms_: end-to-end outcomes, сквозной результат, сквозного результата, сквозному результату, сквозные результаты, сквозных результатов

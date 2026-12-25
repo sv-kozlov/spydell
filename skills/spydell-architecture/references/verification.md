@@ -1,59 +1,59 @@
-# Проверка границ
+# Boundary checks
 
-Для нового ограничения до реализации укажи последствия нарушения, наблюдаемый отказ, разрешённый пример и способ контроля. Если поручены только спецификации, закончи на плане без запуска генератора и испытаний.
+Before implementing a new constraint, state the consequences of a violation, observable failure, allowed example, and enforcement method. For specification-only work, stop at the plan without running the generator or tests.
 
-## Выбор проверки
+## Choosing a check
 
-Сохрани обязательные правила проекта. Используй действующий тест, если он проверяет нужную границу и версию. Если покрытия нет, оцени затраты на создание, запуск и поддержку. Далее выбери способ для непокрытых ограничений.
+Preserve mandatory project rules. Reuse an existing test if it covers the required boundary and version. For gaps, estimate the costs of creating, running, and maintaining checks. Then choose a method for each uncovered constraint.
 
-- Критичное ограничение по требованиям или последствиям требует автоматического теста даже без генератора. Например, проверь обход прав на фактической границе.
-- Если действующее средство недорого строит исполняемое правило из принятой модели, сгенерируй и испытай его и для обычного ограничения.
-- В остальных случаях допустима воспроизводимая ручная проверка. Укажи основание выбора, исходные условия, шаги, ожидаемый и наблюдаемый результат.
+- A constraint critical because of requirements or consequences needs an automated test even without a generator. For example, test whether permission checks can be bypassed at the actual boundary.
+- If an existing tool can cheaply derive an executable rule from the accepted model, generate and test the rule even for an ordinary constraint.
+- Otherwise, a reproducible manual check is acceptable. State the rationale, preconditions, steps, and expected and observed results.
 
-## Испытание
+## Testing
 
-Сохрани исходные правила и чистый результат до опыта. Подготовь изолированную копию только необходимых исходников и зависимостей без секретов, истории Git и производственных данных. Для каждого ограничения измени ровно один фактор. Сверяй правило, файл, цель, строку или ответ обработчика. В отдельной копии сделай похожее безопасное изменение. Засчитывай только обнаружение нарушения по ожидаемой причине при успешном разрешённом примере. Пропуск, ложное срабатывание, сбой инструмента, недостаток прав и пробел охвата различай. При любом из этих исходов оставь зависимую приёмку открытой до исправления и повтора. Свяжи наблюдения с правилом и версией. При изменении правила повтори оба опыта.
+Save the original rules and a clean baseline result before the experiment. Prepare an isolated copy with only the required source files and dependencies. Exclude secrets, Git history, and production data. Change exactly one factor per constraint. Check the rule, file, target, line, or handler response. Make a similar safe change in a separate copy. Count a check as successful only if it detects the violation for the expected reason and passes the allowed example. Distinguish missed violations, false positives, tool failures, insufficient permissions, and coverage gaps. For any of these outcomes, keep dependent acceptance open until correction and retesting. Tie observations to the rule and version. Repeat both experiments whenever the rule changes.
 
-| Что проверяется | Инструмент и проверочный пример |
+| Subject | Tool and test case |
 |---|---|
-| Модель | Сборка, --check, Arch validate и LikeC4 validate. Устаревший результат должен остановить --check |
-| Импорты | Easement для каждого корня. Проверь запрещённый пакет и обратную зависимость |
-| Вызовы между сервисами | Сопоставь фактические адреса с разрешёнными CALL. Попробуй обход шлюза и допустимый вызов через него |
-| Поведение | Тест обработчика с контролируемой синхронизацией. Измени маршрут, конкурентность или код отказа по отдельности |
+| Model | Build, --check, Arch validate, and LikeC4 validate. Stale output must cause --check to fail |
+| Imports | Run Easement for each root. Test a forbidden package and a reverse dependency |
+| Service calls | Compare actual addresses with allowed CALL relationships. Try bypassing the gateway and making an allowed call through it |
+| Behavior | Test the handler with controlled synchronization. Vary route, concurrency, or failure code one at a time |
 
-Отдельно оцени актуальность производных файлов, импорты, межсервисные связи и поведение. Для неразрешённой зависимости отсутствие срабатываний ничего не подтверждает. Перечисли сопоставленные модули, индексированные файлы, отдельные адаптеры, непроверенные связи, найденные нарушения и ложные срабатывания.
+Assess the freshness of derived files, imports, service relationships, and behavior separately. A clean result proves nothing for an unresolved dependency. List mapped modules, indexed files, separate adapters, unchecked relationships, detected violations, and false positives.
 
-Пример для [модели заказов](../assets/model.arch). Покажи оба результата рядом.
+For the [order model](../assets/model.arch), show both results side by side.
 
-| Проверка | Запрещено Domain → Entry | Разрешено Entry → Domain | Вывод |
+| Check | Forbidden Domain → Entry | Allowed Entry → Domain | Conclusion |
 |---|---|---|---|
-| Исправный контроль | Отклонено по `domain-no-entry` | Пропущено | Проверена эта пара |
-| Пропуск нарушения | Пропущено | Пропущено | Выясни, попали ли исходный файл и запрет в проверку |
-| Ложное срабатывание | Отклонено | Отклонено | Сверь направление связи и разрешение в правилах |
+| Working enforcement | Rejected by `domain-no-entry` | Passed | This pair is verified |
+| Missed violation | Passed | Passed | Check whether the source file and prohibition were included |
+| False positive | Rejected | Rejected | Check the relationship direction and permission in the rules |
 
-Наличие запрета и разрешения в сгенерированном файле подтверждает только перенос правил.
-Для вывода о контроле импортов нужны результаты проверки обеих копий исходников.
+A prohibition and permission in the generated file establish only that the rules were transferred.
+Assessing import enforcement requires results from both copies of the source.
 
 ## Easement
 
-В корне каждого проекта тестовой копии размести соответствующий generated/easement/<ROOT>/easement.yml. Выборку из pyrightconfig.json сначала сравни с проектной. Сохрани дополнительные локальные правила отдельной проверкой. Выполни easement explain для опорных файлов и easement check --no-cache --no-baseline --format json. Изучи violations, stats.uncovered, unmapped_files и evidence_gaps. Наличие записи в coverage.json означает сопоставление с группой. Реальный охват подтверждается индексом и контрольной поломкой.
+Place the corresponding generated/easement/<ROOT>/easement.yml at each project root in the test copy. First compare the file selection in pyrightconfig.json with the project's selection. Keep additional local rules in a separate check. Run easement explain on representative files and easement check --no-cache --no-baseline --format json. Examine violations, stats.uncovered, unmapped_files, and evidence_gaps. An entry in coverage.json indicates a group mapping. Verify actual coverage using the index and a deliberate violation.
 
-## Необязательный адаптер Compose и браузера
+## Optional Compose and browser adapter
 
-В области клиента SERVICES содержит имя веб-сервиса, а PATH указывает на каталог исходников. Бэкенд и шлюз получают собственные SERVICES. Укажи CALL клиента к шлюзу и шлюза к бэкенду. Добавь к модели область манифеста и запрет. В примере имя сервиса очереди — queue, область клиента — ui, бэкенда — backend.
+In the client scope, set SERVICES to the web service name and PATH to the source directory. Give the backend and gateway their own SERVICES. Specify CALL relationships from client to gateway and from gateway to backend. Add a manifest scope and a prohibition to the model. In this example the queue service is queue, the client scope is ui, and the backend scope is backend.
 
 ```text
 CONT: infra
   PROJECT_REF: -
   SERVICES: queue
   PATH: deploy
-  LABEL: Очередь
+  LABEL: Queue
   KIND: store
-  DESC: Транспорт заданий
+  DESC: Job transport
   MOD: Queue
     FILE: compose.yaml
-    LABEL: Очередь
-    BND: Принимает сообщения
+    LABEL: Queue
+    BND: Accepts messages
     CHECK: compose
 
 RULE: web-no-backend
@@ -61,15 +61,15 @@ RULE: web-no-backend
   FROM: ui
   TO: backend
   BROWSER_HOSTS: localhost:9000; 127.0.0.1:9000
-  WHY: Клиент обращается через шлюз.
+  WHY: The client calls through the gateway.
 ```
 
-Перечисли все сервисы Compose ровно по одному разу. После сборки выполни из каталога навыка команду ниже. Нужны PyYAML, Node.js, TypeScript в клиенте, Easement и scip-python с рабочим pip. Укажи доверенную копию проекта в PROJECT.
+List every Compose service exactly once. After generation, run the following command from the skill directory. It requires PyYAML, Node.js, TypeScript in the client, Easement, and scip-python with a working pip. Set PROJECT to a trusted project copy.
 
 ```sh
 python3 scripts/deployment.py --model "$MODEL" "$PROJECT"
 ```
 
-Скрипт извлекает depends_on, адреса сервисов в environment и статически определимые назначения сетевых вызовов браузера. Каждую пару областей передаёт Easement как импорт во временном графе. Смотри sources у нарушения. Содержимое строк и комментарии вне вызовов сами по себе нарушением не являются. Проверь динамические адреса из dynamic_calls, собственные обёртки, прокси и реальные маршруты отдельно. Группировка скрывает связи внутри одной области. Файлы Compose с наложениями и подстановками требуют отдельной сверки итоговой конфигурации.
+The script extracts depends_on, service addresses in environment, and statically identifiable destinations of browser network calls. It passes each pair of scopes to Easement as an import in a temporary graph. Inspect sources for each violation. String contents and comments outside calls do not constitute violations on their own. Check dynamic addresses from dynamic_calls, custom wrappers, proxies, and actual routes separately. Grouping hides relationships within a scope. For Compose files with overlays and substitutions, verify the resolved configuration separately.
 
-При сравнении версий и приёмке границы применяй [правила оценки архитектурного долга](../../spydell/references/verification.md#архитектурный-долг).
+When comparing versions and accepting a boundary, apply the [architecture debt assessment rules](../../spydell/references/verification.md#architectural-debt).

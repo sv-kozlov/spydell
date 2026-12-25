@@ -54,6 +54,49 @@ class GraphTests(unittest.TestCase):
         snapshot[2]["done"] = True
         self.assertEqual(analyze(snapshot)["issues"], [])
 
+    def test_english_and_legacy_fields_share_one_graph(self):
+        plan = tasks(
+            "[x] 1.1 Start. Depends on none.",
+            "2.1 Работа. Зависит от 1.1.",
+            "3.1 Finish. Depends on 1.1, 2.1.",
+        )
+        result = analyze(plan)
+        self.assertEqual(result["mode"], "explicit")
+        self.assertEqual(result["ready"], ["2.1"])
+        self.assertEqual(result["blocked"], {"3.1": ["2.1"]})
+        for bad in ("Depends on none. Зависит от 1.1.", "Depends on 1.1, 1.1.",
+                    "Depends on 1.1, none.", "Depends on ?.", "Depends on", "Missing."):
+            with self.subTest(bad=bad):
+                invalid = analyze(tasks("1.1 Start. Depends on none.", "2.1 End. " + bad))
+                self.assertTrue(invalid["issues"])
+                self.assertFalse(invalid["ready"])
+
+    def test_english_quoted_basis_and_control_aliases(self):
+        from spydell import assignments, focus
+        from spydell.task_metadata import task_text
+
+        self.assertEqual(task_text("1.1 Нет. (blocked-by: архив W1, x:1.1) Зависит от — нет."),
+                         "1.1 Нет. (blocked-by: archive W1, x:1.1) Depends on none.")
+        self.assertTrue(analyze(tasks("1.1 First. [profiles: user] Depends on ?."))["issues"])
+
+        basis = 'Execution: light/low; Parallel: none; Basis: '
+        text = '1.1 Start. ' + basis + '"depends on 4.3". Depends on none. Areas: [ui, app]'
+        self.assertEqual(analyze(tasks(text))["dependencies"], {"1.1": []})
+        self.assertEqual(focus.areas(text), {"ui", "app"})
+        self.assertIsNone(focus.areas(text + " Области: [api]"))
+        self.assertEqual(assignments.task_settings(
+            text + " [профили: user] [required-skills.verify: spydell-qa]"),
+            (["user"], {"verify": ["spydell-qa"]}))
+        for invalid in (
+            '1.1 ' + basis + '"Areas: [api]". Depends on none.',
+            '1.1 ' + basis + 'proof depends on 1.1. Depends on none.',
+        ):
+            self.assertTrue(analyze(tasks(invalid))["issues"])
+        for markers in ("[profiles: user] [профили: system]",
+                        "[обязательные-навыки.verify: spydell-qa] [required-skills.verify: spydell-qa]"):
+            with self.assertRaises(ValueError):
+                assignments.task_settings(text + " " + markers)
+
     def test_legacy_order_is_not_a_graph_edge(self):
         source = tasks("3.3 Сначала", "[x] 3.2 Готово", "1.1 Потом")
         result = analyze(source)

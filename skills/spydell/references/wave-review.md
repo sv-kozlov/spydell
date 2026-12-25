@@ -1,113 +1,115 @@
-# Обязательное завершение волны
+# Mandatory wave completion
 
-Для порученной реализации волн полного маршрута или проверки их завершённости. В режиме проверки оцени все шаги без исправлений, записи, публикации, уборки Git и обращения к внешним службам. Отсутствующее пометь как пробел. Все действия по исправлению ниже адресованы исполнителю в пределах отдельного поручения. Короткий путь — по [основному навыку](../SKILL.md). В задаче только на документацию опиши проверки, ничего не запускай. Ведущий
-координирует профильные навыки реализации, ревью и QA, а не заменяет их. Компонент без своего OpenSpec change (SDK, CLI)
-проходит тот же цикл: по завершении блока ведущий сам запускает независимое ревью. Сессии волны —
-по [orchestration.md](orchestration.md).
+Use this procedure when assigned to implement waves on the full route or check their completion. In verification mode, assess every step without fixes, writes, publication, Git cleanup or calls to external services. Flag missing items as gaps. All corrective actions below apply to a worker under a separate assignment. For the short route, see the [main skill](../SKILL.md). For documentation-only tasks, describe the checks without running anything. The lead
+coordinates the implementation, review and QA specialists. Keep those roles separate. A component without its own OpenSpec change (SDK, CLI)
+follows the same cycle. The lead initiates independent review at the end of the work block. For wave sessions,
+see [orchestration.md](orchestration.md).
 
-## Проверяемая версия
+## Version under review
 
-Зафиксируй состав changes, базу и merge-base, проверяемые commit или сборку и ревизии документов; для незакоммиченного —
-воспроизводимый снимок diff с базовым SHA. Проверяй и отдельные changes, и интегрированный результат.
-Несколько репозиториев — по [multi-repo.md](multi-repo.md).
+Record the included changes, base and merge base, commit or build under review and document revisions. For uncommitted work,
+capture a reproducible diff snapshot with the base SHA. Check both individual changes and the integrated result.
+For multiple repositories, follow [multi-repo.md](multi-repo.md).
 
-## Пункты приёмки в плане
+<a id="пункты-приёмки-в-плане"></a>
 
-Группу приёмки размести в change, закрывающем волну. Для волны из нескольких changes размести её в одном координирующем change и свяжи общий отчёт со всеми остальными. Для одного change с одной capability, не закрывающего волну, оставь интеграционные проверки с независимым code review; объём QA определи по [плану](test-strategy.md), добавь повторное ревью кода с результатами QA; при заметном риске из proposal добавь независимое ревью specs. Остальные пункты убери, а не отмечай выполненными. Отдельно завершённый change не закрывает волну.
+## Acceptance items in the plan
 
-## Цикл
+Place the acceptance group in the change that closes the wave. For a wave with multiple changes, use one coordinating change and link the common report to all the others. For a single change with one capability that does not close a wave, keep integration checks with independent code review. Determine QA scope from the [plan](test-strategy.md) and add a repeat code review with QA results. Add independent spec review if the proposal identifies significant risk. Remove other items without marking them complete. Completing a single change in isolation leaves the wave open.
 
-1. Обычные тесты и обязательные проверки проекта. Нестабильный тест изолируй и разбери причину; зелёный прогон
-   после перезапуска не засчитывается, а нестабильность — запись в «Не выполнено» с владельцем.
-2. Проведи независимое [инженерное ревью](engineering.md#ревью). Передай проверяющему точный diff вместе с исходными рамками задачи, требованиями, контекстом, разделом карты «Требования к ревью»,
-   правилами AGENTS.md и навыками проекта для ревью. Раздели выводы о качестве кода (при нескольких стеках — проверяющий на стек) и соответствии спецификациям
-   по матрице requirement → scenario → реализация → тест → статус. Есть `CONSTRAINTS.md` — проверь, что diff не понижает
-   планку: пороги, подавления проверок, пропущенные или удалённые тесты, вырезанные assertions, заглушки.
-   Reviewer читает через `git diff`/`git show`, в общей рабочей копии ничего не меняет (без checkout, reset, stash),
-   тесты запускает в отдельном worktree. Широкую приёмку дели между reviewer по осям и файлам; прерванное ревью
-   возобнови тем же reviewer. После существенной правки ревьюится весь актуальный diff.
-3. QA на общей сборке — по [spydell-qa](../../spydell-qa/SKILL.md). Укажи основания неприменимости для исключённой части.
-4. Повторное code review с планом и отчётом QA, даже если все кейсы прошли. Исправления возвращают в цикл тестов,
-   ревью и перепроверки QA. Два исправления с общей предпосылкой провалили одну проверку — запиши предпосылку
-   и проверь её наблюдением до следующего исправления.
-5. Независимый `spydell-spec-review` документов текущей и следующей волны (отчёт оси соответствия из шага 2 можно
-   использовать). Дефект — в коде; согласованное изменение — в источнике и зависимых документах; новый выбор —
-   в spydell-grilling; устаревший текст — без изменения scope.
-6. Замечания к документам устрани и перепроверь; ошибку переписыванием specs не согласовывай.
-7. Сверь `shortcut:` в коде (`ponytail-debt`, если установлен) с реестром «Принятые упрощения»: пометка без условия
-   пересмотра или без строки в реестре — замечание; наступившее условие — работа следующей волны.
-8. Пересмотри specs следующей волны по проверенной реализации, QA и решениям; до этого они предварительны.
-9. Уроки — по [spydell-retro](../../spydell-retro/SKILL.md).
-10. Только при явном разрешении на переписывание истории — уборка git по разделу ниже.
+## Cycle
 
-Нет следующей волны — финальное согласование документов инициативы.
+1. Run standard tests and mandatory project checks. Isolate flaky tests and investigate the cause. A passing rerun
+   does not count. Record the instability under “Not completed” with an owner.
+2. Conduct an independent [engineering review](engineering.md#review). Give the reviewer the exact diff, original task scope, requirements, context, the map's “Review requirements” section,
+   AGENTS.md rules and project review skills. Report code quality (one reviewer per stack for multiple stacks) separately from spec compliance
+   using a requirement → scenario → implementation → test → status matrix. If `CONSTRAINTS.md` exists, check the diff for lowered standards
+   in thresholds, suppressed checks, skipped or deleted tests, removed assertions and stubs.
+   The reviewer reads through `git diff`/`git show`, leaves the shared working copy untouched (no checkout, reset or stash),
+   and runs tests in a separate worktree. Divide broad acceptance work among reviewers by review dimension and file. Resume an interrupted
+   review with the same reviewer. After a material edit, review the entire current diff.
+3. Run QA on the shared build following [spydell-qa](../../spydell-qa/SKILL.md). Explain why each excluded part is inapplicable.
+4. Repeat code review with the QA plan and report, even if all cases passed. Fixes restart the cycle of tests,
+   review and QA retesting. If two fixes sharing an assumption fail the same check, record the assumption
+   and test it by observation before the next fix.
+5. Run an independent `spydell-spec-review` on documents for this wave and the next (you may reuse
+   the compliance report from step 2). Fix defects in code. Apply agreed changes to the source and dependent documents.
+   Route new choices to spydell-grilling. Refresh outdated text without changing scope.
+6. Resolve document findings and recheck them. Never rewrite specs to legitimize a defect.
+7. Compare `shortcut:` in code (use `ponytail-debt` if installed) with the “Accepted simplifications” register. Flag a marker without a condition
+   for reconsideration or a register entry. A condition now met becomes work for the next wave.
+8. Revisit next-wave specs against the verified implementation, QA and decisions. They remain provisional until then.
+9. Process lessons with [spydell-retro](../../spydell-retro/SKILL.md).
+10. Only with explicit permission to rewrite history, clean up Git as described below.
 
-## Внешнее заключение
+If there is no next wave, reconcile the initiative documents one final time.
 
-Перед закрытием волны после интеграции и QA проверь [основания и порядок внешнего ревью](verification.md#внешнее-заключение). Для одной волны сверяй итоговые обязательства, при наличии следующей — её предпосылки.
+## External assessment
 
-## Уборка git
+After integration and QA, before closing the wave, check the [grounds and procedure for external review](verification.md#external-assessment). For a single wave, check final obligations. If there is a next wave, check its prerequisites.
 
-В каждом репозитории волны, после всех исправлений и до документа приёмки. Цель — история, которую человек
-ревьюит по коммитам.
+## Git cleanup
 
-1. Резервная ветка до переписывания: `git branch backup/<волна> HEAD`.
-2. Перекомпонуй коммиты ветки волны, которых ещё нет в общей ветке:
-   - коммит — одно логическое изменение, которое проверяется само и могло бы стать отдельным PR;
-   - порядок рассказывает историю: удаление перед перестройкой, падающий тест перед исправлением, контракт перед
-     потребителями, каркас перед функцией;
-   - размер: ориентир около 100 изменённых строк, до 300 — для одного логического изменения, больше 1000 — разбей;
-     переименования, форматирование и сгенерированные файлы — отдельными коммитами, их объём не считается;
-   - не слишком мелко: правки вида «исправил опечатку» и «по ревью» влей в коммит, к которому они относятся;
-     тесты и документы — вместе с кодом, к которому относятся;
-   - рефакторинг — отдельно от изменения поведения; сообщения — по соглашению проекта.
-   Коммить чисто по ходу работы — шаг за шагом; уборка перегруппировывает, а не схлопывает волну в один коммит.
-   Интерактивные режимы git агенту недоступны: используй fixup-коммиты с autosquash или пересборку от базы
-   (`git reset --soft <база>` и коммиты по группам путей).
-3. Итоговое дерево совпадает с резервным (`git diff backup/<волна> HEAD` пуст) — тогда вердикты ревью и QA остаются
-   в силе; в документе приёмки укажи проверенную ревизию и ревизию после перекомпоновки. Дерево изменилось — затронутые
-   проверки повторяются. По возможности каждый коммит проходит быстрые проверки, итог — обязательно.
-4. Переписывай только неопубликованные коммиты или собственную ветку среза. Опубликованную собственную ветку —
-   `git push --force-with-lease` с разрешения владельца или контракта прогона ([autonomy.md](autonomy.md)); общие ветки
-   и ветки чужих срезов — никогда. Ветку среза переписывает только её владелец.
-5. Убери: worktree слитых и завершённых задач, которые создала эта волна и которые записаны в журнал прогона или
-   раздел карты «Сессии» (`git worktree remove`, затем `git worktree prune`); чужие worktree — например, созданные
-   средой для связанной сессии — не трогай; worktree
-   с незакоммиченными правками — покажи владельцу и жди решения; слитые ветки задач — удали; резервную ветку — после
-   слияния волны; временные файлы и артефакты сессий вне `.gitignore`.
-6. В документ приёмки — список коммитов ветки волны: хеш, сообщение, размер.
+In each wave repository, work after all fixes and before the acceptance document. Aim for a history a person
+can review commit by commit.
 
-## Политика ворот
+1. Before rewriting, create a backup branch with `git branch backup/<wave> HEAD`.
+2. Reorganize wave branch commits that have yet to reach the shared branch.
+   - Make each commit one independently verifiable logical change that could stand alone as a PR.
+   - Order commits to show the progression. Remove before restructuring, put a failing test before the fix, a contract before
+     its consumers and a skeleton before the feature.
+   - Aim for about 100 changed lines, up to 300 for one logical change. Split anything over 1,000.
+     Commit renames, formatting and generated files separately and exclude them from the size count.
+   - Avoid excessive fragmentation. Fold typo and review fixes into the commit they belong to.
+     Keep tests and documents with their corresponding code.
+   - Separate refactoring from behavior changes. Follow project conventions for messages.
+   Make clean commits step by step as you work. Regroup them during cleanup and keep the wave split into logical commits.
+   Agents cannot use interactive Git modes. Use fixup commits with autosquash or rebuild from the base
+   (`git reset --soft <base>` followed by commits grouped by path).
+3. If the final tree matches the backup (`git diff backup/<wave> HEAD` is empty), review and QA verdicts remain
+   valid. Record the reviewed revision and the revision after reorganization in the acceptance document. If the tree changed,
+   repeat affected checks. Run quick checks on each commit when possible and always on the final result.
+4. Rewrite only unpublished commits or your own slice branch. For a published branch of your own, use
+   `git push --force-with-lease` with permission from the owner or run contract ([autonomy.md](autonomy.md)). Never rewrite
+   shared branches or other people's slice branches. Only the owner of a slice branch may rewrite it.
+5. Remove worktrees of merged, completed tasks only if this wave created them and recorded them in the run log or
+   the map's “Sessions” section (`git worktree remove`, then `git worktree prune`). Leave other worktrees alone,
+   including those the environment created for a related session. Show worktrees
+   with uncommitted edits to the owner and await a decision. Delete merged task branches and remove the backup branch after
+   the wave merges. Remove temporary files and session artifacts outside `.gitignore`.
+6. List wave branch commits in the acceptance document with hash, message and size.
 
-Шкала: blocker, major, minor, cosmetic — общая для code review и `spydell-spec-review`. По умолчанию до ворот
-закрываются все подтверждённые замечания. Владелец может задать другую политику решением с датой, на которое ссылается
-roadmap: например, исправляются blocker, major и всё о корректности, безопасности, совместимости и данных, а minor
-и cosmetic записываются с местом. Политика может разрешить начать зависимую реализацию следующей волны до ручных ворот
-предыдущей — тогда эта работа предварительна и останавливается при неуспешном или заблокированном кейсе;
-без такого решения зависимая реализация ждёт ворот.
+## Gate policy
 
-**Схождение раундов** — для любых ворот ревью: приёмки волны, `spydell-spec-review` перед apply, code review.
-На одних воротах — до трёх раундов. Новый источник раунд добавляет, только назвав его и причину. Не сошлось
-за три раунда — остановись и вынеси владельцу остаток находок с рекомендацией: оставить записанными или продолжить;
-это решение с датой. Сами по себе ни число раундов, ни перенос в backlog ворота не закрывают.
+Code review and `spydell-spec-review` share the severity scale blocker, major, minor and cosmetic. By default, resolve
+all confirmed findings before passing the gate. The owner may set a different policy through a dated decision linked
+from the roadmap. For example, fix blocker and major findings and everything affecting correctness, security, compatibility
+or data, and log minor and cosmetic findings with locations. The policy may allow dependent implementation for the next
+wave to begin before the previous wave's manual gate. Such work is provisional and stops on a failed or blocked case.
+Without this decision, dependent implementation waits for the gate.
 
-## Закрытие
+**Review round convergence** applies to all review gates, including wave acceptance, `spydell-spec-review` before apply and code review.
+Allow up to three rounds per gate. Add a round for a new source only when you name the source and give a reason. If the review
+has not converged after three rounds, stop and present the remaining findings to the owner. Recommend whether to keep them
+on record or continue. Date the decision. Neither round count nor moving items to the backlog closes a gate on its own.
 
-Число раундов — по «Схождению раундов» выше. Подтверждённое замечание устранено и перепроверено или записано,
-если политика позволяет; опровергнутое закрыто с проверяемым основанием; спорное и непроверенное остаётся открытым.
-Есть CI — зелёный CI на итоговой ревизии входит в готовность. Слияние волны в общую ветку делает владелец; после
-слияния прогони тесты на результате, при конфликте повтори затронутые проверки, а в приёмке укажи ревизию после
-слияния. Перенос в backlog —
-не исправление. Внешний блокер — сообщи и назови следующий шаг, успешные ворота не имитируй.
+## Closure
 
-Для итога волны укажи проверенные ревизии по репозиториям, тесты, ревью по осям, QA, повторившиеся классы находок и отметки задач. В «Не выполнено» перечисли каждый открытый случай QA по ID, владельца и следующий шаг.
+Follow “Review round convergence” above for the round count. Fix and retest confirmed findings or record them if policy permits.
+Close refuted findings with verifiable grounds. Keep disputed and unverified findings open.
+If CI exists, readiness requires passing CI on the final revision. The owner merges the wave into the shared branch. After
+the merge, run tests on the result, repeat affected checks if there was a conflict, and record the post-merge revision
+in the acceptance document. Moving an item to the backlog
+leaves it unfixed. Report external blockers with the next step. Never claim a blocked gate passed.
 
-- В пакете v2 оформи [приёмку v2](../../spydell-verify/SKILL.md#приёмка-v2). Дополнения к протоколу передай ведущему в ответе.
-- В пакете legacy сохрани [прежний формат](../../spydell-qa/SKILL.md#прежний-формат). Для Markdown итог волны — `acceptance.md`, подробности — в `acceptance/`. Проверь соответствующие файлы через [check.py](../scripts/check.py) командами `acceptance`, `qa`, `trace`.
-- Без пакета используй [размещение документов волны](artifacts.md).
+Use the headings `Revisions`, `Tests`, `Review`, `QA`, `Recurring finding classes` and `Not completed` in the wave summary. Give verified revisions by repository, reviews by dimension and task marks. Under `Not completed`, list every open QA case by ID with `Owner: …` and `Next step: …`.
 
-Перед закрытием каждого пакета выполни `spydell check coverage --change NAME --build BUILD` на итоговой сборке и `openspec validate <имя> --strict --json` в каждом корне OpenSpec (общий store — `--store <id>`). Ошибки проверки блокируют закрытие. Ссылку на итог добавь в `roadmap.md`, состояние — в `map.md`.
+- For a v2 package, prepare [v2 acceptance](../../spydell-verify/SKILL.md#приёмка-v2). Return protocol additions to the lead in your reply.
+- For a legacy package, retain the [legacy format](../../spydell-qa/SKILL.md#прежний-формат). In Markdown, use `acceptance.md` for the wave summary and `acceptance/` for details. Check the relevant files with [check.py](../scripts/check.py) using `acceptance`, `qa` and `trace`.
+- Without a package, follow the [wave document layout](artifacts.md).
 
-Зависимая реализация следующей волны не начинается при блокирующих по политике замечаниях, неуспешных или
-заблокированных обязательных кейсах или несогласованных предпосылках; независимые исследования и предварительные
-документы могут идти. Закрытая волна не разрешает production rollout или публикацию.
+Before closing each package, run `spydell check coverage --change NAME --build BUILD` on the final build and `openspec validate <name> --strict --json` in every OpenSpec root (for a shared store, use `--store <id>`). Validation errors block closure. Add a link to the result in `roadmap.md` and the state in `map.md`.
+
+Dependent implementation for the next wave must wait while findings block under the policy, mandatory cases fail or remain
+blocked, or prerequisites lack agreement. Independent research and preliminary documents may proceed.
+Closing a wave grants no permission for production rollout or publication.

@@ -2,11 +2,13 @@
 
 import shutil
 import unittest
+from types import SimpleNamespace
 
 from spydell.artifacts import markdown
 from spydell.core import Reader
-from spydell.discovery import draft
+from spydell.discovery import draft, task_draft
 from spydell.priorities import priorities
+from spydell.resource_editor import _tasks
 from spydell.state import StateError
 
 if __package__:
@@ -93,12 +95,27 @@ class Draft(Sandbox):
         text = markdown(q)
         self.assertIn("MVP: ?", text)
         self.assertIn("[x] 1.1 Первый.", text)
-        self.assertIn("1.3 Третий. Зависит от — нет.", text)
+        self.assertIn("1.3 Третий. Depends on none.", text)
         self.assertEqual(q["task_draft"]["unconfirmed"], ["1.2", "1.3"])
         self.assertFalse(q.get("candidates"))
         write(self.tasks, text.replace("MVP: ?", "MVP: 1.2"))
         self.assertNotIn("task_draft", query(change="records"))
         self.assertRaises(ValueError, markdown, query())
+
+    def test_legacy_task_fields_are_normalized_only_in_the_draft(self):
+        source = ("Требует архив: base\n## 1. Запись\n"
+                  "- [ ] 1.1 Текст. Зависит от — нет. Области: [app] [профили: user]\n"
+                  "  - blocked-by: нет\n"
+                  "- [ ] 1.2 Проверка. Depends on 1.1.\n")
+        write(self.tasks, source)
+        state = SimpleNamespace(directory=self.change, apply={"tasks": _tasks(self.tasks)})
+        selected = {"epics": {"records/main": {"initiative_id": "I", "epic": "main"}}, "goal": "Ship."}
+        markdown = task_draft(state, selected)["markdown"]
+        self.assertIn("Requires archive: base", markdown)
+        self.assertIn("1.1 Текст. Depends on none. Areas: [app] [profiles: user]", markdown)
+        self.assertIn("  - blocked-by: none", markdown)
+        self.assertEqual(markdown.count("Depends on"), 2)
+        self.assertEqual(self.tasks.read_text(), source)
 
     def test_missing_declared_map_never_reassigns_owner(self):
         write(
@@ -190,7 +207,7 @@ class Draft(Sandbox):
                 "goal": "Запись",
             },
         )
-        self.assertIn("Области: [internal/api, testdata]", draft["markdown"])
-        self.assertIn("Области: [env:mac]", draft["markdown"])
-        self.assertEqual(draft["markdown"].count("Области:"), 2)
+        self.assertIn("Areas: [internal/api, testdata]", draft["markdown"])
+        self.assertIn("Areas: [env:mac]", draft["markdown"])
+        self.assertEqual(draft["markdown"].count("Areas:"), 2)
         self.assertEqual(len(draft["unconfirmed"]), 5)

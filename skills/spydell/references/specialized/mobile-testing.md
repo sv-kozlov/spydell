@@ -1,11 +1,11 @@
-# Тестирование мобильного приложения
+# Mobile app testing
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Есть риск, зависящий от устройства, системы или потребления ресурсов.
+A risk depends on the device, operating system, or resource usage.
 
-Подбери устройства по версиям ОС, памяти, размеру экрана и используемым датчикам. Для логики управляй временем и ответами, для интерфейса пройди критический путь и сравни ключевые состояния. Для запуска, кадров, батареи и памяти зафиксируй сборку, режим устройства и исходный уровень.
+Select devices by OS version, memory, screen size, and sensors in use. For logic tests, control time and responses. For UI tests, follow the critical path and compare key states. For startup, frames, battery, and memory, record the build, device mode, and baseline.
 
-**Проверка.** Повтори запуск и длительный сценарий в сопоставимых условиях. Раздели холодный и тёплый старт, задержку первого кадра и готовность к действию. Укажи, что подтверждено эмулятором и где нужна проверка на реальном оборудовании.
+**Check.** Repeat startup and a long-running scenario under comparable conditions. Distinguish cold and warm starts, first-frame latency, and readiness for interaction. State what the emulator confirmed and where real hardware is needed.
 
-[Примеры и контрпримеры](examples/mobile-testing.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/mobile-testing.md) from the source materials. Check assumptions and library versions against the project.

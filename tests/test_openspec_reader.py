@@ -456,7 +456,7 @@ class NativeTests(unittest.TestCase):
                 guidance = await pair(
                     "ask", question="синхронизация", source="guide", action="finish"
                 )
-                self.assertIn("не даёт разрешения на архивирование", str(guidance))
+                self.assertIn("grants no permission to archive", str(guidance))
                 implementation = await pair("action", action="implement", task="1.3")
                 self.assertEqual(implementation["checkpoint"]["task"], "1.3")
                 self.assertEqual(implementation["candidates"], ["1.3"])

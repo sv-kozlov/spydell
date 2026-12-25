@@ -16,7 +16,7 @@
 ## 3. Integrated Wave Acceptance
 
 <!-- Plan acceptance tasks according to Spydell MCP ask: source=guide, action=verify,
-     question="пункты приёмки в плане" (wave-review.md).
+     question="acceptance items in the plan" (wave-review.md).
      Create applicable tracked tasks with the utility, using the returned IDs for direct dependencies:
      - Run integrated checks and independent code review; fix findings and record the verified revision.
      - Extend acceptance/qa-plan.md with regression cases from the actual diff, or keep its non-applicability line.

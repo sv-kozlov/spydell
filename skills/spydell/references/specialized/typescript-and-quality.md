@@ -1,11 +1,11 @@
-# Типы и границы TypeScript
+# TypeScript types and boundaries
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Общая схема API расходится с типами клиента или экран допускает невозможное сочетание состояний.
+The shared API schema diverges from client types, or a screen allows an impossible combination of states.
 
-Сверь генерацию с версией схемы. Для внешних данных добавь проверку во время выполнения, затем явное преобразование в доменную модель. Вырази состояния различимым объединением. При усилении строгости проверь индексный доступ, пропущенные поля и явное undefined.
+Check generation against the schema version. Validate external data at runtime, then explicitly map it to the domain model. Represent states as a discriminated union. When tightening strictness, check indexed access, omitted fields, and explicit undefined values.
 
-**Проверка.** Измени тестовую схему и проверь обнаружение рассинхронизации. Передай неизвестное значение, пропущенное поле и null. Убедись, что ошибка локализуется на входе и экран сохраняет допустимое состояние.
+**Check.** Change the test schema and verify that the mismatch is detected. Supply an unknown value, an omitted field, and null. Confirm that the error stays at the input boundary and the screen retains a valid state.
 
-[Примеры и контрпримеры](examples/typescript-and-quality.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/typescript-and-quality.md) from the source materials. Check assumptions and library versions against the project.

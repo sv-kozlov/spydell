@@ -1,27 +1,27 @@
-# Экономика агентного проекта
+# Economics of an agent project
 
-## Единица ценности
+## Unit of value
 
-Оценивай долю задач, доведённых до проверенного практического результата по исходным требованиям; сравни с текущим процессом, человеком с инструментами и обычной автоматизацией. Считай стоимость на **успешно завершённую и принятую** единицу работы.
+Measure the share of tasks that reach a verified practical result meeting the original requirements. Compare with the current process, a human using tools and conventional automation. Calculate cost per **successfully completed and accepted** unit of work.
 
-## Агентно-специфические затраты
+## Agent-specific costs
 
-Сверх обычных: модели/токены/инфраструктура, задержки и пропускная способность, интеграции и проверяющие механизмы, ручные подтверждения и эскалации, сопровождение изменений форматов и правил, инциденты/аудит/соблюдение требований, стоимость резервного человеческого процесса.
+In addition to ordinary costs, include models, tokens and infrastructure, latency and throughput, integrations and verification mechanisms, manual approvals and escalations, maintenance as formats and rules change, incidents, auditing, compliance and the cost of a human fallback process.
 
-## Проверяемость как экономический ограничитель
+## Verifiability as an economic constraint
 
-Измеряй: долю автоматической проверки, частоту и длительность ручного вмешательства, стоимость скрытой ошибки, долю работы проверяющего заново и время до принятого результата. Если проверка систематически дороже выполнения — сузи задачу, улучши механизм, снизи автономность или откажись от агента.
+Measure the share verified automatically, frequency and duration of manual intervention, cost of hidden errors, share of work the reviewer repeats and time to an accepted result. If verification consistently costs more than execution, narrow the task, improve the verification mechanism, reduce autonomy or forgo the agent.
 
-## Надёжность агентной траектории
+## Reliability across the agent’s actions
 
-Измеряй конечный успех, а не среднюю точность отдельных шагов. Учитывай коррелированные и молчаливые ошибки, ветвления, повторы, нарушения ограничений, необратимые действия, восстановление и дрейф. Полный протокол и допустимая вариативность — [Оценка полезности](../../index.md).
+Measure end-to-end success. Average accuracy across individual steps is insufficient. You must account for correlated and silent errors, branching, retries, constraint violations, irreversible actions, recovery and drift. See [Evaluating usefulness](../../index.md) for the full protocol and acceptable variability.
 
-## Создание и присвоение ценности
+## Value creation and capture
 
-`полезный результат → получатель ценности → измеримый эффект → механизм экономии или дохода → денежный поток → реинвестирование и сопровождение`
+`useful result → beneficiary → measurable effect → mechanism for savings or revenue → cash flow → reinvestment and maintenance`
 
-Технологическая полезность не гарантирует окупаемость поставщика или владельца проекта.
+Technical usefulness does not guarantee a return for the provider or project owner.
 
-## Решение о пилоте
+## Pilot decision
 
-Пилот: ограниченные права и радиус, репрезентативные случаи, базовая линия, пороги и правила расширения или остановки. Полный план — [Оценка полезности](../../index.md).
+Limit pilot permissions and potential impact. Define representative cases, a baseline, thresholds and rules for expansion or stopping. See [Evaluating usefulness](../../index.md) for the full plan.

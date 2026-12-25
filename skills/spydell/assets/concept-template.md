@@ -1,27 +1,31 @@
-# <Название инициативы> — концепция
+# <Initiative name> — concept
 
-<!-- Каркас по профилю «Концепция инициативы» (references/profiles-documents.md). Неизвестное — со статусом и вопросом. -->
+<!-- Follow the initiative concept profile in references/profiles-documents.md.
+     Give each unknown a status and a question. -->
 
-## Проблема и контекст
-<!-- Что не так сейчас, у кого, свидетельства: частота, обходной путь, цена. Запрос функции — не доказанная проблема. -->
+## Problem and context
+<!-- What goes wrong today, and for whom? Give evidence of frequency, workarounds and cost.
+     A feature request alone does not establish a problem. -->
 
-## Затронутые люди
-## Картина будущего
-## Сквозные истории
-<!-- 2–4 истории «кто → что делает → что получает». Для интерфейса — CJM по references/profiles-documents.md.
-     Короткая запись для значимого шага:
-     роль и цель → что происходит сейчас (источник или гипотеза) → что изменится → по чему увидим улучшение.
-     Для нового продукта начни с предполагаемого пути. -->
+## People affected
+## What the future looks like
+## End-to-end stories
+<!-- Write 2–4 stories as “who → what they do → what they get”.
+     For a UI, map the customer journey as described in references/profiles-documents.md.
+     For each significant step, summarize the role and goal → what happens today (source or hypothesis)
+     → what will change → how to tell whether it improved. For a new product, start with a hypothetical journey. -->
 
-## Ожидаемая польза и как поймём успех
-## Принципы и границы
-## Варианты направления
-<!-- 3–5 разных вариантов (инверсия, другая аудитория, в 10 раз проще, без нового продукта), сведённые к 2–3
-     направлениям с компромиссами; выбранное — со ссылкой на решение в карте. -->
+## Expected benefits and how to measure success
+## Principles and constraints
+## Possible directions
+<!-- Explore 3–5 distinct options (reverse the approach, change the audience, make it ten times simpler,
+     solve it without a new product). Narrow them to 2–3 directions with trade-offs.
+     Link the chosen direction to the decision in the map. -->
 
-## Вне области
-## Открытые аспекты
-<!-- Каждый — код вопроса R<n>_Q<n> из фронтира карты. -->
+## Out of scope
+## Open questions
+<!-- Give each item its question ID R<n>_Q<n> from the map's frontier. -->
 
-## Пересказ замысла
-<!-- 5–6 строк: кому, какая проблема, что меняется, как поймём успех, что вне области. «Да» владельца — решение с кодом. -->
+## Restate the idea
+<!-- In 5–6 lines, say who benefits, what problem they face, what changes, how to measure success
+     and what is out of scope. Record the owner's confirmation as a decision with an ID. -->

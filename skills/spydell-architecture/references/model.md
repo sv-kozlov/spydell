@@ -1,6 +1,6 @@
-# Модель и утилиты
+# Model and tools
 
-Для проектов без своего формата доступно локальное расширение Arch 0.4 с меткой EXT 2. Скопируй [пример](../assets/model.arch) в отдельный каталог проекта и замени учебные пути. Каждой модели нужен собственный каталог generated. Для повторяемости фиксируй версию инструментов. Команды запускаются из папки навыка, переменная MODEL содержит абсолютный путь к копии модели.
+Projects without their own format can use the local Arch 0.4 extension marked EXT 2. Copy the [example](../assets/model.arch) into a dedicated project directory and replace the sample paths. Give each model its own generated directory. Pin tool versions for reproducibility. Run these commands from the skill directory with MODEL set to the absolute path of the model copy.
 
 ```sh
 python3 scripts/generate.py --model "$MODEL" --map
@@ -11,16 +11,16 @@ likec4 validate --json "$(dirname "$MODEL")/generated/likec4"
 likec4 mcp "$(dirname "$MODEL")/generated/likec4" --stdio --read-only
 ```
 
-Две первые команды читают модель без записи. Сборка требует Python 3.10+. Проверка расхождений сравнивает содержимое generated с ожидаемым. Она не читает код. Обычный micsh/arch получает generated/architecture/arch в копии проекта. На macOS используй явный путь к исполняемому файлу micsh/arch. Команда arch в системе имеет другое назначение.
+The first two commands read the model without writing files. Generation requires Python 3.10+. The drift check compares the contents of generated with the expected output. It does not read the code. Give standard micsh/arch the generated/architecture/arch directory in the project copy. On macOS, use the explicit path to the micsh/arch executable. The system arch command serves a different purpose.
 
-## Как читать EXT 2
+## Reading EXT 2
 
-- PROJECT задаёт ROOT от корня проекта. GROUP расширяет выборку файлов через INCLUDE, ALLOW разрешает связи групп, FORBID_SYMBOL запрещает символы. EXCLUDE указывает исключения. Проверяй их по фактическому составу файлов.
-- CONT задаёт область, PROJECT_REF и относительный PATH. KIND принимает app, service, store или method. VIEWS перечисляет области для детальных диаграмм.
-- MOD задаёт основной FILE, дополнительные FILES, ответственность BND и группу CHECK. Для единой группы файлов одного каталога применяется DIRECTORY на уровне CONT. В штатном Arch сохраняется одно из FILE или FILES.
-- DEP обозначает разрешённый импорт в одном проекте, CALL — вызов. В графическом представлении и штатном Arch различие теряется. Обратная сборка из них неполна.
-- RULE задаёт no_dependency между областями одного проекта или no_import_from по точным именам внешних модулей. PACKAGES объединяет имена. В списках разделитель — точка с запятой. Вложенность задают два пробела. Для непроверяемой границы укажи boundary, MODULE, CONSTRAINT и DEFER с причиной.
-- single_slot описывает пару маршрутов HOLD и REQUEST с ожидаемым ON_BUSY. Файл http-checks.json передаёт параметры тесту проекта. Реализация зависит от обработчика.
-- Для проверки связей сервисов задай SERVICES у контейнеров, один MOD с CHECK compose в области с PROJECT_REF - и одно правило no_dependency с BROWSER_HOSTS. FROM указывает область исходников клиента, TO — запрещённый сервис. Пример конфигурации и ограничения адаптера описаны в [проверках](verification.md).
+- PROJECT defines ROOT relative to the project root. GROUP extends file selection through INCLUDE, ALLOW permits relationships between groups, and FORBID_SYMBOL bans symbols. EXCLUDE specifies exceptions. Check them against the actual files.
+- CONT defines a scope, PROJECT_REF, and a relative PATH. KIND takes app, service, store, or method. VIEWS lists scopes for detailed diagrams.
+- MOD defines the main FILE, additional FILES, responsibility BND, and check group CHECK. For a single group of files in one directory, use DIRECTORY at the CONT level. Standard Arch retains either FILE or FILES.
+- DEP denotes an allowed import within one project. CALL denotes a call. Both the graphical view and standard Arch lose this distinction, so reconstructing the model from either yields an incomplete result.
+- RULE defines no_dependency between scopes within a project or no_import_from for exact external module names. PACKAGES groups names. Separate list items with semicolons and indent by two spaces per level. For a boundary that cannot be checked, specify boundary, MODULE, CONSTRAINT, and DEFER with a reason.
+- single_slot describes a pair of routes, HOLD and REQUEST, and the expected ON_BUSY response. The http-checks.json file passes parameters to the project test. Implementation depends on the handler.
+- To check service relationships, set SERVICES on the containers, define one MOD with CHECK compose in a scope with PROJECT_REF -, and add one no_dependency rule with BROWSER_HOSTS. FROM identifies the client source scope and TO identifies the service the client must never call. See [boundary checks](verification.md) for a sample configuration and adapter limitations.
 
-Для диаграммы выбирай минимальный полезный уровень C4. Обзор и детализация сгенерированных областей не доказывают, что каждая область развёртывается самостоятельно. Динамические сценарии, внешних участников и развёртывание показывай отдельно при наличии подтверждения.
+Choose the least detailed C4 level that serves the diagram's purpose. Overview and detail views of generated scopes do not establish that each scope deploys independently. Show dynamic scenarios, external actors, and deployment separately when supported by evidence.

@@ -71,11 +71,12 @@ class TransferredMethods(unittest.TestCase):
             with self.subTest(case=case["name"]):
                 hits, issues = guide("verify", "методика " + case["name"])
                 self.assertFalse(issues)
+                self.assertEqual(guide("verify", "method " + case["id"]), (hits, []))
                 self.assertEqual(
                     {h["path"].split("references/")[1] for h in hits},
                     {"entry.md", "verification.md", f"methods/{case['id']}/guide.md"},
                 )
-                self.assertIn("Не проверено", str(hits))
+                self.assertIn("Not verified", str(hits))
         hits, issues = guide("spec", "методика ../../outside")
         self.assertTrue(issues)
         self.assertNotIn("outside", str(hits))
@@ -89,9 +90,11 @@ class TransferredMethods(unittest.TestCase):
         self.assertEqual(len(templates), 4)
         for file in templates:
             text = file.read_text(encoding="utf-8")
-            self.assertIn("Без поручения на запись", text)
+            self.assertIn("Unless asked to write files", text)
+            self.assertIn("Do not create or change `map.md` or a separate `research.md`", text)
             self.assertNotRegex(
-                text, r"самостоятельном режиме|Если [^,]* ведущий,|создай .*?`map.md`"
+                text, r"самостоятельном режиме|Если [^,]* ведущий,|создай .*?`map.md`|"
+                      r"(?im:standalone mode|when leading|^create .*?`map.md`)"
             )
 
     def test_metric_loss_blocks_install_before_any_write(self):
@@ -119,7 +122,7 @@ class TransferredMethods(unittest.TestCase):
                 backups,
             ]
             definition.write_text(
-                re.sub("знаменател[а-яь]*", "", original), encoding="utf-8"
+                re.sub("знаменател[а-яь]*|denominators?", "", original, flags=re.I), encoding="utf-8"
             )
             result = subprocess.run(args, capture_output=True, text=True, timeout=30)
             self.assertNotEqual(result.returncode, 0)

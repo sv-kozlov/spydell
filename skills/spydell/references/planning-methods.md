@@ -1,116 +1,122 @@
-# Методы постепенного уточнения
+# Methods for progressive refinement
 
-Читай раздел текущего уровня. Пошаговые чек-листы — [detailed/requirements-guide.md](detailed/requirements-guide.md).
+Read the section for the current level. For step-by-step checklists, see [detailed/requirements-guide.md](detailed/requirements-guide.md).
 
-При проверке гипотезы или поиске контрпримера выбери нужный раздел [прикладных методов](practical-methods.md).
+When testing a hypothesis or looking for a counterexample, choose the relevant section of [practical methods](practical-methods.md).
 
-## От замысла к аспектам
+## From idea to aspects
 
-Разделяй симптом, гипотезу причины, потребность, ожидаемый результат и предложенное решение.
-Аспект: что известно → какой выбор открыт → на что влияет → от чего зависит → когда нужен ответ.
-Отложенная техническая область не блокирует концепцию. В сценарии разделяй бизнес-процесс, поведение системы
-и действия человека в интерфейсе.
+Distinguish the symptom, hypothesized cause, need, expected outcome and proposed solution.
+For each aspect, trace what is known → what choice remains open → what it affects → what it depends on → when an answer is needed.
+A deferred technical area does not block the concept. In each scenario, distinguish the business process, system behavior
+and what the person does in the interface.
 
-## Требования и правила
+<a id="требования-и-правила"></a>
 
-Пожелание стейкхолдера — не требование, пока смысл не нормализован. Факт, допущение, конфликт и решение помечай отдельно.
+## Requirements and rules
+
+Clarify and standardize the meaning of a stakeholder’s wish before treating it as a requirement. Mark facts, assumptions, conflicts and decisions separately.
 
 ```text
-ID / состояние / источник и его ревизия
-Потребность или цель
-Актор, триггер, предусловие
-Наблюдаемое обязательное поведение
-Основной путь, альтернативы и исключения
-Постусловия и критерий приёмки
-Решения, ограничения и зависимости
-Связанные epic/change/scenario и свидетельства, когда они появятся
+ID / state / source and revision
+Need or goal
+Actor, trigger, precondition
+Required observable behavior
+Main path, alternatives and exceptions
+Postconditions and acceptance criterion
+Decisions, constraints and dependencies
+Linked epic/change/scenario and evidence as they become available
 ```
 
-Поля не выдумывай; для маленькой задачи хватит абзаца с теми же смыслами. Стабильный ID не меняется при перестановке
-эпиков и переносе волны. Правило отделяй от цели, шага и реализации; сложный выбор — таблицей решений:
+Never invent field values. For a small task, one paragraph covering the same points suffices. Keep the ID stable when reordering
+epics or moving a wave. Separate the rule from the goal, step and implementation. Use a decision table for complex choices.
 
-| Условие | Результат | Исключение или приоритет | Пример / контрпример | Источник решения |
+| Condition | Result | Exception or priority | Example / counterexample | Decision source |
 | --- | --- | --- | --- | --- |
 
-Порядок строк не задаёт разрешение конфликта; таблица решений не повод для rules engine.
-Требование качества — поток или операция, условия, наблюдаемый результат, способ проверки. Порог, нагрузка и окно
-измерения — только с основанием или решением; SLA не выдумывай; непроверяемое обязательство — открытый риск.
-Требование к результату не предписывает кэш, очередь или базу.
+Row order does not resolve conflicts. A decision table alone does not justify a rules engine.
+For a quality requirement, specify the flow or operation, conditions, observable outcome and verification method. Set a threshold, load and measurement
+window only with a basis or a decision. Never invent an SLA. An unverifiable commitment is an open risk.
+A required outcome leaves the choice of cache, queue or database open.
 
-## Виды проверки результата
+## Types of outcome verification
 
-Различай бизнес-приёмку, системную приёмку (контракт, состояния, права, ошибки), QA (что выполнено, на какой сборке,
-с каким результатом) и измерение эффекта. Критерии приёмки не заменяют тест-кейсы, план — не прогон, успешный UI-прогон
-не доказывает эффект. Если эффект решает судьбу инициативы — [Оценка полезности](methods/index.md).
+Distinguish business acceptance, system acceptance (contract, states, permissions, errors), QA (what ran, on which build,
+with what result) and impact measurement. Acceptance criteria still need test cases. A plan provides no execution evidence, and passing UI tests
+cannot prove impact. If impact determines the initiative’s future, see [Evaluating usefulness](methods/index.md).
 
-## Сценарии и состояния
+<a id="сценарии-и-состояния"></a>
 
-Поток с состояниями — диаграмма состояний Mermaid в требованиях или дизайне; TLA+ — только по риску, без новой
-обязательной зависимости. Для UI проверь применимые состояния и доступность; матрица — вход для требований и QA-плана:
+## Scenarios and states
 
-| Триггер / состояние | Что видит человек | Доступное действие | Восстановление | Требование / QA case |
+For a stateful flow, use a Mermaid state diagram in requirements or design. Use TLA+ only when risk warrants it, without introducing a new
+mandatory dependency. For UI, check applicable states and accessibility. Use this matrix as input to requirements and the QA plan.
+
+| Trigger / state | What the user sees | Available action | Recovery | Requirement / QA case |
 | --- | --- | --- | --- | --- |
 
-Ожидаемый результат — из согласованного поведения; фактический diff задаёт область риска и регрессии.
+Derive the expected outcome from agreed behavior. Use the actual diff to define the scope of risk and regression checks.
 
-## Зависимости и влияние изменений
+## Dependencies and impact of changes
 
-Зависимость: требуемый результат, причина, источник и владелец подтверждения, критерий готовности, статус, затронутые
-работы. Сроки, ресурсы и оценки не выдумывай.
+For a dependency, record the required outcome, reason, source and owner of confirmation, readiness criterion, status and work
+affected. Never invent dates, resources or estimates.
 
-После изменения решения пройди цепочку: потребность → требование → epic/change → design/tasks → тесты/QA → документы →
-зависимые волны. При заметном риске новое требование посреди инициативы проверяй так, будто оно было исходным,
-включая пересмотр roadmap.
+After a decision changes, follow the chain from need → requirement → epic/change → design/tasks → tests/QA → documents →
+dependent waves. When risk is material, examine any new requirement introduced mid-initiative as if it had been present from the start,
+including a roadmap review.
 
-Решающие факты о безопасности изменения и решающие утверждения из отчётов исполнителей подтверждай
-по лестнице доказательств: сказал < показал `file:line`
-< показал, что плохой случай невозможен < запустил скрипт или тест < воспроизвёл в приложении.
-Решающий факт не ниже ступени «запустил».
-
-```text
-Что изменилось и на каком основании
-Тип: дефект реализации / согласованное изменение / новый выбор / устаревшее описание
-Затронутый источник и его новая ревизия
-Зависимые артефакты и волны
-Действие, ответственный и проверка закрытия
-Какие прежние свидетельства ещё применимы и почему
-```
-
-Код не становится требованием автоматически; исправление устаревшего текста не расширяет scope.
-
-## Диаграммы
-
-В concept, roadmap и техническом дизайне диаграмма желательна, когда экономит чтение: зависимости, взаимодействия,
-состояния, структура. Для симметрии не рисуй.
-
-- Формат — Mermaid в markdown. PlantUML, C4-PlantUML, Structurizr или BPMN 2.0 XML — только если проект их уже ведёт.
-- Concept — контекст системы (C4 уровень 1: `C4Context` или flowchart) и путь пользователя (`journey`).
-  Roadmap — граф зависимостей срезов и волн и карта capabilities; Gantt с датами не рисуй.
-  Технический дизайн — C4 контейнеры и компоненты, последовательности, состояния, ER-модель данных.
-  UX — потоки и дерево информационной архитектуры. Процессы — BPMN или flowchart со swimlanes.
-- Канон — текст и решения с кодами; диаграмма не вводит фактов, которых нет в тексте.
-- Одна диаграмма объясняет одну связь или процесс, до 15–20 узлов. Подписи — в терминах глоссария, ID — как в тексте.
-  Неочевидную нотацию назови рядом.
-- Показ в интервью — по [выбору подачи](../../spydell-interviewer/SKILL.md#как-показать-выбор).
-  Анимация процесса — по [движению на схеме](../../spydell-interviewer/SKILL.md#движение-на-схеме).
-- Макеты — ссылкой на утверждённые фреймы или скриншоты.
-- Синтаксис проверяй, если доступно: `npx @mermaid-js/mermaid-cli` или рендер среды. Текст и диаграмма меняются вместе.
-
-## Передача между навыками
+Verify decisive facts about the safety of a change and decisive claims in executor reports
+using the evidence ladder, from weakest to strongest. A statement < a `file:line` reference
+< a demonstration that the bad case is impossible < a script or test run < reproduction in the application.
+Decisive facts require at least a script or test run.
 
 ```text
-Кому и для какого уровня
-Задача и решение, которое она поддерживает
-Входы: ссылки, ревизии, принятые решения и ограничения
-Ожидаемый артефакт и его единственный автор
-Класс и effort ([orchestration.md](orchestration.md)), не название модели
-Критерий готовности
-Открытые вопросы, допустимые действия и следующий получатель
+What changed and on what basis
+Type: implementation defect / agreed change / new choice / outdated description
+Affected source and its new revision
+Dependent artifacts and waves
+Action, owner and closure check
+Which earlier evidence still applies and why
 ```
 
-Задачу отдельному агенту или сессии описывай поведением, а не путями и номерами строк; давай полные критерии приёмки
-и явное «вне области». Специалист возвращает вопросы ведущему, второе интервью не устраивает. Независимому reviewer —
-первичные артефакты, а не желаемый вердикт.
+Code does not automatically become a requirement. Correcting outdated text leaves the scope unchanged.
 
-Готовность оценивай для конкретного следующего шага: не требуй API от концепции и архитектуры от roadmap;
-ревью после волны требует фактических свидетельств выполненной волны.
+<a id="диаграммы"></a>
+
+## Diagrams
+
+In the concept, roadmap and technical design, prefer a diagram when it makes dependencies, interactions,
+states or structure easier to read. Skip diagrams added only for symmetry.
+
+- Use Mermaid in Markdown. Use PlantUML, C4-PlantUML, Structurizr or BPMN 2.0 XML only if the project already maintains them.
+- For a concept, show system context (C4 level 1, `C4Context` or a flowchart) and the user journey (`journey`).
+  For a roadmap, show a dependency graph of slices and waves and a capability map. Omit dated Gantt charts.
+  For technical design, show C4 containers and components, sequences, states and an ER data model.
+  For UX, show flows and an information architecture tree. For processes, use BPMN or a flowchart with swimlanes.
+- Treat text and decisions with IDs as authoritative. Keep diagrams within the facts stated in the text.
+- Use one diagram per relationship or process, with at most 15–20 nodes. Use glossary terms for labels and the same IDs as in the text.
+  Explain unfamiliar notation nearby.
+- For interviews, see [how to present a choice](../../spydell-interviewer/SKILL.md#как-показать-выбор).
+  For process animation, see [motion in diagrams](../../spydell-interviewer/SKILL.md#движение-на-схеме).
+- Link to approved frames or screenshots for mockups.
+- When available, use `npx @mermaid-js/mermaid-cli` or the environment’s renderer to check syntax. Update text and diagram together.
+
+## Handoff between skills
+
+```text
+Recipient and level
+Task and decision it supports
+Inputs: links, revisions, accepted decisions and constraints
+Expected artifact and its sole author
+Class and effort ([orchestration.md](orchestration.md)), excluding the model name
+Readiness criterion
+Open questions, permitted actions and next recipient
+```
+
+Describe a task for a separate agent or session in terms of behavior. Avoid specifying it through file paths and line numbers. Provide full acceptance criteria
+and explicit exclusions. The specialist returns questions to the lead without starting a second interview. Give an independent reviewer
+the primary artifacts and withhold the desired verdict.
+
+Assess readiness for the specific next step. A concept does not require an API, and a roadmap does not require an architecture.
+A post-wave review requires actual evidence from the completed wave.

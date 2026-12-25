@@ -5,11 +5,32 @@ from graphlib import TopologicalSorter
 from pathlib import Path
 
 from . import trace
+from .task_metadata import controls, graph_description
 
-HEADINGS = ("Инициатива", "Эпик", "Задача")
-GOAL_PREFIXES = ("Project goal:", "Цель проекта:")
-HEADER = re.compile(r"(#{2,4}) (Инициатива|Эпик|Задача) ([\w.-]+) — (.+)")
-AREAS = re.compile(r"Области:\s*\[([^\]]+)\]")
+HEADINGS = ("Initiative", "Epic", "Task")
+GOAL_PREFIX = "Project goal:"
+HEADER = re.compile(r"(#{2,4}) (Initiative|Epic|Task) ([\w.-]+) — (.+)")
+AREA_LABEL = re.compile(r"\bAreas[ \t]*:", re.I)
+AREAS = re.compile(AREA_LABEL.pattern + r"\s*\[([^\]]+)\]", re.I)
+_LEGACY_PREFIXES = {
+    "Цель проекта:": GOAL_PREFIX,
+    "Главный эпик:": "Main epic:",
+    "Приёмка:": "Acceptance:",
+    "Пауза:": "Pause:",
+    "Требует архив:": "Requires archive:",
+}
+_LEGACY_HEADINGS = dict(zip(("Инициатива", "Эпик", "Задача"), HEADINGS))
+_LEGACY_HEADER = re.compile(r"^(#{2,4} )(Инициатива|Эпик|Задача) ")
+
+
+def plan_line(text):
+    """Adapt only the structural prefix. Preserve titles, IDs and prose."""
+    if text.startswith("#"):
+        return _LEGACY_HEADER.sub(lambda m: m[1] + _LEGACY_HEADINGS[m[2]] + " ", text)
+    for old, new in _LEGACY_PREFIXES.items():
+        if text.startswith(old):
+            return new + text[len(old):]
+    return text
 
 
 def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None):
@@ -20,8 +41,8 @@ def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None)
         sources = sorted(set(sources) | set(task_files(directory.parents[2], directory.name)))
     if not sources or any(not p.is_file() or not p.is_relative_to(directory) for p in sources):
         return None
-    lines = [(path, number, text) for path in sources for number, text in trace._lines(path)]
-    if not any(text.startswith(("Главный эпик:", "MVP:")) for _, _, text in lines):
+    lines = [(path, number, plan_line(text)) for path in sources for number, text in trace._lines(path)]
+    if not any(text.startswith(("Main epic:", "MVP:")) for _, _, text in lines):
         return None
     if graph["mode"] != "explicit" or graph["issues"]:
         raise ValueError("Для дерева нужны корректные прямые зависимости")
@@ -41,13 +62,13 @@ def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None)
             if len(parents) != 3:
                 raise ValueError(f"tasks.md:{line} — нет пути от инициативы до задачи")
             paths[at[source, line]] = list(parents)
-        elif text.startswith(GOAL_PREFIXES):
+        elif text.startswith(GOAL_PREFIX):
             value = text.partition(":")[2].strip()
             if 'goal' in local or (goal is not None and goal != value):
                 raise ValueError("Повтор цели проекта")
             local.add('goal')
             goal = value
-        elif text.startswith("Главный эпик:"):
+        elif text.startswith("Main epic:"):
             value = text.partition(":")[2].strip()
             if 'main' in local or (main is not None and main != value):
                 raise ValueError("Повтор главного эпика")
@@ -66,7 +87,7 @@ def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None)
             if key in nodes and any(nodes[key][field] != item[field] for field in item):
                 raise ValueError(f"{source.name}:{line} — противоречивый узел {key}")
             nodes.setdefault(key, item)
-        elif text.startswith("Приёмка:"):
+        elif text.startswith("Acceptance:"):
             value = [s.strip() for s in text.partition(":")[2].split(",")]
             if len(parents) != 2 or ('acceptance', parents[1]) in local or ("acceptance" in nodes[parents[1]] and nodes[parents[1]]["acceptance"] != value):
                 raise ValueError(
@@ -84,14 +105,14 @@ def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None)
             local.add(('target', parents[1]))
         elif re.match(r"^#{1,4} ", text):
             parents = []
-    if not goal or not main or nodes.get(main, {}).get("kind") != "Эпик":
+    if not goal or not main or nodes.get(main, {}).get("kind") != "Epic":
         raise ValueError("Укажите цель проекта и главный эпик в tasks.md")
     if set(paths) != set(graph["dependencies"]):
         raise ValueError("Не все подзадачи связаны с деревом в tasks.md")
     for key, node in nodes.items():
-        if node["kind"] == "Эпик" and key not in paths.get(node.get("target"), []):
+        if node["kind"] == "Epic" and key not in paths.get(node.get("target"), []):
             raise ValueError(f"Эпик {key} — укажите номер подзадачи MVP в этом эпике")
-        if node["kind"] == "Эпик":
+        if node["kind"] == "Epic":
             required = node.setdefault(
                 "acceptance",
                 [
@@ -110,7 +131,7 @@ def hierarchy(directory, tasks, graph, version, build, epic=None, *, index=None)
             ):
                 raise ValueError(f"Эпик {key} — проверьте номера обязательной приёмки")
     if epic is not None:
-        if nodes.get(epic, {}).get("kind") != "Эпик":
+        if nodes.get(epic, {}).get("kind") != "Epic":
             raise ValueError(f"Нет эпика {epic} в tasks.md")
         main = epic
     target = nodes[main]["target"]
@@ -164,7 +185,7 @@ def task_checks(directory, number, *, index=None):
     index = index or trace.Trace(directory)
     checks = {}
     for _, row in index.rows(proof_issues):
-        ids = row.get("задачи", row.get("tasks", "")).split(",")
+        ids = row.get("tasks", "").split(",")
         if number in [n.strip() for n in ids]:
             keys, mixed = index.checks(trace.test_name(row))
             checks.update(keys)
@@ -196,8 +217,10 @@ def branch(tree, task=None):
 
 
 def areas(text):
+    description, errors = graph_description(text)
+    text = controls(description)
     matches = AREAS.findall(text)
-    if len(matches) != 1 or text.count("Области:") != 1:
+    if errors or len(matches) != 1 or len(AREA_LABEL.findall(text)) != 1:
         return None
     values = {s.strip().casefold().rstrip("/") for s in matches[0].split(",")}
     if any(

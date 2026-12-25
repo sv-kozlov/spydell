@@ -1,27 +1,35 @@
-# Сквозная проверка и выпуск
+# End-to-end verification and release
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Сквозной поток данных
+<a id="сквозной-поток-данных"></a>
 
-При расхождении экрана и хранилища возьми один сценарий с известным исходом. Отдельно опиши пользовательский шаг, версию запроса и ответа, запись и последующее чтение. Соедини их идентификатором случая и ссылками. Для каждого преобразования укажи, что может потеряться.
+## Tracing data across layers
 
-Пример — после редактирования карточка верна, список показывает старое значение. Сравни запись, ответ на чтение, ключ кэша и отображение. Назови первую границу расхождения. Для обсуждения CJM достаточно последствия для человека. Совместную приёмку закрывай после проверки всех затронутых границ.
+When the screen and storage disagree, choose a scenario with a known outcome. Describe the user step, request and response versions, write and subsequent read separately. Connect them with a case ID and links. Identify what each transformation can lose.
 
-## Уровни сквозной проверки
+For example, after an edit the detail card is correct but the list shows the old value. Compare the stored record, read response, cache key and rendered value. Identify the first boundary where they diverge. For a CJM discussion, the impact on the user suffices. Complete joint acceptance only after checking every affected boundary.
 
-Когда меняются несколько слоёв, сопоставь каждому риску самую узкую проверку, в которой дефект наблюдаем. Для компонента подай разные состояния, для контракта сопоставь обе стороны, для хранения используй подходящий реальный движок на изолированных данных.
+<a id="уровни-сквозной-проверки"></a>
 
-Оставь сквозную проверку критичного стыка без подмены этого стыка. Например, верный экран при двух записях должен провалить общий кейс. Если доступна только имитация сервиса, явно укажи, какую гарантию это оставляет открытой.
+## Levels of verification
 
-## Переход версий
+When several layers change, map each risk to the narrowest check that can expose the defect. Supply different states to a component, compare both sides of a contract and test storage with an appropriate real engine on isolated data.
 
-При несовместимом изменении раздели расширение схемы, заполнение прежних данных, переключение чтения и удаление старого представления. Для каждого шага укажи читающие и пишущие версии, обратимость, проверку полноты и условие остановки. Разделяй установку кода и включение функции.
+Keep an end-to-end check that exercises the actual critical integration. For example, a correct screen backed by two writes must fail the overall case. If only a simulated service is available, state which guarantee remains unverified.
 
-На копии воспроизведи запись во время заполнения и повторный запуск с середины. Сверь значения, включая новые записи при возврате старой версии. Удаление прежнего формата обоснуй отсутствием зависимых читателей и завершением окна возврата. См. [проверку восстановления](../practical-methods.md#переход-и-восстановление).
+<a id="переход-версий"></a>
 
-## Выпуск мобильного приложения
+## Version migration
 
-Для обновления через магазин учитывай установленные старые версии, канал распространения, подпись, доступность символов сборки для разбора сбоев и совместимость локальной базы. Раздели остановку распространения, удалённое отключение функции и выпуск исправления.
+For an incompatible change, separate schema expansion, backfilling existing data, switching reads and removing the old representation. For each step, specify which versions read and write, whether the step is reversible, how to check completeness and when to stop. Separate code deployment from feature activation.
 
-На тестовом канале сравни первый запуск и обновление с данными, включая отсутствие сети. Перед расширением аудитории проверь сбои, зависания и завершение главного пути по версии и устройствам. Назови основание порога и план для устройств, уже получивших плохую сборку.
+On a copy, reproduce a write during the backfill and a restart partway through. Reconcile values, including new records when rolling back to the old version. Remove the old format only when no readers depend on it and the rollback window has closed. See the [recovery check](../practical-methods.md#migration-and-recovery).
+
+<a id="выпуск-мобильного-приложения"></a>
+
+## Mobile app release
+
+For an app store update, account for older installed versions, the distribution channel, signing, availability of build symbols for crash analysis and local database compatibility. Distinguish halting distribution, remotely disabling a feature and releasing a fix.
+
+On a test channel, compare a first launch with an upgrade that preserves existing data, including offline use. Before expanding the rollout, check crashes, hangs and completion of the main journey by version and device. Explain the threshold and what to do for devices that already received the faulty build.

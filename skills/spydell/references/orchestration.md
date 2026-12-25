@@ -1,231 +1,237 @@
-# Сессии, контекст, раздача работы и классы моделей
+# Sessions, context, work assignments and model classes
 
-## Контекст
+## Context
 
-Контекст переносят файлы репозитория, а не переписка: её сжимают, обрезают и удаляют. Перед концом сессии автор
-обновляет в карте «Состояние» и «Следующий шаг» и пишет бриф по шаблону передачи ([artifacts.md](artifacts.md)).
-Передача годна, если новая сессия продолжает работу по карте и ссылкам без вопросов о прошлом.
+Carry context in repository files. Conversations can be compressed, truncated or deleted. Before ending a session, the author
+updates “State” and “Next step” in the map and writes a brief using the handoff template ([artifacts.md](artifacts.md)).
+A handoff is adequate when a new session can continue from the map and links without asking about past work.
 
-Внутри сессии объёмное чтение отдавай субагентам, в основной контекст бери выводы и ссылки, а не сырой вывод.
-Выкидывай первым неудачные попытки и их вывод, длинные листинги инструментов, черновики, заменённые результатом.
-Береги до конца формулировку задачи и ограничения, текущую ошибку или падающий тест, файл в правке, запреты
-о безопасности и данных. Задачу в работе держи в конце контекста, устойчивые правила — в начале.
+Within a session, delegate extensive reading to subagents. Bring conclusions and links into the main context and leave raw output out.
+Discard failed attempts and their output, long tool listings and superseded drafts first.
+Retain the task statement and constraints, current error or failing test, file being edited, and safety and data restrictions
+until the end. Keep the active task at the end of the context and stable rules at the beginning.
 
-На границе фазы выбирай по порядку: продолжить в этой сессии, если следующая фаза опирается на только что прочитанное;
-новая сессия с брифом, если фаза новая или контекст полон; субагент для побочного вопроса; сжатие контекста —
-последний вариант. Не жди, пока контекст переполнится.
+At a phase boundary, consider these options in order. Continue in this session if the next phase builds on what you just read.
+Start a new session with a brief for a fresh phase or a full context. Use a subagent for a side question.
+Compact context as a last resort. Act before the context overflows.
 
-## Виды сессий
+## Session types
 
-| Вид | Что знает | Для чего |
+| Type | Available context | Use |
 | --- | --- | --- |
-| Новая сессия | Файлы и бриф | Список «строго в новой сессии» ниже |
-| Зависимая сессия — запускает ведущий, отчитывается ему | Файлы и бриф | Параллельные срезы и репозитории волны, профильная работа |
-| Субагент внутри сессии | Бриф | Короткие задачи с ответом в рамках хода: исполнение, проверка, сбор фактов, механика |
-| Форк — наследует переписку | Всё, включая предубеждения автора | Только короткое продолжение, которому нужна именно эта беседа, пока она короткая |
+| New session | Files and brief | See “When a new session is required” below |
+| Dependent session launched by and reporting to the lead | Files and brief | Parallel slices and repositories in a wave, specialist work |
+| In-session subagent | Brief | Short tasks that return within the turn, including execution, verification, fact gathering and routine work |
+| Fork inheriting the conversation | Everything, including the author's biases | Only for a brief follow-up that requires this exact conversation before its history grows long |
 
-## Строго в новой сессии
+## When a new session is required
 
-- Каждая новая волна, включая ведущего. Вход: карта, roadmap, документ приёмки предыдущей волны, «Требования к ревью»,
-  контракт прогона.
-- Смена роли на том же срезе: аналитик → разработчик → QA. Роль начинает с артефактов, а не с рассуждений предыдущей.
-- Независимые проверки: spec-review, code review, прогон QA, ретро, цикл сомнения — новая сессия или субагент
-  без контекста автора. Форк для них запрещён.
-- Параллельные срезы и репозитории волны — своя зависимая сессия на каждый.
-- Продолжение после потери сессии или переполнения контекста.
+- Each new wave, including the lead. Supply the map, roadmap, previous wave's acceptance document, “Review requirements”
+  and run contract.
+- A change of role on the same slice, such as analyst → developer → QA. Start each role from the artifacts. Exclude the previous role's reasoning.
+- Independent checks, including spec review, code review, QA runs, retrospectives and the challenge cycle. Use a new session or a subagent
+  without the author's context. Never use a fork for these checks.
+- Parallel slices and repositories in a wave. Give each its own dependent session.
+- Resuming after a lost session or context overflow.
 
-В той же сессии можно продолжать раунды опроса одного уровня, работу автора над своим срезом с исправлениями
-по ревью и маршруты «код» и «спека» целиком.
+The same session may cover interview rounds at one level, the author's work on a slice including review fixes,
+and the entire code or spec route.
 
-## Зависимые сессии
+## Dependent sessions
 
-Зависимую сессию запускает ведущий волны с брифом. Итоги возвращаются решениями с кодами и ссылками; карту правит
-только ведущий. Раздел карты «Сессии»: сессия | роль | срез | репозиторий и ветка | ведущий | состояние — для
-координации и восстановления, если сессия пропадёт. Средства запуска в среде — [usage.md](usage.md), раздел
-«Запуск сессий».
+The wave lead launches a dependent session with a brief. Return decisions with codes and links. Only the lead edits the map.
+Use the map's “Sessions” section to coordinate work and recover lost sessions. Its fields are
+session | role | slice | repository and branch | lead | state. For launch options by environment, see [usage.md](usage.md),
+“Starting sessions”.
 
-## Перед каждой задачей
+<a id="перед-каждой-задачей"></a>
 
-Основание оценки и последующего ревью — [рамки задачи](engineering.md#рамки-до-и-проверка-после).
+## Before each task
 
-Ведущий оценивает каждую порученную задачу перед её выполнением, в том числе при прямом вызове исполнителя и отсутствии рекомендаций в старом плане. Повторяет оценку после изменения условий и после объединения предшественника.
+Use the [task scope](engineering.md#set-scope-before-work-and-check-it-afterward) for both the assessment and subsequent review.
 
-1. Сверь задачу, готовность и текущую основу. Рассмотри параллельность с другими готовыми задачами и возможность разделить саму задачу на независимо проверяемые части с сохранением общего результата и приёмки. Проверь зависимости и пересечение файлов, контрактов, миграций, данных и среды. Неподтверждённая независимость не разрешает параллельную запись.
-2. Сравни выполнение в этой сессии, субагентом и зависимой сессией с учётом доступности, полномочий, изоляции, бюджета, цены передачи и интеграции. Сверь рекомендацию `Execution` с риском и проверяемостью, выбери подходящую разрешённую модель и уровень рассуждения, если среда позволяет. Явный выбор владельца и действующие ограничения имеют приоритет.
-3. До запуска сохрани в рабочем журнале или передаче номер задачи, решение и основание: способ, кандидатов параллельности, фактическую модель и уровень либо их неизвестность; при отклонении от плана — причину. Если запись не поручена, верни сведения в ответе. Передача включает критерий и границы, указанные ниже.
-4. Если делегирование, модель или нужная изоляция недоступны, назови ограничение и выбери допустимый последовательный способ. Если допустимого способа нет или обязательную независимую проверку провести нельзя, оставь затронутую задачу и зависимую работу открытыми. Не заявляй о запуске, пока он не состоялся. После получения результатов проверь интеграцию и готовность следующих задач.
+The lead assesses every assigned task before execution, even when a worker is invoked directly or an older plan has no recommendations. Reassess whenever conditions change and after merging a predecessor.
 
-Рекомендация плана не предоставляет полномочий. Для старого списка без явных связей сохраняй его последовательный порядок; наличие явного графа позволяет повторно проверить независимость и без ранее записанных оценок.
+1. Check the task, readiness and current baseline. Consider running it alongside other ready tasks and splitting it into independently verifiable parts that preserve the overall outcome and acceptance criteria. Check dependencies and overlaps in files, contracts, migrations, data and environment. Allow concurrent writes only when independence is confirmed.
+2. Compare execution in this session, by a subagent and in a dependent session. Consider availability, permissions, isolation, budget, handoff and integration costs. Weigh the `Execution` recommendation against risk and verifiability. Choose an appropriate permitted model and reasoning level if the environment supports selection. Explicit owner choices and active restrictions take precedence.
+3. Before launch, record the task number, decision and rationale in the work log or handoff. Include the execution method, candidates for parallel work, actual model and reasoning level (or indicate what is unknown), and the reason for any departure from the plan. If writing was not assigned, return this information in your reply. Include the criterion and boundaries described below in the handoff.
+4. If delegation, the model or the required isolation is unavailable, state the limitation and choose a permitted sequential method. If no method is permitted or a mandatory independent check is impossible, leave the affected task and its dependent work open. Report a launch only once it has happened. When results arrive, check integration and readiness of subsequent tasks.
 
-## Раздача работы
+A plan recommendation grants no authority. Keep the sequential order of a legacy list without explicit dependencies. An explicit dependency graph lets you reassess independence even without previous assessments.
 
-**Перед раздачей ответь на вопросы:**
+## Assigning work
 
-- что блокирует остальное и должно идти первым;
-- какие потоки работы независимы;
-- где общее изменяемое состояние: файл, ветка, схема, ключ;
-- какая наименьшая единица безопасна и проверяется отдельно;
-- поместится ли сборка результатов в контекст ведущего.
+**Answer these questions before assigning work**
 
-Общее изменяемое состояние сначала устраняй — дай каждому исполнителю свой выход; сериализуй, только если один общий
-писатель — настоящий инвариант.
+- What blocks other work and must go first?
+- Which work streams are independent?
+- Where is there shared mutable state, such as a file, branch, schema or key?
+- What is the smallest safe unit you can verify separately?
+- Will integrating the results fit in the lead's context?
 
-**Нарезка.** Задача — вертикальный кусок, который проверяется отдельно и помещается в одно контекстное окно
-исполнителя: ориентир — до пяти файлов, больше — дроби. Рискованное неизвестное — первым. Общий контракт — одной
-очередью раньше задач поверх него. Широкий рефакторинг — expand → перенос пачками → contract, каждая пачка — задача.
-Независимость проверяй по путям, контрактам, миграциям и окружению; отдельные ветки её не доказывают.
+First eliminate shared mutable state by giving each worker a separate output. Serialize work only when a single shared
+writer is a genuine invariant.
 
-**Сначала рычаг.** Скрипт, который обрабатывает все единицы за один проход, заменяет раздачу агентам. Раздавай,
-когда единицы требуют суждения или инструмент не построить. Первую единицу повторяемой работы сделай сам
-и преврати в рецепт или скрипт.
+**Task breakdown.** Each task is an independently verifiable vertical slice that fits in one context window for the worker.
+Aim for up to five files and split larger tasks. Address risky unknowns first. Schedule a shared contract one batch
+ahead of tasks that build on it. For broad refactoring, use expand → migrate in batches → contract. Make each batch a task.
+Check independence across paths, contracts, migrations and environments. Separate branches alone prove nothing.
 
-**Параллельно или по очереди.** Исполнителей с правкой кода запускай параллельно только при доказанной независимости
-по путям; иначе по очереди. Сбор фактов, разведка и проверки разных видов параллелятся свободно.
+**Automate first.** If one script can process all units in a single pass, use it in place of assigning them to agents.
+Delegate when units require judgment or you cannot build a tool. Do the first unit of repetitive work yourself
+and turn it into a recipe or script.
 
-**Изоляция.** Задача — свой worktree и своя ветка; один писатель на ветку и файл. Исполнитель не общается с другими
-исполнителями — только с ведущим через ответ.
+**Parallel or sequential.** Run workers editing code in parallel only when you have verified that their paths are independent.
+Otherwise run them sequentially. Fact gathering, exploration and different kinds of checks can run freely in parallel.
 
-**Бриф** — по шаблону «Передача между навыками» ([planning-methods.md](planning-methods.md)), ссылками на файлы,
-а не пересказом. В нём: цель и область; пути, которые можно менять, и запрещённые пути и действия; доказательство
-готовности; формат ответа; класс и effort. Зависимая задача получает вердикт и ключевые находки предшественника.
+**Isolation.** Give each task its own worktree and branch. Allow one writer per branch and file. Workers communicate
+only with the lead through their replies.
 
-**Ответ исполнителя:**
+**Brief.** Follow the “Handoff between skills” template ([planning-methods.md](planning-methods.md)). Link to files
+instead of retelling their contents. Include the goal and scope, editable paths, prohibited paths and actions, evidence
+of completion, reply format, class and effort. For a dependent task, include the predecessor's verdict and key findings.
 
-- статус `PASS`, `ISSUES`, `BLOCKED` или `NEEDS_CONTEXT`; «не удалось проверить» — не `PASS`;
-- ветка и ревизия;
-- что сделано — строка на пункт;
-- на каких входах сделано (ссылки, ревизии) и какие допущения остались;
-- сомнения: в чём исполнитель не уверен, даже при `PASS` — ведущий решает, проверять ли их до слияния;
-- все доказанные находки с местом, не только первая;
-- что осталось и что предлагается дальше.
+**Worker's reply**
 
-Исполнитель из другого набора возвращает свои статусы — сопоставь их с этими по смыслу: «готово» → `PASS`, «готово
-с оговорками» → `ISSUES`, остальное совпадает или уточняется у исполнителя.
+- Status `PASS`, `ISSUES`, `BLOCKED` or `NEEDS_CONTEXT`. Never report `PASS` when unable to verify.
+- Branch and revision.
+- Work completed, one line per item.
+- Inputs used (links and revisions) and remaining assumptions.
+- Doubts, including any uncertainty even with `PASS`. The lead decides whether to investigate before merging.
+- All substantiated findings with locations. Keep going after the first.
+- Outstanding work and proposed next steps.
 
-**Сборка.** После каждой готовой задачи сливай её в ветку волны — сам или субагентом слияния, — прогоняй проверки
-и пересчитывай, какие задачи стали доступны; новые запускай сразу. Читай diff и артефакты, а не только сводку
-исполнителя; сырой вывод в свой контекст не бери. Конфликт слияния — отдельная задача, зависимая от обеих.
-Задачу, на которой строятся другие (общий контракт, данные и миграции, общий модуль), до запуска зависимых проверяет
-короткое ревью соответствия спеке другим агентом: ошибка в ней иначе всплывёт на приёмке волны поверх всех зависимых.
-Закрывает работу проверка интегрированного результата.
+Workers from other toolkits return their own statuses. Map them by meaning, with “done” → `PASS` and “done
+with caveats” → `ISSUES`. Match the rest directly or ask the worker for clarification.
 
-### Помощь при сбое
+**Integration.** Merge each completed task into the wave branch yourself or through a merge subagent. Run checks,
+recalculate which tasks are ready and launch them immediately. Read the diff and artifacts alongside the worker's summary.
+Keep raw output out of your context. Treat a merge conflict as a separate task depending on both sides.
+Before launching dependent work, have another agent briefly review any prerequisite task (shared contract, data and
+migrations, shared module) against the spec. Otherwise a defect may surface only at wave acceptance, after all dependent work.
+Finish by checking the integrated result.
 
-Для `spydell delegate` соблюдай [решение и лимит утилиты](../../../docs/reader.md#исходные-проверки). На повтор передай только `retry.instruction` в контексте поручения. Для остальных повторов действуют договор и предел ниже.
+<a id="помощь-при-сбое"></a>
 
-Ведущий сверяет версию и результат проверки. Воспроизведи сбой только при нехватке свидетельств и наличии допуска. Передай только нарушенное условие, наблюдение и адрес проверки. Для `NEEDS_CONTEXT` укажи один недостающий фрагмент и что он позволит различить. Ведущий сверяет доступ и даёт точную ссылку либо разрешённый отрывок. Если данных нет, оставь зависимую работу открытой.
+### Help with failures
 
-- неясность → уточнённый бриф;
-- пропал без ответа или оборвалась связь → тот же бриф ещё раз;
-- превышен объём контекста → задача меньше;
-- ошибка инструмента → проверь среду и доступность проверки;
-- повторный провал → сопоставь условия и результаты, смени гипотезу или верни задачу ведущему.
+For `spydell delegate`, follow the [tool's decision and retry limit](../../../docs/reader.md#исходные-проверки). On retry, pass only `retry.instruction` within the assignment context. For other retries, follow the protocol and limit below.
 
-После двух повторов задача — пробел: запись в журнал прогона и карту, возврат ведущему, переразбиение. Пробел
-не считается пройденным.
+The lead checks the version and verification result. Reproduce the failure only if evidence is insufficient and you have permission. Pass along only the violated condition, observation and check location. For `NEEDS_CONTEXT`, identify one missing piece and what it would help distinguish. The lead checks access and provides a precise link or permitted excerpt. Leave dependent work open if the data is unavailable.
 
-### Топология и лимиты
+- Ambiguity → clarify the brief.
+- No reply or lost connection → resend the same brief once.
+- Context overflow → shrink the task.
+- Tool error → check the environment and availability of the check.
+- Repeated failure → compare conditions and results, change the hypothesis or return the task to the lead.
 
-Не больше трёх уровней: ведущий, субкоординаторы — только для широкой программы, исполнители.
-В Claude Code субагенты не запускают субагентов: следующий уровень — зависимые сессии. По умолчанию не больше трёх
-параллельных исполнителей; больше — в контракте прогона ([autonomy.md](autonomy.md)). В автономном прогоне на каждой
-границе задачи и волны сверяй журнал с живым состоянием: открытые ветки, зависшие исполнители, пробелы.
+After two unsuccessful retries, treat the task as a gap. Record it in the run log and map, return it to the lead and split it again.
+A gap never counts as a pass.
 
-## Классы моделей и effort
+### Structure and limits
 
-Две оси: **класс** — какая модель, **effort** — сколько она рассуждает. Обе задаются требованиями работы,
-а не названиями: так план, составленный в одной среде, исполняется в любой другой. Какие модели среды закрывают какой
-класс — таблица проекта `models.md` (раздел «Разведка моделей» ниже); примеры сред — [usage.md](usage.md).
+Use at most three levels. The lead and workers may have intermediate coordinators only for a broad program.
+Claude Code subagents cannot launch subagents. Use dependent sessions for the next level. Default to at most three
+parallel workers. Specify larger limits in the run contract ([autonomy.md](autonomy.md)). During an autonomous run,
+reconcile the log with live state at each task and wave boundary. Check for open branches, stalled workers and gaps.
 
-| Класс | Что модель должна держать |
+## Model classes and effort
+
+Use two dimensions. **Class** determines which model to use. **Effort** determines how much it reasons. Specify both
+by work requirements so a plan written in one environment can run in any other. The project's `models.md` table maps
+available models to classes (see “Model discovery” below). For examples of environments, see [usage.md](usage.md).
+
+| Class | Required capabilities |
 | --- | --- |
-| сильная | неоднозначность, которую нужно толковать; многошаговый синтез; широкий контекст из многих файлов и документов; надёжный вызов инструментов; редкие и громкие, а не молчаливые ошибки |
-| средняя | точную спецификацию с критериями приёмки: исполняет без толкования, держит контекст задачи |
-| лёгкая | механику по рецепту, результат которой дёшево проверяет программа |
+| strong | Interpret ambiguity, synthesize across multiple steps, handle broad context across many files and documents, call tools reliably and fail rarely and visibly |
+| medium | Follow a precise spec with acceptance criteria without needing interpretation and retain the task context |
+| light | Follow a recipe for routine work that a program can verify cheaply |
 
-Effort — низкий, средний, высокий или максимальный. Среда переводит его в свою настройку (уровень рассуждения,
-бюджет размышления); где настройки нет, высокий и максимальный заменяются классом выше.
+Effort levels are low, medium, high and max. Each environment maps them to its own reasoning level or thinking budget.
+Where no such setting exists, move up a class for high and max.
 
-Главное правило: дешёвая модель и низкий effort — там, где ошибку дёшево поймать; сильная и высокий — там, где ошибка
-молчалива или дорога.
+Use an inexpensive model with low effort when errors are cheap to catch. Use a strong model with high effort
+when errors are silent or costly.
 
-Повышают класс: неоднозначность, которую нужно толковать; цена ошибки и необратимость — запретный список
-[лестницы](method.md); широкий контекст из многих файлов, репозиториев или документов; новизна без образца в проекте;
-слабая проверяемость — нет теста или программы, которые поймают ошибку; синтез и текст для решения владельца.
-Повышают effort при том же классе: длинная цепочка рассуждения на узком контексте — граничные случаи, конкурентность,
-отладка, доказательство.
+Raise the model class for ambiguity requiring interpretation, costly or irreversible errors (see the [simplification rules](method.md)
+for safeguards that must stay in place), broad context across files, repositories or documents, novelty without a project precedent,
+poor verifiability (no test or program to catch errors), synthesis and writing for an owner decision.
+Raise effort within a class for long reasoning chains over narrow context, including edge cases, concurrency,
+debugging and proofs.
 
-Понижают класс и effort: точная спецификация с критериями приёмки и тестовыми швами; механика по рецепту; сбор
-без синтеза; дешёвая проверка результата тестами, линтером, `check.py`, `openspec validate`; подробный бриф
-с пометкой «читай подробный уровень».
+Lower class and effort for precise specs with acceptance criteria and test seams, routine work with a recipe,
+collection without synthesis, results easily checked by tests, a linter, `check.py` or `openspec validate`, and a detailed
+brief marked “read the detailed level”.
 
-| Работа | Класс / effort | Повысить, когда |
+| Work | Class / effort | Raise when |
 | --- | --- | --- |
-| Ведущий, оркестрация, интеграция | сильная / высокий | — |
-| Концепция, опрос владельца, требования, контракт поведения, roadmap | сильная / высокий | — |
-| Разведка кода и сбор фактов | лёгкая или средняя / низкий | источники спорят → сильная |
-| Синтез объяснения или вывода из собранного | сильная / высокий | — |
-| Варианты UX и развилки для дизайнера | сильная / средний | — |
-| Макеты по утверждённой схеме и `DESIGN.md` | средняя / средний | новая дизайн-система → сильная |
-| Specs по согласованным требованиям | средняя / средний | сложные граничные случаи, общие контракты → сильная |
-| Технический дизайн | средняя / высокий | граница модулей, данные, конкурентность → сильная |
-| Нарезка задач и план исполнения волны | средняя / средний | общее изменяемое состояние между срезами → сильная |
-| Реализация описанной задачи, тесты | средняя / средний | запретный список → сильная; отладка → высокий |
-| Механика по рецепту, кодмоды, сбор по шаблону | лёгкая / низкий | — |
-| Code review | средняя / высокий | безопасность, данные, контракты → сильная |
-| Spec-review, цикл сомнения | сильная / высокий | — |
-| QA-план и стратегия | средняя / средний | — |
-| Исполнение скриптовых шагов QA | лёгкая / низкий | неожиданное поведение → средняя |
-| Исследовательское тестирование | средняя / средний | рискованный UI → сильная |
-| Проход [Редактура](methods/index.md), проверка ссылок, прогон `check.py` | лёгкая / низкий или программа | — |
-| Ретро и саморевью уроков | средняя / средний | дорогой сбой → сильная |
+| Lead, orchestration, integration | strong / high | — |
+| Concept, owner interview, requirements, behavior contract, roadmap | strong / high | — |
+| Code exploration and fact gathering | light or medium / low | conflicting sources → strong |
+| Synthesizing an explanation or conclusion from collected material | strong / high | — |
+| UX options and decisions for the designer | strong / medium | — |
+| Mockups from an approved layout and `DESIGN.md` | medium / medium | new design system → strong |
+| Specs from agreed requirements | medium / medium | complex edge cases, shared contracts → strong |
+| Technical design | medium / high | module boundaries, data, concurrency → strong |
+| Task breakdown and wave execution plan | medium / medium | shared mutable state across slices → strong |
+| Implementing a defined task, tests | medium / medium | safeguards → strong, debugging → high |
+| Routine work with a recipe, codemods, template-based collection | light / low | — |
+| Code review | medium / high | security, data, contracts → strong |
+| Spec review, challenge cycle | strong / high | — |
+| QA plan and strategy | medium / medium | — |
+| Executing scripted QA steps | light / low | unexpected behavior → medium |
+| Exploratory testing | medium / medium | risky UI → strong |
+| [Editing](methods/index.md) pass, link checks, running `check.py` | light / low or a program | — |
+| Retrospective and self-review of lessons | medium / medium | costly failure → strong |
 
-- Сбор и синтез раздели: собирают дешёвые исполнители, вывод делает сильная модель.
-- Первую единицу повторяемой работы делает модель сильнее и превращает её в рецепт или скрипт; тиражирует лёгкая.
-- Проверяющий — не автор и не слабее автора. Для решений, контрактов и кода для продакшена проверяющий — из другого
-  семейства моделей через CLI другой среды ([usage.md](usage.md), раздел «Запуск сессий»); недоступно — отметь это в отчёте,
-  молча не пропускай.
-- Сбой — по [правилам помощи](#помощь-при-сбое). Повышай уровень рассуждения или класс модели только при обоснованной нехватке возможностей исполнителя.
-  Касание запретного списка — сразу сильная.
-- Тип задач стабильно проходит ворота с первого раза — следующие такие задачи можно отдать классом или effort ниже.
-- Класс и effort пиши в брифе; модель, класс и effort — в журнале прогона. Частые эскалации одного типа задач — сигнал
-  для [spydell-retro](../../spydell-retro/SKILL.md). Контракт прогона может переопределить таблицу.
+- Separate collection from synthesis. Workers using inexpensive models collect material and a strong model draws conclusions.
+- A stronger model handles the first unit of repetitive work and creates a recipe or script. A light model repeats it.
+- Use a reviewer other than the author, at least as capable as the author. For decisions, contracts and production code,
+  use a different model family through another environment's CLI ([usage.md](usage.md), “Starting sessions”). Report
+  any unavailability explicitly.
+- On failure, follow the [help rules](#help-with-failures). Raise effort or model class only when evidence shows that the worker lacks the required capability.
+  Use a strong model immediately for work affecting the safeguards above.
+- When a task type consistently passes the gates on the first attempt, you may lower the class or effort for subsequent tasks of that type.
+- Record class and effort in the brief, and model, class and effort in the run log. Frequent escalations for one task type
+  are a signal for [spydell-retro](../../spydell-retro/SKILL.md). The run contract may override the table.
 
-## Выбор исполнителей
+## Choosing workers
 
-Уточни у владельца отдельно доступность внешнего проверяющего и исполнителя для остальных задач. При `init` используй `delegation`. Предложи обнаруженные настройки, свой клиент или отсутствие исполнителя. Не проси ключи. Для неизвестных вариантов задай оба вопроса одним раундом. С согласия владельца сохрани выбор через [параметры init](../../../docs/reader.md#выбор-исполнителей). Уже полученные ответы повторно не спрашивай. Установка клиента и найденная конфигурация сами по себе ничего не разрешают.
+Ask the owner separately about availability of an external reviewer and a worker for other tasks. During `init`, use `delegation`. Offer detected configurations, a custom client or no worker. Never ask for keys.
+ Ask both outstanding questions in one round. With the owner's consent, save the choices via [init options](../../../docs/reader.md#выбор-исполнителей). Skip questions already answered. An installed client or detected configuration alone grants no permission.
 
-При `tasks=unavailable` работай локально в пределах поручения. Решение о ревью принимай отдельно по [правилам заключения](verification.md#внешнее-заключение). Для передачи в выбранный клиент используй [общий формат](../../../docs/reader.md#поручение-любому-клиенту). Доступность не меняй из-за единичной ошибки вызова.
+With `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#поручение-любому-клиенту) to hand work to the selected client. A single failed call does not change availability.
 
-## Разведка моделей
+## Model discovery
 
-Когда: на полном маршруте до плана исполнения первой волны и перед контрактом автономного прогона — если `models.md`
-проекта нет, ему больше месяца или запуск модели из него упал. На маршрутах «код» и «спека» работает модель
-текущей сессии.
+On the full route, run discovery before planning execution of the first wave and before drawing up an autonomous run contract
+if the project's `models.md` is missing, more than a month old or a model listed there failed to launch.
+The code and spec routes use the current session's model.
 
-1. Начни с [выбора исполнителей](#выбор-исполнителей). Для доступных ролей сверь способы запуска и ограничения среды. Пробу модели проводи только в рамках отдельного разрешения, проверяй расход. Не читай ключи.
-2. Уточни недостающие решения о бюджете, допустимых получателях и передаваемых материалах. Для ревью следуй [правилам заключения](verification.md#внешнее-заключение).
-3. Запиши `models.md` в корень артефактов `.spydell` ([artifacts.md](artifacts.md)): по строке на модель — среда
-   и способ запуска, класс по таблице требований выше, как задаётся effort или «нет», контекст, цена старта, проверено
-   ли запуском и когда.
-   Строки запуска для контракта прогона берутся отсюда.
-4. Рекомендации в планах — roadmap, `tasks.md`, бриф — пиши классом и effort, а не названием модели; в модель их
-   переводит `models.md` среды, где идёт исполнение.
+1. Start by [choosing workers](#choosing-workers). Check launch methods and environment restrictions for available roles. Test a model only with separate permission and monitor usage. Never read keys.
+2. Clarify outstanding decisions about budget, permitted recipients and materials to share. For review, follow the [review rules](verification.md#external-assessment).
+3. Write `models.md` in the `.spydell` artifact root ([artifacts.md](artifacts.md)). Use one row per model with the environment
+   and launch method, class from the capabilities table above, how to set effort or “none”, context size, startup cost,
+   whether a launch was tested and when.
+   Use these launch commands for the run contract.
+4. Express recommendations in the roadmap, `tasks.md` and briefs as class and effort. Use `models.md` in the execution
+   environment to resolve them to specific models.
 
-## Исполнители по компетенции
+## Matching workers to skills
 
-Шаг Spydell описывает нужную компетенцию, а не роль из чужого набора:
+A Spydell step specifies the competence required. Keep role names from other toolkits out of the step.
 
-| Шаг | Компетенция исполнителя |
+| Step | Worker competence |
 | --- | --- |
-| Требования, бизнес-правила, процессы с несколькими участниками | анализ требований и бизнес-правил |
-| Технический дизайн, границы модулей, интеграции | архитектура |
-| Уровни дизайна интерфейса ([ux-design.md](ux-design.md)) | UX и интерфейс |
-| Apply | разработка на стеке среза |
-| `spydell-qa` | тестирование |
+| Requirements, business rules, multi-party processes | Requirements and business rule analysis |
+| Technical design, module boundaries, integrations | Architecture |
+| Interface design levels ([ux-design.md](ux-design.md)) | UX and UI |
+| Apply | Development in the slice's stack |
+| `spydell-qa` | Testing |
 
-Исполнителя ищи во время работы, в порядке: навыки и агенты проекта; профильные агенты установленных наборов —
-их каталог ролей и реестр артефактов той версии, что стоит в среде (например, каталог ролей startup-team); общий
-агент. Нашёл — бриф несёт процедуру Spydell, точку остановки и пути: файлы комплекта, а для своих артефактов
-исполнителя — пути из его реестра. Не нашёл — шаг выполняет общий агент по процедуре Spydell. Имена ролей, их профили
-и id артефактов чужих наборов в тексты Spydell не записывай: наборы меняются, и зашитое имя сломает вызов молча.
+Look for workers at runtime in this order. Check project skills and agents, then specialist agents from installed toolkits
+using the role catalog and artifact registry for the installed version (for example, the startup-team role catalog),
+then a general-purpose agent. When you find a specialist, include the Spydell procedure, stopping point and paths
+in the brief. Provide the file set and use the worker's registry for paths to its own artifacts. If none is available,
+have a general-purpose agent follow the Spydell procedure. Keep external role names, profiles and artifact IDs out
+of Spydell documents. Toolkits change and hardcoded names can cause silent invocation failures.

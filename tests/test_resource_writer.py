@@ -46,6 +46,22 @@ class ResourceWriterTests(unittest.TestCase):
         self.assertEqual((self.base / "tasks.md").read_text().count(
             "[profiles: user, system] [required-skills.verify: spydell-qa]"), 1)
 
+    def test_legacy_markers_on_new_task_are_written_in_english(self):
+        item = self.obj('task') | {
+            'text': 'Produce. Области: [api] [профили: user] [обязательные-навыки.verify: spydell-qa]',
+            'dependencies': [],
+        }
+        original = (self.base / 'tasks.md').read_text()
+        result = write(self.project, 'demo', item)
+        self.assertTrue(result['created'])
+        self.assertFalse(write(self.project, 'demo', item)['created'])
+        updated = (self.base / 'tasks.md').read_text()
+        self.assertIn('Produce. Areas: [api] [profiles: user] [required-skills.verify: spydell-qa] Depends on none.', updated)
+        self.assertIn(original.splitlines()[3], updated)
+        for marker in ('Depends on 1.1.', 'Зависит от 1.1.', 'Depends on none.', 'Areas: [api] Области: [user]'):
+            with self.assertRaises(StateError):
+                write(self.project, 'demo', dict(item, text='Reject. ' + marker))
+
     def test_quoted_basis_keeps_prose_separate_from_dependencies(self):
         item = self.obj('task') | {
             'text': 'Produce. Execution: light/low; Parallel: none; Basis: "проверка зависит от 1.1".',
@@ -53,7 +69,12 @@ class ResourceWriterTests(unittest.TestCase):
         result = write(self.project, 'demo', item)
         self.assertTrue(result['created'])
         data = (self.base / 'tasks.md').read_text()
-        self.assertIn('Basis: "проверка зависит от 1.1". Зависит от 1.1.', data)
+        self.assertIn('Basis: "проверка зависит от 1.1". Depends on 1.1.', data)
+
+    def test_writer_delimits_blockers_before_adding_dependencies(self):
+        item = self.obj('task') | {'text': 'Produce. blocked-by: нет'}
+        write(self.project, 'demo', item)
+        self.assertIn('Produce. blocked-by: none; Depends on 1.1.', (self.base / 'tasks.md').read_text())
 
     def test_basis_without_final_punctuation_writes_a_valid_graph(self):
         from spydell import graph

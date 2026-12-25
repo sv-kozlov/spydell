@@ -1,44 +1,44 @@
-# Архитектура контролируемого агента
+# Architecture of a controlled agent
 
-## Обязательные контуры
+## Required controls
 
-- заданную человеком цель, условие завершения и наблюдаемое ограниченное пространство действий;
-- цикл `план → действие → наблюдение → внешняя проверка → коррекция или остановка`;
-- инструменты с контрактами, рабочую память и правила актуализации;
-- независимые проверяющие механизмы, оператора, контрольные точки и прерывание с эскалацией;
-- изоляцию исполнения, права, журнал действий и восстановление.
+- A human-defined goal, a completion condition and a bounded, observable action space.
+- A loop of `plan → act → observe → verify externally → correct or stop`.
+- Tools with contracts, working memory and rules for keeping it current.
+- Independent verification mechanisms, an operator, checkpoints and interruption with escalation.
+- Execution isolation, permissions, an action log and recovery.
 
-Самооценка той же модели может быть полезным сигналом, но не считается независимой проверкой.
+Self-assessment by the same model can provide a useful signal but does not count as independent verification.
 
-## Данные, состояние и контекст
+## Data, state and context
 
-- Зафиксируй канонический источник состояния; не полагайся только на контекст разговора.
-- Версионируй инструкции, конфигурацию, модель и данные, необходимые для воспроизведения.
-- Не загружай весь доступный контекст без маршрутизации: укажи, что выбирается и как проверяется потеря критической детали.
+- Record the authoritative source of state. Conversation context alone is insufficient.
+- Version the instructions, configuration, model and data needed for reproduction.
+- Select relevant context before loading it. Specify what to select and how to detect the loss of a critical detail.
 
-## Инструменты и действия
+## Tools and actions
 
-Раздели чтение, обратимые изменения и необратимые действия. Применяй минимальные права, ограничение скорости и бюджета.
-Для каждого инструмента определи вход, выход, ошибки, предельное время ожидания, повтор, идемпотентность и проверку результата.
+Distinguish reads, reversible changes and irreversible actions. Apply least privilege, rate limits and budget limits.
+For each tool, define inputs, outputs, errors, timeout, retry policy, idempotency and result verification.
 
-Опасное или внешне значимое действие должно иметь одно из трёх:
+Apply one of three controls to each hazardous action or action with external consequences.
 
-- предварительное подтверждение человека;
-- технически проверяемое условие и безопасный автоматический предел;
-- запрет в данном уровне автономности.
+- Obtain prior human confirmation.
+- Require a technically verifiable condition and a safe automatic limit.
+- Prohibit the action at this autonomy level.
 
-## Проверка
+## Verification
 
-Подбирай по типу результата: схема/типы, компилятор/тест, контрольная сумма, инвариант, симуляция, независимая модель, специалист, наблюдение в среде. Работающий инструмент подтверждает исполнение, но не правильность цели или бизнес-логики.
+Match the check to the result. Options include a schema or types, compiler or tests, checksum, invariant, simulation, independent model, specialist or observation in the environment. A successful tool call confirms execution only. The goal and business logic still need verification.
 
-## Ошибки и длинная траектория
+## Errors in long sequences
 
-Ошибка раннего шага может перейти в последующие. Проектируй: проверку на критических границах, ограничение шагов/времени/стоимости, снимки состояния, возврат к подтверждённому, безопасное прекращение, передачу исключений человеку без потери контекста. Режимы сбоя — [detailed/architecture-errors.md](detailed/architecture-errors.md).
+Early errors can propagate to later steps. The design must include checks at critical boundaries, limits on steps, time and cost, state snapshots, rollback to a confirmed state, safe termination and handoff of exceptions to a human with context intact. See [detailed/architecture-errors.md](detailed/architecture-errors.md) for failure modes.
 
-## Наблюдаемость и управление
+## Observability and control
 
-Журнал: цель, входы, решения, вызовы инструментов, результаты проверок, изменения состояния, вмешательства, исход — без секретов и персональных данных. Определи сигналы деградации, пороги остановки, владельца инцидента, резервный процесс и порядок вывода из эксплуатации.
+Log the goal, inputs, decisions, tool calls, check results, state changes, interventions and outcome. Exclude secrets and personal data. Define degradation signals, stopping thresholds, the incident owner, fallback process and decommissioning procedure.
 
-## Мультиагентная система
+## Multi-agent system
 
-Добавляй субагента только при независимой роли, ясном контракте и проверяемом результате. Оркестратор не устраняет ошибки исполнителей: он добавляет маршрутизацию, передачу контекста и новые точки отказа. Определи каноническое состояние, владение подзадачами, разрешение конфликтов и конечный проверяющий механизм всей сборки.
+Add a subagent only for an independent role with a clear contract and a verifiable result. An orchestrator adds routing, context transfer and new failure points while executor errors remain possible. Define authoritative state, subtask ownership, conflict resolution and the final check of the combined result.

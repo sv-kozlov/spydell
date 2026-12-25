@@ -1,45 +1,45 @@
-# Артефакты Spydell TRIZ
+# Spydell TRIZ artifacts
 
-Без поручения на запись верни результат в чате. Далее описан состав запрошенных документов. Не создавай и не меняй `map.md` или отдельный `research.md`. Передай ведущему вывод и ссылки на существующие материалы.
+Unless asked to write files, return the result in chat. The sections below describe the requested documents. Do not create or change `map.md` or a separate `research.md`. Send the lead your conclusion and links to existing materials.
 
-## Если комплект Spydell существует
+## When a Spydell document set exists
 
-- Прочитай `map.md` и только связанные с задачей целевые файлы.
-- Создай или обнови `triz.md` рядом с ними; для нескольких независимых задач — `triz-<slug>.md`.
-- Не переписывай `concept.md`, `requirements.md`, `proposal.md` и другие документы без отдельного запроса.
-- Передай ведущему строку со ссылкой и формулировкой противоречия.
+- Read `map.md` and only those target files relevant to the task.
+- Create or update `triz.md` alongside them. For several independent problems, use `triz-<slug>.md`.
+- Rewriting `concept.md`, `requirements.md`, `proposal.md` or other documents requires a separate request.
+- Send the lead one line with a link and a statement of the contradiction.
 
-## Если комплекта нет
+## When no document set exists
 
-Размести запрошенный `triz.md` по [единому правилу](../../../artifacts.md#размещение).
+Place the requested `triz.md` according to the [shared rule](../../../artifacts.md#location).
 
-Если пользователь просит только ответ в чате или проекта нет, документ можно не создавать: дай тот же состав разделов в ответе.
+If the user requests only a chat answer or there is no project, you may skip the document and give the same sections in the answer.
 
-## Структура `triz.md`
+## Structure of `triz.md`
 
 ```markdown
-# ТРИЗ: <задача>
+# TRIZ: <problem>
 
-## Задача и ограничения
-## Цепочка причин и ключевой недостаток
-<!-- только если задача поставлена симптомом -->
-## Ресурсы
-<!-- включая системный оператор -->
-## ИКР
-## Противоречия
-<!-- ТП1, ТП2, физическое противоречие -->
-## Перенос из других областей
-## Концепции
-<!-- по каждой: снимаемое противоречие и ресурс; механизм; что изменить; главный риск; эксперимент и порог -->
-## Проверка предметных фактов
-## Что делать первым
-## Открытые вопросы решения
+## Problem and constraints
+## Causal chain and key drawback
+<!-- only if the problem is stated as a symptom -->
+## Resources
+<!-- including the system operator -->
+## IFR
+## Contradictions
+<!-- TC1, TC2, physical contradiction -->
+## Transfer from other fields
+## Concepts
+<!-- for each: contradiction resolved and resource, mechanism, what to change, main risk, experiment and threshold -->
+## Domain fact check
+## What to do first
+## Open questions requiring a decision
 ```
 
-Не создавай пустые разделы ради симметрии; раздел без содержания замени одной строкой с причиной.
+Replace any section that would be empty with one line explaining why. Avoid empty sections added for symmetry.
 
-## Сообщение в чате
+## Chat message
 
-В прямом ответе оставь физическое противоречие (или острое техническое), до трёх лучших концепций с главным риском каждой, рекомендацию «что первым» и ссылку на `triz.md` при наличии.
+In a direct answer, give the physical contradiction (or sharply defined technical contradiction), up to three top concepts with the main risk of each, a recommendation on what to do first and a link to `triz.md` if available.
 
-При передаче работы верни ведущему формулировку противоречия, ранжированные концепции, открытые вопросы решения и ссылку на `triz.md` при наличии.
+At handoff, send the lead the statement of the contradiction, ranked concepts, open questions requiring a decision and a link to `triz.md` if available.

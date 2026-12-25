@@ -134,7 +134,7 @@ class ResourceEditorTests(unittest.TestCase):
         before = edit(self.project, 'demo', item)
         result = edit(self.project, 'demo', {**item, 'mode': 'update', 'revision': before['revision'], 'dependencies': []})
         self.assertEqual(result['id'], '1.2')
-        self.assertIn('1.2 <a id="task-1-2"></a> Follow-up. Зависит от — нет.',
+        self.assertIn('1.2 <a id="task-1-2"></a> Follow-up. Depends on none.',
                       (self.root / item['path']).read_text())
 
     def test_dependency_edit_keeps_quoted_basis_unchanged(self):
@@ -148,7 +148,27 @@ class ResourceEditorTests(unittest.TestCase):
         result = edit(self.project, 'demo', {
             **item, 'mode': 'update', 'revision': before['revision'], 'dependencies': []})
         self.assertTrue(result['changed'])
-        self.assertIn('Basis: "проверка зависит от 1.1. Затем продолжить". Зависит от — нет.', path.read_text())
+        self.assertIn('Basis: "проверка зависит от 1.1. Затем продолжить". Depends on none.', path.read_text())
+
+    def test_dependency_edit_keeps_offsets_and_rejects_text_injection(self):
+        path = self.base / "tasks.md"
+        prefix = ('[профили: user] [обязательные-навыки.verify: spydell-qa] '
+                  'Execution: light/low; Parallel: none; Basis: "Depends on 9.9.".')
+        path.write_text(path.read_text().replace('Follow-up. Зависит от 1.1.',
+                                                 f'Follow-up. {prefix} Зависит   от —   нет. Tail.'))
+        item = {**self.obj("task"), "id": "1.2"}
+        before = edit(self.project, "demo", item)
+        patch = dict(item, mode="update", revision=before["revision"])
+        original = path.read_bytes()
+        for old, new in (("нет", "1.1"), ("Follow-up", "Extra. Depends on 1.1")):
+            with self.assertRaises(StateError):
+                edit(self.project, "demo", dict(patch, replacements=[dict(old=old, new=new)]))
+            self.assertEqual(path.read_bytes(), original)
+        result = edit(self.project, "demo", dict(patch, dependencies=["1.1"]))
+        self.assertTrue(result["changed"])
+        self.assertIn(f"{prefix} Depends on 1.1. Tail.", path.read_text())
+        self.assertFalse(edit(self.project, "demo", dict(
+            patch, revision=result["revision"], dependencies=["1.1"]))["changed"])
 
     def test_simultaneous_updates_of_same_revision_do_not_overwrite(self):
         item = self.obj('task')

@@ -317,7 +317,7 @@ artifacts:
         unavailable, leave numbering unresolved and continue independent work.
       - Tasks should be small enough to complete in one session
       - For a new plan include only direct blockers in every task description:
-        `Зависит от 1.1, 1.2.` or `Зависит от — нет.`. Keep stable numbers, observable
+        `Depends on 1.1, 1.2.` or `Depends on none.`. Keep stable numbers, observable
         outcomes, scenario references, tests and docs in the same task.
         Preserve legacy sequential plans. Never mix the formats or keep a second graph.
       - Track implementation and verification work that can be completed before
@@ -343,13 +343,12 @@ artifacts:
         carries neither. A final group is for integration checks only, not for
         the tests and docs an earlier group owed.
       - For the "Integrated Wave Acceptance" group, follow
-        Spydell MCP ask source=guide, action=verify, question="пункты приёмки в плане" (wave-review.md).
+        Spydell MCP ask source=guide, action=verify, question="acceptance items in the plan" (wave-review.md).
       - End each task group heading with an execution hint for whoever runs it:
         `— <class>/<effort>, group <letter>`, where class is strong, medium or light
-        (сильная, средняя, лёгкая) and effort is low, medium, high or max (низкий, средний,
-        высокий, максимальный). A shared letter is only a hint, not proof of independence; confirm parallel execution
+        and effort is low, medium, high or max. A shared letter is only a hint, not proof of independence; confirm parallel execution
         according to skills/spydell/references/orchestration.md (Spydell MCP ask source=guide,
-        action=tasks, question="перед каждой задачей"). A group that builds on another gets a later letter.
+        action=tasks, question="before each task"). A group that builds on another gets a later letter.
         Name a class and effort, never a model: the environment maps them to a model.
 
       For each new task, record its execution recommendation, parallel candidates and rationale
@@ -361,10 +360,10 @@ artifacts:
       ```
       # Tasks
 
-      ## 1. Restore a saved record — средняя/высокий, group A
+      ## 1. Restore a saved record — medium/high, group A
 
-      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Execution: medium/medium; Parallel: none; Basis: shared storage contract. Зависит от — нет.
-      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Execution: medium/medium; Parallel: none; Basis: uses the confirmed API. Зависит от 1.1.
+      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Execution: medium/medium; Parallel: none; Basis: shared storage contract. Depends on none.
+      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Execution: medium/medium; Parallel: none; Basis: uses the confirmed API. Depends on 1.1.
       ```
 
       When applicable, append workflow follow-up as plain bullets, for example:
@@ -384,7 +383,7 @@ apply:
   requires: [proposal, specs, design, tasks]
   tracks: tasks.md
   instruction: |
-    Obtain Spydell's implementation rules through MCP ask with source=guide, action=implement and question="допуск".
+    Obtain Spydell's implementation rules through MCP ask with source=guide, action=implement and question="eligibility".
     Read all returned pages. Use the engineering guide before starting each task and review
     the result against the same criteria before marking it complete. If missing, use
     Spydell MCP ask with source=guide, action=implement and question=engineering.

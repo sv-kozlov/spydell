@@ -41,22 +41,22 @@ Decisions and unknowns / degree of certainty
 Predecessor -> required outcome -> why needed -> readiness criterion
 Dependency type / start, integration or release / evidence and confirmation owner
 Wave / resulting state / conditions for parallel work
-Исполнение: <class>/<effort>
-Параллельно с: <slice IDs>
+Execution: <class>/<effort>
+Parallel with: <slice IDs>
 OpenSpec change / capabilities (ADDED or MODIFIED) / current source revisions / post-implementation checks
 ```
 
 The states `candidate`, `needs-decision`, `ready-for-spec` and `ready-for-build` belong to the plan, separate from OpenSpec status. Preserve IDs when reordering.
 
 Keep the following machine-readable labels verbatim for `check.py` and the dashboard ([artifacts.md](../spydell/references/artifacts.md)).
-Under `## Срезы` use the columns `ID | Срез | Волна | Состояние | Предшественники | Change | Репозиторий` and optionally `Исполнение | Параллельно с`.
-Below the table, describe each slice in a `### <ID> — title` card. Identify open decisions there with `R<n>_Q<n>` codes. Without a table, the utility reads the card fields `Предшественник:`, `Состояние:`, `Волна:`, `Change:`, `Исполнение:` and `Параллельно с:`.
+Under `## Slices` use the columns `ID | Slice | Wave | State | Predecessors | Change | Repository` and optionally `Execution | Parallel with`.
+Below the table, describe each slice in a `### <ID> — title` card. Identify open decisions there with `R<n>_Q<n>` codes. Without a table, the utility reads the card fields `Predecessor:`, `State:`, `Wave:`, `Change:`, `Execution:` and `Parallel with:`.
 
 ## Wave execution plan
 
 For the wave entering implementation, add a roadmap section listing parallel slices and why they are independent (check paths, contracts, migrations and environment using [orchestration.md](../spydell/references/orchestration.md)), concurrent executor count, the wave lead's class and effort, and the trust level for any autonomous run.
-On each slice card, put `Исполнение: <class>/<effort>` and `Параллельно с: <ID>` on separate lines. List only same-wave slices without a predecessor relationship.
-Use the exact class values `сильная`, `средняя`, `лёгкая` (strong, medium, light) and effort values `низкий`, `средний`, `высокий`, `максимальный` (low, medium, high, max). For example, write `Исполнение: средняя/высокий`.
+On each slice card, put `Execution: <class>/<effort>` and `Parallel with: <ID>` on separate lines. List only same-wave slices without a predecessor relationship.
+Use the exact class values `strong`, `medium`, `light` and effort values `low`, `medium`, `high`, `max`. For example, write `Execution: medium/high`.
 Specify class and effort. The execution environment's `models.md` selects the model. Distinguish logical parallelism before technical design from confirmed parallelism afterward.
 
 ## Capability map

@@ -12,11 +12,9 @@ def matrix(directory, task_ids, *, index=None):
     rows = []
     for item in sorted(links, key=lambda x: (x.path, x.line)):
         for location, data in links[item] or [(None, {})]:
-            if "profile" in data and "профиль" in data:
-                issues.append(f"{location} — оставьте один столбец профиля")
             test = trace.test_name(data)
             checks, notes = index.checks(test) if test else ({}, [])
-            raw = data.get("задачи", data.get("tasks", "")).strip()
+            raw = data.get("tasks", "").strip()
             numbers = [n.strip() for n in raw.split(",")] if raw else []
             source = "acceptance/" + location if location else item.location
             if task_ids and not numbers:
@@ -27,8 +25,7 @@ def matrix(directory, task_ids, *, index=None):
                 issues.append(f"{source} — проверить номера задач «{raw}»")
             rows.append(
                 {
-                    **({"profile": data.get("profile", data.get("профиль", ""))}
-                       if "profile" in data or "профиль" in data else {}),
+                    **({"profile": data["profile"]} if "profile" in data else {}),
                     "path": item.path,
                     "requirement": item.requirement,
                     "scenario": item.title,
@@ -38,9 +35,7 @@ def matrix(directory, task_ids, *, index=None):
                     "test": test,
                     "checks": list(checks),
                     "unresolved": list(notes),
-                    "implementation": data.get(
-                        "где реализовано", data.get("implementation", "")
-                    ),
+                    "implementation": data.get("implementation", ""),
                 }
             )
     return rows, issues

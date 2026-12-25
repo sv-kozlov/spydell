@@ -1,8 +1,8 @@
-# Типы и границы TypeScript. Примеры
+# TypeScript types and boundaries examples
 
-[К справочнику](../typescript-and-quality.md) · [Лицензия](../LICENSE.txt)
+[Back to the guide](../typescript-and-quality.md) · [License](../LICENSE.txt)
 
-Фрагменты из исходного руководства на английском. Пометки Good и Bad передают оценку автора примера. Это материал для разбора, включая намеренные ошибки. Код не проверен на вашем проекте. Выбор библиотек, сроки и числа в примерах не задают требований.
+These excerpts come from the original English guide. The Good and Bad labels reflect the example author's assessment. The material includes deliberate mistakes for analysis. The code has not been tested in your project. Library choices, timeframes, and numbers in the examples impose no requirements.
 
 ### Good — Strict tsconfig
 ```json

@@ -1,47 +1,48 @@
-# Проверка архитектурного решения
+# Verifying an architecture decision
 
-До зависимой разработки разбери каждый существенный риск по сценарию и принятому требованию. В дизайне оставь решение и ссылку на проверку. При поручении только на спецификацию верни разбор и план опыта без запуска.
+Before dependent development starts, analyze each material risk against the scenario and the accepted requirement. Record the decision and a link to the check in the design. For specification-only work, return the analysis and experiment plan without running it.
 
-## Инвариант и восстановление
+## Invariant and recovery
 
-Назови исходное состояние, допустимый итог и запрещённый эффект. Пройди обычный путь, остановку на смене владельца данных, гонку и восстановление. Для каждого события заполни строку по образцу. Укажи, где после сбоя можно независимо узнать итог.
+State the initial condition, allowed outcome, and forbidden effect. Walk through the normal path, a halt during transfer of data ownership, a race, and recovery. Fill in one row per event as shown below. Identify where to verify the outcome independently after a failure.
 
-Пример для заказа. По договору один ключ операции `K` даёт ровно один заказ. Клиент хранит ключ до получения номера. Номер и ключ записываются вместе, хранилище обеспечивает уникальность ключа.
+In this example, the contract guarantees exactly one order per operation key `K`. The client retains the key until it receives an order number. The store saves the number and key together and enforces key uniqueness.
 
-| Событие | Что знает клиент | Что сохранил поставщик | Допустимое действие и наблюдение |
+| Event | What the client knows | What the provider has stored | Allowed action and observation |
 |---|---|---|---|
-| Отправка | Есть K, номера нет | Заказа ещё нет | Создать заказ, после фиксации вернуть номер |
-| Остановка после фиксации до ответа | Исход неизвестен | Заказ №1 с K | Запросить итог по K. В списке один заказ |
-| Два обработчика одновременно принимают повтор | Повторён K | Обе вставки отклонены по уникальности K | Оба читают №1 по K и возвращают его |
-| Повторный вход после перезапуска | Получен №1 | Одна пара K и №1 | Сверить номер и количество заказов через отдельное чтение |
+| Submission | Has K, no number | No order yet | Create the order and return the number after commit |
+| Halt after commit but before the response | Outcome unknown | Order #1 with K | Query by K. The list shows one order |
+| Two handlers accept retries concurrently | Reused K | Both inserts rejected because K must be unique | Both look up #1 by K and return it |
+| Return after restart | Received #1 | One pair of K and #1 | Verify the number and order count with a separate read |
 
-Попробуй нарушить инвариант. Если ключ пишется отдельно после заказа, остановка между записями оставит заказ без ключа. Повтор создаст второй заказ. При отсутствии защиты верни архитектору эту последовательность до зависимой разработки.
+Try to break the invariant. If the key is written separately after the order, a halt between writes leaves an order without a key. A retry creates a second order. If no safeguard exists, send this sequence back to the architect before dependent development starts.
 
-Для опыта используй изолированный стенд с действующим хранилищем проекта. Останови первый обработчик сразу после фиксации, сведи два повтора у барьера перед записью. После перезапуска сравни ответы, число записей и внешних эффектов с договором. Для внешнего эффекта проверь защиту у получателя. Уникальность строки покрывает только запись. Сохрани воспроизведение дефекта как интеграционный тест.
+Use an isolated test environment with the project's actual data store. Halt the first handler immediately after commit and synchronize two retries at a barrier just before the write. After restart, compare responses, record count, and number of external effects with the contract. For an external effect, check the safeguard at the receiver. Row uniqueness covers only the write. Preserve the defect reproduction as an integration test.
 
-## Бюджет восстановления
+## Recovery budget
 
-Если решение зависит от времени восстановления, найди согласованный порог, единицы,
-источник и владельца. Зафиксируй нагрузку, момент отказа, наблюдаемый сигнал восстановления,
-окно измерения и условия остановки. Назначь опыт на стенде. Схема даёт гипотезу о задержке.
-До согласования порога сообщай только измерение и условия, без вывода о соблюдении бюджета.
+If the decision depends on recovery time, find the agreed threshold, units,
+source, and owner. Record the load, failure time, observable recovery signal,
+measurement window, and stop conditions. Schedule an experiment in the test environment.
+A diagram supports a latency hypothesis. Until the threshold is agreed, report only
+the measurement and conditions. Leave budget compliance open.
 
-Пример плана для заказа. На чистом стенде после обнаружения остановки обработчика
-запусти два одновременных повтора K. Измерь по монотонным часам время в миллисекундах
-от обнаружения до получения обоих номеров и контрольного чтения. Окно — одна такая серия.
-При дубле, расхождении номеров или тайм-ауте останови опыт и разбери отказ.
-Быстрый ответ с дублем не подтверждает восстановление. Это время не включает задержку
-обнаружения сбоя. Порог для примера владелец сервиса ещё не согласовал.
+For the order example, start with a clean test environment. When you detect the handler
+halt, launch two concurrent retries with K. Use a monotonic clock to measure milliseconds
+from detection until both numbers arrive and the verification read completes. Use one
+such sequence as the window. Stop and investigate any duplicate, number mismatch, or
+timeout. A fast response with a duplicate fails to demonstrate recovery. The measurement
+excludes failure detection time. The service owner has yet to agree on a threshold in this example.
 
-## Предел вывода
+## Limits of the conclusions
 
-К каждому выводу приложи версию объекта, условия и источник наблюдения. Пример разбора до испытаний.
+Attach the subject's version, conditions, and source of observation to each conclusion. Here is a pre-test analysis.
 
-| Объект | Что можно заключить | Что осталось проверить |
+| Subject | Supported conclusion | Remaining checks |
 |---|---|---|
-| Проект решения | Таблица показывает, как пережить потерю ответа | Сохраняет ли выбранная БД ключ и заказ вместе |
-| Модель | Стрелка от обработчика к хранилищу показывает запланированную связь | Фактический вызов и атомарность |
-| Опыт | План выше проверяет одну гонку на стенде | До запуска результата нет. Затем вывод ограничен проверенными условиями |
-| Рабочая сборка | Без прогона реализация не проверена | Повторить путь через настоящего клиента на общей версии и сверить эффект |
+| Proposed design | The table shows how to handle a lost response | Does the chosen database save the key and order together? |
+| Model | An arrow from the handler to the store shows the planned relationship | Actual call and atomicity |
+| Experiment | The plan above tests one race in a test environment | Results are unavailable until execution. Conclusions then apply only to the tested conditions |
+| Working build | The implementation remains unverified until tested | Repeat the path with the real client on the shared version and verify the effect |
 
-Для каждого допущения укажи владельца, последствие ошибки, срок ответа и границу вывода. Например, владелец клиента до утверждения повтора проверяет, переживёт ли K перезапуск. При потере K возможен дубль, разбор покрывает лишь повтор с сохранённым K.
+For every assumption, identify the owner, consequences if wrong, response deadline, and limits of the conclusion. For example, the client owner checks whether K survives a restart before approving retries. Losing K can produce a duplicate, so the analysis covers only retries that retain K.

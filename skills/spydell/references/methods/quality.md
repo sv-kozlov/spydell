@@ -1,21 +1,27 @@
-# Проверки по риску
+# Risk-based testing
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Проверка API потребителем
+<a id="проверка-api-потребителем"></a>
 
-При изменении API возьми минимальное реальное ожидание потребителя. Проверь его на тестовом двойнике по схеме и отдельно на совместимом поставщике. Проверь права, границы значений, неизвестные поля, отсутствие обязательного значения, машинный код ошибки и эффект отказа.
+## Consumer API testing
 
-Передай формально допустимое сообщение с неверной единицей или новым значением перечисления. Покажи, что проверка обнаруживает расхождение смысла. Сохрани версию схемы, пару участников, запрос, результат чтения и наблюдаемый эффект. Проверку по схеме без поставщика отметь отдельно.
+When an API changes, take the smallest real consumer expectation. Test it against a schema-based double and separately against a compatible provider. Check permissions, boundary values, unknown fields, a missing required value, the machine-readable error code and the effect of rejection.
 
-## Исследовательская сессия
+Send a syntactically valid message with the wrong unit or a new enum value. Show that the check detects the semantic mismatch. Save the schema version, both parties, the request, the read result and the observable effect. Mark schema-only checks without a provider separately.
 
-Если сценарии перечислены, а риск остаётся, сформулируй один вопрос, доступное время и признак ошибки. Выбери ось исследования — структура, функции, данные, окружение, операции или время. Меняй один фактор, затем исследуй их сочетания.
+<a id="исследовательская-сессия"></a>
 
-Например, прерви отправку переходом назад, затем повтори при смене сети. Отмечай последовательность, наблюдение и догадку отдельно. По завершении укажи найденные дефекты, проверенные границы, непроверенные ветки и следующий вопрос. Воспроизводимый сбой преврати в регрессионный пример.
+## Exploratory testing session
 
-## Нагрузочная проверка
+If risks remain after listing scenarios, define one question, the time available and a sign of failure. Choose a dimension to explore from structure, functions, data, environment, operations or time. Vary one factor, then explore combinations.
 
-Если решение зависит от пропускной способности, сначала задай нагрузку, смесь запросов, объём данных, прогрев, длительность и согласованные условия остановки на разрешённом стенде. Раздели обычный режим, всплеск, длительную работу и восстановление.
+For example, interrupt submission by navigating back, then repeat while switching networks. Record the sequence, observation and conjecture separately. At the end, list defects found, boundaries checked, untested branches and the next question. Turn a reproducible failure into a regression case.
 
-Сопоставь заданный и достигнутый поток, задержки по процентилям, ошибки, очередь и насыщение ресурсов на одном интервале. Проверь сам генератор нагрузки и учёт тайм-аутов. Измени один фактор и повтори. Укажи, что ограничило скорость и вернулась ли система к исходному режиму.
+<a id="нагрузочная-проверка"></a>
+
+## Load testing
+
+If the decision depends on throughput, first specify the load, request mix, data volume, warm-up, duration and agreed stopping conditions for an authorized test environment. Separate normal load, spikes, sustained operation and recovery.
+
+Compare target and achieved throughput, latency percentiles, errors, queue length and resource saturation over the same interval. Check the load generator itself and how it counts timeouts. Change one factor and repeat. State what limited throughput and whether the system returned to baseline.

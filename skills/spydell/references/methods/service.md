@@ -1,35 +1,45 @@
-# Данные и сервисы
+# Data and services
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Модель данных
+<a id="модель-данных"></a>
 
-Если два участника по-разному считают записи, сформулируй, что представляет один экземпляр, его идентичность, связи и допустимые состояния. Отдели идентификатор от изменяемого названия. Укажи источник справочника, правила отсутствия значения и судьбу ссылок после закрытия объекта.
+## Data model
 
-Проверь создание дубля, смену владельца, устаревшее значение справочника и запрещённый переход. Для каждого инварианта покажи место проверки, в том числе при конкурентной записи. Оставь связь от бизнес-правила к ограничениям хранения и наблюдаемому результату.
+If two parties count records differently, define what one instance represents, its identity, relationships and allowed states. Distinguish its identifier from its editable name. Specify the source of reference data, rules for missing values and what happens to references when the object closes.
 
-## Доступ к данным
+Test duplicate creation, a change of owner, an obsolete reference value and a forbidden transition. For each invariant, show where the system enforces it, including during concurrent writes. Link the business rule to storage constraints and the observable result.
 
-Для операции с несколькими записями проведи границу транзакции по единому бизнес-результату. Посмотри, кто может завершить её раньше времени. Прерви операцию между записями на разрешённой копии и проверь отсутствие частичного состояния.
+<a id="доступ-к-данным"></a>
 
-Для медленного чтения сравни число запросов при одной и многих строках, план на типичном объёме, ожидание соединения и общий лимит по экземплярам. Для кэша проверь истечение срока и устаревшее чтение. Выбирай изменение по измеренной причине. Миграцию оцени по [переходу версий](delivery.md#переход-версий).
+## Data access
 
-## Доставка события
+For an operation with multiple writes, draw the transaction boundary around a single business outcome. Check who can end the transaction prematurely. Interrupt the operation between writes on an authorized copy and check that no partial state remains.
 
-Если никто не обработает сообщение, выполнено ли обещание потребителю? Если нет, назови ответственного за действие, подтверждение и исход при истечении срока. Разбери случай недоступности получателя. Проверь, что публикация «заказ принят» сама по себе не подтверждает резерв товара.
+For a slow read, compare query counts for one row and many rows, inspect the plan at typical volume and check connection wait time and the total limit across instances. For a cache, test expiration and stale reads. Choose a change based on the measured cause. Assess migrations using [version migration](delivery.md#version-migration).
 
-Если изменение порождает событие, проверь разрыв между фиксацией данных и публикацией. Один из вариантов — сохранить запись для отправки в той же транзакции. На стороне получателя свяжи ключ повтора с эффектом атомарно либо обеспечь обнаружение и завершение незаконченного действия.
+<a id="доставка-события"></a>
 
-Повтори сообщение после сбоя до эффекта и после эффекта до подтверждения. Отдельно проверь запоздалый повтор, нарушение порядка в пределах ключа и несовместимое сообщение. Укажи срок распознавания повтора, условия изоляции сбойных сообщений, ответственного за разбор и проверку безопасного возврата в обработку.
+## Event delivery
 
-## Наблюдаемость сервиса
+If nobody processes the message, has the consumer received the promised outcome? If not, specify who owns the action, what confirms it and what happens at timeout. Examine the case where the recipient is unavailable. Check that publishing “order accepted” alone does not confirm stock reservation.
 
-Для важной операции определи долю хороших исходов, знаменатель, окно и источник целевого уровня. Отделяй попытки от операций. Для запросов сопоставь частоту, ошибки и задержку, для ресурса — использование, насыщение и ошибки.
+If a change produces an event, check the gap between committing data and publishing. One option is to save an outgoing record in the same transaction. On the receiving side, atomically bind the deduplication key to the effect or ensure that unfinished actions can be detected and completed.
 
-По одному тестовому сбою пройди от сигнала до трассировки и записи в журнале через границу очереди или сервиса. Проверь, что метки метрик ограничены по числу значений, идентификаторы не раскрывают данные, а сигнал ведёт к конкретному действию. Сопоставь обнаружение с реальным ухудшением результата.
+Replay the message after a failure before the effect, then after a failure between the effect and acknowledgment. Separately test a late duplicate, out-of-order delivery within a key and an incompatible message. Specify how long duplicates remain detectable, when to isolate failed messages, who investigates and how to verify safe reprocessing.
 
-## Границы сервисов
+<a id="наблюдаемость-сервиса"></a>
 
-Если предлагают вынести сервис, укажи владельца данных, совместно изменяемые правила, требования к независимому выпуску и допустимость временного расхождения. Сравни модуль внутри приложения с отдельным процессом на одном сценарии отказа.
+## Service observability
 
-Для каждой новой связи ответь, может ли вызывающий ждать и какой результат допустим при недоступности. Опиши промежуточное состояние переноса, способ сверки данных и измеримое условие удаления прежнего пути. Если разделение требует общей транзакции, покажи, кто сохраняет инвариант.
+For an important operation, define the proportion of good outcomes, denominator, window and source of the target level. Distinguish attempts from operations. For requests, compare rate, errors and latency. For resources, compare utilization, saturation and errors.
+
+Follow one test failure from the signal to the trace and log entry across a queue or service boundary. Check that metric labels have bounded cardinality, identifiers do not expose data and the signal leads to a specific action. Compare detection with the actual deterioration in outcomes.
+
+<a id="границы-сервисов"></a>
+
+## Service boundaries
+
+When someone proposes extracting a service, identify the data owner, rules that change together, independent release requirements and tolerance for temporary inconsistency. Compare an in-process application module with a separate process under the same failure scenario.
+
+For each new dependency, say whether the caller can wait and what outcome is acceptable during an outage. Describe the intermediate migration state, how to reconcile data and a measurable condition for removing the old path. If separation requires a shared transaction, show who preserves the invariant.

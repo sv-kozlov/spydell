@@ -1,11 +1,11 @@
-# Производительность веб-интерфейса
+# Web interface performance
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Медленны открытие, взаимодействие или стабилизация страницы.
+A page loads, responds, or stabilizes slowly.
 
-Раздели загрузку основного содержимого (LCP), реакцию на действие (INP) и сдвиги (CLS). Сопоставь полевые данные с воспроизводимым профилем при заданных устройстве, сети и кэше. Проверь состав сборки, отложенную загрузку маршрутов, место под изображения и повторные отрисовки.
+Distinguish main content loading (LCP), interaction responsiveness (INP), and layout shifts (CLS). Compare field data with a reproducible profile under specified device, network, and cache conditions. Check bundle composition, lazy route loading, reserved image space, and rerenders.
 
-**Проверка.** Измени одну причину. Повтори исходный сценарий и следующий переход, чтобы заметить перенесённую задержку. Для длинного списка проверь клавиатуру после виртуализации. Бюджет для CI выведи из замеров и цели проекта.
+**Check.** Change one contributing factor. Repeat the original scenario and the next navigation to detect any delay shifted downstream. For a long list, check keyboard use after virtualization. Derive a CI budget from measurements and the project goal.
 
-[Примеры и контрпримеры](examples/web-performance-and-bundling.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/web-performance-and-bundling.md) from the source materials. Check assumptions and library versions against the project.

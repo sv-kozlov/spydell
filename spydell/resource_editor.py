@@ -4,7 +4,7 @@ import hashlib
 import re
 from urllib.parse import urlsplit
 
-from . import graph, links, trace
+from . import graph, links, task_metadata, trace
 from .question_resources import _reference
 from .storage import _regular
 from .resource_writer import QA, TASK, guard_qa_table
@@ -13,7 +13,6 @@ from .state import StateError, identifier
 
 _REQUIREMENT = re.compile(r'^###\s+Requirement:\s*(.+?)\s*$', re.I)
 _CODE = re.compile(r'[A-Za-z]+\d+')
-_DEPENDENCY = re.compile(r'\bЗависит\s+от\s+(?:—\s+нет|\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)(?=\.(?:\s|$))', re.I)
 
 
 def _locate(path, kind, code):
@@ -140,8 +139,11 @@ def _replace(record, kind, changes):
             task = TASK.match(record)
             if not task or pos < task.end():
                 raise StateError('Номер и отметка задачи сохраняются')
-            dep = _DEPENDENCY.search(record)
-            if dep and pos < dep.end() and pos + len(old) > dep.start():
+            description, errors = task_metadata.graph_description(record)
+            if errors:
+                raise StateError('; '.join(errors))
+            if any(pos < end and pos + len(old) > start
+                   for start, end, _ in task_metadata.dependencies(description)):
                 raise StateError('Для зависимостей используйте dependencies')
         if kind == 'qa' and pos < record.find('|', 1) + 1:
             raise StateError('Идентификатор проверки сохраняется')
@@ -216,19 +218,26 @@ def edit(project, change, resource):
         if kind == 'task':
             from .assignments import task_settings
             task_settings(updated)
+            if changes:
+                before = task_metadata.dependencies(task_metadata.graph_description(record)[0])
+                after = task_metadata.dependencies(task_metadata.graph_description(updated)[0])
+                if [d[2] for d in before] != [d[2] for d in after]:
+                    raise StateError('Для зависимостей используйте dependencies')
         if 'dependencies' in resource:
             dependencies = resource['dependencies']
             if not isinstance(dependencies, list) or any(not isinstance(d, str) or not re.fullmatch(r'\d+(?:\.\d+)*', d) for d in dependencies) or len(set(dependencies)) != len(dependencies):
                 raise StateError('Проверьте зависимости')
-            from .task_metadata import graph_description
-            description, metadata_errors = graph_description(updated)
+            description, metadata_errors = task_metadata.graph_description(updated)
             if metadata_errors:
                 raise StateError('; '.join(metadata_errors))
-            match = _DEPENDENCY.search(description)
-            if not match or len(_DEPENDENCY.findall(description)) != 1:
+            fields = task_metadata.dependencies(description)
+            if len(fields) != 1 or fields[0][2] is None:
                 raise StateError('Нужно однозначное поле зависимостей')
-            value = 'Зависит от ' + (', '.join(dependencies) if dependencies else '— нет')
-            updated = updated[:match.start()] + value + updated[match.end():]
+            left, right, _ = fields[0]
+            suffix = updated[right:]
+            if not suffix.startswith('.'):
+                suffix = '.' + suffix
+            updated = updated[:left] + task_metadata.dependency_text(dependencies) + suffix
             from .task_files import files as task_files
             tracked = task_files(root, change)
             all_tasks = [item for source in tracked for item in _tasks(source)]

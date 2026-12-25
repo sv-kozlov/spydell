@@ -1,11 +1,11 @@
-# Применение модели
+# Model serving and inference
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Выбираешь между запросом к сервису, пакетным расчётом и потоком данных.
+You are choosing between a service request, batch processing, and streaming.
 
-Укажи ограничения задержки, объёма, свежести и доступности. Версионируй входы, преобразования, модель и результат совместно. Для сервиса проверь загрузку и прогрев, для пакета — возобновление и частичный результат, для потока — опоздание и дубли. Определи поведение при отказе.
+Specify latency, volume, freshness, and availability constraints. Version inputs, transformations, model, and output together. For a service, check loading and warm-up. For batches, check resumption and partial results. For streams, check late and duplicate data. Define failure behavior.
 
-**Проверка.** Сравни экспорт и исходную модель на фиксированном наборе в заданном допуске. Воспроизведи недоступность, неверную схему и превышение времени. Проверь видимость отказа и возврат предыдущего совместимого комплекта.
+**Check.** Compare the export with the source model on a fixed dataset within the specified tolerance. Reproduce unavailability, an incorrect schema, and a timeout. Check that the failure is visible and the previous compatible set can be restored.
 
-[Примеры и контрпримеры](examples/model-serving-and-inference.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/model-serving-and-inference.md) from the source materials. Check assumptions and library versions against the project.

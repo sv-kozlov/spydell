@@ -133,11 +133,11 @@ def reports(path, info):
             except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
                 issues.append("Не удалось проверить results.json")
     elif qa:
-        rows = check.table_rows(prose(read(qa)))
-        info["qa"] = qa_counts(((row.get("id") or row.get("кейс") or next(iter(row.values()), ""),
-                                check.column(row, "статус", "status") or row.get("результат", ""))
-                               for row in rows if check.column(row, "статус", "status") is not None
-                               or "результат" in row), issues)
+        rows = check.normalized_rows(prose(read(qa)))
+        info["qa"] = qa_counts(((row.get("id") or row.get("case") or next(iter(row.values()), ""),
+                                row.get("status") or row.get("result", ""))
+                               for row in rows if row.get("status") is not None
+                               or "result" in row), issues)
     if acceptance.exists() or results.is_file() or issues:
         info["acceptance"] = {"issues": issues}
 
@@ -206,7 +206,9 @@ def question_text(text):
         if not header.startswith("### ") or not check.VALID_CODE.fullmatch(code):
             lines.append(block)
             continue
-        if re.search(r"(?im)^\*\*Статус:\*\*\s*(?:отвечен|решение владельца|закрыт|решён)\b", body):
+        if any(check.field_name(label) == "status"
+               and check.field_value(status) in ("answered", "owner decision", "closed", "resolved")
+               for label, status in re.findall(r"(?m)^\*\*([^:\n]+):\*\*[ \t]*([^.,;!\n]+)", body)):
             continue
         description = next((line for line in body.splitlines() if line.startswith("**№")), "")
         lines.append(f"- {code} {description}")
@@ -218,9 +220,10 @@ def section_items(text, *, actions=None):
     items = []
     text = prose(text)
     for row in check.table_rows(text):
-        if actions is not None and row.get("статус", "").casefold() in ("закрыт", "отвечен", "решён", "closed", "answered"):
+        labels = {check.field_name(k): check.field_value(v) for k, v in row.items()}
+        if actions is not None and labels.get("status") in ("closed", "answered", "resolved"):
             continue
-        target = actions if actions is not None and row.get("тип", "").casefold() in ("действие", "task", "action") else items
+        target = actions if actions is not None and labels.get("type") in ("task", "action") else items
         values = [value for key, value in row.items() if key != "_mismatch" and value]
         if values:
             joined = " · ".join(values)
@@ -230,7 +233,7 @@ def section_items(text, *, actions=None):
         stripped = line.strip()
         if stripped.startswith(("- ", "* ")):
             body = stripped[2:].strip()
-            if body.lower() in ("нет", "нет.", "—") or re.match(r"\[[xX]\]", body):
+            if body.lower() in ("нет", "нет.", "none", "none.", "—") or re.match(r"\[[xX]\]", body):
                 continue
             codes = check.CODE.findall(body)
             items.append({"code": codes[0] if codes else "", "text": body})
@@ -293,7 +296,7 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
                 if locate_change(name, roots)[1]:
                     slice_["change"] = name
                     break
-    frontier_text = check.find_section(found, "Открытый фронтир") or check.find_section(found, "Открытые вопросы") or ""
+    frontier_text = check.find_section(found, "Open frontier") or check.find_section(found, "Open questions") or ""
     actions = []
     frontier = section_items(question_text(frontier_text), actions=actions)
     open_codes = {item["code"] for item in frontier if item["code"]}
@@ -340,7 +343,7 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
         check.check_map(map_path, issues)
     if roadmap_text:
         check.check_roadmap(roadmap_path, map_path if map_text else None, issues)
-    decisions = section_items(check.find_section(found, "Принятые решения") or check.find_section(found, "решения") or "")
+    decisions = section_items(check.find_section(found, "Accepted decisions") or check.find_section(found, "Decisions") or "")
     live = {record["change"]["path"]: record for record in records
             if record["status"] not in ("dropped", "archived") and record["tasks"]}.values()
     tasks_total = sum(record["tasks"]["total"] for record in live)
@@ -351,10 +354,10 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
         "generated": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "initiative": title, "set": str(set_dir),
         "summary": {
-            "state": first_lines(check.find_section(found, "Состояние") or ""),
-            "next": first_lines(check.find_section(found, "Следующий шаг") or ""),
-            "verdict": first_lines(check.find_section(found, "Общий вердикт") or "", 300),
-            "contract": first_lines(check.find_section(found, "Контракт прогона") or "", 600),
+            "state": first_lines(check.find_section(found, "State") or ""),
+            "next": first_lines(check.find_section(found, "Next step") or ""),
+            "verdict": first_lines(check.find_section(found, "Overall verdict") or "", 300),
+            "contract": first_lines(check.find_section(found, "Run contract") or "", 600),
         },
         "kpis": {
             "slices": len(records),
@@ -369,8 +372,8 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
         "slices": records,
         "frontier": frontier, "actions": actions,
         "recentDecisions": decisions[-8:],
-        "team": table_section(found, "Команда"),
-        "sessions": table_section(found, "Сессии"),
+        "team": table_section(found, "Team"),
+        "sessions": table_section(found, "Sessions"),
         "runLog": [] if packages is not None else table_section({"log": read(set_dir / "run-log.md")}, "log")[-40:],
         "issues": issues,
         "openspec": {"roots": [str(root) for root in roots], "cli": bool(use_cli and shutil.which("openspec"))},

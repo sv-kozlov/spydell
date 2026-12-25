@@ -1,23 +1,29 @@
-# Потребность и выпуск
+# User needs and release
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Исследование потребности
+<a id="исследование-потребности"></a>
 
-Когда предложена функция, восстанови последний реальный случай. Что запустило действие, как человек справился, чем пожертвовал, по чему понял, что закончил? Отдели наблюдение и цитату от объяснения. На карте «результат → затруднение → варианты → проверка» оставь текущий способ как вариант сравнения.
+## User needs research
 
-Для спорной ветки назови свидетельство, при котором её отбросишь. Интервью о прошлом проверяет проблему, прототип — понимание действия. Прекрати исследование, когда следующий ответ уже не меняет выбор, или укажи, какой выбор остаётся открытым.
+When someone proposes a feature, reconstruct the most recent real case. What triggered the action, how did the person manage, what did they give up and how did they know they were done? Separate observations and quotes from interpretations. Keep the current approach as a baseline on the “outcome → obstacle → options → test” map.
 
-## Проверка продуктовой гипотезы
+For a disputed branch, identify evidence that would rule it out. Interviews about past events test whether the problem exists. A prototype tests whether people understand the action. Stop when another answer no longer changes the choice, or state which choice remains open.
 
-Свяжи цель с наблюдаемым действием участника и сроком. Кто ещё может помешать результату и как? Сравни предложенную функцию с изменением существующего процесса. Отбрось вариант, который не меняет нужного действия. Для оставшихся найди решающее допущение и самую дешёвую проверку, способную его опровергнуть.
+<a id="проверка-продуктовой-гипотезы"></a>
 
-Например, перед автоматическими напоминаниями проверь просроченные заявки. Если согласующий уже открывает их вовремя, но ждёт обязательное вложение, проверь сбор вложения при подаче.
+## Testing a product hypothesis
 
-Оцени верхнюю границу пользы по числу подходящих случаев и устранимой доле потерь. Если из 1000 попыток 80 сорвались и только 20 связаны с выбранной причиной, предел улучшения — 20 из 1000. Сравни предел со стоимостью решения. До проверки задай исходы «продолжить», «изменить» и «остановить».
+Connect the goal to an observable action by a participant and a deadline. Who else could prevent the outcome, and how? Compare the proposed feature with a change to the existing process. Discard any option that leaves the target action unchanged. For each remaining option, find the critical assumption and the cheapest test that could disprove it.
 
-## Решение после запуска
+For example, before adding automatic reminders, examine overdue requests. If the approver already opens them on time but waits for a required attachment, test collecting the attachment at submission.
 
-При выпуске свяжи обещание, доступную аудиторию, наблюдаемое использование и побочный ущерб. Проверь, что метрика приходит с нужной версии и отличает доступ к функции от её использования. Уточни, кто может приостановить расширение доступа.
+Estimate the upper bound on benefit from the number of eligible cases and the preventable share of losses. If, out of 1000 attempts, 80 failed and only 20 relate to the selected cause, the maximum improvement is 20 out of 1000. Compare that limit with the cost of the solution. Before testing, define the outcomes that mean “continue”, “change” and “stop”.
 
-После согласованного окна сопоставь результаты с исходным уровнем и защитными показателями. Раздели дефект, слабую пользу и нехватку наблюдений. Зафиксируй решение о расширении, доработке, остановке либо новом измерении вместе с причиной и условием пересмотра.
+<a id="решение-после-запуска"></a>
+
+## Decision after launch
+
+At release, connect the promise, eligible audience, observed use and unintended harm. Check that the metric comes from the intended version and distinguishes access to the feature from actual use. Clarify who can pause the rollout.
+
+After the agreed window, compare results with the baseline and guardrail metrics. Distinguish a defect, limited benefit and insufficient observations. Record the decision to expand, revise, stop or measure again, along with the reason and the condition for reconsideration.

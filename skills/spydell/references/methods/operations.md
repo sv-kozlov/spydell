@@ -1,15 +1,19 @@
-# Инциденты и технический долг
+# Incidents and technical debt
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Разбор инцидента
+<a id="разбор-инцидента"></a>
 
-После сбоя восстанови шкалу времени с часовым поясом по свидетельствам. Различи начало воздействия, обнаружение, локализацию и фактическое восстановление. Оцени масштаб и отметь неизвестные интервалы. Разбери исходный отказ, распространение и пропущенный сигнал без персональных обвинений.
+## Incident analysis
 
-Для каждого существенного фактора найди барьер, который изменил бы исход. Для принятой меры укажи владельца, согласованный срок или условие возврата и воспроизводимую проверку. Закрой меру после свидетельства, что аналогичный сбой предотвращён, обнаружен раньше или ограничен по масштабу.
+After a failure, reconstruct the timeline from evidence and include the time zone. Distinguish onset of impact, detection, containment and actual recovery. Estimate the extent of the impact and mark unknown intervals. Analyze the initial failure, propagation and missed signal without blaming individuals.
 
-## Цена технического долга
+For each material factor, identify a safeguard that would have changed the outcome. For each agreed action, name an owner, an agreed deadline or condition for revisiting it, and a reproducible check. Close the action once evidence shows that a similar failure is prevented, detected earlier or limited in scope.
 
-Когда предлагают отложить исправление, отдели текущий дефект от будущего риска и регулярной стоимости обхода. Сопоставь частоту × затраты за период с разовой стоимостью исправления. Для неопределённых потерь укажи диапазон и обоснование.
+<a id="цена-технического-долга"></a>
 
-Сравни устранение, ограничение последствий и осознанное сохранение долга. Назови событие пересмотра, владельца и наблюдаемое условие закрытия. Например, для ручной сверки после выпуска проверь, исчезла ли она на следующем выпуске и осталась ли обнаружимой прежняя ошибка.
+## Cost of technical debt
+
+When someone proposes deferring a fix, distinguish the current defect, future risk and recurring cost of the workaround. Compare frequency × cost per occurrence over a given period with the one-time cost of a fix. For uncertain losses, give a range and explain its basis.
+
+Compare eliminating the debt, limiting its impact and deliberately retaining it. Name the trigger for reconsideration, the owner and an observable condition for closure. For example, for manual reconciliation after a release, check whether the next release eliminates that work while keeping the original error detectable.

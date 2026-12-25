@@ -1,11 +1,11 @@
-# Инженерные практики и ревью
+# Engineering practices and review
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Повторяются одни и те же замечания или проверки блокируют выпуск без понятной причины.
+The same feedback keeps recurring, or checks block a release for unclear reasons.
 
-Различай блокирующий дефект, рекомендацию и вопрос. Для блокирующего замечания покажи нарушенное требование, воспроизведение и критерий снятия. Для повторяющихся случаев проверь возможность перенести правило в автоматическую проверку. Для временного флага укажи владельца, условие снятия и поведение обоих состояний.
+Distinguish blocking defects, recommendations, and questions. For a blocker, show the violated requirement, how to reproduce the issue, and what would clear it. For recurring issues, check whether you can automate the rule. For a temporary flag, specify the owner, removal condition, and behavior in both states.
 
-**Проверка.** Проведи через проверку заведомо неверный и корректный примеры. Убедись, что обязательное правило различает их, рекомендации остаются видимыми, а исключение имеет основание и условие пересмотра.
+**Check.** Run a known incorrect example and a correct one through the check. Verify that the mandatory rule distinguishes them, recommendations remain visible, and any exception has a rationale and a condition for reconsideration.
 
-[Примеры и контрпримеры](examples/engineering-practices.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/engineering-practices.md) from the source materials. Check assumptions and library versions against the project.

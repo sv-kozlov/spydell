@@ -1,50 +1,50 @@
-# Работа в нескольких репозиториях
+# Working across repositories
 
-Применяй, когда изменение затрагивает больше одного git-репозитория: воркспейс из нескольких репозиториев,
-общий store документов, несколько корней OpenSpec.
+Apply this guide when a change affects more than one Git repository, including multi-repository workspaces,
+a shared document store, or multiple OpenSpec roots.
 
-## Сколько церемоний
+## How much process to use
 
-- Правка в двух репозиториях без изменения общего контракта — карта репозиториев одной строкой и SHA каждого в итоге.
-- Изменение общего контракта или срез по нескольким репозиториям в волне — все правила ниже.
+- For an edit in two repositories with no shared contract change, use a one-line repository map and give each SHA in the summary.
+- For a shared contract change or a wave with a cross-repository slice, apply all the rules below.
 
-## Дом инициативы
+## Initiative home
 
-Комплект `.spydell` (карта, требования, roadmap) живёт в одном репозитории: в общем store документов, если он есть,
-иначе в мета-репозитории воркспейса или в репозитории-владельце продукта. Остальные репозитории только ссылаются на него.
-Общий документ инициативы правит только ведущий.
+Keep the `.spydell` set (map, requirements, roadmap) in one repository. Use the shared document store if available,
+otherwise the workspace meta-repository or the repository that owns the product. Other repositories only link to it.
+Only the lead edits the shared initiative document.
 
-## Карта репозиториев
+## Repository map
 
-В начале работы составь таблицу: репозиторий → роль в срезе → ветка → правила (AGENTS.md, навыки проекта, команда тестов).
-Правила каждого репозитория применяй только к нему. В репозитории вне карты ничего не делай.
+At the start, build a table with repository → role in slice → branch → rules (AGENTS.md, project skills, test command).
+Apply each repository's rules only to that repository. Leave repositories outside the map untouched.
 
-## Срез по нескольким репозиториям
+## Cross-repository slice
 
-- На каждый репозиторий со своим кодом — свой change; у всех один ID среза. Закрытие координирует один из них
-  или документ приёмки в доме инициативы.
-- Срез закрывается после проверки интегрированного результата, а не каждого change по отдельности.
-- Один автор на репозиторий или набор файлов; параллельные сессии по разным репозиториям допустимы.
+- Create one change per repository with its own code. Give all changes the same slice ID. Coordinate closure
+  through one of these changes or an acceptance document in the initiative home.
+- Close the slice only after verifying the integrated result. Individual change checks alone are insufficient.
+- Assign one author per repository or file set. Parallel sessions may work in different repositories.
 
-## Контракт первым
+## Contract first
 
-Общий контракт (API, protobuf, формат события) — контрактная зависимость в roadmap. Порядок: поставщик, затем потребитель;
-если оба меняются в одной волне — expand–contract. Межрепозиторный контрактный или интеграционный тест входит в приёмку среза.
+Record the shared contract (API, protobuf, event format) as a contract dependency in the roadmap. Change the provider first,
+then the consumer. Use expand–contract if both change in one wave. Include a cross-repository contract or integration test in slice acceptance.
 
 ## Git
 
-- В каждой git-команде указывай путь: `git -C <repo> …`.
-- Проверку рабочей копии и сверку с upstream перед правками и коммитом делай в каждом репозитории карты.
-- Коммиты и PR — отдельно по репозиториям, одно имя ветки на срез, PR ссылаются друг на друга.
-- В документе приёмки — SHA каждого репозитория и проверенное сочетание версий.
-- Уборка git после волны — в каждом репозитории карты, по [wave-review.md](wave-review.md).
+- Specify the path in every Git command using `git -C <repo> …`.
+- Check the working copy and compare with upstream in every mapped repository before editing and before committing.
+- Keep commits and PRs separate by repository. Use one branch name per slice and cross-link the PRs.
+- Record each repository's SHA and the tested combination of versions in the acceptance document.
+- After the wave, perform Git cleanup in each mapped repository following [wave-review.md](wave-review.md).
 
-## Слияние и выкат
+## Merge and rollout
 
-В срезе зафиксируй порядок слияния и выката репозиториев и совместимые сочетания версий.
-Если порядок нарушен, выкат следующего репозитория ждёт.
+Record the merge and rollout order for the repositories and compatible version combinations in the slice.
+If the order is broken, pause rollout of the next repository.
 
-## Проверки на воротах
+## Gate checks
 
-`openspec status` и `openspec validate --strict` с `--json` запускай в каждом корне OpenSpec среза, для общего store —
-с `--store <id>`. `check.py` принимает несколько путей — по одному на репозиторий.
+Run `openspec status` and `openspec validate --strict` with `--json` in each OpenSpec root in the slice. For a shared store,
+add `--store <id>`. The `check.py` utility accepts multiple paths, one per repository.

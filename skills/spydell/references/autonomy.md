@@ -1,82 +1,82 @@
-# Автономный прогон
+# Autonomous run
 
-Длительная работа без вмешательства владельца идёт только по контракту прогона. Нет контракта — обычный режим:
-существенный выбор сразу уходит владельцу. Автономность не ослабляет ни одной проверки: ворота, программные проверки
-и независимые ревьюеры работают как обычно.
+Extended work without owner intervention requires a run contract. Without one, use normal mode and refer material
+choices to the owner immediately. Autonomy leaves every check in force. Gates, automated checks and independent
+reviewers work as usual.
 
-## Контракт
+## Contract
 
-Владелец просит автономную работу («автономно до конца волны 3»). Прогон начинается, когда на его критическом пути нет
-открытых вопросов фронтира типа `spydell-grilling`; иначе сначала раунд опроса. Заполни контракт значениями по умолчанию,
-покажи его владельцу один раз и после подтверждения запиши в карту решением с датой, раздел «Контракт прогона»
-([artifacts.md](artifacts.md)). Изменение контракта — новое решение с датой.
+The owner requests autonomous work, for example “Work autonomously through the end of wave 3.” Start the run only when
+its critical path has no open `spydell-grilling` questions on the frontier. Otherwise conduct an interview round first.
+Fill in the contract defaults, show it to the owner once and, after confirmation, record it as a dated decision in the
+map's “Run contract” section ([artifacts.md](artifacts.md)). Each contract change requires a new dated decision.
 
-| Поле | По умолчанию |
+| Field | Default |
 | --- | --- |
-| Объём | Аналитика до changes, готовых к реализации: specs, технический дизайн, spec-review. Реализация волн — только если контракт её включает |
-| Пробная единица | Первый прогон в проекте и первый с реализацией останавливаются после первой волны с отчётом; дальше — по лестнице доверия ниже |
-| Делегированные решения | Тексты интерфейса в рамках глоссария, внутренние имена, структура тестов, рефакторинг внутри модуля, выбор между равноценными вариантами из уже подключённых библиотек, нарезка задач |
-| Предварительный вариант за флагом | Запрещён |
-| Git | Коммиты в рабочую ветку и их перекомпоновка до публикации. Перед каждым коммитом — сканер секретов проекта, если он есть, иначе проверка индексированных изменений на ключи, токены и пароли; находка — остановка, а не коммит. Push ветки, черновик PR и `--force-with-lease` собственной ветки после уборки — только если контракт разрешает |
-| Разрешения | Сессии прогона работают без интерфейса и спросить владельца не могут. Правка файлов и команды из списка — git без push, тесты, `openspec`, `check.py` — в worktree; обход проверок — только во внешней песочнице. Строка запуска каждой среды берётся из `models.md` проекта и записывается сюда дословно, со всеми флагами разрешений и запретов; при запуске меняются только бриф, модель, effort и каталог. Флаги сред — [usage.md](usage.md), раздел «Запуск сессий» |
-| Бюджет | Объём из первой строки, не больше трёх раундов на одни ворота, срок, деньги на прогон; лимит параллельных агентов — по [orchestration.md](orchestration.md). Где стоимость сессии не видна — лимит числа сессий |
-| Срок зависания | 45 минут без побочных эффектов: строки журнала, коммита, изменения в worktree |
-| Отчёт | Журнал прогона, отчёт после каждой волны, дайджест в конце |
+| Scope | Analysis through implementation-ready changes, including specs, technical design and spec review. Implement waves only when the contract covers implementation |
+| Trial unit | The project's first run and its first run with implementation stop after the first wave with a report. Then follow the trust levels below |
+| Delegated decisions | UI copy within the glossary, internal names, test structure, refactoring within a module, choosing between equivalent options in libraries already in use, task breakdown |
+| Provisional implementation behind a flag | Prohibited |
+| Git | Commit to the working branch and reorganize commits before publication. Before each commit, run the project's secret scanner if available. Otherwise inspect staged changes for keys, tokens and passwords. Stop before committing if anything is found. Push the branch, draft a PR or use `--force-with-lease` on your own branch after cleanup only if the contract allows it |
+| Permissions | Run sessions are headless and cannot ask the owner. Limit file edits and listed commands (Git without push, tests, `openspec`, `check.py`) to the worktree. Bypass checks only inside an external sandbox. Copy each environment's launch command verbatim from the project's `models.md` into this contract, including all permission and prohibition flags. Vary only the brief, model, effort and directory at launch. For environment flags, see [usage.md](usage.md), “Starting sessions” |
+| Budget | Scope from the first row, at most three rounds per gate, deadline and funds for the run. Follow [orchestration.md](orchestration.md) for the parallel agent limit. Where session cost is hidden, limit the number of sessions |
+| Stall timeout | 45 minutes without observable activity such as a log entry, commit or worktree change |
+| Reporting | Run log, report after each wave and final digest |
 
-Никогда не делегируются: видимое пользователю поведение, внешние контракты, данные и миграции, безопасность
-и доступность, платные и внешние сервисы. Никогда не выполняются автономно: слияние, выкат, публикация, внешние
-сообщения, действия с рабочими службами и приборами.
+Never delegate decisions on user-visible behavior, external contracts, data and migrations, security
+and availability, or paid and external services. Never autonomously merge, deploy, publish, send external
+messages or act on live services and devices.
 
-## Лестница доверия
+## Trust levels
 
-- Понижение — следующий прогон останавливается после каждой волны, если в предыдущем владелец отменил решение агента,
-  одни ворота провалились дважды после эскалации класса модели или строка запуска разошлась с контрактом.
-- Повышение — следующий прогон идёт без остановки после первой волны, если предыдущий принят и ни одно условие
-  понижения не сработало.
-- Ступень записывается в контракт; владелец может назначить её сам, это решение с датой.
+- Step down. Stop after every wave in the next run if the owner overturned an agent decision in the previous run,
+  a gate failed twice after raising the model class or a launch command deviated from the contract.
+- Step up. Continue past the first wave without stopping in the next run if the previous run was accepted
+  and no condition for stepping down applied.
+- Record the level in the contract. The owner may set it directly through a dated decision.
 
-## Ход прогона
+## Running the work
 
-- Ведущий прогона — сессия, где подтверждён контракт. Волн он не ведёт: открывает ведущего каждой волны новой сессией
-  с брифом по [orchestration.md](orchestration.md), по её итогу сверяет журнал с живым состоянием и открывает следующую.
-  Средства запуска и запасной путь — [usage.md](usage.md), раздел «Запуск сессий».
-- Живость держит наблюдатель, смысл решает ведущий. Запусти в фоне
-  `python3 <spydell>/scripts/watch.py <комплект> --worktree <путь> --stuck-after <срок зависания>` — по `--worktree`
-  на каждую живую сессию волны. Наблюдатель завершается событием, и это будит ведущего: `log` — новые строки журнала,
-  сверь их с живым состоянием; `stuck` — у названных worktree нет побочных эффектов дольше срока, сними их сессии
-  и перезапусти по причине провала ([orchestration.md](orchestration.md)); `restart` — плановый перезапуск через час,
-  проверь прогон. После события запусти наблюдатель снова, с worktree сессий, которые живы сейчас. Долгая проверка
-  без правок (e2e, сборка) раз в несколько минут обновляет пульс — `touch "$(git rev-parse --absolute-git-dir)/spydell-pulse"`
-  в своём worktree, — иначе наблюдатель сочтёт сессию зависшей.
-- Каждую сессию ведущий запускает строкой из контракта. Отказ в разрешении — парковка или остановка; строку запуска
-  меняет только владелец, изменением контракта.
-- Решение из делегированного списка принимай сам и записывай в карту с кодом и пометкой «решено агентом».
-- Решение вне списка — парковка: вопрос во фронтир с вариантами и рекомендацией, зависимые срезы — в `needs-decision`,
-  независимая работа продолжается. Предварительный вариант за флагом — только если контракт его разрешает.
-- Утверждение дизайна, QA-кейсы для человека и действия вне разрешённых паркуются так же.
-- На каждой границе волны: `python3 <spydell>/scripts/check.py run <комплект>` сверяет строки запуска в журнале
-  с контрактом — все флаги, кроме брифа, модели, effort, каталога, вывода и бюджета.
+- The session that confirmed the contract leads the run. Give each wave its own lead in a new session
+  with a brief following [orchestration.md](orchestration.md). After each wave, reconcile the log with live state and start the next.
+  For launch methods and the fallback, see [usage.md](usage.md), “Starting sessions”.
+- The watcher tracks activity. The lead interprets it. Run
+  `python3 <spydell>/scripts/watch.py <set> --worktree <path> --stuck-after <timeout>` in the background with one `--worktree`
+  per active wave session. The watcher exits on an event and wakes the lead. On `log`, compare new log lines
+  with live state. On `stuck`, the named worktrees have shown no activity beyond the timeout. Stop their sessions
+  and restart according to the failure cause ([orchestration.md](orchestration.md)). On `restart`, a scheduled restart after an hour,
+  check the run. After each event, restart the watcher with the worktrees of currently active sessions. During a long read-only check
+  (e2e, build), update the heartbeat every few minutes with `touch "$(git rev-parse --absolute-git-dir)/spydell-pulse"`
+  in that worktree. Otherwise the watcher will classify the session as stalled.
+- The lead starts each session with the command in the contract. On permission denial, park the item or stop. Only the owner
+  may change the launch command by amending the contract.
+- Make delegated decisions yourself and record them in the map with a code and the label “decided by agent”.
+- Park decisions outside the list. Add the question to the frontier with options and a recommendation, set dependent slices to `needs-decision`
+  and continue independent work. Use a provisional implementation behind a flag only when the contract permits it.
+- Park design approval, human QA cases and actions outside the permitted set in the same way.
+- At each wave boundary, run `python3 <spydell>/scripts/check.py run <set>` to compare logged launch commands
+  with the contract. It checks all flags except brief, model, effort, directory, output and budget.
 
-## Остановка
+## Stopping
 
-Останови прогон и напиши дайджест, если:
+Stop the run and write a digest if any of the following occurs.
 
-- одни ворота провалились дважды после эскалации класса модели;
-- запаркованные решения блокируют большинство оставшихся срезов;
-- исчерпан бюджет, в том числе деньги;
-- следующий шаг требует действия вне разрешённых;
-- строка запуска разошлась с контрактом;
-- подтверждена находка уровня blocker о безопасности или данных.
+- A gate fails twice after raising the model class.
+- Parked decisions block most remaining slices.
+- The budget runs out, including funds.
+- The next step requires an action outside the permitted set.
+- A launch command deviates from the contract.
+- A blocker-level finding about security or data is confirmed.
 
-## Журнал, отчёты, дайджест
+## Log, reports and digest
 
-- Журнал — `run-log.md` в комплекте: строка на решение, запуск сессии или ворота — время | волна и срез | что |
-  почему | свидетельство | результат | модель, класс и effort. Строка запуска начинается в «что» со слова «запуск»,
-  а в свидетельстве несёт фактическую строку запуска кодом и стоимость сессии, если она видна. Строка ворот несёт
-  ревизию, на которой вынесен вердикт, число находок и принятых.
-- После каждой волны — короткий отчёт владельцу: сделано и проверено, решения агента, запарковано, что дальше.
-  Просмотр хода работы — по [справочнику](artifacts.md#дашборд).
-- Дайджест в конце: что сделано и проверено (с ревизиями), решения агента с кодами (владелец может их отменить),
-  запаркованные вопросы с рекомендациями, потраченные деньги или число сессий, «Не проверено». Отдельно помечай ворота
-  без находок, ворота без принятых находок и вердикты не на итоговой ревизии. Сигналы для ретро — по
+- Keep `run-log.md` in the artifact set. Use one row per decision, session launch or gate with these columns — Time | Wave and slice | What |
+  Why | Evidence | Result | Model, class and effort. For a launch, start the “What” cell with “launch”
+  and include the actual launch command as code in the evidence cell, along with session cost if visible. For a gate, record
+  the revision assessed, total findings and number accepted.
+- After each wave, give the owner a short report on completed and verified work, agent decisions, parked items and next steps.
+  For progress tracking, see the [guide](artifacts.md#dashboard).
+- In the final digest, list completed and verified work with revisions, agent decisions with codes (the owner may overturn them),
+  parked questions with recommendations, money spent or session count, and “Unverified” items. Distinguish gates
+  with no findings, gates with no accepted findings and verdicts on earlier revisions. For retrospective signals, follow
   [spydell-retro](../../spydell-retro/SKILL.md).

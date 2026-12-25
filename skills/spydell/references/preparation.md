@@ -1,24 +1,24 @@
-# Подготовка спецификации
+# Preparing a specification
 
-Термины и формулировки — по [языку спецификаций](language.md).
+For terminology and wording, see [specification language](language.md).
 
-## Остановка по поручению
+## Where to stop for each assignment
 
-1. Сверь исходники и действующие спецификации, активные изменения, ручные правки и [границы](entry.md). При продолжении открой каждый объявленный файл. Один уже написанный сценарий не доказывает полноту всех возможностей. Сохрани ручные изменения.
-2. До создания проверь `openspec context --json` и `openspec list --json` в выбранном корне. Для пустого каркаса используй `openspec new change <имя> --schema spydell`, проверь созданные пути и остановись. Не переинициализируй проект. Чужую схему продолжай по её правилам.
-3. Для существующего пакета запроси проверку `spec`. Для одного шага возьми один доступный документ и остановись. Перед его записью прочти `openspec instructions <тип> --change <имя> --json` с правилами, шаблоном, зависимостями и путями. Сверь их на диске. После записи заново проверь состояние. Пропущенный по схеме и явной декларации этап сохрани с причиной. Пустые файлы не нужны.
-4. Для комплекта до дизайна пройди порядок ниже и положенное независимое [ревью спецификаций](../../spydell-spec-review/SKILL.md). Для полного комплекта добавь [задачи](tickets.md) до итогового независимого заключения. После любых изменений плана повторно сверь его редакцию. При заказе одного документа назови недостающие основания, не дописывай остальные сам.
+1. Check the source files, current specifications, active changes, manual edits and [boundaries](entry.md). When resuming, open every declared file. One existing scenario cannot establish full coverage of all capabilities. Preserve manual edits.
+2. Before creation, check `openspec context --json` and `openspec list --json` in the selected root. For an empty skeleton, use `openspec new change <name> --schema spydell`, verify the paths created and stop. Never reinitialize the project. If another schema is in use, continue under its rules.
+3. For an existing package, request a `spec` check. For a single step, take one available document and stop after it. Before writing it, read the rules, template, dependencies and paths from `openspec instructions <type> --change <name> --json`. Verify them on disk. Recheck status after writing. Preserve any stage explicitly declared as skipped under the schema, along with the reason. Omit empty files.
+4. For a package through design, follow the procedure below and obtain the required independent [specification review](../../spydell-spec-review/SKILL.md). For a full package, add [tasks](tickets.md) before the final independent verdict. Recheck the plan revision after any plan change. When the request covers one document, identify missing supporting information and leave the other documents unwritten.
 
-## От цели до дизайна
+## From goal to design
 
-Метод `to-spec`. В предложении свяжи проблему, пользу, роли, сквозные истории и границы с возможностями и проверками. Найди пример, где буквальный критерий проходит при потере результата. Уточни обещание до проектирования. Без основной спецификации установи прежние гарантии по тестам и потребителям. Оформи ADDED только для затронутой области. Отдели действующую базу от предложений и фактического поведения.
+Use the `to-spec` method. In the proposal, link the problem, benefit, roles, end-to-end stories and boundaries to capabilities and checks. Find a case where the literal criterion passes but the outcome is lost. Clarify the promise before design. If there is no main specification, establish existing guarantees from tests and consumers. Use ADDED only for the affected scope. Distinguish the current baseline from proposals and actual behavior.
 
-Для каждой возможности создай дельту с наблюдаемыми условиями и исходами. Запиши негативный исход, отказ и повтор там, где они меняют критерий. Свяжи сценарии по пути, требованию и названию с проверками в матрице. Устрани неоднозначные названия.
+For each capability, create a delta with observable conditions and outcomes. Include negative outcomes, failures and retries wherever they change the criterion. Link scenarios to checks in the matrix by path, requirement and name. Resolve ambiguous names.
 
-Готовое требование со сценарием записывай через MCP `execute`, `operation=resource`, `kind=requirement` по [формату утилиты](../../../docs/reader.md#задачи-требования-и-проверки). Используй возвращённые идентификатор и ссылку.
+Write a completed requirement and its scenario through MCP `execute` with `operation=resource` and `kind=requirement` using the [utility format](../../../docs/reader.md#задачи-требования-и-проверки). Use the returned identifier and link.
 
-Планирование проверок — по [стратегии и плану](test-strategy.md).
+For check planning, see [strategy and plan](test-strategy.md).
 
-Дизайн описывает механизм, риски, переход и откат. Укажи публичную границу проверки, поведение и пределы. Новую границу согласуй до задач. Несовпадение баз и открытый продуктовый выбор разбери по [правилам решений](dialogue.md).
+The design describes the mechanism, risks, migration and rollback. Specify the public verification boundary, behavior and limits. Agree on any new boundary before defining tasks. Handle mismatched baselines and open product choices using the [decision rules](dialogue.md).
 
-Проектирование реализации — по [инженерному справочнику](engineering.md#до-кода). Если текста нет в поручении или установленном навыке, запроси `spydell ask engineering --source guide --action spec`.
+For implementation design, see the [engineering reference](engineering.md#before-coding). If the text is unavailable in the assignment or installed skill, request `spydell ask engineering --source guide --action spec`.

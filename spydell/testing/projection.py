@@ -5,7 +5,7 @@ import re
 from html import escape
 from urllib.parse import quote
 from .. import links, trace
-from ..readiness import qa_issues
+from ..readiness import normalize_qa_header, qa_issues
 from ..resource_writer import MARK
 from .plan import digest
 from .schema import require
@@ -25,8 +25,8 @@ def _parts(document):
 
         if not text.startswith("|"):
             continue
-        columns = [c.strip().lower() for c in text.strip("|").split("|")]
-        if "id" not in columns or not {"scenario", "сценарий"}.intersection(columns):
+        columns = normalize_qa_header(text.strip("|").split("|"))
+        if "id" not in columns or "scenario" not in columns:
             continue
         require(
             section in (None, "cases", "кейсы", "сценарии проверки"),
@@ -68,7 +68,7 @@ def _cell(value):
     return escape(" ".join(value.split()), quote=False).replace("|", r"\|")
 
 
-def _project(project, path, source, state):
+def _project(project, path, source, state, *, empty_preconditions="None"):
     rows = {
         r["check_id"]: r
         for r in state["obligations"]
@@ -107,7 +107,7 @@ def _project(project, path, source, state):
         cells = [
             code,
             _cell(card["role"]),
-            ", ".join(card["preconditions"]) or "Нет",
+            ", ".join(card["preconditions"]) or empty_preconditions,
             f"[{row['case']}]({link}) `{row['case_revision']}`",
             _cell(card["steps"][-1]["expect"]),
             _cell(card["steps"][-1]["observe"]),
@@ -132,6 +132,9 @@ def _project(project, path, source, state):
 
 def verify_projection(project, path, source, state):
     _, stamp = _project(project, path, source, state)
+    if stamp != state["plan"]["projection_digest"] and "| Нет |" in source:
+        # Older projections signed the Russian placeholder for empty preconditions.
+        _, stamp = _project(project, path, source, state, empty_preconditions="Нет")
     require(
         stamp == state["plan"]["projection_digest"], "stale_inputs", "Cases, run sync"
     )

@@ -16,8 +16,8 @@ class PlanningHook(unittest.TestCase):
     def test_project_rule_also_covers_combined_work_without_the_hint(self):
         rules = (ROOT / "skills/spydell/assets/agents-block.md").read_text()
         line, = [line for line in rules.splitlines() if "`spydell-plan`" in line]
-        for phrase in ("планирования с выполнением", "до обзора файлов",
-                       "стартовой подсказки нет"):
+        for phrase in ("plan and execute", "before inspecting files",
+                       "without a startup hint"):
             self.assertIn(phrase, line)
 
     def test_enabled_changed_content_needs_user_trust(self):

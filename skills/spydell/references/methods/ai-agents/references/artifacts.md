@@ -1,50 +1,50 @@
-# Артефакты Spydell AI Agents
+# Spydell AI Agents artifacts
 
-Используй существующий скрытый комплект этой работы. Если его нет, выбери каталог по [единому правилу размещения Spydell](../../../artifacts.md#размещение): `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` или `.spydell/<project-slug>/`. Не создавай legacy-путь `spydell/` без точки и не размножай комплект при обнаружении старого расположения.
+Reuse the existing hidden document set for this work. If none exists, follow the [Spydell placement rule](../../../artifacts.md#location) to choose `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` or `.spydell/<project-slug>/`. Do not create the legacy `spydell/` path without the dot or duplicate a set found at an older location.
 
-Без поручения на запись верни результат в чате. Далее описан состав запрошенных документов. Не создавай и не меняй `map.md` или отдельный `research.md`. Передай ведущему вывод и ссылки на существующие материалы.
+Unless asked to write files, return the result in chat. The sections below describe the requested documents. Do not create or change `map.md` or a separate `research.md`. Send the lead your conclusion and links to existing materials.
 
-## Оценка целесообразности
+## Feasibility assessment
 
-Создай `agent-assessment.md`:
-
-```markdown
-# Оценка ИИ-агента: <процесс>
-
-## Вердикт и уверенность
-## Проблема и не-ИИ базовая линия
-## Уровень работы и среда
-## Рассмотренные варианты
-## Ворота пригодности
-## Рекомендуемый уровень автономности
-## Проверяемость и человеческий контур
-## Полное время, стоимость и ценность
-## Риски и условия пересмотра
-## Следующий обратимый шаг
-```
-
-## Проектирование
-
-Если агент оправдан, создай `agent-design.md`:
+Create `agent-assessment.md` using this outline.
 
 ```markdown
-# Конструкция ИИ-агента: <название>
+# AI agent assessment: <process>
 
-## Цель, требования и границы
-## Среда, роль, топология и горизонт
-## Состояние, память и данные
-## Цикл и условие завершения
-## Инструменты и контракты
-## Независимые проверяющие механизмы
-## Права и опасные действия
-## Контрольные точки, прерывание и эскалация
-## Наблюдаемость и аудит
-## Повторы, откат и восстановление
-## Ограничения времени и стоимости
-## Пилот и условия повышения автономности
-## Открытые решения
+## Verdict and confidence
+## Problem and non-AI baseline
+## Level of work and environment
+## Options considered
+## Suitability gates
+## Recommended autonomy level
+## Verifiability and human oversight
+## Total time, cost and value
+## Risks and conditions for reconsideration
+## Next reversible step
 ```
 
-Если для пилота требуется полноценный `evaluation-plan.md`, ведущий применяет [оценку полезности](../../index.md). Не создавай `agent-design.md`, когда вывод — отказаться от агента: достаточно оценки и предложенной альтернативы.
+## Design
 
-В итоговом ответе оставь вердикт, рекомендуемый уровень автономности, главные ограничения, следующий шаг и ссылки.
+If an agent is justified, create `agent-design.md` using this outline.
+
+```markdown
+# AI agent design: <name>
+
+## Goal, requirements and boundaries
+## Environment, role, topology and horizon
+## State, memory and data
+## Loop and completion condition
+## Tools and contracts
+## Independent verification mechanisms
+## Permissions and hazardous actions
+## Checkpoints, interruption and escalation
+## Observability and audit
+## Retries, rollback and recovery
+## Time and cost limits
+## Pilot and conditions for increasing autonomy
+## Open decisions
+```
+
+If the pilot needs a full `evaluation-plan.md`, the lead applies [Evaluating usefulness](../../index.md). If the recommendation is to forgo the agent, skip `agent-design.md`. The assessment and proposed alternative suffice.
+
+Keep the final answer to the verdict, recommended autonomy level, main limitations, next step and links.

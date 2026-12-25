@@ -116,6 +116,15 @@ class LiveDashboard(unittest.TestCase):
             self.assertEqual(entry["frontier"][0]["code"], "R2_Q2")
             self.assertEqual(entry["actions"][0]["code"], "R2_Q1")
 
+    def test_frontier_columns_in_the_english_template(self):
+        (self.folder / "map.md").write_text(
+            "# Shop\n## Open frontier\n| Code | Type | Status | Question |\n|---|---|---|---|\n"
+            "| R2_Q1 | action | open | Отложить |\n| R2_Q2 | decision | answered | Срок? |\n"
+            "\n- None.\n")
+        entry = json.loads(self.board.snapshot()[1])["initiatives"][0]
+        self.assertEqual(entry["frontier"], [])
+        self.assertEqual([a["code"] for a in entry["actions"]], ["R2_Q1"])
+
     def test_project_to_task_refresh_and_no_files_written(self):
         before = set(self.root.rglob("*"))
         tag, body = self.board.snapshot()

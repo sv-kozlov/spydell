@@ -1,54 +1,54 @@
-# Метод анализа сложной системы
+# Method for analyzing a complex system
 
-Пошаговые чек-листы — [detailed/system-method-checklist.md](detailed/system-method-checklist.md).
+See [detailed/system-method-checklist.md](detailed/system-method-checklist.md) for step-by-step checklists.
 
-## 1. Вопрос, граница и уровни
+## 1. Question, boundary and levels
 
-Определи решение, временной горизонт и уровень детализации: `локальная задача → модуль → процесс → проект → подсистема → интегрированная система`. Не считай локальную эффективность доказательством системного результата. Для полноты границы применяй системный оператор (таблица — [ТРИЗ](../../triz/references/triz-method.md#системный-оператор)); пустая клетка — непроверенный участок, не отсутствие.
+Define the decision, time horizon and level of detail along the sequence `local task → module → process → project → subsystem → integrated system`. Local efficiency alone cannot establish a system-wide outcome. Check boundary coverage using the system operator (see the [TRIZ](../../triz/references/triz-method.md#system-operator) table). An empty cell marks an unchecked area and provides no evidence of absence.
 
-## 2. Участники и способность действовать
+## 2. Participants and capacity to act
 
-Для значимых участников: цели, ресурсы, права, стимулы, терпимость к потерям, способность к обучению и координации, зависимости. Не своди к одному ресурсу: мощность может быть ограничена логистикой, управлением, квалификацией или доверием.
+For each significant participant, identify goals, resources, authority, incentives, loss tolerance, ability to learn and coordinate, and dependencies. Look beyond any single resource. Logistics, management, skills or trust can limit capacity.
 
-## 3. Запасы, потоки, мощности и узкие места
+## 3. Stocks, flows, capacity and bottlenecks
 
-Найди обязательный недостающий компонент (бутылочное горлышко). Различай номинальную мощность и фактический выпуск. Учитывай резерв, заменяемость и время восстановления.
+Find the required component in short supply (the bottleneck). Distinguish nominal capacity from actual output. Account for reserves, substitutability and recovery time.
 
-## 4. Состав агрегата
+## 4. Composition of an aggregate
 
-Разложи итоговый показатель на компоненты. Не путай высокий процентный рост малой категории с большим вкладом, изменение запаса с потоком, сезонность с устойчивым драйвером, номинальное с реальной доступностью. Проверь единицы, знаменатели, периоды и двойной счёт.
+Break the aggregate metric into components. Distinguish high percentage growth in a small category from a large contribution, a change in stock from a flow, seasonality from a sustained driver, and nominal availability from actual availability. Check units, denominators, periods and double counting.
 
-## 5. Причинная карта
+## 5. Causal map
 
-Для каждой существенной связи укажи: направление и знак, механизм, силу/диапазон, задержку, условия существования, источник и уверенность, конкурирующее объяснение, наблюдение-опровержение. Корреляция не становится причинностью от включения в диаграмму.
+For each material link, specify direction and sign, mechanism, strength or range, delay, conditions under which it holds, source and confidence, a competing explanation and an observation that would disprove it. Putting a correlation on a diagram cannot establish causation.
 
-## 6. Обратные связи и адаптация
+## 6. Feedback and adaptation
 
-Найди усиливающие и балансирующие петли. Проверь, как участники изменят поведение после вмешательства и не поменяет ли обратная связь знак после задержки или порога.
+Identify reinforcing and balancing loops. Check how participants will change their behavior after intervention and whether feedback could change sign after a delay or threshold.
 
-## 7. Цепочка передачи воздействия
+## 7. Impact transmission chain
 
-Строй последовательность: `первичное событие → изменение доступности или стоимости → операционное узкое место → реакция участников → влияние на выпуск и спрос → финансовые и институциональные последствия → обратная связь`. Для каждого перехода: задержка, канал, запас прочности, усиление/ослабление, альтернативный маршрут, ранний сигнал. Не считай один эффект несколько раз.
+Trace the sequence `initial event → change in availability or cost → operational bottleneck → participant response → impact on output and demand → financial and institutional consequences → feedback`. For each transition, specify delay, channel, safety margin, amplification or damping, alternative path and early signal. Count each effect only once.
 
-## 8. Фазовый переход
+## 8. Phase transition
 
-Укажи: параметр/условия, приближающие порог; наблюдаемые предвестники; механизм смены режима; что перестаёт работать; обратимость и гистерезис; правдоподобное новое равновесие. Не объявляй переход только из-за ускорения тренда.
+Specify the parameter or conditions bringing the system toward a threshold, observable precursors, mechanism of regime change, what stops working, reversibility and hysteresis, and a plausible new equilibrium. An accelerating trend alone cannot establish a transition.
 
-## 9. Сценарии
+## 9. Scenarios
 
-Базовый без вмешательства и два-три контрастных. Для каждого: предпосылки, решающие связи, поведение участников, пороги и точки необратимости, ранние сигналы, конечное равновесие. Не создавай декоративные сценарии с одинаковым механизмом.
+Build a baseline without intervention and two or three contrasting scenarios. For each, specify assumptions, decisive links, participant behavior, thresholds and points of no return, early signals and final equilibrium. Give the scenarios genuinely different mechanisms.
 
-## 10. Вмешательство и устойчивость
+## 10. Intervention and resilience
 
-Стресс-тестируй: отказ критического узла, одновременный дефицит, задержка реакции, ложный сигнал, конфликт участников, исчерпание буфера, каскад. Риск описывай как условный сценарий с триггером, не как неизбежность.
+Stress-test critical node failure, simultaneous shortages, delayed response, a false signal, conflict between participants, buffer depletion and a cascade. Describe each risk as a conditional scenario with a trigger. Avoid claims of inevitability.
 
-## 11. Сведение
+## 11. Synthesis
 
-Выдели связи и ограничения, определяющие вывод. Покажи неизвестные, слабые связи и сведения, способные изменить модель. Если карта не помогает принять решение — уменьши её.
+Identify the links and constraints that determine the conclusion. Show unknowns, weak links and information that could change the model. If the map does not help the decision, simplify it.
 
-## Передача ограничений в roadmap
+## Passing constraints to the roadmap
 
-Передавай `spydell-roadmap`: `свидетельство → механизм риска → затронутый поток → необходимый результат → критерий выхода из волны`. Само наличие риска не делает работу блокером. Для измеримого ограничения нужны контекст нагрузки/отказа, наблюдаемый результат, источник порога и способ проверки. Не выбирай технический механизм на стадии концепции; после требований сравни trade-offs и обратимость.
+Pass the sequence `evidence → risk mechanism → affected workstream → required outcome → wave exit criterion` to `spydell-roadmap`. Risk alone does not make work a blocker. A measurable constraint needs a load or failure context, observable outcome, source for the threshold and a verification method. Defer the choice of technical mechanism at the concept stage. After defining requirements, compare trade-offs and reversibility.
 
-Это адаптация transition architecture, NFR и risk methods из
-[авторских источников](../../../sources.md); она не превращает каждый roadmap в системную модель.
+This adapts transition architecture, NFR and risk methods from
+[the authors’ sources](../../../sources.md). A roadmap need not include a system model in every case.

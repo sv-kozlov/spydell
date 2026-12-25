@@ -1,21 +1,27 @@
-# Контракты и обмен данными
+# Contracts and data exchange
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Договор API
+<a id="договор-api"></a>
 
-При изменении границы назови потребителя, операцию, первичную схему и наблюдаемый эффект. Выбери протокол по ограничениям обмена. Для OpenAPI отличай схему от её отображения в Swagger. Для Protobuf сверь исходный .proto с фактически используемым клиентом.
+## API contract
 
-На паре запросов различи пропуск, пустое значение и значение по умолчанию. Для ошибок укажи машинный код, действие клиента и допустимость повтора. Для страниц пройди равные ключи сортировки и вставку между чтениями. Проверь пропуски и дубли относительно обещанной модели выдачи. Совместимость проверь на [поддерживаемых версиях](../practical-methods.md#контракт).
+When a boundary changes, name the consumer, operation, authoritative schema and observable effect. Choose a protocol that fits the exchange constraints. For OpenAPI, distinguish the schema from its presentation in Swagger. For Protobuf, check the source .proto against the client actually in use.
 
-## Сопоставление систем
+Use a pair of requests to distinguish omission, an empty value and a default value. For errors, specify the machine-readable code, client action and whether a retry is safe. For pagination, test tied sort keys and an insertion between reads. Check for omissions and duplicates against the promised pagination model. You must verify compatibility across [supported versions](../practical-methods.md#contract).
 
-Для обмена определи инициатора, владельца каждого поля и момент завершения. Сопоставь источник, единицы, точность, часовую зону, преобразование, обязательность и ответ на неизвестное значение. В синхронном вызове распредели общий срок ожидания, в асинхронном укажи подтверждение и границу порядка.
+<a id="сопоставление-систем"></a>
 
-Передай пограничное значение и потеряй подтверждение. Установи, кто и до какого момента повторяет, кто разбирает исчерпанные попытки и как сверить итог обеих систем. Например, проверь, что округление времени до секунд не сливает два события в одно.
+## Mapping between systems
 
-## Поток событий до клиента
+Identify who initiates the exchange, who owns each field and when the exchange ends. Map the source, units, precision, time zone, transformation, required status and handling of unknown values. For synchronous calls, allocate the total timeout. For asynchronous calls, specify the acknowledgment and the scope of ordering guarantees.
 
-Когда экран должен обновляться без запроса человека, сопоставь допустимое запаздывание с опросом, односторонним потоком SSE и двусторонним WebSocket. Установи, кто хранит позицию чтения, как отличить повтор и где получить актуальный снимок, если история недоступна.
+Send a boundary value and drop the acknowledgment. Establish who retries, when they stop, who investigates exhausted retries and how to reconcile the two systems. For example, check that rounding timestamps to seconds keeps two distinct events separate.
 
-Прерви связь после события 7, пропусти 8, получи 9 дважды и затем старое 7. Сверь итог со снимком источника и проверь отсутствие повторного видимого действия. Для входящего webhook проверь разрыв между регистрацией события и выполнением эффекта по [правилам доставки](service.md#доставка-события).
+<a id="поток-событий-до-клиента"></a>
+
+## Streaming events to the client
+
+When a screen needs to update without a user request, compare polling, one-way SSE and bidirectional WebSocket against the acceptable delay. Establish who stores the read position, how to detect duplicates and where to get a current snapshot if history is unavailable.
+
+Disconnect after event 7, skip 8, receive 9 twice and then receive the old 7. Compare the result with the source snapshot and check that no visible action repeats. For an incoming webhook, check the gap between recording the event and applying its effect using the [delivery rules](service.md#event-delivery).

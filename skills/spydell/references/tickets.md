@@ -1,40 +1,44 @@
-# Задачи и прямые связи
+# Tasks and direct dependencies
 
-Термины и формулировки — по [языку спецификаций](language.md).
+Follow the [specification language guide](language.md) for terms and wording.
 
-Используй `to-tickets`. Проверь комплект и вопросы дизайна. На согласование выноси изменение результата, обязательств, границ или явное требование проекта и владельца. Отдельно согласуй новую границу теста. Сам переход к задачам в порученном полном комплекте повторного согласия не требует.
+Use `to-tickets`. Check the document set and open design questions. Seek approval for changes to outcomes, commitments or scope, and whenever the project or owner explicitly requires it. Agree on any new test boundary separately. If the assignment already covers the full set of documents, moving on to tasks needs no further approval.
 
-Разрежь работу по наблюдаемому результату для одной свежей сессии. Проходи через нужные слои узкой функцией. Например, сохранение с повтором проверяется одной записью в хранилище и подтверждением в клиенте. Для миграции раздели расширение, перенос с проверкой обеих версий и удаление старого пути после подтверждения потребителей. Включай тесты, документацию и критерий в результат задачи. Свяжи со сценарием через матрицу. Общую интеграцию проверяй отдельно.
+Split work into observable outcomes that each fit in one fresh session. Take a narrow feature through the layers it needs. For example, check a retried save by looking for a single record in storage and a confirmation in the client. For a migration, separate expansion, migration with checks on both versions, and removal of the old path once consumers confirm. Include tests, documentation and an acceptance criterion in each task. Link it to the scenario through the matrix. Check overall integration separately.
 
-Свяжи задачу с [инженерным решением](engineering.md#до-кода) в дизайне. Передай [рамки и критерии](engineering.md#рамки-до-и-проверка-после) в существующем плане.
+Link each task to the [engineering decision](engineering.md#before-coding) in the design. Include [scope and criteria](engineering.md#set-scope-before-work-and-check-it-afterward) in the existing plan.
 
-При создании задачи укажи профили и обязательных специалистов по действиям согласно [поручению задачи](../../../docs/reader.md#поручение-задачи). Сверь профили со сценариями матрицы. Оставь выбор основного навыка утилите.
+When creating a task, you must specify profiles and required specialists for each action as described in the [task assignment](../../../docs/reader.md#поручение-задачи). Check the profiles against the scenarios in the matrix. Let the utility select the primary skill.
 
-## Цель эпика и MVP
+<a id="цель-эпика-и-mvp"></a>
 
-Начни с «трассирующей пули» по Matt Pocock. Выбери один узкий путь, на котором уже можно показать главную пользу эпика. Назови наблюдаемый исход и минимальную проверку. Проведи этот путь через все необходимые слои. Включай в его зависимости только то, без чего показ невозможен или нарушает обязательное условие. Например, после обрыва человек открывает сохранённую запись ровно один раз. Экспорт, настройка оформления и расширенная серия испытаний остаются на потом.
+## Epic goal and MVP
 
-Сверь место эпика в [очереди проекта](../../../docs/reader.md#очередь-проекта) с решениями владельца и дорожной картой. Отдели желаемый порядок от обязательных зависимостей. При переносе сохрани условия из преамбулы, заголовков и отдельных пунктов. Отметь обязательную приёмку отдельно от MVP. Спорный порядок разбери по [правилам выбора](entry.md#выбор-при-конфликте).
+Start with Matt Pocock's tracer bullet. Choose one narrow path that already demonstrates the epic's main benefit. Name the observable outcome and the smallest check. Take the path through all necessary layers. Include a dependency only if omitting it would prevent the demonstration or violate a mandatory condition. For example, after a disconnect, the user opens the saved record exactly once. Leave export, appearance settings and extended testing for later.
 
-Для автоматического выбора шага запиши [дерево в tasks.md](../../../docs/reader.md#цель-эпика-и-следующий-шаг). Свяжи цель проекта с концепцией и требованиями инициативы. В заголовке эпика укажи пользу, в задаче — вклад в неё. Подзадача даёт проверяемую часть результата. Самостоятельной задаче достаточно одного исполняемого пункта. Для каждой ветки ответь, что перестанет работать в MVP без неё. Если ничего, оставь её вне зависимостей MVP. Учти [параллельное исполнение](execution.md#передача-и-объединение).
+Check the epic's position in the [project queue](../../../docs/reader.md#очередь-проекта) against the owner's decisions and the roadmap. Separate preferred order from required dependencies. When moving work, preserve conditions from the preamble, headings and individual items. Mandatory acceptance must be listed separately from the MVP. Resolve disputes over order using the [selection rules](entry.md#choosing-when-sources-conflict).
 
-## Оценка исполнения задачи
+To enable automatic selection of the next step, record the [tree in tasks.md](../../../docs/reader.md#цель-эпика-и-следующий-шаг). Link the project goal to the initiative's concept and requirements. State the benefit in the epic heading and each task's contribution in the task. A subtask delivers a verifiable part of the outcome. One executable item is enough for a standalone task. For each branch, ask what would stop working in the MVP without it. If nothing would break, keep it out of the MVP dependencies. Account for [parallel execution](execution.md#handoff-and-integration).
 
-При подготовке нового списка ведущий оценивает каждую задачу по риску, сложности, проверяемости и зависимостям. В строке каждого пункта `- [ ]` без переносов запиши `Execution: <class>/<effort>; Parallel: <ID или none>; Basis: <причина>`: классы `strong`, `medium`, `light`; уровни `low`, `medium`, `high`, `max`. Рекомендация относится к задаче, не к группе. Кандидатов `Parallel` оцени с учётом зависимостей и возможности разделить задачу на независимо проверяемые части без изменения общего результата и приёмки; укажи в основании неизвестные общие файлы, контракты, миграции и окружения. До технического дизайна независимость предварительна. Фактический запуск и выбор модели — по [оркестрации](orchestration.md). Рекомендация не разрешает запуск.
+<a id="оценка-исполнения-задачи"></a>
 
-Старый план без таких полей не переписывай без поручения. Список без явных связей сохраняет последовательный порядок; в плане с явными связями отсутствие рекомендации само по себе не отменяет проверенные связи. Перед исполнением оценку повторяет ведущий.
+## Task execution estimates
 
-Если основание содержит текст, похожий на поле `Зависит от 1.1`, запиши его JSON-строкой в двойных кавычках, например `Basis: "проверка зависит от 1.1". Зависит от 1.1.`. Внутренние кавычки и обратные косые черты экранируй по правилам JSON. Управляющие поля `blocked-by:`, `allowed-paths:`, `repository:`, `Области:` и метки `[profiles: ...]`, `[профили: ...]`, `[required-skills.<действие>: ...]`, `[обязательные-навыки.<действие>: ...]` записывай вне основания. После основания поставь точку или другой разделитель перед следующими полями. Незакрытая кавычка и неоднозначная запись останавливают разбор графа; настоящее поле зависимости остаётся отдельным.
+When preparing a new list, the lead assesses each task for risk, complexity, testability and dependencies. On each `- [ ]` line, write `Execution: <class>/<effort>; Parallel: <ID or none>; Basis: <reason>` without line breaks. Classes are `strong`, `medium` and `light`. Effort levels are `low`, `medium`, `high` and `max`. Give each task its own recommendation. For `Parallel` candidates, check dependencies and whether the task can be split into independently verifiable parts while preserving the overall outcome and acceptance criteria. Note any uncertainty about shared files, contracts, migrations or environments in the rationale. Independence remains provisional until technical design. Follow [orchestration](orchestration.md) for actual execution and model selection. A recommendation grants no permission to run.
 
-## Единственный план
+Keep older plans that lack these fields intact unless asked to revise them. A list without explicit dependencies stays sequential. In a plan with explicit dependencies, a missing recommendation alone does not invalidate verified dependencies. The lead repeats the assessment before execution.
 
-Черновик связей получи через [`check matrix --markdown`](../../../docs/reader.md#выборка-задачи). Проверь пропуски и укажи точные номера задач и проверок. Сохрани ручные пояснения.
+If the rationale resembles a field such as `Depends on 1.1`, write it as a double-quoted JSON string, for example `Basis: "the check depends on 1.1". Depends on 1.1.`. Escape internal quotes and backslashes as in JSON. Keep control fields `blocked-by:`, `allowed-paths:`, `repository:`, `Areas:` and tags `[profiles: ...]` and `[required-skills.<action>: ...]` outside the rationale. End the rationale with a period or another separator before the next field. An unclosed quote or ambiguous entry stops graph parsing. Keep the actual dependency field separate.
 
-Готовый пункт записывай через MCP `execute`, `operation=resource`, `kind=task` по [формату утилиты](../../../docs/reader.md#задачи-требования-и-проверки). Для изменения существующего пункта используй [resource_edit](../../../docs/reader.md#изменение-существующей-записи). Используй возвращённые номер и ссылку.
+## A single plan
 
-Новые пункты в `tasks.md` имеют стабильный номер и только прямые блокировки в описании. Предшественник даёт конкретное проверяемое основание. Номер, порядок разделов и буква группы не создают связь. Пример для согласованного S03
+Draft the links with [`check matrix --markdown`](../../../docs/reader.md#выборка-задачи). Look for gaps and provide exact task and check numbers. Preserve manual explanations.
 
-- [ ] 1.1 Сервер принимает старый и новый запрос. Проверить обе версии по S03-K, обновить примеры. Execution: strong/high; Parallel: none; Basis: общий договор совместимости. Зависит от — нет.
-- [ ] 1.2 Повтор через интерфейс оставляет одну запись после потери ответа. Проверить S03 и отразить в справке. Execution: medium/medium; Parallel: none; Basis: использует подтверждённый серверный договор. Зависит от 1.1.
+Write a completed item using MCP `execute`, `operation=resource`, `kind=task` in the [utility's format](../../../docs/reader.md#задачи-требования-и-проверки). Use [resource_edit](../../../docs/reader.md#изменение-существующей-записи) to change an existing item. Use the returned number and link.
 
-При повторном планировании сохрани действующие номера и фактические отметки. Старый последовательный список оставь как есть до согласованного переноса всего графа. Смешанный формат блокирует работу. После записи вызови проверку `tasks`. Исправь отсутствующие ссылки, дубли, циклы и преждевременные отметки до передачи. Покажи результат каждой задачи и прямые связи. Не публикуй задачи, не запускай реализацию и не заводи второй учёт.
+Give new items in `tasks.md` stable numbers and list only direct blockers in their descriptions. Each predecessor supplies a specific, verifiable prerequisite. Numbers, section order and group letters create no dependencies. Keep the literal dependency field shown in this example for an agreed S03.
+
+- [ ] 1.1 The server accepts both old and new requests. Check both versions against S03-K and update examples. Execution: strong/high; Parallel: none; Basis: shared compatibility contract. Depends on none.
+- [ ] 1.2 Retrying through the UI after a lost response leaves one record. Verify S03 and update the help text. Execution: medium/medium; Parallel: none; Basis: relies on the verified server contract. Depends on 1.1.
+
+When replanning, keep existing numbers and actual completion marks. Leave a legacy sequential list intact until migration of the entire graph is agreed. Mixed formats block work. After writing, run the `tasks` check. Fix missing links, duplicates, cycles and premature completion marks before handoff. Show each task's outcome and direct dependencies. Do not publish tasks, start implementation or maintain a second tracker.

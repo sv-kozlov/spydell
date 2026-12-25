@@ -1,47 +1,47 @@
-# Системный анализ
+# Systems analysis
 
-Строй рабочую модель поведения системы, а не длинный перечень факторов. Покажи, как ресурсы, потоки, ограничения, управление, стимулы и время взаимодействуют и при каких условиях система меняет режим.
+Build a working model of system behavior. Show how resources, flows, constraints, governance, incentives and time interact and under what conditions the system changes regime. A list of factors alone is insufficient.
 
-## Границы
+## Boundaries
 
-- Выход — только документация. Не вмешивайся в анализируемую систему и не реализуй предложенное изменение без отдельного запроса.
-- Карта не является реальностью. Каждую существенную связь маркируй как наблюдаемую, подтверждённую, выведенную или гипотетическую.
-- Не объявляй цепную реакцию неизбежной без условий запуска, задержек, ослабляющих механизмов и альтернативных путей.
-- Не выдавай датированный сценарий из исходных материалов за универсальную модель.
+- Produce documentation only. Intervening in the system or implementing the proposed change requires a separate request.
+- Treat the map as a model. Label each material link as observed, confirmed, inferred or hypothetical.
+- Before calling a chain reaction inevitable, account for triggering conditions, delays, damping mechanisms and alternative paths.
+- Keep a scenario from a particular period in its historical context. Do not present it as a universal model.
 
-## Режимы
+## Modes
 
-- **Карта системы** — границы, уровни, участники, ресурсы, потоки и зависимости.
-- **Воздействие** — передача шока или вмешательства до прямых и последующих эффектов.
-- **Сценарии** — траектории, развилки, триггеры, новое равновесие и восстановление.
-- **Устойчивость** — узкие места, резервы, замещения, адаптивность и пределы.
+- **System map** — boundaries, levels, participants, resources, flows and dependencies.
+- **Impact** — propagation of a shock or intervention to direct and subsequent effects.
+- **Scenarios** — trajectories, branching points, triggers, new equilibrium and recovery.
+- **Resilience** — bottlenecks, reserves, substitutions, adaptability and limits.
 
-## В рамках поручения
+## Within the assignment
 
-Используй переданные решения и исследования. Не повторяй опрос, не меняй общую карту или вердикт.
-Верни вывод, ограничения и нерешённые вопросы ведущему. Документы записывай только по поручению.
+Use the supplied decisions and research. Do not repeat the interview or change the shared map or verdict.
+Return your conclusion, limitations and open questions to the lead. Write documents only when asked.
 
-Если модель системы влияет на SDD, применяй [общий протокол координации](../../sdd-coordination.md). Передавай в Wayfinder только решения о границе, риске и режиме системы, а в OpenSpec — только утверждённые наблюдаемые требования, сценарии и design constraints; не копируй туда всю причинную модель.
+If the system model affects SDD, apply the [shared coordination protocol](../../sdd-coordination.md). Pass only decisions about the system boundary, risk and operating regime to Wayfinder. Pass only approved observable requirements, scenarios and design constraints to OpenSpec. Keep the full causal model separate.
 
-## Рабочий цикл
+## Workflow
 
-Для развёрнутого анализа обозначь план, если его ещё нет. Укажи границу модели и базовый сценарий, затем опиши стресс-тест и чувствительность выводов. Назови, что потребуется от владельца.
+For an in-depth analysis, outline a plan if none exists. State the model boundary and baseline scenario, then describe the stress test and sensitivity of the conclusions. State what the owner needs to provide.
 
-1. Изучи постановку и существующий комплект `spydell`. Сформулируй вопрос, решение и временной горизонт, для которых нужна модель.
-2. Уточняй только нерешённые вопросы о границе, уровне агрегации, участниках, недопустимых последствиях и сценариях; не повторяй принятые решения.
-3. При необходимости используй `research` для первичных данных, механизмов и исторических аналогов. Калибруй источники по периоду и режиму; не смешивай несопоставимые уровни.
-4. Построй модель по [references/system-method.md](references/system-method.md): уровни, запасы и потоки, мощности и загрузка, причинные связи, задержки, обратные связи, ограничения, адаптация, передаточные цепочки и режимные сдвиги.
-5. Создай базовый сценарий без вмешательства и ограниченный набор контрастных сценариев. Для каждого задай предпосылки, триггеры, ранние сигналы, точки необратимости и возможное новое равновесие.
-6. Проведи стресс-тест: отказ критического узла, дефицит ресурса, задержка реакции, изменение стимула, ложные данные, каскад, исчерпание резерва и разрыв координации.
-7. По поручению создай или обнови артефакты по [references/artifacts.md](references/artifacts.md), используя существующий каталог `spydell`, если он есть.
-8. Проверь модель на пропущенные балансирующие связи, двойной счёт, смешение запаса и потока, темпа и вклада, локального и системного результата, а также на линейную экстраполяцию через смену режима.
+1. Examine the problem statement and existing `spydell` document set. Define the question, decision and time horizon the model must address.
+2. Ask only about unresolved aspects of the boundary, aggregation level, participants, unacceptable consequences and scenarios. Leave accepted decisions settled.
+3. When needed, use `research` for primary data, mechanisms and historical analogues. Match sources to the period and regime. Keep incomparable levels separate.
+4. Build the model using [references/system-method.md](references/system-method.md). Cover levels, stocks and flows, capacity and utilization, causal links, delays, feedback, constraints, adaptation, transmission chains and regime shifts.
+5. Create a baseline scenario without intervention and a limited set of contrasting scenarios. For each, specify assumptions, triggers, early signals, points of no return and a possible new equilibrium.
+6. Stress-test failure of a critical node, resource shortage, delayed response, an incentive change, false data, a cascade, reserve depletion and a breakdown in coordination.
+7. When asked, create or update artifacts using [references/artifacts.md](references/artifacts.md). Reuse the existing `spydell` directory if present.
+8. Check the model for missing balancing feedback, double counting and linear extrapolation across a regime change. Check for confusion between stock and flow, rate and contribution, or local and system-wide outcomes.
 
-## Итог
+## Conclusion
 
-Формулируй вывод только относительно заданного вопроса: предполагаемая траектория, уверенность, решающие механизмы, критические узлы, условия срыва, ранние сигналы и сведения, способные изменить модель. Не присваивай системе общий числовой балл устойчивости без определённой шкалы.
+Limit the conclusion to the stated question. Include the expected trajectory, confidence, decisive mechanisms, critical nodes, conditions for failure, early signals and information that could change the model. Assign an overall numerical resilience score only if the scale is defined.
 
-В чате дай краткий вывод, уверенность, до трёх решающих механизмов или уязвимостей, следующий шаг и ссылки на артефакты. Пиши на языке пользователя, предпочитая естественные русские термины. Заканчивай строкой «Не проверено: …».
+In chat, give a short conclusion, confidence, up to three decisive mechanisms or vulnerabilities, the next step and links to artifacts. Write in the user’s language. In Russian, prefer natural Russian terms. End with “Not verified: …” in the user’s language (“Не проверено: …” in Russian).
 
-## Справка по использованию
+## Usage help
 
-Только по запросу пользователя о настройке или совместном SDD-процессе прочитай и кратко выдай релевантную часть [общей инструкции](../../usage.md). Не загружай и не включай эту справку в обычный системный анализ.
+Only when the user asks about setup or the shared SDD process, read and briefly summarize the relevant part of the [general instructions](../../usage.md). Leave this help out of routine systems analysis and do not load it.

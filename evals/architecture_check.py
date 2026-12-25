@@ -344,7 +344,7 @@ def guides(root, cli):
         if key == "spacing":
             assert pages == {"entry.md", "execution.md"}
         elif key == "debt":
-            assert any("## Архитектурный долг" in h["text"] for h in report["hits"])
+            assert any("## Architectural debt" in h["text"] for h in report["hits"])
         else:
             assert {"profiles.md", f"profiles-{key}.md"} <= pages
             assert any("../../spydell-architecture/SKILL.md" in h["text"] for h in report["hits"])
@@ -394,7 +394,7 @@ def main():
             assert info == reference, mode
             save(root / "profiles.json", profiles(services, skill, original))
             guide = root / "skills/spydell/references/verification.md"
-            assert "Архитектурный долг" in guide.read_text()
+            assert "## Architectural debt" in guide.read_text()
             if args.cli:
                 guides(root, args.cli.resolve())
         print(mode, sorted(names), len(info["files"]), "generated files", flush=True)

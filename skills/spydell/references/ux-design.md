@@ -1,132 +1,138 @@
-# Шаг UX/UI-дизайна
+# UX/UI design step
 
-Цель — чтобы дизайн и особенно UX не разваливались при работе по срезам.
+Keep the design, especially the user experience, consistent across slices.
 
-## Уровень дизайна
+<a id="уровень-дизайна"></a>
 
-По умолчанию бери самый маленький уровень; повышай по сигналу и сообщай об этом одной строкой.
+## Design level
 
-| Уровень | Когда | Как |
+Start at the smallest level by default. Move up when a signal warrants it and report the change in one line.
+
+| Level | When | How |
 | --- | --- | --- |
-| 0 | Мелкая правка в рамках существующей дизайн-системы и навигации | Без шага дизайна, маршрут «код» |
-| А | 1–3 экрана или один поток, навигация и система существующие, дизайн и разработка идут подряд | Шаг внутри среза до specs, одно совмещённое утверждение |
-| В | Меняется навигация или информационная архитектура; несколько потоков; новые компоненты или токены; редизайн; от дизайна зависят несколько срезов; дизайн опережает разработку или его ведёт отдельный дизайнер | Отдельный дизайн-change по схеме `spydell-design`, две контрольные точки |
+| 0 | A minor adjustment within the existing design system and navigation | Skip the design step and take the code route |
+| A | 1–3 screens or one flow, existing navigation and design system, development immediately follows design | Design within the slice before specs, with one combined approval |
+| B | Changes to navigation or information architecture, multiple flows, new components or tokens, a redesign, multiple slices depending on the design, design running ahead of development or a separate designer handling it | A separate design change using the `spydell-design` schema, with two checkpoints |
 
-Сигналы повышения: новый раздел навигации, новое семейство компонентов, правка, которая задевает другие экраны.
-Один change «сначала дизайн, потом код» не заводи: он смешивает две работы и ломает порядок «макеты → specs».
+Signals to move up include a new navigation section, a new family of components or a change that affects other screens.
+Do not create a single “design first, then code” change. It combines two jobs and disrupts the sequence from mockups to specs.
 
-## Каркас UX
+<a id="каркас-ux"></a>
 
-У продукта одно каноническое место для UX: карта информационной архитектуры и навигации, ключевые потоки,
-паттерны взаимодействия и термины интерфейса; визуальное остаётся в `DESIGN.md`. Это UI-спека проекта,
-если она ведётся, иначе `ux.md` в комплекте `.spydell`. Любой уровень сначала читает каркас, а при утверждении
-дополняет его. Change и срезы ссылаются на каркас, а не держат копию.
+## UX framework
 
-## Порядок (уровни А и В)
+Keep one authoritative source per product for information architecture and navigation, key flows,
+interaction patterns and interface terms. Keep visual design in `DESIGN.md`. Use the project’s UI spec
+if it maintains one, otherwise use `ux.md` in the `.spydell` document set. At every level, read the framework first and
+extend it upon approval. Link to it from changes and slices without duplicating it.
 
-1. Прочитай каркас UX и найди дизайн-систему (раздел ниже).
-2. Информационная архитектура и потоки — по шагам CJM to-be из concept и по требованиям среза; дерево ИА и потоки
-   удобно показать диаграммой ([planning-methods.md](planning-methods.md), «Диаграммы»).
-   Для каждой роли сверь путь от входа и предпосылок до результата, возврата и восстановления при отказе;
-   свяжи шаги с экранами и требованиями, пробелы отметь. При изменении потока пересмотри затронутый путь целиком.
-3. Подготовь 2–3 варианта макета с компромиссами. Развилки — через `spydell-grilling`,
-   показ в интервью — по [выбору подачи](../../spydell-interviewer/SKILL.md#как-показать-выбор).
-   Сравни варианты на одной задаче роли и на характерных для продукта данных. Покажи, какое действие
-   или содержание человек должен заметить первым и что в варианте помогает этому.
-   [Проверка макета на контенте](ux-methods.md#проверка-макета-на-контенте).
-   Для поиска визуального направления см. [методы дизайна](ux-methods.md#дизайн-и-ревью).
-   До серии экранов уточни сущности, действия, изменяемые данные и значимые состояния. Используй доступный в проекте
-   редактор или среду прототипирования; проверь, что результат находится в ожидаемом месте и его ресурсы доступны.
-   [Пробная массовая правка](ux-methods.md#пробная-массовая-правка).
-4. Перед каждым утверждением — проверка согласованности (раздел ниже).
-5. Утверждает человек — дизайнер или UX-эксперт — решением с датой в карте; агент сам дизайн не утверждает.
-   На уровне А утверждение одно, совмещённое. На уровне В две контрольные точки: сначала потоки и вайрфреймы,
-   затем визуальные макеты. Правка после утверждения возвращается к дизайнеру.
-6. Дополни каркас UX и `DESIGN.md`. Specs ссылаются на утверждённые макеты; технический дизайн пишется после.
-   [Обновление документов при изменении дизайна](#обновление-документов-при-изменении-дизайна).
+## Procedure (levels A and B)
 
-На уровне В дизайн-change — срез roadmap с контрактной зависимостью для срезов разработки
-([spydell-roadmap](../../spydell-roadmap/SKILL.md)). Его задачи выполняет агент или дизайнер; проверка — просмотр
-дизайнером и `DESIGN.md lint`, если доступен, а не пользовательский QA; закрывает change утверждение дизайнера с датой.
-Архивация идёт с `--skip-specs`: в основные specs ничего не вливается, иначе они утверждали бы поведение,
-которого ещё нет в коде.
+1. Read the UX framework and locate the design system (see below).
+2. Derive information architecture and flows from the to-be CJM steps in the concept and the slice requirements. Consider showing the IA tree and flows
+   in a diagram (see “Diagrams” in [planning-methods.md](planning-methods.md)).
+   For each role, trace the journey from entry and prerequisites to the outcome, return and recovery from failure.
+   Link steps to screens and requirements and flag gaps. When a flow changes, review the entire affected journey.
+3. Prepare 2–3 mockup options and describe their trade-offs. Use `spydell-grilling` for decisions.
+   For interviews, see [how to present a choice](../../spydell-interviewer/SKILL.md#как-показать-выбор).
+   Compare options using the same task for the role and data typical of the product. Show which action
+   or content users should notice first and what in each option helps them do that.
+   See [Checking a mockup with content](ux-methods.md#checking-a-mockup-with-content).
+   For visual direction, see [design methods](ux-methods.md#design-and-review).
+   Before producing a series of screens, clarify entities, actions, editable data and significant states. Use an editor
+   or prototyping environment available in the project. Verify that the result is in the expected location and its assets are accessible.
+   See [Trial run for a bulk edit](ux-methods.md#trial-run-for-a-bulk-edit).
+4. Before each approval, run the consistency check below.
+5. A human designer or UX expert approves the design through a dated decision in the map. The agent cannot approve the design.
+   Level A has one combined approval. Level B has two checkpoints, first for flows and wireframes
+   and then for visual mockups. Return post-approval edits to the designer.
+6. Extend the UX framework and `DESIGN.md`. Link specs to approved mockups. Write the technical design afterward.
+   See [Updating documents when the design changes](#updating-documents-when-the-design-changes).
 
-## Обновление документов при изменении дизайна
+At level B, the design change is a roadmap slice that creates a contract dependency for development slices
+([spydell-roadmap](../../spydell-roadmap/SKILL.md)). An agent or designer carries out its tasks. Verify through designer review
+and `DESIGN.md lint` if available. User QA does not apply here. Dated designer approval closes the change.
+Archive with `--skip-specs` so nothing merges into the main specs. Otherwise, they would assert behavior
+that the code does not yet implement.
 
-1. Сопоставь утверждённый новый вид с прежним эталоном и действующими требованиями. Укажи, что изменилось на
-   каждом затронутом экране и в каких сценариях. Для ещё не согласованной правки пройди утверждение дизайнера.
-2. Обнови ссылку на эталон в передаче экрана. Для передачи и specs закрепи утверждённую ревизию либо снимок.
-   Изменившиеся потоки и взаимодействия внеси в каркас UX, принятые правила оформления и токены — в `DESIGN.md`,
-   изменившиеся определения — в индекс дизайн-системы. Если затронут путь пользователя, обнови шаги CJM и связи
-   в таблице покрытия, если она ведётся.
-3. Сверь наблюдаемое поведение и критерии приёмки. Если меняется только оформление или ссылка, обнови затронутые
-   документы и ссылки в specs активного change. После архивации актуальный эталон веди в передаче. Исправление
-   опубликованной ссылки в действующих specs выполняй по порядку правки документации проекта.
-   Если меняются действия, доступность, переходы состояний или критерии приёмки, обнови источник требований
-   и затронутые сценарии. Новый продуктовый выбор согласуй по [источникам истины](sdd-coordination.md#источники-истины).
-4. Меняй контракт в delta specs затронутого активного change реализации. Если прежний change архивирован, оформи
-   новый change относительно действующих specs. Если specs для среза ещё нет, используй актуальный макет и
-   согласованные требования при их подготовке. Обнови технический дизайн, задачи и QA-кейсы там, где изменились
-   решения или проверки.
-5. Сверь переходы, ожидаемые результаты и ссылки на макет в затронутых требованиях, сценариях и QA-плане. Если
-   изменились входы уже проверенного среза, повтори применимые [проверки пакета](sdd-coordination.md#проверка-пакета-до-реализации).
+<a id="обновление-документов-при-изменении-дизайна"></a>
 
-## Проверка согласованности
+## Updating documents when the design changes
 
-Перед любым утверждением ответь на пять вопросов: вписывается ли решение в навигацию; переиспользованы ли
-паттерны и компоненты; совпадают ли термины с глоссарием; учтены ли состояния и доступность; нет ли противоречия
-соседним потокам. Расхождение — развилка для дизайнера, а не молчаливое исключение.
+1. Compare the newly approved design with the previous reference and current requirements. Identify what changed on
+   each affected screen and in which scenarios. Obtain designer approval for any unapproved edit.
+2. Update the reference link in the screen handoff. Pin the approved revision or snapshot for the handoff and specs.
+   Record changed flows and interactions in the UX framework, accepted styling rules and tokens in `DESIGN.md`,
+   and changed definitions in the design system index. If the user journey changes, update the CJM steps and links
+   in the coverage table if one exists.
+3. Check observable behavior and acceptance criteria. If only styling or a link changes, update the affected
+   documents and links in the active change’s specs. After archiving, maintain the current reference in the handoff. Follow
+   the project’s documentation procedure to correct a published link in current specs.
+   If actions, accessibility, state transitions or acceptance criteria change, update the requirements source
+   and affected scenarios. Agree on any new product choice using the [sources of truth](sdd-coordination.md#sources-of-truth).
+4. Change the contract in the delta specs of the affected active implementation change. If the previous change is archived, create
+   a new change against the current specs. If the slice has no specs yet, use the current mockup and
+   agreed requirements when preparing them. Update the technical design, tasks and QA cases wherever decisions
+   or checks have changed.
+5. Cross-check transitions, expected outcomes and mockup links in the affected requirements, scenarios and QA plan. If
+   inputs to an already verified slice changed, repeat the applicable [package checks](sdd-coordination.md#checking-the-package-before-implementation).
 
-## Дизайн-система
+## Consistency check
 
-Ищи по порядку: `DESIGN.md` → токены и тема в коде → `components.json` → исходники макетов → Storybook.
+Answer five questions before any approval. Does the solution fit the navigation? Does it reuse patterns
+and components? Do the terms match the glossary? Does it cover states and accessibility? Does it conflict
+with adjacent flows? Bring any discrepancy to the designer for a decision. Never make a silent exception.
 
-- Система есть — следуй ей; отклонение от неё — развилка для дизайнера.
-- Система есть, а `DESIGN.md` нет — предложи собрать его из существующих токенов и макетов; утверждает дизайнер.
-- Системы нет — минимальный `DESIGN.md` (токены, разделы Overview, Colors, Typography, Do's and Don'ts) срезом-предпосылкой
-  или осознанное упрощение в реестре «Принятые упрощения».
+## Design system
 
-`DESIGN.md` — открытая спецификация Google Labs ([google-labs-code/design.md](https://github.com/google-labs-code/design.md),
-Apache-2.0, статус alpha). Имя файла — ровно `DESIGN.md`. YAML front matter с токенами: обязателен только `name`;
-`colors`, `typography`, `rounded`, `spacing`, `components`, `omitted` — по необходимости; ссылка на токен — `{path.to.token}`.
-Разделы `##` идут в порядке Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts;
-ненужные опускаются, палитра `primary` задаётся. Проверка — `npx @google/design.md lint` (в том числе контраст WCAG AA);
-это необязательная зависимость, CLI в статусе alpha.
+Search in order from `DESIGN.md` → tokens and theme in code → `components.json` → mockup sources → Storybook.
 
-Как агенты находят файл и где он лежит, спецификация не задаёт. Правило Spydell: укажи `DESIGN.md` в AGENTS.md проекта.
-В монорепозитории — один `DESIGN.md` на каждую дизайн-систему, рядом с ней; AGENTS.md компонента явно на него указывает.
+- If a system exists, follow it. Bring deviations to the designer for a decision.
+- If a system exists without `DESIGN.md`, propose compiling it from existing tokens and mockups. The designer approves it.
+- If there is no system, create a minimal `DESIGN.md` (tokens and the Overview, Colors, Typography and Do's and Don'ts sections) as a prerequisite slice
+  or record a deliberate simplification in the “Accepted simplifications” register.
 
-## Три разных документа
+`DESIGN.md` is an open Google Labs specification ([google-labs-code/design.md](https://github.com/google-labs-code/design.md),
+Apache-2.0, alpha). Use the exact filename `DESIGN.md`. In the YAML front matter for tokens, only `name` is required.
+Use `colors`, `typography`, `rounded`, `spacing`, `components` and `omitted` as needed. Reference a token with `{path.to.token}`.
+Order `##` sections as Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts.
+Omit unnecessary sections and define the `primary` palette. Use `npx @google/design.md lint` to check the file, including WCAG AA contrast.
+This dependency is optional and the CLI is in alpha.
 
-- `DESIGN.md` — визуальная система по стандарту.
-- `design.md` в OpenSpec change — технический дизайн.
-- UI-спека проекта — продуктовое поведение интерфейса, если проект её ведёт.
+The specification leaves placement and discovery to the project. Spydell requires a pointer to `DESIGN.md` in the project’s AGENTS.md.
+In a monorepo, keep one `DESIGN.md` alongside each design system and point to it explicitly from the component’s AGENTS.md.
 
-Визуальные решения не пишутся в технический `design.md`: specs и технический дизайн ссылаются на `DESIGN.md`, UI-спеку
-и утверждённые макеты, а не копируют их. На macOS файловая система по умолчанию не различает регистр:
-`DESIGN.md` и `design.md` в одной папке конфликтуют, поэтому держи их в разных каталогах.
+## Three distinct documents
 
-## Для интерфейса всегда
+- `DESIGN.md` describes the visual system according to the standard.
+- `design.md` in an OpenSpec change describes the technical design.
+- The project’s UI spec, if maintained, describes the product behavior of the interface.
 
-- Опыт пользователя важнее удобства реализации: основной сценарий первым, каждая опция обоснована.
-  Пользователь — это и потребитель API, и тот, кто сопровождает код.
-- UX-тексты — в терминах [глоссария](language.md).
-- Платформы, адаптивность, темы и локализация — явными UX-решениями, а не умолчанием.
-- Передача в разработку: токены → код, соответствие макетов компонентам библиотеки; долг дизайна — в «Принятые упрощения».
+Keep visual decisions out of technical `design.md`. Specs and technical design link to `DESIGN.md`, the UI spec
+and approved mockups without copying them. The default macOS file system is case-insensitive.
+Keep `DESIGN.md` and `design.md` in separate directories to prevent a name collision.
 
-## По риску
+## Rules for every interface
 
-- Юзабилити-проверка прототипа на людях — через [оценку полезности](methods/index.md).
-- Аналитика шагов CJM — если эффект нужно доказать.
+- Prioritize user experience over implementation convenience. Put the main scenario first and justify every option.
+  API consumers and code maintainers are users too.
+- Write UX copy in the terms of the [glossary](language.md).
+- Make explicit UX decisions about platforms, responsiveness, themes and localization.
+- For development handoff, map tokens to code and mockups to library components. Record design debt in “Accepted simplifications”.
 
-## Передача экрана и UI-ревью
+## Based on risk
 
-Индекс дизайн-системы, компонентные токены и дерево экрана для фронтенда —
-по [spydell-ui-design](../../spydell-ui-design/SKILL.md).
-Ревью макета и компонентных токенов, сверка реализации с дизайном — по [spydell-ui-review](../../spydell-ui-review/SKILL.md).
-Находки из UI-ревью передай в существующий отчёт приёмки, если он ведётся.
+- For prototype usability tests with people, use [Evaluating usefulness](methods/index.md).
+- Analyze CJM steps when the effect requires evidence.
 
-## После реализации
+## Screen handoff and UI review
 
-Пользовательские сценарии в сборке и регрессию проверяет [spydell-qa](../../spydell-qa/SKILL.md). Новые паттерны и уроки
-пополняют каркас UX и раздел Do's and Don'ts в `DESIGN.md`.
+For the design system index, component tokens and screen tree for frontend development,
+see [spydell-ui-design](../../spydell-ui-design/SKILL.md).
+For reviews of mockups and component tokens and comparison of implementation with design, see [spydell-ui-review](../../spydell-ui-review/SKILL.md).
+Add UI review findings to the existing acceptance report if one is maintained.
+
+## After implementation
+
+[spydell-qa](../../spydell-qa/SKILL.md) checks user scenarios in the build and tests for regressions. Add new patterns and lessons
+to the UX framework and the Do's and Don'ts section of `DESIGN.md`.

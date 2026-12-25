@@ -7,7 +7,7 @@ from urllib.parse import unquote
 
 from . import links, trace
 from .discovery import _lines
-from .focus import HEADER
+from .focus import HEADER, plan_line
 from .state import _BOX
 
 FIELDS = {
@@ -109,7 +109,7 @@ def collect(root, directory, task, source=None):
     task_fields = {}
     for number, raw in lines:
         line = raw.strip()
-        match = HEADER.fullmatch(line)
+        match = HEADER.fullmatch(plan_line(line))
         if match:
             depth = len(match[1]) - 2
             branch = branch[:depth]

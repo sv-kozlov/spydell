@@ -123,13 +123,14 @@ def check_library(skills):
         if index.count(f"]({link})") != 1 or not (methods / link).is_file():
             raise ValueError(f"Missing or ambiguous method: {method}")
     metrics = (methods / "metrics.md").read_text(encoding="utf-8")
-    tree = metrics.partition("## Дерево метрик")[2].split("\n## ", 1)[0]
+    tree = re.search(r"^## (?:Metric tree|Дерево метрик)\n(.*?)(?=^## |\Z)", metrics, re.M | re.S)
     fields = "evaluator/references/detailed/product-metrics.md"
-    if f"]({fields})" not in tree:
+    if not tree or f"]({fields})" not in tree[1]:
         raise ValueError("Missing metric definition link")
     definition = (methods / fields).read_text(encoding="utf-8").casefold()
-    for term in ("формул", "знаменател", "окно измерения"):
-        if term not in definition:
+    for term, legacy in (("formula", "формул"), ("denominator", "знаменател"),
+                         ("measurement window", "окно измерения")):
+        if term not in definition and legacy not in definition:
             raise ValueError(f"Incomplete metric definition: {term}")
     for page in methods.rglob("*.md"):
         for link in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf-8")):
