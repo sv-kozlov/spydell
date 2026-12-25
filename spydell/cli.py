@@ -116,6 +116,20 @@ def parser():
     from .experience.cli import configure as configure_experience
     from .review import configure
 
+    dashboard = commands.add_parser("dashboard", help="Живой дашборд проекта в браузере")
+    dashboard.add_argument("--port", type=int, default=0, help="Локальный порт (по умолчанию свободный)")
+    dashboard.add_argument("--no-open", action="store_true", help="Только напечатать адрес и запустить сервер")
+    dashboard.add_argument("--usage", help="Журнал расхода JSONL относительно --planning-root")
+    dashboard.add_argument("--editor", choices=("auto", "vscode", "cursor", "none"), default="auto",
+                           help="Ссылки на документы в редакторе")
+
+    snapshot = dashboard.add_argument_group("Снимок инициативы")
+    snapshot.add_argument("--snapshot", type=Path, metavar="DIR", help="Выгрузить HTML и JSON по карте инициативы")
+    snapshot.add_argument("--repo", type=Path, action="append", help="Корень с OpenSpec, можно указать несколько")
+    snapshot.add_argument("--out", type=Path, help="Путь к HTML")
+    snapshot.add_argument("--json", dest="json_path", type=Path, help="Путь к JSON")
+    snapshot.add_argument("--no-openspec", action="store_true", help="Собрать снимок только по файлам")
+
     configure(commands)
     configure_experience(commands)
     doctor = commands.add_parser("doctor", help="Диагностика без изменений")
@@ -275,6 +289,20 @@ def main():
         reader = Reader(
             Project(args.pop("root"), args.pop("planning_root"), args.pop("store"))
         )
+        if command == "dashboard":
+            output = {key: args.pop(key) for key in ("snapshot", "repo", "out", "json_path", "no_openspec")}
+            if output["snapshot"]:
+                from .dashboard_data import export
+
+                if args["port"] or args["usage"] or args["editor"] != "auto" or args["no_open"] or reader.project.store:
+                    raise ValueError("Для снимка укажите только параметры выгрузки")
+                print(encode(export(**output)))
+                return 0
+            if any(output.values()):
+                raise ValueError("Параметры выгрузки требуют --snapshot DIR")
+            from .dashboard import run
+
+            return run(reader.project, **args)
         if command == "doctor":
             from .doctor import diagnostics
 

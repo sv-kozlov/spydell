@@ -320,16 +320,11 @@ Spydell учится на прошедшей работе, причём не т�
 
 ### Дашборд
 
-Ход инициативы виден на одной странице: волны слоями сверху вниз, срезы карточками с цветом статуса и полосой этапов
-«план → спека → задачи → код → приёмка → архив», прогресс задач, готовность артефактов OpenSpec, приёмка и QA,
-вопросы, которые ждут вашего решения, лента автономного прогона и предупреждения проверок. При наведении
-на срез подсвечиваются его зависимости, щелчок открывает подробности; есть поиск и фильтры по статусу.
+Запустите `spydell dashboard` в корне проекта. Утилита открывает локальную страницу и раз в секунду проверяет изменения документов и ветки. Страница работает в режиме чтения. Агенту достаточно вести документы проекта.
 
-Страницу собирает скрипт `skills/spydell/scripts/dashboard.py` из карты, roadmap, OpenSpec и документов приёмки
-и кладёт `dashboard.html` рядом с картой. Агент обновляет её после ворот и волн. Файл открывается двойным щелчком,
-а если раздать каталог локальным сервером, страница сама подтягивает свежие данные. Страница рассчитана примерно
-на половину ширины экрана. Срезы скрипт берёт из таблицы `## Срезы` в roadmap. Подробности — в
-`skills/spydell/references/artifacts.md`, раздел «Дашборд», формат данных — `skills/spydell/assets/dashboard-data.md`.
+С карты проекта переходите к инициативам, эпикам, задачам и пунктам плана. Видны цель, MVP, приёмка, зависимости, вопросы, журнал прогона и прогресс. Для волн и срезов есть отдельная вкладка. Вкладка «Пакеты» отдельно показывает выполнение плана, реализацию, приёмку и архив. [Снимок инициативы](docs/dashboard-data.md) создаёт команда `spydell dashboard --snapshot docs/.spydell/<имя>`.
+
+Доступны поиск, фильтр открытых задач, системная, светлая и тёмная темы. Просмотр Markdown сохраняет переходы к строкам и разделам, выделяет типы ссылок и показывает схемы. Расход по агентам и моделям вычисляется по журналу вызовов. [Запуск, документы, схемы и формат расхода](docs/reader.md#живой-дашборд). [Выгрузка снимка](skills/spydell/references/artifacts.md#дашборд).
 
 ### Специалисты
 
@@ -407,13 +402,14 @@ codex plugin add spydell@spydell
 | Путь | Содержание |
 | --- | --- |
 | [Инженерный справочник](skills/spydell/references/engineering.md) | Проектирование и проверка реализации |
-| `skills/` | [Планирование очереди](skills/spydell-plan/SKILL.md). Пять основных навыков (`spydell`, `spydell-plan`, `spydell-spec`, `spydell-implement`, `spydell-verify`) и двенадцать специалистов из таблицы выше. `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона; `spydell/scripts/dashboard.py`, `spydell/assets/dashboard.html` и `dashboard-data.md` — дашборд и формат его данных |
+| `skills/` | [Планирование очереди](skills/spydell-plan/SKILL.md). Пять основных навыков (`spydell`, `spydell-plan`, `spydell-spec`, `spydell-implement`, `spydell-verify`) и двенадцать специалистов из таблицы выше. `spydell/scripts/check.py` — проверки на воротах; `spydell/scripts/watch.py` — наблюдатель автономного прогона |
 | `hooks/codex.json`, `hooks/plan_hint.py` | Подсказка для ведущего при открытии проекта OpenSpec в Codex. [Проверка состояния](evals/check_codex_hook.py) |
 | [Архитектура](docs/architecture/spydell/model.arch) | Модули подготовки поручения, проверки и записи |
 | [spydell-interviewer](skills/spydell-interviewer/SKILL.md) | [Карточка](skills/spydell-interviewer/references/card.md), [разбор устного ответа](skills/spydell-interviewer/SKILL.md#устный-ответ), [формулировка уточнений](skills/spydell-interviewer/SKILL.md#как-сформулировать-уточнение), [движение на схеме](skills/spydell-interviewer/SKILL.md#движение-на-схеме), [расчёт блока](skills/spydell/references/dialogue.md#расчёт-блока), [проверка показа](skills/spydell-interviewer/SKILL.md#проверка-показа-перед-отправкой), [исследование](docs/.spydell/spydell-evolution/human-interaction.md), [проверка смысла](docs/.spydell/spydell-evolution/interview-semantic.md), [визуальная подача](docs/.spydell/spydell-evolution/visual-interview.md) и [проверка готового ответа](docs/.spydell/spydell-evolution/interview-answer.md) |
 | [spydell-glossary](skills/spydell-glossary/SKILL.md) и [spydell/glossary.py](spydell/glossary.py) | Формирование словаря, проверка и выборка терминов |
 | [evals/terminology.py](evals/terminology.py) | [Парная проверка точности терминов](docs/reader.md#проверка-точности-терминов) на локальной модели |
 | [Интервью через MCP Apps](evals/interview-mcp-prototype/README.md) | Встроенная карточка `show_interview` на сервере `spydell`, исходники и проверки показа и отправки |
+| [Дашборд](spydell/dashboard.py) | Локальный сервер, [шаблон](spydell/assets/dashboard.html), [сборка и выгрузка](spydell/dashboard_data.py), [метка снимка](spydell/dashboard_cache.py), [дерево проекта](spydell/dashboard_tree.py), [пункты плана](spydell/dashboard_tasks.py), [чтение Markdown](spydell/dashboard_markdown.py), [сводка расхода](spydell/dashboard_usage.py) и Mermaid |
 | [spydell/api.py](spydell/api.py) и [spydell/core.py](spydell/core.py) | Общий контракт CLI и MCP, маршрутизация и проверка снимка |
 | [spydell/excerpts.py](spydell/excerpts.py) и [разбор Go](spydell/goast/main.go) | Выбор функции по матрице или имени |
 | [spydell/storage.py](spydell/storage.py) и [журнал](spydell/transaction.py) | Общая блокировка документов, замена и восстановление |
@@ -468,6 +464,10 @@ Default существующего проекта сохраняется. Зав
 ## Что изменилось
 
 ### После 0.10.0
+
+- Выгрузка снимка и весь интерфейс дашборда входят в утилиту. Справка по снимкам доступна и при отдельной установке навыков. Статусы пакетов учитывают дорожные карты, результаты проверок и архив. Сводка разделяет вопросы и действия.
+
+- В утилиту встроен `spydell dashboard` с живым деревом проекта, просмотром документов и схем, цветными типами ссылок, сменой темы и учётом записанных расходов.
 
 - В `delegate` добавлена [автоматическая проверка регрессий](docs/reader.md#исходные-проверки) без вызова модели.
 - Исходные и итоговые проверки выполняются в одном порядке. Сбой подготовки теста не засчитывается как воспроизведение дефекта, а дополнение контекста сохраняет лимит попыток.

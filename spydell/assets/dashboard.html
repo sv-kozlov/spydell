@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spydell — дашборд</title>
+<style>
+:root {
+  --bg: #f6f7fb; --panel: #ffffff; --panel-2: #f1f3f9; --text: #1b2033; --muted: #687290; --line: #e2e6f0;
+  --accent: #5b5bd6; --shadow: 0 1px 2px rgba(20,24,40,.06), 0 3px 10px rgba(20,24,40,.05);
+  --s-planned: #9aa3b8; --s-candidate: #7c8aa5; --s-needs-decision: #d99a06; --s-ready-for-spec: #0ea5e9;
+  --s-specifying: #6366f1; --s-ready-for-build: #8b5cf6; --s-in-progress: #2563eb; --s-tasks-complete: #7354c1; --s-implemented: #087973;
+  --s-accepted: #16a34a; --s-archived: #596681; --s-dropped: #b4536a;
+}
+:root { color-scheme: light; }
+:root[data-tone="dark"] { color-scheme: dark; --bg: #101320; --panel: #191e31; --panel-2: #212840;
+  --text: #ebefff; --muted: #a4afcd; --line: #333c56; --accent: #aba7ff; --s-in-progress: #518afa;
+  --s-accepted: #38af7b; --shadow: 0 2px 6px #05081822; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 14px 16px 24px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; background: var(--panel-2); padding: 0 4px; border-radius: 4px; }
+header h1 { font-size: 17px; margin: 0 0 2px; letter-spacing: -.01em; }
+.meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.live { display: inline-flex; align-items: center; gap: 5px; }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.live.on i { background: #22c55e; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+details.state { margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; box-shadow: var(--shadow); }
+details.state summary { cursor: pointer; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details.state summary b { color: var(--text); text-transform: none; letter-spacing: 0; font-size: 12px; }
+details.state p { margin: 4px 0 8px; white-space: pre-line; }
+details.state b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin-top: 10px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; box-shadow: var(--shadow); min-width: 0; }
+.kpi .label { color: var(--muted); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .value { font-size: 15px; font-weight: 650; line-height: 1.2; }
+.kpi .sub { color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { height: 4px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 4px; display: flex; }
+.bar i { display: block; height: 100%; }
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
+.toolbar input { flex: 1 1 160px; max-width: 220px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 11.5px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; user-select: none; }
+.chip .dot { width: 7px; height: 7px; border-radius: 50%; }
+.chip[aria-pressed=true] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,var(--panel)); }
+.chip:disabled { color:var(--muted); cursor:default; }
+.chip { padding:5px 9px; }
+.toolbar input { max-width:none; }
+.grid.package-grid { margin-top:14px; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:12px; }
+.package-grid .card { display:flex; flex-direction:column; padding:13px; gap:5px; }
+.package-grid .top,.package-grid .tasks { width:100%; }
+.package-grid .top { align-items:flex-start; flex-wrap:wrap; }
+.package-grid .id { font-size:13px; }
+.package-grid .tasks { margin-top:auto; padding-top:5px; }
+.package-grid .pill { font-size:11px; }
+.card .tag { font-size:11px; }
+.card .progress-label { color:var(--muted); font-size:11.5px; }
+.card .progress-label.bad { color:#b82828; }
+:root[data-tone=dark] .progress-label.bad { color:#ff9595; }
+@media (min-width:560px) and (max-width:860px) { .wrap .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.chip .n { color: var(--muted); }
+.layers { margin-top: 8px; }
+.layer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; position: relative; }
+.layer + .layer { margin-top: 22px; }
+.layer + .layer::before { content: "▾"; position: absolute; top: -19px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 13px; }
+.layer.done { border-color: color-mix(in srgb, var(--s-accepted) 45%, var(--line)); }
+.layer.active { border-color: color-mix(in srgb, var(--s-in-progress) 45%, var(--line)); }
+.layer-head { display: flex; flex-wrap:wrap; align-items: center; gap: 9px; margin-bottom: 8px; }
+.layer-head h2 { font-size: 14px; margin: 0; }
+.layer-head .sub { color: var(--muted); font-size: 11.5px; }
+.layer-head .badge { margin-left: auto; font-size: 10.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+.layer.done .badge { color: var(--s-accepted); border-color: var(--s-accepted); }
+.layer.active .badge { color: var(--s-in-progress); border-color: var(--s-in-progress); }
+.layer-progress { height: 4px; border-radius: 3px; background: var(--line); overflow: hidden; margin: -2px 0 9px; }
+.layer-progress i { display: block; height: 100%; background: var(--s-accepted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.card { text-align:left; overflow-wrap:anywhere; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--s-planned)); border-radius: 9px;
+  padding: 8px 9px; box-shadow: var(--shadow); cursor: pointer; transition: opacity .12s, box-shadow .12s; min-width: 0; }
+.card.dim { opacity: .28; }
+.card.dep { box-shadow: 0 0 0 2px var(--s-needs-decision); }
+.card.dependent { box-shadow: 0 0 0 2px var(--accent); }
+.card.dropped .title { text-decoration: line-through; color: var(--muted); }
+.card .top { display: flex; align-items: center; gap: 6px; }
+.card .id { font-weight: 700; font-size: 12px; }
+.pill { font-size: 10.5px; padding: 0 7px; border-radius: 999px; color: #fff; background: var(--c, var(--s-planned)); margin-left: auto; white-space: nowrap; }
+.card .title { margin: 3px 0 5px; font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.stages { display: flex; gap: 2px; }
+.stages span { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.stages span.on { background: var(--c); }
+.stage-name { color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+.row { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-top: 5px; }
+.art { font-size: 9.5px; font-weight: 700; width: 17px; height: 17px; border-radius: 4px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); }
+.art.done { background: var(--s-accepted); color: #fff; border-color: transparent; }
+.art.ready { border-color: var(--s-in-progress); color: var(--s-in-progress); }
+.art.blocked { border-style: dashed; }
+.tasks { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.tasks .bar { flex: 1; margin: 0; }
+.tasks .bar i { background: var(--c); }
+.small { font-size: 10.5px; color: var(--muted); }
+.tag { font-size: 10.5px; padding: 0 6px; border-radius: 5px; background: var(--panel-2); color: var(--muted); }
+.tag.warn { color: #b45309; background: rgba(217,154,6,.15); }
+.tag.bad { color: #dc2626; background: rgba(220,38,38,.12); }
+.tag.good { color: #15803d; background: rgba(22,163,74,.13); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 18px; }
+details.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px; box-shadow: var(--shadow); }
+details.panel summary { cursor: pointer; font-weight: 600; font-size: 12.5px; display: flex; gap: 8px; align-items: center; list-style: none; }
+details.panel summary::-webkit-details-marker { display: none; }
+details.panel summary::before { content: "▸"; color: var(--muted); transition: transform .12s; }
+details.panel[open] summary::before { transform: rotate(90deg); }
+details.panel summary .n { margin-left: auto; color: var(--muted); font-weight: 500; }
+.list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 240px; overflow: auto; }
+.list li { padding: 5px 0; border-top: 1px dashed var(--line); font-size: 12px; }
+.list li:first-child { border-top: 0; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); margin-right: 5px; }
+.person { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 11px; flex: none; }
+.empty { color: var(--muted); font-size: 12px; font-style: italic; padding-top: 6px; }
+.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(440px, 100%); background: var(--panel); border-left: 1px solid var(--line);
+  box-shadow: -10px 0 30px rgba(0,0,0,.15); transform: translateX(105%); transition: transform .2s ease; overflow: auto; padding: 18px 18px; z-index: 10; }
+.drawer.open { transform: none; }
+.drawer h2 { margin: 2px 0 6px; font-size: 15px; padding-right: 24px; }
+.drawer .close { position: absolute; right: 12px; top: 10px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+.drawer section { margin-top: 12px; }
+.drawer section > b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.drawer pre { white-space: pre-wrap; font-family: inherit; font-size: 12px; line-height: 1.5; background: var(--panel-2); border-radius: 8px; padding: 8px; margin: 4px 0 0; }
+.drawer table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 4px; }
+.drawer td { padding: 3px 5px; border-top: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+.placeholder { padding: 40px 10px; text-align: center; color: var(--muted); }
+footer { color: var(--muted); font-size: 10.5px; margin-top: 16px; }
+.wrap { max-width:1100px; padding: 18px 24px 40px; overflow-wrap:anywhere; }
+button,select,input { font:inherit; color:inherit; }
+button,select,.action { cursor:pointer; padding:7px 11px; border:1px solid var(--line); background:var(--panel); border-radius:8px; }
+button:hover,.action:hover,select:hover { border-color:var(--accent); }
+a,.link { color:var(--accent); text-decoration:none; cursor:pointer; }
+a:hover,.link:hover { text-decoration:underline; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.line,.rail,.crumbs,.tabs,.doc-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.rail { margin-bottom:22px; }
+.brand { display:flex; gap:8px; align-items:center; font-size:15px; font-weight:750; letter-spacing:-.4px; }
+.brand svg { background:#615ad9; border-radius:8px; padding:5px; }
+#theme { margin-left:auto; }
+#branch { font-family:ui-monospace,monospace; font-size:12px; }
+.crumbs { margin-bottom:8px; color:var(--muted); font-size:12px; }
+header h1 { font-size:clamp(21px,3vw,27px); letter-spacing:-.025em; line-height:1.2; margin-bottom:8px; }
+#goal { max-width:84ch; font-size:14px; margin:6px 0 12px; }
+.meta { gap:14px; }
+.kpis { gap:10px; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); margin:18px 0; }
+.kpi { padding:12px 14px; border-radius:11px; }
+.kpi .label,.kpi .sub,.small { font-size:12px; }
+.kpi .value { font-size:21px; margin:4px 0; font-variant-numeric:tabular-nums; }
+.tabs { gap:18px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+.tabs button { border:0; border-radius:0; background:transparent; color:var(--muted); padding:10px 0; border-bottom:2px solid transparent; }
+.tabs button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+.section-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 10px; }
+.section-head h2 { font-size:16px; margin:0; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:12px; }
+.tile { text-align:left; box-shadow:var(--shadow); padding:16px; border-radius:12px; display:flex; flex-direction:column; gap:10px; }
+.tile b { font-size:15px; line-height:1.35; }
+.tile .small { margin-top:auto; }
+.tile .bar { width:100%; background:var(--line); }
+.tile .bar i { background:var(--accent); }
+.tile:hover { box-shadow:0 3px 14px #4f46e516; }
+.eyebrow { font-weight:600; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.tree,.usage { padding:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+.tree summary,.usage summary { cursor:pointer; }
+.tree summary { font-weight:600; padding:9px 0; }
+.tree details details { border-left:2px solid var(--line); padding-left:14px; margin:4px 0 6px 6px; }
+.tree .small { font-weight:400; }
+.tree .task { display:flex; align-items:baseline; gap:9px; border-top:1px solid var(--line); padding:9px 0; }
+.task .done { color:var(--s-accepted); }
+.task .pending { color:var(--muted); }
+.task a { color:var(--text); }
+.task a:hover { color:var(--accent); }
+.task strong { color:var(--accent); font-variant-numeric:tabular-nums; }
+#filter { border-radius:8px; border:1px solid var(--line); padding:8px 11px; background:var(--panel); width:min(340px,100%); }
+#filter-row { margin:12px 0; }
+.usage { overflow:auto; }
+.usage table { width:100%; text-align:right; font-variant-numeric:tabular-nums; border-collapse:collapse; }
+.usage th,.usage td { padding:9px; border-bottom:1px solid var(--line); white-space:nowrap; }
+.usage :is(th,td):nth-child(-n+2) { text-align:left; }
+.usage th { color:var(--muted); font-weight:500; }
+.doc-link { display:block; padding:8px 0; border-bottom:1px solid var(--line); }
+#document { width:min(940px,96%); height:90dvh; padding:0; border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:14px; }
+#document::backdrop { background:#10132b77; }
+#document[open] { display:flex; flex-direction:column; }
+.doc-actions { padding:14px 18px; border-bottom:1px solid var(--line); }
+#doc-path { width:100%; overflow-wrap:anywhere; font-family:ui-monospace,monospace; }
+#doc-close { margin-left:auto; }
+#doc-body { padding:16px 24px 50px; overflow:auto; font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+
+#doc-body .selected { background:color-mix(in srgb,var(--accent) 17%,transparent); }
+#doc-body h2 { font-size:18px; }
+[hidden] { display:none !important; }
+.tag.good { color:var(--s-accepted); }
+:root[data-tone="dark"] .tag.warn { color:#ffc466; }
+:root[data-tone="dark"] .tag.bad { color:#ff8585; }
+@media(max-width:600px) {
+  .wrap { padding:14px 12px 24px; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .kpi:last-child:nth-child(odd) { grid-column:1/-1; display:flex; align-items:center; gap:10px; }
+  .usage table,.usage tbody,.usage td,.usage tr { display:block; white-space:normal; }
+  .usage thead { display:none; }
+  .usage tr { padding:8px 0; border-top:1px solid var(--line); }
+  .usage td { display:flex; gap:8px; padding:4px 0; justify-content:space-between; border:0; }
+  .usage td::before { content:attr(data-label); color:var(--muted); }
+  .kpi { padding:9px; }
+  .tabs { gap:11px; font-size:12px; }
+  .tree { padding:10px; }
+  .tree details details { padding-left:8px; margin-left:2px; }
+  .panels { grid-template-columns:minmax(0,1fr); }
+  #doc-body { padding:12px; }
+  .drawer { padding:14px; }
+}
+@media(prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+#doc-body { font-size:15px; line-height:1.62; }
+#doc-body :is(h1,h2,h3,h4) { line-height:1.3; margin:1.2em 0 .6em; }
+#doc-body > :first-child { margin-top:.3em; }
+#doc-body h1 { font-size:24px; }
+#doc-body h2 { font-size:20px; padding-bottom:.4em; border-bottom:1px solid var(--line); }
+#doc-body li { margin:.4em 0; }
+#doc-body blockquote { margin:12px 0; border-left:3px solid var(--accent); padding:2px 14px; color:var(--muted); }
+#doc-body pre { padding:14px; border-radius:9px; background:var(--panel-2); overflow:auto; font-size:13px; }
+#doc-body pre code { padding:0; }
+#doc-body .table-wrap { overflow:auto; margin:14px 0; border-radius:9px; border:1px solid var(--line); }
+#doc-body table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; }
+#doc-body th { background:var(--panel-2); }
+#doc-body td,#doc-body th { padding:8px 11px; vertical-align:top; min-width:90px; border:1px solid var(--line); }
+#doc-body .check { list-style:none; position:relative; }
+#doc-body .check::before { content:""; position:absolute; left:-24px; top:5px; width:15px; height:15px; border-radius:4px; border:1px solid var(--muted); }
+#doc-body .check.done::before { content:"✓"; color:white; background:#15803d; border-color:#15803d; line-height:15px; text-align:center; font-size:12px; }
+.relation { --badge:#3866c7; display:inline-block; max-width:100%; vertical-align:baseline; line-height:1.35; font-size:.91em; font-weight:550; color:var(--badge); padding:3px 7px; border-radius:7px; background:color-mix(in srgb,var(--badge) 11%,transparent); box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.relation b { font-size:.87em; padding-right:6px; border-right:1px solid color-mix(in srgb,var(--badge) 45%,transparent); margin-right:6px; }
+.relation.rule { --badge:#b44913; }
+.relation.req { --badge:#7842be; }
+.relation.evid { --badge:#087456; }
+:root[data-tone="dark"] .relation { --badge:#93b9ff; }
+:root[data-tone="dark"] .rule { --badge:#ffb57d; }
+:root[data-tone="dark"] .req { --badge:#caa4ff; }
+:root[data-tone="dark"] .evid { --badge:#70dcb6; }
+span.relation { cursor:help; border-bottom:1px dashed; }
+#doc-body figure { margin:14px 0; border-radius:10px; padding:10px; border:1px solid var(--line); }
+#doc-body .diagram { overflow:auto; margin-top:10px; }
+.diagram img { display:block; width:100%; }
+#doc-body summary { cursor:pointer; font-size:13px; color:var(--muted); }
+#doc-body p:empty { display:none; }
+</style>
+</head>
+<body>
+<script id="spydell-data" type="application/json">"__SPYDELL_DATA__"</script>
+<div class="wrap">
+  <nav class="rail">
+    <div class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h10M3 15h6"/><circle cx="16" cy="15" r="2"/></svg>Spydell</div>
+    <span class="small" id="branch"></span>
+    <select id="theme" aria-label="Тема"><option value="auto">Системная тема</option><option value="light">Светлая тема</option><option value="dark">Тёмная тема</option></select>
+  </nav>
+  <div id="crumbs" class="crumbs"></div>
+  <header>
+    <h1 id="title">Spydell</h1>
+    <div id="goal" class="small"></div>
+    <div class="meta"><span id="generated"></span><span class="live" id="live"><i></i><span>снимок</span></span></div>
+    <details class="state" id="state"><summary id="state-summary">Состояние</summary><div id="state-body"></div></details>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <nav class="tabs" id="tabs" hidden></nav>
+  <div class="line" id="filter-row" hidden><input id="filter" type="search" aria-label="Поиск" placeholder="Поиск…"><label id="only-row"><input type="checkbox" id="only"> Только открытые</label></div>
+  <div id="content"></div>
+  <div class="toolbar" id="toolbar"><input id="search" type="search" placeholder="Поиск по срезам…"></div>
+  <main id="main">
+    <div class="layers" id="layers"></div>
+    <div class="panels" id="panels"></div>
+  </main>
+  <footer id="footer"></footer>
+</div>
+<div class="drawer" id="drawer"><button class="close" id="close" aria-label="Закрыть">×</button><div id="drawer-body"></div></div>
+<dialog id="document" aria-labelledby="doc-path">
+  <div class="doc-actions"><b id="doc-path"></b><button id="copy">Копировать ссылку для агента</button><span id="host" class="line"></span><button id="doc-close">Закрыть</button></div>
+  <article id="doc-body" tabindex="0"></article>
+</dialog>
+<script>
+(() => {
+  const STATUS = {
+    "planned": "Запланирован", "candidate": "Кандидат", "needs-decision": "Ждёт решения", "ready-for-spec": "Готов к спеке",
+    "specifying": "Спецификация", "ready-for-build": "Готов к реализации", "in-progress": "В работе",
+    "tasks-complete": "План выполнен", "implemented": "Реализован", "accepted": "Принят", "archived": "В архиве", "dropped": "Отменён"
+  };
+  const ORDER = Object.keys(STATUS);
+  const STAGES = ["План", "Спека", "Задачи", "Код", "Приёмка", "Архив"];
+  const GATES = [["proposal", "P", "proposal"], ["specs", "S", "specs"], ["qaPlan", "Q", "qa-plan"], ["design", "D", "design"], ["tasks", "T", "tasks"]];
+  const WAVE = { done: "закрыта", active: "идёт", upcoming: "впереди" };
+  const color = s => `var(--s-${s})`;
+  const el = (tag, attrs = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v; else if (k === "style") node.style.cssText = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v); else node.setAttribute(k, v);
+    }
+    for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false)
+      node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    return node;
+  };
+  const put = (node, ...kids) => node.replaceChildren(...kids.flat(Infinity).filter(k => k !== null && k !== undefined && k !== false)
+    .map(k => k instanceof Node ? k : document.createTextNode(String(k))));
+  function md(text, from) {
+    const out = [], re = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*/g;
+    let last = 0, m;
+    text = String(text || "");
+    while ((m = re.exec(text))) {
+      out.push(text.slice(last, m.index));
+      if (m[1] !== undefined) out.push(from ? follow(m[1],m[2],from) : el("span", { title: m[2] }, md(m[1])));
+      else if (m[3] !== undefined) out.push(el("code", {}, m[3]));
+      else out.push(el("b", {}, m[4]));
+      last = re.lastIndex;
+    }
+    out.push(text.slice(last));
+    return out;
+  }
+  let selectedStatus = "";
+  let data = null, query = "", byId = {};
+
+  function load() {
+    try { const raw = JSON.parse(document.getElementById("spydell-data").textContent); return raw && typeof raw === "object" ? raw : null; }
+    catch { return null; }
+  }
+  function ago(iso) {
+    const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (!isFinite(minutes)) return "";
+    if (minutes < 1) return "только что";
+    if (minutes < 60) return `${minutes} мин назад`;
+    const hours = Math.round(minutes / 60);
+    return hours < 48 ? `${hours} ч назад` : `${Math.round(hours / 24)} дн назад`;
+  }
+  const stamp = () => `Обновлено ${ago(data.generated)} · ${new Date(data.generated).toLocaleString("ru-RU")}`;
+  const matches = s => (!selectedStatus || selectedStatus === s.status) && (!query || `${s.id} ${s.title} ${s.planState} ${s.summary}`.toLowerCase().includes(query));
+  const clean = item => md(item.text.replace(item.code, "").replace(/^[\s·|:—-]+/, ""));
+
+  function renderHeader() {
+    document.getElementById("title").textContent = data.initiative || "Spydell";
+    document.title = `${data.initiative || "Spydell"} — дашборд`;
+    document.getElementById("generated").textContent = stamp();
+    const s = data.summary || {};
+    put(document.getElementById("state-summary"), el("b", {}, "Следующий шаг: "), md((s.next || "—").split("\n")[0]));
+    put(document.getElementById("state-body"),
+      el("b", {}, "Состояние"), el("p", {}, md(s.state || "—")),
+      el("b", {}, "Следующий шаг"), el("p", {}, md(s.next || "—")),
+      s.verdict ? [el("b", {}, "Вердикт"), el("p", {}, md(s.verdict))] : null,
+      s.contract ? [el("b", {}, "Контракт прогона"), el("p", {}, md(s.contract))] : null);
+    document.getElementById("footer").textContent =
+      `Формат данных ${data.format} v${data.version} · комплект ${data.set}${data.openspec && data.openspec.cli ? " · OpenSpec CLI" : " · OpenSpec по файлам"}`;
+  }
+
+  function renderKpis() {
+    const k = data.kpis, counts = data.statusCounts || {}, total = k.slices || 1;
+    const kpi = (label, value, sub, bar) => el("div", { class: "kpi" }, el("div", { class: "label" }, label),
+      el("div", { class: "value" }, value), sub ? el("div", { class: "sub" }, sub) : null, bar || null);
+    put(document.getElementById("kpis"),
+      kpi("Срезы", k.slices, `${k.accepted} принято`, el("div", { class: "bar" },
+        ORDER.filter(s => counts[s]).map(s => el("i", { style: `width:${counts[s] / total * 100}%;background:${color(s)}`, title: `${STATUS[s]}: ${counts[s]}` })))),
+      kpi("Волны", `${k.wavesDone}/${k.wavesTotal}`, "закрыто"),
+      kpi("Пункты плана", k.tasksTotal ? `${k.tasksPct}%` : "—", k.tasksTotal ? `${k.tasksComplete} из ${k.tasksTotal}` : "нет данных",
+        k.tasksTotal ? el("div", { class: "bar" }, el("i", { style: `width:${k.tasksPct}%;background:var(--s-in-progress)` })) : null),
+      kpi("Ждёт решения", k.frontier, "вопросов"),
+      kpi("Решения", k.decisions, "записей в карте"),
+      kpi("Замечания", k.issues, k.issues ? "check.py" : "чисто"));
+  }
+
+  const projectView = () => catalog && !current;
+  function treeFor(ch) {
+    if (!ch?.found || !catalog) return null;
+    const key = ch.archived ? "archive/"+ch.path.split("/").pop() : ch.name;
+    return Object.hasOwn(catalog.trees,key) ? catalog.trees[key] : null;
+  }
+  function renderToolbar() {
+    const counts = data.statusCounts || {}, bar = $("toolbar");
+    $("search").placeholder = projectView() ? "Поиск пакета…" : "Поиск по срезам…";
+    bar.querySelectorAll(".chip").forEach(c => c.remove());
+    const labels = {implemented:"Реализовано",accepted:"Принято",archived:"В архиве"};
+    if (!counts[selectedStatus]) selectedStatus="";
+    for (const status of ["", ...ORDER.filter(s => counts[s] || labels[s])]) {
+      const n = status ? counts[status] || 0 : data.slices.length;
+      bar.append(el("button", {
+        class:"chip", "aria-pressed":String(selectedStatus===status), ...(!n ? {disabled:""} : {}),
+        onclick: () => {
+          selectedStatus = selectedStatus === status ? "" : status;
+          for (const chip of bar.querySelectorAll(".chip")) chip.setAttribute("aria-pressed",String(chip.dataset.status===selectedStatus));
+          renderLayers();
+        }, "data-status":status
+      }, status ? el("span",{class:"dot",style:"background:"+color(status)}) : null,
+        labels[status] || STATUS[status] || "Все", el("span",{class:"n"},n)));
+    }
+  }
+
+  function progressLabel(s) {
+    if (s.status === "archived") return "Пакет в архиве OpenSpec";
+    if (s.status === "accepted") return "Приёмка отмечена в дорожной карте";
+    if (s.acceptance === "issues" || s.qa?.blocked || s.qa?.failed) return "Приёмка заблокирована";
+    if (s.status === "implemented") return "Приёмка не подтверждена";
+    if (s.status === "tasks-complete") return "Реализация не подтверждена";
+    return s.stage >= 0 ? "Этап · " + STAGES[s.stage] : "";
+  }
+
+  function card(s) {
+    const t = s.tasks;
+    return el("button", { class: `card ${s.status}`, style: `--c:${color(s.status)}`, "data-id": s.id,
+      onclick: () => openDrawer(s), onmouseenter: () => highlight(s), onmouseleave: () => highlight(null) },
+      el("div", { class: "top" }, el("span", { class: "id" }, s.id), el("span", { class: "pill" }, STATUS[s.status])),
+      s.id !== s.title ? el("div", { class: "title", title: s.title }, s.title) : null,
+      s.stage >= 0 ? el("div", { class: "progress-label" + (s.acceptance==="issues" || s.qa?.blocked || s.qa?.failed ? " bad" : "") },progressLabel(s)) : null,
+      s.change ? el("div", { class: "row" },
+        s.change.found ? GATES.filter(([k]) => s.gates[k]).map(([k, letter, name]) =>
+          el("span", { class: `art ${s.gates[k]}`, title: `${name}: ${s.gates[k]}` }, letter)) : el("span", { class: "tag warn", title: "change не найден" }, s.change.name),
+        s.qa ? el("span", { class: `tag ${s.qa.failed || s.qa.blocked || s.acceptance==="issues" ? "bad" : "good"}` }, `QA ${s.qa.passed}✓ ${s.qa.failed}✗ ${s.qa.blocked}⏸`) : null) : null,
+      t ? el("div", { class: "tasks" }, el("div", { class: "bar" }, el("i", { style: `width:${t.pct}%` })), el("span", { class: "small" }, `${t.complete}/${t.total}`)) : null,
+      (s.openDecisions.length || s.deps.length) ? el("div", { class: "row" },
+        s.openDecisions.length ? el("span", { class: "tag warn", title: s.openDecisions.join(", ") }, `решений: ${s.openDecisions.length}`) : null,
+        s.deps.length ? el("span", { class: "small" }, `← ${s.deps.join(", ")}`) : null) : null);
+  }
+
+  function renderLayers() {
+    const root = document.getElementById("layers");
+    if (!data.slices.length) { put(root, el("div", { class: "placeholder" }, "В roadmap нет срезов: таблицы «## Срезы» или заголовков «### <ID> — название».")); return; }
+    if (projectView()) {
+      const visible = data.slices.filter(matches);
+      put(root, visible.length ? el("div",{class:"grid package-grid"},visible.map(card)) :
+        el("div",{class:"empty"},"Нет подходящих пакетов"));
+      return;
+    }
+    put(root, data.waves.map(w => {
+      const visible = w.slices.map(id => byId[id]).filter(matches);
+      return el("section", { class: `layer ${w.status}` },
+        el("div", { class: "layer-head" }, el("h2", {}, w.title), el("span", { class: "sub" }, `Закрыто ${w.closed} из ${w.total} · Реализовано ${w.counts.implemented||0} · Принято ${w.counts.accepted||0} · В архиве ${w.counts.archived||0}`),
+          el("span", { class: "badge" }, WAVE[w.status] || w.status)),
+        el("div", { class: "layer-progress" }, el("i", { style: `width:${w.progressPct}%` })),
+        visible.length ? el("div", { class: "grid" }, visible.map(card)) : el("div", { class: "empty" }, "нет срезов под фильтром"));
+    }));
+  }
+
+  function highlight(s) {
+    const cards = document.querySelectorAll(".card");
+    if (!s) { cards.forEach(c => c.classList.remove("dim", "dep", "dependent")); return; }
+    if (projectView()) return;
+    const deps = new Set(s.deps), dependents = new Set(s.dependents);
+    cards.forEach(c => {
+      const id = c.dataset.id;
+      c.classList.toggle("dep", deps.has(id));
+      c.classList.toggle("dependent", dependents.has(id));
+      c.classList.toggle("dim", id !== s.id && !deps.has(id) && !dependents.has(id));
+    });
+  }
+
+  function hue(text) { let h = 0; for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; }
+  const cell = (row, ...names) => { for (const [k, v] of Object.entries(row)) if (names.some(n => k.includes(n))) return v; return ""; };
+  function panel(title, items, render, empty, open) {
+    return el("details", { class: "panel", ...(open ? { open: "" } : {}) },
+      el("summary", {}, title, el("span", { class: "n" }, items.length)),
+      items.length ? el("ul", { class: "list" }, items.map(i => el("li", {}, render(i)))) : el("div", { class: "empty" }, empty));
+  }
+
+  function renderPanels() {
+    const team = data.team || [], sessions = data.sessions || [], log = [...(data.runLog || [])].reverse();
+    put(document.getElementById("panels"),
+      panel("Ждёт вашего решения", data.frontier, i => [i.code ? el("span", { class: "code" }, i.code) : null, clean(i)], "Открытых вопросов нет", data.frontier.length > 0),
+      data.actions?.length ? panel("Действия",data.actions,i=>[i.code ? el("span",{class:"code"},i.code) : null,clean(i)],"",false) : null,
+      log.length ? panel("Лента прогона", log, r => [el("div", { class: "small" }, [cell(r, "время"), cell(r, "волна", "срез")].filter(Boolean).join(" · ")),
+        el("div", {class:"small"}, [cell(r,"агент","исполнитель"),cell(r,"модел")].filter(Boolean).join(" · ")),
+        el("div", {}, cell(r, "что") || Object.values(r).join(" · ")), cell(r, "результат") ? el("span", { class: "tag" }, cell(r, "результат")) : null], "", true) : null,
+      panel("Последние решения", [...(data.recentDecisions || [])].reverse(), i => [i.code ? el("span", { class: "code" }, i.code) : null, clean(i)], "Решений нет", false),
+      panel("Предупреждения", data.issues, i => [el("span", { class: "tag warn" }, i.code), " ", i.message], "Проверки check.py чистые", false),
+      team.length ? panel("Команда", team, p => {
+        const name = cell(p, "имя") || Object.values(p)[0] || "?";
+        return el("div", { class: "person" }, el("div", { class: "avatar", style: `background:hsl(${hue(name)} 55% 50%)` }, name.slice(0, 1).toUpperCase()),
+          el("div", {}, name, el("span", { class: "small" }, ` · ${cell(p, "роль")}`)));
+      }, "", false) : null,
+      sessions.length ? panel("Сессии", sessions, s => Object.values(s).join(" · "), "", false) : null);
+  }
+
+  function openDrawer(s) {
+    drawerId=s.id;
+    const t = s.tasks, ch = s.change;
+    const rows = pairs => el("table", {}, pairs.filter(p => p[1] !== "" && p[1] !== null && p[1] !== undefined)
+      .map(([k, v]) => el("tr", {}, el("td", { class: "small" }, k), el("td", {}, v))));
+    put(document.getElementById("drawer-body"),
+      el("div", { class: "small" }, projectView() ? "Пакет OpenSpec" : s.wave === "—" ? "Без волны" : `Волна ${s.wave}`),
+      el("h2", {}, s.id===s.title ? s.id : `${s.id} — ${s.title}`),
+      el("span", { class: "pill", style: `--c:${color(s.status)};margin:0` }, STATUS[s.status]),
+      el("section", {}, el("b", {}, projectView() ? "Пакет" : "Срез"), rows([["Дорожная карта", STATUS[s.planState] || s.planState], ["Состояние", progressLabel(s)],
+        ["Зависит от", s.deps.join(", ") || "—"], ["От него зависят", s.dependents.join(", ") || "—"], ["Репозиторий", s.repo],
+        ["Исполнение", s.execution || ""], ["Параллельно с", (s.parallel || []).join(", ")],
+        ["Открытые решения", s.openDecisions.join(", ")]])),
+      ch ? el("section", {}, el("b", {}, "OpenSpec change"), rows([["Имя", ch.name], ["Найден", ch.found ? (ch.archived ? "в архиве" : "да") : "нет"],
+        ["Каталог", ch.path], ["Пункты плана", t ? `${t.complete} из ${t.total} (${t.pct}%)` : ""]]),
+        ch.found ? rows(GATES.filter(([k]) => s.gates[k]).map(([k, , name]) => [name, s.gates[k]])) : null) : null,
+      s.readiness ? el("section", {}, el("b", {}, "Допуск · только предварительная проверка"),
+        rows([["Состояние", ({unchecked:"Не проверено", blocked:"Есть препятствия", preliminary:"Требуется оценка агента"})[s.readiness.state]],
+              ["Кандидаты", (s.readiness.candidates || []).join(", ")]]),
+        el("pre", {}, [...(s.readiness.issues || []), ...Object.entries(s.readiness.blockers || {}).map(([n, reasons]) => n+" · "+reasons.join(", "))].join("\n"))) : null,
+      ch && s.acceptance !== "none" ? el("section", {}, el("b", {}, "Отчёт о проверках"), rows([["Проверка", s.acceptance === "ok" ? "структура проверена" : "есть замечания"]]),
+        ch.acceptanceIssues.length ? el("pre", {}, ch.acceptanceIssues.join("\n")) : null) : null,
+      s.qa ? el("section", {}, el("b", {}, "QA"), rows([["Пройдено", s.qa.passed], ["Не пройдено", s.qa.failed], ["Заблокировано", s.qa.blocked]])) : null,
+      treeFor(ch)?.documents ? el("section",{},el("b",{},"Документы"),
+        treeFor(ch).documents.map(n=>el("div",{class:"doc-link"},docLink(n,n.split(ch.path.split("/").pop()+"/").pop())))) : null,
+      s.summary ? el("section", {}, el("b", {}, "Из roadmap"), el("pre", {}, s.summary)) : null);
+    document.getElementById("drawer").classList.add("open");
+  }
+
+  function render() {
+    byId = Object.fromEntries(data.slices.map(s => [s.id, s]));
+    renderHeader(); renderKpis(); renderToolbar(); renderLayers(); renderPanels();
+  }
+
+  const closeDrawer = () => { drawerId=null; $("drawer").classList.remove("open"); };
+  document.getElementById("close").onclick = closeDrawer;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("document").open) closeDrawer(); });
+  document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderLayers(); });
+
+  const $ = id => document.getElementById(id);
+  const theme = $("theme"), system = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    document.documentElement.dataset.tone = theme.value === "auto" ? system.matches ? "dark" : "light" : theme.value;
+    try { localStorage.setItem("spydell-theme", theme.value); } catch {}
+  }
+  try { theme.value = localStorage.getItem("spydell-theme") || "auto"; } catch {}
+  theme.onchange = applyTheme;
+  system.addEventListener("change", applyTheme);
+  applyTheme();
+
+  let catalog, etag, current, page, drawerId, docKey, docRequest = 0;
+  const route = () => new URLSearchParams(location.hash.slice(1));
+  function link(params = {}) {
+    return "#" + new URLSearchParams({ ...(current ? {initiative:current} : {}), ...params });
+  }
+  const docLink = (path, label, line=1) => el("a", {href:link({view:page,doc:path,line})}, label);
+  const fmt = n => n.toLocaleString("ru-RU");
+  const count = items => items.filter(x => x.done).length + " из " + items.length;
+  const selectedTrees = () => data.packages.map(key => [key, catalog.trees[key]]);
+  const documents = () => [...new Set([...data.documents, ...selectedTrees().flatMap(([,t]) => t.documents)])];
+  const heading = (title, extra) => el("div", {class:"section-head"}, el("h2", {}, title), extra);
+  const filter = () => $("filter").value.trim().toLowerCase();
+  const includes = value => value.toLowerCase().includes(filter());
+  const button = (text, onclick, attrs={}) => el("button", {onclick,...attrs}, text);
+  const navigate = params => { location.hash = link(params); };
+  function tile(i) {
+    const k = i.kpis;
+    return button([
+      el("span",{class:"eyebrow"}, i.key + " ↗"),
+      el("b",{},i.initiative),
+      el("span",{class:"small"},[k.epics ? "Эпиков · " + k.epics : "", k.tasksTotal ? "Пункты плана · " + k.tasksComplete + " из " + k.tasksTotal : "Нет пунктов плана",
+        k.frontier ? "Вопросов · " + k.frontier : "", k.actions ? "Действий · " + k.actions : ""].filter(Boolean).join("   /   ")),
+      el("span",{class:"bar"},el("i",{style:"width:"+k.tasksPct+"%"}))
+    ], () => navigate({initiative:i.key}), {class:"tile"});
+  }
+  function taskRow(row) {
+    const number = row.number || "";
+    const text = row.description.slice(number.length).trim()
+      .replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*`]/g,"");
+    const epic = row.path[1];
+    const label = !epic || !number ? "" : number === epic.mvp ? "MVP" :
+      (epic.acceptance || "").split(/,\s*/).includes(number) ? "Приёмка" : "";
+    return el("div",{class:"task"},
+      el("span",{class:row.done?"done":"pending","aria-label":row.done?"Выполнено":"Открыто"},row.done?"✓":"○"),
+      el("div",{},el("strong",{},number+" "), label ? el("span",{class:"tag"},label) : null, " ",
+        docLink(row.sourcePath, (text.length>210 ? text.slice(0,207)+"…" : text), row.line),
+        row.waiting.length ? el("div",{class:"small"},"Ожидает " + row.waiting.join(", ")) : null));
+  }
+  function groupRows(rows, depth, scope, visible) {
+    if (depth === 3) return rows.filter(r=>visible.has(r)).map(taskRow);
+    const groups = new Map(), loose = [];
+    for (const row of rows) {
+      const node = row.path[depth];
+      const id = node ? node.id : !depth && row.section ? row.section : "";
+      if (!id) { loose.push(row); continue; }
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(row);
+    }
+    const result = [];
+    for (const [id, items] of groups) {
+      const shown = items.filter(r=>visible.has(r));
+      if (!shown.length) continue;
+      const node = items[0].path[depth], key = scope + "/" + id;
+      const title = node ? ["Инициатива","Эпик","Задача"][depth]+" "+id+" · "+node.title : id;
+      const badge = node?.main ? "Главный эпик · " : "";
+      const note = [node?.mvp ? "MVP " + node.mvp : "", node?.acceptance ? "Приёмка " + node.acceptance : ""].filter(Boolean).join(" · ");
+      result.push(el("details",{"data-key":key, ...(depth<2 && node || filter() ? {open:""} : {})},
+        el("summary",{},title,el("div",{class:"small"},badge+count(items)+(note?" · "+note:""))),
+        node ? groupRows(items, depth+1, key, visible) : shown.map(taskRow)));
+    }
+    return [...result, ...loose.filter(r=>visible.has(r)).map(taskRow)];
+  }
+  function treePanel(key, tree) {
+    const rows = tree.items.filter(r => (!$("only").checked || !r.done) &&
+      includes([key,r.description,r.section,...r.path.map(n=>n.id+" "+n.title)].join(" ")));
+    if (!rows.length && (filter() || $("only").checked)) return null;
+    const source = tree.documents.find(name => name.endsWith("/proposal.md"));
+    return el("section",{class:"tree"},
+      el("div",{class:"line"},el("span",{class:"small"},"Пакет"), source?docLink(source,key):key,
+        el("span",{class:"tag"},STATUS[tree.status]),
+        el("span",{class:"small"},count(tree.items)),
+        tree.documents.filter(n=>n.endsWith("/tasks.md")).map(n => docLink(n,"План ↗"))),
+      tree.issues.length ? el("details",{}, el("summary",{},"Замечания к плану · "+tree.issues.length),
+        tree.issues.map(t=>el("div",{class:"small"},t))) : null,
+      rows.length ? groupRows(tree.items,0,key,new Set(rows)) : el("div",{class:"empty"},"Задач пока нет"));
+  }
+  function usagePanel(report, label) {
+    const labels = ["Агент","Модель","Записи","Вход","Выход","Время"];
+    if (!report.groups.length) return el("section",{class:"usage"},el("b",{},label),
+      el("p",{},report.error || "Нет измерений с уникальным идентификатором, входом и выходом."),
+      el("span",{class:"small"},"Пропущено строк: "+report.skipped));
+    const groups = report.groups, total = k => groups.reduce((s,r)=>s+r[k],0);
+    const time = r => r.timed ? (r.duration_ms/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" с"+(r.timed<r.count?"*":"") : "—";
+    const skipped = report.skipped ? " · Пропущено строк: "+report.skipped : "";
+    return el("section",{class:"usage"},el("b",{},label),
+      heading(fmt(total("input")+total("output"))+" токенов",time({timed:total("timed"),count:total("count"),duration_ms:report.duration_ms})),
+      el("table",{},el("thead",{},el("tr",{},labels.map(v=>el("th",{},v)))),
+        el("tbody",{},groups.map(r=>el("tr",{},[r.agent||"—",r.model||"—",fmt(r.count),fmt(r.input),fmt(r.output),time(r)].map((v,i)=>el("td",{"data-label":labels[i]},v)))))),
+      el("p",{class:"small"},report.error || "Только записанные расходы. Время суммируется по записям. * — часть замеров отсутствует."+skipped+(report.partial?" · Последняя строка ещё записывается":"")));
+  }
+  function content() {
+    const root = $("content"), front = page === "tree", waves = page === "waves";
+    $("toolbar").hidden = !waves;
+    $("layers").hidden = !waves;
+    $("panels").hidden = !front;
+    $("filter-row").hidden = !front && page !== "docs";
+    $("only-row").hidden = !front;
+    $("filter").placeholder = front ? "Инициатива, эпик или задача…" : "Поиск документа по пути…";
+    if (waves) { put(root); renderToolbar(); renderLayers(); return; }
+    if (page === "docs") {
+      const files = documents().filter(includes).sort();
+      const diagrams = files.filter(path=>/\.(?:mmd|mermaid|svg|png)$/.test(path));
+      const pages = files.filter(path=>!diagrams.includes(path));
+      put(root, diagrams.length ? [heading("Схемы и изображения",diagrams.length),diagrams.map(path=>el("div",{class:"doc-link"},
+        docLink(path,path.split("/").pop())," ",el("span",{class:"small"},path.split("/").slice(0,-1).join("/"))))] : null,
+        heading("Документы",pages.length),pages.map(path=>el("div",{class:"doc-link"},docLink(path,path))),
+        files.length ? null : el("p",{class:"empty"},"Документов не найдено"));
+      return;
+    }
+    if (page === "usage") {
+      const reports = catalog.usage ? [usagePanel(catalog.usage,"Выбранный журнал · "+catalog.usage.file)] :
+        (current ? [data] : catalog.initiatives).filter(i=>i.usage).map(i=>usagePanel(i.usage,i.initiative));
+      put(root, reports.length ? reports : el("section",{class:"tree"},el("b",{},"Нет журнала расхода"),
+        el("p",{},"Для расчёта укажите файл при запуске ",el("code",{},"spydell dashboard --usage путь.jsonl"),
+          " или добавьте usage.jsonl в каталог инициативы. Время, модель и агент отображаются, если они записаны.")));
+      return;
+    }
+    const tiles = current ? [] : catalog.initiatives.filter(i => {
+      const rows = i.packages.flatMap(key=>catalog.trees[key].items);
+      return (!$("only").checked || rows.some(r=>!r.done)) && (includes(i.key+" "+i.initiative) ||
+        rows.some(r=>includes(r.description+" "+r.path.map(n=>n.id+" "+n.title).join(" "))));
+    });
+    const direct = selectedTrees().filter(([,t])=>current || !t.owners.length)
+      .map(([key,t])=>treePanel(key,t)).filter(Boolean);
+    const docs = data.documents.filter(n=>current ? /\/(map|roadmap|requirements)\.md$/.test(n) :
+      ["docs/product-map.md","openspec/priorities.md"].includes(n));
+    const captions = {"product-map.md":"Карта проекта","priorities.md":"Приоритеты","map.md":"Карта инициативы",
+      "roadmap.md":"Дорожная карта","requirements.md":"Требования"};
+    const previous = new Map([...root.querySelectorAll("details[data-key]")].map(d=>[d.dataset.key,d.open]));
+    put(root,el("div",{class:"line"},docs.map(n=>docLink(n,captions[n.split("/").pop()]+" ↗"))),
+      !current && tiles.length ? [heading("Инициативы",tiles.length), el("div",{class:"tiles"},tiles.map(tile))] : null,
+      direct.length ? [heading(current ? "Эпики и задачи" : "Пакеты без связи с картой",direct.length),direct] : null,
+      !tiles.length && !direct.length ? el("p",{class:"empty"},filter() || $("only").checked ? "Нет совпадений" :
+        current ? "Нет связанных пакетов с задачами" : "Нет инициатив или активных пакетов OpenSpec") : null);
+    for (const d of root.querySelectorAll("details[data-key]")) if (!filter() && previous.has(d.dataset.key)) d.open = previous.get(d.dataset.key);
+    const open = new Map([...$("panels").children].map(p=>[p.querySelector("summary").firstChild.textContent,p.open]));
+    if (current) renderPanels(); else put($("panels"));
+    for (const p of $("panels").children) {
+      const key = p.querySelector("summary").firstChild.textContent;
+      if (open.has(key)) p.open = open.get(key);
+    }
+  }
+  function renderLive() {
+    const params = route(), selected = params.get("initiative");
+    data = catalog.initiatives.find(i=>i.key===selected) || catalog.project;
+    const view = params.get("view") || "tree";
+    if (current !== data.key || page !== view) {
+      query = $("search").value = "";
+      $("filter").value = ""; $("only").checked = false;
+      selectedStatus = ""; closeDrawer(); put($("content")); put($("panels")); window.scrollTo(0,0);
+    }
+    current = data.key; page = view;
+    byId = Object.fromEntries(data.slices.map(s=>[s.id,s]));
+    $("branch").textContent = catalog.branch ? "⑂ " + catalog.branch : "";
+    put($("crumbs"),current ? [el("a",{href:"#"},catalog.project.initiative)," / Инициатива / ",current] : "Проект");
+    renderHeader();
+    put($("goal"),md(data.goal || data.summary.state || "",current ? "docs/.spydell/"+current+"/map.md" : "docs/product-map.md"));
+    $("state").hidden = !Object.values(data.summary).some(Boolean);
+    const k = data.kpis;
+    const stats = [current ? ["Срезы", k.slices,"по дорожной карте"] : ["Инициативы",k.initiatives,"по картам"],
+      ["Эпики",k.epics,"в планах задач"],["Задачи",k.taskGroups,"в дереве эпиков"],
+      ["Пункты плана",k.tasksTotal ? k.tasksPct+"%" : "—",k.tasksTotal ? k.tasksComplete+" из "+k.tasksTotal : "нет данных"],
+      ["Пакеты",k.packages,"активные OpenSpec"],
+      ["Ждёт решения",k.frontier,"открытых вопросов"]];
+    put($("kpis"),stats.map(([label,value,note])=>el("div",{class:"kpi"},el("div",{class:"label"},label),
+      el("div",{class:"value"},value),el("div",{class:"sub"},note))));
+    const views = [["tree","Обзор"],...(data.slices.length ? [["waves",current?"Волны и срезы":"Пакеты"]] : []),
+      ["docs","Документы"],["usage","Расход"]];
+    if (!views.some(([key])=>key===page)) page="tree";
+    put($("tabs"),views.map(([key,title])=>button(title,()=>navigate({view:key}),{"aria-pressed":String(key===page)})));
+    $("tabs").hidden = false;
+    content();
+    if (drawerId && $("drawer").classList.contains("open")) {
+      if (Object.hasOwn(byId,drawerId)) openDrawer(byId[drawerId]); else closeDrawer();
+    }
+    showDocument(params);
+  }
+  function follow(label, target, from) {
+    if (/^https?:\/\//i.test(target)) return el("a",{href:target,target:"_blank",rel:"noopener noreferrer"},label);
+    try {
+      const url = new URL(target,new URL("/"+from,location.origin));
+      const path = decodeURIComponent(url.pathname.slice(1));
+      if (url.origin===location.origin && catalog.documents.includes(path))
+        return el("a",{href:link({view:page,doc:path,anchor:decodeURIComponent(url.hash.slice(1))})},label);
+    } catch {}
+    return el("span",{title:target},label);
+  }
+  const relations = {"spydell:rule":"Правило","spydell:req":"Требование","spydell:evid":"Свидетельство","spydell:nav":"Навигация"};
+  function documentLink(node, name) {
+    const target = node.dataset.target, title=node.title;
+    const label = node.textContent;
+    const a=follow([...node.childNodes],target,name);
+    if (Object.hasOwn(relations,title)) {
+      a.className="relation "+title.split(":")[1];
+      a.prepend(el("b",{},relations[title]));
+    }
+    a.title=(a.tagName==="SPAN"?"Недоступно в проекте · ":"")+target;
+    if (!label) a.append(target.split("/").pop());
+    node.replaceWith(a);
+  }
+  let renderer, serial=0;
+  function mermaidApi(){
+    if(!renderer) renderer=new Promise((resolve,reject)=>{
+      const script=el("script",{src:"/mermaid.js",onload:()=>resolve(window.mermaid),onerror:reject});
+      document.head.append(script);
+    });
+    return renderer;
+  }
+  function diagramImage(url, label){
+    const img=el("img",{src:url,alt:label});
+    const frame=el("div",{class:"diagram"},img);
+    let scale=1;
+    const zoom=f=>{scale=f===0?1:Math.min(6,Math.max(0.5,scale*f));img.style.width=scale*100+"%"};
+    return el("figure",{},el("div",{class:"line"},el("span",{class:"small"},label),
+      button("−",()=>zoom(0.8),{"aria-label":"Уменьшить"}),button("По ширине",()=>zoom(0)),button("+",()=>zoom(1.25),{"aria-label":"Увеличить"})),frame);
+  }
+  async function diagram(pre, code){
+    const source=el("details",{},el("summary",{},"Исходник Mermaid"),pre.cloneNode(true));
+    const box=el("section",{},el("p",{class:"small"},"Построение схемы…"),source);
+    pre.replaceWith(box);
+    try {
+      if(code.length>50000) throw Error();
+      const api=await mermaidApi();
+      if(!box.isConnected) return;
+      api.initialize({startOnLoad:false,securityLevel:"strict",htmlLabels:false,theme:document.documentElement.dataset.tone==="dark"?"dark":"default",suppressErrorRendering:true});
+      const {svg}=await api.render("diagram"+(++serial),code);
+      if(!box.isConnected) return;
+      put(box,diagramImage("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg),"Mermaid · SVG"),source);
+    } catch {
+      put(box,el("p",{class:"tag warn"},"Не удалось построить схему"),source);
+      source.open=true;
+    }
+  }
+  function documentBody(doc,name,anchor,line,same){
+    const body=$("doc-body"), top=body.scrollTop;
+    const resolvedLine=Number(anchor?.match(/^L(\d+)/)?.[1]) || (Object.hasOwn(doc.anchors||{},anchor)?doc.anchors[anchor]:line);
+    const imageURL=n=>"/image?path="+encodeURIComponent(n)+"&rev="+encodeURIComponent(data.generated);
+    if(doc.image) put(body,diagramImage(imageURL(name),name.split("/").pop()));
+    else if(doc.mermaid!==undefined) {
+      const pre=el("pre",{},doc.mermaid); put(body,pre); diagram(pre,doc.mermaid);
+    } else {
+      const template=document.createElement("template");
+      template.innerHTML=doc.html;
+      put(body,template.content);
+      body.querySelectorAll("a[data-target]").forEach(n=>documentLink(n,name));
+      body.querySelectorAll("[data-image]").forEach(async node=>{
+        const path=node.dataset.image;
+        if(!catalog.documents.includes(path)) return;
+        if(/\.(svg|png)$/.test(path)) {
+          node.replaceWith(diagramImage(imageURL(path),node.textContent)); return;
+        }
+        try {
+          const response=await fetch("/document?path="+encodeURIComponent(path));
+          const {mermaid}=await response.json();
+          if(!mermaid || !node.isConnected) return;
+          const pre=el("pre",{},mermaid);
+          node.replaceWith(pre); diagram(pre,mermaid);
+        } catch { node.replaceWith(docLink(path,node.textContent)); }
+      });
+      body.querySelectorAll("table").forEach(table=>{
+        const wrap=el("div",{class:"table-wrap"});table.replaceWith(wrap);wrap.append(table);
+      });
+      body.querySelectorAll("pre code.language-mermaid,pre code.language-mmd").forEach(code=>diagram(code.parentNode,code.textContent));
+      const focus = [...body.querySelectorAll("[data-line]")].reverse().find(n=>Number(n.dataset.line)<=resolvedLine);
+      if(focus && resolvedLine>1){
+        focus.classList.add("selected");
+        if(!same) focus.scrollIntoView({block:"center"});
+      }
+    }
+    if(same || resolvedLine===1) body.scrollTop=same?top:0;
+    return resolvedLine;
+  }
+  async function showDocument(params) {
+    const name = params.get("doc"), modal = $("document");
+    const request = ++docRequest;
+    if (!name) { modal.close(); docKey=null; return; }
+    const key = params.toString(), same = key===docKey;
+    docKey = key;
+    if (!same) {
+      $("doc-path").textContent=name;
+      put($("doc-body"),"Чтение…"); put($("host"));
+      $("copy").disabled = true;
+      if (!modal.open) modal.showModal();
+    }
+    try {
+      if (!catalog.documents.includes(name)) throw Error();
+      const response = await fetch("/document?path="+encodeURIComponent(name));
+      if (!response.ok) throw Error();
+      const doc = await response.json(), path = doc.path;
+      if (request!==docRequest) return;
+      const line = Number(params.get("line")) || 1, anchor = params.get("anchor");
+      const resolvedLine = documentBody(doc,name,anchor,line,same);
+      const {thread,editor} = catalog.client;
+      put($("host"),
+        editor!=="none" ? el("a",{class:"action",href:editor+"://file"+path.split("/").map(encodeURIComponent).join("/") + ":" + resolvedLine},
+          editor==="vscode"?"Открыть в VS Code":"Открыть в Cursor") : null,
+        thread ? el("a",{class:"action",href:"codex://threads/"+thread},"В чат Codex ↗") : null);
+      $("copy").disabled = false;
+      $("copy").textContent="Копировать ссылку для агента";
+      $("copy").onclick=async()=>{
+        const ref = "["+name.split("/").pop()+"]("+path.split("/").map(encodeURIComponent).join("/")+(anchor?"#"+encodeURIComponent(anchor):line>1?"#L"+line:"")+")";
+        try { await navigator.clipboard.writeText(ref); $("copy").textContent="Ссылка скопирована"; }
+        catch { window.prompt("Ссылка для агента",ref); }
+      };
+    } catch {
+      if (request!==docRequest) return;
+      put($("doc-body"),"Документ недоступен. Проверьте путь, ветку и размер файла (до 2 МБ).");
+      put($("host")); $("copy").disabled=true;
+    }
+  }
+  $("doc-close").onclick=()=>$("document").close();
+  $("document").onclose=()=>{ if (route().has("doc")) navigate({view:page}); };
+  $("filter").oninput=content; $("only").onchange=content;
+  window.addEventListener("hashchange",()=>{ if(catalog) renderLive(); });
+  async function poll() {
+    let ok = false;
+    try {
+      const response = await fetch("/dashboard.json",{headers:etag?{"If-None-Match":etag}:{},cache:"no-store",signal:AbortSignal.timeout(6000)});
+      if (response.status===304) $("generated").textContent=stamp();
+      else {
+        if (!response.ok) throw Error();
+        catalog = await response.json();
+        renderLive();
+        etag = response.headers.get("ETag");
+      }
+      ok = true;
+    } catch {}
+    $("live").classList.toggle("on",ok);
+    $("live").querySelector("span").textContent=ok?"Обновляется":"Нет свежих данных · повторяю";
+    setTimeout(poll,1000);
+  }
+  data=load();
+  if (data) render();
+  else if (location.protocol==="http:") {
+    $("toolbar").hidden=true;
+    poll();
+  } else put($("main"),el("div",{class:"placeholder"},"Запустите spydell dashboard в каталоге проекта"));
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@ name = "spydell"
 version = "0.10.0"
 description = "OpenSpec workflow, project context, MCP resources and separately authorized reviews"
 requires-python = ">=3.12"
-dependencies = ["PyYAML>=6,<7", "mcp>=1.30,<2"]
+dependencies = ["PyYAML>=6,<7", "mcp>=1.30,<2", "markdown-it-py>=3,<5"]
 
 [project.scripts]
 spydell = "spydell.cli:main"

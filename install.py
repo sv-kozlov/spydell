@@ -255,20 +255,20 @@ def portable_skill(source, staging):
     if source.name == "spydell":
         manuals = target / "docs"
         manuals.mkdir()
-        for name in ("reader.md", "review.md"):
+        for name in ("reader.md", "review.md", "dashboard-data.md"):
             original = ROOT / "docs" / name
             if original.resolve() != original or not original.is_file():
                 raise ValueError(f"Missing or linked manual: {original}")
             text = original.read_text(encoding="utf-8").replace("](../skills/", "](../../")
             # Source-only references are not part of an offline skills installation.
             text = re.sub(r"\[([^]\n]+)\]\((\.\./INSTALL\.md|\.\./evals/[^)]+|experience\.md|"
-                          r"product-map\.md)[^)]*\)",
+                          r"architecture/spydell/README\.md|product-map\.md)[^)]*\)",
                           r"\1 (в исходниках `\2`)", text)
             (manuals / name).write_text(text, encoding="utf-8")
         for folder in ("assets", "references"):
             for file in (target / folder).glob("*.md"):
                 text = file.read_text(encoding="utf-8")
-                local = re.sub(r"\]\(\.\./\.\./\.\./docs/((?:reader|review)\.md)", r"](../docs/\1", text)
+                local = re.sub(r"\]\(\.\./\.\./\.\./docs/((?:reader|review|dashboard-data)\.md)", r"](../docs/\1", text)
                 if local != text:
                     file.write_text(local, encoding="utf-8")
     else:

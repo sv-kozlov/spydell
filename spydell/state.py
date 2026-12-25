@@ -14,6 +14,22 @@ class StateError(ValueError):
     """No trustworthy OpenSpec snapshot is available."""
 
 
+def _git(root, *args, data=None, allowed=(0,)):
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    try:
+        proc = subprocess.run(['git', '--no-optional-locks', *args], cwd=root, env=env,
+                              input=data, capture_output=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise StateError('Для проверки рабочей копии нужен доступный Git') from exc
+    if proc.returncode not in allowed:
+        raise StateError('Не удалось проверить рабочую копию Git: ' + os.fsdecode(proc.stderr).strip())
+    return os.fsdecode(proc.stdout)
+
+
+def _repository(root):
+    return next((p for p in (root, *root.parents) if (p / '.git').exists()), None)
+
+
 def within(root: Path, path: Path) -> Path:
     real = path.resolve()
     if not real.is_relative_to(root):

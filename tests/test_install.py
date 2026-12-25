@@ -54,15 +54,15 @@ class InstallTests(unittest.TestCase):
         self.invoke()
         targets = set()
         for file in self.skills.rglob("*.md"):
-            for name in re.findall(r"\]\(([^)#\s]*/(?:reader|review)\.md)(?:#[^)]*)?\)", file.read_text()):
+            for name in re.findall(r"\]\(((?:[^)#\s]*/)?(?:reader|review|dashboard-data)\.md)(?:#[^)]*)?\)", file.read_text()):
                 target = (file.parent / name).resolve()
                 self.assertTrue(target.is_relative_to(self.skills.resolve()), (file, name))
                 self.assertTrue(target.is_file(), (file, name))
                 targets.add(target.name)
-        self.assertEqual(targets, {"reader.md", "review.md"})
+        self.assertTrue({"reader.md", "review.md", "dashboard-data.md"} <= targets, targets)
         reader = (self.skills / "spydell/docs/reader.md").read_text()
         self.assertIn('`[Карта](.spydell/experience/map.md "spydell:nav")`', reader)
-        for link in ("../INSTALL.md", "../evals/", "experience.md"):
+        for link in ("../INSTALL.md", "../evals/", "experience.md", "architecture/spydell/README.md"):
             self.assertNotIn("](" + link, reader)
 
     def test_standalone_rejects_linked_source(self):
