@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from evals.check_codex_mcp import check_project, check_server
@@ -42,6 +43,14 @@ class CodexPluginTests(unittest.TestCase):
 
     def launch(self):
         return subprocess.run(['python3',*self.config['args']],cwd=self.work,env=self.env,text=True,capture_output=True,timeout=10)
+
+    def test_plugin_icons_resolve_inside_package(self):
+        interface = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["interface"]
+        for field in ("logo", "logoDark", "composerIcon"):
+            with self.subTest(field=field):
+                icon = (ROOT / interface[field]).resolve()
+                self.assertTrue(icon.is_relative_to(ROOT))
+                self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
 
     def test_codex_marketplace_locates_plugin_without_changing_project(self):
         manifest=json.loads((ROOT/'.codex-plugin/plugin.json').read_text())

@@ -434,7 +434,7 @@ codex plugin add spydell@spydell
 | `skills/spydell/references/practical-methods.md` | Примеры проверки пользы, пользовательских путей, контрактов, отказов и восстановления |
 | `skills/spydell/references/ux-methods.md` | Методы исследования, дизайна и ревью интерфейсов |
 | `openspec/` | Схемы `spydell` и `spydell-design` и образец проектной конфигурации |
-| `.claude-plugin/`, `.codex-plugin/` | Манифесты плагина и marketplace для Claude Code и Codex |
+| `.claude-plugin/`, `.codex-plugin/` | Манифесты плагина и marketplace для Claude Code и Codex. [Значок Spydell](assets/spydell.svg) для каталога и строки ввода Codex |
 | `evals/` | [Проверка MCP плагина Codex](evals/check_codex_mcp.py). [Проверка выбора навыка](evals/run_routing.py) по [правилам проекта](skills/spydell/assets/agents-block.md) через Pi или совместимый HTTP API. Pi классифицирует каждый запрос в отдельной сессии без инструментов с `--thinking medium`. Засчитывается единственный вариант. Парные проверки маршрутизации и учебных задач через Codex. [Условия сравнения](docs/.spydell/agent-workflow/release-check.md). [Проверка связей A1](evals/recheck_a1.py) |
 | `spydell/assignments.py` | [Матрица навыков и профилей для поручения](docs/reader.md#поручение-задачи) |
 | `spydell/experience/` | [Локальный анализ опыта](docs/experience.md) |
@@ -467,6 +467,8 @@ Default существующего проекта сохраняется. Зав
 ## Что изменилось
 
 ### После 0.10.0
+
+- В каталоге и строке ввода Codex у Spydell появился собственный значок для обеих тем.
 
 - Выгрузка снимка и весь интерфейс дашборда входят в утилиту. Справка по снимкам доступна и при отдельной установке навыков. Статусы пакетов учитывают дорожные карты, результаты проверок и архив. Сводка разделяет вопросы и действия.
 

@@ -25,6 +25,9 @@
   "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Spydell",
+    "logo": "./assets/spydell.svg",
+    "logoDark": "./assets/spydell.svg",
+    "composerIcon": "./assets/spydell.svg",
     "shortDescription": "Планирование очереди, MVP и работа с OpenSpec",
     "longDescription": "Ведущий использует утилиту Spydell для выбора следующего MVP и параллельных задач. Spydell ведёт инициативу от общего представления через прояснение аспектов к требованиям, roadmap по волнам и срезам OpenSpec; дополнительно — критический стресс-тест, дизайн и ревью интерфейсов, работа с Pencil, план оценки, архитектура ПО и диаграммы C4, системный анализ, оценка ИИ-агентов, разрешение противоречий по ТРИЗ и пользовательское тестирование.",
     "developerName": "sv-kozlov",
