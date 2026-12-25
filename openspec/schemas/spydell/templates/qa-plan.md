@@ -1,6 +1,6 @@
 # QA Plan
 
-<!-- No user interaction: replace everything below with one line on why user QA does not apply. -->
+<!-- Without user interaction explain why user QA does not apply. Preserve links to technical checks. -->
 
 ## Scope and Sources
 
@@ -8,10 +8,11 @@
 
 ## Cases
 
-<!-- Only checks a script cannot express. Expected results come from the linked scenarios.
-     Create each case using MCP execute operation=resource, kind=qa; the utility assigns the ID and writes its links.
+<!-- Follow skills/spydell/references/test-strategy.md. In v2 generate the projection with spydell test sync.
+     Keep separate executions for E2E and direct checks. Expected results come from the linked scenarios.
+     Legacy only: create each case using MCP execute operation=resource, kind=qa. In v2 edit YAML and run test sync.
      Fill all eight columns and state an actual absence as such;
-     placeholders do not count as a case. Executor: agent, or human for irreversible actions and visual judgement. -->
+     placeholders do not count as a case. Use the executor from the plan. -->
 
 | ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |
 | --- | --- | --- | --- | --- | --- | --- | --- |

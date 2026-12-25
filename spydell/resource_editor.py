@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from . import graph, links, trace
 from .question_resources import _reference
 from .storage import _regular
-from .resource_writer import QA, TASK
+from .resource_writer import QA, TASK, guard_qa_table
 from .transaction import commit, writing
 from .state import StateError, identifier
 
@@ -178,6 +178,8 @@ def edit(project, change, resource):
     root, path, path_name, kind, code, mode = _validate_path(project, change, resource)
     with writing(root) as folder:
         path = _regular(root, path_name)
+        if kind == 'qa' and mode == 'update':
+            guard_qa_table(path, code)
         original = path.read_bytes()
         start, end, lines = _locate(path, kind, code)
         match = (TASK.match(lines[start]) if kind == 'task' else

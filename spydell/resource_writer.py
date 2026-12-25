@@ -40,6 +40,29 @@ def _section(path, document, name):
     return start, end
 
 
+def guard_qa_table(path, code=None):
+    target = path.with_name("testing.yaml")
+    if target.exists() or target.is_symlink():
+        from .testing.inputs import read_yaml
+        plan = read_yaml(_regular(path.parent, target.name), "spydell.plan/v2")
+        address = "acceptance/testing.yaml#checks"
+        if code:
+            address += "." + code.upper()
+            checks = plan.get("checks")
+            if isinstance(checks, dict) and isinstance(item := checks.get(code.upper()), dict):
+                if case := item.get("case"):
+                    address += f' и {Path(plan["catalog"]).parent}/cases/{case}.yaml'
+        raise StateError(f"Таблицу Cases обновляет sync. Исправьте {address}")
+
+
+def next_qa_number(history):
+    ids = []
+    for source in history:
+        for _, line in trace._lines(source):
+            ids.extend(int(n) for n in re.findall(r'\bQ(?:A-)?(\d+)\b', line, re.I))
+    return max(ids, default=0) + 1
+
+
 def write(project, change, resource, *, identity_resource=None):
     """Append one item. The request content is its idempotency key."""
     identifier(change)
@@ -79,6 +102,8 @@ def write(project, change, resource, *, identity_resource=None):
         raise StateError('Проверьте ссылки')
     with writing(root) as folder:
         path = _regular(root, path_name)
+        if kind == 'qa':
+            guard_qa_table(path)
         original = path.read_bytes()
         document = original.decode('utf-8')
         rendered = [_reference(root, path, r) for r in refs]
@@ -170,11 +195,7 @@ def write(project, change, resource, *, identity_resource=None):
                 raise StateError('Символ | недопустим в ячейках QA')
             if '|' in reftext:
                 raise StateError('Символ | недопустим в ссылках таблицы QA')
-            ids = []
-            for source in history:
-                for _, line in trace._lines(source):
-                    ids.extend(int(n) for n in re.findall(r'\bQ(?:A-)?(\d+)\b', line, re.I))
-            number = max(ids, default=0) + 1
+            number = next_qa_number(history)
             code = f'Q{number:02d}'
             anchor = f'qa-{code.lower()}'
             values[4] += (' ' + reftext) if reftext else ''

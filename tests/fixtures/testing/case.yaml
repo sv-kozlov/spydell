@@ -1,0 +1,23 @@
+schema: spydell.case/v1
+id: records.retry
+title: Восстановление сохранения
+role: author
+goal: Найти сохранённый текст после потери подтверждения
+source: records/retry
+preconditions: [empty_author, drop_first_ack_after_commit]
+allowed: [human, agent, runner]
+steps:
+  - id: save
+    action: Ввести текст прогона и один раз нажать «Сохранить»
+    expect: Видно сообщение об отсутствии подтверждения, текст сохранён в редакторе
+    observe: Сообщение и содержимое редактора
+  - id: retry
+    action: Нажать «Повторить» один раз
+    expect: Появилось подтверждение
+    observe: Состояние операции
+  - id: reopen
+    action: Вернуться в список и открыть сохранённую запись
+    expect: В списке одна строка, при открытии виден текст прогона
+    observe: Количество строк и текст записи
+stop: При неизвестном результате повтора остановиться и сверить исход
+cleanup: reset_test_author

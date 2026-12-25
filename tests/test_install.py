@@ -54,12 +54,12 @@ class InstallTests(unittest.TestCase):
         self.invoke()
         targets = set()
         for file in self.skills.rglob("*.md"):
-            for name in re.findall(r"\]\(((?:[^)#\s]*/)?(?:reader|review|dashboard-data)\.md)(?:#[^)]*)?\)", file.read_text()):
+            for name in re.findall(r"\]\(((?:[^)#\s]*/)?(?:reader|review|dashboard-data|testing[\w-]*)\.md)(?:#[^)]*)?\)", file.read_text()):
                 target = (file.parent / name).resolve()
                 self.assertTrue(target.is_relative_to(self.skills.resolve()), (file, name))
                 self.assertTrue(target.is_file(), (file, name))
                 targets.add(target.name)
-        self.assertTrue({"reader.md", "review.md", "dashboard-data.md"} <= targets, targets)
+        self.assertTrue({"reader.md", "review.md", "dashboard-data.md", "testing.md"} <= targets, targets)
         reader = (self.skills / "spydell/docs/reader.md").read_text()
         self.assertIn('`[Карта](.spydell/experience/map.md "spydell:nav")`', reader)
         for link in ("../INSTALL.md", "../evals/", "experience.md", "architecture/spydell/README.md"):
@@ -93,6 +93,30 @@ class InstallTests(unittest.TestCase):
         path.write_text(path.read_text() + "additional instruction")
         with self.assertRaisesRegex(ValueError, "матрицей"):
             handoff.prepare(view, self.skills.resolve(), packet)
+
+    def test_testing_workflow_install(self):
+        existing = self.project / "openspec/changes/old/acceptance/results.json"
+        existing.parent.mkdir(parents=True)
+        existing.write_text('{"build":"legacy"}')
+        for _ in range(2):
+            self.invoke("--project", self.project)
+            directory = self.project / "openspec/schemas/spydell"
+            rules = yaml.safe_load((self.project / "openspec/config.yaml").read_text())["rules"]
+            self.assertEqual(sum("test-strategy.md" in s for s in rules["specs"]), 1)
+            for name, anchor in (("spec","counterexample"),("design","invariant"),
+                                 ("qa-plan","test sync"),("tasks","TDD")):
+                self.assertIn(anchor, (directory / f"templates/{name}.md").read_text())
+            for name in ("schema.yaml", "templates/qa-plan.md"):
+                source = (directory / name).read_text()
+                self.assertNotIn("only what a script cannot", source)
+                self.assertIn("Preserve links to technical checks",source)
+                self.assertRegex(source, "Legacy only: .*kind=qa")
+                self.assertIn("In v2 edit YAML and run test sync", source)
+            self.assertTrue((self.skills / "spydell/references/test-strategy.md").is_file())
+            self.assertTrue((self.skills / "spydell/docs/testing-sync.md").is_file())
+            self.assertIn("](../spydell/docs/testing-sync.md)", (self.skills / "spydell-qa/SKILL.md").read_text())
+            self.assertFalse((existing.parent / "testing.yaml").exists())
+            self.assertEqual(existing.read_text(),'{"build":"legacy"}')
 
     def test_installed_engineering_handoff(self):
         import json

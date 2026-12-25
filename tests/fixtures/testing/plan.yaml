@@ -1,0 +1,21 @@
+schema: spydell.plan/v2
+catalog: qa/testing.yaml
+pins:
+  catalog_slice: "sha256:0123..."
+  cases:
+    records.retry: "sha256:4567..."
+checks:
+  test_retry_e2e:
+    rule: records/retry
+    binding: retry.flow
+    environments: [lab-chromium]
+    stage: integrated
+  Q01:
+    rule: records/retry
+    case: records.retry
+    binding: retry.card
+    environments: [lab-chromium]
+    stage: integrated
+    executor: runner
+    independent_from: [test_retry_e2e]
+exclusions: []

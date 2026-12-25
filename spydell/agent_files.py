@@ -66,8 +66,9 @@ def inventory(root, data, assignment, hashes=None, required=None):
         if hashes is not None:
             hashes[name] = hashlib.sha256(raw).hexdigest()
             if required and name in required and hashes[name] != required[name]:
-                # install.py relocates only this manual link. Audit the actual delivered bytes.
+                # install.py relocates these manual links. Audit the actual delivered bytes.
                 original = raw.replace(b"](../spydell/docs/reader.md", b"](../../docs/reader.md")
+                original = original.replace(b"](../spydell/docs/testing", b"](../../docs/testing")
                 if path.name != "SKILL.md" or hashlib.sha256(original).hexdigest() != required[name]:
                     raise ValueError(f"Версия {name} расходится с матрицей. Укажите --include-instructions")
                 required[name] = hashes[name]

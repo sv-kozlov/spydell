@@ -30,6 +30,8 @@ rules:
       implementation, integration or release. Distinguish verified baseline from proposed active changes.
   specs:
     - >-
+      Plan checks using skills/spydell/references/test-strategy.md and trace each example to its expected outcome.
+    - >-
       Describe observable behavior, rules, applicable alternatives, errors and acceptance scenarios before
       selecting implementation mechanisms. Trace requirements to accepted outcomes or decisions.
     - >-

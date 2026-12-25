@@ -221,7 +221,10 @@ def _resolve(row, by_title, location, issues, *, qa_targets=None):
 class Trace:
     """Request-local source facts. Never store a readiness or evidence verdict."""
 
-    def __init__(self, directory):
+    def __init__(self, directory, *, matrix_text=None, qa_text=None, publication=None):
+        self.publication = publication
+        self.matrix_text = matrix_text
+        self.qa_text = qa_text
         self.directory = directory
         self.path = directory / "acceptance/spec-matrix.md"
         self.headings = {}
@@ -252,7 +255,8 @@ class Trace:
     def _parsed(self):
         issues, rows = [], []
         if self.path.is_file():
-            for location, row in _rows(self.path, issues):
+            lines = list(acceptance_lines(self.matrix_text)) if self.matrix_text is not None else None
+            for location, row in _rows(self.path, issues, lines=lines):
                 rows.append((location, row, len(issues)))
         return rows, issues
 
@@ -314,7 +318,8 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
     plan = directory / "acceptance/qa-plan.md"
     cases = set()
     if plan.is_file():
-        for location, row in _rows(plan, issues):
+        lines = list(acceptance_lines(index.qa_text)) if index.qa_text is not None else None
+        for location, row in _rows(plan, issues, lines=lines):
             case = row.get("id", "")
             if case and not re.fullmatch(r"Q(?:A-)?[0-9]+", case):
                 issues.append(f"{location}: ID кейса должен иметь формат Q01 или QA-1: «{case}»")
@@ -440,12 +445,16 @@ def check_status(value):
     return "missing" if label == "missing" else "unknown"
 
 
-def results(directory, version, required, build=None, *, index=None):
+def results(directory, version, required, build=None, *, index=None, details=None):
     """Match the entire matrix before selecting rows for display."""
     index = index or Trace(directory)
     issues, sources, records = [], {}, {}
     if not required:
         issues.append("Нет проверок в матрице")
+    if (directory / "acceptance/testing.yaml").exists():
+        if not index.publication:
+            return {}, {}, [*issues, "Нет источника для проверки публикации v2"]
+        return index.publication(version, required, build, issues, details)
     structured = (directory / RESULTS).is_file()
     if structured and any((directory / name).exists() for name in (TECHNICAL, QA)):
         issues.append("Смешаны results.json и отчёты Markdown. Выберите один источник.")
@@ -496,7 +505,7 @@ def results(directory, version, required, build=None, *, index=None):
     return sources, records, issues
 
 
-def evidence(directory: Path, version: str, build=None, *, index=None) -> list[str]:
+def evidence(directory: Path, version: str, build=None, *, index=None, details=None) -> list[str]:
     """Cross-check a reported run independently of the planning matrix."""
     index = index or Trace(directory)
     if not index.path.is_file():
@@ -509,4 +518,4 @@ def evidence(directory: Path, version: str, build=None, *, index=None) -> list[s
             f"acceptance/{source} — уточнить смешанную проверку {label}"
             for label in notes
         )
-    return issues + results(directory, version, required, build, index=index)[2]
+    return issues + results(directory, version, required, build, index=index, details=details)[2]

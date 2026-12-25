@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 
 from .graph import analyze
-from .readiness import Analysis, assess, missing_deltas, qa_plan_issues, revision
+from .acceptance import analysis_for
+from .readiness import assess, missing_deltas, qa_plan_issues, revision
 from .trace import EVIDENCE_SCOPE, evidence
 
 GUIDES = {
@@ -128,7 +129,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
     if action in ("explore", "spec", "update", "tasks"):
         result = planning(state, action)
     else:
-        analysis = analysis or Analysis(state)
+        analysis = analysis or analysis_for(state)
         result = assess(
             state,
             analysis=analysis,
@@ -150,7 +151,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
                 result.pop("trial", None)
         if action in ("verify", "finish"):
             proof = (
-                evidence(state.directory, result["revision"], build, index=analysis.index)
+                evidence(state.directory, result["revision"], build, index=analysis.index, details=result)
                 if state.schema == "spydell"
                 else []
             )

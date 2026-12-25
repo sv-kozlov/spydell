@@ -6,6 +6,8 @@
 
 ## ADDED Requirements
 
+<!-- Include a boundary example, a counterexample and the observable forbidden effect. -->
+
 <!-- Terminology and phrasing: see skills/spydell/references/language.md in the Spydell distribution.
      Trace each requirement to a stable source ID or accepted decision. Keep implementation details in design.
      Create each new ADDED requirement and its first scenario using MCP execute operation=resource,

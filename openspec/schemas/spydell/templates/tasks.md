@@ -1,5 +1,6 @@
 # Tasks
 
+<!-- TDD: name the public seam, failing example, regression and evidence per task. -->
 <!-- Each implementation group links to scenarios/dependencies and includes its own tests and docs.
      Every task states its completion evidence. Create each checkbox using MCP execute operation=resource,
      kind=task; the utility assigns its number and writes its links. Use the returned numbers for dependencies.

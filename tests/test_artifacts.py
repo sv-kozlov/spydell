@@ -988,7 +988,7 @@ The service MUST retry safely.
                 await client.initialize()
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run", "show_interview"},
                 )
 
                 async def query(op, **kw):

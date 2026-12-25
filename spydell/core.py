@@ -9,7 +9,8 @@ from .compat import runtime_issue, skill_issue
 from .context import Answers, compare, digest
 from .contracts import Contracts
 from .index import Index
-from .readiness import Analysis, assess
+from .acceptance import analysis_for
+from .readiness import assess
 from .state import Project
 from .trace import evidence
 from .workspace import guard as guard_workspace
@@ -23,8 +24,12 @@ class Reader:
         self.checkout = None
         self.lock = Lock()
 
-    def call(self, name, args):
+    def call(self, name, args, *, channel='mcp'):
         validate(name, args)
+        if name == "test_run":
+            from .testing.runner import run
+            guard_workspace(self.project.planning)
+            return run(self.project, args, channel)
         with self.lock:
             if name not in ("transaction_recover", "ids_compare", "init"):
                 current = guard_workspace(self.project.planning)
@@ -32,6 +37,9 @@ class Reader:
                     self.answers = Answers()
                     self.indexes.clear()
                     self.checkout = current
+            if name in ("test_query","test_record"):
+                from .testing import handle
+                return handle(self.project, name, args, channel)
             if (name != "ask" or args.get("source") == "guide") and (
                 issue := runtime_issue()
                 or (args.get("action") and skill_issue(args["action"]))
@@ -129,7 +137,7 @@ class Reader:
             original = priorities.read_bytes() if configured(self.project) else None
             selection, analyses = self._selection(change, build)
             if change not in analyses:
-                analyses[change] = Analysis(self.project.read(change))
+                analyses[change] = analysis_for(self.project.read(change), self.project)
             analysis = analyses[change]
             state = analysis.state
 
@@ -228,7 +236,7 @@ class Reader:
                     )
                 return queue
             selection, analyses = self._selection(change, build)
-        analysis = analyses.get(change) or Analysis(self.project.read(change))
+        analysis = analyses.get(change) or analysis_for(self.project.read(change), self.project)
         state = analysis.state
         if operation == "next":
             from .discovery import project_goal
@@ -271,13 +279,15 @@ class Reader:
             version = analysis.version
             issues = list(analysis.index.coverage[1])
             issues.extend(f"Нет спецификации {f}" for f in analysis.missing)
-            proof = evidence(state.directory, version, build, index=analysis.index)
+            details = {}
+            proof = evidence(state.directory, version, build, index=analysis.index, details=details)
             state.check_current()
             structure = state.valid and not issues
             return {
                 "change": change,
                 "cli": state.apply["state"],
                 "revision": version,
+                **details,
                 "structure_valid": structure,
                 "issues": issues,
                 "evidence_complete": structure and not proof,

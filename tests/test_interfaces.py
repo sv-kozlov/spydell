@@ -310,7 +310,7 @@ class Interfaces(unittest.TestCase):
                 self.assertEqual(server.version, f"{version}+{running['build']}")
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run", "show_interview"},
                 )
 
                 card = next(t for t in (await client.list_tools()).tools if t.name == "show_interview")

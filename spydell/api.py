@@ -52,9 +52,41 @@ PLAN = {
             "type": "array", "minItems": 2, "maxItems": 2,
             "items": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
         }},
+        "review": {"type": "object", "additionalProperties": False, "required": ["draft"],
+                   "description": "Лексические сигналы для ручной сверки черновика; не проверяет смысл или авторство.",
+                   "properties": {"draft": {"type": "string", "minLength": 1, "maxLength": 20000}}},
     },
 }
+TEST_OPERATIONS = {
+    "test_query": {
+        "plan": ("", "base suite view"),
+        "publish": ("build revision selection","review"),
+        "report": ("build","source case selection"),
+        "inventory": ("","base"),
+        "retest": ("from_build build run_id attempt_id owner defect","base"),
+        "sync": ("","path revision"),
+        "status": ("", "build selection request_id source case"),
+        "render": ("", "case suite recipient session previous limit restore_context format"),
+    },
+    "test_record": {"publish": ("build revision selection expected","review"),
+                    "sync": ("revision","path"),
+                    "reconcile": ("request_id lease version actor proof outcome cleanup",""), "record": ("build revision path", ""), "import": ("build revision source path", "format run_id environment")},
+}
+
+
+def testing_schema(operations):
+    keys = set(" ".join(" ".join(fields) for fields in operations.values()).split())
+    types = {"version":POSITIVE, "limit": POSITIVE, "restore_context": FLAG}
+    return {"type": "object", "additionalProperties": False, "required": ["operation","change"],
+            "properties": {"change": TEXT, "operation":{"type":"string","enum":list(operations)},
+                           **{key:types.get(key,TEXT) for key in sorted(keys)}}}
+
+
+RUN_FIELDS = "change revision build suite environment request_id".split()
 SCHEMAS = {
+    "test_run": {"type":"object", "additionalProperties":False, "required":RUN_FIELDS,
+                 "properties":{key:TEXT for key in RUN_FIELDS}},
+    **{tool:testing_schema(ops) for tool,ops in TEST_OPERATIONS.items()},
     "init": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
     "ids_export": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
     "config_check": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
@@ -194,6 +226,18 @@ def validate(name, args):
             raise ValueError(f"Недопустимый параметр {option}")
         if "enum" in field and value not in field["enum"]:
             raise ValueError(f"Неизвестное значение {option}")
+    if name == "test_run":
+        identifier(args["change"])
+        return
+    if name in TEST_OPERATIONS:
+        if args["operation"]=="status":
+            if bool(args.get("build")) == bool(args.get("request_id")) or ("request_id" in args and {"selection","source","case"} & args.keys()):
+                raise ValueError("Укажите сборку либо исходный request_id")
+        needed, options = TEST_OPERATIONS[name][args["operation"]]
+        required = {"change","operation",*needed.split()}
+        if not required <= args.keys() <= required.union(options.split()):
+            raise ValueError("Пропущенные или лишние параметры операции")
+        return
     if name == "execute":
         op = args["operation"]
         if "brief" in args and (op != "next" or "change" in args):

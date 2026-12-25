@@ -60,6 +60,9 @@ async def serve(reader):
     @server.list_tools()
     async def tools():
         descriptions = {
+            "test_run": "Запустить локально разрешённый набор на выбранном стенде.",
+            "test_record": "Сохранить локальные наблюдения без запуска.",
+            "test_query": "Прочитать план проверок проекта без запуска.",
             "init": "Создать недостающие карты Spydell и дополнить .gitignore локальными исключениями.",
             "ids_export": "Собрать ведомость идентификаторов, созданных утилитой, для сравнения копий проекта.",
             "config_check": "Проверить локальную конфигурацию OpenSpec и доступность указанных внешних хранилищ без загрузки.",
@@ -77,7 +80,7 @@ async def serve(reader):
                 description=descriptions[k],
                 inputSchema=v,
                 annotations=types.ToolAnnotations(
-                    readOnlyHint=(k in ("ask", "ids_export", "ids_compare", "config_check", "move_preview")), openWorldHint=False
+                    readOnlyHint=(k in ("test_query", "ask", "ids_export", "ids_compare", "config_check", "move_preview")), openWorldHint=k == "test_run"
                 ),
             )
             for k, v in SCHEMAS.items()
@@ -136,6 +139,34 @@ def parser():
     snapshot.add_argument("--json", dest="json_path", type=Path, help="Путь к JSON")
     snapshot.add_argument("--no-openspec", action="store_true", help="Собрать снимок только по файлам")
 
+    testing = commands.add_parser("test", help="Проверки проекта")
+    from .api import TEST_OPERATIONS, RUN_FIELDS
+    requests = testing.add_subparsers(dest="operation", required=True)
+    launch = requests.add_parser("run",help="Выполнить разрешённый набор на тестовом стенде")
+    launch.set_defaults(tool="test_run")
+    for key in RUN_FIELDS:
+        launch.add_argument("--"+key.replace("_","-"),required=True)
+    for tool, operations in TEST_OPERATIONS.items():
+        for op, (required, optional) in operations.items():
+            if tool=="test_record" and op in ("sync","publish"):
+                continue
+            request = requests.add_parser(op)
+            if op in ("sync","publish"):
+                request.add_argument("--write",action="store_true")
+                if op=="publish":
+                    request.add_argument("--expected",default=argparse.SUPPRESS)
+            request.set_defaults(tool=tool)
+            for key in ["change", *required.split(), *optional.split()]:
+                field = SCHEMAS[tool]["properties"][key]
+                options = {"default": argparse.SUPPRESS, "required": key=="change" or key in required.split()}
+                if field["type"]=="boolean":
+                    options["action"]="store_true"
+                if field["type"]=="integer":
+                    options["type"]=int
+                flags=["--"+key.replace("_","-")]
+                if key=="case":
+                    flags.append("--check")
+                request.add_argument(*flags,**options)
     configure(commands)
     configure_experience(commands)
     doctor = commands.add_parser("doctor", help="Диагностика без изменений")
@@ -185,7 +216,7 @@ def parser():
     ids_compare.add_argument("--left", type=Path, required=True)
     ids_compare.add_argument("--right", type=Path, required=True)
     for name, spec in SCHEMAS.items():
-        if name in ("init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"):
+        if name.startswith("test_") or name in ("init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"):
             continue
         cmd = commands.add_parser(
             "ask" if name == "ask" else "check",
@@ -309,6 +340,19 @@ def main():
             from .dashboard import run
 
             return run(reader.project, **args)
+        if command == "test":
+            tool=args.pop("tool")
+            if args.pop("write",False):
+                tool="test_record"
+            if tool=="test_run":
+                args.pop("operation")
+            data = reader.call(tool,args, channel="cli")
+            print(data["markdown"] if "markdown" in data and args.get("format") != "json" else encode(data))
+            if tool == "test_run":
+                return int(data["state"] in ("failed", "cancelled", "cleanup_failed", "outcome_unknown"))
+            if args["operation"] in ("import", "record"):
+                return int(data["result"] == "conflict")
+            return 0
         if command == "doctor":
             from .doctor import diagnostics
 

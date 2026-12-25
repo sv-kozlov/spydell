@@ -1,0 +1,4 @@
+[
+  {"key": "sample-a", "delay_ms": 30000},
+  {"key": "sample-b", "delay_ms": 7000}
+]

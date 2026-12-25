@@ -89,7 +89,7 @@ npx skills@latest add sv-kozlov/spydell -g -a codex
 
 Или из клона репозитория: `python3 install.py` копирует каталоги с `skills/*/SKILL.md` в `$CODEX_HOME/skills`
 (по умолчанию `~/.codex/skills`); другой каталог — `--skills-dir "/path/to/agent/skills"`.
-При отдельной установке справочники `reader.md`, `review.md` и `dashboard-data.md` находятся в `spydell/docs/` внутри каталога навыков.
+При отдельной установке справочники `reader.md`, `review.md`, `dashboard-data.md` и `testing*.md` находятся в `spydell/docs/` внутри каталога навыков.
 Установщик меняет относительные ссылки в копии. Резервирование и восстановление охватывают справочники вместе с навыком.
 
 Устанавливайте навыки одним способом. Если раньше они копировались вручную

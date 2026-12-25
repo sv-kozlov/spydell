@@ -14,7 +14,11 @@ def revision(directory: Path) -> str:
     """Bind the plan to file contents, not timestamps, unchecked progress or a Git ref."""
     digest = hashlib.sha256()
     tracked = {'tasks.md'}
+    journal_folder = None
     if directory.parent.name == 'changes' and directory.parent.parent.name == 'openspec':
+        from .transaction import pending
+        journal_folder = directory.parents[2] / 'docs/.spydell'
+        pending(journal_folder)
         from .task_files import files as task_files
         tracked = {p.relative_to(directory).as_posix() for p in task_files(directory.parents[2], directory.name)}
         from .glossary import project_file
@@ -27,6 +31,16 @@ def revision(directory: Path) -> str:
             if vocabulary:
                 digest.update(b"glossary\0" + vocabulary.relative_to(directory.parents[2]).as_posix().encode()
                               + b"\0" + vocabulary.read_bytes() + b"\0")
+    value = document_digest(directory, tracked, digest)
+    if journal_folder:
+        pending(journal_folder)
+    return value
+
+
+def document_digest(directory, tracked, digest=None):
+    """Hash package files using the task paths that were tracked at publication."""
+    if digest is None:
+        digest = hashlib.sha256()
     for path in sorted(directory.rglob("*")):
         name = path.relative_to(directory).as_posix()
         if not path.is_file() or name in {
@@ -247,9 +261,9 @@ def _single_spec_scope(directory, review):
 class Analysis:
     """Derived facts for one snapshot in one request. Decisions stay task-specific."""
 
-    def __init__(self, state):
+    def __init__(self, state, *, publication=None):
         self.state = state
-        self.index = trace.Trace(state.directory)
+        self.index = trace.Trace(state.directory, publication=publication)
 
     @cached_property
     def version(self):

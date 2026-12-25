@@ -508,7 +508,7 @@ class Review(unittest.TestCase):
             self.assertEqual(r.run(dict(args, root=self.root))["status"], "reviewed")
         self.assertEqual(len(self.sent), 1)
         reader = Reader(Project(self.root))
-        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"})
+        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run"})
         with patch.object(b, "transaction", side_effect=AssertionError):
             for op, fields in [
                 ("review", {}),
@@ -682,7 +682,7 @@ class Review(unittest.TestCase):
                 await client.initialize()
                 self.assertEqual(
                     {tool.name for tool in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run", "show_interview"},
                 )
                 info = await client.call_tool("ask", {"question": "review"})
                 self.assertFalse(info.isError)

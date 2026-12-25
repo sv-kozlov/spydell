@@ -8,7 +8,8 @@ from .actions import next_step, pending_artifacts
 from .compat import skill_issue
 from .execution import checkpoint
 from .focus import GOAL_PREFIXES, select_batch, task_checks
-from .readiness import Analysis, assess
+from .acceptance import analysis_for
+from .readiness import assess
 from .state import StateError, identifier, stamp
 
 LEAD_STEPS = {"spec", "tasks", "review", "verify"}
@@ -138,7 +139,7 @@ def schedule(catalog, build, *, sources=None):
     result["archives"] = {
         name: constraints.archives(state.directory) for name, state in states.items()
     }
-    analyses = {name: Analysis(state) for name, state in states.items()}
+    analyses = {name: analysis_for(state, project) for name, state in states.items()}
     _order(result, plan, states, analyses)
     if (
         not configured(project)

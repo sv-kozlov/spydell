@@ -1,6 +1,7 @@
 """Derived views. OpenSpec and the original evidence remain authoritative."""
 
 from . import trace
+from .acceptance import analysis_for, reader_for
 
 
 def matrix(directory, task_ids, *, index=None):
@@ -47,7 +48,7 @@ def matrix(directory, task_ids, *, index=None):
 
 def report(directory, revision, rows, selected, build=None, case=None, section=None, *, index=None):
     """Report only selected checks, while grading every required check."""
-    index = index or trace.Trace(directory)
+    index = index or trace.Trace(directory, publication=reader_for(directory))
     required = {}
     notes = []
     ambiguous = set()
@@ -69,7 +70,8 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         notes.extend(
             f"{row['source']} — уточнить смешанную проверку {label}" for label in extra
         )
-    sources, records, issues = trace.results(directory, revision, required, build, index=index)
+    details = {}
+    sources, records, issues = trace.results(directory, revision, required, build, index=index, details=details)
     issues.extend(notes)
     wanted = {k: required[k] for row in selected for k in row["checks"]}
     if case is not None:
@@ -83,6 +85,8 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         issues.append("Нет проверок в выборке")
     current = bool(
         build
+        and not details.get("publication_outdated")
+        and details.get("reason") != "plan_mismatch"
         and (trace.RESULTS in sources or set(required.values()) <= set(sources))
         and sources
         and all(
@@ -90,6 +94,7 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         )
     )
     return {
+        **details,
         "expected_build": build,
         "ambiguous_matrix_lines": sorted(ambiguous),
         "unresolved_links": gaps,
@@ -159,6 +164,14 @@ def markdown(view):
         ]
     elif kind == "report":
         lines.append(view.get("evidence_scope", trace.EVIDENCE_SCOPE))
+        if view.get("source") == "published":
+            counts, scenarios = view["counts"], view["scenarios"]
+            lines.extend([
+                "",
+                f"Опубликованная приёмка по всему плану. Пройдено {counts['passed']} из {sum(counts.values())}. "
+                f"Провалено {counts['failed']}, заблокировано {counts['blocked']}, без результата {counts['missing']}.",
+                f"Подтверждено сценариев {scenarios['passed']} из {scenarios['total']}.",
+            ])
         labels = {(s["revision"], s["build"]) for s in view["sources"].values()}
         if len(labels) == 1:
             revision, build = labels.pop()
@@ -428,12 +441,12 @@ def derive(
     analysis=None,
     gate=None,
 ):
-    from .readiness import Analysis, assess
+    from .readiness import assess
     from .state import stamp
 
     directory = state.directory
     before = stamp(directory) if state.files is None else None
-    analysis = analysis or Analysis(state)
+    analysis = analysis or analysis_for(state, project)
     graph = analysis.graph
     rows, issues = matrix(directory, graph["dependencies"], index=analysis.index)
     issues.extend(graph["issues"])

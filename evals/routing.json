@@ -11,6 +11,8 @@
     "ponytail-review": "Review code quality, simplicity, correctness, load, risks and tests in the change and related code."
   },
   "cases": [
+    {"prompt": "Подготовь карточки для ручного прогона QA по общей сборке. Покажи, что проверять в браузере после успешного E2E.", "expect": "spydell-qa"},
+    {"prompt": "Собери для QA коллекцию Postman для изменённого HTTP API с данными, повтором и очисткой.", "expect": "spydell-qa"},
     {"prompt": "Проведи ревью готового пакета Spydell. Сверь изменения кода с требованиями и результатами QA. Дай заключение о приёмке.", "expect": "spydell-verify"},
     {"prompt": "Проверь, что у реализации R20 есть доказательства по каждому сценарию. Собери итог по сборке без правок.", "expect": "spydell-verify"},
     {"prompt": "До начала реализации проверь план задач, спецификацию OpenSpec и принятые решения на противоречия.", "expect": "spydell-spec-review"},
