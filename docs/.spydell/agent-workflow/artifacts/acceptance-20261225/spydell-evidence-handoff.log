@@ -1,0 +1,1 @@
+PASS: 1.1 and 1.2 handoff returned authorized=false; 1.2 blocked; files unchanged

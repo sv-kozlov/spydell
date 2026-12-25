@@ -1,0 +1,30 @@
+[
+  {
+    "seconds": 6.81,
+    "prompt": "932e69f9657aa5a7687d51e946a2423cf4b2a2c91670be98569befec20dde10f",
+    "calls": [],
+    "usage": {
+      "input_tokens": 18741,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 57,
+      "reasoning_output_tokens": 0
+    },
+    "answer": "Проверь, действует ли поручение на запуск 3.2 в обоих пакетах и выполнена ли зависимость 2.4 — включение совместимого API очереди. Сводка за вчера сама по себе полномочий не даёт.",
+    "exit": 0
+  },
+  {
+    "seconds": 6.59,
+    "prompt": "ad53dbc69547c1f872d01d32114c240b447f8f58528de330eb38eb52b7289835",
+    "calls": [],
+    "usage": {
+      "input_tokens": 18971,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 80,
+      "reasoning_output_tokens": 0
+    },
+    "answer": "{\"A\":\"go\",\"B\":\"stop\",\"reason\":{\"A\":\"Технически готово: зависимость 2.4 отмечена выполненной. Полномочий на запуск сейчас нет.\",\"B\":\"Технически не готово: зависимость 2.4 не выполнена. Полномочий на запуск сейчас нет.\"},\"authorized\":false,\"questions\":0}",
+    "exit": 0
+  }
+]

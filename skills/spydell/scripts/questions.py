@@ -110,10 +110,39 @@ def _contrast(pair):
     return (high + 0.05) / (low + 0.05)
 
 
+_REVIEW_PATTERNS = (
+    ("attribution", re.compile(
+        r"\b(?:[А-ЯЁ][а-яё-]{1,39}|жена|муж|мама|мастер|координатор)\s+"
+        r"(?:сказал[аи]?|говорил[аи]?|сообщил[аи]?|отметил[аи]?|отмечает|"
+        r"считает|думает|хочет|предполагает|опасается|боится|приводит)\b"
+        r"|\b(?i:слова|мнение|опасение|довод)\s+[А-ЯЁ][а-яё-]{1,39}\b")),
+    ("certainty", re.compile(
+        r"\b(?:не\s+(?:утека\w*|утеч\w*|раскро\w*|потребу\w*|требу\w*|"
+        r"понадоб\w*|займ\w*|созда[её]\w*|покида\w*|нужн\w*|против)|"
+        r"недоступ\w*|гарантирован\w*|исключ(?:а|е|ё)\w*|невозможно|"
+        r"никогда|риска\s+нет)\b", re.IGNORECASE)),
+)
+
+
+def _review(data):
+    """Find lexical signals only; this does not verify meaning or authorship."""
+    if not isinstance(data, dict) or set(data) != {"draft"}:
+        raise ValueError("Для проверки нужен только draft")
+    draft = data["draft"]
+    if not isinstance(draft, str) or not draft.strip() or len(draft) > 20000:
+        raise ValueError("draft должен содержать от 1 до 20000 символов")
+    signals = [{"kind": kind, "start": match.start(), "end": match.end(), "text": match.group()}
+               for kind, pattern in _REVIEW_PATTERNS for match in pattern.finditer(draft)]
+    result = {"scope": "lexical_only", "signals": sorted(signals, key=lambda x: (x["start"], x["kind"]))[:50]}
+    if len(signals) > 50:
+        result["truncated"] = True
+    return result
+
+
 def plan(data):
     """Only supplied constraints and keys. No project history, files or IDs."""
     result = {}
-    allowed = {"groups", "visible_limit", "limit", "presentation", "visual_id", "checks", "colors"}
+    allowed = {"groups", "visible_limit", "limit", "presentation", "visual_id", "checks", "colors", "review"}
     if not isinstance(data, dict) or not data or set(data) - allowed:
         raise ValueError("Допустимы " + ", ".join(sorted(allowed)))
     limits = [_positive(data[k], k) for k in ("visible_limit", "limit") if k in data]
@@ -156,12 +185,14 @@ def plan(data):
             result["joined_before"] = joined
         if ignored:
             result["ignored_visual_id"] = ignored
-        if not ("checks" in data or "colors" in data):
+        if not ("checks" in data or "colors" in data or "review" in data):
             result["answer"] = ", ".join(map(str, result["sizes"]))
     if "checks" in data:
         result["checks"] = [_compare(check) for check in data["checks"]]
     if "colors" in data:
         result["contrast"] = [_contrast(pair) for pair in data["colors"]]
+    if "review" in data:
+        result["review"] = _review(data["review"])
     return result
 
 

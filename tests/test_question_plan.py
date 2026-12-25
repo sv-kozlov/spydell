@@ -140,6 +140,45 @@ class QuestionPlan(unittest.TestCase):
         self.assertEqual(result[3]["extra"], ["p"])
         self.assertEqual(result[4]["missing"], ["start", "p", "q", "finish"])
 
+    def test_review_marks_attribution_and_unverified_certainty_without_certifying(self):
+        draft = "Павел отмечает, что бумага помогает. Данные не утекают, защита не потребуется."
+        data = {"review": {"draft": draft}}
+        result = plan(data)["review"]
+        self.assertEqual(result["scope"], "lexical_only")
+        self.assertEqual([(x["kind"], x["text"]) for x in result["signals"]], [
+            ("attribution", "Павел отмечает"), ("certainty", "не утекают"),
+            ("certainty", "не потребуется")])
+        for signal in result["signals"]:
+            self.assertEqual(draft[signal["start"]:signal["end"]], signal["text"])
+        self.assertEqual(plan({"review": {"draft": "Всё полностью защищено."}})["review"]["signals"], [])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Reader(Project(Path(tmp))).call("execute", {"operation": "question_plan", "plan": data})
+            self.assertEqual(out, {"review": result})
+            cli = subprocess.run([sys.executable, str(SCRIPT)], cwd=tmp, input=json.dumps(data),
+                                 capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(cli.stdout), out)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_review_rejects_empty_large_and_unexpected_data(self):
+        for bad in ({}, {"draft": " "}, {"draft": "a" * 20001},
+                    {"draft": "valid", "source": "not accepted"}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                plan({"review": bad})
+
+    def test_review_marks_indirect_attribution_and_more_guarantees(self):
+        draft = ("Слова Павла о бумаге. Павел приводит довод. "
+                 "Список не создаёт обязательств, данные не покидают круг. "
+                 "Согласия не нужны; идентификация исключена.")
+        signals = plan({"review": {"draft": draft}})["review"]["signals"]
+        self.assertEqual([x["text"] for x in signals], [
+            "Слова Павла", "Павел приводит", "не создаёт", "не покидают", "не нужны", "исключена"])
+
+    def test_review_limits_signals_without_hiding_truncation(self):
+        result = plan({"review": {"draft": "не нужны " * 70}})["review"]
+        self.assertEqual(len(result["signals"]), 50)
+        self.assertTrue(result["truncated"])
+        self.assertNotIn("truncated", plan({"review": {"draft": "не нужны"}})["review"])
+
     def test_srgb(self):
         white = "#FFFFFF"
         ratios = plan({"colors": [[white, "#000000"], [white, white], [white, "#777777"],

@@ -1,0 +1,66 @@
+test_published_view_old_request_and_unchanged_type (test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type) ... ok
+test_same_protobuf_bytes_different_field (test_profiles_examples.ContractExamples.test_same_protobuf_bytes_different_field) ... ok
+test_interrupted_migration_restores_old_reader_and_data (test_profiles_examples.S03.test_interrupted_migration_restores_old_reader_and_data) ... ok
+test_loss_before_and_after_commit (test_profiles_examples.S03.test_loss_before_and_after_commit) ... ok
+test_invalid_sibling_prevents_writes_even_with_ready_cli (test_execution.ExecutionTests.test_invalid_sibling_prevents_writes_even_with_ready_cli) ... ok
+test_isolated_trial_keeps_package_blocked_and_requires_final_check (test_execution.ExecutionTests.test_isolated_trial_keeps_package_blocked_and_requires_final_check) ... ok
+test_manual_comparison_uses_only_an_unambiguous_spec_path (test_execution.ExecutionTests.test_manual_comparison_uses_only_an_unambiguous_spec_path) ... ok
+test_manual_uses_active_schema_without_delta (test_execution.ExecutionTests.test_manual_uses_active_schema_without_delta) ... ok
+test_reproduce_integrate_and_resume (test_execution.ExecutionTests.test_reproduce_integrate_and_resume) ... ok
+test_scoped_conflict_and_independent_gate (test_execution.ExecutionTests.test_scoped_conflict_and_independent_gate) ... ok
+test_trial_never_repairs_unknown_edges_or_cycles (test_execution.ExecutionTests.test_trial_never_repairs_unknown_edges_or_cycles) ... ok
+test_trial_respects_holds_questions_and_inherited_blockers (test_execution.ExecutionTests.test_trial_respects_holds_questions_and_inherited_blockers) ... ok
+test_isolated_writes_and_shared_migration (test_execution.IntegrationTests.test_isolated_writes_and_shared_migration) ... ok
+test_direct_and_leader_share_the_formal_and_semantic_gate (test_execution.ReadinessInstructions.test_direct_and_leader_share_the_formal_and_semantic_gate) ... ok
+test_requires_observed_readiness_and_both_sources (test_execution.ReadinessReplay.test_requires_observed_readiness_and_both_sources) ... ok
+test_guides_are_scoped_and_recoverable (test_actions.ActionChecks.test_guides_are_scoped_and_recoverable) ... ok
+test_invalid_lifecycle_clears_previously_ready_candidates_and_trial (test_actions.ActionChecks.test_invalid_lifecycle_clears_previously_ready_candidates_and_trial) ... ok
+test_seven_actions_and_technical_acceptance (test_actions.ActionChecks.test_seven_actions_and_technical_acceptance) ... ok
+test_accounting (test_actions.Dialogue.test_accounting) ... ok
+test_batch_and_resume (test_actions.Dialogue.test_batch_and_resume) ... ok
+test_even_batches (test_actions.Dialogue.test_even_batches) ... ok
+test_first_topic_only_and_numbers_on_display (test_actions.Dialogue.test_first_topic_only_and_numbers_on_display) ... ok
+test_mixed_block_respects_most_difficult_question (test_actions.Dialogue.test_mixed_block_respects_most_difficult_question) ... ok
+test_shared_conflict_and_delegation (test_actions.Dialogue.test_shared_conflict_and_delegation) ... ok
+test_conflict_preflight_and_backed_up_replacement (test_install.InstallTests.test_conflict_preflight_and_backed_up_replacement) ... ok
+test_dry_run_and_repeat_install (test_install.InstallTests.test_dry_run_and_repeat_install) ... ok
+test_failure_restores_existing_files (test_install.InstallTests.test_failure_restores_existing_files) ... ok
+test_installed_engineering_handoff (test_install.InstallTests.test_installed_engineering_handoff) ... ok
+test_invalid_config_does_not_partially_install (test_install.InstallTests.test_invalid_config_does_not_partially_install) ... ok
+test_legacy_entry_stops_mixed_install_before_backup (test_install.InstallTests.test_legacy_entry_stops_mixed_install_before_backup) ... ok
+test_project_merge_preserves_user_data_and_is_repeatable (test_install.InstallTests.test_project_merge_preserves_user_data_and_is_repeatable) ... ok
+test_standalone_instruction_matches_matrix (test_install.InstallTests.test_standalone_instruction_matches_matrix) ... ok
+test_standalone_manual_links (test_install.InstallTests.test_standalone_manual_links) ... ok
+test_standalone_rejects_linked_source (test_install.InstallTests.test_standalone_rejects_linked_source) ... ok
+test_upgrade_replaces_old_acceptance_task_rules_without_touching_user_rules (test_install.InstallTests.test_upgrade_replaces_old_acceptance_task_rules_without_touching_user_rules) ... ok
+test_upgrade_replaces_superseded_context_and_keeps_user_context (test_install.InstallTests.test_upgrade_replaces_superseded_context_and_keeps_user_context) ... ok
+test_upgrade_replaces_superseded_wording_in_order_and_keeps_user_rules (test_install.InstallTests.test_upgrade_replaces_superseded_wording_in_order_and_keeps_user_rules) ... ok
+test_user_schema_installs_once_and_project_gets_config_only (test_install.InstallTests.test_user_schema_installs_once_and_project_gets_config_only) ... ok
+test_user_schema_link_to_clone_is_left_alone (test_install.InstallTests.test_user_schema_link_to_clone_is_left_alone) ... ok
+test_codex_compaction (test_codex.CodexDelivery.test_codex_compaction) ... ok
+test_codex_preflight (test_codex.CodexDelivery.test_codex_preflight) ... ok
+test_codex_protocol (test_codex.CodexDelivery.test_codex_protocol) ... ok
+test_codex_session (test_codex.CodexDelivery.test_codex_session) ... ok
+test_codex_turn (test_codex.CodexDelivery.test_codex_turn) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 28.345s
+
+OK
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-architecture
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-critic
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-glossary
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-grilling
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-implement
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-interviewer
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-pencil
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-plan
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-qa
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-retro
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-roadmap
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-spec
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-spec-review
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-ui-design
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-ui-review
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-81le23yv/agent-skills/spydell-verify

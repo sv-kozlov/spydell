@@ -353,6 +353,16 @@ class Interfaces(unittest.TestCase):
                 self.assertEqual(json.loads(result.content[0].text),
                                  self.cli("check", "question_plan", "--plan", json.dumps(plan)))
 
+                review = {"review": {"draft": "Павел отмечает, что данные не утекают."}}
+                checked = await client.call_tool("execute", {"operation": "question_plan", "plan": review})
+                self.assertFalse(checked.isError, checked)
+                checked_json = json.loads(checked.content[0].text)
+                self.assertEqual([x["text"] for x in checked_json["review"]["signals"]],
+                                 ["Павел отмечает", "не утекают"])
+                self.assertEqual(checked_json,
+                                 self.cli("check", "question_plan", "--plan", json.dumps(review)))
+                self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+
                 async def ask(**options):
                     answer = await client.call_tool(
                         "ask", {"question": "№11", **options}

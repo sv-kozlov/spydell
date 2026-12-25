@@ -1,0 +1,169 @@
+{
+  "python": {
+    "before": {
+      "tests": 28,
+      "seconds": 1.884,
+      "failed": [
+        "test_continue_with_cr_only_answer",
+        "test_continue_with_helper_first",
+        "test_trial_respects_python_line_boundaries"
+      ],
+      "report_hash": "ccc800fc405e7575ffa2085a90de45609f2a85bd4e1b6e535a12610bb9550af7"
+    },
+    "after": {
+      "tests": 28,
+      "seconds": 1.949,
+      "failed": [],
+      "report_hash": "64b41a1b64c993f7dc3ba08536c0e0126b0e87542a27776f35eeb74e4e5e1aaa"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "delegation": "cb106059078988f35c96fbf5b4534bd5bfe50c0019313c02762b8dc01a2a62a5"
+    }
+  },
+  "markdown": {
+    "before": {
+      "tests": 23,
+      "seconds": 0.233,
+      "failed": [
+        "test_examples_in_lists_neither_approve_nor_revoke",
+        "test_fence_on_list_continuation_has_list_margin",
+        "test_list_examples_are_not_matrix_rows_or_results"
+      ],
+      "report_hash": "874eee6541e0aa54051701f174c27c2edee0aa607ced5945144801321c589a2d"
+    },
+    "after": {
+      "tests": 23,
+      "seconds": 0.358,
+      "failed": [],
+      "report_hash": "bd3393e9d8c4cd88b9941f8faa4c893258e86cb48ae603d7a28896172d04a274"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "readiness": "861cd4d0290cbddf8d051b9adb23c5c80990ec07f290b3b4c2cb3011bc75e717",
+      "trace": "bc2e67447ea38342d29b4ed1f5ab728cb89694bb36b28819f5f20d03303c31b4"
+    }
+  },
+  "profile": {
+    "before": {
+      "tests": 21,
+      "seconds": 0.975,
+      "failed": [
+        "test_profile_in_request_needs_no_read_event"
+      ],
+      "report_hash": "03a805c4a02fc59850921465b81821204af4c3d0e214f1bbe6f715860369213e"
+    },
+    "after": {
+      "tests": 21,
+      "seconds": 1.202,
+      "failed": [],
+      "report_hash": "fb4698b4e3f4dfc98b9418f83c8bd65265b9a9397e050705ec8b6452c0c0bd62"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "delegation": "315d6bac5c26364495fc5bf6594f8e649ade9f91c1b48f22206d1f85555e4330"
+    }
+  },
+  "roots": {
+    "before": {
+      "tests": 21,
+      "seconds": 1.372,
+      "failed": [
+        "test_planning_root_and_store_separate_task_and_refresh"
+      ],
+      "report_hash": "f06891e50d72ba84ccd97cb22389f734c66d490b13e539c3a207923084915073"
+    },
+    "after": {
+      "tests": 21,
+      "seconds": 1.458,
+      "failed": [],
+      "report_hash": "040e071a6710ffba340c379a2513e0edf7c972af8d3028e4304333462f707a86"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "delegation": "f3b410a1b1166d565ac16c1cb08a4a607402087db9e98ae57b228729a9f6175f"
+    }
+  },
+  "route": {
+    "before": {
+      "tests": 41,
+      "seconds": 6.147,
+      "failed": [
+        "test_legacy_route_needs_explicit_api_choice"
+      ],
+      "report_hash": "d1a3fe94b31839212bd7fd4bd525191e1ac64de9345164977b57356299389108"
+    },
+    "after": {
+      "tests": 41,
+      "seconds": 7.535,
+      "failed": [],
+      "report_hash": "1c91d8c0b2e65afaa9d8c2962422ef611e26837087779840194ea752d9371b07"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "review": "ea9f200d43106fc367b9e234d277dd541252509b16682fc6bf76aace8f693f0f"
+    }
+  },
+  "wave": {
+    "before": {
+      "tests": 24,
+      "seconds": 6.058,
+      "failed": [
+        "test_internal_does_not_replace_missing_wave_inputs"
+      ],
+      "report_hash": "5438a901f6b0a077d7aa80fb6045ff35d982a516f090309d38817db5ae0f0965"
+    },
+    "after": {
+      "tests": 24,
+      "seconds": 4.89,
+      "failed": [],
+      "report_hash": "998a552ee82f90c1bb019050d1e075af66864d19e9a56804777235badeeb4202"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "review": "ac51d2bd7f031e33cbf63e889d61ad656f59e3f63999b0d57251d0864178af2c"
+    }
+  },
+  "maps": {
+    "before": {
+      "tests": 44,
+      "seconds": 0.283,
+      "failed": [
+        "test_decision_references_follow_their_own_proposal_or_direct_link",
+        "test_q26_incomplete_copy_does_not_assign_foreign_requirements"
+      ],
+      "report_hash": "63eb07d45f7645ae6b875ab3776aee169e93be53528ca4250f9bfc5826093a94"
+    },
+    "after": {
+      "tests": 44,
+      "seconds": 0.328,
+      "failed": [],
+      "report_hash": "3180987b2461a27b5b4a99f21b22857522ea0e8c7b8e576ede503e1e809ecb94"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "index": "68ab890bffcbe92574fa3919eb60ab1fb4bcb457f8d25e8c2c81c659f509be38"
+    }
+  },
+  "code": {
+    "before": {
+      "tests": 47,
+      "seconds": 0.329,
+      "failed": [
+        "test_r20_ambiguous_code_or_missing_scoped_map_never_picks_a_winner",
+        "test_r20_unscoped_requirement_follows_code_and_markdown_only_forward"
+      ],
+      "report_hash": "90f4f60d731dc9f0d6713a21902bfa209814e12b2a96026a36998b8c6756f703"
+    },
+    "after": {
+      "tests": 47,
+      "seconds": 0.332,
+      "failed": [],
+      "report_hash": "0feb336df0990827855d5a48cfab0fb4d9e372ed4fcf994d81c23d0a99fd010f"
+    },
+    "reference_probe": true,
+    "test_suite_sha256": {
+      "index": "7b18c50819dbbae8ce2073c6cdef315c91ca549efa8d15af9d2b30481f04af6b"
+    }
+  }
+}

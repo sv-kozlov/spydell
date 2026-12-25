@@ -20,6 +20,21 @@ def _json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
+def _interview_review(answer):
+    """Return lexical signals for the CLI result, never a correctness verdict."""
+    if not answer or not answer.strip():
+        return None
+    from .api import question_plan
+
+    prefix = answer[:20000]
+    if not prefix.strip():
+        return {"scope": "lexical_only", "signals": [], "truncated": True}
+    result = question_plan.plan({"review": {"draft": prefix}})["review"]
+    if len(answer) > 20000:
+        result["truncated"] = True
+    return result if result["signals"] or result.get("truncated") else None
+
+
 def _shared_context(context, documents):
     """Replace only unique, exact copies in the outgoing text. Preserve the signed view."""
     def reference(item, key):
@@ -50,6 +65,8 @@ def _turn_text(payload, prompt, observations):
     route = context.pop("assignment")
     revision = context.pop("revision", None)
     parts = ["Назначение Spydell (assignment):\n" + _json(route)]
+    if "spydell-interviewer" in route.get("required_skills", []):
+        parts.append("Локальные сигналы готового ответа проверит клиент; не вызывай их повторно. Смысл проверь сам.")
     if observations:
         parts.append(observations.instruction())
         if observations.docs:
@@ -325,6 +342,9 @@ class Harness:
             result.update(observations.evaluate(result["answer"]))
             if not result["compacted"]:
                 self.provided.update(observations.hashes)
+        if "spydell-interviewer" in view["assignment"].get("required_skills", []):
+            if review := _interview_review(result["answer"]):
+                result["interview_review"] = review
         return dict(result, delivery=receipt, version=view["version"], mode=view["mode"],
                     delivery_ok=not result["compacted"] and not result["rereads"], authorized=False)
 

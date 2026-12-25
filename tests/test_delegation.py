@@ -524,11 +524,14 @@ class Delegation(unittest.TestCase):
     def test_planning_root_and_store_separate_task_and_refresh(self):
         from io import StringIO
         from spydell import cli
+        from spydell.context import digest
 
-        def packet(folder, store=None, previous=None):
-            folder.mkdir(exist_ok=True)
+        def packet(folder=None, store=None, previous=None):
             self.manifest.write_text(json.dumps(dict(self.data, previous=previous or {})))
-            args = ["spydell", "--root", str(self.root), "--planning-root", str(folder)]
+            args = ["spydell", "--root", str(self.root)]
+            if folder:
+                folder.mkdir(exist_ok=True)
+                args.extend(["--planning-root", str(folder)])
             if store:
                 args.extend(["--store", store])
             args.extend(["check", "handoff", "--delegate", "--change", "demo", "--task", "1.1",
@@ -539,6 +542,8 @@ class Delegation(unittest.TestCase):
                 return json.loads(out.getvalue())["delivery"]
 
         a, b = self.root.parent / "a", self.root.parent / "b"
+        # An existing client without the new selectors keeps its original task ID.
+        self.assertEqual(packet()["task_id"], digest([str(self.root), "demo", "1.1", "implement"]))
         one = packet(a)
         prev = dict(task_id=one["task_id"], next="refresh", delivery_id=one["id"])
         self.view["version"] = "v2"

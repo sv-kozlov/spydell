@@ -722,6 +722,58 @@ The service MUST retry safely.
         self.assertEqual(changed["mode"], "full")
         self.assertIn("Keep data.", str(changed["scope_context"]))
 
+    def test_optional_project_knowledge_follows_selected_branch(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Project participants: Operators\nProject motivation: Reduce delays\n")
+        self.tasks.write_text(
+            "## Инициатива I — Records\nBenefits: Less waiting\n"
+            "### Эпик E — Recovery\nResources: One operator\n"
+            "#### Задача T — Retry\nEffects: More alerts for operators\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n  - findings: Possible duplicate alerts\n"
+            "#### Задача U — Other\nBenefits: Other branch\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        scope = first["scope_context"]
+        by_field = {item["field"]: item for item in scope["items"]}
+        for field in ("participants", "motivation", "benefits", "resources", "effects", "findings"):
+            self.assertIn(field, by_field)
+            self.assertTrue(by_field[field]["sources"])
+        self.assertNotIn("Other branch", str(scope))
+        self.assertFalse(any(field in str(scope["missing"]) for field in ("benefits", "resources", "effects")))
+        repeat = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(repeat["mode"], "unchanged")
+        source.write_text("Project participants: Customers\nProject motivation: Reduce delays\n")
+        changed = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("Customers", str(changed["scope_context"]))
+
+    def test_optional_knowledge_accepts_russian_and_linked_sources(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Участники проекта: Операторы\n")
+        linked = self.root / "docs/effects.md"
+        linked.write_text("# Эффекты\nПольза: меньше ожидания.\n")
+        self.tasks.write_text(
+            "## Инициатива I — Records\nМотивация: Меньше задержек\n"
+            "### Эпик E — Recovery\nРесурсы: Один оператор\n"
+            "#### Задача T — Retry\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n"
+            "  - побочные эффекты: [Эффекты](../../../docs/effects.md#эффекты)\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        scope = first["scope_context"]
+        self.assertIn("Меньше задержек", str(scope))
+        self.assertIn("меньше ожидания", str(scope))
+        self.assertIn("docs/effects.md#эффекты", str(scope))
+        linked.write_text("# Эффекты\nРиск: больше уведомлений.\n")
+        changed = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("больше уведомлений", str(changed["scope_context"]))
+
     def test_selected_branch_and_changed_outcome(self):
         self.tasks.write_text(
             "## Инициатива I — Records\nGoal: Keep records\n"

@@ -157,3 +157,40 @@ class CodexDelivery(unittest.TestCase):
         self.assertEqual(result["delivery"]["sent"], {})
         self.assertIsNone(self.session.previous)
         self.assertFalse(self.session.loaded)
+
+    def test_interview_signals_are_checked_locally_after_the_answer(self):
+        opts = dict(operation="handoff", change="demo", task="1.1", action="verify", goal="Review")
+        for interview, answer in ((True, "Павел отмечает, что данные не утекают."),
+                                  (True, "Обычный ответ."),
+                                  (False, "Павел отмечает, что данные не утекают."),
+                                  (True, "О" * 20001),
+                                  (True, " " * 20000 + "Павел отмечает")):
+            with self.subTest(interview=interview, length=len(answer), answer=answer[:30]):
+                view = fixture()
+                if interview:
+                    view["assignment"] = assignments.prepare(
+                        "verify", ["user"], "[required-skills.verify: spydell-grilling]", [], True)
+                reader, rpc = Mock(), Mock()
+                reader.call.return_value = view
+                rpc.request.side_effect = [{}, {"turn": {"id": "a"}}]
+                rpc.event.side_effect = [
+                    {"method": "item/completed", "params": {"threadId": "t1", "turnId": "a",
+                     "item": {"type": "agentMessage", "text": answer}}},
+                    {"method": "turn/completed", "params": {"threadId": "t1",
+                     "turn": {"id": "a", "status": "completed"}}},
+                ]
+                result = Harness(rpc, "t1").turn(reader, opts)
+                self.assertEqual(result["answer"], answer)
+                self.assertEqual([x.args[0] for x in rpc.request.call_args_list],
+                                 ["thread/inject_items", "turn/start"])
+                prompt = rpc.request.call_args.args[1]["input"][0]["text"]
+                self.assertEqual("Локальные сигналы готового ответа" in prompt, interview)
+                if interview and len(answer) > 20000:
+                    self.assertTrue(result["interview_review"]["truncated"])
+                elif interview and "Павел" in answer:
+                    review = result["interview_review"]
+                    self.assertEqual(review["scope"], "lexical_only")
+                    self.assertEqual([s["text"] for s in review["signals"]],
+                                     ["Павел отмечает", "не утекают"])
+                else:
+                    self.assertNotIn("interview_review", result)

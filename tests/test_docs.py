@@ -46,7 +46,8 @@ class LinkTests(unittest.TestCase):
     def test_relative_links_resolve(self):
         import re
         broken = []
-        for path in [*ROOT.glob("skills/**/*.md"), *ROOT.glob("docs/*.md"), ROOT / "README.md", ROOT / "INSTALL.md"]:
+        for path in [*ROOT.glob("skills/**/*.md"), *ROOT.glob("docs/*.md"),
+                     ROOT / "README.md", ROOT / "INSTALL.md", ROOT / "CHANGELOG.md"]:
             text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
             for target in re.findall(r"\]\(([^)#\s]+)", text):
                 if re.match(r"^[a-z]+://|^mailto:", target):
@@ -65,8 +66,8 @@ class ReleaseVersionTests(unittest.TestCase):
         def manifest(path):
             return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
-        changelog = (ROOT / "README.md").read_text(encoding="utf-8").split("## Что изменилось", 1)[1]
-        release = re.search(r"^### (\d+\.\d+\.\d+)$", changelog, re.M)
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        release = re.search(r"^## (\d+\.\d+\.\d+)$", changelog, re.M)
         self.assertIsNotNone(release)
         version = release.group(1)
         with (ROOT / "pyproject.toml").open("rb") as stream:
