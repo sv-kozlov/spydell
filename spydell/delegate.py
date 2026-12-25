@@ -70,8 +70,17 @@ def decide(status, attempt, result, repeat):
             return "split", "Выдели одну функцию с минимальным примером. Запроси только код."
         return "continue", "Сохрани завершённые функции. Запроси целиком только недостающие или оборванные функции."
     if status == "test_failed":
-        failed = [v["test"] for v in result["tests"].values() if v["result"] != "pass"]
-        return "repair", "Исправь только причину сбоя. Проверь " + ", ".join(failed)
+        failed = [v for v in result["tests"].values() if v["result"] != "pass"]
+        if any(v["reason"] not in ("assertion", "source_error") for v in failed):
+            return "inspect", "Ведущему проверить запуск тестов до повтора."
+        return "repair", "Проверь " + ", ".join(dict.fromkeys(v["test"] for v in failed))
+    if status == "baseline_mismatch":
+        return "inspect", "Исходная проверка не подтвердила ожидания. Сверь пример и версию до правки."
+    if status == "compatibility_change":
+        change = result["compatibility"]
+        return "inspect", f"Сверь изменение прежних значений в {change['function']} со строки {change['line']} исходника."
+    if status == "needs_context":
+        return "refresh", "Сверь доступ. Дополни поручение недостающим фрагментом с прежней квитанцией."
     if status in ("invalid_python", "wrong_scope"):
         return "repair", "Верни только полные разрешённые функции с прежними сигнатурами без Markdown."
     return "inspect", "Ведущему проверить результат и доступность проверок."
@@ -130,6 +139,9 @@ def evaluate(root, contract, record, execute=False):
         status = "delivery_gap"
     elif attempt.get("stop") not in ("stop", "length"):
         status = "interrupted"
+    elif (delivery.get("role") == "proposal" and
+          attempt.get("content", "").split(None, 1)[:1] == ["NEEDS_CONTEXT"]):
+        status = "needs_context"
     elif "trial" not in contract:
         status = "length" if attempt["stop"] == "length" else "manual_review"
     else:
@@ -151,6 +163,8 @@ def evaluate(root, contract, record, execute=False):
     if action in ("repair", "split", "continue"):
         retry = dict(action=action, instruction=feedback, remaining_attempts=1,
                      failed_tests=[x for x in result.get("tests", {}).values() if x["result"] != "pass"])
+        if status == "test_failed":
+            retry["instruction"] = _repair_prompt(contract["trial"], retry["failed_tests"])
         if action == "continue" and "trial" in contract:
             retry["remaining"] = result["remaining"]
             feedback = retry["instruction"] = "Верни функции целиком без Markdown — " + ", ".join(result["remaining"])
@@ -162,6 +176,26 @@ def evaluate(root, contract, record, execute=False):
                 manual_edit=bool(edits), manual_edits=edits,
                 repeats=repeats, denied=denied,
                 usage=_usage([a.get("usage") for a in attempts]), authorized=False, model_called=False)
+
+
+def _repair_prompt(trial, failures):
+    """Keep the diagnostic table local. Include each distinct unmet condition once."""
+    failures.sort(key=lambda row: row.get("baseline") != "pass")
+    locations = {}
+    for row in failures:
+        kind = "Регрессия" if row.get("baseline") == "pass" else "Сбой"
+        condition = row["condition"]
+        where = row.get("at") or (row["test"] if row["test"] != condition else None)
+        addresses = locations.setdefault((kind, condition), {})
+        if where:
+            addresses[where] = None
+    issues = [f"{kind} «{condition}»" + (f" {', '.join(addresses)}" if addresses else "")
+              for (kind, condition), addresses in locations.items()]
+    names = ", ".join(trial["replace"])
+    if trial.get("add"):
+        names += " и нужные вспомогательные из " + ", ".join(trial["add"])
+    return "\n".join([*issues, f"Верни только исправленные функции {names} целиком. "
+                      "Начни с def. Без импортов, Markdown и пояснений."])
 
 
 def summary(record):
@@ -206,6 +240,8 @@ def summary(record):
             raise ValueError("Повторный итог одной задачи")
         final[key] = task
     accepted = sum(t["accepted"] for t in final.values())
+    recovered = {key for key, t in final.items()
+                 if t["accepted"] and (t["attempts"] == 2 or t.get("previous_id"))}
     worker = _usage([t.get("usage") for t in tasks])
     leader = _usage(record.get("leader"))
     for usage in (worker, leader):
@@ -217,6 +253,8 @@ def summary(record):
     automatic = sum(t["accepted"] and key not in edited for key, t in final.items())
     return dict(tasks=len(final), accepted=accepted, accepted_without_edits=automatic if not gaps else None,
                 manual_edits=sum(edits), retries=sum(t["attempts"] for t in tasks) - len(final) if not gaps else None,
+                accepted_after_retry=len(recovered) if not gaps else None,
+                accepted_after_retry_without_edits=len(recovered - edited) if not gaps else None,
                 automatic_share_of_accepted=automatic / accepted if accepted and not gaps else None,
                 automatic_share_of_tasks=automatic / len(final) if not gaps else None,
                 repeats=sum(t["repeats"] for t in tasks), denied=sum(t["denied"] for t in tasks),

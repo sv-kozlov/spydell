@@ -17,6 +17,24 @@ spec.loader.exec_module(routing)
 
 
 class RoutingEvalTests(unittest.TestCase):
+    def test_only_complete_correct_groups_pass(self):
+        ok = dict(model="local", ok=True)
+        cases = [{"group": name, "prompt": str(i)} for i, name in enumerate("ababcc")] + [{}]
+        report = routing.group_results(cases, [ok, ok, ok, dict(ok, ok=False), ok, dict(model=None, ok=False), ok])
+        self.assertEqual(report, {
+            "a": dict(total=2, answered=2, passed=True),
+            "b": dict(total=2, answered=2, passed=False),
+            "c": dict(total=2, answered=1, passed=False),
+        })
+
+    def test_group_requires_distinct_prompts_and_the_same_model(self):
+        case = dict(group="pair", prompt="one")
+        other = dict(case, prompt="two")
+        ok = dict(model="a", ok=True)
+        for cases, rows in (([case], [ok]), ([case, case], [ok, ok]),
+                            ([case, other], [ok, dict(ok, model="b")])):
+            self.assertFalse(routing.group_results(cases, rows)["pair"]["passed"])
+
     def test_openrouter_reasoning_and_free_price_limit(self):
         body = b'{"choices":[{"finish_reason":"stop","message":{"content":"spydell"}}]}'
         for model in ("subquadratic/subq-savant-1.5", "meta/muse-ember-1.1",

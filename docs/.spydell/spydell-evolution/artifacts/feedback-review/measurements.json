@@ -1,0 +1,846 @@
+{
+  "model": "Qwen3.5-9B-Q4_K_M.gguf",
+  "backend": "llama.cpp",
+  "temperature": 0,
+  "seed": 217,
+  "max_tokens": 650,
+  "reasoning": false,
+  "builds": {
+    "original": {
+      "spydell/trial.py": "ddeb4d7c6efc8bc957a3179226756b4f2ad1cc4e962e33f57a6ba51b67ffae7b",
+      "spydell/handoff.py": "aee0ca519903b7c7c822da654d81833c59d3a7fd7e104293df432d4b5d28a15d",
+      "spydell/delegate.py": "9b34112fdf2f4d98da3da4aaa18ac8b96d45de784de7a9f709ff1898192fb428",
+      "skills/spydell-implement/SKILL.md": "dc3f0c11fbd725581060c66637f2b65ba0c2d1c3aa3d124c4e91dad5f4547967",
+      "skills/spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee",
+      "skills/spydell/references/orchestration.md": "6bce49259a7a677dea5f61122deb03bc79af89f8b524b2b93235f3234248b505",
+      "evals/run_routing.py": "1ca2ad4656a331a4bad6cb5e03b44e58372efda84bd98b0fd98c206db659dce8"
+    },
+    "before": {
+      "spydell/trial.py": "2f7217b245e77db0bf7affc1987b961fd3e6964b8410cdc15f3a220af3fc5005",
+      "spydell/handoff.py": "cfc9c02962d2d6efee49a7fc3c4ca4ebfa353277b42a6a5e844279b65ffcecfb",
+      "spydell/delegate.py": "ca02d2629166dcc60ca9b08f5bf9b729946170d7cf26b6bef1d9855874659689",
+      "skills/spydell-implement/SKILL.md": "117bc96317c9c359f7d34ef9eed302bd0eb84eb4f7ac6512165a1fafc9d13d91",
+      "skills/spydell/references/profiles-contract.md": "376ee8d4e4ca522f89cd96094407c705e8cb084659a18f7e71bd5e0414a53c56",
+      "skills/spydell/references/orchestration.md": "a99c47417fbeb5279ba20c55d62eaf9d413e736af98381377ca2ce872eead71e",
+      "evals/run_routing.py": "2ae02a7534e8607f747cfb54a70350f8c94a9dbda6383a7f9c861b17ca7bcaa6"
+    },
+    "final": {
+      "spydell/trial.py": "da627e2e38b7a220e0448aecd3ec90f47babc7b05af061cb72a318efbed0a4b5",
+      "spydell/handoff.py": "273957aa267693ea0fc4849f72de2a380fd0699236800bd904a1bf2515397f5a",
+      "spydell/delegate.py": "2f684dc349ee1270c550f59b27a2a7a1aaefe157eedf5e00eb1cba1c649a43da",
+      "skills/spydell-implement/SKILL.md": "d9645fecde0b6a8b705d1a5a25e99a7eb3560a8e320ef8d6bc54e192864a7313",
+      "skills/spydell/references/profiles-contract.md": "41976993d189ff940902dcfff9a720387c05df8c773cc347359a2f4d54571d9e",
+      "skills/spydell/references/orchestration.md": "7761a824bbc37e02600f573ffaaa0dd85ce7b0b013024e7635dee67b44d45d8d",
+      "evals/run_routing.py": "3a43cdf3e9df649ddd7406316bc9242484ce73bba42130cac93db3ed615fa2bb"
+    }
+  },
+  "archive": {
+    "original": {
+      "before-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 14594,
+        "prompt": 1552,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-wave": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 32072,
+        "prompt": 1694,
+        "retry_instruction": 16,
+        "retry_json": 46
+      },
+      "before-savant-wave-second": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 16272,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "split",
+        "receipt": 33281,
+        "prompt": 2140,
+        "retry_instruction": 17,
+        "retry_json": 43
+      },
+      "before-savant-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "length",
+        "next": "stop",
+        "receipt": 52849,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 20755,
+        "prompt": 1552,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-wave": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "repair",
+        "receipt": 21647,
+        "prompt": 1694,
+        "retry_instruction": 15,
+        "retry_json": 52
+      },
+      "before-deepseek-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 41394,
+        "prompt": 2140,
+        "retry_instruction": 16,
+        "retry_json": 47
+      },
+      "before-deepseek-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "stop",
+        "receipt": 21194,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13641,
+        "prompt": 1552,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13470,
+        "prompt": 1552,
+        "retry_instruction": 0,
+        "retry_json": 0
+      }
+    },
+    "before": {
+      "before-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 14594,
+        "prompt": 1553,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-wave": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 32072,
+        "prompt": 1695,
+        "retry_instruction": 16,
+        "retry_json": 46
+      },
+      "before-savant-wave-second": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 16272,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "split",
+        "receipt": 33281,
+        "prompt": 2141,
+        "retry_instruction": 17,
+        "retry_json": 43
+      },
+      "before-savant-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "length",
+        "next": "stop",
+        "receipt": 52849,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 20755,
+        "prompt": 1553,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-wave": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "repair",
+        "receipt": 21647,
+        "prompt": 1695,
+        "retry_instruction": 22,
+        "retry_json": 63
+      },
+      "before-deepseek-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 41394,
+        "prompt": 2141,
+        "retry_instruction": 16,
+        "retry_json": 47
+      },
+      "before-deepseek-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "stop",
+        "receipt": 21194,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13641,
+        "prompt": 1553,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13470,
+        "prompt": 1553,
+        "retry_instruction": 0,
+        "retry_json": 0
+      }
+    },
+    "final": {
+      "before-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 14594,
+        "prompt": 1549,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-wave": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 32072,
+        "prompt": 1691,
+        "retry_instruction": 16,
+        "retry_json": 46
+      },
+      "before-savant-wave-second": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 16272,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-savant-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "split",
+        "receipt": 33281,
+        "prompt": 2137,
+        "retry_instruction": 17,
+        "retry_json": 43
+      },
+      "before-savant-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "length",
+        "next": "stop",
+        "receipt": 52849,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 20755,
+        "prompt": 1549,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "before-deepseek-wave": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "repair",
+        "receipt": 21647,
+        "prompt": 1691,
+        "retry_instruction": 45,
+        "retry_json": 88
+      },
+      "before-deepseek-markdown": {
+        "accepted": false,
+        "final": false,
+        "status": "length",
+        "next": "continue",
+        "receipt": 41394,
+        "prompt": 2137,
+        "retry_instruction": 16,
+        "retry_json": 47
+      },
+      "before-deepseek-markdown-second": {
+        "accepted": false,
+        "final": true,
+        "status": "test_failed",
+        "next": "stop",
+        "receipt": 21194,
+        "prompt": 0,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-savant-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13641,
+        "prompt": 1549,
+        "retry_instruction": 0,
+        "retry_json": 0
+      },
+      "after-deepseek-strict": {
+        "accepted": true,
+        "final": true,
+        "status": "passed",
+        "next": "accepted",
+        "receipt": 13470,
+        "prompt": 1549,
+        "retry_instruction": 0,
+        "retry_json": 0
+      }
+    }
+  },
+  "live": {
+    "original": [
+      {
+        "task": "slug",
+        "request": "dff4fd9ae1412664b53e9bbf1d8f52d1827862c547f7a9006b04dc7abcab42c4",
+        "response": "0d3e8bb3b57174fb5a5ddcf122485f862d5812843a9c37fab2ed4b5c2db508a3",
+        "finish": "stop",
+        "input": 143,
+        "output": 35,
+        "total": 178,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "check_status",
+        "request": "5eaddb66862b695aed221e74571ba0ff20faf70555001b6c6a2178b5b5272b97",
+        "response": "6f38f575238d9f0642263b98e69f7abdbc9854091d23f4892a41acc1559f0a26",
+        "finish": "stop",
+        "input": 216,
+        "output": 122,
+        "total": 338,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "kind",
+        "request": "2353dd8a9c65fa6f0bc58f02900608aefb14bb6e8f969f9c2d9897772ff2f02d",
+        "response": "0823c65225db53b83515380e63a71ffbe9b8a44de4ede73f3fd818c3f4a639f5",
+        "finish": "stop",
+        "input": 662,
+        "output": 555,
+        "total": 1217,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "_selected_route",
+        "request": "198073120d99b757e9c268b6b688552b747731726af68ea9f86a0cbf1d2041ef",
+        "response": "db47a7f88e743a8ba2ffbc9c0a724eddf167e813fbb0ab6c500a1b44f4e8d417",
+        "finish": "stop",
+        "input": 287,
+        "output": 175,
+        "total": 462,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      }
+    ],
+    "before": [
+      {
+        "task": "slug",
+        "request": "3e61a4d7556a69d5e0446fc15509c72640978a2979f6bdc4ec057cd84e55ef46",
+        "response": "e4c7fe0ed611a39eff7472db9a2945dc7b92929a9cf81e2cff08fddf0f54dc98",
+        "finish": "length",
+        "input": 149,
+        "output": 650,
+        "total": 799,
+        "status": "length",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "check_status",
+        "request": "de6ccdaa755158eb04fd5ea89ef0f31e4ab97cb0330b974049b478534786a819",
+        "response": "936afc171166457b08fb3a9787b14969d75f8f4f62615a2573617c705ce39981",
+        "finish": "stop",
+        "input": 222,
+        "output": 117,
+        "total": 339,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "kind",
+        "request": "80a236ba647483eedbcc99b8b0aa627c73a3ff4c9a77b6bca9e71fcf1c4483d0",
+        "response": "f46ad9e87f27b2af4b13da12a1c92e111d5796c0708b764056ea4400a0fff11b",
+        "finish": "stop",
+        "input": 668,
+        "output": 538,
+        "total": 1206,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "_selected_route",
+        "request": "43f06d1db8799ce338cc0b85a80799ca440fa5e89a33114bd6a146cbfd5fc769",
+        "response": "57d299e2a4c431c80ebb3bd285decc1e0e0c745b46f8714b2910e12d051f5594",
+        "finish": "stop",
+        "input": 293,
+        "output": 170,
+        "total": 463,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      }
+    ],
+    "final": [
+      {
+        "task": "slug",
+        "request": "87e50a961eaa97adb6cce215385c5e1ebc73b4d2a605c3dc8a2010c1a84ff3a1",
+        "response": "d9c4b137316e654006061dda7804a51631fc75d134adff827ec281116a61b79d",
+        "finish": "stop",
+        "input": 169,
+        "output": 53,
+        "total": 222,
+        "status": "passed",
+        "checks": {
+          "test_compat": "pass",
+          "test_hidden": "pass",
+          "test_period": "pass"
+        },
+        "cached": 0
+      },
+      {
+        "task": "check_status",
+        "request": "8321383424a190219cf78ba7725bb24b666d1086c18f5a332e95316d46941e9f",
+        "response": "cade6d581b0e788aba5634e095b776722cb5bad9bbb1ce166d293c7369b967d0",
+        "finish": "stop",
+        "input": 241,
+        "output": 111,
+        "total": 352,
+        "status": "test_failed",
+        "checks": {
+          "test_block": "pass",
+          "test_compat": "pass",
+          "test_hidden": "fail"
+        },
+        "cached": 0
+      },
+      {
+        "task": "kind",
+        "request": "6058e3083c0656153695e796669e83c3f9103c97d9558bf7ce6e710e859aa624",
+        "response": "1daf102f9f500f504874536ad25f2614f5591ae691b6b1cef9c5de501d8e1b94",
+        "finish": "stop",
+        "input": 688,
+        "output": 183,
+        "total": 871,
+        "status": "test_failed",
+        "checks": {
+          "test_compat": "fail",
+          "test_data": "pass",
+          "test_hidden": "fail"
+        },
+        "cached": 197
+      },
+      {
+        "task": "_selected_route",
+        "request": "001549f0b61e04686f5545785c262f5748bbc6c139f2fe6adbf67c9b90701512",
+        "response": "acdbaace73e12eaa4b1ee01522c31ea8c9ba0389ab6e1d754710e062c3cde28c",
+        "finish": "stop",
+        "input": 315,
+        "output": 130,
+        "total": 445,
+        "status": "test_failed",
+        "checks": {
+          "test_compat": "pass",
+          "test_hidden": "pass",
+          "test_legacy": "fail"
+        },
+        "cached": 0
+      }
+    ],
+    "diagnostic_original_json": [
+      {
+        "task": "slug",
+        "request": "fe5d41248c3a7905e7681e7f07a92a86abfbf25bdbddccac6533e691b09ef0ef",
+        "response": "7e76a19da21cfc4a4c2d8f0e3b49105557d7e4b851de62a29ffac506b21b6dfe",
+        "finish": "stop",
+        "input": 184,
+        "output": 63,
+        "total": 247,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "check_status",
+        "request": "a1e6680e33e1533c39ecda9abebd1020436b83ef2ce06fab0e2e5ca4abcc7948",
+        "response": "dc11010db036790fc7c487dfaf8cbeb57ff288269287da1d34585c4c1fc81b71",
+        "finish": "stop",
+        "input": 255,
+        "output": 114,
+        "total": 369,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "kind",
+        "request": "69f3a651bc08257e5efd122140f8a85d5761140422cbe013c0c19652f58ffa6c",
+        "response": "b2090f1ce931658ce7d5d29369780548ef468ea79a45b629870a5710e0da5136",
+        "finish": "stop",
+        "input": 703,
+        "output": 540,
+        "total": 1243,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "_selected_route",
+        "request": "7e1a6a9721015bd649801cf4fe807a1c6ba512ac31b3b40a665187ab1d373553",
+        "response": "cb822fe79e7056f0425290dc8b52a89df51e6b23e1c321085f2f74a5f6003000",
+        "finish": "stop",
+        "input": 328,
+        "output": 169,
+        "total": 497,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      }
+    ],
+    "diagnostic_intermediate_json": [
+      {
+        "task": "slug",
+        "request": "4eeda2c9eae87558bf8aa2de4b974d2c50ccf8dd7f2baa2b9fda3f6768b804c2",
+        "response": "3d027cf3dbce14fdf9438e93aacb2e82c3e2bb03a91aa657e4424d8227696a4f",
+        "finish": "stop",
+        "input": 194,
+        "output": 70,
+        "total": 264,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "check_status",
+        "request": "75d8b6cd69cfd8705fbdc64885413e8455a71f0ee48b68cb07e1fc5f80f200ad",
+        "response": "b71e8e34d4bbc2899bf860e2fbf4cff74b2cd99a70c84c858192a7e7c944c80f",
+        "finish": "stop",
+        "input": 265,
+        "output": 68,
+        "total": 333,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "kind",
+        "request": "268fda78306378081fc276f1d00c037947e7113c17decf7b260b5ced083db362",
+        "response": "26ce3523bcc9d67ecaf44033034f0c0ed73098b5337361a8a72cc3d4d40047be",
+        "finish": "stop",
+        "input": 713,
+        "output": 70,
+        "total": 783,
+        "status": "wrong_scope",
+        "checks": {},
+        "cached": 0
+      },
+      {
+        "task": "_selected_route",
+        "request": "2ab4f9fb650c5fe33215985df1c800dc1cca92f2f4f292496a8e3ce28296ad56",
+        "response": "d5bd94775c6f93a99e4d5bed70f801e8aafabad8430d9a2f3911d4a82c575386",
+        "finish": "stop",
+        "input": 338,
+        "output": 135,
+        "total": 473,
+        "status": "test_failed",
+        "checks": {
+          "test_compat": "pass",
+          "test_hidden": "pass",
+          "test_legacy": "fail"
+        },
+        "cached": 0
+      }
+    ]
+  },
+  "context": [
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.1",
+      "rows": 6,
+      "original": 6466,
+      "before": 6568,
+      "after": 6440
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.2",
+      "rows": 1,
+      "original": 5638,
+      "before": 5746,
+      "after": 5617
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.3",
+      "rows": 1,
+      "original": 6171,
+      "before": 6268,
+      "after": 6137
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.4",
+      "rows": 3,
+      "original": 6607,
+      "before": 6713,
+      "after": 6582
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.5",
+      "rows": 3,
+      "original": 6625,
+      "before": 6726,
+      "after": 6598
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.6",
+      "rows": 1,
+      "original": 5764,
+      "before": 5871,
+      "after": 5738
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.7",
+      "rows": 2,
+      "original": 6486,
+      "before": 6587,
+      "after": 6458
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.8",
+      "rows": 1,
+      "original": 5716,
+      "before": 5826,
+      "after": 5691
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.9",
+      "rows": 1,
+      "original": 5738,
+      "before": 5837,
+      "after": 5712
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.10",
+      "rows": 1,
+      "original": 5709,
+      "before": 5813,
+      "after": 5684
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.11",
+      "rows": 1,
+      "original": 6279,
+      "before": 6375,
+      "after": 6247
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.12",
+      "rows": 1,
+      "original": 5685,
+      "before": 5790,
+      "after": 5664
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.13",
+      "rows": 1,
+      "original": 6159,
+      "before": 6265,
+      "after": 6133
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.14",
+      "rows": 1,
+      "original": 5674,
+      "before": 5784,
+      "after": 5650
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.15",
+      "rows": 1,
+      "original": 5714,
+      "before": 5826,
+      "after": 5696
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "1.16",
+      "rows": 1,
+      "original": 5759,
+      "before": 5868,
+      "after": 5736
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.1",
+      "rows": 1,
+      "original": 5825,
+      "before": 5926,
+      "after": 5795
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.2",
+      "rows": 1,
+      "original": 5641,
+      "before": 5744,
+      "after": 5617
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.3",
+      "rows": 1,
+      "original": 5715,
+      "before": 5819,
+      "after": 5685
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.4",
+      "rows": 1,
+      "original": 5002,
+      "before": 5059,
+      "after": 4975
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.5",
+      "rows": 1,
+      "original": 5727,
+      "before": 5824,
+      "after": 5701
+    },
+    {
+      "change": "prepare-task-assignments",
+      "task": "2.6",
+      "rows": 1,
+      "original": 5571,
+      "before": 5622,
+      "after": 5540
+    }
+  ],
+  "context_source": "d7017da",
+  "source": "0086b06",
+  "routing_replay": {
+    "model": "Qwen3.5-9B-Q4_K_M",
+    "provider": "llama.cpp local",
+    "correct": 61,
+    "total": 63,
+    "groups": {
+      "offline-interview": 2,
+      "pencil-button": 3
+    }
+  },
+  "reference_fixes": {
+    "slug": "6bb3549",
+    "check_status": "6bb3549",
+    "kind": "6bb3549",
+    "_selected_route": "18b43f3"
+  },
+  "estimate_encoding": "o200k_base",
+  "backend_build": "b11669-620d2225c",
+  "live_tokens": 11101
+}

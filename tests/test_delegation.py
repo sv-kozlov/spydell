@@ -229,6 +229,209 @@ class Delegation(unittest.TestCase):
         self.assertEqual(r["next"], "repair")
         self.assertIn("demo.Test.test_sum", r["feedback"])
 
+    def test_context_request_does_not_run_code_or_reset_attempts(self):
+        c = self.contract()
+        ask = self.attempt(c, content="NEEDS_CONTEXT hidden.py для сверки условия")
+        with patch("spydell.delegate.check", side_effect=AssertionError):
+            first = self.run_case(c, ask, execute=True)
+            self.assertEqual((first["status"], first["next"]), ("needs_context", "refresh"))
+            self.assertFalse(first["authorized"])
+            self.assertNotIn("hidden.py", str(first))
+            self.assertEqual(self.run_case(c, ask, ask, execute=True)["next"], "stop")
+        self.assertTrue(self.run_case(c, ask, self.attempt(c, reads=[]), execute=True)["accepted"])
+        updated = self.packet(previous=first["receipt"], request="Check zero", pin=["demo.py"])
+        c["delivery"] = updated["delivery"]
+        second = self.run_case(c, self.attempt(c), execute=True)
+        self.assertTrue(second["accepted"])
+        self.assertEqual(second["previous_id"], first["id"])
+        totals = summary(dict(tasks=[first, second], leader=[self.usage]))
+        self.assertEqual(totals["executor"]["totalTokens"], 36)
+        self.assertEqual(totals["accepted_after_retry"], 1)
+        self.assertEqual(self.run_case(c, self.attempt(c, content="NEEDS_CONTEXT more"))["next"], "stop")
+
+    def test_failure_points_only_to_a_delivered_test(self):
+        c = self.contract()
+        bad = self.attempt(c, content="def add(x): return x")
+        result = self.run_case(c, bad, execute=True)
+        row = result["retry"]["failed_tests"][0]
+        self.assertEqual(row["at"], "demo.py:3")
+        self.assertEqual(row["reason"], "assertion")
+        self.assertNotIn("2 != 3", str(result))
+        c["delivery"] = self.packet()["delivery"]
+        c["trial"]["hashes"] = {"demo.py": hashlib.sha256(self.test.read_bytes()).hexdigest()}
+        bad["delivery_id"] = c["delivery"]["id"]
+        result = self.run_case(c, bad, execute=True)
+        self.assertNotIn("at", result["retry"]["failed_tests"][0])
+        self.assertNotIn("demo.py:", str(result))
+
+    def test_repair_instruction_keeps_distinct_conditions_and_names_only_required_functions(self):
+        self.test.write_text(self.test.read_text() +
+                             "    def test_more(self): self.assertEqual(source.add(5),6)\n")
+        c = self.contract()
+        c["trial"]["test_map"]["again"] = dict(c["trial"]["test_map"]["sum"])
+        c["trial"]["test_map"]["more"] = dict(test="demo.Test.test_more", condition="sum")
+        c["trial"]["test_map"]["second"] = dict(test="demo.Test.test_sum", condition="addition")
+        bad = self.attempt(c, content="def add(x): return x")
+        retry = self.run_case(c, bad, execute=True)["retry"]
+        self.assertEqual(len(retry["failed_tests"]), 4)
+        prompt = retry["instruction"]
+        self.assertEqual(prompt.count("«sum»"), 1)
+        self.assertIn("«addition»", prompt)
+        self.assertIn("demo.py:3, demo.py:4", prompt)
+        self.assertIn("функции add целиком", prompt)
+        self.assertNotIn("failed_tests", prompt)
+
+    def test_unavailable_test_does_not_prompt_a_rewrite(self):
+        for body in ("self.skipTest('private')", "raise RuntimeError('private')"):
+            self.test.write_text("import unittest\nclass Test(unittest.TestCase):\n    def test_sum(self): " + body)
+            c = self.contract()
+            result = self.run_case(c, self.attempt(c), execute=True)
+            self.assertEqual(result["next"], "inspect")
+            self.assertIsNone(result["retry"])
+            self.assertFalse(result["accepted"])
+            self.assertNotIn("private", str(result))
+
+    def test_source_error_and_skip_are_separate_from_assertions(self):
+        c = self.contract()
+        bad = self.attempt(c, content="def add(x): raise ValueError('private')")
+        failed = self.run_case(c, bad, execute=True)
+        self.assertEqual(failed["retry"]["failed_tests"][0]["reason"], "source_error")
+        self.assertNotIn("private", str(failed))
+        self.test.write_text(self.test.read_text() +
+                             "    def test_extra(self): self.skipTest('private')\n")
+        c = self.contract()
+        c["trial"]["test_map"]["extra"] = dict(test="demo.Test.test_extra", condition="extra")
+        result = self.run_case(c, self.attempt(c, content="def add(x): return x"), execute=True)
+        self.assertEqual(result["next"], "inspect")
+        self.assertEqual(result["checks"]["tests"]["extra"]["reason"], "incomplete")
+        self.assertEqual(result["checks"]["tests"]["sum"]["reason"], "assertion")
+
+    def test_automatic_regression_uses_whole_suite_and_reuses_partial_baseline(self):
+        import subprocess
+        self.test.write_text(self.test.read_text() +
+                             "    def test_old(self): self.assertEqual(source.add(0),0)\n")
+        c = self.contract()
+        c["trial"]["test_map"]["old"] = dict(test="demo.Test.test_old", condition="zero unchanged")
+        wrong = self.attempt(c, content="def add(x): return x+2")
+        for baseline in ({}, {"sum": "fail"}):
+            with self.subTest(baseline=baseline), patch("spydell.trial.subprocess.run", wraps=subprocess.run) as run:
+                c["trial"]["baseline"] = baseline
+                result = self.run_case(c, wrong, execute=True)
+                self.assertEqual(run.call_count, 2)
+                self.assertEqual(run.call_args_list[0].args[0][-2:], run.call_args_list[1].args[0][-2:])
+                self.assertEqual(result["checks"]["tests"]["old"]["baseline"], "pass")
+                self.assertNotEqual(result["checks"]["tests"]["sum"].get("baseline"), "pass")
+                self.assertTrue(result["retry"]["instruction"].startswith("Регрессия «zero unchanged»"))
+
+    def test_baseline_is_lazy_on_success_and_cannot_infer_pass_from_skip(self):
+        import subprocess
+        c = self.contract()
+        with patch("spydell.trial.subprocess.run", wraps=subprocess.run) as run:
+            self.assertTrue(self.run_case(c, self.attempt(c), execute=True)["accepted"])
+            self.assertEqual(run.call_count, 1)
+        self.test.write_text("import unittest, source\nclass Test(unittest.TestCase):\n"
+                             "    def test_sum(self):\n"
+                             "        if source.add(0)==0: self.skipTest('private')\n"
+                             "        self.fail('private')\n")
+        c = self.contract()
+        result = self.run_case(c, self.attempt(c), execute=True)
+        self.assertNotIn("baseline", result["checks"]["tests"]["sum"])
+        self.assertNotIn("private", str(result))
+
+    def test_changed_string_cases_require_inspection_even_when_tests_pass(self):
+        self.file.write_text('def add(x):\n    if x in ("private", "old"): return "a"\n'
+                             '    return "b" if x == "known" else "other"\n')
+        self.test.write_text("import unittest, source\nclass Test(unittest.TestCase):\n"
+                             "    def test_sum(self): self.assertEqual(source.add('new'),'b')\n")
+        c = self.contract()
+        for body, count in [
+            ('if x in ("private","old","new","known"): return "b"', 2),
+            ('if x in ("old","private"): return "a"\n    if x == "new": return "b"', 1),
+        ]:
+            attempt = self.attempt(c, content=f'def add(x):\n    {body}\n    return "other"')
+            self.assertEqual(self.run_case(c, attempt)["status"], "unchecked")
+            r = self.run_case(c, attempt, execute=True)
+            self.assertEqual((r["accepted"], r["status"], r["next"]), (False, "compatibility_change", "inspect"))
+            self.assertEqual(r["checks"]["compatibility"], dict(function="add", line=2 if count == 2 else 3,
+                                                               changed=count))
+            self.assertIsNone(r["retry"])
+            self.assertNotIn("private", str(r))
+            self.assertEqual(self.run_case(c, attempt, attempt, execute=True)["next"], "stop")
+        fixed = self.attempt(c, content='def add(x):\n    if x in ("old","private"): return "a"\n'
+                             '    elif x in ("known","new"): return "b"\n    return "other"')
+        self.assertTrue(self.run_case(c, fixed, execute=True)["accepted"])
+
+    def test_string_cases_only_use_known_branches_in_execution_order(self):
+        from spydell.trial import _compatibility_change
+        old = 'def f(x):\n    if x == "red": return "A"\n    return "other"'
+        tail = '    return "other" if x is not None else "NONE"'
+        changed = 'def f(x):\n    if "red" == x: return "B"\n' + tail
+        self.assertEqual(_compatibility_change(old, changed, ["f"]), dict(function="f", line=2, changed=1))
+        for candidate in ('def f(x):\n' + tail,
+                          'def f(x):\n    if x in ("red", dynamic): return "B"\n' + tail,
+                          'def f(x):\n    if x == "red": return "A"\n    if x == "red": return "B"\n' + tail):
+            self.assertIsNone(_compatibility_change(old, candidate, ["f"]))
+        fixed = old.replace('    if', '    x = "no"\n    if')
+        self.assertIsNone(_compatibility_change(fixed, fixed.replace('"A"', '"B"'), ["f"]))
+        unrelated = fixed.replace('x = "no"', 'label = "no"')
+        self.assertEqual(_compatibility_change(unrelated, unrelated.replace('"A"', '"B"'), ["f"]),
+                         dict(function="f", line=3, changed=1))
+
+    def test_baseline_requires_reproduction_and_preservation(self):
+        self.test.write_text(self.test.read_text() +
+                             "    def test_old(self): self.assertEqual(source.add(0),0)\n")
+        c = self.contract()
+        c["trial"]["test_map"]["old"] = dict(test="demo.Test.test_old", condition="zero unchanged")
+        c["trial"]["baseline"] = {"old": "pass", "sum": "fail"}
+        wrong = self.attempt(c)
+        fixed = self.attempt(c, content="def add(x): return x+1 if x else 0")
+        with patch("spydell.trial.subprocess.run", side_effect=AssertionError):
+            self.assertEqual(self.run_case(c, fixed)["status"], "unchecked")
+        failed = self.run_case(c, wrong, execute=True)
+        self.assertEqual(failed["retry"]["failed_tests"][0]["baseline"], "pass")
+        self.assertEqual(failed["retry"]["failed_tests"][0]["test"], "demo.Test.test_old")
+        self.assertIn("Регрессия «zero unchanged»", failed["retry"]["instruction"])
+        done = self.run_case(c, wrong, dict(fixed, reads=[]), execute=True)
+        self.assertTrue(done["accepted"])
+        self.assertEqual(summary(dict(tasks=[done]))["accepted_after_retry"], 1)
+        c["trial"]["baseline"]["sum"] = "pass"
+        result = self.run_case(c, fixed, execute=True)
+        self.assertEqual((result["status"], result["next"]), ("baseline_mismatch", "inspect"))
+        self.assertEqual(result["checks"]["baseline"]["sum"]["result"], "fail")
+        self.assertNotIn("tests", result["checks"])
+
+    def test_baseline_cannot_use_an_error_or_unknown_check(self):
+        self.test.write_text("import unittest\nclass Test(unittest.TestCase):\n"
+                             "    def test_sum(self): raise ValueError('private')\n")
+        c = self.contract()
+        c["trial"]["baseline"] = {"sum": "fail"}
+        self.assertEqual(self.run_case(c, self.attempt(c), execute=True)["status"], "baseline_mismatch")
+        for invalid in ({"other": "fail"}, {"sum": "skip"}, [], None):
+            c["trial"]["baseline"] = invalid
+            with self.assertRaises(ValueError), patch("spydell.trial.subprocess.run", side_effect=AssertionError):
+                self.run_case(c, self.attempt(c), execute=True)
+
+    def test_baseline_and_candidate_run_the_same_suite_in_the_same_order(self):
+        self.test.write_text("import unittest, source\nclass Test(unittest.TestCase):\n"
+                             "    def test_warm(self): source.ready = True\n"
+                             "    def test_sum(self): self.assertTrue(getattr(source, 'ready', False))\n")
+        c = self.contract()
+        c["trial"]["test_map"] = {"warm": dict(test="demo.Test.test_warm", condition="warm"),
+                                  **c["trial"]["test_map"]}
+        c["trial"]["baseline"] = {"sum": "fail"}
+        result = self.run_case(c, self.attempt(c, content=self.file.read_text()), execute=True)
+        self.assertEqual(result["status"], "baseline_mismatch")
+        self.assertFalse(result["accepted"])
+
+    def test_fixture_failure_is_not_a_reproduction(self):
+        for hook in ("setUp", "tearDown"):
+            self.test.write_text("import unittest, source\nclass Test(unittest.TestCase):\n"
+                                 f"    def {hook}(self): self.assertEqual(source.add(2), 3)\n"
+                                 "    def test_sum(self): pass\n")
+            c = self.contract()
+            c["trial"]["baseline"] = {"sum": "fail"}
+            self.assertEqual(self.run_case(c, self.attempt(c), execute=True)["status"], "baseline_mismatch")
+
     def test_continue_keeps_complete_functions_only(self):
         self.file.write_text("def add(x): return x\ndef twice(x): return x\n")
         c = self.contract()
@@ -425,16 +628,22 @@ class Delegation(unittest.TestCase):
         self.assertEqual(self.run_case(c, self.attempt(c, stop="length"))["next"], "stop")
         corrected = summary(dict(tasks=[dict(first, manual_edit=True, manual_edits=2), last], leader=[self.usage]))
         self.assertEqual(corrected["accepted_without_edits"], 0)
+        self.assertEqual(corrected["accepted_after_retry"], 1)
+        self.assertEqual(corrected["accepted_after_retry_without_edits"], 0)
         self.assertEqual(corrected["manual_edits"], 2)
         self.assertTrue(last["accepted"])
         for tasks in ([first, last], [last, first]):
             totals = summary(dict(tasks=tasks, leader=[self.usage]*2))
             self.assertTrue(totals["complete"])
+            self.assertEqual(totals["accepted_after_retry"], 1)
+            self.assertEqual(totals["accepted_after_retry_without_edits"], 1)
             self.assertEqual((totals["tasks"], totals["accepted"], totals["retries"]), (1,1,1))
             for who in ("executor", "leader"):
                 self.assertEqual(totals[who]["per_accepted"]["totalTokens"], 36)
         gap = summary(dict(tasks=[last], leader=[self.usage]))
         self.assertFalse(gap["complete"])
+        self.assertIsNone(gap["accepted_after_retry"])
+        self.assertIsNone(gap["accepted_after_retry_without_edits"])
         self.assertIsNone(gap["executor"]["per_accepted"])
         with self.assertRaises(ValueError):
             summary(dict(tasks=[first, last, dict(last, id="other")]))

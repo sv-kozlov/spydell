@@ -95,6 +95,21 @@ def ask_pi(executable, model, content, timeout=120):
     return result.stdout
 
 
+def group_results(cases, results):
+    """Keep contrast groups diagnostic, without changing the suite threshold."""
+    groups = {}
+    for case, result in zip(cases, results, strict=True):
+        if group := case.get("group"):
+            groups.setdefault(group, []).append((case["prompt"].strip(), result))
+    report = {}
+    for name, pairs in groups.items():
+        models = {r["model"] for _, r in pairs if r["model"]}
+        distinct = len({prompt for prompt, _ in pairs}) >= 2
+        report[name] = dict(total=len(pairs), answered=sum(bool(r["model"]) for _, r in pairs),
+                            passed=distinct and len(models) == 1 and all(r["model"] and r["ok"] for _, r in pairs))
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", action="append", help="model id; repeat for fallbacks")
@@ -155,6 +170,7 @@ def main():
     print(json.dumps({"transport": args.transport, "requested_models": models,
                       "models_used": sorted({item["model"] for item in answered}),
                       "accuracy": round(accuracy, 3), "answered": len(answered), "total": len(results),
+                      "groups": group_results(spec["cases"], results),
                       "misses": [item for item in results if not item["ok"]]}, ensure_ascii=False, indent=2))
     sys.exit(2 if len(answered) != len(results) else 0 if accuracy >= args.min else 1)
 

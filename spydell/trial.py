@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from typing import NamedTuple
 
 from .formats import decode_json
 from .observations import ObservationCheck, _read, _relative_path, _test_table
@@ -62,15 +63,51 @@ def replacement(original, answer, replace, add, *, partial=False):
 
 # Run only explicitly named unittest methods. Never treat a zero exit with no tests as success.
 _RUN = """
-import json, sys, unittest
+import json, sys, traceback, unittest
+from pathlib import Path
 sys.path.insert(0, '.')
+
+class Result(unittest.TestResult):
+    line = None
+    in_source = False
+    outside_test = False
+
+    def _exc_info_to_string(self, err, test):
+        # Never return exception messages, local values or source text.
+        in_test = False
+        for frame, lineno in traceback.walk_tb(err[2]):
+            file = Path(frame.f_code.co_filename)
+            if frame.f_code.co_name == method:
+                in_test = True
+            if file == test_file:
+                self.line = lineno
+            if file == source:
+                self.in_source = True
+        if not in_test:
+            self.outside_test = True
+        return ""
+
 results = {}
-for name in sys.argv[1:]:
+source = Path.cwd() / sys.argv[1]
+for name in sys.argv[2:]:
+    method = name.rsplit(".", 1)[1]
+    test_file = Path.cwd().joinpath(*name.split('.')[:-2]).with_suffix('.py')
     suite = unittest.defaultTestLoader.loadTestsFromName(name)
-    result = unittest.TestResult()
+    result = Result()
     suite.run(result)
-    results[name] = ('fail' if not result.wasSuccessful() or result.expectedFailures
-                     else 'skip' if result.skipped or result.testsRun != 1 else 'pass')
+    if result.outside_test:
+        reason = "test_error"
+    elif result.errors:
+        reason = "source_error" if result.in_source else "test_error"
+    elif result.testsRun != 1 or result.skipped:
+        reason = "incomplete"
+    elif result.expectedFailures or result.unexpectedSuccesses:
+        reason = "expectation"
+    elif result.failures:
+        reason = "assertion"
+    else:
+        reason = "pass"
+    results[name] = [reason, result.line]
 print(json.dumps(results))
 """
 
@@ -125,8 +162,90 @@ def _continuation(answer, spec, raw):
     return prefix, [n for n in names if n not in saved]
 
 
+class _StringCases(NamedTuple):
+    prefix: list[str]
+    selector: str | None
+    cases: dict[str, tuple[str, int]]
+    default: str | None
+
+
+def _string_cases(fn):
+    """Read the known prefix only. An opaque tail is not a default value."""
+    body = iter(fn.body)
+    if ast.get_docstring(fn) is not None:
+        next(body)
+    prefix, constants = [], set()
+    node = next(body, None)
+    while isinstance(node, ast.Assign):
+        for target in node.targets:
+            if isinstance(target, ast.Name):
+                if isinstance(node.value, ast.Constant):
+                    constants.add(target.id)
+                else:
+                    constants.discard(target.id)
+        prefix.append(ast.dump(node))
+        node = next(body, None)
+    cases = {}
+    selector = default = None
+    while node:
+        match node:
+            case ast.If(test=test, body=[ast.Return(value=value)], orelse=tail):
+                if tail:
+                    body = iter(tail)
+                node = next(body, None)
+            case ast.Return(value=ast.IfExp(test=test, body=value, orelse=other)):
+                node = ast.Return(value=other)
+            case ast.Return(value=ast.Constant(value=str(result))):
+                default = result
+                break
+            case _:
+                break
+        if not isinstance(value, ast.Constant) or not isinstance(value.value, str):
+            break
+        match test:
+            case (ast.Compare(left=ast.Name(id=name), ops=[ast.Eq()], comparators=[key])
+                  | ast.Compare(left=key, ops=[ast.Eq()], comparators=[ast.Name(id=name)])):
+                keys = [key]
+            case ast.Compare(left=ast.Name(id=name), ops=[ast.In()], comparators=[container]) if isinstance(
+                    container, (ast.List, ast.Tuple, ast.Set)):
+                keys = container.elts
+            case _:
+                break
+        if name in constants or (selector is not None and selector != name):
+            break
+        if not all(isinstance(k, ast.Constant) and isinstance(k.value, str) for k in keys):
+            break
+        selector = name
+        for key in keys:
+            cases.setdefault(key.value, (value.value, key.lineno))
+    return _StringCases(prefix, selector, cases, default)
+
+
+def _compatibility_change(original, candidate, names):
+    """Flag changed explicit old cases under identical input preparation."""
+    def tables(text):
+        return {n.name: _string_cases(n) for n in ast.parse(text).body
+                if isinstance(n, ast.FunctionDef) and n.name in names}
+
+    before = tables(original)
+    if not any(t and t.cases for t in before.values()):
+        return None
+    after = tables(candidate)
+    for name in names:
+        old, new = before[name], after[name]
+        if not old or not new or old.prefix != new.prefix or new.selector not in (None, old.selector):
+            continue
+        changed = []
+        for key, (value, line) in old.cases.items():
+            result = new.cases[key][0] if key in new.cases else new.default
+            if result is not None and result != value:
+                changed.append(line)
+        if changed:
+            return dict(function=name, line=changed[0], changed=len(changed))
+
+
 def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncated=False):
-    if not isinstance(spec, dict) or set(spec) - {"path", "sha256", "replace", "add", "files", "test_map", "hashes"}:
+    if not isinstance(spec, dict) or set(spec) - {"path", "sha256", "replace", "add", "files", "test_map", "hashes", "baseline"}:
         raise ValueError("Проверьте договор локальной проверки")
     path = _relative_path(spec.get("path"))
     if path.suffix != ".py":
@@ -171,32 +290,95 @@ def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncate
     tests = list(dict.fromkeys(row["test"] for row in mapping.values()))
     if len(tests) > 128 or not all(t and re.fullmatch(r"[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*){2,}", t) for t in tests):
         raise ValueError("Нужны полные имена методов unittest")
+    baseline = spec.get("baseline", {})
+    if not isinstance(baseline, dict) or any(
+        key not in mapping or value not in ("pass", "fail") for key, value in baseline.items()
+    ):
+        raise ValueError("Для baseline нужны ключи test_map и ожидаемый исход pass или fail")
+    before = None
+    if baseline:
+        selected = {mapping[key]["test"] for key in baseline}
+        if len(selected) != len(baseline):
+            raise ValueError("Для разных условий baseline нужны разные тесты")
+        # A preceding test may influence the failing method in the same process.
+        before = _run(root, spec, path, expected, tests)
+        if "status" in before:
+            return dict(report, **before)
+        report["baseline"] = {}
+        for key, value in baseline.items():
+            name = mapping[key]["test"]
+            report["baseline"][key] = dict(expected=value, result=before["results"][name],
+                                           reason=before["details"][name][0])
+        if any(row["reason"] != ("assertion" if row["expected"] == "fail" else "pass")
+               for row in report["baseline"].values()):
+            return dict(report, status="baseline_mismatch")
+    after = _run(root, spec, path, expected, tests, candidate)
+    if "status" in after:
+        return dict(report, **after)
+    table = after["tests"]
+    if after["verdict"] == "passed":
+        change = _compatibility_change(raw.decode(), candidate, spec["replace"])
+        if change:
+            return dict(report, status="compatibility_change", compatibility=change,
+                        tests=table, facts=after["facts"])
+    elif before is None and all(reason in ("pass", "assertion", "source_error")
+                                for reason, _ in after["details"].values()):
+        # Compare exactly the authorised suite. No discovery or additional inputs.
+        before = _run(root, spec, path, expected, tests)
+        if "status" in before:
+            return dict(report, **before)
+    for key, row in table.items():
+        if row["result"] == "pass":
+            continue
+        name = row["test"]
+        reason, line = after["details"][name]
+        row["reason"] = reason
+        if key in baseline:
+            row["baseline"] = baseline[key]
+        elif before and before["results"][name] == "pass" and reason in ("assertion", "source_error"):
+            row["baseline"] = "pass"
+        filename = "/".join(name.split(".")[:-2]) + ".py"
+        if filename in delivery_hashes and filename in spec["files"] and line:
+            row["at"] = f"{filename}:{line}"
+    return dict(report, status=after["verdict"], tests=table, facts=after["facts"])
+
+
+def _run(root, spec, path, expected, tests, candidate=None):
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp).resolve()
         folder = base / "trial"
         hashes = _copy(root, folder, spec.get("files"))
-        if str(path) not in hashes or hashes.keys() - expected.keys() or extra.keys() - hashes.keys():
+        if str(path) not in hashes or hashes.keys() - expected.keys() or spec.get("hashes", {}).keys() - hashes.keys():
             raise ValueError("Для исходника, тестов и зависимостей нужны файлы и отпечатки")
         if any(value != expected[name] for name, value in hashes.items()):
-            return dict(report, status="stale_source")
-        (folder / path).write_text(candidate, encoding="utf-8")
+            return dict(status="stale_source")
+        if candidate is not None:
+            (folder / path).write_text(candidate, encoding="utf-8")
         try:
-            run = subprocess.run([sys.executable, "-I", "-B", "-c", _RUN, *tests], cwd=folder,
+            run = subprocess.run([sys.executable, "-I", "-B", "-c", _RUN, str(path), *tests], cwd=folder,
                                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                  timeout=60, env={"HOME": tmp, "TMPDIR": tmp, "PATH": os.defpath})
-            results = decode_json(run.stdout.splitlines()[-1].decode())
-            if run.returncode or not isinstance(results, dict) or set(results) != set(tests):
-                return dict(report, status="check_unavailable")
+            details = decode_json(run.stdout.splitlines()[-1].decode())
+            if (run.returncode or not isinstance(details, dict) or set(details) != set(tests)
+                    or any(not isinstance(d, list) or len(d) != 2 or d[0] not in (
+                        "assertion", "incomplete", "expectation", "test_error", "source_error", "pass")
+                        or d[1] is not None and (type(d[1]) is not int or d[1] < 1)
+                        for d in details.values())):
+                return dict(status="check_unavailable")
         except (IndexError, ValueError, OSError, subprocess.TimeoutExpired):
-            return dict(report, status="check_unavailable")
+            return dict(status="check_unavailable")
         for name, old in hashes.items():
             current = hashlib.sha256(_read(root / name)).hexdigest()
             check_hash = hashlib.sha256(_read(folder / name)).hexdigest()
-            if old != current or check_hash != (report["sha256"] if name == str(path) else old):
-                return dict(report, status="stale_source")
+            replaced = candidate is not None and name == str(path)
+            if old != current or check_hash != (hashlib.sha256(candidate.encode()).hexdigest() if replaced else old):
+                return dict(status="stale_source")
+        results = {name: "pass" if reason == "pass" else "skip" if reason == "incomplete" else "fail"
+                   for name, (reason, _) in details.items()}
+        if candidate is None:
+            return dict(results=results, details=details)
         facts = {"exit": int("fail" in results.values()), "results": results}
         (base / "results.json").write_text(json.dumps(facts))
-        observer = ObservationCheck(base, dict(source="results.json", test_map=mapping))
+        observer = ObservationCheck(base, dict(source="results.json", test_map=spec["test_map"]))
         status = "passed" if observer.conclusion == "match" else "test_failed"
-        return dict(report, status=status, tests=observer.table,
-                    facts=observer.facts()["answer"])
+        return dict(verdict=status, tests=observer.table, details=details, facts=observer.facts()["answer"])
