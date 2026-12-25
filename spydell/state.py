@@ -30,6 +30,17 @@ def _repository(root):
     return next((p for p in (root, *root.parents) if (p / '.git').exists()), None)
 
 
+def check_roots(code, planning):
+    """A separate planning repository is valid. Two checkouts of one repo are not."""
+    left, right = _repository(code), _repository(planning)
+    if left and right and left != right:
+        def common(path):
+            return (path / _git(path, 'rev-parse', '--git-common-dir').rstrip('\n')).resolve()
+        if common(left) == common(right):
+            raise StateError('Исходники и документы выбраны из разных рабочих копий одного репозитория. '
+                             'Проверьте --root и --planning-root.')
+
+
 def within(root: Path, path: Path) -> Path:
     real = path.resolve()
     if not real.is_relative_to(root):
@@ -94,6 +105,8 @@ class Project:
             object.__setattr__(self, key, p.resolve(strict=True))
         if self.store:
             identifier(self.store)
+        if self.root != self.planning:
+            check_roots(self.root, self.planning)
 
     def _json(self, *args) -> dict:
         argv = ["openspec", *args, "--json"]

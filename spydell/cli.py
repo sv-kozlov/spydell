@@ -22,10 +22,16 @@ def format_pi(view, *, root=None, files=None, role=None, session=None, recipient
 
 def format_init(result):
     goals = {"missing": "не найдена", "declared": "найдена", "conflict": "есть расхождения"}
+    storage = result['storage']
+    statuses = dict(created='создан', updated='обновлён', unchanged='без изменений')
     lines = [f"Проект: {result['project_name']}",
              f"Карта проекта: {result['product_map']}",
              f"Карты: {', '.join(result['maps'])}",
              f"Создано документов: {', '.join(result['created']) or 'нет'}",
+             f".gitignore — {statuses[storage['gitignore']]}",
+             f"Для Git — {', '.join(storage['shared'])}, кроме локальных файлов.",
+             f"Только локально — {', '.join(storage['local'])}.",
+             f"По умолчанию локально — {', '.join(storage['generated'])}.",
              f"Цель: {goals[result['goal']['status']]}; подтверждение не проверено.",
              f"Дальше: {result['next']}"]
     lines.extend('Требует внимания: ' + issue for issue in result['issues'])
@@ -54,7 +60,7 @@ async def serve(reader):
     @server.list_tools()
     async def tools():
         descriptions = {
-            "init": "Создать отсутствующий минимальный индекс проекта и карту Spydell без перезаписи источников.",
+            "init": "Создать недостающие карты Spydell и дополнить .gitignore локальными исключениями.",
             "ids_export": "Собрать ведомость идентификаторов, созданных утилитой, для сравнения копий проекта.",
             "config_check": "Проверить локальную конфигурацию OpenSpec и доступность указанных внешних хранилищ без загрузки.",
             "bundle_create": "Создать связанные ресурсы и строки матрицы как восстанавливаемый набор.",
@@ -161,7 +167,7 @@ def parser():
     codex.add_argument("--model", help="Модель Codex")
     codex.add_argument("--workspace-write", dest="writable", action="store_true",
                        help="Разрешить запись в рабочей папке для порученной реализации")
-    init = commands.add_parser("init", help="Создать отсутствующую структуру Spydell")
+    init = commands.add_parser("init", help="Создать недостающие карты Spydell и дополнить .gitignore")
     for purpose in ("review", "tasks"):
         init.add_argument("--" + purpose + "-agent", dest=purpose, nargs="+", metavar="NAME",
                           help="Клиент [провайдер [модель]] либо off при отсутствии исполнителя")

@@ -12,6 +12,7 @@ from .index import Index
 from .readiness import Analysis, assess
 from .state import Project
 from .trace import evidence
+from .workspace import guard as guard_workspace
 
 
 class Reader:
@@ -19,11 +20,18 @@ class Reader:
         self.project = project
         self.answers = Answers()
         self.indexes = {}
+        self.checkout = None
         self.lock = Lock()
 
     def call(self, name, args):
         validate(name, args)
         with self.lock:
+            if name not in ("transaction_recover", "ids_compare", "init"):
+                current = guard_workspace(self.project.planning)
+                if current != self.checkout:
+                    self.answers = Answers()
+                    self.indexes.clear()
+                    self.checkout = current
             if (name != "ask" or args.get("source") == "guide") and (
                 issue := runtime_issue()
                 or (args.get("action") and skill_issue(args["action"]))
@@ -113,6 +121,7 @@ class Reader:
         change, task = options["change"], options["task"]
         build = options.get("build")
         with self.lock:
+            checkout = guard_workspace(self.project.planning, writing=True)
             issue = runtime_issue() or skill_issue("implement")
             if issue:
                 raise ValueError(issue)
@@ -127,6 +136,8 @@ class Reader:
             snapshots = tuple(item.state for item in analyses.values())
 
             def guard():
+                if guard_workspace(self.project.planning, writing=True) != checkout:
+                    raise ValueError("Рабочая копия изменилась во время проверки")
                 for snapshot in snapshots:
                     snapshot.check_current()
                 current = priorities.read_bytes() if configured(self.project) else None

@@ -45,8 +45,8 @@ def _sync(folder):
         os.close(fd)
 
 
-def _exchange(source, target, *, dir_fd=None):
-    """Atomically exchange two existing names. Never fall back to a blind replace."""
+def _exchange(source, target, *, dir_fd=None, exclusive=False):
+    """Atomically exchange names, or move to an unoccupied destination."""
     import ctypes
     import sys
 
@@ -63,7 +63,9 @@ def _exchange(source, target, *, dir_fd=None):
             raise StateError('Для обмена нужны полные пути')
         dir_fd = -1
     # Darwin RENAME_SWAP and Linux RENAME_EXCHANGE are both 0x02.
-    if swap(dir_fd, os.fsencode(source), dir_fd, os.fsencode(target), 2):
+    # RENAME_EXCL (Darwin) or RENAME_NOREPLACE (Linux).
+    flags = (4 if sys.platform == "darwin" else 1) if exclusive else 2
+    if swap(dir_fd, os.fsencode(source), dir_fd, os.fsencode(target), flags):
         error = ctypes.get_errno()
         raise OSError(error, f'Атомарный обмен не выполнен: {os.strerror(error)}')
 

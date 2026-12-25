@@ -8,3 +8,6 @@ __pycache__/
 /docs/.spydell/.resources.lock
 /docs/.spydell/.transaction.json
 /docs/.spydell/.transaction-*
+/docs/.spydell/.worktree.json
+/docs/.spydell/*/dashboard.html
+/docs/.spydell/*/dashboard.json

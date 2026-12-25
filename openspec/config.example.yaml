@@ -13,6 +13,12 @@ context: |
   When CONSTRAINTS.md exists it is the project's engineering bar: designs and tasks respect it and never lower it silently.
   File existence, completed task boxes and OpenSpec validation do not establish wave acceptance.
   Dependent next-wave specs remain provisional until predecessor implementation and evidence are reviewed.
+  Commit the ignore rules from spydell init once. Spydell binds each clean planning worktree or branch on first use.
+  Preserve local edits and recovery files. Resolve conflicts in the original worktree before retrying.
+  Version .gitignore, docs/product-map.md and project documents under docs/.spydell/ including selected evidence.
+  Keep .resources.lock, .transaction.json, .transaction-* and .worktree.json in docs/.spydell/ local.
+  Generated docs/.spydell/*/dashboard.html and dashboard.json stay local unless the project versions them.
+  Finish recovery in the original worktree and branch before switching. Never copy a document tree across worktrees.
 
 rules:
   proposal:

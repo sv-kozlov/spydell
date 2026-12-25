@@ -3,12 +3,11 @@
 import json
 import os
 import re
-import tempfile
 import tomllib
 import unicodedata
 from pathlib import Path
 
-from . import discovery
+from . import discovery, workspace
 from .transaction import writing
 from .state import StateError
 
@@ -63,22 +62,13 @@ def _source(root, path, issues):
     return True
 
 
-def _create(path, text):
+def _create(path, text, folder):
     """Publish a complete file exclusively; never replace existing content."""
-    fd, temporary = tempfile.mkstemp(prefix='.init-', dir=path.parent)
     try:
-        with os.fdopen(fd, 'wb') as out:
-            out.write(text.encode('utf-8'))
-            out.flush()
-            os.fsync(out.fileno())
-        try:
-            os.link(temporary, path, follow_symlinks=False)
-        except FileExistsError:
-            return False
-        return True
-    finally:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
+        workspace.publish(path, None, text.encode('utf-8'), folder)
+    except FileExistsError:
+        return False
+    return True
 
 
 def _link(from_dir, root, name, label, relation='nav'):
@@ -129,6 +119,7 @@ def _create_maps(project, folder):
     root = project.planning
     issues, created = [], []
     name, name_source = _project_name(root, issues)
+    policy = workspace.configure(root, folder, _slug(name))
     product = root / 'docs/product-map.md'
     if product.is_symlink() or (product.exists() and (not product.is_file() or product.stat().st_nlink != 1)):
         raise StateError('Карта проекта недоступна или неоднозначна')
@@ -150,7 +141,7 @@ def _create_maps(project, folder):
         if not sources:
             body += 'Источники проекта пока не найдены.'
         body += '\n\n## Цель и ограничения\n\nПодтверждение цели и ограничений не проверено; уточнить важные пробелы по источникам проекта.\n'
-        if _create(product, body):
+        if _create(product, body, folder):
             created.append('docs/product-map.md')
     if not _source(root, 'docs/product-map.md', issues):
         raise StateError('Карта проекта недоступна после инициализации')
@@ -203,7 +194,7 @@ def _create_maps(project, folder):
                  '\n## Открытый фронтир\n\n'
                  '\n## Ещё не определено\n\nПодтверждение цели, результата и ограничений.\n'
                  '\n## Следующий шаг\n\nСверить источники и обсудить с владельцем важные неизвестные.\n')
-        if _create(map_path, body):
+        if _create(map_path, body, folder):
             created.append(map_path.relative_to(root).as_posix())
         if not _source(root, map_path.relative_to(root).as_posix(), issues):
             raise StateError('Карта недоступна после инициализации')
@@ -211,7 +202,7 @@ def _create_maps(project, folder):
     return {'created': created, 'product_map': 'docs/product-map.md', 'maps': maps,
             'project_name': name, 'goal': goal, 'sources': [path for path, _ in sources],
             'planning_root': str(root), 'project_root': str(project.root),
-            'lock': 'docs/.spydell/.resources.lock',
+            'lock': 'docs/.spydell/.resources.lock', 'storage': policy,
             'next': ('Сверить найденные цели и уточнить противоречие с владельцем.'
                      if goal['status'] == 'conflict' else
                      'Сверить источники и имеющееся подтверждение; уточнить важные пробелы у владельца.'),

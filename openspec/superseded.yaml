@@ -88,3 +88,30 @@
   re-review using its plan/report, and spec/decision/document reconciliation. Check the applicable gate policy decision
   and the findings it leaves recorded. Check the shared wave acceptance report, revision coverage and dependent next-wave
   readiness.
+- >-
+  This project follows Spydell from concept, through clarification and requirements, to roadmap and OpenSpec.
+  Use spydell explicitly for new Spydell slices. Do not migrate existing changes implicitly.
+  Clarify material choices at the current level using spydell-grilling; investigate facts independently.
+  Reuse accepted decisions. A concept can remain a draft with open questions; technical choices follow requirements.
+  Read the source paths and revisions in the proposal. Keep one canonical source for each decision and requirement.
+  A small, already clear change needs no artificial initiative package; record its request and acceptance directly.
+  Follow repository AGENTS.md and the applicable implementation, review and QA skills.
+  When CONSTRAINTS.md exists it is the project's engineering bar: designs and tasks respect it and never lower it silently.
+  File existence, completed task boxes and OpenSpec validation do not establish wave acceptance.
+  Dependent next-wave specs remain provisional until predecessor implementation and evidence are reviewed.
+- >-
+  This project follows Spydell from concept, through clarification and requirements, to roadmap and OpenSpec.
+  Use spydell explicitly for new Spydell slices. Do not migrate existing changes implicitly.
+  Clarify material choices at the current level using spydell-grilling; investigate facts independently.
+  Reuse accepted decisions. A concept can remain a draft with open questions; technical choices follow requirements.
+  Read the source paths and revisions in the proposal. Keep one canonical source for each decision and requirement.
+  A small, already clear change needs no artificial initiative package; record its request and acceptance directly.
+  Follow repository AGENTS.md and the applicable implementation, review and QA skills.
+  When CONSTRAINTS.md exists it is the project's engineering bar: designs and tasks respect it and never lower it silently.
+  File existence, completed task boxes and OpenSpec validation do not establish wave acceptance.
+  Dependent next-wave specs remain provisional until predecessor implementation and evidence are reviewed.
+  In each planning worktree run spydell init before editing and after switching branches with clean documents.
+  Version .gitignore, docs/product-map.md and project documents under docs/.spydell/ including selected evidence.
+  Keep .resources.lock, .transaction.json, .transaction-* and .worktree.json in docs/.spydell/ local.
+  Generated docs/.spydell/*/dashboard.html and dashboard.json stay local unless the project versions them.
+  Finish recovery in the original worktree and branch before switching. Never copy a document tree across worktrees.
