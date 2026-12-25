@@ -119,7 +119,7 @@ External or irreversible actions require explicit permission in the session that
 ### What runs without a model?
 
 The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
-The 17 skills guide the agent through the work. The MCP server exposes 14 tools, including separate tools for reading test results, recording observations and running approved suites.
+The 17 skills guide the agent through the work. The MCP server exposes [14 tools](openspec/changes/own-agent-workflow/specs/agent-routing/spec.md#requirement-r15), including separate tools for reading test results, recording observations and running approved suites.
 
 | Command from the project root | Result |
 | --- | --- |

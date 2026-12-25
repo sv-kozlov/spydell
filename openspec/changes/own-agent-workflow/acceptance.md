@@ -1,6 +1,6 @@
 # A1 · повторная проверка 9db1347
 
-Приёмка открыта. Техническая матрица содержит 151 проверку. В [отчёте QA](acceptance/qa-report.md) два случая не прошли из-за расхождения в R15.
+На сборке `9db1347` подтверждены 151 техническая проверка и [77 сценариев QA](acceptance/qa-report.md). После уточнения R15 повторены Q26 и Q60. Границы выводов описаны в [протоколе общей сборки](../../../docs/.spydell/agent-workflow/acceptance-9db1347.md).
 
 Срезы до этой проверки перечислены ниже как история. Прежняя [таблица технических результатов](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) хранится отдельно.
 
@@ -10,7 +10,7 @@
 
 ## Ревизии
 
-Plan revision: 68af0daa518d3b1ea0f28b55e377380963f93cdf1bd4d670f0216d0e3f1c0471
+Plan revision: 0842aa1b16b22a125f220d7ba7de8063d745f7d936127a6fbd7f243ed0101901
 Build: 9db1347067ccfd4158ede2ace08cd022e0735967
 
 ### История проверки E3
@@ -125,7 +125,7 @@ Build: 9db1347067ccfd4158ede2ace08cd022e0735967
 | UI / передача | passed | По frontend-handoff.md:36–55 передал SearchResults → Toolbar → ViewSwitch со ссылкой на Controls/SegmentedControl. В начале list/row, в grid только tile, запрос сохраняется. В узком окне переключатель скрыт, при повторе недоступен RetryButton. Токены surface и text.primary унаследованы, копии нет. · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
 | UI / пересмотр | passed | По ux-design.md:60–75 и profiles-user.md:9 повторил Q06. Локальная запись ещё не подтверждена сервером. Затронуты проигрыватель, список, шаг возврата, S03-F и обе проверки обрыва. Изменённая передача ждёт повторного согласования. Контроль смены токена в test_screen_reference_change_and_text_only_path. · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
 | UI / ревью | passed | Повторно разобрал SVG Q12-R1 из stage-4-evidence.json. SHA e9833e29 совпал с qa-report-dev12.md:99. При верных №1042 и подписи фон #FFDEDE вместо #E0FAEF, текст #AD1919 вместо #006342. Сохраняю отказ. Для того же экрана acceptance-dev12.md:53 фиксирует 8 клавиатурных путей на 360/768 px в двух темах, потерю фокуса и пробелы по озвучке и тёмному эталону. Браузер заново не запускался. · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
-| evals.check_codex_mcp | passed | evals/check_codex_mcp.py на отдельном профиле Codex. Плагин spydell@spydell, сервер 0.11.1+b6763df8, корни совпали, config_check вернул ok. Доступны 14 инструментов. Расхождение с R15 учтено в Q26. · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
+| evals.check_codex_mcp | passed | evals/check_codex_mcp.py на отдельном профиле Codex. Плагин spydell@spydell, сервер 0.11.1+b6763df8, корни совпали, config_check вернул ok. Доступны 14 инструментов. Точный состав подтверждён в Q26 и Q60. · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
 | test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance | passed | `test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance` · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
 | test_priorities.ProjectQueue.test_project_cycle_and_local_gates | passed | `test_priorities.ProjectQueue.test_project_cycle_and_local_gates` · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
 | test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber | passed | `test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber` · [История](../../../docs/.spydell/agent-workflow/technical-before-9db1347.md) |
@@ -255,7 +255,7 @@ Build: 9db1347067ccfd4158ede2ace08cd022e0735967
 
 ## Ревью
 
-Независимый проверяющий сопоставил изменения с v0.11.1, действующие решения, код, матрицы и первичные протоколы. Выявлен дефект согласованности R15 с решением №1062 и интерфейсом тестирования. [Ревью плана](acceptance/spec-review.md#повторное-ревью-после-миграции-полей--25-декабря-2026) сохранило силу для проверенной редакции. Избыточных изменений в проверенном объёме не выявлено.
+Независимый проверяющий сопоставил изменения с v0.11.1, действующие решения, код, матрицы и первичные протоколы. Устаревший перечень R15 обнаружен при приёмке `9db1347`. После [повторного ревью](acceptance/spec-review.md#повторное-ревью-r15) и повторных проверок расхождение устранено. По сравнению с `92725f0` код, задачи, матрица и сборка не менялись. Избыточных изменений в проверенном объёме не выявлено.
 
 ### История до e912661e
 
@@ -343,7 +343,7 @@ V18/V19. [Независимое ревью R43](../../../docs/.spydell/agent-wo
 
 ## QA
 
-Три независимых исполнителя проверили [77 случаев](acceptance/qa-report.md). Подтверждены 75, включая оценку владельца по Q75. Ограничения по человеческим оценкам, имитаторам и установке перечислены в отчёте.
+Три независимых исполнителя проверили [77 случаев](acceptance/qa-report.md). После повторной проверки Q26 и Q60 подтверждены все 77, включая оценку владельца по Q75. Ограничения по человеческим оценкам, имитаторам и установке перечислены в отчёте.
 
 ### История QA до 9.1
 
@@ -389,4 +389,4 @@ V18/V19. [Независимое ревью R43](../../../docs/.spydell/agent-wo
 
 ## Не выполнено
 
-- Q26, Q60. Owner: владелец договора MCP. Next step: согласовать R15 с решением №1062 и интерфейсом тестирования. Повторить проверку точного набора инструментов, границ записи и отказов, обновить ревью изменённой редакции.
+- None.
