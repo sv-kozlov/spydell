@@ -215,5 +215,5 @@ class QuestionPlan(unittest.TestCase):
             for variant in ("flawed", "valid"):
                 system, user = review(row["prompt"], row[variant])
                 self.assertNotIn(row["check"], system["content"])
-                self.assertNotIn("## Внимание", system["content"])
+                self.assertNotIn("## Attention and tone", system["content"])
                 self.assertEqual(json.loads(user["content"]), {"задание": row["prompt"], "черновик": row[variant]})

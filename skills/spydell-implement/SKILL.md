@@ -5,32 +5,32 @@ description: >-
   start with a test and verify completion against the plan before checking off a task.
 ---
 
-# Исполнение задачи
+# Implement a task
 
-В роли `proposal` читай только недостающие разрешённые материалы. Верни замену функций или [запрос контекста](../spydell/references/orchestration.md#помощь-при-сбое). Терминал, правки, проверки и отметку оставь ведущему. Здесь остановись.
+In the `proposal` role, read only missing materials you are allowed to access. Return replacement functions or a [request for context](../spydell/references/orchestration.md#помощь-при-сбое). Leave terminal use, edits, checks and marking the task complete to the lead. Stop here.
 
-Если поручено выбрать MVP и выполнить цикл, а выбор ещё не сделан, начни с [планирования очереди](../spydell-plan/SKILL.md). Реализуй по плану.
+If asked to select an MVP and run the cycle, and the choice is still open, start with [queue planning](../spydell-plan/SKILL.md). Implement according to the plan.
 
-Сценарий и сбой инструмента — по [правилам QA](../spydell-qa/SKILL.md#проверка-сценария). До вывода о блокировке проверь доступную разрешённую альтернативу.
+For scenario checks and tool failures follow the [QA rules](../spydell-qa/SKILL.md#verify-a-scenario). Try an available authorized alternative before declaring a blocker.
 
-В пакете и при локальной правке соблюдай правила проекта, [границы поручения](../spydell/references/entry.md) и [профиль](../spydell/references/profiles.md).
+For both OpenSpec changes and local edits, follow project rules, the [assignment boundaries](../spydell/references/entry.md) and the [profile](../spydell/references/profiles.md).
 
-## Готовность задачи в пакете
+## Task readiness within a change
 
-Сначала выполни в терминале `pwd && ls -a`. Сверь рабочую папку, включая временную. Режим read-only допускает просмотр файлов и проверки чтения. Недоступность среды подтверждает ответ инструмента или явный запрет.
+First run `pwd && ls -a` in the terminal. Confirm the working directory, including any temporary directory. Read-only mode permits file inspection and read checks. Establish that the environment is unavailable through a tool response or an explicit restriction.
 
-1. Прочти сценарий в `openspec/changes/NAME/specs/` от корня планирования. Если схема не предусматривает дельту или явно пропускает её, прочти критерии в документах схемы. Прочти применимый договор и сверь фактические значения, ошибки и последствия для потребителя.
-2. Из корня проекта один раз выполни `spydell check action --action implement --change NAME --task ID`. Если дан путь к программе, подставь его вместо `spydell`. Сохрани выбранное хранилище. Перед выводом об отсутствии файла проверь путь из ответа команды относительно корня планирования. Для схемы без учёта задач опусти `--task`.
-3. Начни ответ с одного общего вывода. Поле `authorized: false` постоянно. Сверь полномочия по текущему поручению. Ошибка кода относительно согласованных требований — предмет исправления. Расхождение обязательных источников между собой блокирует задачу даже при `ready`. Укажи применимые источники, результат команды и условие продолжения. Если обязательных данных не хватает, готовность не подтверждена. При сбое приведи фактическую ошибку вызова без секретов. Если просили только оценку, здесь остановись.
+1. Read the scenario in `openspec/changes/NAME/specs/` relative to the planning root. If the schema omits or explicitly skips a delta, read the criteria in the schema documents. Read the applicable contract and check actual values, errors and consequences for the consumer.
+2. From the project root, run `spydell check action --action implement --change NAME --task ID` once. Substitute the supplied executable path for `spydell` if given. Keep the selected store. Before declaring a file missing, check the returned path relative to the planning root. Omit `--task` for a schema without task tracking.
+3. Start the reply with one overall verdict. The field `authorized: false` is constant. Check authority against the current assignment. A discrepancy between code and agreed requirements is a defect to address when implementation is authorized. A conflict between mandatory sources blocks the task even when the result is `ready`. Cite the applicable sources, command result and condition for proceeding. Missing mandatory data leaves readiness unconfirmed. On failure, include the actual invocation error with secrets removed. For assessment alone, stop here.
 
-## Реализация
+## Implementation
 
-Перед изменением поведения или исправлением дефекта пройди [цикл одного исхода](references/tdd.md). При рефакторинге сохрани исходную проверку по тому же справочнику.
+Before changing behavior or fixing a defect, follow the [single-outcome cycle](references/tdd.md). For refactoring, retain the original check as described in the same guide.
 
-До начала работы примени [инженерный справочник](../spydell/references/engineering.md). При отсутствии локальной копии запроси через Spydell MCP `ask` с `source=guide`, `action=implement`, `question=engineering`.
+Apply the [engineering guide](../spydell/references/engineering.md) before starting. If no local copy is available, request it through Spydell MCP `ask` with `source=guide`, `action=implement`, `question=engineering`.
 
-Перед первой правкой и при возобновлении проверь [допуск, исполнение и отметку](../spydell/references/execution.md). Перед каждой задачей выполни [оценку исполнения](../spydell/references/orchestration.md#перед-каждой-задачей). Разбери `trial` по [правилам пробной правки](../spydell/references/execution.md#пробная-правка). Используй результат до изменения входов.
+Before the first edit and when resuming, check [permission, execution and completion](../spydell/references/execution.md). Before each task, [assess execution](../spydell/references/orchestration.md#перед-каждой-задачей). Handle `trial` using the [trial edit rules](../spydell/references/execution.md#пробная-правка). Reuse the result until the inputs change.
 
-Отдели результат в копии от подтверждения на общей версии. В полном цикле выполни [финальную проверку](../spydell-verify/SKILL.md) из `final_check`. Верни ведущему границы правок, версии, ссылки на тесты и наблюдения, незавершённое и следующий доступный результат. Остановись на границе поручения.
+Distinguish results in a copy from confirmation on the shared version. In a full cycle, perform the [final verification](../spydell-verify/SKILL.md) specified by `final_check`. Return the scope of edits, versions, links to tests and observations, unfinished work and the next achievable outcome to the lead. Stop at the assignment boundary.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

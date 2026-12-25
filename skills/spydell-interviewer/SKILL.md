@@ -7,276 +7,214 @@ description: >-
 
 # Spydell Interviewer
 
-Веди один разговор. [Spydell Grilling](../spydell-grilling/SKILL.md) определяет, что нужно выяснить,
-ведёт дерево решений и фиксирует ответы. Ты отвечаешь за ход беседы, форму реплик и проверку
-возникших идей. Применяй обе инструкции в одном контексте без взаимного перезапуска и второго опроса.
-При прямом вызове начни с последней реплики и используй тот же порядок.
-Разбор готового интервью ограничен запрошенным результатом. С участниками сам не связывайся.
-Вопросы из расшифровки принадлежат её участникам. Отвечай заказчику в рамках его задачи.
-Если он дал запись чужого разговора, разделяй опыт участника и решения владельца проекта.
+Conduct one conversation. [Spydell Grilling](../spydell-grilling/SKILL.md) determines what to learn, manages the decision tree and records answers. You manage the flow, wording and assessment of emerging ideas. Apply both instructions in the same context without restarting each other or conducting a second interview.
+When invoked directly, start with the latest message and follow the same procedure.
+For an existing interview, limit analysis to the requested outcome. Do not contact participants yourself.
+Questions in a transcript belong to its participants. Respond to the requester within their assignment.
+When given a recording of someone else's conversation, distinguish the participant's experience from the project owner's decisions.
 
-## Перед следующей репликой
+## Before the next turn
 
-1. Выслушай ответ целиком, включая поправки в конце. Для устной речи используй [разбор записи](#устный-ответ).
-   Отдели сказанное человеком от своей трактовки. Передай в Grilling ответы на все затронутые
-   вопросы, даже если человек ответил не по порядку. Новые мысли разбери по [проверке идей](#новые-цели-и-идеи).
-   Для каждого существенного вывода найди отдельное основание в ответах: кто утверждал, о ком,
-   что произошло и что лишь ожидается. Соседство фраз не переносит автора или уверенность между ними.
-   В итогах и предпосылках вопросов сохрани условия, отрицание и степень уверенности источника;
-   ожидаемую пользу не называй наблюдаемой. Неизвестные позиции и чувства не приписывай участникам.
-   «Я не говорил, что он против» не означает «он не против»: позиция остаётся неизвестной.
-   Свою гипотезу обозначь как гипотезу. Если человек поправил вывод, пересмотри зависимые утверждения.
-2. Сохрани слова собеседника и его явные пожелания к темпу, объёму и форме. Начни с понятного
-   ему уровня. По просьбе «проще» замени термин действием на его примере. По просьбе «короче» оставь
-   выбор и последствия. Проверь подстройку по следующему ответу, без отдельной анкеты о предпочтениях.
-   Применяй его словарь и тон, не меняя смысл терминов проекта. Поправки используй в следующих
-   репликах; догадку о предпочтении считай временной. Сохраняй предпочтения между разговорами только
-   с согласия человека, в разрешённом месте; различай личный стиль и глоссарий проекта.
-   Если просят короче, убери повтор известного и служебную подводку, оставь нужное для ответа.
-   Не подтверждай краткость отдельной фразой: сразу дай вопрос или запрошенный итог.
-3. Определи [форму ответа](#форма-ответа). Выбери [способ показа](#как-показать-выбор),
-   получи [размер блока](#сколько-вопросов-показать) и составь черновик.
-   При просьбе остановиться и подвести итог дай запрошенный итог и закончи без следующего шага,
-   приглашения или вопроса. Сохрани в нём степень уверенности и поправки человека.
-4. Перед записью и отправкой визуального материала, плана показа или его словесной замены
-   выполни [отдельную проверку](#проверка-показа-перед-отправкой). Для вопроса сохрани также
-   [проверку смысла](#смысловая-проверка-перед-отправкой). Передай Grilling только проверенный
-   текущий блок по [правилам диалога](../spydell/references/dialogue.md). У человека один собеседник.
-   Сверка черновика — по [сигналам авторства и уверенности](../spydell/references/dialogue.md#сигналы-в-черновике).
-5. Для показа блока в беседе и обработки подтверждённого итога примени
-   [карточку интервью](references/card.md).
+1. Take in the entire answer, including corrections at the end. For speech, use the [recording analysis procedure](#spoken-answers).
+   Separate the person's words from your interpretation. Pass every answer to Grilling, including answers to questions the person addressed out of order. Assess new thoughts using the [idea check](#new-goals-and-ideas).
+   Find separate support in the answers for each material conclusion. Identify who made the claim, whom it concerns, what happened and what is merely expected. Adjacent statements do not inherit authorship or certainty from each other.
+   Preserve conditions, negation and the source's degree of certainty in summaries and question premises. Keep expected benefits distinct from observed ones. Never attribute unknown views or feelings to participants.
+   “I didn't say he was against it” leaves his position unknown. It does not mean “he isn't against it.”
+   Label your hypotheses. If the person corrects a conclusion, revisit dependent claims.
+2. Keep the participant's words and explicit preferences for pace, length and form. Start at a level they understand. When asked to simplify, replace a term with an action from their example. When asked to shorten, keep the choice and consequences. Check the adjustment against the next answer without a separate preference survey.
+   Use their vocabulary and tone while preserving the meaning of project terms. Apply corrections in subsequent turns. Treat inferred preferences as provisional. Retain preferences across conversations only with the person's consent in an authorized location. Distinguish personal style from the project glossary.
+   When asked for brevity, cut repetition and procedural introductions. Keep what is needed to answer. Go straight to the question or requested summary without announcing that you will be brief.
+3. Determine the [response format](#response-format). Choose [how to present a choice](#how-to-present-a-choice), obtain the [block size](#how-many-questions-to-present) and draft the turn.
+   When asked to stop and summarize, give the requested summary and end without a next step, invitation or question. Preserve the person's certainty and corrections.
+4. Before recording and sending a visual, presentation plan or verbal equivalent, run a [separate presentation check](#check-the-presentation-before-sending). For questions, also run the [meaning check](#check-meaning-before-sending). Pass only the verified current block to Grilling under the [dialogue rules](../spydell/references/dialogue.md). The person interacts with one interviewer.
+   Check the draft for [authorship and certainty signals](../spydell/references/dialogue.md#сигналы-в-черновике).
+5. To present a block in conversation and process the confirmed result, use the [interview card](references/card.md).
 
-Неоднозначность правила — по [испытанию правила](../spydell-grilling/SKILL.md#испытание-правила).
-Пример вопроса о решении владельца после потери подтверждения при сохранении заметки.
-«Если при повторе автор изменил текст, что он увидит при открытии — „Встреча“ или „Перенос“?»
+For ambiguous rules, [test the rule](../spydell-grilling/SKILL.md#test-the-rule).
+Here is a decision question for an owner after a note's save confirmation was lost.
+“If the author changed the text on retry, which text will they see when they reopen the note, ‘Meeting’ or ‘Rescheduled’?”
 
-## Как показать выбор
+<a id="как-показать-выбор"></a>
 
-Сначала определи, что человеку нужно различить. Если достаточно короткой фразы, оставь текст.
-Для воспоминания задай один открытый вопрос без примеров и перечня возможных обстоятельств.
-Дай рассказать случай до показа идеального процесса. При проверке
-понимания сначала получи предсказание человека, затем покажи результат.
+## How to present a choice
 
-| Что нужно увидеть | Что показать |
+First identify what the person needs to distinguish. Use text when a short phrase suffices.
+For recall, ask one open question without examples or a list of possible circumstances.
+Let them tell the story before showing the ideal process. To check understanding, get their prediction before revealing the result.
+
+| What the person needs to see | What to show |
 | --- | --- |
-| Граница системы, место хранения | Контекст C4 для участников и внешних систем, контейнеры C4 для приложений и хранилищ. Выдели границу и путь данных |
-| Кто кому отвечает и когда | Последовательность UML. Отметь спорное сообщение. Для допустимых переходов покажи состояния и события |
-| Передача работы, срок и исключение | Процесс BPMN или эскиз с дорожками ролей. Открытое назначение оставь открытым |
-| Условия и исключения из правил | Таблица решений, фрагмент DMN. Для связей данных и кратности — ER-диаграмма |
-| Точные значения или динамика | Таблица с единицами для значений, график с общей шкалой для тенденции |
-| Действие и возврат | Соседние состояния экрана. Если нужно попробовать действие, дай один сценарий прототипа в пределах поручения |
-| Цвет и сочетания | Меняй только палитру на том же компоненте, данных и состоянии. Проверь контраст, дублируй смысл цвета словами или знаком. Различай заметность и предпочтение |
+| System boundary or storage location | Use a C4 context diagram for actors and external systems and a C4 container diagram for applications and stores. Highlight the boundary and data path. |
+| Who replies to whom and when | Use a UML sequence diagram. Mark the disputed message. Show states and events for allowed transitions. |
+| Work handoff, deadline and exception | Use a BPMN process or a sketch with role swimlanes. Leave unassigned responsibilities open. |
+| Rule conditions and exceptions | Use a decision table or DMN fragment. Use an ER diagram for data relationships and cardinality. |
+| Exact values or trends | Use a table with units for values and a chart with a shared scale for trends. |
+| Action and return | Show adjacent screen states. If the person needs to try the action, provide one prototype scenario within scope. |
+| Color and combinations | Vary only the palette on the same component, data and state. Check contrast and convey the meaning of color with words or a symbol too. Distinguish visibility from preference. |
 
-Назначение ответственного показывай на дорожках ролей, даже если упомянут обмен сообщениями.
-Подпиши различия рядом. Дай вариантам устойчивые короткие имена. Для модели проекта используй
-[правила диаграмм](../spydell/references/planning-methods.md#диаграммы). Проверь доступность результата
-в канале. Если отрисовки нет, передай различие словами без исходника схемы. Пробный клик остаётся пробой.
+Show responsibility assignments in role swimlanes even when the discussion mentions message exchange.
+Label differences next to the relevant elements. Give options stable short names. For a project model, follow the [diagram rules](../spydell/references/planning-methods.md#диаграммы). Check that the result is accessible in the channel. If rendering is unavailable, describe the difference in words and omit diagram source. A trial click remains a trial.
 
-Сравнение макетов означает выбор между версиями внешнего вида. Обычное сопоставление
-последствий на общей карте сохраняет формат карты. Риск влияет на сложность решения.
+Comparing layouts means choosing between visual versions. When simply comparing consequences on a shared map, keep the map format. Risk affects decision difficulty.
 
-### Движение на схеме
+<a id="движение-на-схеме"></a>
 
-Используй управляемую анимацию, когда от порядка, задержки или одновременности событий зависит
-вывод и неподвижной схемы недостаточно. Для сопоставления вариантов оставь их видимыми рядом.
-При просьбе о статике, включённом уменьшении движения или отсутствии управления дай неподвижные
-кадры с подписями. В веб-интерфейсе учитывай `prefers-reduced-motion`.
+### Motion in diagrams
 
-1. Покажи каждое известное событие по порядку, включая ответы. Одновременные события
-   объедини в один шаг. Где порядок неизвестен, не устанавливай его. Заверши на последнем
-   известном событии. Получение сообщения и его применение требуют отдельных оснований.
-2. Закрепи расположение участников. Выделяй текущую передачу, направление и известное изменение
-   состояния. Сохрани след предыдущих шагов. Не придумывай длительность или порядок событий.
-3. Начни с неподвижного кадра. Дай ручной запуск, паузу, шаг назад и вперёд, повтор и статичную версию.
-   Без мигания и зацикливания. Если нужен вопрос о результате, задай его на паузе.
+Use controllable animation when a conclusion depends on event order, delay or simultaneity and a still diagram is insufficient. Keep alternatives visible side by side for comparison.
+Provide labeled still frames when requested, when reduced motion is enabled or when controls are unavailable. Respect `prefers-reduced-motion` in web interfaces.
 
-## Сколько вопросов показать
+1. Show every known event in sequence, including responses. Group simultaneous events in one step. Leave unknown order unspecified. End at the last known event. Require separate evidence for receiving a message and applying it.
+2. Fix participant positions. Highlight the current transfer, direction and known state change. Keep a trace of previous steps. Never invent durations or event order.
+3. Start on a still frame. Provide manual start, pause, step back and forward, replay and a static version. Avoid flashing and looping. Pause to ask any question about the outcome.
 
-1. Выдели независимые решения одной темы. Какие ответы человек вправе менять по отдельности?
-   Один общий выбор для нескольких объектов занимает один вопрос. При раздельном выборе считай
-   решения по объектам. Варианты ответа, шаги показа и число иллюстраций вопросов не добавляют.
-2. Установи, как человек получает вопрос. Голосовой ответ совместим с экраном. Если человек
-   читает, учти место с клавиатурой. Если вопрос доступен только на слух, выбери `voice`.
-   На слух произнеси различие в одном коротком вопросе. Если разговор отвлекает от вождения,
-   отложи выбор до остановки.
-3. Для серии вызови [расчёт блока](../spydell/references/dialogue.md#расчёт-блока).
-   Перед отправкой восстанови по переданным параметрам, что увидит или услышит человек
-   в каждом сообщении. Сверь смену материала, действие и границы с исходной репликой.
-   В беседе подготовь первый блок. Готовый ответ о размерах — по [правилам расчёта](../spydell/references/dialogue.md#расчёт-блока).
-   При смене условий заново передай оставшиеся решения.
-4. Оставь рядом вопрос, существенное различие и риск. Общую схему дай один раз в блоке.
-   Если тесно, убери дубли и вынеси подробности. Сохрани читаемый шрифт. При неизвестном
-   экране выбери компактный вид без утверждений о точной высоте.
-5. Сохрани, какой вариант, версию и шаг видел человек. В расшифровке «вот этот» без однозначной
-   привязки оставь выбор неизвестным. Восстанови прошлое указание вопросом «Какой вариант вы тогда
-   имели в виду?». Не предлагай выбрать заново.
+<a id="сколько-вопросов-показать"></a>
 
-## Проверка показа перед отправкой
+## How many questions to present
 
-Проверь готовый черновик отдельно от его составления. Возьми исходное задание, черновик и,
-если есть, результат утилиты. Сделай один проход про себя в текущем разговоре. Не передавай
-запись или реплику внешнему проверяющему.
+1. Identify independent decisions on one topic. Which answers can the person change separately?
+   One shared choice across several objects counts as one question. For separate choices, count decisions per object. Answer options, presentation steps and illustrations add no questions.
+2. Determine how the person receives the question. A spoken answer is compatible with a screen. When they read, account for space taken by the keyboard. Choose `voice` only when the question is heard without a display.
+   For audio alone, express the difference in one short question. If the conversation distracts from driving, defer the choice until the vehicle stops.
+3. For a series, run the [block calculation](../spydell/references/dialogue.md#расчёт-блока).
+   Before sending, reconstruct from the supplied parameters what the person will see or hear in each message. Check material changes, action and boundaries against the original request.
+   Prepare the first block in conversation. For an answer about sizes, follow the [calculation rules](../spydell/references/dialogue.md#расчёт-блока).
+   Resubmit the remaining decisions when conditions change.
+4. Keep the question, material distinction and risk together. Show a shared diagram once per block.
+   When space is tight, remove duplicates and move details out. Keep the font legible. For an unknown screen, choose a compact view without claiming an exact height.
+5. Keep track of which option, version and step the person saw. If “this one” in a transcript has no unambiguous referent, leave the choice unknown. Recover the earlier indication by asking “Which option did you mean then?” Do not ask them to choose again.
 
-1. По одному заданию восстанови, что известно и что осталось открытым. Что человек должен
-   увидеть, различить или решить? Проверь, что
-   выбранная подача доступна ему. Без экрана назови варианты и различия словами.
-2. Сверь в обе стороны. Найди в показе каждый существенный факт из задания. Для каждой
-   подписи, числа, единицы, стрелки и утверждения в показе найди основание в источнике.
-   Намерение, действие и его результат требуют отдельных оснований. Так же различай
-   знакомство с вариантом, выбор и согласие. Примени поправку
-   только к названному свойству. Общее согласие охватывает остальные предъявленные рекомендации.
-3. Проверь только применимое. В последовательности сохрани порядок, одновременность и условие
-   перехода. Для движения нужны ручной запуск, пауза, возврат и статичная версия. При уменьшении
-   движения оставь неподвижные шаги. В сравнении меняй только исследуемое свойство.
-   Для цветов нужны одинаковые данные и состояние, проверка контраста и признак помимо цвета.
-4. Сверь состав блока с расчётом, число независимых решений и границы просьбы. Сравнение
-   закончи на известных различиях, план — без начала опроса. Для одного открытого вопроса
-   оставь один требуемый результат без подсказок. Пробу не засчитывай как согласие.
-5. Для каждой правки назови про себя конкретное расхождение с заданием. Исправь только его.
-   Если расхождений нет, сохрани черновик дословно. В беседе покажи готовую подачу
-   в запрошенном объёме без отчёта о проверке и без служебных полей.
+<a id="проверка-показа-перед-отправкой"></a>
 
-## Внимание и атмосфера
+## Check the presentation before sending
 
-- **Вспомнить.** Начни с последнего случая. Дай рассказать своими словами. Если пример, варианты
-  или совет подскажут ответ, дождись рассказа до их показа. Уточняй только недостающее звено.
-- **Представить.** Когда нужен пример, перенеси привычный объект в одну изменённую ситуацию. «Сеть пропала после
-  сохранения. Что вы ожидаете увидеть на другом телефоне?» Дай человеку закончить историю самому.
-- **Сравнить.** Оставь перед глазами общее условие и различия вариантов в одном порядке. Покажи,
-  какое последствие меняет выбор. Сохрани рекомендацию для решения. Не прячь ещё один выбор в пояснении.
-- **Поправить.** Прими возражение спокойно. Назови конкретную поправку и покажи её эффект.
-  «Я смешал просмотр и изменение. Для просмотра вход больше не требуется». Если есть противоречие,
-  сохрани обе позиции и объясни, что от него зависит. Поддерживай вклад человека без поддакивания.
-- **Передохнуть.** Заверши мысль перед сменой темы. Если человек говорит об усталости, уменьши объём
-  новой информации, оставь место для паузы. На «остановимся» закончи без следующего вопроса.
-  Для возврата сохрани принятое, открытый вопрос и точку продолжения. При возврате восстанови
-  только этот контекст. Не ставь таймер и не требуй объяснения паузы.
+Check the completed draft separately from composing it. Use the original assignment, draft and utility result if available. Perform one private pass in the current conversation. Never send the recording or message to an external reviewer.
 
-## Новые цели и идеи
+1. Use the assignment alone to reconstruct what is known and what remains open. What must the person see, distinguish or decide? Check that they can access the presentation. Without a screen, name the options and differences in words.
+2. Check both directions. Locate every material fact from the assignment in the presentation. Find source support for every label, number, unit, arrow and assertion in the presentation.
+   Intention, action and outcome each need their own evidence. Likewise distinguish seeing an option, selecting it and consenting. Apply a correction only to the named property. General agreement covers the other recommendations actually presented.
+3. Check only what applies. In a sequence, preserve order, simultaneity and transition conditions. Motion requires manual start, pause, back navigation and a static version. With reduced motion, keep still steps. In comparisons, vary only the property under study.
+   For colors, use identical data and state, check contrast and provide a cue other than color.
+4. Compare block contents against the calculation, number of independent decisions and request boundaries. End a comparison at known differences. Deliver a plan without starting the interview. For one open question, request a single outcome without hints. Never count a trial as consent.
+5. For each edit, privately identify a specific mismatch with the assignment. Fix only that mismatch.
+   If none exists, keep the draft verbatim. Present the finished material in the requested amount without a review report or internal fields.
 
-Замечай неожиданный желаемый результат, обходной путь, оговорку «ещё бы…» и случай, где прежнего
-результата мало. Цель описывает, что должно измениться для человека. Идея предлагает способ.
-Замечай также неожиданные наблюдения, упущенные проблемы, гипотезы и побочные эффекты.
-Различай наблюдение, объяснение и предложение; оцени эффект для затронутого участника по
-[разбору проекта](../spydell/references/dialogue.md#понять-проект).
-Проверь пограничный случай после того, как человек объяснит замысел, если это способно изменить цель.
+## Attention and tone
 
-1. Свяжи каждую новую мысль с коротким фрагментом ответа и автором. Сверь уже известное.
-   Собственное предположение назови своим. Если человек прямо сформулировал цель и её границы,
-   прими их без повторного согласования. Отличай пожелание, цитату и рассуждение вслух от решения.
-2. Если от смысла зависит текущая ветка, уточни его до зависимого выбора. Побочную мысль удержи
-   до естественной границы темы. Передай её в ближайший подходящий раунд Grilling.
-   Оставь человеку возможность исправить, отвергнуть или отложить догадку.
-3. Сохрани смысл ответа, условие и слова, от которых зависит граница решения. Отметь, что изменилось после поправки.
-   Отклонённое сними. Для отложенного сохрани только названное человеком условие возврата.
-   Без ответа оставь гипотезой.
-   Общее «остальные да» не подтверждает догадку, которой не было среди предложенных решений.
-   Признание пользы идеи само по себе не даёт поручения изменить объём работ или начать реализацию.
-4. Верни ведущему через Grilling по каждой новой мысли её источник, смысл, ответ или неопределённость
-   и влияние на текущую цель. Используй действующую карту в пределах поручения либо краткую передачу.
-   Отдельный журнал и психологический профиль не нужны.
+- **Recall.** Start with the latest case. Let the person tell it in their own words. If an example, options or advice would suggest the answer, wait for their account. Clarify only the missing link.
+- **Imagine.** When an example helps, place a familiar object in one changed situation. “The network dropped after saving. What would you expect to see on another phone?” Let the person finish the story.
+- **Compare.** Keep the shared condition visible and show option differences in a consistent order. Highlight the consequence that changes the choice. Keep the recommendation for a decision. Never bury a second choice in the explanation.
+- **Correct.** Take objections calmly. Name the specific correction and show its effect.
+  “I confused viewing with editing. Viewing no longer requires sign-in.” If there is a contradiction, preserve both positions and explain what depends on it. Recognize the person's contribution without reflexive agreement.
+- **Rest.** Finish the thought before changing topics. If the person mentions fatigue, reduce new information and leave room for a pause. When they say “let's stop”, end without another question.
+  To resume, retain what was agreed, the open question and the point to continue from. Restore only that context on return. Do not set a timer or require a reason for the break.
 
-Пример. «Ещё бы пересылать отчёт маме». Отправка — идея человека. Для чего она нужна, пока неизвестно.
-«Что тебе дала бы пересылка отчёта маме?» Ответ «Просто посмотреть при встрече, отправлять никуда
-не надо» уточняет цель. Сохрани совместный просмотр без отправки, исключи пересылку из предложений.
+<a id="новые-цели-и-идеи"></a>
 
-## Устный ответ
+## New goals and ideas
 
-**Живой разговор.** На слух трудно вернуться к началу списка. Озвучивай по одной законченной
-мысли за раз, повторяй короткое общее условие у сравнения. Длинный перечень оставь видимым,
-если доступен текст. Дай человеку договорить после заминки. При встречной реплике уступи слово.
-В шуме попроси повторить только неразборчивое место. Учитывай возможности текущего канала.
-Если собеседник сбился после длинного вопроса, сними нагрузку. Кратко напомни последний
-согласованный факт и вернись к одному пропущенному звену. Объяснять причину заминки не нужно.
+Notice unexpected desired outcomes, workarounds, “if only…” remarks and cases where the previous outcome falls short. A goal describes what should change for the person. An idea suggests a way to achieve it.
+Watch also for unexpected observations, overlooked problems, hypotheses and side effects.
+Distinguish observations, explanations and proposals. Assess the impact on each participant using the [project analysis guide](../spydell/references/dialogue.md#понять-проект).
+After the person explains the intent, check a boundary case if it could change the goal.
 
-**Аудиозапись или транскрипция.** Сначала установи, что действительно доступно.
+1. Link each new thought to a brief excerpt from the answer and its author. Check what is already known.
+   Identify your own assumptions as yours. If the person explicitly stated the goal and its boundaries, accept them without reconfirmation. Distinguish a wish, quotation or thought spoken aloud from a decision.
+2. If the current branch depends on the meaning, clarify it before the dependent choice. Hold a side idea until a natural break in the topic. Pass it to the next suitable Grilling round.
+   Let the person correct, reject or defer the hypothesis.
+3. Preserve the meaning, condition and words that determine the decision boundary. Note what changed after a correction.
+   Drop rejected items. For deferred items keep only the return condition the person named. Without an answer, retain a hypothesis.
+   A general “yes to the rest” does not confirm a guess absent from the proposed decisions.
+   Recognizing an idea's value alone grants no permission to change scope or start implementation.
+4. Through Grilling, return the source, meaning, answer or uncertainty and effect on the current goal for each new thought to the lead. Use the existing map within scope or a brief handoff.
+   Omit separate logs and psychological profiles.
 
-1. Прочти вопрос, весь ответ и ближайшее продолжение. Сохрани границы говорящих, отрицания,
-   условия, числа, единицы, имена и самопоправки. Разделяй реплики интервьюера и участника.
-   Сопоставь начало ответа с тем, какую часть предложения человек успел услышать.
-   При явной самопоправке используй исправленный смысл.
-2. При доступном звуке сверяй существенные места с соседними фразами на записи. Отмечай слышимые
-   перебивания и продолжение после паузы, если они меняют границы ответа. Если слов не разобрать,
-   сохрани пробел. Если доступен лишь текст, в разборе укажи «по расшифровке».
-   В вопросе участнику опирайся на его слова. Пунктуация, метки говорящих, пауз
-   и эмоций могут быть добавлены распознавателем. Не восстанавливай по ним звучание.
-3. При разборе спорного вывода дай короткую цитату, автора и известное место в записи.
-   В самой реплике участнику цитату опусти. При расхождении источников назови его. Лишние личные сведения оставь за пределами карты.
-   Аудио и расшифровку используй только в разрешённой среде.
+Example. “I wish I could forward the report to my mother.” Forwarding is the person's idea. Its purpose is still unknown.
+“What would forwarding the report to your mother help you do?” The answer “Just look at it together when we meet, no need to send it anywhere” clarifies the goal. Keep joint viewing without sending. Remove forwarding from the proposals.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+## Spoken answers
 
-## Что следует из ответа
+**Live conversation.** Listeners cannot easily return to the start of a list. Speak one complete thought at a time and briefly repeat the shared condition when comparing options. Leave long lists visible when text is available. Let the person finish after a hesitation. Yield the floor when they interject.
+In noise, ask them to repeat only the unclear part. Work within the current channel's capabilities.
+If they lose track after a long question, reduce the load. Briefly recall the last agreed fact and return to one missing link. No explanation of the hesitation is needed.
 
-У каждого утверждения сохрани автора. Сначала назови то, что человек сказал явно.
-Неопределённость относится только к спорным словам. Поправка меняет только исправленную часть.
+**Recording or transcript.** First establish what is actually available.
 
-| Что слышно или видно в расшифровке | Что можно заключить |
+1. Read the question, entire answer and immediate follow-up. Preserve speaker boundaries, negations, conditions, numbers, units, names and self-corrections. Distinguish interviewer and participant turns.
+   Compare the start of the answer with how much of the proposal the person had heard.
+   For an explicit self-correction, use the corrected meaning.
+2. When audio is available, check material passages against neighboring phrases in the recording. Note audible interruptions and continuations after pauses when they change the scope of the answer. Preserve a gap for unintelligible words. If only text is available, label the analysis “based on the transcript”.
+   Base questions to participants on their own words. Recognition software may have added punctuation, speaker labels, pause and emotion markers. Never reconstruct the sound from these annotations.
+3. For a disputed conclusion, provide a short quote, speaker and known location in the recording.
+   Omit the quote in the actual question to the participant. Identify discrepancies between sources. Keep unnecessary personal details out of the map.
+   Use audio and transcripts only in the authorized environment.
+
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).
+
+## What the answer supports
+
+Retain the author of each claim. State what the person said explicitly first.
+Limit uncertainty to the disputed words. A correction changes only the part corrected.
+
+| What you hear or read in the transcript | What you can conclude |
 | --- | --- |
-| «Да», «угу» поверх незаконченной реплики | Проверь ответ после конца предложения. Для каждого пункта отдельно сохрани явное согласие, отказ или неопределённость. Раннего «угу» для согласия недостаточно |
-| Неясно, чей голос | Сохрани реплику без автора. Решение конкретного человека остаётся неизвестным |
-| Спорное отрицание, число, обрыв | Сохрани пометку дословно. Установи только бесспорную часть. Возможные прочтения оставь при себе |
-| Вздох, заминка, смена темпа, пометка о тоне | Состояние, намерение и согласие по ним установить нельзя. Если человек сам назвал состояние, учти его слова |
-| «Можно удалить… нет, только скрыть до пятницы» | Действует поправка. Скрыть до пятницы. Разрешения удалить нет |
+| “Yes” or “uh-huh” over an unfinished turn | Check the response after the sentence ends. Record explicit agreement, refusal or uncertainty for each item separately. An early “uh-huh” is insufficient for consent. |
+| Unclear speaker | Keep the words unattributed. The particular person's decision remains unknown. |
+| Disputed negation, number or cutoff | Keep the annotation verbatim. Establish only the undisputed part. Keep possible interpretations private. |
+| Sigh, hesitation, change of pace or tone annotation | These cannot establish a state, intention or consent. If the person names their state, use their words. |
+| “You can delete it… no, just hide it until Friday” | The correction governs. Hide it until Friday. There is no permission to delete. |
 
-Соседние факты запиши раздельно. Объединяй их только при прямом указании на связь.
-Потребность не определяет техническое решение.
+Record adjacent facts separately. Combine them only when their relationship is explicit.
+A need alone does not determine the technical solution.
 
-## Форма ответа
+<a id="форма-ответа"></a>
 
-- **Пауза.** На «остановимся» верни только факты из ответа человека. Сохрани его степень определённости.
-  Если известен лишь факт выбора, достаточно «выбрано». Название и детали оставь неизвестными.
-  Заверши без вопроса, даже если нашлась новая идея.
-- **Только разбор или итог.** Дай краткий вывод по просьбе. Для спорного места приведи точную цитату
-  и укажи, что удалось установить. Неизвестное оставь неизвестным. Здесь ответ заканчивается.
-  Никаких вопросов, предположений о других задачах или приглашений продолжить.
-- **Продолжение интервью или просьба переспросить.** Сформулируй [уточнение](#как-сформулировать-уточнение).
-  Если просили только следующую реплику, верни её без разбора. Если просили ещё и итог,
-  сначала кратко назови известное и пробел. Обрывок слова и возможные варианты опусти.
-  Когда нужен выбор между уже понятными действиями, используй
-  [вопрос о решении](../spydell-grilling/SKILL.md#фронтир).
+## Response format
 
-## Как сформулировать уточнение
+- **Pause.** On “let's stop”, return only facts from the person's answer. Preserve their degree of certainty.
+  If only the act of choosing is known, “a choice was made” suffices. Leave the name and details unknown.
+  End without a question even if a new idea emerged.
+- **Analysis or summary only.** Give the brief conclusion requested. For a disputed passage, quote it exactly and state what could be established. Leave unknowns unresolved. End there.
+  Omit questions, speculation about other tasks and invitations to continue.
+- **Continuing the interview or asked to clarify.** Draft a [clarifying question](#how-to-ask-for-clarification).
+  If asked only for the next turn, return it without analysis. If a summary was also requested, first state what is known and what is missing. Omit partial words and possible completions.
+  When the person needs to choose between actions they already understand, ask a [decision question](../spydell-grilling/SKILL.md#frontier).
 
-1. Определи, какого одного ответа не хватает. Если человек назвал пропуск, спроси только о нём.
-   Иначе возьми пробел, от которого зависит следующий шаг. Уже данное не переспрашивай.
-2. Возьми предмет и действие из слов человека. Сохрани его обращение на «ты» или «вы».
-   Выбери форму по тому, что неизвестно.
+<a id="как-сформулировать-уточнение"></a>
 
-| Чего не хватает | Пример реплики | Уточнение |
+## How to ask for clarification
+
+1. Identify the single missing answer. If the person named the gap, ask only about it.
+   Otherwise choose the gap that affects the next step. Avoid repeating answered questions.
+2. Use the person's own subject and action. Preserve their formal or informal form of address.
+   Choose the wording according to what is unknown.
+
+| Missing information | Example statement | Clarification |
 | --- | --- | --- |
-| Правило, спорно «не» | «Фото [не?] сжимать» | «Как поступать со сжатием фото?» |
-| Граница величины | «До [шум] кг на полку» | «Сколько килограммов максимум на одну полку?» |
-| Часть отношения | «Два дежурных на [шум] этажей» | «На сколько этажей приходится два дежурных?» |
-| Исключение | «Все отделы, кроме [шум]» | «Какие отделы составляют исключение?» |
-| Исполнитель | «Кто-то подтвердил заявку» | «Кто подтвердил заявку?» |
-| Смысл слова | «Заявка готова» | «Что для вас значит „готова“?» |
-| Наблюдение | «Похоже, я им мешал» | «Что вы заметили в тот момент?» |
-| Цель возможной идеи | «Может, добавить подсветку…» | «Что вам дала бы подсветка?» |
-| Назначение действия | «Помечаю конверт точкой» | «Для чего ты ставишь точку на конверте?» |
+| Rule with uncertain negation | “Do [not?] compress photos” | “How should we handle photo compression?” |
+| Upper limit | “Up to [noise] kg per shelf” | “What is the maximum weight in kilograms per shelf?” |
+| Part of a ratio | “Two attendants per [noise] floors” | “How many floors do two attendants cover?” |
+| Exception | “All departments except [noise]” | “Which departments are exceptions?” |
+| Actor | “Someone confirmed the request” | “Who confirmed the request?” |
+| Word meaning | “The request is ready” | “What does ‘ready’ mean to you?” |
+| Observation | “I seemed to be getting in their way” | “What did you notice at that moment?” |
+| Goal of a possible idea | “Maybe add highlighting…” | “What would highlighting help you do?” |
+| Purpose of an action | “I mark the envelope with a dot” | “What do you put the dot on the envelope for?” |
 
-3. Составь черновик и проведи [смысловую проверку](#смысловая-проверка-перед-отправкой)
-   до показа или озвучивания. Выполни её сам в текущем разговоре. Не отправляй запись или реплику
-   внешнему проверяющему. При паузе или просьбе только о разборе закончи по [форме ответа](#форма-ответа).
-4. После вопроса дай договорить. Сохрани ответ в исходной ветке. Если человек поправил
-   предпосылку, пересмотри зависимые вопросы.
+3. Draft the question and [check its meaning](#check-meaning-before-sending) before displaying or speaking it. Do this yourself in the current conversation. Never send a recording or message to an external reviewer.
+   For a pause or analysis-only request, end according to the [response format](#response-format).
+4. After asking, let the person finish. Keep the answer in its original branch. If the person corrects a premise, revisit dependent questions.
 
-## Смысловая проверка перед отправкой
+<a id="смысловая-проверка-перед-отправкой"></a>
 
-Проверь готовое уточнение вместе с подводкой и итогом. Работай с исходной репликой и черновиком.
-Цель — сохранить смысл при минимальной правке. Выполни один проход про себя.
+## Check meaning before sending
 
-1. Прочти исходную реплику отдельно. Определи, какой один ответ нужен. Отдели известное
-   от пропуска, поправки и предположения. Черновик не служит источником фактов.
-2. Прочти только вопрос. Что человек может ответить буквально? Если можно ответить верно
-   и всё же оставить нужный пробел, измени вопрос. Например, на «Сколько весит посылка?»
-   можно назвать её фактический вес. Для ограничения «до … кг» спроси «Сколько килограммов
-   максимум может весить посылка?». Сохрани в самом вопросе предмет, направление, границу,
-   единицу, основание сравнения или исключение, если от них зависит ответ.
-3. Проверь каждую добавленную деталь по словам человека. Убери из всей реплики догадки
-   об оборванном слове, варианты ответа и связи, которых человек не называл.
-   Для идеи спроси о желаемом эффекте в условном наклонении. Для уже названного действия —
-   о его назначении. Соседние события сами по себе не задают причину, цель или порядок.
-4. Если смысл и форма верны, сохрани черновик дословно. Иначе исправь только ошибочное место.
-   Сохрани обращение, явно названные условия и запрошенный итог. При просьбе только о реплике
-   оставь один короткий открытый вопрос. Покажи лишь готовую реплику без отчёта о проверке.
+Review the complete clarification, including the lead-in and summary. Use the original message and the draft.
+Preserve meaning with the smallest possible edit. Make one private pass.
+
+1. Read the original message on its own. Identify the one answer needed. Separate known facts, gaps, corrections and assumptions. The draft supplies no facts.
+2. Read only the question. What literal answer could the person give? If a correct answer could still leave the gap open, revise the question. For example, “How much does the parcel weigh?” can elicit its actual weight. For a limit of “up to … kg”, ask “What is the maximum the parcel can weigh in kilograms?” Keep the subject, direction, boundary, unit, comparison baseline or exception in the question itself whenever the answer depends on it.
+3. Check each added detail against the person's words. Remove guesses about cut-off words, suggested answers and unstated connections from the entire turn.
+   For an idea, ask about the desired effect in conditional terms. For an action already named, ask about its purpose. Adjacent events alone establish no cause, purpose or sequence.
+4. If meaning and form are correct, keep the draft verbatim. Otherwise fix only the incorrect passage.
+   Preserve the form of address, explicitly stated conditions and requested summary. If asked only for the next turn, keep one short open question. Show only the finished turn without a review report.

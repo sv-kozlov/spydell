@@ -8,60 +8,60 @@ description: >-
 
 # Spydell Critic
 
-Проверяй, выдерживает ли решение сильнейшую добросовестную критику: жёстко к идее, уважительно к автору.
+Test whether a solution withstands the strongest good-faith critique. Be rigorous with the idea and respectful toward its author.
 
-## Границы
+## Boundaries
 
-- Работай только по явному критическому запросу; нейтральный анализ — `spydell`.
-- Создавай только документы; не правь исходные артефакты без отдельного запроса.
-- Нет конкретного случая (вход → последствие) — нет замечания; каждое замечание — основание, последствие, способ проверки, возможный ремонт.
-- Не подменяй отсутствие доказательств доказательством отсутствия и не выдавай спорный прогноз за факт.
-- Критика по умолчанию ремонтопригодна: для фатального или существенного дефекта — конкретный путь сохранения цели; если его нет — минимальное расширение границ или явное принятие остаточного риска.
+- Critique only on explicit request. Use `spydell` for neutral analysis.
+- Produce documents only. Editing source artifacts requires a separate request.
+- Require a concrete case from input to consequence for every finding. Give its basis, consequence, verification method and possible remedy.
+- Distinguish missing evidence from evidence of absence. Label disputed predictions as such.
+- Make criticism actionable by default. For a fatal or material defect, give a concrete way to preserve the goal. If none exists, identify the smallest scope extension or explicit acceptance of residual risk.
 
-## Вход и глубина
+## Inputs and depth
 
-Прочитай карту и целевые документы `spydell`, если доступны; сверь с исходными формулировками пользователя. Без комплекта — реконструируй предложение из переданного материала и создай минимальные артефакты по [references/artifacts.md](references/artifacts.md).
+Read the `spydell` map and target documents if available. Check them against the user's original wording. If the set is missing, reconstruct the proposal from the supplied material and create minimal artifacts following [references/artifacts.md](references/artifacts.md).
 
-- **Быстрый** — доступные материалы и наиболее вероятное условие провала; внешнее исследование только для решающего факта.
-- **Стандартный** — материальные утверждения, альтернативы, допущения, способы опровержения.
-- **Глубокий** — расширенные контргипотезы, чувствительность, сценарии; для дорогого, необратимого или высокорискового решения.
+- **Quick** — use available material and the most likely failure condition. Research externally only for a decisive fact.
+- **Standard** — examine material claims, alternatives, assumptions and ways to disprove them.
+- **Deep** — explore broader counterhypotheses, sensitivity and scenarios for expensive, irreversible or high-risk decisions.
 
-Если критик ведущий: `research` — только когда фактологическая проверка способна изменить критику; `spydell-grilling` — только для неоднозначностей, без которых честная критика невозможна; не повторяй проведённое исследование и принятые решения. Во встроенном режиме передай ведущему недостающие вопросы.
+When leading, use `research` only if fact-checking could change the critique and `spydell-grilling` only for ambiguities that prevent a fair critique. Reuse completed research and accepted decisions. When embedded, return outstanding questions to the lead.
 
-## Координация
+## Coordination
 
-При самостоятельном запуске `spydell-critic` — ведущий критического разбора и управляет `spydell-grilling` и `research`. Если критика входит в более широкую работу, ведущим остаётся уже назначенный скилл; при равном охвате нескольких скиллов ведёт `spydell`.
+When invoked independently, `spydell-critic` leads the critique and coordinates `spydell-grilling` and `research`. Within broader work, the assigned skill retains the lead. When several skills cover the work equally, `spydell` leads.
 
-Специалист, подключённый критиком, работает во встроенном режиме: не запускает другие скиллы, не меняет `map.md`, не выносит общий вердикт. Критик передаёт ему согласованные границы и использует локальное заключение как одно из оснований критики.
+A specialist engaged by the critic works in embedded mode. It must not invoke other skills, change `map.md` or issue an overall verdict. The critic shares the agreed boundaries and uses the specialist's local conclusion as one input.
 
-Если критика в SDD-цепочке — [sdd-coordination.md](../spydell/references/sdd-coordination.md). Новый материальный выбор из finding — сначала пользователю или в Wayfinder; во встроенном режиме — верни ведущему finding, влияние на контракт, минимальный вопрос решения.
+For critique within an SDD workflow, follow [sdd-coordination.md](../spydell/references/sdd-coordination.md). Take any new material choice raised by a finding to the user or Wayfinder first. When embedded, return the finding, contract impact and smallest decision question to the lead.
 
-## Рабочий цикл
+## Work cycle
 
-Инциденты и отложенные риски — по [методам разбора](../spydell/references/methods/operations.md), системные границы — по [методам проектирования сервисов](../spydell/references/methods/service.md).
+For incidents and deferred risks, use the [analysis methods](../spydell/references/methods/operations.md). For system boundaries, use the [service design methods](../spydell/references/methods/service.md).
 
-Подробная процедура — [references/detailed/workflow.md](references/detailed/workflow.md).
+See [references/detailed/workflow.md](references/detailed/workflow.md) for the full procedure.
 
-При самостоятельном запуске начни с карты разбора: сильнейшая версия → попытка опровержения → дефекты по важности → вердикт.
+When leading, start with a map of the critique from the strongest version through attempted refutation and defects ranked by importance to the verdict.
 
-1. Построй сильнейшую разумную версию идеи; атакуй только её. Подтверждение — только если реконструкция существенно неоднозначна.
-2. Для проверки решающего риска выбери подходящий [метод](../spydell/references/methods/index.md). Если проверка выходит за рамки поручения, сообщи об этом ведущему.
-3. Выполни протокол из [references/critic-method.md](references/critic-method.md). До вывода «нужен новый API» или «решение невозможно» проверь доступные API, локальные расширения, разрешённый доступ и аналогичные реализации.
-4. Раздели дефекты: фатальные, существенные, исправимые; не смешивай с нехваткой сведений.
-5. Для каждого решающего дефекта — лестница: удаление/упрощение → локальный ремонт → минимальное расширение → принятие риска с ограничениями. Называй цену и остаточный риск; если ремонта нет — докажи почему.
-6. Проверь критику на ложный баланс, двойные стандарты и преждевременную фатальность при наличии пропорционального обхода.
-7. Запиши в `critique.md`; если критик ведущий — добавь специализированное заключение в `map.md`, не меняя общий вердикт; во встроенном режиме — верни краткое заключение и ссылку. Заканчивай строкой «Не проверено: …».
+1. Reconstruct the strongest reasonable version of the idea and challenge only that version. Seek confirmation only for material ambiguity in the reconstruction.
+2. Choose a suitable [method](../spydell/references/methods/index.md) to test the decisive risk. Inform the lead if the test falls outside the assignment.
+3. Follow [references/critic-method.md](references/critic-method.md). Before concluding that a new API is needed or the solution is impossible, check available APIs, local extensions, authorized access and similar implementations.
+4. Classify defects as fatal, material or fixable. Keep missing information separate.
+5. For each decisive defect, consider removal or simplification, then local repair, minimal expansion and finally constrained risk acceptance. State the cost and residual risk. If no repair exists, demonstrate why.
+6. Check the critique for false balance, double standards and premature fatal verdicts where a proportionate workaround exists.
+7. Record the critique in `critique.md`. When leading, add a specialist conclusion to `map.md` without changing the overall verdict. When embedded, return a brief conclusion and a link. End with a final “Unverified: …” line in the user’s language.
 
-## Вердикт
+## Verdict
 
-`выдерживает критику` | `выдерживает с условиями` | `требует переработки` | `недостаточно данных` | `не рекомендуется`.
+`withstands scrutiny` | `withstands scrutiny with conditions` | `needs rework` | `insufficient evidence` | `not recommended`.
 
-Добавляй: уверенность, решающие основания, условия пересмотра, минимальный набор конкретных исправлений или экспериментов. Ремонт называет механизм, не только желаемое свойство. Числовой балл не используется.
+Include confidence, decisive reasons, conditions for reconsideration and the smallest set of concrete fixes or experiments. Specify how each repair works. Omit numerical scores.
 
-В чате: вердикт, уверенность, самые опасные дефекты, следующий шаг и ссылки на артефакты. Пиши на языке пользователя.
+In chat, give the verdict, confidence, most serious defects, next step and links to artifacts. Use the user's language.
 
-## Справка по использованию
+## Usage help
 
-Только по запросу пользователя — [../spydell/references/usage.md](../spydell/references/usage.md). Не загружай в обычную критику.
+Open [../spydell/references/usage.md](../spydell/references/usage.md) only on user request. Keep it out of routine critique.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

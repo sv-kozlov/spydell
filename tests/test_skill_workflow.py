@@ -20,6 +20,32 @@ def skill(name):
     return (SKILLS / f"spydell-{name}/SKILL.md").read_text()
 
 
+class SkillContracts(unittest.TestCase):
+    def test_roadmap_card_keeps_machine_fields_readable(self):
+        from skills.spydell.scripts.check import CLASSES, EFFORTS, parse_roadmap
+
+        text = skill("roadmap")
+        template = text.split("```text\n", 1)[1].split("```", 1)[0]
+        example = re.search(r"`Исполнение: ([^<`]+)`", text)[1]
+        card = template.replace("<class>/<effort>", example).replace("<slice IDs>", "S2")
+        row = parse_roadmap("### S1 — Save\n" + card)["S1"]
+        self.assertEqual(row["parallel"], ["S2"])
+        self.assertEqual(row["execution"], example)
+        model, effort = example.split("/")
+        self.assertIn(model, CLASSES)
+        self.assertIn(effort, EFFORTS)
+
+    def test_review_example_binds_to_the_checked_revision(self):
+        from spydell.readiness import _review_status
+
+        text = skill("spec-review")
+        fields = re.findall(r"`(Независимое ревью: готово|Проверенная редакция: <revision>)`", text)
+        revision = "a" * 64
+        report = "\n".join(fields).replace("<revision>", revision)
+        self.assertEqual(_review_status(ROOT, report, revision), {})
+        self.assertIn("review_issue", _review_status(ROOT, report, "b" * 64))
+
+
 class Examples:
     def example(self, role, operation, **values):
         # Only pass arguments from the documented example to the project CLI.
@@ -138,7 +164,7 @@ class Workflow(Examples, HistoryProject):
         )
         self.assertEqual(after["steps"][-1]["expect"], before["steps"][-1]["expect"])
         self.assertIn("testing-render.md#исследование-после-инструкции", skill("qa"))
-        self.assertIn("spydell-qa/SKILL.md#исследование", skill("retro"))
+        self.assertIn("spydell-qa/SKILL.md#exploration", skill("retro"))
 
 
 class Approval(Examples, AcceptanceProject):

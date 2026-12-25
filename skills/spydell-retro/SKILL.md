@@ -9,149 +9,111 @@ description: >-
 
 # Spydell Retro
 
-Улучшай процесс по фактам прошедшей работы. Урок — изменение, после которого сбой не повторится, а не заметка о нём.
-Работай внутри семейства Spydell: [маршруты](../spydell/SKILL.md), [приёмка волны](../spydell/references/wave-review.md),
-[карта](../spydell/references/artifacts.md).
+Improve the process using evidence from completed work. Turn a lesson into a change that prevents recurrence. A note alone is insufficient.
+Work within the Spydell family using its [routes](../spydell/SKILL.md), [wave acceptance](../spydell/references/wave-review.md) and [map](../spydell/references/artifacts.md).
 
-## Когда
+## When to run
 
-Сигналы:
+Watch for these signals.
 
-- владелец поправил агента или отменил его решение;
-- находка ревью или вывод исследования опровергнуты;
-- команда, флаг, путь или утверждение, отданные человеку, оказались неверными;
-- переделка: правки туда и обратно, повторный раунд по тому же классу замечаний, работа на устаревшей базе;
-- владелец повторил вопрос или просьбу, потому что ответ не дошёл;
-- из-за неверно понятого термина, тона или подачи потерян смысл либо потребовался повтор;
-- агент не знал о том, что уже было: скрипт, стандарт, навык, решение;
-- задача эскалировалась на effort или класс модели выше или автономный прогон остановился.
+- The owner corrected the agent or reversed its decision.
+- A review finding or research conclusion was refuted.
+- A command, flag, path or claim given to a person proved wrong.
+- Rework occurred through back-and-forth edits, another round for the same class of findings or work on an outdated baseline.
+- The owner repeated a question or request because the answer failed to reach them.
+- Misunderstood terminology, tone or presentation obscured the meaning or forced repetition.
+- The agent overlooked an existing script, standard, skill or decision.
+- A task escalated to higher effort or model class, or an autonomous run stopped.
 
-Ретро идёт в конце любого маршрута, если был хотя бы один сигнал; по просьбе владельца; на шаге «Уроки» приёмки волны.
-Нет сигналов — ретро нет, итог хода не меняется.
+Run a retrospective at the end of any route with at least one signal, at the owner's request or during the lessons step of wave acceptance.
+Otherwise, with no signals, skip the retrospective and leave the turn's outcome unchanged.
 
-Кандидатов для навыков Spydell записывай после каждого ревью (code review, spec-review, QA) и каждого ретро, если
-находка указывает на сам процесс Spydell: неясную инструкцию, недостающую проверку, лишний шаг. Это одна строка
-в накопительном файле, не ретро. Отбор и issue — только после волны (раздел «Навыки Spydell»).
+After every code review, spec review, QA review and retrospective, record candidates for Spydell skill improvements when a finding points to an unclear instruction, missing check or unnecessary step in Spydell itself. Add one line to the cumulative file. This alone does not constitute a retrospective. Select candidates and file issues only after the wave as described under “Spydell skills”.
 
-## Исполнитель и входы
+## Reviewer and inputs
 
-Ретро ведёт отдельный агент без контекста автора, если он доступен. Он читает переписку или её сводку и результаты:
-diff, отчёты ревью и QA, `map.md`, журнал прогона `run-log.md`. Переписка Claude Code лежит в `~/.claude/projects/<проект>/*.jsonl`, Codex —
-в `~/.codex/sessions/`. Отдельного агента нет — проведи ретро сам и отметь это в итоге.
+When available, a separate agent without the author's context leads the retrospective. Read the conversation or its summary and the results, including the diff, review and QA reports, `map.md` and `run-log.md`. Claude Code conversations live in `~/.claude/projects/<project>/*.jsonl` and Codex sessions in `~/.codex/sessions/`. If no separate agent is available, conduct the retrospective yourself and disclose that in the summary.
 
-Ретро только читает и предлагает. Правки вносятся после согласия владельца; без согласия допустимы только запись
-в раздел карты «Требования к ревью» и строки кандидатов в `spydell-lessons.md`.
+The retrospective reads and proposes. Apply changes after owner approval. Without approval, the only permitted writes are entries in the map's review requirements section and candidate rows in `spydell-lessons.md`.
 
-## Урок
+## Lesson
 
-Сопоставь сигнал с решением владельца и предыдущей проверкой. Возьми пример сбоя и похожий допустимый случай. Если новый факт укладывается в согласованное ограничение, укажи основание и не открывай дефект повторно.
+Compare the signal with the owner's decision and previous check. Take a failure example and a similar valid case. If the new fact falls within an agreed constraint, cite the basis and keep the defect closed.
 
-Для пропущенного дефекта проследи от попытки до исправления, повтора и затронутой регрессии по [отчёту QA](../spydell-qa/SKILL.md#отчёт-и-дефекты). Установи, где проверка пропустила ошибку. Для находки [исследования](../spydell-qa/SKILL.md#исследование) сверь предложенный пример с существующими проверками. Покажи, какая проверка выявляет сбой до исправления и проходит после него. Если подтверждения нет, предложи владельцу следующий шаг и ответственного. Карточка остаётся доступной после автоматизации.
+For a missed defect, trace the attempt through the fix, retest and affected regression checks using the [QA report](../spydell-qa/SKILL.md#report-and-defects). Identify where the check missed the error. For an [exploratory finding](../spydell-qa/SKILL.md#exploration), compare the proposed example with existing checks. Show which check detects the failure before the fix and passes afterward. Without confirmation, propose a next step and responsible person to the owner. Keep the card accessible after automation.
 
-Для каждого урока запиши
+For each lesson, record
 
-- момент: цитата, шаг или файл, где это было;
-- что случилось и чем это обошлось;
-- категорию: указатели для агента, автоматические проверки, стандарты кода, экономия инструментов, лишнее,
-  доступ к информации;
-- адресата (раздел ниже) и предлагаемое изменение с местом.
+- the moment it occurred, with a quote, step or file
+- what happened and what it cost
+- the category (agent pointers, automated checks, code standards, tool efficiency, excess work or information access)
+- the recipient from the section below and the proposed change with its location.
 
-Поправку подачи примени в текущем разговоре. В уроке отдели ошибку процесса от личного предпочтения;
-обращение с предпочтениями — по [правилам интервьюера](../spydell-interviewer/SKILL.md#перед-следующей-репликой).
+Apply presentation corrections in the current conversation. Distinguish process errors from personal preferences. Handle preferences according to the [interviewer rules](../spydell-interviewer/SKILL.md#before-the-next-turn).
 
-Разовая мелочь — не урок. Урок становится правилом, если он повторился или один раз обошёлся дорого: неверная команда
-человеку, потерянные данные или работа, переделка волны, решение на устаревшей базе.
+Skip trivial one-offs. Make a lesson a rule when it recurs or costs enough even once, such as a wrong command given to a person, lost data or work, a wave rework or a decision on an outdated baseline.
 
-Форма — механизм, а не текст: тест, проверка `check.py`, линтер, инструкция схемы, правило AGENTS.md, `CONSTRAINTS.md`.
-Текст пиши, только когда механизма нет, и заменяй им прежний текст, а не дописывай. Урок, уже ставший механизмом,
-остаётся ссылкой на него; повтор после механизма — повод усилить механизм.
+Prefer an enforceable mechanism such as a test, `check.py` check, linter, schema instruction, AGENTS.md rule or `CONSTRAINTS.md`.
+Use prose only if no mechanism is available. Replace prior wording rather than appending. Once a mechanism implements the lesson, keep a link to it. If the failure recurs, strengthen the mechanism.
 
-Классы моделей калибруй по журналу прогона: модель стабильно проходит ворота своего класса с первого раза — в
-`models.md` она может закрывать работу классом ниже; часто требует эскалации — её класс понижается. Правку `models.md`
-предлагай владельцу, как и остальные уроки проекта.
+Calibrate model classes using the run log. A model that consistently passes its class gates on the first attempt may cover work one class lower in `models.md`. Downgrade its class if it often needs escalation. Propose changes to `models.md` to the owner like other project lessons.
 
-## Адресаты
+## Recipients
 
-1. **Проект.** Класс находки — в раздел карты «Требования к ревью» («проверять всегда», «не поднимать повторно»);
-   повторившийся класс — механизм в репозитории проекта со ссылкой из карты. Уроки дизайна — в каркас UX
-   и Do's and Don'ts `DESIGN.md` ([ux-design.md](../spydell/references/ux-design.md)). Карты нет (маршруты «код»
-   и «спека») — правило AGENTS.md или тест для повторяемого урока, иначе строка в итоге.
-2. **Навыки Spydell.** Только совершенствование самих навыков: их текста, маршрутов, проверок, шаблонов.
-   Каталог установленного плагина не правь. Урок накапливается и после волны может стать issue в GitHub-репозитории
-   Spydell (`sv-kozlov/spydell`) — по разделу «Навыки Spydell». Задачи, дефекты и уроки рабочего проекта туда
-   не отправляются: они остаются у адресата «проект». Правка навыков идёт потом, в работе над самим Spydell,
-   по его AGENTS.md.
-3. **Зависимости** (навыки Мэтта, OpenSpec, другие плагины). Их файлы не правь. Учти урок в тексте Spydell —
-   как вызывать и что передавать — или подготовь заметку для автора.
-4. **Новый навык проекта** — по разделу ниже.
+1. **Project.** Record the finding class in the map's review requirements section under “always check” or “do not raise again”. For a recurring class, add a mechanism in the project repository and link it from the map. Route design lessons to the UX framework and the Do's and Don'ts in `DESIGN.md` ([ux-design.md](../spydell/references/ux-design.md)). Without a map (code and spec routes), use an AGENTS.md rule or test for a recurring lesson. Otherwise include a line in the summary.
+2. **Spydell skills.** Include only improvements to the skills' own wording, routes, checks and templates.
+   Leave the installed plugin directory untouched. Accumulate lessons for possible GitHub issues in the Spydell repository (`sv-kozlov/spydell`) after a wave, following “Spydell skills” below. Keep tasks, defects and lessons from the working project with the project. Make skill edits later when working on Spydell itself under its AGENTS.md.
+3. **Dependencies** (Matt's skills, OpenSpec and other plugins). Leave their files unchanged. Reflect the lesson in Spydell's instructions on invocation and inputs, or prepare a note for the author.
+4. **New project skill.** Follow the section below.
 
-## Навыки Spydell
+## Spydell skills
 
-Отправки редки: материал копится, проходит саморевью и только потом уходит в issue.
+Submit sparingly. Accumulate material and review it before opening issues.
 
-**Накопление.** Один файл на проект — `spydell-lessons.md` в корне артефактов `.spydell` ([artifacts.md](../spydell/references/artifacts.md)),
-создаётся с первым кандидатом. Строка кандидата: дата | что случилось — обобщённо, без имён и данных проекта |
-где в проекте (путь или шаг — только для себя) | предлагаемая правка навыка | повторы (даты) | статус: кандидат,
-отправлен (ссылка), отклонён (причина). Повтор того же — дата в существующую строку, а не новая строка.
+**Collection.** Use one `spydell-lessons.md` per project in the `.spydell` artifact root ([artifacts.md](../spydell/references/artifacts.md)). Create it with the first candidate.
+Each candidate row contains date | generalized incident without project names or data | project location (path or step for local use only) | proposed skill change | recurrence dates | status (candidate, submitted with link, rejected with reason). Add recurrence dates to the existing row.
 
-**Саморевью — после волны**, на шаге «Уроки» приёмки. Пройди накопленное:
+**Self-review after the wave.** During the lessons step of acceptance, review accumulated entries.
 
-- слей одинаковые кандидаты;
-- оставь повторившиеся или один раз обошедшиеся дорого;
-- отбрось разовые, неактуальные и уже исправленные в установленной версии Spydell или в его открытых issue —
-  со статусом и причиной;
-- переформулируй оставшееся так, чтобы урок был понятен без проекта.
+- Merge equivalent candidates.
+- Keep recurring cases and costly one-offs.
+- Reject isolated, obsolete or already resolved cases, including those covered by the installed version or existing open Spydell issues. Record status and reason.
+- Rephrase the remaining lessons so they make sense without project context.
 
-Ничего не прошло — ничего не отправляется. На маршрутах без волн кандидаты копятся до следующей волны или до просьбы
-владельца отправить накопленное.
+Submit nothing if no candidates qualify. On routes without waves, collect candidates until the next wave or until the owner requests submission.
 
-**Issue.**
+**Issues.**
 
-- Одно issue — один урок. Заголовок — суть сбоя и предлагаемое изменение одной фразой. Тело: что случилось
-  (обобщённо), чем это обошлось, сколько раз повторилось, категория, предлагаемая правка и место в навыках, как
-  проверить, что сбой не повторится. Метка `retro`, если она есть в репозитории.
-- Репозиторий Spydell общий для всех проектов владельца: имена клиентов, пути, данные, код и переписку проекта
-  в issue не переноси; столбец «где в проекте» остаётся в файле.
-- Перед созданием поищи похожее: `gh issue list --repo sv-kozlov/spydell --state all --search "<ключевые слова>"`.
-  Есть открытое — добавь комментарий с новым случаем вместо дубля; есть закрытое, а сбой повторился — сошлись на него.
-- Создание issue — публикация во внешнем сервисе. Всегда, без исключений: предупреди владельца, что собираешься
-  отправить issue в `sv-kozlov/spydell`, покажи полный текст каждого (заголовок и тело) и создавай
-  `gh issue create --repo sv-kozlov/spydell` только после его явного согласия на эту пачку. Правку текста владельцем
-  внеси и покажи снова. Согласие на прошлые issue на новые не распространяется.
-- `gh` недоступен или не авторизован — оставь тексты issue в `spydell-lessons.md` и сообщи владельцу команду
-  для создания. Ссылки на созданные issue — в статус строки и в итог.
+- File one issue per lesson. Summarize the failure and proposed change in one sentence in the title. In the body give the generalized incident, cost, recurrence count, category, proposed fix and skill location, and how to verify prevention. Use the `retro` label if available.
+- The Spydell repository serves all of the owner's projects. Exclude client names, paths, project data, code and conversations. Keep the project location column local.
+- Search first using `gh issue list --repo sv-kozlov/spydell --state all --search "<keywords>"`. For an open match, add the new case as a comment instead of duplicating the issue. For recurrence after closure, reference the closed issue.
+- Creating an issue publishes externally. Always tell the owner you intend to submit to `sv-kozlov/spydell`, show each full title and body, and run `gh issue create --repo sv-kozlov/spydell` only after explicit approval of this batch. Apply owner edits and show the revised text again. Approval of earlier issues never carries over.
+- If `gh` is unavailable or unauthenticated, keep issue drafts in `spydell-lessons.md` and give the owner the creation command. Include links to created issues in each row's status and in the summary.
 
-## Новые навыки проекта
+## New project skills
 
-Предложи владельцу новый навык проекта, когда в нём появился смысл:
+Propose a new project skill to the owner when it serves a clear purpose.
 
-- процедура проекта повторилась или будет повторяться, и её рецепт нетривиален: стенд, выпуск, тестовые данные,
-  прогон эмулятора или прибора, миграция, проверка интеграции;
-- агенты заново выясняют одно и то же о проекте (где что лежит, команды, ограничения), и строки AGENTS.md мало;
-- у роли (аналитик, дизайнер, разработчик, QA) есть шаги, специфичные для проекта, которых нет в общих навыках;
-- проверку можно сделать инструментом, которым будут пользоваться агенты.
+- A project procedure recurs or will recur and involves nontrivial steps, such as preparing an environment, releasing, setting up test data, running an emulator or device, migrating or checking an integration.
+- Agents repeatedly rediscover locations, commands or constraints that a single AGENTS.md line cannot capture.
+- A role such as analyst, designer, developer or QA has project-specific steps missing from shared skills.
+- A check can become a tool agents will use.
 
-Не предлагай, если хватает строки AGENTS.md, теста или скрипта; если то же делает подключённый общий навык; если нужда
-была один раз. Каждое предложение — решение владельца с кодом в карте, если она ведётся.
+Skip the proposal if an AGENTS.md line, test or script suffices, an enabled shared skill covers the need or the need was a one-off. Each proposal requires an owner decision with a code on the map if maintained.
 
-Предложение содержит:
+Include in the proposal
 
-- имя по соглашению проекта и одну фразу: что делает и когда вызывается;
-- моменты сессии, где была видна нужда;
-- состав: рецепт, проверку результата, запреты;
-- место: одно, по соглашению проекта — например `.agents/skills/` репозитория компонента, в воркспейсе из нескольких
-  репозиториев — у компонента, которому навык принадлежит;
-- строку AGENTS.md, которая на него указывает.
+- a name following project conventions and one sentence describing the purpose and invocation condition
+- moments in the session that exposed the need
+- the procedure, result check and prohibitions
+- one location following project conventions, such as `.agents/skills/` in the component repository. In a multi-repository workspace, place the skill with the component that owns it
+- an AGENTS.md line pointing to the skill.
 
-После согласия пиши навык по `writing-for-agents`; общие навыки он не копирует, а ссылается на них. Навык проекта,
-которым не пользовались или который устарел, предложи удалить на следующем ретро.
+After approval, write the skill using `writing-for-agents`. Reference shared skills instead of copying them. At the next retrospective, propose removing unused or obsolete project skills.
 
-## Итог
+## Summary
 
-До семи уроков, сгруппированных по адресатам: для каждого — предложение и что уже внесено после согласия;
-сколько кандидатов для Spydell добавлено; после волны — итог саморевью и ссылки на созданные issue; что ждёт
-владельца. Уроков больше трёх — сохрани отчёт в комплекте `.spydell` (`retro/<дата>.md`) или в каталоге change,
-чтобы он пережил сессию; иначе хватит итога хода. Текст для владельца
-проведи [редактуру](../spydell/references/methods/index.md). Заканчивай строкой «Не проверено: …».
+Report up to seven lessons grouped by recipient. Include the proposal for each, what has already changed with approval, the number of Spydell candidates added and what awaits the owner. After a wave, add self-review results and links to created issues.
+For more than three lessons, save a lasting report in the `.spydell` set (`retro/<date>.md`) or the change directory. Otherwise the turn summary is enough. [Edit](../spydell/references/methods/index.md) the owner-facing text for clarity. End with a final “Unverified: …” line in the user’s language.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

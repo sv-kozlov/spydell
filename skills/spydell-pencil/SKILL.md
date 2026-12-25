@@ -6,36 +6,27 @@ description: >-
   and DESIGN.md.
 ---
 
-# Работа с макетом в Pencil
+<a id="работа-с-макетом-в-pencil"></a>
 
-1. Подтверди целевой документ и нужный для задачи фрейм через Pencil MCP `get_app_state`. Передавай URI документа
-   в операции. Если существующий файл недоступен, попроси открыть его в Pencil. Для работы с холстом загрузи встроенный
-   `read_skill` и справочники, которые нужны для задачи.
-2. Для связанного экземпляра установи исходный документ, ID оригинала и используемые переменные. Если экран
-   использует подключённую `.lib.pen`, сохрани связь с библиотекой. Изменение для одного экрана вноси в экземпляр.
-3. Покажи значимые состояния экрана в отдельных фреймах, когда меняется экран в целом. Если меняется вложенный
-   компонент, его подписанные состояния можно показать рядом в одном фрейме под общей обёрткой. Используй
-   экземпляры одних и тех же компонентов. Назови фреймы по экрану и состоянию. Пояснения размещай за границей окна.
-4. Выровняй добавленные, перемещённые и изменившие размер верхнеуровневые фреймы по краю ряда или колонки
-   с единым зазором. Перед сохранением проверь пересечения с соседними фреймами по координатам и размерам.
-   При пересечении поправь размещение затронутых фреймов и повтори проверку.
-5. При правке повторно прочитай изменённый узел, сверь связи и осмотри снимок целевого фрейма. Сохрани результат
-   через Pencil MCP и проверь, что подтверждение относится к нужному документу. Для ревью прочитай узлы и
-   снимок без правок документа.
+# Work with a layout in Pencil
 
-В передачу или находку включи URI или путь к `.pen`, ID фрейма или узла и проверенную ревизию либо снимок,
-если от них зависит вывод. Для отсутствующего источника, недоступных связей или неподтверждённого сохранения
-укажи, какая часть осталась непроверенной.
-Если прежний согласованный фрейм остаётся в документе после замены, пометь его как заменённый.
+1. Confirm the target document and frame through Pencil MCP `get_app_state`. Pass the document URI to operations. If an existing file is unavailable, ask the user to open it in Pencil. For canvas work, load the built-in `read_skill` and the references needed for the task.
+2. For a linked instance, identify its source document, original ID and variables in use. If a screen uses a linked `.lib.pen`, preserve the library connection. Apply changes specific to one screen to its instance.
+3. When the whole screen changes, show significant screen states in separate frames. For changes to a nested component, you can show its labeled states side by side in one frame inside a shared wrapper. Use instances of the same components. Name frames by screen and state. Place notes outside the viewport.
+4. Align added, moved and resized top-level frames along the edge of a row or column with a consistent gap. Before saving, use coordinates and dimensions to check for overlap with adjacent frames. Reposition affected frames and repeat the check if they overlap.
+5. After editing, reread the changed node, verify connections and inspect a screenshot of the target frame. Save through Pencil MCP and verify the confirmation identifies the intended document. For a review, read the nodes and inspect the screenshot without editing the document.
 
-Критерии передачи, индекс и токены бери из [UI-дизайна](../spydell-ui-design/SKILL.md).
-Критерии ревью бери из [UI-ревью](../spydell-ui-review/SKILL.md).
+When the conclusion depends on them, include the `.pen` URI or path, frame or node ID and verified revision or screenshot in the handoff or finding. If a source is missing, connections are unavailable or the save is unconfirmed, identify what remains unverified.
+If the previous approved frame stays in the document after replacement, mark it as superseded.
 
-- [Pencil и DESIGN.md](references/design-md.md) — порядок переноса в обе стороны и отдельный фрейм дизайн-системы.
-- [Как надо и как не надо работать с макетами](references/examples.md) — когда нужен образец компоновки или показа состояний.
-- [Обновление документов при изменении дизайна](../spydell/references/ux-design.md#обновление-документов-при-изменении-дизайна).
+Use [UI design](../spydell-ui-design/SKILL.md) for handoff criteria, the index and tokens.
+Use [UI review](../spydell-ui-review/SKILL.md) for review criteria.
 
-[Интеграция Pencil MCP](https://docs.pencil.dev/getting-started/ai-integration) ·
-[Библиотеки Pencil](https://docs.pencil.dev/design-systems/design-libraries)
+- [Pencil and DESIGN.md](references/design-md.md) covers transfers in both directions and the separate design system frame.
+- [Layout examples and pitfalls](references/examples.md) illustrates composition and state presentation.
+- [Update documents when the design changes](../spydell/references/ux-design.md#обновление-документов-при-изменении-дизайна).
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+[Pencil MCP integration](https://docs.pencil.dev/getting-started/ai-integration) ·
+[Pencil libraries](https://docs.pencil.dev/design-systems/design-libraries)
+
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

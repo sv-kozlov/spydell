@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/spydell-interviewer/SKILL.md"
-SECTION = "## Смысловая проверка перед отправкой"
+SECTION = "## Check meaning before sending"
 
 
 def prepare(source, draft):

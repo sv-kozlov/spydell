@@ -8,118 +8,74 @@ description: >-
 
 # Spydell Roadmap
 
-Roadmap нужен только полному маршруту Spydell (несколько capabilities или волн). Протокол —
-[sdd-coordination.md](../spydell/references/sdd-coordination.md), методы — [planning-methods.md](../spydell/references/planning-methods.md).
+Only the full Spydell route (multiple capabilities or waves) needs a roadmap. Follow the [coordination protocol](../spydell/references/sdd-coordination.md) and [planning methods](../spydell/references/planning-methods.md).
 
-## Вход и границы
+## Inputs and boundaries
 
-Вход: концепция, решения, требования, текущие возможности и ограничения; для пересмотра — проверенная реализация
-предыдущей волны, её review и QA. Данных мало — предварительный roadmap с открытыми вопросами; заблокированный срез
-готовым не помечай. Выход — `roadmap.md` по [artifacts.md](../spydell/references/artifacts.md). Код, changes, тикеты
-и стенды из плана не создавай; сроки, доступность людей и оценки не выдумывай.
+Use the concept, decisions, requirements, existing capabilities and constraints. For revision, also use the verified implementation of the previous wave, its review and QA. If information is scarce, produce a provisional roadmap with open questions. Keep blocked slices out of ready states. Deliver `roadmap.md` following [artifacts.md](../spydell/references/artifacts.md). Do not create code, changes, tickets or environments from the plan. Never invent dates, staff availability or estimates.
 
-Во встроенном режиме ведущий владеет диалогом и `map.md`, ты меняешь roadmap и возвращаешь вопросы. Самостоятельно —
-`spydell-grilling` только для существенных приоритетов, границ и компромиссов; начни с короткой карты: эпики, срезы,
-зависимости, волны, открытые решения и что нужно от владельца.
+When embedded, the lead owns the conversation and `map.md`. Update the roadmap and return questions. When working independently, use `spydell-grilling` only for material priorities, boundaries and trade-offs. Start with a brief map of epics, slices, dependencies, waves, open decisions and what you need from the owner.
 
-Один план — три представления, можно разделами одного документа: продуктовое (польза и почему такой порядок), объём
-поставки (эпики, срезы, обязательное, отложенное, исключённое, приёмка) и выполнение (зависимости, ресурсы, интеграция,
-выпуск, свидетельства). Желаемый приоритет — не технический блокер, топологический слой — не календарное обещание.
+Give three views of one plan, optionally as sections in one document. The product view explains value and order. The delivery view covers epics, slices, mandatory, deferred and excluded work, and acceptance. The execution view covers dependencies, resources, integration, release and evidence. Distinguish preferred priority from technical blockers. A topological layer implies no calendar commitment.
 
-## Построение
+## Build the roadmap
 
-1. Свяжи требования с целями и решениями. Приоритет — по пользе, силе свидетельств, риску и срочности; effort —
-   только с основанием. Опыт пользователя важнее удобства реализации: меньше срезов, но доведённых; основной сценарий
-   первым; каждая опция обоснована; пользователь — это и потребитель API, и тот, кто сопровождает код. Эпик, который
-   можно не делать или закрыть существующим, правилом или настройкой ([лестница](../spydell/references/method.md)),
-   уходит в «Вне области» с причиной; решает владелец.
-2. Эпики с самостоятельной пользой → узкие вертикальные срезы; срез — наименьший прирост, который даёт главное.
-   Небольшой эпик — один change, большой делится. Мера среза — его change укладывается в одну сессию apply: ориентир —
-   до 15 задач; больше — дели. Подготовительный рефакторинг, без которого новое поведение не встаёт чисто, — отдельным
-   срезом или первой группой задач, не вперемешку с поведением. Дальним волнам детальные tasks не нужны; для ближайшей
-   зависимой — предварительный change без tasks.
-3. Гипотезу пользы («почему A помогает цели») отделяй от зависимости выполнения («какой результат A нужен B»);
-   непроверенный эффект — гипотеза.
-4. Блокирующая связь: требуемый результат, причина, тип (продуктовая, решение/знание, контрактная, интеграционная,
-   ресурсная), критерий готовности, свидетельство; блокирует старт, интеграцию или выпуск. Предпочтение порядка —
-   не блокировка. Дизайн уровня А — зависимость «решение» перед `ready-for-spec`; дизайн уровня В — отдельный срез
-   с контрактной зависимостью, общий дизайн идёт на волну впереди ([ux-design.md](../spydell/references/ux-design.md)).
-5. `python3 <spydell>/scripts/check.py roadmap roadmap.md` находит roadmap без срезов, отсутствующие ссылки, циклы и `ready-for-build`
-   при открытых решениях. Цикл — пересмотри границу срезов, общую предпосылку или условие связи; волн неразрешённому
-   циклу не назначай; продуктовый выбор — в spydell-grilling. Условный вариант разбиения — отдельно от действующего плана.
-6. Волны — по доступным результатам и общей пользе. Wave 0 — только для конкретного блокера, не «вся инфраструктура
-   сначала». Внутренний API без внешних потребителей переводи целиком, удаляя старый в той же волне; expand–contract —
-   для внешних контрактов и данных. Развёртывание отделяй от включения: флаги и поэтапный выкат.
-7. После каждой волны — состояние, критерии входа и выхода; для миграций после дизайна — обратимость, данные,
-   совместимость, откат. Наступающие с волной условия пересмотра упрощений из карты отметь у неё.
-8. До технического дизайна параллельность лишь логическая; после — проверь общие контракты, capabilities, файлы,
-   миграции, окружения. Отдельные ветки не доказывают независимость. Общие контракты (схема данных, формат сообщений,
-   интерфейсы) — одной очередью с одним владельцем, срезы поведения поверх — параллельно, интеграция — у координатора.
-   Срез по нескольким репозиториям — по [multi-repo.md](../spydell/references/multi-repo.md); раздача работы агентам
-   и сессиям — по [orchestration.md](../spydell/references/orchestration.md).
-9. Срез не ждёт действия, которое владелец отложил или запретил (публикация, выпуск, внешнее согласование).
-10. Перед передачей первой волны в OpenSpec покажи владельцу нарезку: срезы, их крупность, блокирующие связи, что
-    слить или разбить. Его ответ — решение с кодом в карте; без него roadmap предварителен.
-11. Каждое требование покрыто, каждый срез обоснован; все дальние работы `ready-for-build` не помечай.
+1. Link requirements to goals and decisions. Prioritize by value, strength of evidence, risk and urgency. Estimate effort only with a basis. Favor user experience over implementation convenience. Complete fewer slices, put the primary scenario first and justify every option. Users include API consumers and code maintainers. If an epic can be omitted or covered by existing functionality, a rule or configuration, use the [decision ladder](../spydell/references/method.md) and move it out of scope with a reason. The owner decides.
+2. Split independently valuable epics into narrow vertical slices. A slice is the smallest increment that delivers the main benefit. Use one change for a small epic and split large ones. Fit each slice's change into one apply session. Aim for up to 15 tasks and split larger sets. When new behavior requires preparatory refactoring, isolate it in a slice or the first task group. Keep it separate from behavior changes. Distant waves need no detailed tasks. For the nearest dependent wave, prepare a provisional change without tasks.
+3. Separate the value hypothesis (why A helps the goal) from the execution dependency (what outcome of A is needed by B). Treat unverified effects as hypotheses.
+4. For a blocking dependency, record the required outcome, reason, type (product, decision or knowledge, contract, integration, resource), readiness criterion and evidence. State whether it blocks start, integration or release. A preferred order alone creates no blocker. Level A design is a decision dependency before `ready-for-spec`. Level B design gets a separate slice with a contract dependency. Shared design runs one wave ahead. See [ux-design.md](../spydell/references/ux-design.md).
+5. Run `python3 <spydell>/scripts/check.py roadmap roadmap.md` to detect a roadmap without slices, missing references, cycles and `ready-for-build` with open decisions. For cycles, reconsider slice boundaries, a shared prerequisite or the dependency condition. Assign no waves to unresolved cycles. Take product choices to spydell-grilling. Keep hypothetical decompositions separate from the active plan.
+6. Group waves by available outcomes and shared value. Reserve Wave 0 for a specific blocker. Avoid front-loading all infrastructure. Migrate an internal API with no external consumers in full, removing the old one in the same wave. Use expand–contract for external contracts and data. Separate deployment from activation through flags and staged rollout.
+7. For each wave, record the resulting state and entry and exit criteria. For migrations, cover reversibility, data, compatibility and rollback after design. Mark the wave where a trigger from the map requires revisiting a simplification.
+8. Before technical design, parallelism is only logical. Afterward, check shared contracts, capabilities, files, migrations and environments. Separate branches alone cannot prove independence. Keep shared contracts (data schemas, message formats, interfaces) in one queue under one owner. Run behavior slices on top in parallel. The coordinator handles integration. For cross-repository slices, see [multi-repo.md](../spydell/references/multi-repo.md). For distributing work across agents and sessions, see [orchestration.md](../spydell/references/orchestration.md).
+9. Never make a slice wait for an action the owner has deferred or prohibited, such as publication, release or external approval.
+10. Before handing the first wave to OpenSpec, show the owner the slices, their granularity, blocking dependencies and what could be combined or split. Record the answer as a coded decision on the map. Until then, the roadmap is provisional.
+11. Cover every requirement and justify every slice. Avoid marking all distant work `ready-for-build`.
 
-## Карточка среза
+## Slice card
 
 ```text
-Стабильный ID / название / цель и ссылки на требования
-Результат и приёмка / входит / исключено или отложено
-Решения и неизвестные / уровень определённости
-Предшественник -> требуемый результат -> почему нужен -> критерий готовности
-Тип зависимости / старт, интеграция или выпуск / свидетельство и владелец подтверждения
-Волна / состояние после неё / условия параллельности
-Исполнение: <класс>/<effort> / Параллельно с: <ID срезов>
-OpenSpec change / capabilities (ADDED или MODIFIED) / актуальная ревизия источников / проверки после реализации
+Stable ID / title / goal and requirement links
+Outcome and acceptance / included / excluded or deferred
+Decisions and unknowns / degree of certainty
+Predecessor -> required outcome -> why needed -> readiness criterion
+Dependency type / start, integration or release / evidence and confirmation owner
+Wave / resulting state / conditions for parallel work
+Исполнение: <class>/<effort>
+Параллельно с: <slice IDs>
+OpenSpec change / capabilities (ADDED or MODIFIED) / current source revisions / post-implementation checks
 ```
 
-Состояния `candidate`, `needs-decision`, `ready-for-spec`, `ready-for-build` — обозначения плана, не статусы OpenSpec;
-ID не меняется при перестановке. Для программы — таблица раздела `## Срезы`:
-`ID | Срез | Волна | Состояние | Предшественники | Change | Репозиторий`, по желанию ещё `Исполнение | Параллельно с`;
-карточка `### <ID> — название` под ней — описание среза, открытые решения в ней — коды `R<n>_Q<n>`. Без таблицы
-программа читает карточки: строки `Предшественник:`, `Состояние:`, `Волна:`, `Change:`, `Исполнение:`,
-`Параллельно с:`. По этим данным работают `check.py` и дашборд
-([artifacts.md](../spydell/references/artifacts.md)).
+The states `candidate`, `needs-decision`, `ready-for-spec` and `ready-for-build` belong to the plan, separate from OpenSpec status. Preserve IDs when reordering.
 
-## План исполнения волны
+Keep the following machine-readable labels verbatim for `check.py` and the dashboard ([artifacts.md](../spydell/references/artifacts.md)).
+Under `## Срезы` use the columns `ID | Срез | Волна | Состояние | Предшественники | Change | Репозиторий` and optionally `Исполнение | Параллельно с`.
+Below the table, describe each slice in a `### <ID> — title` card. Identify open decisions there with `R<n>_Q<n>` codes. Without a table, the utility reads the card fields `Предшественник:`, `Состояние:`, `Волна:`, `Change:`, `Исполнение:` and `Параллельно с:`.
 
-Для волны, которая идёт в реализацию, — раздел roadmap: какие срезы идут параллельно и почему они независимы
-(пути, контракты, миграции, окружение — по [orchestration.md](../spydell/references/orchestration.md)), сколько
-исполнителей одновременно, класс и effort ведущего волны, ступень доверия автономного прогона, если он есть. В карточке
-среза — `Исполнение: <класс>/<effort>` (сильная, средняя или лёгкая / низкий, средний, высокий или максимальный)
-и `Параллельно с: <ID>` — срезы той же волны без связи «предшественник». Пиши классом и effort, а не названием
-модели: модель выбирает `models.md` среды исполнения. До технического дизайна параллельность логическая, после —
-подтверждённая.
+## Wave execution plan
 
-## Карта capabilities
+For the wave entering implementation, add a roadmap section listing parallel slices and why they are independent (check paths, contracts, migrations and environment using [orchestration.md](../spydell/references/orchestration.md)), concurrent executor count, the wave lead's class and effort, and the trust level for any autonomous run.
+On each slice card, put `Исполнение: <class>/<effort>` and `Параллельно с: <ID>` on separate lines. List only same-wave slices without a predecessor relationship.
+Use the exact class values `сильная`, `средняя`, `лёгкая` (strong, medium, light) and effort values `низкий`, `средний`, `высокий`, `максимальный` (low, medium, high, max). For example, write `Исполнение: средняя/высокий`.
+Specify class and effort. The execution environment's `models.md` selects the model. Distinguish logical parallelism before technical design from confirmed parallelism afterward.
 
-Перед передачей в OpenSpec: срез → capability (существующий путь из `openspec list --specs` или новое имя) →
-ADDED или MODIFIED → change → волна. Два change одной волны с MODIFIED одной capability — упорядочи, объедини
-или выдели общую предпосылку. Имя capability — устойчивое поведение системы, а не работа в срезе. Граф зависимостей
-и карта capabilities — диаграммой по [planning-methods.md](../spydell/references/planning-methods.md); без Gantt с датами.
+## Capability map
 
-## Стратегия тестирования
+Before handoff to OpenSpec, map slice → capability (an existing path from `openspec list --specs` or a new name) → ADDED or MODIFIED → change → wave.
+If two changes in a wave both mark the same capability MODIFIED, order them, merge them or extract a shared prerequisite. Name capabilities for stable system behavior rather than slice activities. Diagram the dependency graph and capability map following [planning-methods.md](../spydell/references/planning-methods.md). Omit dated Gantt charts.
 
-На полном пути — раздел roadmap на 10–15 строк: кто выполняет ручное QA, стенды, допустимый риск, нефункциональные
-проверки, браузеры и устройства, данные, что автоматизировать. Развилки — через spydell-grilling, факты (фреймворки, CI,
-стенды, сиды) агент выясняет сам. Стратегия влияет на нарезку, зависимости (стенды и данные — ресурсные, ручные
-ворота — выпуска) и приёмку срезов. Отдельных волн тестирования нет, кроме блокирующего среза инфраструктуры тестов
-и регрессии перед выпуском по желанию владельца. Пороги качества кода — в `CONSTRAINTS.md`, здесь не повторяются.
+<a id="стратегия-тестирования"></a>
 
-## Пересмотр после реализации
+## Test strategy
 
-По [wave-review.md](../spydell/references/wave-review.md). Предыдущие specs не доказывают готовность: проверь код,
-сборку, свидетельства, изменения контрактов, UI и решений; обнови зависимости и последующие срезы. Independent
-`spydell-spec-review` запрашивает ведущий; автор roadmap свой план прошедшим ревью не объявляет. Зависимые specs
-предварительны до сверки с предшественником.
+On the full route, include a 10–15 line roadmap section covering manual QA ownership, environments, acceptable risk, nonfunctional checks, browsers and devices, data and automation scope. Route decisions through spydell-grilling. Establish facts about frameworks, CI, environments and seed data yourself. The strategy affects slicing, dependencies (environments and data are resource dependencies, manual gates are release dependencies) and slice acceptance. Keep testing within delivery waves except for a blocking test infrastructure slice and pre-release regression at the owner's request. Keep code quality thresholds in `CONSTRAINTS.md` without repeating them here.
 
-Накопившиеся правки уже реализованных контрактов собирай в один change, пока владелец не закроет список, и планируй
-вставной волной со своим ID без перенумерации; отметь, какие specs следующих волн она меняет. В OpenSpec это MODIFIED
-против заархивированных specs; несколько changes — один координатор и общий отчёт приёмки. В начале roadmap — текущее
-состояние и ближайшие ворота, история волн — ниже.
+## Revise after implementation
 
-В чате — ссылки и главные решения, без всего backlog. Заканчивай строкой «Не проверено: …».
+Follow [wave-review.md](../spydell/references/wave-review.md). Prior specs alone cannot prove readiness. Check code, build, evidence and changes to contracts, UI and decisions. Update dependencies and subsequent slices. The lead requests independent `spydell-spec-review`. A roadmap author cannot declare their own plan reviewed. Dependent specs remain provisional until checked against the predecessor.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+Collect accumulated amendments to implemented contracts in one change until the owner closes the list. Insert a wave with its own ID without renumbering. Identify the later specs it affects. In OpenSpec, use MODIFIED against archived specs. For multiple changes use one coordinator and one shared acceptance report. Start the roadmap with the current state and nearest gates. Put wave history below.
+
+In chat, provide links and key decisions. Omit the full backlog. End with a final “Unverified: …” line in the user’s language.
+
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

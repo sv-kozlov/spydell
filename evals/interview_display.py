@@ -19,7 +19,7 @@ def section(file, heading):
 def review(source, draft):
     if not all(isinstance(s, str) and s.strip() for s in (source, draft)):
         raise ValueError("Нужны задание и черновик")
-    instruction = section("spydell-interviewer/SKILL.md", "## Проверка показа перед отправкой")
+    instruction = section("spydell-interviewer/SKILL.md", "## Check the presentation before sending")
     instruction += "\nВерни только окончательный текст для собеседника. Если правок нет, повтори исходный текст."
     return [
         {"role": "system", "content": instruction},
@@ -28,7 +28,7 @@ def review(source, draft):
 
 
 def planning(source):
-    rules = section("spydell-interviewer/SKILL.md", "## Сколько вопросов показать")
+    rules = section("spydell-interviewer/SKILL.md", "## How many questions to present")
     contract = section("spydell/references/dialogue.md", "## Размер и номера")
     system = ("Подготовь только входной JSON объекта plan для question_plan. "
               "Сам расчёт и выдачу результата выполнит утилита. Без Markdown.\n"

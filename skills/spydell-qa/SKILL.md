@@ -8,80 +8,85 @@ description: >-
 
 # Spydell QA
 
-Сверь наблюдаемый результат с согласованным ожиданием пользователя или потребителя. Записывай документы и результаты только в пределах поручения.
-[Маршруты](../spydell/SKILL.md) задают масштаб, [приёмка волны](../spydell/references/wave-review.md) — место QA.
+Compare the observed result with the agreed expectation of the user or consumer. Write documents and results only within the assignment.
+[Routes](../spydell/SKILL.md) determine scope. [Wave acceptance](../spydell/references/wave-review.md) defines where QA fits.
 
-## Вход и план
+## Inputs and plan
 
-Прочти правила и навыки проекта для тестирования, раздел карты «Требования к ревью». Учти подтверждённые классы дефектов и основания опровержений. Выбор покрытия и пересмотр по фактическим изменениям — по [стратегии и плану](../spydell/references/test-strategy.md). Открытый выбор передай ведущему.
+Read the project's testing rules and skills and the review requirements section of its map. Account for confirmed defect classes and evidence behind refuted findings. Follow the [strategy and plan](../spydell/references/test-strategy.md) to select coverage and revisit it against actual changes. Refer open choices to the lead.
 
-- При подготовке плана в схеме Spydell вызови `openspec instructions qa-plan --change NAME`. Сценарии называй дословно, как в `#### Scenario:` спецификации. Свяжи сквозные пути между пакетами волны.
-- По сборке сверь редакцию плана и поручение. В пакете сначала выполни `spydell test plan --change NAME`. Для `legacy` используй [прежний формат](#прежний-формат). При ошибке чтения укажи причину и останови зависимый прогон.
-- В v2 редактируй условия и карточки в YAML. Обновляй матрицу и таблицу Cases через [test sync](../../docs/testing-sync.md). Сохрани `revision` из нового чтения плана.
+- When preparing a plan under the Spydell schema, run `openspec instructions qa-plan --change NAME`. Copy scenario names verbatim from `#### Scenario:` in the spec. Connect end-to-end paths across changes in the wave.
+- For a build, check the plan revision and assignment. Within a change, first run `spydell test plan --change NAME`. For `legacy`, use the [legacy format](#legacy-format). On a read error, state the cause and stop the dependent run.
+- In v2, edit conditions and cards in YAML. Update the matrix and Cases table through [test sync](../../docs/testing-sync.md). Retain `revision` from a fresh read of the plan.
 
-## Передача карточки v2
+## Hand off a v2 card
 
-На общей сборке выполни `spydell test status --change NAME --build BUILD`. Сверь `next_check` с поручением. После успешного E2E открытый прямой проход требует собственного `execution_id`. При недоступности интерфейса сохрани успех E2E, укажи `blocked` для прямого прохода, причину и следующего исполнителя.
+On the shared build, run `spydell test status --change NAME --build BUILD`. Check `next_check` against the assignment. After a successful E2E run, a pending direct walkthrough needs its own `execution_id`. If the interface is unavailable, preserve the E2E success and mark the direct walkthrough `blocked` with the reason and next executor.
 
-Выдай один назначенный случай через `spydell test render --change NAME --case ID --recipient ROLE`. Для инженера подставь `human` и передай лист, для модели — `agent` и только поручение без исходников. Убедись, что редакция карточки, условия, шаги, остановка и очистка совпадают с назначением. Получатель листа не меняет исполнителя. Возврат после потери контекста — по [правилам выдачи](../../docs/testing-render.md).
+Issue one assigned case with `spydell test render --change NAME --case ID --recipient ROLE`. For an engineer, set `human` and send the checklist. For a model, set `agent` and send only the assignment without source files. Verify that the card revision, conditions, steps, stopping rules and cleanup match the assignment. The checklist recipient does not change the assigned executor. To resume after context loss, follow the [delivery rules](../../docs/testing-render.md).
 
-## Проверка сценария
+<a id="проверка-сценария"></a>
 
-Сверь покрытие с задачей и поручением. Для разных путей к результату проверь по одному примеру каждого в заданных границах. Сначала найди в навигации и маршрутах именно запрошенные типы страниц. Для чтения найди длинный материал с оглавлением, открой его из меню и пройди по якорю внутри статьи. Проверь видимость целевого раздела. Если такого материала нет, укажи, где искал. Не подменяй статью произвольной информационной страницей.
+## Verify a scenario
 
-Если инструмент недоступен, проверь причину и попробуй другой разрешённый способ с тем же критерием. При ограничении среды запроси нужный доступ штатным способом. Явный запрет сохраняет силу.
+Check coverage against the task and assignment. For distinct paths to the result, test one example of each within scope. First locate the exact page types requested in navigation and routes. For reading, find a long article with a table of contents, open it from the menu and follow an anchor inside the article. Check that the target section is visible. If no such article exists, report where you looked. Do not substitute an arbitrary information page.
 
-Для проверки сайта при пустом списке браузеров проверь доступность локального автотеста. Найди Playwright в проекте или среде выполнения и установленный Chrome либо Chromium. Если разрешено, запусти тест на локальной сборке. HTTP и разбор HTML подтверждают только доступность и разметку.
+If a tool is unavailable, check the reason and try another permitted method against the same criterion. For an environment restriction, request access through the normal procedure. Explicit prohibitions remain binding.
 
-Если равноценной проверки нет, оставь её открытой и продолжи независимые проверки. Для блокировки укажи попытку запуска альтернативы и фактическую ошибку либо конкретный запрет. Повторный опрос того же инструмента считается одной попыткой.
+When testing a site with an empty browser list, check whether a local automated test is available. Look for Playwright in the project or runtime and an installed Chrome or Chromium. If permitted, run the test on the local build. HTTP and HTML parsing confirm only availability and markup.
 
-Перед остановкой браузера сверь результаты на каждой требуемой ширине. Пробелы проверь в открытом браузере.
+If no equivalent check exists, leave it open and continue independent checks. For a blocker, report the alternative you tried and the actual error or specific prohibition. Repeated polling of the same tool counts as one attempt.
 
-- Читаемость. Сравни границы текста длинного материала с видимой областью обрезающих контейнеров. Используй снимок или прямоугольники строк `Range.getClientRects()`. Ширина документа может оставаться нормальной при обрезке. До и после правки сравни ширину самой текстовой колонки и прокрутку таблиц на каждой ширине экрана. Новое сужение или прокрутку на ранее исправном экране разбери до вывода об успехе.
-- Клавиатура. Пройди путь клавишами Tab и Enter. Дождись готовности интерфейса и фокуса на кнопке по её имени. Открой мобильное меню, дождись видимости, закрой по Escape, проверь возврат фокуса. Мгновенный подсчёт элементов после нажатия ненадёжен. При сбое проверь активный элемент и повтори с ожиданием.
+Before closing the browser, check results at every required width. Fill gaps while the browser is open.
 
-Сохрани наблюдение до и после правки. Для каждого непроверенного пункта укажи причину, связанную с самой проверкой.
+- Readability. Compare long-form text bounds with the visible area of clipping containers. Use a screenshot or line rectangles from `Range.getClientRects()`. Document width may stay normal even when text is clipped. Compare the actual text column width and table scrolling before and after the edit at every screen width. Investigate any new narrowing or scrolling on a previously working screen before declaring success.
+- Keyboard. Follow the path with Tab and Enter. Wait for the interface to be ready and for focus on the button identified by name. Open the mobile menu, wait until visible, close with Escape and verify focus returns. Counting elements immediately after a key press is unreliable. On failure, check the active element and retry with a wait.
 
-## Прогон
+Keep observations from before and after the edit. For each unchecked item, give a reason specific to that check.
 
-1. Для независимого прогона передай сборку и назначение отдельному исполнителю без контекста реализации. Если проверка поручена тебе, пройди её сам. Данные и доступы указывай ссылками на тестовый аккаунт, подготовку и файл окружения. Секреты оставь за пределами плана, отчёта и вывода. Рабочие службы, реальные приборы и необратимые действия оставь человеку с его разрешением в исполняющей сессии.
-2. Пройди шаги по порядку через настоящий интерфейс. Для сайта используй [браузер](#проверка-сценария), для CLI запусти саму команду. При проверке экрана используй API только для разрешённой подготовки и диагностики. Сверь макет, фокус, подписи и сообщения о состоянии. При наличии `DESIGN.md` и CLI проверь контраст через `npx @google/design.md lint`. Визуальную регрессию проводи в существующей инфраструктуре.
-3. Сохрани ID каждого шага, наблюдение и доказательство. При неизвестном исходе остановись, укажи последнее наблюдение, первый непроверенный шаг и состояние данных. До повтора установи фактический исход. После восстановления пройди карточку целиком за одну новую попытку.
-4. Для субъективной оценки передай человеку критерий, наблюдения и снимки той же версии. До его ответа оставь оценку открытой. Мнение модели не подтверждает решение человека.
+## Run
 
-Публичный API — по [исполняемому набору](references/api.md), результаты — по [формату адаптера](../../docs/testing-contracts.md). При неверных единицах и верной схеме сохрани успех формы и зафиксируй провал смысла и чтения эффекта для проверенной пары версий. Стыки и выпуск — по [сквозным проверкам](../spydell/references/methods/delivery.md).
+1. For an independent run, send the build and assignment to a separate executor without implementation context. If assigned to you, perform the check yourself. Reference the test account, setup and environment file for data and access. Keep secrets out of the plan, report and output. Leave production services, physical devices and irreversible actions to a human with their permission in the executing session.
+2. Follow the steps in order through the real interface. For a site, use a [browser](#verify-a-scenario). For a CLI, run the command itself. For screen checks, use the API only for permitted setup and diagnosis. Verify layout, focus, labels and status messages. When `DESIGN.md` and the CLI are available, check contrast with `npx @google/design.md lint`. Use the existing infrastructure for visual regression.
+3. Save each step ID, observation and evidence. If the outcome is unknown, stop and identify the last observation, first unverified step and data state. Establish the actual outcome before retrying. After recovery, run the whole card in one new attempt.
+4. For subjective assessment, give a human the criterion, observations and screenshots from the same version. Leave the assessment open until they respond. Model opinion cannot confirm a human decision.
 
-## Исследование
+For public APIs use the [executable suite](references/api.md). For results follow the [adapter format](../../docs/testing-contracts.md). If units are wrong but the schema is valid, retain the structural pass and record semantic and effect readback failures for the tested version pair. For integration points and release use the [end-to-end checks](../spydell/references/methods/delivery.md).
 
-Исследовательская сессия и нагрузка — по [проверкам по риску](../spydell/references/methods/quality.md). Для порученного исследования в v2 заполни [задание исследования](../../docs/testing-render.md#исследование-после-инструкции) до выдачи карточки. После основных шагов до очистки соблюдай ограничения задания и остановку карточки.
+## Exploration
 
-Отдели факты от гипотез и непроверенного. При воспроизводимом сбое передай ведущему дефект и кандидата для регрессии. Свяжи ID случая и шага с данными, последовательностью, ожиданием и доказательством. Предложи проверку на границе, где проявился сбой, и похожий допустимый случай. Добавление проверки в план требует согласования, её исполнение — нового наблюдения.
+For exploratory sessions and load testing, use [risk-based checks](../spydell/references/methods/quality.md). For assigned v2 exploration, complete the [exploration brief](../../docs/testing-render.md#исследование-после-инструкции) before issuing the card. Between the main steps and cleanup, respect assignment limits and card stop conditions.
 
-## Факты v2
+Separate facts, hypotheses and unverified items. For a reproducible failure, send the lead a defect and a regression candidate. Link case and step IDs to the data, sequence, expectation and evidence. Propose a check at the boundary where the failure occurred and a similar valid case. Adding a check to the plan requires agreement. Running it requires a fresh observation.
 
-- Для человека или агента подготовь одну попытку `spydell.run/v1` по [правилам записи](../../docs/testing.md#прямой-проход). Сверь сборку, `revision`, `case_revision`, назначение и фактического автора. Команда — `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Для человека доступен только CLI, оператор подтверждает отпечаток конкретного протокола в `confirmation`. Агент может использовать MCP `test_record` с `operation=record`. Проверь `trusted` и пересчитай сводку.
-- Автоматический прогон через Spydell выполняй только по [разрешению на запуск](../../docs/testing-permission.md) через `test run` или MCP `test_run`. Готовый отчёт передай через [test import](../../docs/testing.md#история-попыток). При неизвестном исходе проверь исходный `request_id` и очистку до нового запуска.
+## V2 evidence
 
-## Отчёт и дефекты
+- For a human or agent, prepare one `spydell.run/v1` attempt following the [recording rules](../../docs/testing.md#прямой-проход). Verify the build, `revision`, `case_revision`, assignment and actual author. Run `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Humans must use the CLI. The operator confirms the fingerprint of the specific record in `confirmation`. An agent may use MCP `test_record` with `operation=record`. Check `trusted` and recalculate the summary.
+- For an automated run through Spydell, follow the [execution permissions](../../docs/testing-permission.md) and use only `test run` or MCP `test_run`. Submit an existing report through [test import](../../docs/testing.md#история-попыток). If the outcome is unknown, check the original `request_id` and cleanup before starting another run.
 
-В v2 передай [сводку по сборке](../../docs/testing-report.md) с причинами открытых проверок, следующим исполнителем и выводом QA. При расхождении попыток сверяй [основание выбора](../../docs/testing-status.md). Для старого пакета используй [прежний формат](#прежний-формат). Без поручения на запись верни факты и отчёт ведущему. Передай результаты вместе с изменениями на повторное ревью кода, даже если всё прошло.
+<a id="отчёт-и-дефекты"></a>
 
-- Для расхождения с согласованным ожиданием запиши ID дефекта, важность (`blocker`, `major`, `minor`, `cosmetic`), влияние, воспроизведение, ожидание, факт, доказательство, случай, шаг, попытку, владельца и область повтора. Неясное ожидание верни ведущему вопросом. В трекер отправляй только по явной просьбе с правом отправки.
-- После исправления повтори проваленный случай и связанную регрессию на новой общей сборке. В v2 проверь охват через [test retest](../../docs/testing.md#повтор-после-исправления). Сохрани исходную попытку, исправленную версию и новые свидетельства. Пока затронутые пути не подтверждены, дефект открыт.
-- При порученной автоматизации передай стабильные примеры исполнителю. Сохрани доступную редакцию карточки и прямой проход. Расхождения с макетами и новые паттерны интерфейса передай ведущему для каркаса UX и Do's and Don'ts в `DESIGN.md`.
+## Report and defects
 
-## Прежний формат
+For v2, send the [build summary](../../docs/testing-report.md) with reasons for open checks, next executor and QA verdict. When attempts disagree, check the [selection basis](../../docs/testing-status.md). For older changes use the [legacy format](#legacy-format). Without a writing assignment, return facts and the report to the lead. Send results with the changes for another code review even if everything passed.
 
-Кейс содержит уникальный `ID` вида `Q01` или `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario`, `Executor`. Отсутствие условия укажи явно. При записи через MCP используй `execute`, `operation=resource`, `kind=qa` по [формату утилиты](../../docs/reader.md#задачи-требования-и-проверки), для изменения — [resource_edit](../../docs/reader.md#изменение-существующей-записи). Сохрани возвращённые ID и ссылку.
+- For a discrepancy with an agreed expectation, record defect ID, severity (`blocker`, `major`, `minor`, `cosmetic`), impact, reproduction, expectation, actual result, evidence, case, step, attempt, owner and retest scope. Refer unclear expectations to the lead as questions. Submit to a tracker only on explicit request with permission to send.
+- After a fix, repeat the failed case and related regression tests on the new shared build. In v2, check coverage with [test retest](../../docs/testing.md#повтор-после-исправления). Keep the original attempt, fixed version and new evidence. Leave the defect open until affected paths are confirmed.
+- When automation is assigned, pass stable examples to the implementer. Preserve the accessible card revision and the direct walkthrough. Send design discrepancies and new interface patterns to the lead for the UX framework and the Do's and Don'ts in `DESIGN.md`.
 
-Для старого пакета с [единым JSON](../../docs/reader.md#единый-источник-результатов) сохрани его формат без параллельных отчётов Markdown. В варианте Markdown запиши `acceptance/qa-report.md`, вне пакета следуй [схеме размещения](../spydell/references/artifacts.md). Укажи `Plan revision: <revision>`, `Build: <version>` и таблицу `| ID | Status | Evidence | Defect |`. Статусы — `passed`, `failed`, `blocked`. Проверь отчёт через `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
+<a id="прежний-формат"></a>
 
-При повторе сохрани прежние результаты и их ревизии в отдельной истории. В активном отчёте оставь одну строку на ID и ссылку на историю в `Evidence`. Отметь применимость неповторённых случаев.
+## Legacy format
 
-## Границы
+Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. To write via MCP use `execute`, `operation=resource`, `kind=qa` following the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
 
-Не исправляй код и specs, не принимай продуктовых решений. Во встроенном режиме верни ведущему вердикт,
-дефекты по одной строке (важность, место, суть) и ссылки; `map.md` не меняй.
-Заканчивай ответ строкой «Не проверено: …».
+For an older change with a [single JSON source](../../docs/reader.md#единый-источник-результатов), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+For reruns, preserve previous results and revisions in a separate history. Keep one row per ID in the active report with a history link in `Evidence`. Indicate whether cases that were not repeated still apply.
+
+## Boundaries
+
+Leave code and specs unchanged. Make no product decisions. When embedded, return the verdict, one line per defect (severity, location, issue) and links to the lead. Leave `map.md` unchanged.
+End the reply with a final “Unverified: …” line in the user’s language.
+
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

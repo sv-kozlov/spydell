@@ -82,7 +82,7 @@ class InterviewVisual(unittest.TestCase):
             system, user = prompt["messages"]
             self.assertEqual(user, {"role": "user", "content": item["prompt"]})
             self.assertNotIn(item["check"], system["content"])
-            self.assertIn("## Сколько вопросов показать", system["content"])
+            self.assertIn("## How many questions to present", system["content"])
             self.assertIn("## Размер и номера", system["content"])
 
     def test_independent_visual_cases(self):

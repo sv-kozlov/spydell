@@ -195,12 +195,12 @@ def browser(root, skill, original):
 def profiles(root, skill, example):
     refs = skill.parent / "spydell/references"
     lead = (refs.parent / "SKILL.md").read_text()
-    assert "Короткий путь" in lead and "references/profiles.md" in lead
+    assert "Short path" in lead and "references/profiles.md" in lead
     assert "../spydell/references/profiles.md" in (skill.parent / "spydell-spec/SKILL.md").read_text()
     profiles_text = (refs / "profiles.md").read_text()
     assert "../../spydell-architecture/SKILL.md" in profiles_text
     direct = (skill / "SKILL.md").read_text()
-    assert "без записи" in direct and "другого проекта" in direct
+    assert "without writing files" in direct and "maps from other projects" in direct
     model = root / "shop.arch"
     other = root.parent / "foreign" / "shop.arch"
     other.parent.mkdir(exist_ok=True)

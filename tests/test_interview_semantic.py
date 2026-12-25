@@ -9,7 +9,7 @@ class SemanticReview(unittest.TestCase):
         source, draft = '«[шум]»\nКто?', 'Кто подтвердил «А»?'
         system, user = prepare(source, draft)
         self.assertEqual(system["role"], "system")
-        self.assertNotIn("## Форма ответа", system["content"])
+        self.assertNotIn("## Response format", system["content"])
         self.assertNotIn(draft, system["content"])
         self.assertEqual(user["role"], "user")
         self.assertEqual(json.loads(user["content"]),

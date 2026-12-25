@@ -7,117 +7,98 @@ description: >-
 
 # Spydell Grilling
 
-В каждом интервью применяй [spydell-interviewer](../spydell-interviewer/SKILL.md) при разборе ответа.
-Перед записью передай ему доступные вопросы с их сложностью и зависимостями для
-[подготовки показа](../spydell-interviewer/SKILL.md#перед-следующей-репликой).
-Веди дерево решений и запись сам. Оба навыка работают в одном разговоре.
+In every interview, use [spydell-interviewer](../spydell-interviewer/SKILL.md) to interpret answers.
+Before recording questions, give it the available questions, their difficulty and dependencies to [prepare the presentation](../spydell-interviewer/SKILL.md#before-the-next-turn).
+Manage the decision tree and records yourself. Both skills work in the same conversation.
 
-Начни с последней реплики владельца. Используй уже известные тему, роль и цель. Держи дерево зависимых
-решений у себя. Владельцу покажи только вопросы текущего раунда с необходимым для ответа контекстом.
+Start with the owner's latest message. Use the topic, role and goal already known. Keep the tree of dependent decisions private. Show the owner only the current round's questions and the context needed to answer them.
 
-Ведущий (обычно [spydell](../spydell/SKILL.md)) передаёт уровень, вопрос, принятые решения (`R0_Q<n>` и прежние коды)
-и отложенное. Граница уровня — от ведущего: вопрос ниже уровня (механизм при концепции) записывай в отложенное.
-При прямом вызове веди только опрос по [общим правилам](../spydell/references/dialogue.md).
+The lead (usually [spydell](../spydell/SKILL.md)) provides the level, question, accepted decisions (`R0_Q<n>` and earlier codes) and deferred items. The lead sets the level boundary. Defer lower-level questions, such as mechanisms during concept development.
+When invoked directly, conduct only the interview under the [shared rules](../spydell/references/dialogue.md).
 
-## Фронтир
+<a id="фронтир"></a>
 
-Фронтир — вопросы, все предпосылки которых уже решены: их можно задать сейчас, не угадывая ещё не данных ответов.
-Вопрос, зависящий от открытого в этом же раунде, уходит в следующий раунд.
+## Frontier
 
-Тип вопроса решает, кто его закрывает:
+The frontier consists of questions whose prerequisites are all settled. You can ask them now without guessing future answers. If a question depends on an open question in this round, move it to the next round.
 
-- **решение** — владелец; варианты с последствиями и рекомендация;
-- **опыт** — владелец: то, что знает только он (как устроен процесс, что случалось, во что обходилось). Вопрос
-  открытый: варианты и рекомендация подсказали бы ответ;
-- **факт** — агент: субагент или `research` в фоне. Ждут его только зависящие вопросы, остальной раунд идёт;
-- **прототип** — `prototype`, когда ответ даст только попытка;
-- **действие** — что нужно сделать до решения и кто это делает.
+The question type determines who resolves it.
 
-Владельцу — решения, опыт и действия, которые есть только у него. Прежде деталей функции выясни, нужна ли она.
-Принятые решения и делегированные полномочия остаются закрытыми.
+- **Decision** — the owner. Present options, consequences and a recommendation.
+- **Experience** — the owner. Ask about what only they know, such as how a process works, what happened or what it cost. Keep the question open-ended. Options and recommendations would lead the answer.
+- **Fact** — the agent. Use a subagent or `research` in the background. Only dependent questions wait. Continue the rest of the round.
+- **Prototype** — use `prototype` when only a trial will answer the question.
+- **Action** — identify what must happen before a decision and who will do it.
 
-## Откуда вопросы
+Ask the owner only for decisions, experience and actions unique to them. Establish whether a feature is needed before exploring its details.
+Keep accepted decisions and delegated authority settled.
 
-Потребность, гипотеза и решение о запуске — по [методам исследования продукта](../spydell/references/methods/product.md).
-Цели, участники, условия и эффекты — по [разбору проекта](../spydell/references/dialogue.md#понять-проект).
+## Where questions come from
 
-### Как выбрать уточнение
+For needs, hypotheses and launch decisions, follow the [product research methods](../spydell/references/methods/product.md).
+For goals, participants, conditions and effects, use the [project analysis guide](../spydell/references/dialogue.md#понять-проект).
 
-Возьми точную фразу владельца. Сверь её с [терминами проекта](../spydell/references/language.md) и решениями.
-Исключи уже решённое. Для неоднозначной фразы сравни два правдоподобных смысла.
-Если от трактовки не зависит решение или критерий, пропусти вопрос. Иначе найди случай, где различие видно.
-Выбери одно уточнение, которое разделит эти варианты. Источник фактов — текущий случай владельца.
+### Choose a clarification
 
-| Признак в речи | Как уточнить смысл |
+Take the owner's exact words. Check them against [project terminology](../spydell/references/language.md) and decisions.
+Exclude settled matters. Compare two plausible meanings of an ambiguous phrase.
+Skip the question if interpretation cannot affect a decision or criterion. Otherwise find a case that exposes the difference.
+Choose one clarification that distinguishes the alternatives. Use the owner's current case as the source of facts.
+
+| Cue in the wording | How to clarify |
 | --- | --- |
-| Пропущен участник или действие скрыто за существительным | Восстанови, кто что делает с каким объектом и какой результат наблюдаем. |
-| Обобщение без границ | Проверь область действия правила и ближайшее исключение. |
-| Сравнение без базы | Установи базу сравнения, признак и достаточную границу. |
-| Необходимость или запрет | Установи источник ограничения и последствия нарушения. |
-| Предположение о причине или чужом намерении | Отдели наблюдение от объяснения. Проверь альтернативу. |
-| Скрытая предпосылка | Проверь, принято ли решение, на которое опирается фраза. |
-| Два состояния названы одним словом | Найди случай, где наступило только одно из них. Сверь [контракт изменения состояния](../spydell/references/method.md). |
+| Missing actor or action hidden in a noun | Establish who does what to which object and what outcome is observable. |
+| Unbounded generalization | Check the scope of the rule and the nearest exception. |
+| Comparison without a baseline | Establish the baseline, the attribute and a sufficient threshold. |
+| Obligation or prohibition | Establish the source of the constraint and the consequences of violating it. |
+| Assumption about a cause or someone else's intent | Separate observation from explanation. Test an alternative. |
+| Hidden premise | Check whether the underlying decision has been made. |
+| Two states described by one word | Find a case where only one occurred. Check the [state change contract](../spydell/references/method.md). |
 
-### Как восстановить ход решения
+<a id="как-восстановить-ход-решения"></a>
 
-Для опыта разбери последний реальный случай словами владельца. Найди пропуск в цепочке
-«что заметил → по какому признаку выбрал действие → что сделал → как понял, что можно остановиться».
-Спроси только о пропущенном звене. Для неявного критерия сопоставь похожий случай с другим выбором.
-Не приписывай человеку тип мышления по словам. Отделяй его объяснение от собственной гипотезы.
+### Reconstruct the decision process
 
-Выявленный признак остаётся наблюдением до решения о правиле. Проверь его на примере,
-где тот же признак есть, а действие не требуется. Запиши установленный смысл по [правилам словаря](../spydell/references/language.md).
+For experience, examine the last real case in the owner's words. Look for a missing link in the sequence from what they noticed, through the cue that guided their choice and what they did, to how they knew they could stop.
+Ask only about the missing link. For an implicit criterion, compare a similar case with a different choice.
+Avoid inferring a thinking style from someone's words. Separate their explanation from your hypothesis.
 
-Заверши ветку, когда известны условие выбора и наблюдаемый исход. Сохрани существенный пробел
-как неизвестное в концепции или открытый вопрос в требованиях. Для существующего процесса выясни,
-что даёт обходной путь и что важно сохранить. Ответ о будущем («пользовались бы?») остаётся мнением.
+Treat a cue as an observation until a rule is agreed. Test it against an example where the cue is present but no action is required. Record the established meaning under the [glossary rules](../spydell/references/language.md).
 
-При высоком риске начни проверку готового черновика с премортема: через год инициатива провалилась — три правдоподобные
-причины. Каждая становится вопросом фронтира или риском в карте.
+Close the branch once the condition for choosing and the observable outcome are known. Record material gaps as unknowns in the concept or open questions in requirements. For an existing process, establish what the workaround achieves and what matters to preserve. An answer about future use remains an opinion.
 
-## Испытание правила
+For high risk, begin review of a completed draft with a premortem. Imagine the initiative failed a year later and identify three plausible causes. Turn each into a frontier question or a risk on the map.
 
-При уточнении существенного правила до записи решения возьми из первичного источника роль, цель
-и наблюдаемый исход. Укажи источник. Заполни в рабочем разборе пару строк по форме ниже.
-Для ближайшего контрпримера измени одно условие. Найди ложное решение, которое проходит один
-пример и срывает цель на другом. Уточни критерий, пока он не исключит недопустимый эффект.
+## Test the rule
 
-Учебный пример. Владелец решил, что автор может восстановить сохранение без дубля
-и отдельно создать такую же заметку. Первая запись сохранена, ответ потерян.
-Текст тот же. Считаем сохранённые записи после повторного открытия.
+When clarifying a material rule, before recording the decision, take the role, goal and observable outcome from a primary source. Cite it. Fill out two rows in your working analysis using the format below.
+Change one condition for the nearest counterexample. Find a flawed solution that passes one example and defeats the goal in the other. Refine the criterion until it excludes the unacceptable effect.
 
-| Случай | Что делает автор | Исход по решению владельца | Недопустимый эффект | Ложное решение |
+Teaching example. The owner decided that an author can recover a save without duplication and separately create an identical note. The first save succeeded but its response was lost.
+The text is identical. Count saved records after reopening.
+
+| Case | Author's action | Outcome agreed by the owner | Unacceptable effect | Flawed solution |
 | --- | --- | --- | --- | --- |
-| Повтор | Повторяет прежнюю операцию | 1 запись | 2 записи, дубль | Всегда создавать |
-| Новое намерение | Начинает новую операцию | 2 записи | 1 запись, вторая потеряна | Объединять по тексту |
+| Retry | Repeats the previous operation | 1 record | 2 records, a duplicate | Always create |
+| New intent | Starts a new operation | 2 records | 1 record, the second is lost | Merge by text |
 
-Проверь границу. Только в копии правила измени одно условие и сравни исходы на тех же
-примерах. Если они совпали, добавь различающий случай или обоснуй недостижимость границы.
-Например, «не более десяти» и «менее десяти» совпадают на 9 и 11. При 10 элементах
-принятое правило разрешает действие, копия запрещает. Сохрани этот пример с исходной нормой.
+Test the boundary. Change one condition only in a copy of the rule and compare outcomes on the same examples. If they match, add a distinguishing case or justify why the boundary is unreachable.
+For example, “at most ten” and “fewer than ten” agree at 9 and 11. With 10 items, the accepted rule allows the action and the copy forbids it. Keep this example with the original rule.
 
-Для независимого прогноза передай проверяющему только правило и входы без авторского ответа.
-Сопоставь прогнозы с подтверждённым примером владельца. Если источник исключает один исход,
-исправь ошибку и повтори оба случая. Если независимой проверки нет, обозначь пробел.
+For an independent prediction, give the reviewer only the rule and inputs without the author's answer.
+Compare predictions with the owner's confirmed example. If the source excludes one outcome, fix the error and repeat both cases. Record a gap if no independent check is available.
 
-Если правило допускает оба исхода, запиши оба прогноза и останови только спорную ветку.
-Спроси владельца, какое различие он должен увидеть. До ответа оставь исход и код ошибки
-открытыми. Продолжи независимые сценарии. После ответа свяжи решение с примером,
-повтори сравнение и пересмотри зависимые сценарии.
+If the rule allows both outcomes, record both predictions and pause only the disputed branch.
+Ask the owner what difference they should see. Leave the outcome and error code open until they answer. Continue independent scenarios. After the answer, link the decision to the example, repeat the comparison and revisit dependent scenarios.
 
-## Раунд
+## Round
 
-Отвечай владельцу напрямую, без пересказа метода, плана интервью и ожидаемого ответа. Выбери форму по [типу вопроса](#фронтир). Если ответ уже есть, назови основание и закрой ветку без повторного подтверждения.
+Address the owner directly. Omit explanations of the method, interview plan and expected answer. Choose the form by [question type](#frontier). If the answer is already available, cite its basis and close the branch without reconfirmation.
 
-Перед показом вопроса определи, какого ответа не хватает и какое решение он меняет. Сверь пробел
-со всеми ответами и поправками; уже известное повторно не спрашивай. Если последствия ответа для
-решения неясны, перейди к существенному вопросу. В вопросе об опыте и подводке оставь открытый запрос
-без подсказок и возможных ответов. Для решения исключи варианты, противоречащие условиям. Сверку
-предпосылок и остановку веди по [правилам интервьюера](../spydell-interviewer/SKILL.md#перед-следующей-репликой).
-Последствия вариантов обоснуй; непроверенный эффект обозначь возможным. Не обещай отсутствие
-риска или ущерба без подтверждения, в том числе для приватности и безопасности данных.
+Before presenting a question, identify the missing answer and the decision it changes. Check the gap against all answers and corrections. Skip questions already answered. If the implications for the decision are unclear, move to a material question. For experience, keep both the lead-in and question open, free of suggestions and possible answers. For a decision, exclude options that contradict the conditions. Follow the [interviewer rules](../spydell-interviewer/SKILL.md#before-the-next-turn) for prerequisite checks and stopping.
+Justify the consequences of each option. Describe unverified effects as possible. Never promise freedom from risk or harm without evidence, including for privacy and data security.
 
-Следуй [порядку опроса и фиксации решений](../spydell/references/dialogue.md). Ведущему верни нерешённое, зависимости и [итог проверки новых идей](../spydell-interviewer/SKILL.md#новые-цели-и-идеи).
-При прямом вызове добавь к этому принятые решения и отложенное. Молчание не означает одобрения.
+Follow the [interview and decision recording process](../spydell/references/dialogue.md). Return unresolved items, dependencies and the [outcome of assessing new ideas](../spydell-interviewer/SKILL.md#new-goals-and-ideas) to the lead.
+When invoked directly, include accepted decisions and deferred items. Silence does not imply approval.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

@@ -5,16 +5,16 @@ description: >-
   diagrams, check code constraints or prepare models for Arch, LikeC4 and Easement.
 ---
 
-# Архитектура проекта
+# Project architecture
 
-При прямом вызове следуй запросу. При подключении из профиля верни ведущему вывод и вопросы по его сценарию. Сохрани границы этапа. Для анализа и режима чтения дай ответ без записи, установки, изменения настроек или пересборки.
+When invoked directly, follow the request. When invoked through a profile, return findings and questions about the lead's scenario to the lead. Stay within the stage. For analysis and read-only requests, respond without writing files, installing tools, changing settings or rebuilding.
 
-Показ модели в интервью — по [выбору подачи](../spydell-interviewer/SKILL.md#как-показать-выбор).
+To present a model in an interview, follow the [presentation guide](../spydell-interviewer/SKILL.md#how-to-present-a-choice).
 
-1. Сверь корни, источник и версию карты с рабочей копией и локальными изменениями. Карту другого проекта исключи. Найди правила проекта, решения, требования, модель и действующие проверки. [Источники и охват](references/decisions.md).
-2. Проследи путь от входа к результату. Для каждой связи покажи владельцев, направление, основание и фактический вызов либо пробел. Различай разрешённое, запланированное и наблюдаемое. Найденный импорт сам по себе не разрешает зависимость.
-3. Проверка архитектурного решения — по [разбору отказа и восстановления](references/recovery.md).
-4. Для спецификации привяжи к сценарию разрешённые взаимодействия и запреты. При реализации согласованного изменения обнови модель и пересобери производные файлы штатной командой только в пределах разрешённой записи. [Формат модели и команды](references/model.md).
-5. Контроль ограничений — по [проверке границ](references/verification.md). Укажи версию, фактический охват, доказательства и открытые вопросы.
+1. Check the roots, source and map revision against the working copy and local changes. Exclude maps from other projects. Locate project rules, decisions, requirements, the model and active checks. See [sources and scope](references/decisions.md).
+2. Trace the path from input to outcome. For each connection, show owners, direction, justification and the actual call or evidence gap. Distinguish allowed, planned and observed behavior. An import alone does not authorize a dependency.
+3. Check architectural decisions through [failure and recovery analysis](references/recovery.md).
+4. In a spec, tie permitted and prohibited interactions to the scenario. When implementing an agreed change, update the model and rebuild derived files with the project's standard command only within the permitted write scope. See [model format and commands](references/model.md).
+5. You must check constraints using [boundary verification](references/verification.md). Report the version, actual coverage, evidence and open questions.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

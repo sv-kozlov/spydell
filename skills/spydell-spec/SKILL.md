@@ -5,19 +5,19 @@ description: >-
   dependencies. Stop at the requested document without implementing or publishing it.
 ---
 
-# Подготовка пакета
+# Prepare a change
 
-Примени [общие границы](../spydell/references/entry.md) и [профили](../spydell/references/profiles.md). Сохрани согласованную цель. Если требуется решение, используй [единый опрос](../spydell/references/dialogue.md). Выбери только порученное действие.
+Apply the [shared boundaries](../spydell/references/entry.md) and [profiles](../spydell/references/profiles.md). Preserve the agreed goal. If a decision is needed, use the [shared interview process](../spydell/references/dialogue.md). Choose only the assigned action.
 
-- `spec` — [подготовка](../spydell/references/preparation.md). Различай каркас, один документ, комплект до дизайна и полный комплект с задачами.
-- `update` — [пересмотр и связи](../spydell/references/reconcile.md). Просмотр не разрешает запись.
-- `tasks` — [нарезка и зависимости](../spydell/references/tickets.md). Не изменяй договор по ходу нарезки.
+- `spec` — [prepare documents](../spydell/references/preparation.md). Distinguish a scaffold, a single document, a set through design and a complete set including tasks.
+- `update` — [review and reconcile links](../spydell/references/reconcile.md). Review alone grants no permission to write.
+- `tasks` — [decompose work and identify dependencies](../spydell/references/tickets.md). Keep the contract intact during decomposition.
 
-Проверка поведения — по [испытанию правила](../spydell-grilling/SKILL.md#испытание-правила).
-Перенеси согласованные примеры в сценарии соответствующего требования со ссылкой на решение.
+Check behavior by [testing the rule](../spydell-grilling/SKILL.md#test-the-rule).
+Turn agreed examples into scenarios under the relevant requirement and link to the decision.
 
-Термины и формулировки — по [языку спецификаций](../spydell/references/language.md).
+For terminology and wording, follow the [specification language guide](../spydell/references/language.md).
 
-Верни результат, недостающие решения и один вход в материалы. Запрос документов не разрешает код, публикацию задач, перенос в основные спецификации или архивирование.
+Return the result, outstanding decisions and one entry point to the materials. A request for documents does not authorize coding, publishing tasks, syncing to main specs or archiving.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

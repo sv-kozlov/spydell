@@ -41,9 +41,9 @@ class SkillRules(unittest.TestCase):
         self.assertEqual(merge_text, [1, 1])
 
         form = skill("grilling")
-        self.assertIn("## Испытание правила", form)
-        self.assertIn("spydell-grilling/SKILL.md#испытание-правила", skill("spec"))
-        for case, good, bad in (("Повтор", 1, 2), ("Новое намерение", 2, 1)):
+        self.assertIn("## Test the rule", form)
+        self.assertIn("spydell-grilling/SKILL.md#test-the-rule", skill("spec"))
+        for case, good, bad in (("Retry", 1, 2), ("New intent", 2, 1)):
             with self.subTest(case=case):
                 self.assertRegex(form, rf"\| {case} \|[^|]+\| {good} [^|]+\| {bad} [^|]+\|")
 
@@ -55,12 +55,12 @@ class SkillRules(unittest.TestCase):
         for independent in INPUTS["eval_distinct_intent"].values():
             self.assertEqual(replay(first, independent), update(first, independent))
 
-        self.assertIn("spydell-grilling/SKILL.md#испытание-правила", skill("interviewer"))
+        self.assertIn("spydell-grilling/SKILL.md#test-the-rule", skill("interviewer"))
         question = next(line for line in skill("interviewer").splitlines()
-                        if "Встреча" in line and "Перенос" in line)
+                        if "Meeting" in line and "Rescheduled" in line)
         self.assertEqual(question.count("?"), 1)
-        self.assertNotRegex(question, r"код|ошибк|\d{3}")
-        self.assertIn("только спорную ветку", skill("grilling"))
+        self.assertNotRegex(question, r"(?i)code|error|\d{3}")
+        self.assertIn("only the disputed branch", skill("grilling"))
 
     def test_eval_boundary_mutation(self):
         case = INPUTS["eval_boundary_mutation"]
@@ -69,7 +69,7 @@ class SkillRules(unittest.TestCase):
         self.assertEqual([x <= 10 for x in probes], [True, False])
         self.assertEqual([x < 10 for x in probes], [True, False])
         rule = skill("grilling")
-        self.assertIn("менее десяти", rule)
-        boundary = int(re.search(r"При (\d+) элементах", rule)[1])
+        self.assertIn("fewer than ten", rule)
+        boundary = int(re.search(r"With (\d+) items", rule)[1])
         self.assertLessEqual(boundary, 10)
         self.assertFalse(boundary < 10)

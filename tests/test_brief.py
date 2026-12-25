@@ -402,17 +402,17 @@ class PlanningRoute(unittest.TestCase):
     def test_execution_follows_plan_only_within_assignment(self):
         skills = Path(__file__).resolve().parents[1] / "skills"
         plan = (skills / "spydell-plan/SKILL.md").read_text()
-        self.assertIn("только план, закончи ответом без записи", plan)
-        route = plan.split("## От плана к результату")[1]
-        self.assertIn("в пределах допуска", route)
-        self.assertIn("повтори упавшую проверку", route)
+        self.assertIn("For planning alone, finish with a reply without writing files", plan)
+        route = plan.split("## From plan to result")[1]
+        self.assertIn("within the authorized scope", route)
+        self.assertIn("repeat the failed check", route)
         self.assertEqual(re.findall(r"\.\./spydell-(\w+)/SKILL.md", route),
                          ["qa", "implement", "verify"])
-        self.assertIn("проверки готовой сборки продолжай", route)
+        self.assertIn("Continue available checks on the existing build", route)
         command = "spydell check action --action verify --change NAME"
-        self.assertLess(route.index("повтори упавшую проверку"), route.index(command))
+        self.assertLess(route.index("repeat the failed check"), route.index(command))
         verification = (skills / "spydell-verify/SKILL.md").read_text()
-        self.assertLess(verification.index("правилам QA"), verification.index(command))
+        self.assertLess(verification.index("QA rules"), verification.index(command))
         for field in ("strict_valid", "evidence_complete", "progress"):
             self.assertIn(field, verification)
         implementation = (skills / "spydell-implement/SKILL.md").read_text()
@@ -423,23 +423,23 @@ class PlanningRoute(unittest.TestCase):
         skills = Path(__file__).resolve().parents[1] / "skills"
         for skill in ("plan", "implement", "verify"):
             text = (skills / f"spydell-{skill}/SKILL.md").read_text()
-            self.assertIn("spydell-qa/SKILL.md#проверка-сценария", text)
+            self.assertIn("spydell-qa/SKILL.md#verify-a-scenario", text)
         qa = (skills / "spydell-qa/SKILL.md").read_text()
-        rule = qa.split("## Проверка сценария")[1].split("## ")[0]
-        for phrase in ("разрешённый способ с тем же критерием", "оставь её открытой",
-                       "попытку запуска альтернативы", "конкретный запрет",
-                       "длинный материал", "границы текста", "возврат фокуса",
-                       "по якорю внутри статьи", "дождись видимости",
-                       "ширину самой текстовой колонки", "прокрутку таблиц",
-                       "Перед остановкой браузера", "Tab и Enter", "Escape"):
+        rule = qa.split("## Verify a scenario")[1].split("## ")[0]
+        for phrase in ("permitted method against the same criterion", "leave it open",
+                       "alternative you tried", "specific prohibition",
+                       "long article", "text bounds", "focus returns",
+                       "anchor inside the article", "wait until visible",
+                       "actual text column width", "table scrolling",
+                       "Before closing the browser", "Tab and Enter", "Escape"):
             self.assertIn(phrase, rule)
 
     def test_combined_request_can_enter_through_implementation(self):
         skill = Path(__file__).resolve().parents[1] / "skills/spydell-implement/SKILL.md"
-        entry = skill.read_text().split("## Готовность задачи")[0]
-        self.assertIn("выбор ещё не сделан", entry)
+        entry = skill.read_text().split("## Task readiness")[0]
+        self.assertIn("choice is still open", entry)
         self.assertIn("../spydell-plan/SKILL.md", entry)
-        self.assertIn("spydell-qa/SKILL.md#проверка-сценария", entry)
+        self.assertIn("spydell-qa/SKILL.md#verify-a-scenario", entry)
 
     def test_published_commands_select_the_three_read_only_branches(self):
         skill = Path(__file__).resolve().parents[1] / "skills/spydell-plan/SKILL.md"

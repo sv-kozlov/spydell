@@ -6,27 +6,27 @@ description: >-
   do next and as the first step when asked to plan and execute a cycle.
 ---
 
-# Планирование очереди
+# Plan the work queue
 
-При планировании по существующим пакетам OpenSpec ведущий сам запрашивает [очередь проекта](../../docs/reader.md#очередь-проекта) до обзора файлов. Сохрани в цели название продукта и пользовательский результат. Установи корень планирования и проверь наличие `openspec/priorities.md`. В этом корне выполни один подходящий вызов.
+When planning across existing OpenSpec changes, the lead queries the [project queue](../../docs/reader.md#очередь-проекта) directly before inspecting files. Keep the product name and user outcome in the goal. Establish the planning root and check for `openspec/priorities.md`. Run one appropriate command there.
 
-- Выбор шага внутри указанного пакета — `spydell check next --change NAME`.
-- Проект без файла приоритетов, цель известна из поручения или принятых решений — `spydell check next --brief "ЦЕЛЬ"`. Передай фактический пользовательский результат одним аргументом. В `brief` сверь открытые задачи, ограничения и пересечения путей с целью. `match` указывает, что проверить первым. При равенстве сравни `ties`. Дочитай только спорные или недостающие основания по ссылкам. Полный черновик запрашивай для подготовки таблицы приоритетов.
-- Очередь уже задана или цель ещё неизвестна — `spydell check next`. При ответе `draft` восстанови цель по источникам. Уточни у владельца только существенную развилку.
+- To choose a step within a specified change, run `spydell check next --change NAME`.
+- If the project has no priorities file and the assignment or accepted decisions establish the goal, run `spydell check next --brief "GOAL"`. Pass the actual user outcome as one argument. In `brief`, check open tasks, constraints and overlapping paths against the goal. Use `match` to decide what to check first. Compare `ties` for equal matches. Follow links only for disputed or missing evidence. Request the full draft when preparing the priority table.
+- If the queue is already defined or the goal is still unknown, run `spydell check next`. On `draft`, recover the goal from the sources. Ask the owner only about a material choice.
 
-Сохрани заданные корни и хранилище. Через MCP вместо CLI вызови `execute` с `operation=next` и теми же полями `brief` или `change` по выбранной ветке. Если версия утилиты не знает `--brief`, используй обычный `check next`. При недоступной проверке укажи пробел и предложи предварительный порядок по документам. Планирование не даёт допуска к исполнению.
+Keep the specified roots and store. For MCP, call `execute` with `operation=next` and the corresponding `brief` or `change` fields. If the installed CLI lacks `--brief`, use the standard `check next`. If the check is unavailable, report the gap and propose a provisional order based on the documents. Planning grants no permission to execute.
 
-Сначала выбери ближайший сквозной результат и его обязательные предпосылки. Отложи дополнения. Сверь паузы, замены, архивы, пересечения путей и доступность общих ресурсов. Порядок строк не доказывает зависимости. Разрешай неоднозначности по [общим правилам](../spydell/references/entry.md), раздел «Выбор при конфликте».
+Choose the nearest end-to-end outcome and its mandatory prerequisites first. Defer extras. Check pauses, replacements, archives, overlapping paths and shared resource availability. Row order alone cannot establish dependencies. You must resolve ambiguities using the conflict resolution section of the [shared rules](../spydell/references/entry.md).
 
-Источники и критерии результата сверь по [профилям](../spydell/references/profiles.md). Назови цель, первую задачу с критерием проверки, что она открывает, независимые ветки и причины ожидания. Приведи короткие ссылки на основания. Если запрошен только план, закончи ответом без записи файлов.
+Check sources and outcome criteria against the [profiles](../spydell/references/profiles.md). State the goal, first task and its verification criterion, what it unlocks, independent branches and reasons to wait. Give brief links to supporting evidence. For planning alone, finish with a reply without writing files.
 
-## От плана к результату
+## From plan to result
 
-Если поручено также выполнение, продолжай в этом же ходе.
+If the assignment includes execution, continue in the same turn.
 
-1. Выбери сборку из условий задачи. До правки открой [проверку сценария](../spydell-qa/SKILL.md#проверка-сценария) и проверь уже реализованные пути. Для каждого критерия запомни наблюдение или пробел. При сбое инструмента сразу выполни шаг из этого раздела.
-2. По воспроизведённому дефекту выполни [реализацию](../spydell-implement/SKILL.md) в пределах допуска. Разбери `trial` отдельно от блокировки пакета. Доступные проверки готовой сборки продолжай.
-3. После исправления повтори упавшую проверку на новой сборке.
-4. Только после QA выполни [финальную проверку](../spydell-verify/SKILL.md) пакета командой `spydell check action --action verify --change NAME --build BUILD` или через [MCP](../spydell/references/entry.md#границы-действия) даже при блокировке. Сообщи `strict_valid`, `evidence_complete` и `progress`. Покажи по каждому критерию факт либо конкретную причину блокировки. Отдели результат сценария от приёмки пакета.
+1. Choose the build specified by the task conditions. Before editing, open [scenario verification](../spydell-qa/SKILL.md#verify-a-scenario) and check paths already implemented. Retain an observation or gap for each criterion. If a tool fails, immediately follow the recovery step in that section.
+2. For a reproduced defect, follow [implementation](../spydell-implement/SKILL.md) within the authorized scope. Handle `trial` separately from a blocked change. Continue available checks on the existing build.
+3. After the fix, repeat the failed check on the new build.
+4. Only after QA, run [final verification](../spydell-verify/SKILL.md) for the change with `spydell check action --action verify --change NAME --build BUILD` or through [MCP](../spydell/references/entry.md#границы-действия), even if blocked. Report `strict_valid`, `evidence_complete` and `progress`. Give an observation or a specific blocker for each criterion. Distinguish the scenario result from acceptance of the change.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

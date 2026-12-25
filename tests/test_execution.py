@@ -374,9 +374,10 @@ class ReadinessInstructions(unittest.TestCase):
             check = next(block for block in text.split("\n\n") if gate in block)
             path = "`openspec/changes/NAME/specs/`"
             self.assertLess(check.index(path), check.index(gate))
-            self.assertLess(check.index("договор"), check.index(gate))
-            self.assertIn("расхождени", check.lower())
-            self.assertRegex(check, "блокиру|заблокирована|останови")
+            self.assertLess(check.index("contract"), check.index(gate))
+            self.assertIn("when implementation is authorized", check)
+            self.assertIn("conflict", check.lower())
+            self.assertRegex(check.lower(), r"task blocked|blocks the task")
             if name == "spydell":
                 self.assertIn("../spydell-implement/SKILL.md", text)
 

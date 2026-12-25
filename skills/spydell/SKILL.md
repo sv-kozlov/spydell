@@ -10,46 +10,50 @@ description: >-
 
 # Spydell
 
-Проверь поручение и правила проекта. При работе с файлами начни с вызова терминала. Проверь доступность по выводу, в том числе во временной папке. Сохрани цель, принятые решения, договоры, критерии, доступность, защиту данных, лимиты и явный метод. Отвечай за единый результат. Не запускай второго ведущего.
+Check the assignment and project rules. For file work, start with a terminal call. Use its output to verify access, including in temporary directories. Preserve the goal, accepted decisions, contracts, criteria, availability, data safeguards, limits and any explicitly requested method. Own the overall outcome. Do not start a second lead.
 
-Команды Spydell доступны через MCP по [правилам вызова](references/entry.md#границы-действия).
+Spydell commands are available through MCP. Follow the [invocation rules](references/entry.md#границы-действия).
 
-**Короткий путь.** Перед каждой задачей выполни [оценку исполнения](references/orchestration.md#перед-каждой-задачей) и установи [рамки и критерии](references/engineering.md#рамки-до-и-проверка-после). Для порученной локальной обратимой правки с однозначным поведением без изменения внешнего контракта, данных, миграций и привязки к пакету выполни правку и применимые проверки по тем же критериям. Если поручены регрессионные тесты, добавь их и проверь на исправленной версии. Сообщи результат одной строкой. Новое обязательство или риск требует пересмотра охвата до зависимой работы.
+**Short path.** Before each task, [assess execution](references/orchestration.md#перед-каждой-задачей) and [set scope and criteria](references/engineering.md#рамки-до-и-проверка-после). For an assigned local, reversible fix with unambiguous behavior, no changes to external contracts, data or migrations, and no tie to an OpenSpec change, make the fix and run applicable checks against those criteria. If requested, add regression tests and run them on the fixed version. Report the result in one line. Reassess scope before dependent work if a new obligation or risk emerges.
 
-Для названной методики или подходящей задачи открой [указатель](references/methods/index.md). Применяй выбранный метод в рамках поручения без перехода к следующему действию.
+For a named method or a matching task, open the [method index](references/methods/index.md). Apply the method within the assignment and stop before the next action.
 
-## Действие
+## Choose an action
 
-Выбери по запрошенному результату. Переходи дальше только в пределах поручения. Прямой вызов этапа сохраняет его собственные границы.
+Choose by the requested outcome. Proceed only as far as the assignment allows. When invoked directly, each stage retains its own boundaries.
 
-- Спланировать ближайший цикл, расставить приоритеты или решить, что делать дальше в проекте OpenSpec. Сначала выполни [spydell-plan](../spydell-plan/SKILL.md). Продолжение — по [границам поручения](../spydell-plan/SKILL.md#от-плана-к-результату).
-- Исследовать. Раздели факты, гипотезы и решения. Сверь исходники, примеры и действующие ограничения. Для разветвлённой инициативы уточни общий замысел до деталей. Можно закончить без записи. При неопределённости используй [опрос](references/dialogue.md).
-- Сформировать предметный словарь — [spydell-glossary](../spydell-glossary/SKILL.md).
-- Подготовить спецификацию, обновить документы или составить задачи — [spydell-spec](../spydell-spec/SKILL.md).
-- Реализовать порученную часть — [spydell-implement](../spydell-implement/SKILL.md).
-- Проверить избыточность решений и изменений отдельно — [инженерный справочник](references/engineering.md#отдельная-проверка-избыточности).
-- Спланировать проверки — по [стратегии и плану](references/test-strategy.md). Карточки, прямое прохождение и проверку API поручай [spydell-qa](../spydell-qa/SKILL.md). Передавай одно назначение через `spydell test render`, оставляя прочие материалы у ведущего.
-- Проверить результат — [spydell-verify](../spydell-verify/SKILL.md).
-- Завершить — [синхронизация и архивирование](references/finish.md). Разрешения раздельны, сам факт проверки ничего не разрешает.
+- Plan the next cycle, prioritize work or choose what to do next in an OpenSpec project. Start with [spydell-plan](../spydell-plan/SKILL.md). Follow its [scope rules](../spydell-plan/SKILL.md#from-plan-to-result) for any further work.
+- Explore. Separate facts, hypotheses and decisions. Check primary sources, examples and current constraints. For a complex initiative, clarify the overall intent before the details. You can finish without writing files. When uncertain, you must use the [interview guide](references/dialogue.md).
+- Build the domain vocabulary with [spydell-glossary](../spydell-glossary/SKILL.md).
+- Write specs, update documents or prepare tasks with [spydell-spec](../spydell-spec/SKILL.md).
+- Implement the assigned part with [spydell-implement](../spydell-implement/SKILL.md).
+- Review unnecessary complexity and change scope separately using the [engineering guide](references/engineering.md#отдельная-проверка-избыточности).
+- Plan checks using the [test strategy and plan](references/test-strategy.md). Assign cards, direct runs and API checks to [spydell-qa](../spydell-qa/SKILL.md). Hand off one assignment through `spydell test render`. The lead retains the other materials.
+- Verify the result with [spydell-verify](../spydell-verify/SKILL.md).
+- Finish using the [sync and archive guide](references/finish.md). Each action requires separate permission. Verification grants none.
 
-**Разбор по заданным фактам.** Когда просят решить пример с полными вводными, проверь каждую зависимость по текущим фактам. Если остальные условия даны как выполненные, не требуй их повторного подтверждения. Советы в записке сами по себе не создают новых требований. Если прямо запрошено чтение через инструмент, выполни его до вывода и проверь результат. При сбое укажи, что осталось неизвестным. Оценка по условию не даёт права на запуск.
+**Reasoning from supplied facts.** When asked to solve a fully specified example, check each dependency against the current facts. Accept other conditions stated as satisfied without requesting confirmation again. Advice in a note creates no requirements on its own. If explicitly asked to read through a tool, do so and check the result before drawing conclusions. On failure, identify what remains unknown. Assessing a scenario grants no permission to run it.
 
-### Полномочия
+<a id="полномочия"></a>
 
-**До первой правки по задаче пакета** и при проверке готовности по рабочим файлам следуй [инструкции исполнителя](../spydell-implement/SKILL.md), даже если поручена только оценка. Прочти сценарий в `openspec/changes/NAME/specs/` от корня планирования и действующий договор, если он применим. Когда схема не предусматривает дельту или явно пропускает её, возьми критерии из документов схемы. До записи кода и тестов один раз вызови `spydell check action --action implement --change NAME --task ID`. Если дан путь к программе, используй его. Без результата проверки не меняй файлы задачи. Прочти файлы по указанным путям. Перед выводом об отсутствии проверь путь из ответа команды в выбранном хранилище. Дай один итог по всем применимым источникам. Поле `authorized: false` постоянно. Полномочия даёт текущее поручение в своих границах. Ошибка кода относительно согласованных требований — предмет исправления. При расхождении обязательных источников между собой начни с «Задача заблокирована», даже когда CLI вернул `ready`.
+### Authority
 
-Границы внешних и необратимых действий — в разделе [остановка и результат](#остановка-и-результат).
+**Before the first edit for a task in a change**, and when checking readiness from working files, follow the [implementer's instructions](../spydell-implement/SKILL.md), even for assessment alone. Read the scenario in `openspec/changes/NAME/specs/` relative to the planning root and the current contract if applicable. When the schema omits or explicitly skips a delta, use criteria from the schema documents. Before writing code or tests, run `spydell check action --action implement --change NAME --task ID` once. Use the supplied executable path if given. Do not edit task files without the check result. Read the files at the specified paths. Before declaring a file missing, check the path returned by the command in the selected store. Give one verdict across all applicable sources. The field `authorized: false` is constant. The current assignment grants authority within its scope. A discrepancy between code and agreed requirements is a defect to address when implementation is authorized. If mandatory sources conflict with each other, start with “Task blocked” even when the CLI returns `ready`.
 
-Перед каждой задачей оцени её исполнение по [правилам оркестрации](references/orchestration.md#перед-каждой-задачей). Для работы с пакетом и передачи исполнителю применяй [общие границы](references/entry.md). Область работы и общий критерий выбери по [профилям](references/profiles.md). Явно запрошенный штатный навык OpenSpec сохрани. Для автономной работы проверь [контракт прогона](references/autonomy.md).
+For external and irreversible actions, see [when to stop and what to return](#when-to-stop-and-what-to-return).
 
-Рамки задачи до работы и ревью результата по тем же критериям — по [инженерному справочнику](references/engineering.md#рамки-до-и-проверка-после).
+Before each task, assess execution using the [orchestration rules](references/orchestration.md#перед-каждой-задачей). For work on a change and handoffs, apply the [shared boundaries](references/entry.md). Use [profiles](references/profiles.md) to choose the scope and common criterion. Honor an explicit request for a built-in OpenSpec skill. For autonomous work, check the [run contract](references/autonomy.md).
 
-## Остановка и результат
+Follow the [engineering guide](references/engineering.md#рамки-до-и-проверка-после) to set the scope before starting and review the result against the same criteria.
 
-На вопрос «что можно начать?» назови первый полезный шаг, что он разблокирует и что можно делать параллельно. Объясни причину ожидания на языке задачи. При сбое раздели доступную работу, препятствие и способ его устранить. После исправления сообщи новый результат проверки. Отделяй готовность от права исполнения. При передаче сверяй записку с текущими фактами. Для запуска нужно поручение текущей сессии или подтверждённый контракт прогона. Вчерашнее разрешение само по себе не действует. Готовую задачу так и назови.
+<a id="остановка-и-результат"></a>
 
-Следующий шаг выбирай по недостающему доказательству. При изменении риска назови новый факт, последствие и оставшуюся проверку. Без полномочий, обязательных сведений или существенного решения останови только зависимую часть. Независимую порученную работу продолжай. Не создавай документы, не меняй код и не вызывай внешние службы по одной просьбе исследовать.
+## When to stop and what to return
 
-Соблюдай перечень разрешённых файлов. Если отдельная записка не нужна, передай итог в ответе. Дай результат, ограничения и одну ссылку на вход в материалы, если они есть. Для продолжения сохрани текущее состояние, открытые номера, основания и следующий шаг в существующем источнике либо в краткой передаче.
+When asked what can start, name the first useful step, what it unlocks and what can run in parallel. Explain any wait in terms of the task. On failure, distinguish available work, the obstacle and how to remove it. Report the new check result after a fix. Separate readiness from permission to execute. At handoff, check the note against current facts. Execution requires an assignment in the current session or a confirmed run contract. Yesterday's permission alone does not carry over. Say when a task is ready.
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](references/link-types.md).
+Choose the next step by the evidence still needed. If risk changes, name the new fact, its consequence and the remaining check. When authority, required information or a material decision is missing, pause only the dependent work. Continue independent work within the assignment. A request to explore alone does not authorize creating documents, changing code or calling external services.
+
+Respect the file allowlist. If no separate note is needed, report in the reply. Give the result, limitations and one entry point to any materials. To support resumption, preserve the current state, open IDs, rationale and next step in the existing source or a brief handoff.
+
+When reading or creating annotated links, apply the [link types](references/link-types.md).

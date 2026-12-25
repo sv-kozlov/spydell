@@ -5,29 +5,31 @@ description: >-
   results. Separate confirmed outcomes, defects and gaps in testing.
 ---
 
-# Проверка результата
+# Verify the result
 
-Ревью реализации — по [инженерному справочнику](../spydell/references/engineering.md#ревью). Передай его вместе с исходными критериями проверяющему. При отсутствии локальной копии используй Spydell MCP `ask` с `source=guide`, `action=verify`, `question=engineering`.
+Review the implementation using the [engineering guide](../spydell/references/engineering.md#ревью). Send it to the reviewer with the original criteria. If no local copy is available, use Spydell MCP `ask` with `source=guide`, `action=verify`, `question=engineering`.
 
-При роли `review` в отдельном поручении сверь только переданные материалы с критериями. Покажи замечания и пробелы, обозначь участие в авторстве. Проверку всего пакета и оформление результата оставь ведущему. Далее приведён порядок полной проверки.
+In a separate `review` assignment, check only the supplied materials against the criteria. Report findings, gaps and any contribution to authorship. Leave verification of the full change and recording the result to the lead. The following steps cover full verification.
 
-1. При прямом вызове и передаче пройди [общий вход](../spydell/references/entry.md).
-   Определи проверяемые версии, границы поручения и [профиль](../spydell/references/profiles.md).
-   В поручении задачи сверь [выбор навыков ревью](../../docs/reader.md#выбор-навыков-ревью). Примени `assignment.required_skills`.
-   Передай `assignment.review.independent` отдельному проверяющему. Сверь доступность кандидатов из `assignment.review.code_quality`.
-   Отметь отсутствующее заключение как пробел. Собственную проверку за независимую не засчитывай.
-2. Проведение проверки и сбои инструмента — по [правилам QA](../spydell-qa/SKILL.md#проверка-сценария).
-   Собери [заключения и доказательства](../spydell/references/verification.md). Сверь режим пакета по `spydell test plan --change NAME`. Для `v2` пройди [приёмку v2](#приёмка-v2), для `legacy` сохрани [прежний формат](../spydell-qa/SKILL.md#прежний-формат). При ошибке чтения укажи пробел.
-3. После последних тестов и QA из корня планирования выполни для пакета `spydell check action --action verify --change NAME --build BUILD` с фактической сборкой. Если сборка неизвестна, выполни без `--build` и сохрани пробел. Сохрани выбранное хранилище. Блокировка реализации и отсутствие правок этот шаг не отменяют. Уже полученный после этих тестов результат используй повторно, пока входы неизменны.
-4. Сообщи `strict_valid`, `evidence_complete` и `progress` из проверки действия либо ошибку запуска. При `review_issue` укажи причину и сравни `reviewed_revision` с `revision`, если доступны обе. Отдельно покажи охват отчёта и вывод о приёмке.
-   Верни отдельный вывод по каждой обязательной проверке, открытые расхождения и условия повторной проверки.
-   Оставь исходники, основные спецификации и активный пакет на месте. Запись отчёта требует поручения.
+1. For both direct invocation and handoff, follow the [shared entry procedure](../spydell/references/entry.md).
+   Identify the versions under review, assignment boundaries and [profile](../spydell/references/profiles.md).
+   For task assignments, check [review skill selection](../../docs/reader.md#выбор-навыков-ревью). Apply `assignment.required_skills`.
+   Give `assignment.review.independent` to a separate reviewer. Check availability of candidates in `assignment.review.code_quality`.
+   Record a missing verdict as a gap. Never count your own check as independent.
+2. For checks and tool failures follow the [QA rules](../spydell-qa/SKILL.md#verify-a-scenario).
+   Collect [verdicts and evidence](../spydell/references/verification.md). Check the change mode with `spydell test plan --change NAME`. For `v2` follow [v2 acceptance](#v2-acceptance). For `legacy` retain the [legacy format](../spydell-qa/SKILL.md#legacy-format). Report a read failure as a gap.
+3. After the latest tests and QA, run `spydell check action --action verify --change NAME --build BUILD` from the planning root with the actual build. If unknown, omit `--build` and record the gap. Keep the selected store. Run this step even if implementation is blocked or no edits were made. Reuse a result obtained after these tests while the inputs remain unchanged.
+4. Report `strict_valid`, `evidence_complete` and `progress` from the action check or the invocation error. For `review_issue`, give the reason and compare `reviewed_revision` with `revision` when both are available. Report coverage and the acceptance verdict separately.
+   Give a verdict for each mandatory check, open discrepancies and conditions for rechecking.
+   Leave the source, main specs and active change in place. Write a report only when assigned.
 
-## Приёмка v2
+<a id="приёмка-v2"></a>
 
-1. Сверь [покрытие общей сборки](../spydell/references/test-strategy.md) и [сводку исполнителя](../../docs/testing-report.md#сводка-исполнителя). Сопоставь исходные доказательства с каждым обязательством, отдельно укажи попытки и полностью подтверждённые сценарии. Проверь версии, исключения, открытые дефекты, область повтора и очистку. При пустом плане укажи основание вместо процента.
-2. Выполни `spydell test report --change NAME --build BUILD` для [опубликованного протокола](../../docs/testing-portable.md). Сравни с той же командой с `--source local`, когда доступна история прогона. Фильтр `--case` сужает только подробности. Отметь расхождения с публикацией и недоступные доказательства. Если по назначению требуется человек, оставь оценку открытой до его подтверждения.
-3. Раздели формальную полноту, содержание доказательств, независимое ревью, вывод QA, решения владельца о приёмке и выпуске по [форме заключения](../../docs/testing-report.md#заключение). Для каждого полученного решения сверь автора и основание. Отсутствующее оставь `pending`. Даже при `complete=true` утилита сохраняет `authorized=false`.
-4. При поручении записать итог используй [test publish](../../docs/testing.md#сохранение-приёмки). Сверь выбор попыток, обезличивание, `findings` и `decisions` в предпросмотре. Для записи с `--write --expected` сохрани те же входы и файл `--review`. Перечитай итог. В пакете единственный источник результатов — `acceptance/results.json` формата `spydell.acceptance/v2`. Даже пустые `acceptance.md` или `acceptance/qa-report.md` вызывают конфликт.
+## V2 acceptance
 
-При чтении или создании размеченных ссылок применяй [типы ссылок](../spydell/references/link-types.md).
+1. Check [shared build coverage](../spydell/references/test-strategy.md) and the [executor's summary](../../docs/testing-report.md#сводка-исполнителя). Match the original evidence to each obligation. Distinguish attempts from fully confirmed scenarios. Check versions, exceptions, open defects, retest scope and cleanup. For an empty plan, explain why instead of giving a percentage.
+2. Run `spydell test report --change NAME --build BUILD` for the [published record](../../docs/testing-portable.md). When run history is available, compare with the same command using `--source local`. The `--case` filter narrows only the details. Note discrepancies with the publication and unavailable evidence. When the assignment requires a human, keep the assessment open until they confirm it.
+3. Use the [verdict format](../../docs/testing-report.md#заключение) to distinguish formal completeness, evidence content, independent review, QA verdict and the owner's separate acceptance and release decisions. Verify the author and basis for each decision received. Leave missing decisions `pending`. Even with `complete=true`, the utility keeps `authorized=false`.
+4. When assigned to record the outcome, use [test publish](../../docs/testing.md#сохранение-приёмки). Check the selected attempts, anonymization, `findings` and `decisions` in the preview. Keep the same inputs and `--review` file when writing with `--write --expected`. Read back the result. The sole source of results in the change is `acceptance/results.json` in `spydell.acceptance/v2` format. Even empty `acceptance.md` or `acceptance/qa-report.md` files cause a conflict.
+
+When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).
