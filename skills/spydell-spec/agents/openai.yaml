@@ -1,4 +1,4 @@
 interface:
-  display_name: "Spydell · Спецификация"
-  short_description: "Подготовить или уточнить пакет, составить задачи"
-  default_prompt: "Используй $spydell-spec для подготовки заказанного документа по существующим решениям."
+  display_name: "Spydell Spec"
+  short_description: "Write specifications, update documents and split tasks"
+  default_prompt: "Use $spydell-spec. Use existing decisions to draft the requested document."

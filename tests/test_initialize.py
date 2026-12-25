@@ -39,8 +39,8 @@ class InitializationTests(unittest.TestCase):
         self.assertEqual(result['confirmation'], 'unknown')
         self.assertEqual(len(result['created']), 2)
         human = format_init(result)
-        self.assertIn('Проект: Human project', human)
-        self.assertIn('Цель: не найдена', human)
+        self.assertIn('Project: Human project', human)
+        self.assertIn('Goal: missing', human)
         product = self.root / result['product_map']
         map_path = self.root / result['maps'][0]
         self.assertTrue(product.is_file())

@@ -1,9 +1,9 @@
 ---
 name: spydell-spec-review
 description: >-
-  Независимо проверять требования, roadmap и OpenSpec на согласованность, проверяемость и готовность следующего шага.
-  Использовать перед реализацией и после волны для сверки specs с решениями, фактическим кодом и QA;
-  не заменять code review, выполнение тестов или одобрение продукта пользователем.
+  Independently review requirements, roadmaps and OpenSpec changes for consistency, testability and
+  readiness for the next step. Before implementation or after a wave, compare specs with decisions,
+  actual code and QA results. Code review, test execution and user approval remain separate.
 ---
 
 # Spydell Spec Review

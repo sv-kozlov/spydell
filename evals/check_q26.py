@@ -165,8 +165,8 @@ async def check(source, root, command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True, help="Корень CARDIO")
-    parser.add_argument("--spydell", default="spydell", help="Проверяемая команда")
+    parser.add_argument("--root", type=Path, required=True, help="CARDIO project root")
+    parser.add_argument("--spydell", default="spydell", help="Command to check")
     args = parser.parse_args()
     command = shutil.which(args.spydell)
     if not command:

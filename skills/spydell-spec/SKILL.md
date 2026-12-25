@@ -1,8 +1,8 @@
 ---
 name: spydell-spec
 description: >-
-  Подготовить спецификацию, PRD или изменение OpenSpec, обновить связанные документы либо составить tasks.md
-  с зависимостями. Остановиться на заказанном документе без реализации и публикации.
+  Write a specification, PRD or OpenSpec change, update related documents or prepare tasks.md with
+  dependencies. Stop at the requested document without implementing or publishing it.
 ---
 
 # Подготовка пакета

@@ -1,8 +1,8 @@
 ---
 name: spydell-grilling
 description: >-
-  Уточнить требования с владельцем и выбрать правила поведения продукта. Разобрать опыт человека и развилки решения,
-  вести сквозные номера вопросов и записать ответы в карту Spydell.
+  Clarify requirements with the owner and decide product behavior. Explore real experiences and decision
+  branches, keep question numbers consistent across rounds and record answers in the Spydell map.
 ---
 
 # Spydell Grilling

@@ -308,12 +308,14 @@ class Interfaces(unittest.TestCase):
             async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
                 server = (await client.initialize()).serverInfo
                 self.assertEqual(server.version, f"{version}+{running['build']}")
-                self.assertEqual(
-                    {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run", "show_interview"},
-                )
+                from evals.check_codex_mcp import REQUIRED
 
-                card = next(t for t in (await client.list_tools()).tools if t.name == "show_interview")
+                tools = {t.name: t for t in (await client.list_tools()).tools}
+                self.assertEqual(set(tools), REQUIRED)
+                for tool in tools.values():
+                    self.assertTrue(tool.description)
+                    self.assertNotRegex(tool.description, r"[А-Яа-яЁё]")
+                card = tools["show_interview"]
                 self.assertTrue(card.annotations.readOnlyHint)
                 self.assertEqual(card.meta["openai/ui"]["preferredModelDisplayMode"], "inline")
                 uri = card.meta["ui"]["resourceUri"]

@@ -1,7 +1,7 @@
 {
   "name": "spydell",
-  "version": "0.11.0",
-  "description": "Spydell и OpenSpec. Пять основных навыков, двенадцать специалистов и общая библиотека методик для анализа, реализации и проверки.",
+  "version": "0.11.1",
+  "description": "Plan and deliver OpenSpec changes with five core skills, twelve specialists and shared guides for design, implementation and QA.",
   "author": {
     "name": "sv-kozlov",
     "url": "https://github.com/sv-kozlov"
@@ -28,8 +28,8 @@
     "logo": "./assets/spydell.svg",
     "logoDark": "./assets/spydell.svg",
     "composerIcon": "./assets/spydell.svg",
-    "shortDescription": "Планирование очереди, MVP и работа с OpenSpec",
-    "longDescription": "Ведущий использует утилиту Spydell для выбора следующего MVP и параллельных задач. Spydell ведёт инициативу от общего представления через прояснение аспектов к требованиям, roadmap по волнам и срезам OpenSpec; дополнительно — критический стресс-тест, дизайн и ревью интерфейсов, работа с Pencil, план оценки, архитектура ПО и диаграммы C4, системный анализ, оценка ИИ-агентов, разрешение противоречий по ТРИЗ и пользовательское тестирование.",
+    "shortDescription": "Plan the next MVP and manage OpenSpec changes",
+    "longDescription": "Spydell connects product decisions to requirements, tasks and test results. Plan parallel work, review architecture and UI designs, implement changes with tests, and check acceptance on a specific build. Use the local CLI or MCP server to find relevant project context and track what still needs verification.",
     "developerName": "sv-kozlov",
     "category": "Productivity",
     "capabilities": [
@@ -39,9 +39,9 @@
     ],
     "websiteURL": "https://github.com/sv-kozlov/spydell",
     "defaultPrompt": [
-      "Спланируй ближайший цикл по открытым пакетам OpenSpec. Что сделать первым и что можно вести параллельно?",
-      "Используй spydell: разверни идею в концепцию, затем обсудим открытые аспекты.",
-      "Используй spydell-roadmap для согласованных требований."
+      "Plan the next cycle across open OpenSpec changes. What comes first and what can run in parallel?",
+      "Use Spydell to turn my idea into a concept and identify open questions.",
+      "Use spydell-roadmap to plan delivery from the agreed requirements."
     ],
     "screenshots": []
   },

@@ -1,8 +1,8 @@
 ---
 name: spydell-architecture
 description: >-
-  Исследовать устройство программного проекта по исходникам, владельцев файлов, импорты и зависимости модулей.
-  Построить C4, проверить ограничения кода или подготовить модель Arch, LikeC4 и Easement.
+  Analyze architecture from source code, file ownership, imports and module dependencies. Build C4
+  diagrams, check code constraints or prepare models for Arch, LikeC4 and Easement.
 ---
 
 # Архитектура проекта

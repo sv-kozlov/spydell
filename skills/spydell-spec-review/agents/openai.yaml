@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell Spec Review"
-  short_description: "Ревью спецификаций и готовности волн"
-  default_prompt: "Используй $spydell-spec-review для независимой проверки спецификаций и предпосылок следующей волны."
+  short_description: "Check specs for consistency and readiness"
+  default_prompt: "Use $spydell-spec-review. Independently review the specs and prerequisites for the next wave."

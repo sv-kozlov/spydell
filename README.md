@@ -1,64 +1,66 @@
 # Spydell
 
+**English** · [Русский](README.ru.md)
+
 <img src="assets/spydell.svg" width="80" height="80" align="right" alt="">
 
-**Spydell — навыки и локальная утилита для совместной разработки с ИИ-агентами.**
+**Spydell combines agent skills with a local CLI for teams building software with AI.**
 
-Spydell связывает требования с задачами, кодом и результатами проверок.
-Даже через месяц в новом чате можно выяснить, зачем нужна функция, почему команда выбрала это решение и как его проверили.
+Spydell links requirements to tasks, code and test results. Open a new chat a month later and you can still find out why a feature exists, what the team decided and how they tested it.
 
-[Как это работает](#как-это-работает) · [Пример](#пример-повторное-сохранение) · [Быстрый старт](#быстрый-старт) · [Навыки](#специалисты) · [Документация](#состав)
+[How it works](#how-it-works) · [Example](#what-happens-when-you-retry-a-save) · [Quick start](#quick-start) · [Skills](#specialists) · [Documentation](#project-guide)
 
-## Как это работает
+## How it works
 
-Начать можно с идеи, готовой спецификации или ошибки в работающем проекте.
-Агент с навыком [`spydell`](skills/spydell/SKILL.md) сначала ищет ответы в коде и документах.
-Если есть несколько вариантов, он показывает последствия каждого и уточняет, что подходит команде.
+Start with an idea, a finished spec or a bug in an existing project.
+An agent using [`spydell`](skills/spydell/SKILL.md) checks the code and project documents first.
+When the team needs to make a choice, the agent explains the trade-offs and asks which option fits.
 
 ```mermaid
 flowchart LR
-    B([Цель и критерии])
-    B --> C[Код и тесты]
-    C --> D{Проверка}
-    D -->|Успех| E([Приёмка])
-    D -->|Дефект| C
-    D -->|Нужны уточнения| B
+    B([Goal and criteria])
+    B --> C[Code and tests]
+    C --> D{Verify}
+    D -->|Pass| E([Acceptance])
+    D -->|Bug| C
+    D -->|Needs clarification| B
     style B fill:#5140c8,color:#fff,stroke:#9589ff
     style E fill:#87efe0,color:#102f3c,stroke:#26b8ab
 ```
 
-| Вопрос команды | Что делает Spydell | Что остаётся в проекте |
+| Team question | What Spydell does | What the team gets |
 | --- | --- | --- |
-| О чём договорились? | Сверяет [выводы интервью](skills/spydell/references/dialogue.md#сигналы-в-черновике) со словами участников. Отделяет решения от предположений | Карта решений и открытых вопросов |
-| Как понять, что функция работает? | Разбирает обычный сценарий, ошибки и восстановление. Сверяет требования с архитектурой | Спецификация с примерами и план проверок |
-| Что можно делать параллельно? | Проверяет зависимости задач и находит пересечения по файлам и ресурсам | Очередь задач с критериями готовности |
-| Что готово в этой сборке? | Сверяет изменения в коде, замечания ревью и результаты тестов с требованиями | Отчёт о приёмке с дефектами и пропущенными проверками |
+| What did we agree on? | Checks [interview notes](skills/spydell/references/dialogue.md#сигналы-в-черновике) against what people said. Separates decisions from assumptions | A map of decisions and open questions |
+| How can we tell if it works? | Walks through normal use, failures and recovery. Checks requirements against the architecture | A spec with examples and a test plan |
+| What can we do in parallel? | Checks dependencies and flags tasks that share files or resources | A work queue with completion criteria |
+| What's ready in this build? | Compares code changes, review findings and test results with the requirements | An acceptance report listing defects and gaps in coverage |
 
-## Пример. Повторное сохранение
+## What happens when you retry a save?
 
-> Пользователь нажал «Сохранить». Сервер записал текст, но ответ потерялся.
-> Что произойдёт после нажатия «Повторить»?
+> Someone clicks **Save**. The server stores the text, but the reply never arrives.
+> What happens when they click **Retry**?
 
-Команда договаривается, что **в списке должна остаться одна запись с исходным текстом**.
+The team agrees on one observable outcome. **The list must contain exactly one entry with the original text.**
 
-1. Разработчик пишет тест, который воспроизводит ошибку, а затем исправляет код (TDD). Интеграционный тест проверяет число записей в хранилище.
-2. Сквозной тест (E2E) воспроизводит потерю ответа и повторное сохранение.
-3. На общей сборке инженер QA выполняет [сценарий](tests/fixtures/testing/case.yaml) в браузере. После повтора он открывает список, считает записи и сверяет текст.
+1. The developer writes a test that reproduces the bug, then fixes the code (TDD). An integration test counts the stored records.
+2. An end-to-end test (E2E) simulates the missing reply and retries the save.
+3. A QA engineer follows the [test case](tests/fixtures/testing/case.yaml) in a browser on the integrated build. After retrying, they open the list, count the entries and check the text.
 
-А если E2E прошёл, но в браузере остановились на сообщении «Сохранено»?
-В [примере из проекта](tests/fixtures/testing) для приёмки нужны две отдельные проверки. Вот что показывает команда `spydell test status`.
+What if the E2E test passed, but the browser check stopped at the “Saved” message?
+The [sample project](tests/fixtures/testing) requires two independent checks. Here's how `spydell test status` reports the difference.
 
-| Результат на общей сборке | Прошло проверок | Сценарий подтверждён? |
+| Result on the integrated build | Checks passed | Scenario verified? |
 | --- | :---: | --- |
-| E2E прошёл, в браузере пропустили повторное открытие записи | 1 из 2 | Нет, остался шаг в карточке `Q01` |
-| E2E прошёл, в браузере сверили и число записей, и текст | 2 из 2 | Да |
+| E2E passed. The browser check skipped reopening the entry | 1 of 2 | No, a step in `Q01` is still open |
+| E2E passed. The browser check confirmed both the count and the text | 2 of 2 | Yes |
 
-Из одной карточки YAML утилита [собирает лист для QA и задание агенту](docs/testing-render.md).
-В каждом шаге указано, что сделать и что увидеть. На [учебном стенде](tests/direct/README.md) этот же сценарий можно пройти вручную или запустить в Playwright.
+Spydell generates a [QA checklist and an agent assignment](docs/testing-render.md) from the same YAML file.
+Each step says what to do and what to look for. Try the [sample app](tests/direct/README.md) by hand or run the scenario with Playwright.
 
-## Быстрый старт
+## Quick start
 
-Для установки нужен доступ к репозиторию `sv-kozlov/spydell`. Выберите свой клиент.
+You'll need access to `sv-kozlov/spydell`. Choose your client below.
+The linked setup guides and most project references are in Russian.
 
 <details>
 <summary><strong>Codex</strong></summary>
@@ -68,7 +70,7 @@ codex plugin marketplace add sv-kozlov/spydell
 codex plugin add spydell@spydell
 ```
 
-Плагин подключает сервер MCP. Для запуска нужны `python3` и `uv` в PATH. [Настройка Codex](INSTALL.md#codex)
+The plugin connects the MCP server. Make sure `python3` and `uv` are on your PATH. [Codex setup](INSTALL.md#codex)
 
 </details>
 
@@ -80,83 +82,83 @@ claude plugin marketplace add sv-kozlov/spydell
 claude plugin install spydell@spydell
 ```
 
-[Настройка Claude Code](INSTALL.md#claude-code)
+[Claude Code setup](INSTALL.md#claude-code)
 
 </details>
 
-Для [других агентов](INSTALL.md#другие-агенты) можно установить навыки отдельно.
-Для работы со спецификациями установите [OpenSpec CLI](INSTALL.md#3-openspec-cli) и [подключите схемы Spydell](INSTALL.md#4-подключить-spydell-к-проекту).
-Агенту нужен доступ к утилите через MCP или [командную строку](INSTALL.md#утилита-spydell).
+For [other agents](INSTALL.md#другие-агенты), install the skills separately.
+To work with specs, install the [OpenSpec CLI](INSTALL.md#3-openspec-cli) and [configure the Spydell schemas](INSTALL.md#4-подключить-spydell-к-проекту).
+Give the agent access to Spydell through MCP or the [command line](INSTALL.md#утилита-spydell).
 
-Откройте новую сессию в проекте и попробуйте один из запросов.
+Open a new session in your project and try one of these prompts.
 
-> **Есть идея.** Spydell, хотим, чтобы при обрыве связи черновик не пропадал. Что нужно решить до разработки?
+> **Starting with an idea?** Spydell, we want drafts to survive a lost connection. What do we need to decide before we start coding?
 
-> **Уже есть код.** Spydell, где сейчас сохраняется черновик? Что произойдёт при повторе? Пока только разбор.
+> **Already have code?** Spydell, where do we store drafts today? What happens on retry? Just investigate for now.
 
-> **Пора проверять.** Spydell, какие сценарии подтверждены на этой сборке? Что ещё нужно пройти в браузере?
+> **Ready to test?** Spydell, which scenarios have we verified on this build? What still needs a browser check?
 
-## Работа в команде
+## Working as a team
 
-### Как продолжить работу через месяц?
+### How do we pick up where we left off?
 
-В [карте проекта](docs/reader.md#инициализация-проекта) записана цель. В карте инициативы (`map.md`) есть принятые решения, открытые вопросы и следующий шаг.
-В `openspec/changes/` лежат спецификации и задачи по каждому изменению.
-[В существующем проекте](skills/spydell/references/existing-project.md) документы остаются на своих местах. Агент добавляет в карту ссылки на них.
+The [project map](docs/reader.md#инициализация-проекта) records the goal. The initiative map (`map.md`) tracks decisions, open questions and the next step.
+Each change has its own specs and tasks in `openspec/changes/`.
+In an [existing project](skills/spydell/references/existing-project.md), the agent links to documents where they already live.
 
-Утилита [собирает для исполнителя](docs/reader.md#поручение-задачи) критерии задачи, нужные фрагменты кода и инструкции.
-В новой сессии можно продолжить работу без пересказа всей переписки.
+Spydell [prepares an assignment](docs/reader.md#поручение-задачи) with the task criteria, relevant code excerpts and instructions.
+A new agent can start without reading the whole conversation.
 
-### Что можно поручить агенту?
+### How much can we delegate?
 
-Можно ограничиться планом или заказать реализацию с тестами и [независимым ревью](skills/spydell/references/wave-review.md).
-Для [автономной работы](skills/spydell/references/autonomy.md) команда заранее согласует объём и условия остановки.
-Внешние и необратимые действия требуют отдельного разрешения в сессии, где их выполняют.
+Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
+For [autonomous work](skills/spydell/references/autonomy.md), agree on scope and stopping conditions first.
+External or irreversible actions require explicit permission in the session that performs them.
 
-### Что работает без модели?
+### What runs without a model?
 
-Локальная утилита читает документы и проверяет зависимости. Она запускает [разрешённые наборы тестов](docs/testing-permission.md) и принимает результаты из CI.
-Агент получает доступ к этим проверкам через MCP.
+The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
+Agents can access the same checks through MCP.
 
-| Команда из корня проекта | Результат |
+| Command from the project root | Result |
 | --- | --- |
-| `spydell check next` | [Следующая задача](docs/reader.md#очередь-проекта) или черновик очереди, если приоритетов пока нет |
-| `spydell dashboard` | [Живой дашборд](docs/reader.md#живой-дашборд) с деревом проекта, документами и схемами в браузере |
-| `spydell test plan --change retry-save` | [План проверок](docs/testing.md) без запуска тестов |
-| `spydell test status --change retry-save --build build-18` | [Сводка по сборке](docs/testing-report.md) с результатами и пробелами |
+| `spydell check next` | The [next task](docs/reader.md#очередь-проекта) or a draft queue if priorities are still open |
+| `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
+| `spydell test plan --change retry-save` | The [test plan](docs/testing.md) without running tests |
+| `spydell test status --change retry-save --build build-18` | A [build summary](docs/testing-report.md) with results and outstanding checks |
 
-В примерах `retry-save` — имя изменения в OpenSpec, `build-18` — номер сборки. Подставьте свои значения.
+Replace `retry-save` with your OpenSpec change name and `build-18` with your build ID.
 
-## Специалисты
+## Specialists
 
-Ведущий агент подбирает навыки под задачу. Каждый можно вызвать напрямую.
+The lead agent selects skills for each task. You can also call any skill directly.
 
 <details>
-<summary>Все 12 специалистов</summary>
+<summary>All 12 specialists</summary>
 
-| Задача | Навык |
+| Task | Skill |
 | --- | --- |
-| Разобрать спорный случай на примерах | [`spydell-grilling`](skills/spydell-grilling/SKILL.md) |
-| Провести интервью в удобном темпе и сверить выводы с собеседником | [`spydell-interviewer`](skills/spydell-interviewer/SKILL.md) |
-| Договориться, что означают термины в продукте и коде | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
-| Найти слабые места в предложении по явной просьбе команды | [`spydell-critic`](skills/spydell-critic/SKILL.md) |
-| Разбить работу на этапы и учесть зависимости | [`spydell-roadmap`](skills/spydell-roadmap/SKILL.md) |
-| Восстановить архитектуру по коду и проверить связи модулей | [`spydell-architecture`](skills/spydell-architecture/SKILL.md) |
-| Сверить требования, технические решения и задачи | [`spydell-spec-review`](skills/spydell-spec-review/SKILL.md) |
-| Спроектировать экраны и состояния компонентов | [`spydell-ui-design`](skills/spydell-ui-design/SKILL.md) |
-| Подготовить макет в Pencil и связать его с дизайн-системой | [`spydell-pencil`](skills/spydell-pencil/SKILL.md) |
-| Проверить удобство интерфейса и сравнить его с макетом | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
-| Подготовить сценарии, [коллекцию API](skills/spydell-qa/references/api.md) и проверить сборку | [`spydell-qa`](skills/spydell-qa/SKILL.md) |
-| Разобрать причины переделок и предложить изменения в работе команды | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
+| Resolve a product decision using real examples | [`spydell-grilling`](skills/spydell-grilling/SKILL.md) |
+| Adapt an interview to the participant and confirm what they meant | [`spydell-interviewer`](skills/spydell-interviewer/SKILL.md) |
+| Define domain terms for the product and code | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
+| Stress-test a proposal on explicit request | [`spydell-critic`](skills/spydell-critic/SKILL.md) |
+| Plan delivery stages and dependencies | [`spydell-roadmap`](skills/spydell-roadmap/SKILL.md) |
+| Map the architecture from source and check module dependencies | [`spydell-architecture`](skills/spydell-architecture/SKILL.md) |
+| Check that requirements, design decisions and tasks agree | [`spydell-spec-review`](skills/spydell-spec-review/SKILL.md) |
+| Design screens and component states | [`spydell-ui-design`](skills/spydell-ui-design/SKILL.md) |
+| Create a Pencil mockup and link it to the design system | [`spydell-pencil`](skills/spydell-pencil/SKILL.md) |
+| Review usability and compare the interface with its mockup | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
+| Prepare scenarios and an [API collection](skills/spydell-qa/references/api.md), then test the build | [`spydell-qa`](skills/spydell-qa/SKILL.md) |
+| Find out what caused rework and suggest changes to the team's process | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
 
 </details>
 
-## Состав
+## Project guide
 
-| Часть проекта | Где посмотреть |
+| Area | Resources |
 | --- | --- |
-| Основные навыки | Ведение проекта [`spydell`](skills/spydell/SKILL.md) · Спецификации [`spydell-spec`](skills/spydell-spec/SKILL.md) · Планирование [`spydell-plan`](skills/spydell-plan/SKILL.md) · Реализация [`spydell-implement`](skills/spydell-implement/SKILL.md) · Приёмка [`spydell-verify`](skills/spydell-verify/SKILL.md) |
-| Схемы и шаблоны OpenSpec | [Устройство проекта](docs/spydell-openspec-setup.md) · [Схемы](openspec/schemas) · [Установщик](install.py) |
-| Утилита и плагины | [CLI и MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
-| Разработка и проверка | [Инженерный справочник](skills/spydell/references/engineering.md) · [Выбор тестов](skills/spydell/references/test-strategy.md) · [Внешнее ревью](docs/review.md) · [Анализ опыта](docs/experience.md) |
-| Методы и источники | [Прикладные методы](skills/spydell/references/methods/index.md) · [Навыки Мэтта Покока](https://github.com/mattpocock/skills) · [Авторы и лицензии](NOTICE.md) |
+| Core skills | Lead [`spydell`](skills/spydell/SKILL.md) · Specifications [`spydell-spec`](skills/spydell-spec/SKILL.md) · Planning [`spydell-plan`](skills/spydell-plan/SKILL.md) · Implementation [`spydell-implement`](skills/spydell-implement/SKILL.md) · Acceptance [`spydell-verify`](skills/spydell-verify/SKILL.md) |
+| OpenSpec schemas and templates | [Project setup](docs/spydell-openspec-setup.md) · [Schemas](openspec/schemas) · [Installer](install.py) |
+| CLI and plugins | [CLI and MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
+| Development and testing | [Engineering guide](skills/spydell/references/engineering.md) · [Test selection](skills/spydell/references/test-strategy.md) · [External review](docs/review.md) · [Learning from past work](docs/experience.md) |
+| Methods and credits | [Practical methods](skills/spydell/references/methods/index.md) · [Matt Pocock's skills](https://github.com/mattpocock/skills) · [Credits and licenses](NOTICE.md) |

@@ -1,9 +1,9 @@
 ---
 name: spydell-roadmap
 description: >-
-  Строить и уточнять roadmap инициативы из концепции, решений и требований: эпики, срезы, причинные зависимости,
-  волны и условия параллельной реализации. Использовать также для перепланирования по результатам предыдущей волны;
-  не подменять карту решений Wayfinder или технические tasks OpenSpec.
+  Build an initiative roadmap from the concept, decisions and requirements. Identify epics, slices,
+  causal dependencies, delivery waves and conditions for parallel work. Replan after a wave. Keep
+  Wayfinder decision maps and technical OpenSpec tasks separate.
 ---
 
 # Spydell Roadmap

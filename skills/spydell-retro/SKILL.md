@@ -1,10 +1,10 @@
 ---
 name: spydell-retro
 description: >-
-  Разбирать прошедшую сессию или волну и превращать уроки в улучшения: механизмы проекта, кандидаты и редкие issue
-  для навыков Spydell и, когда в этом появляется смысл, предложения новых навыков проекта. Использовать в конце работы, если владелец
-  поправлял агента, находки опровергались, команда или вывод оказались неверными, была переделка или повторный вопрос;
-  по просьбе «ретро» и на шаге уроков приёмки волны. Без таких сигналов не запускать.
+  Review a past session or wave on request, at the lessons step of wave acceptance, or after
+  corrections, disproved findings, wrong commands or conclusions, rework or repeated questions. Use
+  these triggers to propose project improvements, lessons for Spydell, occasional issues and new project
+  skills when warranted.
 ---
 
 # Spydell Retro

@@ -1,8 +1,8 @@
 ---
 name: spydell-glossary
 description: >-
-  Сформировать или пересмотреть предметный глоссарий Spydell, определить границы понятий DDD,
-  разобрать синонимы и разные значения одного слова. Работает и до создания пакета OpenSpec.
+  Create or revise the domain glossary. Define DDD concept boundaries, reconcile synonyms and
+  distinguish different meanings of the same term, even before an OpenSpec change exists.
 ---
 
 # Формирование глоссария

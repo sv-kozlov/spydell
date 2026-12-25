@@ -1,11 +1,11 @@
 ---
 name: spydell
 description: >-
-  Вести инициативу, исследовать идею, завершить, синхронизировать или архивировать изменение OpenSpec.
-  Отдельная проверка избыточности решений и объёма изменений от коммита и upstream.
-  Редактура текста для людей с сохранением фактов.
-  ТРИЗ для конфликта требований, когда нужны оба свойства. Системный анализ обратных связей, задержек и каскадных рисков.
-  Проектирование ИИ-агентов, их полномочий и контроля человеком, выбор между агентом, правилами и скриптом. Оценка полезности процесса или продукта, план сравнения затрат и эффекта.
+  Lead an initiative, explore an idea, or complete, sync or archive an OpenSpec change. Review scope and
+  overengineering against a commit or upstream. Edit prose for clarity while preserving facts. Apply
+  TRIZ to conflicting requirements. Analyze feedback loops, delays and cascading risks. Design AI
+  agents, permissions and human oversight, or choose between agents, rules and scripts. Assess product
+  or process value and plan how to compare costs and benefits.
 ---
 
 # Spydell

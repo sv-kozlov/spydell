@@ -1,8 +1,8 @@
 ---
 name: spydell-verify
 description: >-
-  Проверить приёмку уже реализованного пакета Spydell. Сверить изменения кода с требованиями и результатами QA,
-  разделить подтверждённые исходы, дефекты и пробелы проверки.
+  Verify acceptance of an implemented Spydell change. Compare the code changes with requirements and QA
+  results. Separate confirmed outcomes, defects and gaps in testing.
 ---
 
 # Проверка результата

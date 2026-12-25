@@ -1,9 +1,9 @@
 ---
 name: spydell-qa
 description: >-
-  Планировать и проводить пользовательское тестирование по сборке. Готовить стратегию, тест-кейсы,
-  карточки QA для человека и агента, исполняемые коллекции API и отчёт о дефектах.
-  Проверять ветку или волну, воспроизводить сбои и перепроверять исправления.
+  Plan and run user acceptance tests on a build. Prepare a test strategy, test cases, QA cards for
+  humans and agents, runnable API collections and defect reports. Test a branch or wave of changes,
+  reproduce failures and retest fixes.
 ---
 
 # Spydell QA

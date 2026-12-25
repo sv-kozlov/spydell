@@ -1,9 +1,9 @@
 ---
 name: spydell-pencil
 description: >-
-  Использовать, когда нужно напрямую открыть, изменить, сохранить или проверить макет в Pencil (pen.dev), файл
-  `.pen` или библиотеку `.lib.pen`. Также при передаче фрейма из Pencil и проверке связей экземпляра с библиотекой.
-  Переносить правила и токены между Pencil и `DESIGN.md`.
+  Open, edit, save or inspect a design directly in Pencil (pen.dev), a .pen file or a .lib.pen library.
+  Hand off a Pencil frame, check instance links to a library or transfer rules and tokens between Pencil
+  and DESIGN.md.
 ---
 
 # Работа с макетом в Pencil

@@ -1,8 +1,8 @@
 ---
 name: spydell-ui-review
 description: >-
-  Проводить UI-ревью макета перед передачей во фронтенд или сверять реализованный экран
-  с утверждённым дизайном. Проверять визуальную вложенность, состояния, компоненты и компонентные токены.
+  Review a mockup before frontend handoff or compare an implemented screen with the approved design.
+  Check visual hierarchy, states, components and component tokens.
 ---
 
 # Ревью интерфейса

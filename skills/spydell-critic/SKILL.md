@@ -1,6 +1,9 @@
 ---
 name: spydell-critic
-description: Проводить доказательный и жёсткий стресс-тест существующей постановки задачи, требований, проектного предложения или RFC, сначала усиливая идею, затем пытаясь её опровергнуть. Использовать по явным запросам «спайделл критик», «критический анализ проекта», «разнеси proposal/RFC», «стресс-тест проекта» и `spydell critic`; не использовать для нейтральной разработки документа или обычной проверки кода.
+description: >-
+  Stress-test an existing problem statement, requirements, project proposal or RFC on explicit request.
+  Strengthen the case first, then try to disprove it with evidence. Reserve this role for adversarial
+  critique, outside routine drafting and code review.
 ---
 
 # Spydell Critic

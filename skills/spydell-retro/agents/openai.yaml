@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell Retro"
-  short_description: "Уроки: улучшения проекта, кандидаты и редкие issue для Spydell, новые навыки проекта"
-  default_prompt: "Используй $spydell-retro, чтобы разобрать прошедшую сессию и предложить улучшения проекта, навыков Spydell и новые навыки проекта."
+  short_description: "Turn rework and corrections into project improvements"
+  default_prompt: "Use $spydell-retro. Review the session and suggest project improvements, changes to Spydell skills or new project skills."

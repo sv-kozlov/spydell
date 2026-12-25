@@ -203,7 +203,7 @@ def _create_maps(project, folder):
             'project_name': name, 'goal': goal, 'sources': [path for path, _ in sources],
             'planning_root': str(root), 'project_root': str(project.root),
             'lock': 'docs/.spydell/.resources.lock', 'storage': policy,
-            'next': ('Сверить найденные цели и уточнить противоречие с владельцем.'
+            'next': ('Compare the goals and resolve the conflict with the owner.'
                      if goal['status'] == 'conflict' else
-                     'Сверить источники и имеющееся подтверждение; уточнить важные пробелы у владельца.'),
+                     'Review sources and prior confirmations. Ask the owner about material gaps.'),
             'issues': issues, 'complete': not issues, 'confirmation': 'unknown'}

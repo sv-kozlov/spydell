@@ -21,26 +21,25 @@ def format_pi(view, *, root=None, files=None, role=None, session=None, recipient
 
 
 def format_init(result):
-    goals = {"missing": "не найдена", "declared": "найдена", "conflict": "есть расхождения"}
+    goals = {"missing": "missing", "declared": "found", "conflict": "conflicting sources"}
     storage = result['storage']
-    statuses = dict(created='создан', updated='обновлён', unchanged='без изменений')
-    lines = [f"Проект: {result['project_name']}",
-             f"Карта проекта: {result['product_map']}",
-             f"Карты: {', '.join(result['maps'])}",
-             f"Создано документов: {', '.join(result['created']) or 'нет'}",
-             f".gitignore — {statuses[storage['gitignore']]}",
-             f"Для Git — {', '.join(storage['shared'])}, кроме локальных файлов.",
-             f"Только локально — {', '.join(storage['local'])}.",
-             f"По умолчанию локально — {', '.join(storage['generated'])}.",
-             f"Цель: {goals[result['goal']['status']]}; подтверждение не проверено.",
-             f"Дальше: {result['next']}"]
-    lines.extend('Требует внимания: ' + issue for issue in result['issues'])
+    lines = [f"Project: {result['project_name']}",
+             f"Project map: {result['product_map']}",
+             f"Maps: {', '.join(result['maps'])}",
+             f"Created documents: {', '.join(result['created']) or 'none'}",
+             f".gitignore: {storage['gitignore']}",
+             f"Track in Git: {', '.join(storage['shared'])}, excluding local files.",
+             f"Local only: {', '.join(storage['local'])}.",
+             f"Local by default: {', '.join(storage['generated'])}.",
+             f"Goal: {goals[result['goal']['status']]}. Confirmation not checked.",
+             f"Next: {result['next']}"]
+    lines.extend('Needs attention: ' + issue for issue in result['issues'])
     info = result.get("delegation", {})
-    for purpose, title in (("review", "Внешнее ревью"), ("tasks", "Внешнее исполнение")):
+    for purpose, title in (("review", "External review"), ("tasks", "External agent")):
         if purpose in info:
             state = info[purpose]
             lines.append(title + " — " + (state["question"] or (
-                "не требуется" if state["status"] == "unavailable" else state["selected"]["agent"])))
+                "not required" if state["status"] == "unavailable" else state["selected"]["agent"])))
     return '\n'.join(lines)
 
 
@@ -60,19 +59,19 @@ async def serve(reader):
     @server.list_tools()
     async def tools():
         descriptions = {
-            "test_run": "Запустить локально разрешённый набор на выбранном стенде.",
-            "test_record": "Сохранить локальные наблюдения без запуска.",
-            "test_query": "Прочитать план проверок проекта без запуска.",
-            "init": "Создать недостающие карты Spydell и дополнить .gitignore локальными исключениями.",
-            "ids_export": "Собрать ведомость идентификаторов, созданных утилитой, для сравнения копий проекта.",
-            "config_check": "Проверить локальную конфигурацию OpenSpec и доступность указанных внешних хранилищ без загрузки.",
-            "bundle_create": "Создать связанные ресурсы и строки матрицы как восстанавливаемый набор.",
-            "transaction_recover": "Восстановить исходные документы после прерванной записи набора.",
-            "move_preview": "Показать перенос задачи, требования или проверки и изменения прямых ссылок.",
-            "move_apply": "Применить ранее просмотренный перенос после повторной сверки редакции.",
-            "ids_compare": "Сравнить две ведомости и показать конфликты назначенных идентификаторов.",
-            "ask": "Найти контекст и источники в проекте. paths — относительные пути, previous — версия ответа для той же session и recipient.",
-            "execute": "Проверки и выборка проекта; questions, resource и resource_edit записывают подготовленные документы.",
+            "test_run": "Run a locally authorized test suite in the selected environment.",
+            "test_record": "Import test runs or record observations locally without running tests.",
+            "test_query": "Read test plans, QA cards, results and reports without running tests.",
+            "init": "Create missing Spydell maps and add local exclusions to .gitignore.",
+            "ids_export": "Export IDs assigned by Spydell to compare project copies.",
+            "config_check": "Check local OpenSpec settings and the availability of configured external stores without downloading data.",
+            "bundle_create": "Write linked resources and matrix rows as one recoverable bundle.",
+            "transaction_recover": "Restore the original documents after an interrupted bundle write.",
+            "move_preview": "Preview a task, requirement or check move and the affected direct links.",
+            "move_apply": "Recheck the revision and apply a previously previewed move.",
+            "ids_compare": "Compare two ID inventories and report assignment conflicts.",
+            "ask": "Find project context and sources. Use relative paths. For previous, supply the response version for the same session and recipient.",
+            "execute": "Check the project and retrieve context. The questions, resource and resource_edit operations write prepared documents.",
         }
         return [
             types.Tool(
@@ -112,47 +111,60 @@ async def serve(reader):
 
 def parser():
     cli = argparse.ArgumentParser(
-        prog="spydell", description="Инициализация и ведение проекта через Spydell"
+        prog="spydell", description="Set up and manage a project with Spydell"
     )
-    cli.add_argument("--root", type=Path, default=Path.cwd(), help="Корень исходников")
+    cli.add_argument("--root", type=Path, default=Path.cwd(), help="Source code root")
     cli.add_argument(
         "--planning-root",
         type=Path,
-        help="Корень проекта OpenSpec, если хранится отдельно",
+        help="OpenSpec project root if stored separately",
     )
-    cli.add_argument("--store", help="Явно выбранное хранилище OpenSpec")
+    cli.add_argument("--store", help="OpenSpec store to use")
     commands = cli.add_subparsers(dest="command", required=True)
     from .experience.cli import configure as configure_experience
     from .review import configure
 
-    dashboard = commands.add_parser("dashboard", help="Живой дашборд проекта в браузере")
-    dashboard.add_argument("--port", type=int, default=0, help="Локальный порт (по умолчанию свободный)")
-    dashboard.add_argument("--no-open", action="store_true", help="Только напечатать адрес и запустить сервер")
-    dashboard.add_argument("--usage", help="Журнал расхода JSONL относительно --planning-root")
+    dashboard = commands.add_parser("dashboard", help="Open the live project dashboard in a browser")
+    dashboard.add_argument("--port", type=int, default=0, help="Local port (default: an available port)")
+    dashboard.add_argument("--no-open", action="store_true", help="Start the server and print its URL without opening a browser")
+    dashboard.add_argument("--usage", help="JSONL usage log relative to --planning-root")
     dashboard.add_argument("--editor", choices=("auto", "vscode", "cursor", "none"), default="auto",
-                           help="Ссылки на документы в редакторе")
+                           help="Open document links in this editor")
 
-    snapshot = dashboard.add_argument_group("Снимок инициативы")
-    snapshot.add_argument("--snapshot", type=Path, metavar="DIR", help="Выгрузить HTML и JSON по карте инициативы")
-    snapshot.add_argument("--repo", type=Path, action="append", help="Корень с OpenSpec, можно указать несколько")
-    snapshot.add_argument("--out", type=Path, help="Путь к HTML")
-    snapshot.add_argument("--json", dest="json_path", type=Path, help="Путь к JSON")
-    snapshot.add_argument("--no-openspec", action="store_true", help="Собрать снимок только по файлам")
+    snapshot = dashboard.add_argument_group("Initiative snapshot")
+    snapshot.add_argument("--snapshot", type=Path, metavar="DIR", help="Export HTML and JSON from the initiative map")
+    snapshot.add_argument("--repo", type=Path, action="append", help="OpenSpec root (repeat for multiple repositories)")
+    snapshot.add_argument("--out", type=Path, help="HTML output path")
+    snapshot.add_argument("--json", dest="json_path", type=Path, help="JSON output path")
+    snapshot.add_argument("--no-openspec", action="store_true", help="Build the snapshot from files only")
 
-    testing = commands.add_parser("test", help="Проверки проекта")
+    testing = commands.add_parser("test", help="Plan, run and review project tests")
     from .api import TEST_OPERATIONS, RUN_FIELDS
     requests = testing.add_subparsers(dest="operation", required=True)
-    launch = requests.add_parser("run",help="Выполнить разрешённый набор на тестовом стенде")
+    launch = requests.add_parser("run", help="Run an authorized suite in a test environment")
     launch.set_defaults(tool="test_run")
     for key in RUN_FIELDS:
         launch.add_argument("--"+key.replace("_","-"),required=True)
+    test_help = {
+        "plan": "List required checks without running them",
+        "inventory": "Find test coverage and gaps for changed files",
+        "render": "Generate QA checklists or agent assignments",
+        "status": "Check a build or look up a run request",
+        "report": "Summarize results and outstanding checks",
+        "retest": "Plan a repeat check for a defect on a new build",
+        "sync": "Preview or apply test plan updates",
+        "publish": "Preview or write an acceptance record",
+        "record": "Record observations from a test attempt",
+        "import": "Import test results from a file",
+        "reconcile": "Resolve an unfinished run and record cleanup",
+    }
     for tool, operations in TEST_OPERATIONS.items():
         for op, (required, optional) in operations.items():
             if tool=="test_record" and op in ("sync","publish"):
                 continue
-            request = requests.add_parser(op)
+            request = requests.add_parser(op, help=test_help[op])
             if op in ("sync","publish"):
-                request.add_argument("--write",action="store_true")
+                request.add_argument("--write", action="store_true", help="Apply the previewed changes")
                 if op=="publish":
                     request.add_argument("--expected",default=argparse.SUPPRESS)
             request.set_defaults(tool=tool)
@@ -169,50 +181,50 @@ def parser():
                 request.add_argument(*flags,**options)
     configure(commands)
     configure_experience(commands)
-    doctor = commands.add_parser("doctor", help="Диагностика без изменений")
-    doctor.add_argument("--change")
-    doctor.add_argument("--observations", type=Path)
+    doctor = commands.add_parser("doctor", help="Check the installation and project without making changes")
+    doctor.add_argument("--change", help="OpenSpec change to check")
+    doctor.add_argument("--observations", type=Path, help="File containing observed client and server information")
     doctor.add_argument(
-        "--document", type=Path, action="append", default=[], dest="documents"
+        "--document", type=Path, action="append", default=[], dest="documents", help="Document to check (repeatable)"
     )
     doctor.add_argument(
-        "--skills-dir", type=Path, action="append", default=[], dest="skills"
+        "--skills-dir", type=Path, action="append", default=[], dest="skills", help="Additional skills directory (repeatable)"
     )
     for name in ("codex", "claude"):
-        doctor.add_argument(f"--{name}-config", type=Path, dest=name)
+        doctor.add_argument(f"--{name}-config", type=Path, dest=name, help=f"Path to the {name} configuration file")
 
-    docs = commands.add_parser("validate", help="Проверить карту, план или матрицу")
+    docs = commands.add_parser("validate", help="Validate a map, roadmap or traceability matrix")
     docs.add_argument("kind", choices=("map", "roadmap", "trace"))
     docs.add_argument("path", type=Path)
     docs.add_argument("--map", type=Path)
 
-    delegate = commands.add_parser("delegate", help="Проверить сохранённые ответы исполнителя без обращения к модели")
+    delegate = commands.add_parser("delegate", help="Check saved agent responses without calling a model")
     mode = delegate.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--contract", type=Path, help="Договор ведущего из файла JSON")
-    mode.add_argument("--summary", action="store_true", help="Сводка по принятым задачам и расходу")
+    mode.add_argument("--contract", type=Path, help="Lead agent contract as a JSON file")
+    mode.add_argument("--summary", action="store_true", help="Summarize accepted tasks and usage")
     delegate.add_argument("--run-tests", action="store_true",
-                          help="Запустить доверенный Python-код и тесты в копии без системной изоляции")
-    commands.add_parser("mcp", help="Локальный MCP по stdio")
-    commands.add_parser("facts", help="Сформировать отчёт по снимку тестов и условиям из stdin без модели")
-    codex = commands.add_parser("codex", help="Передать поручения JSONL в отдельную сессию Codex")
-    codex.add_argument("--model", help="Модель Codex")
+                          help="Run trusted Python code and tests in a copy without OS isolation")
+    commands.add_parser("mcp", help="Start the local MCP server over stdio")
+    commands.add_parser("facts", help="Report on a test snapshot and conditions from stdin without a model")
+    codex = commands.add_parser("codex", help="Send JSONL assignments to a separate Codex session")
+    codex.add_argument("--model", help="Codex model")
     codex.add_argument("--workspace-write", dest="writable", action="store_true",
-                       help="Разрешить запись в рабочей папке для порученной реализации")
-    init = commands.add_parser("init", help="Создать недостающие карты Spydell и дополнить .gitignore")
+                       help="Allow writes to the workspace for the assigned implementation")
+    init = commands.add_parser("init", help="Create missing project maps and update .gitignore")
     for purpose in ("review", "tasks"):
         init.add_argument("--" + purpose + "-agent", dest=purpose, nargs="+", metavar="NAME",
-                          help="Клиент [провайдер [модель]] либо off при отсутствии исполнителя")
-    init.add_argument("--json", action="store_true", dest="init_json", help="Вывести результат в JSON")
-    commands.add_parser("ids-export", help="Собрать ведомость назначенных идентификаторов")
-    bundle = commands.add_parser("bundle-create", help="Записать связанные ресурсы и матрицу")
-    bundle.add_argument("--request", type=Path, required=True, help="JSON с change, resources и matrix")
-    commands.add_parser("transaction-recover", help="Восстановить прерванную запись набора")
+                          help="Client [provider [model]] or off if no agent is available")
+    init.add_argument("--json", action="store_true", dest="init_json", help="Print the result as JSON")
+    commands.add_parser("ids-export", help="Export the inventory of assigned IDs")
+    bundle = commands.add_parser("bundle-create", help="Write linked resources and a traceability matrix")
+    bundle.add_argument("--request", type=Path, required=True, help="JSON file containing change, resources and matrix")
+    commands.add_parser("transaction-recover", help="Recover an interrupted bundle write")
     for mode in ('move-preview', 'move-apply'):
-        move = commands.add_parser(mode, help="Просмотреть или применить перенос записи")
+        move = commands.add_parser(mode, help="Preview or apply a record move")
         move.add_argument('--request', type=Path, required=True)
         if mode == 'move-apply':
             move.add_argument('--version', required=True)
-    ids_compare = commands.add_parser("ids-compare", help="Сравнить две ведомости идентификаторов")
+    ids_compare = commands.add_parser("ids-compare", help="Compare two ID inventories")
     ids_compare.add_argument("--left", type=Path, required=True)
     ids_compare.add_argument("--right", type=Path, required=True)
     for name, spec in SCHEMAS.items():
@@ -220,35 +232,35 @@ def parser():
             continue
         cmd = commands.add_parser(
             "ask" if name == "ask" else "check",
-            help="Найти сведения"
+            help="Find context and sources"
             if name == "ask"
-            else "Проверить пакет или выбрать шаг проекта через next",
+            else "Check a change or select the next project step with next",
         )
         if name == "execute":
             output = cmd.add_mutually_exclusive_group()
             output.add_argument("--answer", action="store_true",
-                                help="Вывести готовые размеры блоков question_plan без JSON")
+                                help="Print question_plan block sizes as plain text")
             output.add_argument("--pi", action="store_true",
-                                help="Подготовить поручение context или handoff для Pi")
-            output.add_argument("--delegate", action="store_true", help="Подготовить поручение любого клиента в JSON")
+                                help="Prepare a context or handoff assignment for Pi")
+            output.add_argument("--delegate", action="store_true", help="Prepare a JSON assignment for any client")
             from .handoff import ROLES
 
             cmd.add_argument("--role", choices=ROLES)
             cmd.add_argument("--agent-files", "--pi-files", dest="pi_files", metavar="JSON",
-                             help="Список доступных файлов и задание, - для stdin")
+                             help="Available files and assignment as JSON, or - for stdin")
             output.add_argument(
                 "--markdown",
                 action="store_true",
-                help="Вывести черновик next, matrix или report в Markdown",
+                help="Render a next draft, matrix or report as Markdown",
             )
         for key, field in spec["properties"].items():
             options = {"default": argparse.SUPPRESS}
             if "description" in field:
                 options["help"] = field["description"]
             if key == "brief":
-                options.update(help=field["description"], metavar="ЦЕЛЬ")
+                options.update(help=field["description"], metavar="GOAL")
             if key == "defer_evidence":
-                options["help"] = "Отложить свидетельства; ответ остаётся неполным"
+                options["help"] = "Defer evidence and mark the response as incomplete"
             if field["type"] == "boolean":
                 options["action"] = "store_true"
             if field["type"] == "integer":

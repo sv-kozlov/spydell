@@ -1,8 +1,8 @@
 ---
 name: spydell-interviewer
 description: >-
-  Настроить стиль, темп и атмосферу интервью под собеседника. Заметить новые цели и идеи в ответах,
-  проверить их с человеком. Разобрать устный ответ по аудиозаписи или расшифровке интервью.
+  Adapt interview style, tone and pace to the participant. Identify new goals or ideas in responses and
+  confirm them with the speaker. Interpret spoken answers from audio or an interview transcript.
 ---
 
 # Spydell Interviewer

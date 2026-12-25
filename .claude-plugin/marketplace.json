@@ -5,15 +5,15 @@
     "url": "https://github.com/sv-kozlov"
   },
   "metadata": {
-    "description": "Spydell и OpenSpec. Пять основных навыков, двенадцать специалистов и общая библиотека методик для анализа, реализации и проверки.",
-    "version": "0.11.0"
+    "description": "Plan and deliver OpenSpec changes with five core skills, twelve specialists and shared guides for design, implementation and QA.",
+    "version": "0.11.1"
   },
   "plugins": [
     {
       "name": "spydell",
       "source": "./",
-      "description": "Spydell и OpenSpec. Пять основных навыков, двенадцать специалистов и общая библиотека методик для анализа, реализации и проверки.",
-      "version": "0.11.0",
+      "description": "Plan and deliver OpenSpec changes with five core skills, twelve specialists and shared guides for design, implementation and QA.",
+      "version": "0.11.1",
       "category": "productivity",
       "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd"]
     }

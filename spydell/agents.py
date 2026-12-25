@@ -82,8 +82,8 @@ def _candidate(name, path):
 
 
 QUESTIONS = {
-    "review": "Доступен ли внешний проверяющий? Если нет, требование внешнего ревью будет снято.",
-    "tasks": "Доступен ли внешний исполнитель для других задач?",
+    "review": "Is an external reviewer available? Answering no removes the external review requirement.",
+    "tasks": "Is an external agent available for other tasks?",
 }
 
 
@@ -114,17 +114,17 @@ def configure(root, info, options, interactive):
     if interactive:
         for item in info["candidates"]:
             print("  " + " ".join(item[k] for k in ("agent", "provider", "model") if k in item),
-                  "настройки найдены" if item["settings"] else "клиент в PATH", file=sys.stderr)
+                  "settings found" if item["settings"] else "client on PATH", file=sys.stderr)
     updates = {}
     for purpose in QUESTIONS:
         values = options.get(purpose)
         if values is None and interactive and info[purpose]["question"]:
-            print(QUESTIONS[purpose], "Введите нет или имя клиента [провайдер [модель]]. Enter — отложить.",
+            print(QUESTIONS[purpose], "Enter no or a client name [provider [model]]. Press Enter to decide later.",
                   file=sys.stderr)
             try:
                 values = input().split()
                 if len(values) == 1 and values[0].lower() in ("да", "yes"):
-                    print("Укажите имя клиента [провайдер [модель]]. Enter — отложить.", file=sys.stderr)
+                    print("Enter a client name [provider [model]]. Press Enter to decide later.", file=sys.stderr)
                     values = input().split()
             except EOFError:
                 break

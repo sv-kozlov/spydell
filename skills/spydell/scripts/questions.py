@@ -275,7 +275,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--answer", action="store_true", help="Вывести только размеры блоков")
+    parser.add_argument("--answer", action="store_true", help="Print question block sizes only")
     args = parser.parse_args()
     request = json.load(sys.stdin)
     if isinstance(request, dict) and {"last", "history", "pending"} & request.keys():

@@ -1,8 +1,8 @@
 ---
 name: spydell-implement
 description: >-
-  Выполнить или продолжить конкретные задачи из существующего пакета OpenSpec, проверить допуск,
-  реализовать через тест и подтвердить отметку выполнения по плану.
+  Implement or resume specific tasks in an existing OpenSpec change. Check prerequisites and permission,
+  start with a test and verify completion against the plan before checking off a task.
 ---
 
 # Исполнение задачи

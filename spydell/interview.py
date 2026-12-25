@@ -31,13 +31,13 @@ _DIAGRAM = {
               steps=_array({"oneOf": [_NODE, _array(_NODE, 4, 2)]}, 8, 2),
               links=_array(_LINK, 10)),
     "oneOf": [{"required": ["steps"]}, {"required": ["links"]}],
-    "description": "steps по порядку, внутри шага массив одновременных действий. Либо links для направленных связей.",
+    "description": "Use steps for a sequence, with nested arrays for simultaneous actions, or links for directed relationships.",
 }
 _OPTION = _object(["label"], label=_text(160), detail=_text(360), diagram=_DIAGRAM,
                   recommended={"type": "boolean"})
 _QUESTION = _object(["text"], text=_text(480), id=_text(96), number={"type": "integer", "minimum": 1},
                     hint=_text(420), diagram=_DIAGRAM, options=_array(_OPTION, 10, 2),
-                    multiple={"type": "boolean", "description": "Разрешить несколько вариантов."})
+                    multiple={"type": "boolean", "description": "Allow multiple selections."})
 SCHEMA = _object(["title", "questions"], title=_text(120), hint=_text(420), diagram=_DIAGRAM,
                  questions=_array(_QUESTION, 15))
 
@@ -51,10 +51,10 @@ def view():
 
 def tool():
     return t.Tool(
-        name=NAME, title="Интервью Spydell",
-        description="Показать в беседе один готовый блок независимых вопросов. Без options — свободный ответ. "
-                    "diagram можно передать для блока, вопроса или варианта. Номера только из карты. "
-                    "Свой ответ и отсрочка встроены. Дождись подтверждённого итога.",
+        name=NAME, title="Spydell interview",
+        description="Show a prepared group of independent questions in the conversation. Omit options for free text. "
+                    "Attach a diagram to the group, a question or an option. Use only question numbers from the map. "
+                    "Custom answers and deferral are built in. Wait for the confirmed result.",
         inputSchema=SCHEMA,
         annotations=t.ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False),
         _meta={"ui": {"resourceUri": view()[0]}, "openai/ui": {"preferredModelDisplayMode": "inline"}},
@@ -62,7 +62,7 @@ def tool():
 
 
 def resource():
-    return t.Resource(uri=view()[0], name="Интервью Spydell", mimeType=MIME)
+    return t.Resource(uri=view()[0], name="Spydell interview", mimeType=MIME)
 
 
 def read(uri):

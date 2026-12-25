@@ -1,9 +1,9 @@
 ---
 name: spydell-plan
 description: >-
-  Спланировать ближайший рабочий цикл по существующим пакетам OpenSpec. Расставить приоритеты открытых задач,
-  выбрать следующий MVP, проверить зависимости и параллельность между инициативами и эпиками.
-  Использовать на вопрос «что делать дальше?» и в начале поручения спланировать и выполнить цикл.
+  Plan the next work cycle across existing OpenSpec changes. Prioritize open tasks, select the next MVP
+  and check dependencies and parallel work across initiatives and epics. Use for questions about what to
+  do next and as the first step when asked to plan and execute a cycle.
 ---
 
 # Планирование очереди

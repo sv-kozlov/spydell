@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell"
-  short_description: "Исследовать идею, выбрать метод или завершить изменение"
-  default_prompt: "Используй $spydell, чтобы уточнить цель и провести работу до запрошенного результата."
+  short_description: "Explore an idea or complete an OpenSpec change"
+  default_prompt: "Use $spydell. Clarify the goal and deliver the requested outcome."

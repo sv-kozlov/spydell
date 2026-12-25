@@ -1,4 +1,4 @@
 interface:
-  display_name: "Spydell · Архитектура"
-  short_description: "Модель кода, границы модулей, C4 и проверка зависимостей"
-  default_prompt: "Используй $spydell-architecture для разбора архитектуры проекта. Покажи границы, источники доказательств и пробелы в проверках."
+  display_name: "Spydell Architecture"
+  short_description: "Map modules, generate C4 diagrams and check dependencies"
+  default_prompt: "Use $spydell-architecture. Map the project architecture. Show boundaries, supporting evidence and gaps in verification."

@@ -34,15 +34,15 @@ ERRORS = (
 
 def configure(commands):
     cli = commands.add_parser(
-        "review", help="Отдельное ревью с проверкой разрешения и бюджета"
+        "review", help="Run an independent review with permission and budget checks"
     )
     cli.add_argument(
-        "request", help="JSON, - (stdin), providers, models, doctor, status, configure или test"
+        "request", help="JSON, - (stdin), providers, models, doctor, status, configure or test"
     )
     cli.add_argument("--provider", choices=("openrouter", "opencode-go"))
-    cli.add_argument("--project", help="Имя счёта для проверки и настройки")
-    cli.add_argument("--route", help="Маршрут для doctor или test")
-    cli.add_argument("--auth", action="store_true", help="Проверить авторизацию без генерации")
+    cli.add_argument("--project", help="Project account to check or configure")
+    cli.add_argument("--route", help="Review route for doctor or test")
+    cli.add_argument("--auth", action="store_true", help="Check authentication without generating a response")
 
 
 def binding(root):

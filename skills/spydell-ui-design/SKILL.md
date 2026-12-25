@@ -1,8 +1,8 @@
 ---
 name: spydell-ui-design
 description: >-
-  Описывать макет экрана для фронтенда, строить дерево компонентов и элементов, выбирать имена
-  и границы повторного использования. Вести индекс дизайн-системы и готовить компонентные токены.
+  Describe a screen design for frontend implementation. Build a component and element tree, name
+  components and decide what to reuse. Maintain the design system index and prepare component tokens.
 ---
 
 # Передача экрана во фронтенд
