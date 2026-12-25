@@ -128,6 +128,7 @@ Spydell отдельно отслеживает [подтверждение ре
 | `spydell dashboard` | [Живой дашборд](docs/reader.md#живой-дашборд) с деревом проекта, документами и схемами в браузере |
 | `spydell test plan --change retry-save` | [План проверок](docs/testing.md) без запуска тестов |
 | `spydell test status --change retry-save --build build-18` | [Сводка по сборке](docs/testing-report.md) с результатами и пробелами |
+| `spydell check action --action verify --change retry-save --build build-18` | Отдельно показывает корректность плана и пробелы в доказательствах для этой сборки |
 
 В примерах `retry-save` — имя изменения в OpenSpec, `build-18` — номер сборки. Подставьте свои значения.
 

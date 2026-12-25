@@ -128,6 +128,7 @@ Agents can access the same checks through MCP.
 | `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
 | `spydell test plan --change retry-save` | The [test plan](docs/testing.md) without running tests |
 | `spydell test status --change retry-save --build build-18` | A [build summary](docs/testing-report.md) with results and outstanding checks |
+| `spydell check action --action verify --change retry-save --build build-18` | Checks the plan and reports missing or failed evidence for that build separately |
 
 Replace `retry-save` with your OpenSpec change name and `build-18` with your build ID.
 
