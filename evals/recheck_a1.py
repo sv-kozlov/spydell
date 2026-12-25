@@ -20,7 +20,9 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d"
+REVISION = "aea7d5e41e62f0abd9760784d09fd5d1c0748efdc94f82857a1b2d9dd07c1ddc"
+# Reports predate the change to R15/Q26. Never use them to credit the card.
+REPORT_REVISION = "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d"
 QA_REVISION = "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4"
 # Independent baseline for the public and anonymized representations of A1.
 HISTORICAL_REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"

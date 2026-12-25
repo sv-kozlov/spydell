@@ -89,6 +89,8 @@ def instructions(skills, profiles):
     source = (package.parent / "pyproject.toml").is_file() and not (package / "guides").exists()
     root = package.parent / "skills" if source else package
     files = {f"{s}/SKILL.md": f"assignment_skills/{s}.md" for s in skills}
+    if "spydell-interviewer/SKILL.md" in files:
+        files["spydell-interviewer/references/card.md"] = "guides/interview-card.md"
     for profile in profiles:
         files[f"spydell/references/profiles-{profile}.md"] = f"guides/profiles-{profile}.md"
     result = {}

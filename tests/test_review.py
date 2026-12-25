@@ -682,7 +682,7 @@ class Review(unittest.TestCase):
                 await client.initialize()
                 self.assertEqual(
                     {tool.name for tool in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
                 )
                 info = await client.call_tool("ask", {"question": "review"})
                 self.assertFalse(info.isError)

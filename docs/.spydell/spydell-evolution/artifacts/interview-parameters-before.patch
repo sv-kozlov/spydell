@@ -1,0 +1,177 @@
+--- a/skills/spydell/references/dialogue.md
++++ b/skills/spydell/references/dialogue.md
+@@ -21,7 +21,7 @@
+ 
+ ## Размер и номера
+ 
+-Объединяй доступные независимые вопросы одной темы. Оценивай трудность ответа для человека, даже если можно ответить одной буквой. Простое предпочтение — `simple`, сопоставление последствий или воспоминание — `medium`, противоречивые цели и риск — `complex`. Дождись исходного решения до зависимой ветки. Подача в интервью — по [правилам интервьюера](../../spydell-interviewer/SKILL.md#сколько-вопросов-показать).
++Объединяй доступные независимые вопросы одной темы. Оценивай трудность ответа для человека, даже если можно ответить одной буквой. Простое предпочтение — `simple`, сопоставление последствий или воспоминание — `medium`, противоречивые цели и риск — `complex`. Большую простую серию вынеси отдельно. Дождись исходного решения до зависимой ветки. Подача в интервью — по [правилам интервьюера](../../spydell-interviewer/SKILL.md#сколько-вопросов-показать).
+ 
+ Готовый вопрос и ссылки записывает утилита: вызови MCP `execute` с `operation=questions`, одной картой в `paths` и текстом в `question`. Только вопросы текущего показа передавай вместе в `questions`, каждый как объект с `text` и необязательными `references`. Типизированные ссылки передавай в `references` как `label`, `target`, `type`. Используй возвращённые `id` и `number`; вручную номер не назначай. Запись получает статус «подготовлен»: она не подтверждает показ или ответ. Повтор той же команды не создаёт второй вопрос. Старые совпадающие номера различай полными кодами. Если MCP недоступен или история неполна, не угадывай номер; продолжай независимую работу.
+ 
+@@ -33,31 +33,19 @@
+ с `operation=question_plan` и объектом `plan`. Это расчёт без записи. Передавай только признаки
+ решений, без текста интервью. Для разбивки заполни только `groups` и известные ограничения.
+ 
+-1. Пройди решения по порядку. В `groups` объедини соседние с одинаковыми условиями.
+-   Укажи число независимых ответов `count` и сложность `difficulty` каждой группы.
+-   Сверь сумму с числом решений, включая поправки в конце реплики.
+-2. Выбери первый подходящий способ по тому, как человек получает вопрос и что делает.
+-   Общий для всей серии `presentation` укажи в `plan` один раз. При различиях укажи его
+-   внутри каждой группы. Для `shared` один материал на всю серию получает общий `visual_id`,
+-   разные материалы — ключи внутри групп.
+-   - Вопрос доступен только на слух — `voice`. Способ ответа на выбор показа не влияет.
+-   - Надо попробовать действие — `prototype`, управлять движением — `animation`,
+-     выбрать внешний вид из вариантов — `comparison`. Число образцов и экранов выбора не меняет.
+-   - Несколько решений по одному наглядному материалу — `shared`. При возврате к материалу
+-     повтори его ключ. Своя схема у каждого
+-     вопроса — `diagram`. Для текста без наглядной опоры используй `text`.
+-3. Различай смену условий и обязательную границу сообщения. Группы могут попасть в одно
+-   сообщение даже при разной сложности. Разные ключи `shared` утилита разделит сама.
+-   Если по просьбе человека часть серии идёт отдельно, начни следующую часть с новой
+-   группы с `break_before=true`. Для обособленной части в середине нужны обе границы.
+-4. Перенеси известные пределы. Вместимость экрана — `plan.visible_limit`, пожелание для
+-   всей серии — `plan.limit`, для части — `limit` внутри группы. Сохрани оба предела,
+-   даже когда один строже. Не оценивай вместимость по числу решений.
+-5. Сверь результат с исходной просьбой. В `joined_before` перечислены группы, начало которых
+-   попало в одно сообщение с концом предыдущей. В `ignored_visual_id` — группы, где ключ
+-   не действует при выбранной подаче. Индексы от единицы, пустые списки опускаются.
+-   Объединение допустимо, если оно сохраняет условия. При расхождении исправь вход и повтори
+-   расчёт. В `sizes` получи размеры всех сообщений без назначения номеров.
++1. В `groups` сгруппируй соседние решения с одинаковыми условиями. Одна группа на каждое
++   общее изображение, таблицу или схему при одинаковой сложности. Сохрани порядок и проверь
++   `count` и `difficulty` каждой группы.
++2. Укажи `presentation` по тому, что видит или слышит человек. Несколько решений по одному
++   материалу — `shared` с его `visual_id`. Разным материалам дай разные ключи. Для своей
++   диаграммы у каждого вопроса выбери `diagram`, для сравнения внешнего вида — `comparison`,
++   для пробы — `prototype`, управляемого показа — `animation`, только на слух — `voice`.
++   Текст без иллюстраций — `text`.
++3. Укажи в `plan.visible_limit` известную вместимость экрана и в `plan.limit` максимум по просьбе
++   человека. Ограничение для части серии задай в `limit` соответствующей группы. Если человек
++   требует разделить сообщения, поставь `break_before=true` на первой группе после границы.
++   Эти ограничения работают и без указания формата. Смена сложности сама по себе не требует разрыва.
++4. Получи `sizes` — размеры всех блоков. Предварительных номеров в плане нет.
+ 
+ - Если MCP недоступен, вызови `spydell check question_plan --plan '<JSON>'` или подай объект
+   `plan` на стандартный ввод [локального скрипта](../scripts/questions.py). При недоступности
+--- a/skills/spydell-interviewer/SKILL.md
++++ b/skills/spydell-interviewer/SKILL.md
+@@ -80,10 +80,8 @@
+    На слух произнеси различие в одном коротком вопросе. Если разговор отвлекает от вождения,
+    отложи выбор до остановки.
+ 3. Для серии вызови [расчёт блока](../spydell/references/dialogue.md#расчёт-блока).
+-   Перед отправкой восстанови по переданным параметрам, что увидит или услышит человек
+-   в каждом сообщении. Сверь смену материала, действие и границы с исходной репликой.
+-   В беседе подготовь первый блок. По просьбе только о размерах скопируй числа из `sizes`
+-   через запятую без пояснения. При смене условий заново передай оставшиеся решения.
++   Возьми `sizes` без пересчёта. В беседе подготовь только первый блок. По просьбе о размерах
++   верни только числа. При смене условий заново передай оставшиеся решения.
+ 4. Оставь рядом вопрос, существенное различие и риск. Общую схему дай один раз в блоке.
+    Если тесно, убери дубли и вынеси подробности. Сохрани читаемый шрифт. При неизвестном
+    экране выбери компактный вид без утверждений о точной высоте.
+--- a/skills/spydell/scripts/questions.py
++++ b/skills/spydell/scripts/questions.py
+@@ -4,7 +4,7 @@
+ import re
+ import sys
+ from collections import Counter
+-from itertools import accumulate, zip_longest
++from itertools import zip_longest
+ 
+ LIMIT = {"simple": 15, "medium": 7, "complex": 3}
+ PRESENTATION_LIMIT = {
+@@ -112,50 +112,29 @@
+ 
+ def plan(data):
+     """Only supplied constraints and keys. No project history, files or IDs."""
++    if not isinstance(data, dict) or not data or set(data) - {"groups", "visible_limit", "limit", "checks", "colors"}:
++        raise ValueError("Допустимы groups, visible_limit, limit, checks и colors")
+     result = {}
+-    allowed = {"groups", "visible_limit", "limit", "presentation", "visual_id", "checks", "colors"}
+-    if not isinstance(data, dict) or not data or set(data) - allowed:
+-        raise ValueError("Допустимы " + ", ".join(sorted(allowed)))
+     limits = [_positive(data[k], k) for k in ("visible_limit", "limit") if k in data]
+-    common = {k: data[k] for k in ("presentation", "visual_id") if k in data}
+-    if (limits or common) and "groups" not in data:
+-        raise ValueError("Для ограничений и способа показа нужны groups")
+-    if "visual_id" in common and common.get("presentation") != "shared":
+-        raise ValueError("Общий visual_id требует общего presentation=shared")
++    if limits and "groups" not in data:
++        raise ValueError("Для ограничения размеров нужны groups")
+     for field in ("groups", "checks", "colors"):
+         if field in data and (not isinstance(data[field], list) or not data[field]):
+             raise ValueError(f"Нужен непустой список {field}")
+     if "groups" in data:
+         bounds = []
+-        starts = []
+-        ignored = []
+-        for index, item in enumerate(data["groups"], 1):
++        for item in data["groups"]:
+             if not isinstance(item, dict) or set(item) - {
+                 "count", "difficulty", "presentation", "visual_id", "limit", "break_before"
+             }:
+                 raise ValueError("Неизвестные параметры группы")
+-            for key, value in common.items():
+-                if key in item and item[key] != value:
+-                    raise ValueError(f"Группа {index} противоречит общему {key}. "
+-                                     "При разных условиях задайте свойство только в группах")
+-            item = {**common, **item}
+             count = _positive(item.get("count", 1), "count")
+             if count > 10000 - len(bounds):
+                 raise ValueError("Серия превышает 10000 решений")
+             limit, visual, separate = _bounds(item)
+-            starts.append(len(bounds))
+-            if "visual_id" in item and visual is None:
+-                ignored.append(index)
+             bounds.append((limit, visual, separate))
+             bounds.extend([(limit, visual, False)] * (count - 1))
+         result["sizes"] = _sizes(bounds, min(limits, default=None))
+-        # A change in the input groups need not start a new message.
+-        ends = set(accumulate(result["sizes"]))
+-        joined = [i for i, start in enumerate(starts, 1) if start and start not in ends]
+-        if joined:
+-            result["joined_before"] = joined
+-        if ignored:
+-            result["ignored_visual_id"] = ignored
+     if "checks" in data:
+         result["checks"] = [_compare(check) for check in data["checks"]]
+     if "colors" in data:
+--- a/spydell/api.py
++++ b/spydell/api.py
+@@ -19,29 +19,22 @@
+ STEP_LIST = {"type": "array", "items": {"oneOf": [
+     TEXT, {"type": "array", "items": TEXT, "minItems": 1},
+ ]}}
+-PRESENTATION = {
+-    "type": "string", "enum": list(question_plan.PRESENTATION_LIMIT),
+-    "description": "По способу получения вопроса. Только на слух — voice. Выбор внешнего вида — comparison, проба — prototype, движение — animation. Один наглядный материал на группу — shared, своя схема на вопрос — diagram. Без показа — text.",
+-}
+ PLAN = {
+     "type": "object", "additionalProperties": False, "minProperties": 1,
+-    "description": "question_plan без записи. Для размеров передай groups и известные пределы. Сверь с запросом, где группы попали в одно сообщение (joined_before).",
++    "description": "Для question_plan. Для размеров нужны только groups и известные ограничения. checks и colors только для сверки имеющихся данных. Без записи.",
+     "properties": {
+         "visible_limit": {**POSITIVE, "description": "Вместимость экрана, только если указана числом"},
+         "limit": {**POSITIVE, "description": "Общий максимум вопросов в сообщении по просьбе человека"},
+-        "presentation": {**PRESENTATION, "description": "Общий способ для всех групп. " + PRESENTATION["description"]},
+-        "visual_id": {**TEXT, "description": "При общем shared и единственном материале для всей серии."},
+-        "groups": {"type": "array", "minItems": 1,
+-                   "description": "Группы по порядку. Новая группа не начинает сообщение автоматически. Укажи count, difficulty и при смене способа presentation.",
+-                   "items": {
++        "groups": {"type": "array", "minItems": 1, "items": {
+             "type": "object", "additionalProperties": False, "required": ["difficulty"],
+             "properties": {
+-                "count": {**POSITIVE, "maximum": 10000, "description": "Число независимых ответов. Один общий выбор считается один раз."},
++                "count": {**POSITIVE, "maximum": 10000},
+                 "limit": {**POSITIVE, "description": "Ограничение только этой группы"},
+-                "break_before": {"type": "boolean", "description": "true на следующей группе после обязательного разделения. Смена сложности его не требует."},
++                "break_before": {"type": "boolean", "description": "Только при явном требовании начать новое сообщение с этой группы. У первой группы не указывать."},
+                 "difficulty": {"type": "string", "enum": list(question_plan.LIMIT)},
+-                "presentation": PRESENTATION,
+-                "visual_id": {**TEXT, "description": "Только для shared. Один ключ на материал во всех группах. Смена материала требует другого ключа."},
++                "presentation": {"type": "string", "enum": list(question_plan.PRESENTATION_LIMIT),
++                                 "description": "Есть общая иллюстрация или таблица — shared. Своя диаграмма у каждого — diagram. Только на слух — voice."},
++                "visual_id": {**TEXT, "description": "Обязателен для shared. Разным опорам дай разные ключи."},
+             },
+         }},
+         "checks": {"type": "array", "minItems": 1, "items": {

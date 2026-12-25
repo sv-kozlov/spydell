@@ -4,7 +4,7 @@ import re
 from threading import Lock
 
 from .actions import check, guide, next_step
-from .api import SCHEMAS as SCHEMAS, VIEWS, validate
+from .api import SCHEMAS as SCHEMAS, VIEWS, question_plan, validate
 from .compat import runtime_issue, skill_issue
 from .context import Answers, compare, digest
 from .contracts import Contracts
@@ -180,6 +180,8 @@ class Reader:
             from .resource_writer import write
 
             return write(self.project, change, options["resource"])
+        if operation == "question_plan":
+            return question_plan.plan(options["plan"])
         if operation == "questions":
             from .question_resources import record, record_batch
 

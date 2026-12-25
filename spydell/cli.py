@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from .api import SCHEMAS
+from .api import SCHEMAS, question_plan
 from .core import Reader
 from .state import Project
 
@@ -46,6 +46,7 @@ async def serve(reader):
     from mcp.server.stdio import stdio_server
 
     from .doctor import PACKAGE, package_info
+    from . import interview
 
     build = package_info(PACKAGE)
     server = Server("spydell", version=build["version"] + "+" + build["build"])
@@ -74,12 +75,25 @@ async def serve(reader):
                 ),
             )
             for k, v in SCHEMAS.items()
-        ]
+        ] + [interview.tool()]
+
+    @server.list_resources()
+    async def resources():
+        return [interview.resource()]
+
+    @server.read_resource()
+    async def read(uri):
+        return interview.read(uri)
 
     @server.call_tool()
     async def call(name, arguments):
+        if name == interview.NAME:
+            return interview.show(arguments)
         result = await asyncio.to_thread(reader.call, name, arguments)
-        return [types.TextContent(type="text", text=encode(result))]
+        content = [types.TextContent(type="text", text=encode(result))]
+        if name == "execute" and arguments.get("operation") == "question_plan" and "answer" in result:
+            return types.CallToolResult(content=content, structuredContent=result)
+        return content
 
     async with stdio_server() as (input_stream, output_stream):
         await server.run(
@@ -161,6 +175,8 @@ def parser():
         )
         if name == "execute":
             output = cmd.add_mutually_exclusive_group()
+            output.add_argument("--answer", action="store_true",
+                                help="Вывести готовые размеры блоков question_plan без JSON")
             output.add_argument("--pi", action="store_true",
                                 help="Подготовить поручение context или handoff для Pi")
             output.add_argument("--delegate", action="store_true", help="Подготовить поручение любого клиента в JSON")
@@ -337,12 +353,17 @@ def main():
             print(encode(data))
             return 0 if data.get("complete") and not data.get("conflicts") else 1
         else:
+            if args.get("operation") == "question_plan" and "plan" in args:
+                args["plan"] = json.loads(args["plan"])
             if args.get("operation") == "questions" and "references" in args:
                 args["references"] = [json.loads(value) for value in args["references"]]
             if args.get("operation") == "questions" and "questions" in args:
                 args["questions"] = [json.loads(value) for value in args["questions"]]
             if args.get("operation") in ("resource", "resource_edit") and "resource" in args:
                 args["resource"] = json.loads(args["resource"])
+            answer = args.pop("answer", False)
+            if answer and args.get("operation") != "question_plan":
+                raise ValueError("--answer допустим только для question_plan")
             render = args.pop("markdown", False)
             pi = args.pop("pi", False)
             pi_files = args.pop("pi_files", None)
@@ -357,6 +378,9 @@ def main():
             if render and args.get("operation") not in ("matrix", "report", "next"):
                 raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
+            if answer:
+                print(question_plan.answer_text(data))
+                return 0
             if delegate or pi:
                 address = dict(session=args.get("session"), recipient=args.get("recipient"))
             if delegate:

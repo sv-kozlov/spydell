@@ -1,0 +1,125 @@
+// Real Codex tool result and packaged resource, hosted in a disposable browser.
+import assert from "node:assert/strict"
+import {createRequire} from "node:module"
+import {build} from "esbuild"
+import {connect} from "./codex.mjs"
+
+const {chromium}=createRequire(import.meta.url)("playwright")
+const input={title:"Доставка заказа",hint:"Курьер забирает заказ после обеих проверок.",
+  questions:[
+    {id:"R3_Q17",number:17,text:"Когда начинать проверку адреса?",options:[
+      {label:"После оплаты",detail:"Проверяем только оплаченные заказы.",diagram:{steps:["Оплата","Адрес","Курьер"]}},
+      {label:"Параллельно с оплатой",detail:"Сокращаем ожидание, но проверяем и отменённые заказы.",
+        diagram:{steps:[["Оплата","Адрес"],"Курьер"]}}
+    ]},
+    {number:18,text:"Кого уведомить об отмене?",multiple:true,options:[
+      {label:"Курьер"},{label:"Склад"},{label:"Покупатель"}]}
+  ]}
+const other={title:"Связи",diagram:{caption:"Текущий обмен",links:[{from:"А",to:"Б",label:"запрос"}]},
+  questions:[{text:"Что означает <тег>?",diagram:{steps:["<img src=x>","Б","В","Г"]}}]}
+const status={title:"Статус заявки",questions:[{
+  text:"Какой статус отображать у заявки?",options:[{label:"Отложено"},{label:"Принято"}]
+}]}
+const bundle=await build({stdin:{resolveDir:import.meta.dirname,contents:`
+  import {AppBridge,PostMessageTransport} from "@modelcontextprotocol/ext-apps/app-bridge"
+  window.mount=async (html,result)=>{
+    const frame=document.querySelector("iframe")
+    const host=new AppBridge(null,{name:"Card test",version:"1"},{message:{text:{}},updateModelContext:{text:{}}})
+    window.events=[]
+    host.oninitialized=async()=>{await host.sendToolResult(result)}
+    host.onupdatemodelcontext=async params=>{events.push(["summary",params.content[0].text]);return {}}
+    host.onmessage=async params=>{events.push(["message",params]);return {}}
+    await host.connect(new PostMessageTransport(frame.contentWindow,frame.contentWindow))
+    frame.srcdoc=html
+  }
+`},bundle:true,format:"iife",write:false})
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN})
+let uri
+try {
+  for (const data of [status,input,other]) {
+    const lab=await connect(false,null,data)
+    try {
+      assert.deepEqual(lab.open.structuredContent.interview,data)
+      assert(!lab.html.includes(data.title))
+      if (uri) assert.equal(uri,lab.uri)
+      uri=lab.uri
+      for (const width of [736,320]) {
+        const page=await browser.newPage({viewport:{width,height:1300}})
+        page.setDefaultTimeout(5000)
+        await page.route("**/*",route=>route.fulfill({contentType:"text/html",
+          body:'<style>body{margin:0}iframe{border:none;width:100%;height:1300px}</style><iframe sandbox="allow-scripts"></iframe>'}))
+        await page.goto("https://interview.test/")
+        await page.addScriptTag({content:bundle.outputFiles[0].text})
+        await page.evaluate(([html,output])=>window.mount(html,output),[lab.html,lab.open])
+        const frame=page.frameLocator("iframe")
+        const click=selector=>frame.locator(selector).click()
+        const first=frame.locator("fieldset").first()
+        await first.waitFor()
+        const fits=async()=>assert(await frame.locator("body").evaluate(b=>b.scrollWidth<=b.clientWidth))
+        await fits()
+        if (process.env.CARD_PREVIEW && data===input)
+          await page.screenshot({path:process.env.CARD_PREVIEW+width+".png"})
+        assert(await frame.locator(".primary").isDisabled())
+        assert.equal(await frame.locator(".diagram").count(),data===status?0:2)
+        assert.equal(await frame.locator("img").count(),0)
+        if (data===status) {
+          await first.getByText("Отложено",{exact:true}).click()
+          await click(".primary")
+          assert.match(await frame.locator(".paper").textContent(),/\nВыбрано «Отложено»$/)
+          await click("#back")
+          await first.locator("textarea").fill("Отложено")
+          await click(".primary")
+          assert.match(await frame.locator(".paper").textContent(),/\nСвой ответ «Отложено»$/)
+          await click("#back")
+          await click(".defer")
+        } else if (data===input) {
+          const nodes=await first.locator(".concurrent .node").evaluateAll(items=>items.map(n=>n.getBoundingClientRect()))
+          assert.equal(nodes[0].top,nodes[1].top)
+          assert(nodes[0].right<nodes[1].left)
+          await first.getByText("После оплаты",{exact:true}).click()
+          await frame.locator('input[type=checkbox]').first().check()
+          await frame.locator('input[type=checkbox]').last().check()
+          await frame.locator("textarea").last().fill("Отложено")
+          await click("#pause")
+          assert(await first.isHidden())
+          await click("#pause")
+          await click(".primary")
+          assert.match(await frame.locator(".paper").textContent(),/Выбрано «Курьер»\nВыбрано «Покупатель»\nСвой ответ «Отложено»/)
+          await click("#back")
+          await first.getByText("Параллельно с оплатой",{exact:true}).click()
+          await frame.locator(".defer").last().click()
+          await frame.locator(".defer").last().click()
+          assert.equal(await frame.locator('input[type=checkbox]:checked').count(),2)
+          await frame.locator(".defer").last().click()
+        } else {
+          await first.locator("textarea").fill("Личный ответ <b>текст</b>")
+        }
+        await click(".primary")
+        await fits()
+        const text=await frame.locator(".paper").textContent()
+        if (data===status) {
+          assert.match(text,/\nОтложено$/)
+          assert(!text.includes("Свой ответ")&&!text.includes("Выбрано"))
+        } else if (data===input) {
+          assert.match(text,/\[R3_Q17\] №17 .*\nВыбрано «Параллельно с оплатой»/)
+          assert.match(text,/№18 .*\nОтложено/)
+          assert(!text.includes("После оплаты")&&!text.includes("Покупатель"))
+        } else assert(text.includes("<b>текст</b>")&&!text.includes("№17"))
+        assert.deepEqual(await page.evaluate(()=>events),[])
+        await frame.locator(".primary").dblclick()
+        await frame.getByText("Клиент принял сообщение").waitFor()
+        const eventsSent=await page.evaluate(()=>events)
+        assert.deepEqual(eventsSent,[["message",{role:"user",content:[{type:"text",text}]}]])
+        await fits()
+        await page.reload()
+        await page.addScriptTag({content:bundle.outputFiles[0].text})
+        await page.evaluate(([html,output])=>window.mount(html,output),[lab.html,lab.open])
+        await first.waitFor()
+        assert(await frame.locator(".primary").isDisabled())
+        assert.deepEqual(await page.evaluate(()=>events),[])
+        console.log("OK",data.title,width)
+        await page.close()
+      }
+    } finally { lab.close() }
+  }
+} finally { await browser.close() }

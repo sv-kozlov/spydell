@@ -149,7 +149,7 @@ class EvidenceBoundaries(unittest.TestCase):
         )
 
     def test_a1_followup_checks_keep_the_original_qa_boundary(self):
-        from evals.recheck_a1 import CHANGE, QA_REVISION, REVISION, historical_project
+        from evals.recheck_a1 import CHANGE, QA_REVISION, REPORT_REVISION, REVISION, historical_project
 
         rows, _ = artifacts.matrix(CHANGE, set())
         for case, count in (("Q35", 2), ("Q53", 3), ("Q60", 3)):
@@ -179,8 +179,11 @@ class EvidenceBoundaries(unittest.TestCase):
             self.assertFalse(report["evidence_complete"])
 
         version, build, _ = trace._legacy(CHANGE / trace.QA, trace.QA, [])
-        self.assertEqual(version, REVISION)
+        self.assertEqual(version, REPORT_REVISION)
         active = artifacts.report(CHANGE, REVISION, rows, rows, build, section="qa")
+        self.assertFalse(active["current"])
+        self.assertIn(mismatch, active["evidence_issues"])
+        self.assertFalse(active["evidence_complete"])
         self.assertEqual(set(active["results"]), {f"Q{i:02}" for i in range(1, 77)})
         for case in ("Q35", "Q53", "Q60"):
             self.assertTrue(trace.has_proof(active["results"][case]["proof"]))

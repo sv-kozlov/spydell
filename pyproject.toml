@@ -7,7 +7,7 @@ name = "spydell"
 version = "0.9.1"
 description = "OpenSpec workflow, project context, MCP resources and separately authorized reviews"
 requires-python = ">=3.12"
-dependencies = ["PyYAML>=6,<7", "mcp>=1.12,<2"]
+dependencies = ["PyYAML>=6,<7", "mcp>=1.30,<2"]
 
 [project.scripts]
 spydell = "spydell.cli:main"
@@ -35,12 +35,14 @@ packages = ["spydell"]
 "skills/spydell/references/profiles-contract.md" = "spydell/guides/profiles-contract.md"
 "skills/spydell/references/profiles-s03.md" = "spydell/guides/profiles-s03.md"
 "skills/spydell/references/methods" = "spydell/guides/methods"
+"skills/spydell/scripts/questions.py" = "spydell/question_plan.py"
 "skills/spydell/scripts/check.py" = "spydell/doc_checks.py"
 "skills/spydell/SKILL.md" = "spydell/assignment_skills/spydell.md"
 "skills/spydell-architecture/SKILL.md" = "spydell/assignment_skills/spydell-architecture.md"
 "skills/spydell-critic/SKILL.md" = "spydell/assignment_skills/spydell-critic.md"
 "skills/spydell-grilling/SKILL.md" = "spydell/assignment_skills/spydell-grilling.md"
 "skills/spydell-interviewer/SKILL.md" = "spydell/assignment_skills/spydell-interviewer.md"
+"skills/spydell-interviewer/references/card.md" = "spydell/guides/interview-card.md"
 "skills/spydell-implement/SKILL.md" = "spydell/assignment_skills/spydell-implement.md"
 "skills/spydell-pencil/SKILL.md" = "spydell/assignment_skills/spydell-pencil.md"
 "skills/spydell-plan/SKILL.md" = "spydell/assignment_skills/spydell-plan.md"

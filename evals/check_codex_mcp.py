@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 REQUIRED = {'ask', 'execute', 'init', 'config_check', 'ids_export', 'ids_compare',
-            'bundle_create', 'move_preview', 'move_apply', 'transaction_recover'}
+            'bundle_create', 'move_preview', 'move_apply', 'transaction_recover', 'show_interview'}
 
 
 def check_server(row, expected_build=None):
@@ -71,8 +71,8 @@ def inspect(project, change=None, expected_build=None):
                 raise ValueError('MCP не запущен: ' + row['toolsError'])
             check_server(row, expected_build)
             tools = set(row.get('tools', {}))
-            if not REQUIRED <= tools:
-                raise ValueError('Не найдены инструменты MCP: ' + ', '.join(sorted(REQUIRED - tools)))
+            if REQUIRED != tools:
+                raise ValueError('Расхождение в составе MCP: ' + ', '.join(sorted(REQUIRED ^ tools)))
             result = {'status':'ok', 'root':str(project), 'plugin':row.get('pluginId'),
                       'server':row.get('serverInfo'), 'tools':sorted(tools)}
             config = request(4, 'mcpServer/tool/call', {'threadId':thread_id, 'server':'spydell',

@@ -69,6 +69,7 @@ The service MUST retry safely.
                     self.assertTrue(result["complete"], result["issues"])
                     assignment = result["assignment"]
                     self.assertCountEqual(assignment["required_skills"], ["spydell", *pair])
+                    self.assertIn("show_interview", assignment["instructions"]["spydell-interviewer/references/card.md"])
                     for name in pair:
                         key = f"{name}/SKILL.md"
                         self.assertIn(key, assignment["sources"])
@@ -980,7 +981,7 @@ The service MUST retry safely.
                 await client.initialize()
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
                 )
 
                 async def query(op, **kw):

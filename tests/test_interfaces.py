@@ -310,8 +310,48 @@ class Interfaces(unittest.TestCase):
                 self.assertEqual(server.version, f"{version}+{running['build']}")
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
+                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "show_interview"},
                 )
+
+                card = next(t for t in (await client.list_tools()).tools if t.name == "show_interview")
+                self.assertTrue(card.annotations.readOnlyHint)
+                self.assertEqual(card.meta["openai/ui"]["preferredModelDisplayMode"], "inline")
+                uri = card.meta["ui"]["resourceUri"]
+                self.assertEqual([str(r.uri) for r in (await client.list_resources()).resources], [uri])
+                html = (await client.read_resource(uri)).contents[0]
+                self.assertEqual(html.mimeType, "text/html;profile=mcp-app")
+                payload = {"title": "Сценарий 72819", "questions": [
+                    {"number": 17, "id": "Q17", "text": "Какая схема?", "options": [
+                        {"label": "Общая", "diagram": {"steps": ["Пуск", ["А", "Б"], "Итог"]}},
+                        {"label": "По очереди", "diagram": {"links": [{"from": "А", "to": "Б", "label": "акт"}]}}]},
+                    {"text": "Что учесть?"}]}
+                before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+                shown = await client.call_tool("show_interview", payload)
+                self.assertFalse(shown.isError, shown)
+                self.assertEqual(shown.structuredContent, {"interview": payload})
+                for value in ("№17", "одновременно", "А — акт → Б", "Что учесть?"):
+                    self.assertIn(value, shown.content[0].text)
+                self.assertNotIn(payload["title"], (await client.read_resource(uri)).contents[0].text)
+                for bad in [
+                    {"questions": []}, {"path": "report.md"},
+                    {"diagram": {"html": "bad"}}, {"diagram": {"steps": ["А"]}},
+                    {"diagram": {"steps": ["a","b"], "links": [{"from":"a","to":"b"}]}},
+                    {"questions": [{"text": " "}]}, {"questions": [{"text": "X", "multiple": True}]},
+                    {"questions": [{"text": "X", "options": [{"label": "a"}, {"label": "A "}]}]},
+                    {"questions": [{"text": "X", "number": 1}, {"text": "Y", "number": 1}]},
+                    {"questions": [{"text": "X", "id": "a"}, {"text": "Y", "id": "a"}]},
+                ]:
+                    self.assertTrue((await client.call_tool("show_interview", {**payload, **bad})).isError, bad)
+                self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+
+                plan = {"groups": [{"count": 8, "difficulty": "medium", "presentation": "shared",
+                                    "visual_id": "floor"}], "visible_limit": 3}
+                result = await client.call_tool("execute", {"operation": "question_plan", "plan": plan})
+                self.assertFalse(result.isError, result)
+                self.assertEqual(result.structuredContent, {"sizes": [3, 3, 2], "answer": "3, 3, 2"})
+                self.assertEqual(json.loads(result.content[0].text), result.structuredContent)
+                self.assertEqual(json.loads(result.content[0].text),
+                                 self.cli("check", "question_plan", "--plan", json.dumps(plan)))
 
                 async def ask(**options):
                     answer = await client.call_tool(

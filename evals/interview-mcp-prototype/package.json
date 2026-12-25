@@ -1,0 +1,21 @@
+{
+  "name": "spydell-interview-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:native": "npm run build:card",
+    "setup:native": "npm run setup:project",
+    "setup:project": "node build-card.mjs --check && node build.mjs --configure",
+    "start": "node build.mjs && node host.mjs",
+    "probe:native": "node build-card.mjs --check && node probe-native.mjs",
+    "probe:context": "node build-card.mjs --check && node probe-context.mjs",
+    "probe": "node build.mjs && node host.mjs --probe",
+    "build:card": "node build-card.mjs",
+    "probe:card": "node build-card.mjs --check && node probe-card.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "2.2.0",
+    "esbuild": "0.28.2"
+  }
+}

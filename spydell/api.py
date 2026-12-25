@@ -7,9 +7,53 @@ from .actions import GUIDES
 from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
 from .state import identifier
 
+if (Path(__file__).parent / "question_plan.py").is_file():
+    from . import question_plan
+else:
+    from skills.spydell.scripts import questions as question_plan
+
 TEXT = {"type": "string", "minLength": 1}
 FLAG = {"type": "boolean"}
 VIEWS = ("matrix", "report", "context", "handoff")
+POSITIVE = {"type": "integer", "minimum": 1}
+STEP_LIST = {"type": "array", "items": {"oneOf": [
+    TEXT, {"type": "array", "items": TEXT, "minItems": 1},
+]}}
+PRESENTATION = {
+    "type": "string", "enum": list(question_plan.PRESENTATION_LIMIT),
+    "description": "По способу получения вопроса. Только на слух — voice. Выбор внешнего вида — comparison, проба — prototype, движение — animation. Один наглядный материал на группу — shared, своя схема на вопрос — diagram. Без показа — text.",
+}
+PLAN = {
+    "type": "object", "additionalProperties": False, "minProperties": 1,
+    "description": "question_plan без записи. Для размеров передай groups и известные пределы. Сверь с запросом, где группы попали в одно сообщение (joined_before).",
+    "properties": {
+        "visible_limit": {**POSITIVE, "description": "Вместимость экрана, только если указана числом"},
+        "limit": {**POSITIVE, "description": "Общий максимум вопросов в сообщении по просьбе человека"},
+        "presentation": {**PRESENTATION, "description": "Общий способ для всех групп. " + PRESENTATION["description"]},
+        "visual_id": {**TEXT, "description": "При общем shared и единственном материале для всей серии."},
+        "groups": {"type": "array", "minItems": 1,
+                   "description": "Группы по порядку. Новая группа не начинает сообщение автоматически. Укажи count, difficulty и при смене способа presentation.",
+                   "items": {
+            "type": "object", "additionalProperties": False, "required": ["difficulty"],
+            "properties": {
+                "count": {**POSITIVE, "maximum": 10000, "description": "Число независимых ответов. Один общий выбор считается один раз."},
+                "limit": {**POSITIVE, "description": "Ограничение только этой группы"},
+                "break_before": {"type": "boolean", "description": "true на следующей группе после обязательного разделения. Смена сложности его не требует."},
+                "difficulty": {"type": "string", "enum": list(question_plan.LIMIT)},
+                "presentation": PRESENTATION,
+                "visual_id": {**TEXT, "description": "Только для shared. Один ключ на материал во всех группах. Смена материала требует другого ключа."},
+            },
+        }},
+        "checks": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": False, "required": ["expected", "actual"],
+            "properties": {"expected": STEP_LIST, "actual": STEP_LIST},
+        }},
+        "colors": {"type": "array", "minItems": 1, "items": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+        }},
+    },
+}
 SCHEMAS = {
     "init": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
     "ids_export": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
@@ -51,7 +95,7 @@ SCHEMAS = {
         "type": "object",
         "additionalProperties": False,
         "required": ["operation"],
-        "if": {"properties": {"operation": {"enum": ["next", "questions", "glossary"]}}},
+        "if": {"properties": {"operation": {"enum": ["next", "questions", "question_plan", "glossary"]}}},
         "else": {"required": ["change"]},
         "properties": {
             "operation": {
@@ -65,6 +109,7 @@ SCHEMAS = {
                     "action",
                     "incoming",
                     "questions",
+                    "question_plan",
                     "resource",
                     "resource_edit",
                     *VIEWS,
@@ -84,6 +129,7 @@ SCHEMAS = {
             "change": TEXT,
             "action": {"type": "string", "enum": [*GUIDES, "plan"]},
             "paths": {"type": "array", "items": TEXT},
+            "plan": PLAN,
             "question": {**TEXT, "description": "Готовый текст вопроса для записи"},
             "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                 "required": ["label", "target", "type"], "properties": {
@@ -158,6 +204,12 @@ def validate(name, args):
             raise ValueError("Для критерия и ограничений укажите goal или brief")
         if "domain" in args and (op != "glossary" or "change" in args):
             raise ValueError("Укажите domain только для glossary без пакета")
+        if op == "question_plan":
+            if set(args) != {"operation", "plan"}:
+                raise ValueError("Для question_plan передайте только объект plan")
+            return
+        if "plan" in args:
+            raise ValueError("plan доступен только для question_plan")
         if op not in ("next", "questions", "glossary") and "change" not in args:
             raise ValueError("Укажите пакет через --change")
         if op == "questions":
