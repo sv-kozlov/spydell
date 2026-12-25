@@ -1,5 +1,6 @@
 """Contract of the read-only queue on native apply descriptions."""
 
+import json
 import unittest
 from copy import deepcopy
 
@@ -69,6 +70,166 @@ class GraphTests(unittest.TestCase):
         graph = analyze(tasks("1.1 График не зависит от страницы", "1.2 Проверить"))
         self.assertEqual(graph["mode"], "legacy")
         self.assertEqual(graph["ready"], ["1.1", "1.2"])
+
+    def test_quoted_basis_does_not_create_a_dependency_field(self):
+        for basis in (
+            "проверка зависит от 1.1 и контракта",
+            "зависит от 1.1; зависит от 1.3",
+            "разные файлы; зависит от 1.3",
+            'проверка "а\\б" зависит от 1.1',
+        ):
+            with self.subTest(basis=basis):
+                graph = analyze(tasks(
+                    "[x] 1.1 Основа. Зависит от — нет.",
+                    "[x] 1.3 Контракт. Зависит от — нет.",
+                    "1.2 Проверка. Execution: light/low; Parallel: none; "
+                    f"Basis: {json.dumps(basis, ensure_ascii=False)}. Зависит от 1.1.",
+                ))
+                self.assertEqual(graph["issues"], [])
+                self.assertEqual(graph["dependencies"]["1.2"], ["1.1"])
+                self.assertEqual(graph["ready"], ["1.2"])
+        legacy = analyze(tasks(
+            '1.1 Старый список. Execution: light/low; Parallel: none; '
+            'Basis: "проверка зависит от 1.2".',
+            "1.2 Следующая задача.",
+        ))
+        self.assertEqual(legacy["mode"], "legacy")
+        self.assertEqual(legacy["issues"], [])
+
+    def test_partial_or_legacy_basis_keeps_original_parsing(self):
+        for line in (
+            '1.1 Старое описание. Basis: "незавершённое описание.',
+            '1.1 Execution: light/low; Basis: "незавершённое описание.',
+            '1.1 Parallel: none; Basis: "незавершённое описание.',
+        ):
+            with self.subTest(line=line):
+                graph = analyze(tasks(line, "1.2 Следующая задача."))
+                self.assertEqual(graph["mode"], "legacy")
+                self.assertEqual(graph["issues"], [])
+                self.assertEqual(graph["ready"], ["1.1", "1.2"])
+        old = analyze(tasks(
+            '1.1 Старое описание. Basis: "проверка зависит от 1.2".',
+            "1.2 Следующая задача.",
+        ))
+        self.assertEqual(old["mode"], "explicit")
+        self.assertTrue(old["issues"])
+        self.assertFalse(old["ready"])
+
+    def test_dependency_adjacent_to_basis_remains_an_explicit_field(self):
+        for separator in (";", "; ", ". "):
+            with self.subTest(separator=separator):
+                graph = analyze(tasks(
+                    "1.1 Проверка. Execution: light/low; Parallel: none; "
+                    f"Basis: сложный общий API{separator}Зависит от 1.2.",
+                    "1.2 Основа.",
+                ))
+                self.assertEqual(graph["mode"], "explicit")
+                self.assertEqual(graph["dependencies"]["1.1"], ["1.2"])
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+
+    def test_basis_prose_does_not_hide_missing_or_duplicated_fields(self):
+        first = "1.1 Основа. Зависит от — нет."
+        for task in (
+            "зависит от 1.1.",
+            "зависит от 1.1. Зависит от 1.1. Зависит от — нет.",
+            '"зависит от 1.1". Зависит от 1.1. Зависит от — нет.',
+            '"незакрытая кавычка. Зависит от 1.1.',
+            '"неверный \\q". Зависит от 1.1.',
+            '"одна строка"продолжение. Зависит от 1.1.',
+            '"зависит от 1.1".',
+        ):
+            with self.subTest(task=task):
+                graph = analyze(tasks(first, "1.2 Проверка. Execution: light/low; "
+                                      "Parallel: none; Basis: " + task))
+                self.assertTrue(graph["issues"])
+                self.assertEqual(graph["ready"], [])
+        for task in (
+            '1.2 Проверка. Зависит от 1.1. Execution: light/low; Parallel: none; Basis: "зависит от 1.1". Зависит от — нет.',
+            '1.2 Проверка. Зависит от 1.1. Зависит от — нет. Execution: light/low; Parallel: none; Basis: "зависит от 1.1".',
+        ):
+            with self.subTest(task=task):
+                graph = analyze(tasks(first, task))
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+
+    def test_unquoted_basis_ambiguity_fails_closed(self):
+        for basis in (
+            "зависит от 1.1; зависит от 1.3",
+            "разные файлы; зависит от 1.3",
+            "проверка зависит от 1.1",
+        ):
+            with self.subTest(basis=basis):
+                graph = analyze(tasks(
+                    "1.1 Основа. Зависит от — нет.",
+                    "1.3 Контракт. Зависит от — нет.",
+                    "1.2 Проверка. Execution: light/low; Parallel: none; "
+                    f"Basis: {basis}. Зависит от 1.1.",
+                ))
+                self.assertEqual(graph["mode"], "explicit")
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+
+    def test_control_markers_inside_quoted_basis_are_rejected(self):
+        for marker in ("blocked-by: 2.1", "allowed-paths: src", "repository: other", "Области: [tmp]",
+                       "[profiles: contract]", "[профили: contract]",
+                       "[required-skills.implement: spydell-qa]",
+                       "[обязательные-навыки.implement: spydell-qa]"):
+            with self.subTest(marker=marker):
+                basis = json.dumps("пример " + marker + "; текст", ensure_ascii=False)
+                graph = analyze(tasks(
+                    "1.1 Первый. Execution: light/low; Parallel: none; "
+                    f"Basis: {basis}. (blocked-by: 3.1) Зависит от — нет.",
+                    "2.1 Второй. Зависит от — нет.",
+                    "3.1 Третий. Зависит от — нет.",
+                ))
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+                self.assertIn("3.1", graph["dependencies"]["1.1"])
+
+    def test_assignment_checks_basis_even_without_graph(self):
+        from spydell import assignments
+
+        for marker in ("[profiles: contract]", "[профили: contract]",
+                       "[required-skills.implement: spydell-qa]",
+                       "[обязательные-навыки.implement: spydell-qa]",
+                       "blocked-by: 2.1", "allowed-paths: src"):
+            with self.subTest(marker=marker):
+                description = ("1.1 Сделать. Execution: light/low; Parallel: none; Basis: "
+                               + json.dumps("пример " + marker, ensure_ascii=False))
+                with self.assertRaises(ValueError):
+                    assignments.task_settings(description)
+                with self.assertRaises(ValueError):
+                    assignments.prepare("implement", ["system"], description, [], False)
+        valid = ('1.1 Сделать. Execution: light/low; Parallel: none; Basis: "обычная причина". '
+                 '[profiles: user] [required-skills.implement: spydell-qa]')
+        self.assertEqual(assignments.task_settings(valid), (["user"], {"implement": ["spydell-qa"]}))
+        self.assertEqual(assignments.task_settings('1.1 Старое Basis: "[profiles: contract]".'),
+                         (["contract"], {}))
+        escaped = ('1.1 Сделать. Execution: light/low; Parallel: none; '
+                   'Basis: "\\u005bprofiles: contract]".')
+        with self.assertRaises(ValueError):
+            assignments.task_settings(escaped)
+
+    def test_control_markers_inside_unquoted_basis_are_rejected(self):
+        from spydell import assignments
+
+        for marker in ("[profiles: contract]", "[профили: contract]",
+                       "[required-skills.implement: spydell-qa]",
+                       "[обязательные-навыки.implement: spydell-qa]",
+                       "blocked-by: 1.3", "allowed-paths: src", "repository: other", "Области: [tmp]"):
+            with self.subTest(marker=marker):
+                description = ("1.2 Проверка. Execution: light/low; Parallel: none; "
+                               f"Basis: метка {marker}; формально нейтральна. Зависит от 1.1.")
+                graph = analyze(tasks("[x] 1.1 Основа. Зависит от — нет.",
+                                      "[x] 1.3 Контракт. Зависит от — нет.", description))
+                self.assertTrue(graph["issues"])
+                self.assertFalse(graph["ready"])
+                with self.assertRaises(ValueError):
+                    assignments.task_settings(description)
+        outside = ('1.2 Проверка. Execution: light/low; Parallel: none; '
+                   'Basis: обычное основание. [profiles: user] Зависит от 1.1.')
+        self.assertEqual(assignments.task_settings(outside), (["user"], {}))
 
     def test_malformed_markers_never_fall_back_to_legacy(self):
         for line in [

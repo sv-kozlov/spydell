@@ -131,8 +131,14 @@ def write(project, change, resource, *, identity_resource=None):
             _regular(root, item.relative_to(root).as_posix())
         if kind == 'task':
             text = _text(resource.get('text'), 'текст задачи')
-            if re.search(r'\bЗависит\s+от\b', text, re.I):
+            from .task_metadata import graph_description, has_assessment
+            description, metadata_errors = graph_description(text)
+            if metadata_errors:
+                raise StateError('; '.join(metadata_errors))
+            if re.search(r'\bЗависит\s+от\b', description, re.I):
                 raise StateError('Укажите зависимости в dependencies')
+            if has_assessment(text) and text[-1] not in '.;!?':
+                text += '.'
             from .assignments import task_fields, task_settings
             text += task_fields(resource)
             task_settings(text)

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .doctor import SKILLS
 from .trace import CASE
+from .task_metadata import graph_description
 
 # A plan selects work. The existing "tasks" action authors task documents.
 ACTIONS = {
@@ -64,6 +65,9 @@ _MARKER = re.compile(r"\[(profiles|профили|required-skills|обязате
 
 
 def task_settings(text):
+    text, errors = graph_description(text)
+    if errors:
+        raise ValueError("; ".join(errors))
     profiles, skills = [], {}
     for match in _MARKER.finditer(text):
         end = text.find("]", match.end())

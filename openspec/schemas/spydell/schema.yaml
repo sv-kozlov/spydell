@@ -347,9 +347,15 @@ artifacts:
       - End each task group heading with an execution hint for whoever runs it:
         `— <class>/<effort>, group <letter>`, where class is strong, medium or light
         (сильная, средняя, лёгкая) and effort is low, medium, high or max (низкий, средний,
-        высокий, максимальный). Groups with the same letter share no files, contracts or
-        migrations and may run in parallel; a group that builds on another gets a later letter.
+        высокий, максимальный). A shared letter is only a hint, not proof of independence; confirm parallel execution
+        according to skills/spydell/references/orchestration.md (Spydell MCP ask source=guide,
+        action=tasks, question="перед каждой задачей"). A group that builds on another gets a later letter.
         Name a class and effort, never a model: the environment maps them to a model.
+
+      For each new task, record its execution recommendation, parallel candidates and rationale
+      in the checkbox according to skills/spydell/references/tickets.md. The group hint does not
+      replace the task assessment. The assessment is provisional until independence is checked
+      and does not authorize execution. Preserve existing legacy task lists.
 
       Example:
       ```
@@ -357,8 +363,8 @@ artifacts:
 
       ## 1. Restore a saved record — средняя/высокий, group A
 
-      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Зависит от — нет.
-      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Зависит от 1.1.
+      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Execution: medium/medium; Parallel: none; Basis: shared storage contract. Зависит от — нет.
+      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Execution: medium/medium; Parallel: none; Basis: uses the confirmed API. Зависит от 1.1.
       ```
 
       When applicable, append workflow follow-up as plain bullets, for example:

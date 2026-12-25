@@ -137,6 +137,19 @@ class ResourceEditorTests(unittest.TestCase):
         self.assertIn('1.2 <a id="task-1-2"></a> Follow-up. Зависит от — нет.',
                       (self.root / item['path']).read_text())
 
+    def test_dependency_edit_keeps_quoted_basis_unchanged(self):
+        path = self.base / 'tasks.md'
+        path.write_text(path.read_text().replace(
+            'Follow-up. Зависит от 1.1.',
+            'Follow-up. Execution: light/low; Parallel: none; '
+            'Basis: "проверка зависит от 1.1. Затем продолжить". Зависит от 1.1.'))
+        item = {**self.obj('task'), 'id': '1.2'}
+        before = edit(self.project, 'demo', item)
+        result = edit(self.project, 'demo', {
+            **item, 'mode': 'update', 'revision': before['revision'], 'dependencies': []})
+        self.assertTrue(result['changed'])
+        self.assertIn('Basis: "проверка зависит от 1.1. Затем продолжить". Зависит от — нет.', path.read_text())
+
     def test_simultaneous_updates_of_same_revision_do_not_overwrite(self):
         item = self.obj('task')
         read = edit(self.project, 'demo', item)

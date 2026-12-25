@@ -6,7 +6,8 @@
      kind=task; the utility assigns its number and writes its links. Use the returned numbers for dependencies.
      Record profiles and required specialists per action as described in the Spydell task assignment guide (docs/reader.md).
      Each group heading ends with an execution hint: — <class>/<effort>, group <letter>; letters are only hints. Verify independence.
-     Name the groups and keep legacy plans sequential. -->
+     Assess each new task using skills/spydell/references/tickets.md: Execution, Parallel and Basis in its checkbox.
+     Group hints do not replace task assessments; preserve existing legacy plans. -->
 
 ## 1. <!-- Task Group Name --> — <!-- class/effort -->, group A
 

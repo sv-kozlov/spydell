@@ -220,8 +220,12 @@ def edit(project, change, resource):
             dependencies = resource['dependencies']
             if not isinstance(dependencies, list) or any(not isinstance(d, str) or not re.fullmatch(r'\d+(?:\.\d+)*', d) for d in dependencies) or len(set(dependencies)) != len(dependencies):
                 raise StateError('Проверьте зависимости')
-            match = _DEPENDENCY.search(updated)
-            if not match or len(_DEPENDENCY.findall(updated)) != 1:
+            from .task_metadata import graph_description
+            description, metadata_errors = graph_description(updated)
+            if metadata_errors:
+                raise StateError('; '.join(metadata_errors))
+            match = _DEPENDENCY.search(description)
+            if not match or len(_DEPENDENCY.findall(description)) != 1:
                 raise StateError('Нужно однозначное поле зависимостей')
             value = 'Зависит от ' + (', '.join(dependencies) if dependencies else '— нет')
             updated = updated[:match.start()] + value + updated[match.end():]

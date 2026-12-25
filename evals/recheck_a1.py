@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -40,8 +41,25 @@ def historical_project():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         package = root / CHANGE.relative_to(ROOT)
-        shutil.copytree(CHANGE, package)
-        shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
+        # An immutable, versioned A1 fixture keeps new obligations out of old reports.
+        fixture = ROOT / "tests/fixtures/own-agent-workflow-0.10.0.tar.gz"
+        with tarfile.open(fixture, "r:gz") as archive:
+            for member in archive:
+                if member.isdir():
+                    continue
+                if not member.isfile():
+                    raise ValueError(f"Unexpected fixture member: {member.name}")
+                target = (root / member.name).resolve()
+                if not target.is_relative_to(root):
+                    raise ValueError(f"Fixture path escapes root: {member.name}")
+                source = archive.extractfile(member)
+                if source is None:
+                    raise ValueError(f"Missing fixture content: {member.name}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with source, target.open("wb") as output:
+                    shutil.copyfileobj(source, output)
+        if readiness.revision(package) != REVISION:
+            raise ValueError("The historical A1 fixture does not match its recorded revision")
         archive = ROOT / "docs/.spydell/agent-workflow/artifacts"
         shutil.copyfile(archive / "technical-116c6622.txt", package / trace.TECHNICAL)
         shutil.copyfile(archive / "qa-report-116c6622.md", package / trace.QA)

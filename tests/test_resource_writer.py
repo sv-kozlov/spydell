@@ -46,6 +46,45 @@ class ResourceWriterTests(unittest.TestCase):
         self.assertEqual((self.base / "tasks.md").read_text().count(
             "[profiles: user, system] [required-skills.verify: spydell-qa]"), 1)
 
+    def test_quoted_basis_keeps_prose_separate_from_dependencies(self):
+        item = self.obj('task') | {
+            'text': 'Produce. Execution: light/low; Parallel: none; Basis: "проверка зависит от 1.1".',
+        }
+        result = write(self.project, 'demo', item)
+        self.assertTrue(result['created'])
+        data = (self.base / 'tasks.md').read_text()
+        self.assertIn('Basis: "проверка зависит от 1.1". Зависит от 1.1.', data)
+
+    def test_basis_without_final_punctuation_writes_a_valid_graph(self):
+        from spydell import graph
+        from spydell.resource_editor import _tasks
+
+        for basis, profiles in (("простая проверка", None),
+                                ('"проверка зависит от 1.1"', None),
+                                ("обычная причина", ["user"]),
+                                ('"другая причина"', ["system"])):
+            with self.subTest(basis=basis, profiles=profiles):
+                item = self.obj('task') | {
+                    'text': f'Produce. Execution: light/low; Parallel: none; Basis: {basis}',
+                }
+                if profiles:
+                    item['profiles'] = profiles
+                self.assertTrue(write(self.project, 'demo', item)['created'])
+                data = (self.base / 'tasks.md').read_text()
+                self.assertIn(f'Basis: {basis}.', data)
+                result = graph.analyze(_tasks(self.base / 'tasks.md'), directory=self.base)
+                self.assertEqual(result['issues'], [])
+
+    def test_quoted_basis_cannot_supply_a_hidden_assignment_marker(self):
+        item = self.obj('task') | {
+            'text': 'Produce. Execution: light/low; Parallel: none; Basis: "[profiles: contract]".',
+        }
+        path = self.base / 'tasks.md'
+        before = path.read_bytes()
+        with self.assertRaises(ValueError):
+            write(self.project, 'demo', item)
+        self.assertEqual(path.read_bytes(), before)
+
     def test_invalid_dependency_creates_no_maps(self):
         item = dict(self.obj('task'), dependencies=['99.9'])
         reader = Reader(self.project)

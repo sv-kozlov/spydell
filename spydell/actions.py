@@ -43,6 +43,8 @@ def guide(action, question):
     query = question.strip().casefold()
     if query in {"engineering", "инженерный справочник"}:
         names = ["engineering"]
+    elif query == "перед каждой задачей":
+        names = ["orchestration"]
     elif re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
         names.append("link-types")
     elif re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
@@ -74,6 +76,10 @@ def guide(action, question):
             continue
         body = file.read_text(encoding="utf-8")
         for section in re.finditer(r"(?ms)^#{1,2} .*?(?=^#{1,2} |\Z)", body):
+            if name == "orchestration" and not section[0].startswith(
+                ("## Перед каждой задачей\n", "## Раздача работы\n")
+            ):
+                continue
             if (name == "wave-review" and query == "пункты приёмки в плане"
                     and not section[0].startswith("## Пункты приёмки в плане\n")):
                 continue

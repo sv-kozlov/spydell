@@ -151,13 +151,14 @@ class EvidenceBoundaries(unittest.TestCase):
     def test_a1_followup_checks_keep_the_original_qa_boundary(self):
         from evals.recheck_a1 import CHANGE, QA_REVISION, REPORT_REVISION, REVISION, historical_project
 
-        rows, _ = artifacts.matrix(CHANGE, set())
+        active_rows, _ = artifacts.matrix(CHANGE, set())
+        previous = self.enterContext(historical_project()) / "openspec/changes/own-agent-workflow"
+        rows, _ = artifacts.matrix(previous, set())
         for case, count in (("Q35", 2), ("Q53", 3), ("Q60", 3)):
             links = [row for row in rows if case in row["checks"]]
             self.assertEqual(len(links), count)
             for row in links:
                 self.assertIn("9.3", row["tasks"])
-        previous = self.enterContext(historical_project()) / "openspec/changes/own-agent-workflow"
         archive = ROOT / "docs/.spydell/agent-workflow/artifacts"
         shutil.copyfile(archive / "qa-report-8ca14818.md", previous / trace.QA)
         version, build, _ = trace._legacy(previous / trace.QA, trace.QA, [])
@@ -186,15 +187,32 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertIn(mismatch, stale["evidence_issues"])
         self.assertFalse(stale["evidence_complete"])
 
+        # A historical report cannot satisfy Q77 when a later plan introduces it.
+        for name in ("acceptance/qa-plan.md", "acceptance/spec-matrix.md",
+                     "specs/task-planning/spec.md", "specs/task-execution/spec.md"):
+            shutil.copyfile(CHANGE / name, previous / name)
+        known_tasks = {task for row in active_rows for task in row["tasks"]}
+        mixed_rows, issues = artifacts.matrix(previous, known_tasks)
+        self.assertFalse(issues, issues)
+        mixed = artifacts.report(previous, readiness.revision(previous), mixed_rows, mixed_rows,
+                                 build, section="qa")
+        self.assertFalse(mixed["evidence_complete"])
+        self.assertEqual(mixed["results"]["Q77"]["status"], "missing")
+
         version, build, _ = trace._legacy(CHANGE / trace.QA, trace.QA, [])
-        self.assertEqual(version, REVISION)
-        active = artifacts.report(CHANGE, REVISION, rows, rows, build, section="qa")
-        self.assertTrue(active["current"])
-        self.assertTrue(active["evidence_complete"], active["evidence_issues"])
-        self.assertIn("show_interview", active["results"]["Q26"]["proof"])
-        self.assertEqual(set(active["results"]), {f"Q{i:02}" for i in range(1, 77)})
-        for case in ("Q35", "Q53", "Q60"):
-            self.assertTrue(trace.has_proof(active["results"][case]["proof"]))
+        active_revision = readiness.revision(CHANGE)
+        active = artifacts.report(CHANGE, active_revision, active_rows, active_rows, build, section="qa")
+        if version != active_revision:
+            self.assertFalse(active["current"])
+            self.assertFalse(active["evidence_complete"])
+        if version == REVISION:
+            # The live report records a blocker under the original header.
+            # Unlike the archived report above, it mentions Q77 but cannot close it.
+            self.assertEqual(active["results"]["Q77"]["status"], "blocked")
+            self.assertFalse(active["evidence_complete"])
+            self.assertIn("show_interview", active["results"]["Q26"]["proof"])
+            for case in ("Q35", "Q53", "Q60"):
+                self.assertTrue(trace.has_proof(active["results"][case]["proof"]))
 
     def test_a1_uses_explicit_ids_without_regrading_history(self):
         from evals.recheck_a1 import CHECKS, REVISION, EXPECTED_CHECKS, expected_gaps, historical_project

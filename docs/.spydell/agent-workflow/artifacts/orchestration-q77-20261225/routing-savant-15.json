@@ -1,0 +1,13 @@
+{
+  "transport": "http",
+  "requested_models": [
+    "subquadratic/subq-savant-1.5"
+  ],
+  "models_used": [
+    "subquadratic/subq-savant-1.5"
+  ],
+  "accuracy": 1.0,
+  "answered": 59,
+  "total": 59,
+  "misses": []
+}

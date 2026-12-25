@@ -4,12 +4,10 @@ import re
 from graphlib import CycleError, TopologicalSorter
 
 from . import constraints
+from .task_metadata import FIELD as _FIELD, graph_description
 
 _NUMBER = r"[0-9]+(?:\.[0-9]+)*"
 _START = re.compile(rf"({_NUMBER})(?=\s|$)")
-_FIELD = re.compile(
-    r"(?:^|(?<=[.!?])\s+|\b(?=Зависит\s+от\s+(?:\d|—)))Зависит\s+от\b", re.IGNORECASE
-)
 _VALUE = re.compile(
     rf"\s+(?:—\s+нет|({_NUMBER}(?:\s*,\s*{_NUMBER})*))(?=\.(?:\s|$)|$)",
     re.IGNORECASE,
@@ -20,7 +18,8 @@ def analyze(
     tasks: list[dict], proposed: str | None = None, *, directory=None, headers=None
 ) -> dict:
     """Return structural readiness only. A proposed mark never changes the snapshot."""
-    explicit = any(_FIELD.search(t["description"]) for t in tasks)
+    descriptions = [graph_description(t["description"]) for t in tasks]
+    explicit = any(_FIELD.search(text) for text, _ in descriptions)
     locations = {}
     dependencies = {}
     done = set()
@@ -29,9 +28,10 @@ def analyze(
     unconfirmed = []
     groups = constraints.group_headers(directory, tasks) if headers is None else headers
     local = {}
-    for task in tasks:
-        text = task["description"].strip()
+    for task, (description, basis_errors) in zip(tasks, descriptions):
+        text = description.strip()
         place = f"{task['sourcePath']}:{task['line']}"
+        issues.extend(f"{place}: {error}" for error in basis_errors)
         match = _START.match(text)
         if not match:
             unnumbered += 1

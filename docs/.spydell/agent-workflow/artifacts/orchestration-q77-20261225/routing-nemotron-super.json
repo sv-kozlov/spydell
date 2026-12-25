@@ -1,0 +1,56 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "models_used": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "accuracy": 0.898,
+  "answered": 59,
+  "total": 59,
+  "misses": [
+    {
+      "prompt": "Проверь, что у реализации R20 есть доказательства по каждому сценарию. Собери итог по сборке без правок.",
+      "expect": "spydell-verify",
+      "got": "spydell-qa",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Уточни у меня правила работы без сети. Сначала разберём мой опыт, потом выберем поведение.",
+      "expect": "spydell-grilling",
+      "got": "spydell-interviewer",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Сделай ревью изменений относительно коммита по стандартам репозитория и постановке исходной задачи методом Matt Pocock.",
+      "expect": "code-review",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Реализуй по плану Spydell задачу 2.3 из пакета export и проверь результат.",
+      "expect": "spydell-implement",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Составь тест-кейсы для пользовательского тестирования волны 2 и прогони их по сборке.",
+      "expect": "spydell-qa",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Почисти этот отчёт для заказчика от канцелярита и машинного стиля.",
+      "expect": "spydell",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    }
+  ]
+}

@@ -176,6 +176,14 @@ class ActionChecks(Sandbox):
         self.assertTrue(engineering["complete"], engineering["issues"])
         self.assertEqual({h["path"] for h in engineering["hits"]}, {"skills/spydell/references/engineering.md"})
         self.assertIn("## Отдельная проверка избыточности", str(engineering["hits"]))
+        for action in ("tasks", "implement"):
+            assessment = reader.call("ask", {"source": "guide", "action": action, "question": "перед каждой задачей"})
+            self.assertTrue(assessment["complete"], assessment["issues"])
+            text = "\n".join(hit["text"] for hit in assessment["hits"])
+            self.assertIn("## Перед каждой задачей", text)
+            self.assertIn("## Раздача работы", text)
+            self.assertIn("**Бриф**", text)
+            self.assertIn("**Изоляция.**", text)
         for action in GUIDES:
             guide = reader.call(
                 "ask", {"source": "guide", "question": "правила", "action": action}
