@@ -231,6 +231,37 @@ class ReviewTransportTests(unittest.TestCase):
             self.response.read.return_value = json.dumps(self.result).encode()
             self.assertEqual(send(self.route, self.body)["status"], expected)
 
+    def test_punctuation_line_does_not_hide_findings(self):
+        for punctuation, summary in (
+            (")", "Check the condition (Q77)."),
+            ("}", "Check the closing brace } in the result."),
+            (";", "Checks are missing; review them."),
+            (");", "Check the closing characters ); in the result."),
+            ("---", "The separator --- needs checking."),
+            (". .", "The marker . . needs checking."),
+        ):
+            with self.subTest(punctuation=punctuation):
+                self.body["parts"][0]["code"] = "begin()\n" + punctuation + "\nend()"
+                self.result["choices"][0]["message"]["content"] = json.dumps(
+                    {"status": "changes_requested", "summary": summary}
+                )
+                self.response.read.return_value = json.dumps(self.result).encode()
+                self.assertEqual(send(self.route, self.body), {
+                    "status": "changes_requested", "amount": 2, "summary": summary,
+                })
+
+    def test_identifiers_and_nonpunctuation_symbols_still_block_echo(self):
+        for fragment in ("_", "__", "17", "R2", "😀", "∑", "=="):
+            with self.subTest(fragment=fragment):
+                self.body["parts"][0]["code"] = fragment
+                self.result["choices"][0]["message"]["content"] = json.dumps(
+                    {"status": "changes_requested", "summary": f"Check {fragment} carefully."}
+                )
+                self.response.read.return_value = json.dumps(self.result).encode()
+                self.assertEqual(send(self.route, self.body), {
+                    "status": "changes_requested", "amount": 2,
+                })
+
     def test_multiline_echo_cannot_hide_a_negative_verdict(self):
         self.body["parts"][0]["code"] = "begin()\nretry(A)\nend()"
         self.result["choices"][0]["message"]["content"] = json.dumps(

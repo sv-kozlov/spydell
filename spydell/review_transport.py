@@ -4,6 +4,7 @@ import http.client
 import json
 import os
 import re
+import unicodedata
 from decimal import Decimal, ROUND_CEILING
 from uuid import uuid4
 
@@ -60,6 +61,11 @@ def _echoes_input(summary, parts):
             for line in value.splitlines():
                 fragment = line.strip().casefold()
                 if not fragment or fragment not in folded:
+                    continue
+                if all(
+                    char != "_" and (char.isspace() or unicodedata.category(char).startswith("P"))
+                    for char in fragment
+                ):
                     continue
                 if len(fragment) <= 3 and fragment.isidentifier():
                     if not re.search(rf"(?<!\w){re.escape(fragment)}(?!\w)", folded):
