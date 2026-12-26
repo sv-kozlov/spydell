@@ -260,7 +260,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
             source = f"сценарий в openspec/changes/{state.directory.name}/{location} от корня планирования"
         result["manual"].append(
             f"До вывода о готовности прочитать {source} и сверить с применимым "
-            "договором. Расхождение блокирует задачу даже при ready."
+            "контрактом. Расхождение блокирует задачу даже при ready."
         )
         # Keep the next step visible even when the issue list fills the console.
         result = {
@@ -357,7 +357,7 @@ def next_step(state, build=None, selection=None, *, analysis=None):
             task = chosen[0] if len(chosen) == 1 else None
             result.update(batch=chosen, waiting=waiting, checkpoints=checkpoints)
             step = "implement"
-            reason = "Сверить сценарии и договоры. Перед параллельной записью подтвердить независимость областей."
+            reason = "Сверить сценарии и контракты. Перед параллельной записью подтвердить независимость областей."
         elif result["blockers"]:
             reason = next(iter(result["blockers"].values()))[0]
         elif done:

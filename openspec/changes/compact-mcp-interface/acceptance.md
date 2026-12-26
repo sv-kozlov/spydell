@@ -1,6 +1,6 @@
 # Технические результаты
 
-Plan revision: 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e
+Plan revision: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13
 Build: ce56b72cf4e140bd0e3729b61e480827c744b10c3ffa0f5fca6ab2e3ca0032d1
 
 Результаты для итоговой сборки. После исправлений повторялись затронутые проверки. [Журнал ревью](../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#106) связывает исходные попытки с текущей сборкой. Отдельно приведены [прямые проверки QA](acceptance/qa-report.md) и [условия сравнения затрат](../../../docs/.spydell/agent-workflow/compact-mcp-interface/measurement.md).

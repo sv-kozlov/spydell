@@ -21,14 +21,14 @@
 
 ## Дизайн и план QA · 25 декабря 2026 года
 
-База `dbc3cfc`. Предмет проверки — [дизайн](../design.md), [план QA](qa-plan.md), [метод измерения](../measurement.md), оба договора, каталог и [матрица](spec-matrix.md). Основания — [решения №1063–1075](../../../../docs/.spydell/agent-workflow/map.md#компактный-интерфейс-mcp) и действующие исходники. Область заканчивается перед декомпозицией на задачи.
+База `dbc3cfc`. Предмет проверки — [дизайн](../design.md), [план QA](qa-plan.md), [метод измерения](../measurement.md), оба контракта, каталог и [матрица](spec-matrix.md). Основания — [решения №1063–1075](../../../../docs/.spydell/agent-workflow/map.md#компактный-интерфейс-mcp) и действующие исходники. Область заканчивается перед декомпозицией на задачи.
 
 Независимые проверяющие `boundary_review` и `qa_design_review` вернули на исправление редакцию `8156feed992e4004566e125d540299f20a421b2ed318b2e54552b2e21abd3278`. На этой редакции строгая проверка и проверка связей уже проходили. Ревью выявило смысловые пропуски.
 
 | ID | Важность | Дефект и проверяемое исправление |
 | --- | --- | --- |
 | BR1 | major | Статус и отчёт используют общий обработчик. При запрете отчёта Q65 проверяет закрытый список полей статуса, оба источника, адресные запросы и альтернативные представления |
-| BR2, QA1 | major | Этап не определяет шаг. Договор передачи и Q76, Q77, Q83 различают два шага одного этапа, отсутствие и конфликт шага, фактически доставленные версии |
+| BR2, QA1 | major | Этап не определяет шаг. Контракт передачи и Q76, Q77, Q83 различают два шага одного этапа, отсутствие и конфликт шага, фактически доставленные версии |
 | BR3, QA2 | major | Q81 проверяет поиск по цели, Q85 — выдачу одного права на публикацию и запрет импорта и переноса. Для повтора определены неуспешная попытка и вторая сборка. Матрица связана с последними решениями |
 | QA3 | major | Отдельный учёт на стороне клиента позволяет выявить пропуск и дубль дорогой попытки даже при наличии всех восьми итогов |
 | QA4 | minor | План разделяет подготовку, выполнение, ожидание и повторную проверку. Длительность до первых прогонов неизвестна |
@@ -130,8 +130,75 @@ Verified 10.5: 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e 
 
 ## Итоговая сверка реализации
 
-Редакция 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e. Сборка ce56b72cf4e140bd0e3729b61e480827c744b10c3ffa0f5fca6ab2e3ca0032d1. Независимое ревью Codex по решению [№1080](../../../../docs/.spydell/agent-workflow/map.md#r74_q1080) завершено. Проверены решения №1063–1075, оба договора, 20 требований, 33 разных сценария в 34 строках матрицы, код, тесты, инструкции и условия применения замеров. После исправлений повторно проверены CMI-IF1, CMI-IF2 и CTX1. [Результаты и ограничения](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#106). Препятствий для итоговой приёмки нет.
+Редакция 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e. Сборка ce56b72cf4e140bd0e3729b61e480827c744b10c3ffa0f5fca6ab2e3ca0032d1. Независимое ревью Codex по решению [№1080](../../../../docs/.spydell/agent-workflow/map.md#r74_q1080) завершено. Проверены решения №1063–1075, оба контракта, 20 требований, 33 разных сценария в 34 строках матрицы, код, тесты, инструкции и условия применения замеров. После исправлений повторно проверены CMI-IF1, CMI-IF2 и CTX1. [Результаты и ограничения](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#106). Препятствий для итоговой приёмки нет.
 
 Verified 10.6: 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e [Проверка 10.6](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#106)
 
 Verified 10.7: 4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e [Проверка 10.7](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#107)
+
+## Сверка после унификации термина «контракт»
+
+Independent review: pass
+Reviewed revision: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13
+
+Независимый рецензент Codex `verdict_interface` сопоставил план с редакцией `4a983469574a6b3223c72a9286560f82ee3c11e4baffceba2c8ba0b1297e4b5e` и [глоссарием](../../../../GLOSSARY.md). Изменились терминология и отпечаток плана. Обязательства сторон, критерии и ожидаемые результаты сохранены. Подтверждена применимость прежних результатов (33 технические проверки и 25 карточек QA) на исходной сборке `ce56b72c`. Нового прогона приёмки сборки в рамках этой сверки не было.
+
+Проверки задач относятся к исходным запускам. Условия и численные результаты Q79 и Q80 сохранены в границах исходных сборок.
+
+Verified 1.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 1.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#13)
+
+Verified 3.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 3.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#31)
+
+Verified 2.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 2.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#22)
+
+Verified 5.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 5.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#51)
+
+Verified 4.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 4.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#41)
+
+Verified 6.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 6.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#61)
+
+Verified 2.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 2.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#21)
+
+Verified 4.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 4.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#43)
+
+Verified 5.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 5.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#52)
+
+Verified 4.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 4.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#42)
+
+Verified 6.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 6.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#62)
+
+Verified 5.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 5.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#53)
+
+Verified 7.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 7.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#71)
+
+Verified 7.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 7.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#72)
+
+Verified 7.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 7.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#73)
+
+Verified 9.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 9.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#92)
+
+Verified 9.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 9.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#93)
+
+Verified 7.4: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 7.4](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#74)
+
+Verified 7.5: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 7.5](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#75)
+
+Verified 8.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 8.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#81)
+
+Verified 9.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 9.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#91)
+
+Verified 9.4: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 9.4](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#94)
+
+Verified 10.1: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.1](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#101)
+
+Verified 10.2: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.2](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#102)
+
+Verified 10.4: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.4](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#104)
+
+Verified 10.3: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.3](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#103)
+
+Verified 10.5: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.5](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#105)
+
+Verified 10.6: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.6](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#106)
+
+Verified 10.7: cbe2fee4f1e0f5ae3ce46ab472bfb52ad8225871e1c0261e5984016a955f3e13 [Проверка 10.7](../../../../docs/.spydell/agent-workflow/compact-mcp-interface/work.md#107)

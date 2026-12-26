@@ -144,7 +144,7 @@ The lead agent selects skills for each task. You can also call any skill directl
 | --- | --- |
 | Resolve a product decision using real examples | [`spydell-grilling`](skills/spydell-grilling/SKILL.md) |
 | Adapt an interview to the participant and confirm what they meant | [`spydell-interviewer`](skills/spydell-interviewer/SKILL.md) |
-| Define domain terms for the product and code | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
+| Define domain terms for the product and code. See the [Spydell glossary](GLOSSARY.md) | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
 | Stress-test a proposal on explicit request | [`spydell-critic`](skills/spydell-critic/SKILL.md) |
 | Plan delivery stages and dependencies | [`spydell-roadmap`](skills/spydell-roadmap/SKILL.md) |
 | Map the architecture from source and check module dependencies | [`spydell-architecture`](skills/spydell-architecture/SKILL.md) |

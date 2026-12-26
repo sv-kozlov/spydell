@@ -65,7 +65,7 @@ async def check(source, root, command):
         raise ValueError("Вход Q26 изменился, нужны два упоминания R1_Q2 в спецификации")
     topic = root / "docs/.spydell/topic/map.md"
     topic.parent.mkdir(parents=True)
-    topic.write_text("Решение R1_Q2 — дождаться версии договора.\n", encoding="utf-8")
+    topic.write_text("Решение R1_Q2 — дождаться версии контракта.\n", encoding="utf-8")
     readiness = blocked_change(root, command)
     change = root / "openspec/changes/v2"
     if change.exists():

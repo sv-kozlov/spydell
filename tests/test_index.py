@@ -97,7 +97,7 @@ class ContextTest(unittest.TestCase):
 
     def test_q26_incomplete_copy_does_not_assign_foreign_requirements(self):
         chosen = "docs/.spydell/topic/map.md"
-        self.write(chosen, "Решение R1_Q2 — дождаться версии договора.\n")
+        self.write(chosen, "Решение R1_Q2 — дождаться версии контракта.\n")
         self.write("openspec/specs/kairost-site/measurements/spec.md", (
             "### Requirement: KS1 Анкета\nПоля (KS-27, R1_Q2, R1_Q13).\n"
             "### Requirement: KS2 Карта\nИстория (KS-36, R1_Q2, R1_Q3).\n"

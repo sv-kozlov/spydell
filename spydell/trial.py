@@ -246,7 +246,7 @@ def _compatibility_change(original, candidate, names):
 
 def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncated=False):
     if not isinstance(spec, dict) or set(spec) - {"path", "sha256", "replace", "add", "files", "test_map", "hashes", "baseline"}:
-        raise ValueError("Проверьте договор локальной проверки")
+        raise ValueError("Проверьте контракт локальной проверки")
     path = _relative_path(spec.get("path"))
     if path.suffix != ".py":
         raise ValueError("Проверка функций поддерживает исходники Python")
@@ -258,7 +258,7 @@ def check(root, spec, answer, execute, delivery_hashes, *, previous="", truncate
     if truncated:
         names = _continuation(answer, spec, raw)[1]
         if not names:
-            raise ValueError("Проверьте список функций в договоре")
+            raise ValueError("Проверьте список функций в контракте")
         return dict(status="length", remaining=names)
     fence = re.fullmatch(r"```(?:python|py)?[ \t]*(?:\r\n?|\n)(.*?)(?:\r\n?|\n)```", answer.strip(), re.S)
     code = fence[1] if fence else answer

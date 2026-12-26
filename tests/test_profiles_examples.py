@@ -54,7 +54,7 @@ class S03(unittest.TestCase):
             ("Before the write", "До записи"),
             ("After the write but before the response", "После записи до ответа"),
             ("Person's own record", "Своя запись"),
-            ("save contract", "договор сохранения"),
+            ("save contract", "контракт сохранения"),
         ):
             guide = guide.replace(label, original)
         rows = re.findall(
@@ -66,7 +66,7 @@ class S03(unittest.TestCase):
         self.assertEqual(
             {row[0] for row in rows}, {"До записи", "После записи до ответа"}
         )
-        version = re.search(r"договор сохранения (v\d+)", guide)[1]
+        version = re.search(r"контракт сохранения (v\d+)", guide)[1]
         for failure, before, after, screen in rows:
             expected = int(before), int(after), screen
             for client, server, dedup in [

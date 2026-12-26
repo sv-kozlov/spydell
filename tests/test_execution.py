@@ -99,7 +99,7 @@ class ExecutionTests(Sandbox):
         self.assertNotIn("trial", result)
         self.assertIn("verify --change records", result["final_check"])
         self.assertIn("openspec/changes/records/specs/records/spec.md", result["manual"][-1])
-        self.assertIn("договор", result["manual"][-1])
+        self.assertIn("контракт", result["manual"][-1])
         state.apply["contextFiles"]["specs"].append(str(self.change / "specs/b/spec.md"))
         self.assertNotIn("records/spec.md", check(state, "implement")["manual"][-1])
 
@@ -195,7 +195,7 @@ class ExecutionTests(Sandbox):
                 hint = result["manual"][-1]
                 self.assertNotIn("specs/", hint)
                 self.assertIn("схем", hint)
-                self.assertIn("договор", hint)
+                self.assertIn("контракт", hint)
 
     def test_scoped_conflict_and_independent_gate(self):
         shutil.copytree(

@@ -144,7 +144,7 @@ Spydell отдельно отслеживает [подтверждение ре
 | --- | --- |
 | Разобрать спорный случай на примерах | [`spydell-grilling`](skills/spydell-grilling/SKILL.md) |
 | Провести интервью в удобном темпе и сверить выводы с собеседником | [`spydell-interviewer`](skills/spydell-interviewer/SKILL.md) |
-| Договориться, что означают термины в продукте и коде | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
+| Согласовать термины продукта и кода. Пример — [глоссарий Spydell](GLOSSARY.md) | [`spydell-glossary`](skills/spydell-glossary/SKILL.md) |
 | Найти слабые места в предложении по явной просьбе команды | [`spydell-critic`](skills/spydell-critic/SKILL.md) |
 | Разбить работу на этапы и учесть зависимости | [`spydell-roadmap`](skills/spydell-roadmap/SKILL.md) |
 | Восстановить архитектуру по коду и проверить связи модулей | [`spydell-architecture`](skills/spydell-architecture/SKILL.md) |

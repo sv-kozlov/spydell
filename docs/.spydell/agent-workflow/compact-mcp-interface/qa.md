@@ -362,10 +362,10 @@ Codex 0.179.0, установленный комплект из Q61. Попыт�
 Копия qa, корень 87178c235891e2b6, вход 345b36a63af04bb9. Начальные права — ['test.publish'].
 
 - поиск протокола — `['test.publish', 'test.publish_preview']`
-- договор test.publish — `['write', ['build', 'change', 'expected', 'revision', 'selection']]`
-- договор test.publish_preview — `['read', ['build', 'change', 'revision', 'selection']]`
-- договор test.sync_preview — `['read', ['change']]`
-- договор test.sync — `['write', ['change', 'revision']]`
+- контракт test.publish — `['write', ['build', 'change', 'expected', 'revision', 'selection']]`
+- контракт test.publish_preview — `['read', ['build', 'change', 'revision', 'selection']]`
+- контракт test.sync_preview — `['read', ['change']]`
+- контракт test.sync — `['write', ['change', 'revision']]`
 - план после sync — `2`
 - предпросмотр без записи — `9fade331cef4691f`
 - запись — `True`
@@ -511,7 +511,7 @@ Codex 0.179.0, установленный комплект из Q61. Попыт�
 - Q65-30c7e551634c47d4ba43918147d4b576 · qa 7ae48315227a2241 · предпросмотр без записи, запись, custom local, custom published, поиск code, поиск planning, read_only local, read_only published, поиск code, поиск planning, восстановление local, восстановление published
 - Q73-df5679b4b8724ffdbb727be2825ef2e8 · records 138c7f059ec09064 · первая страница, детали, смена сборки
 - Q74-f5ec565b4b8f4476aa2959aa008eef85 · records 138c7f059ec09064 · первая страница, детали, смена редакции
-- Q81-5d5a1818e0bf4c22bd0705496e858dbe · sync 872c3bef57a45d94, qa db36522ea94549a7 · поиск протокола, договор test.publish, договор test.publish_preview, договор test.sync_preview, договор test.sync, план после sync, предпросмотр без записи, запись
+- Q81-5d5a1818e0bf4c22bd0705496e858dbe · sync 872c3bef57a45d94, qa db36522ea94549a7 · поиск протокола, контракт test.publish, контракт test.publish_preview, контракт test.sync_preview, контракт test.sync, план после sync, предпросмотр без записи, запись
 - Q76-af573c543c594a17880aa981a30f6615 · A acc1ea9e1e059bee · управляемый Codex, 48 контрольных точек, операции без записи
 - Q83-b334431423b34d388124da67974ca0a5 · A d964378802018f7f · управляемый Codex, 34 контрольных точек, операции без записи
 
@@ -526,7 +526,7 @@ Codex 0.179.0, установленный комплект из Q61. Попыт�
 - Q69-d8b0dd3c61e248929eba1c6105f93466 · конфликт
 - Q73-ece1b4edc88541999029a4b6049f60b2 · первая страница, детали, смена сборки
 - Q74-c3b4d7f8631a44cabe431fbb29786d18 · первая страница, детали, смена редакции
-- Q81-1f44c205b6e4408da66884c548361b7c · поиск протокола, договор test.publish, договор test.publish_preview, договор test.sync_preview, договор test.sync, план после sync, предпросмотр без записи, запись
+- Q81-1f44c205b6e4408da66884c548361b7c · поиск протокола, контракт test.publish, контракт test.publish_preview, контракт test.sync_preview, контракт test.sync, план после sync, предпросмотр без записи, запись
 - Q85-c31762b2757446c699e427d6f9435329 · предпросмотр без записи, запись закрыта, запись, test.import, move.apply
 - Q850-fea9e80bc9a34581b61b33e3b65dfe7c · совпадение шагов, доверенная попытка, сверка CLI, план повтора без старта
 - Q75-0a40a39ac0a94107a405e139cd4825be · явный отзыв, отрицание, недоступность источника, повтор и восстановление.

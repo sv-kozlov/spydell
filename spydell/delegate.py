@@ -100,7 +100,7 @@ def evaluate(root, contract, record, execute=False):
     if (not isinstance(contract, dict) or not isinstance(record, dict)
             or not isinstance(contract.get("delivery"), dict)
             or not isinstance(record.get("attempts"), list) or not record["attempts"]):
-        raise ValueError("Нужны договор с delivery и журнал attempts")
+        raise ValueError("Нужны контракт с delivery и журнал attempts")
     edits = _edits(record)
     attempts = record["attempts"]
     delivery = contract["delivery"]
@@ -112,7 +112,7 @@ def evaluate(root, contract, record, execute=False):
             or not delivery["required"].items() <= delivery["hashes"].items()
             or not (delivery["required"] or delivery.get("inline") is True)
             or ("trial" in contract and not isinstance(contract["trial"], dict))):
-        raise ValueError("Неполный договор передачи")
+        raise ValueError("Неполный контракт передачи")
     if any(not isinstance(a, dict) or not isinstance(a.get("content", ""), str) for a in attempts):
         raise ValueError("Проверьте формат попыток")
     loaded = delivery["reused"] | delivery.get("provided", {})
