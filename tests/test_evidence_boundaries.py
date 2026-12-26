@@ -188,8 +188,9 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertFalse(stale["evidence_complete"])
 
         # A historical report cannot satisfy Q77 when a later plan introduces it.
-        for name in ("acceptance/qa-plan.md", "acceptance/spec-matrix.md",
-                     "specs/task-planning/spec.md", "specs/task-execution/spec.md"):
+        # Scenario titles in the matrix must come from the same revision as the specs.
+        shutil.copytree(CHANGE / "specs", previous / "specs", dirs_exist_ok=True)
+        for name in ("acceptance/qa-plan.md", "acceptance/spec-matrix.md"):
             shutil.copyfile(CHANGE / name, previous / name)
         known_tasks = {task for row in active_rows for task in row["tasks"]}
         mixed_rows, issues = artifacts.matrix(previous, known_tasks)

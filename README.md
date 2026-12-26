@@ -113,6 +113,7 @@ A new agent can start without reading the whole conversation.
 
 Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
 Spydell tracks [approval of a plan revision](skills/spydell-spec-review/SKILL.md#bind-the-verdict-to-the-revision) separately from acceptance of a specific build.
+If the plan adds a new QA case, an earlier report leaves that case open.
 For [autonomous work](skills/spydell/references/autonomy.md), agree on scope and stopping conditions first.
 External or irreversible actions require explicit permission in the session that performs them.
 
