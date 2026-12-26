@@ -34,7 +34,7 @@ If the rationale resembles a field such as `Depends on 1.1`, write it as a doubl
 
 Draft the links with [`check matrix --markdown`](../../../docs/reader.md#выборка-задачи). Look for gaps and provide exact task and check numbers. Preserve manual explanations.
 
-Write a completed item using MCP `execute`, `operation=resource`, `kind=task` in the [utility's format](../../../docs/reader.md#задачи-требования-и-проверки). Use [resource_edit](../../../docs/reader.md#изменение-существующей-записи) to change an existing item. Use the returned number and link.
+Write a completed item using MCP `execute`, `operation=resource`, `arguments.change` and `arguments.resource.kind=task` in the [utility's format](../../../docs/reader.md#задачи-требования-и-проверки). Use [resource_edit](../../../docs/reader.md#изменение-существующей-записи) to change an existing item. Use the returned number and link.
 
 Give new items in `tasks.md` stable numbers and list only direct blockers in their descriptions. Each predecessor supplies a specific, verifiable prerequisite. Numbers, section order and group letters create no dependencies. Keep the literal dependency field shown in this example for an agreed S03.
 

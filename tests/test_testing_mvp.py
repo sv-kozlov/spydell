@@ -3,12 +3,11 @@
 import asyncio
 import importlib.util
 import json
-import os
 import sys
 import unittest
 
-from tests.test_testing_history import HistoryProject
 from tests.test_testing import digest
+from tests.test_testing_history import HistoryProject
 
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"), "MCP SDK required")
@@ -19,6 +18,8 @@ class LiveAcceptance(HistoryProject):
     async def exercise(self):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+
+        from tests.mcp_environment import mcp_environment
 
         project = self.plan["checks"]["Q01"]
         project.update(executor="agent", method="direct_ui")
@@ -43,18 +44,20 @@ class LiveAcceptance(HistoryProject):
         params = StdioServerParameters(
             command=sys.executable,
             args=["-m", "spydell", "--root", str(self.root), "mcp"],
-            env=dict(os.environ),
+            env=mcp_environment(self, self.root, "test.record", testing_home=self.home),
         )
         async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
             await client.initialize()
 
-            async def call(tool, **payload):
-                response = await client.call_tool(tool, payload)
+            async def call(operation, **payload):
+                response = await client.call_tool(
+                    "execute", {"operation": operation, "arguments": payload}
+                )
                 self.assertFalse(response.isError, response)
                 return json.loads(response.content[0].text)
 
             async def check(**extra):
-                summary = await call("test_query", operation="status", **args, **extra)
+                summary = await call("test.status", **args, **extra)
                 flags = ("--selection", extra["selection"]) if extra else ()
                 cli = self.cli("status", "--build", self.build, *flags)
                 self.assertEqual(cli.returncode, 0, cli.stderr)
@@ -65,8 +68,7 @@ class LiveAcceptance(HistoryProject):
             self.assertEqual(initial["counts"]["passed"], 1)
             self.assertEqual(initial["next_check"], "Q01")
             card = await call(
-                "test_query",
-                operation="render",
+                "test.render",
                 change=self.change,
                 case="Q01",
                 recipient="agent",
@@ -86,8 +88,7 @@ class LiveAcceptance(HistoryProject):
             async def submit():
                 (self.root / "qa.json").write_text(json.dumps(self.run_doc))
                 result = await call(
-                    "test_record",
-                    operation="record",
+                    "test.record",
                     path="qa.json",
                     revision=rev,
                     **args,

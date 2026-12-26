@@ -17,7 +17,8 @@ Leave code and verification history intact. Distinguish the CLI's actual status 
 [recheck results](verification.md). For a preview, show the proposed diff without writing.
 
 To change an existing task, requirement, or check and its links, use MCP `execute` with
-`operation=resource_edit`. First `read`, then `update` with the returned revision following the
+`operation=resource_edit`. Pass `change` and `resource` in `arguments`. Set `resource.mode` to
+`read`, then `update` with the returned revision following the
 [utility format](../../../docs/reader.md#изменение-существующей-записи). Reread the entry on conflict.
 
 ## Moving documents and updating links

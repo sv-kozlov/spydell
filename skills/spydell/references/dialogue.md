@@ -52,7 +52,7 @@ if they have no bearing on the next decision. A new idea alone does not authoriz
 
 Group ready, independent questions on one topic. Assess how hard it is for the person to answer, even with a single letter. Use `simple` for a straightforward preference, `medium` for comparing consequences or recalling an event, and `complex` for conflicting goals and risk. Wait for the prerequisite decision before entering a dependent branch. For interview presentation, follow the [interviewer rules](../../spydell-interviewer/SKILL.md#сколько-вопросов-показать).
 
-Have the tool record the prepared question and links. Call MCP `execute` with `operation=questions`, one map in `paths` and the text in `question`. Batch only questions for the current display in `questions`, each as an object with `text` and optional `references`. In `references`, supply `label`, `target` and `type` for typed links. Use the returned `id` and `number`. Never assign a number manually. A “prepared” record confirms neither display nor an answer. Repeating the same command creates no duplicate. Use full codes to distinguish duplicate legacy numbers. If MCP is unavailable or history incomplete, leave the number unknown and continue independent work.
+Have the tool record the prepared question and links. Call MCP `execute` with `operation=questions`. In `arguments`, put one map in `paths` and the text in `question`. Batch only questions for the current display in `questions`, each as an object with `text` and optional `references`. In `references`, supply `label`, `target` and `type` for typed links. Use the returned `id` and `number`. Never assign a number manually. A “prepared” record confirms neither display nor an answer. Repeating the same command creates no duplicate. Use full codes to distinguish duplicate legacy numbers. If MCP is unavailable, writing is denied or history is incomplete, leave the number unknown and continue independent work.
 
 Accept partial answers in any order. “Yes to the rest” covers only recommendations explicitly shown in the current block. Keep hidden options, unopened tabs, future questions, skipped items and deferred items open. Mark an obsolete question withdrawn with a reason and never reuse its number. Rebuild dependent questions and revisit omissions before dependent work. Preserve the last number, original wording and options or a precise link, gist, answer or reason for deferral, author and affected decisions in the active map or a short handoff. A code in a partial source cannot establish the end of the history. If the last number is unknown, locate the map. If unavailable, request only the missing fragment. Never guess numbers. Independent work and its recording may continue.
 
@@ -61,7 +61,7 @@ Accept partial answers in any order. “Yes to the rest” covers only recommend
 ### Calculating blocks
 
 For two or more ready decisions on one topic or a request for a breakdown plan, call MCP `execute`
-with `operation=question_plan` and a `plan` object. This calculation makes no writes. Send only decision
+with `operation=question_plan` and a plan in `arguments.plan`. This calculation makes no writes. Send only decision
 attributes and omit interview text. For a breakdown, supply just `groups` and known constraints.
 
 1. Process decisions in order. In `groups`, combine adjacent decisions with identical conditions.
@@ -121,7 +121,7 @@ and the current `block`. Numbers are provisional. A separate `questions` operati
 ### Draft signals
 
 For a material conclusion or recommendation, if the client does not check the final response itself, call
-local MCP `execute` with `operation=question_plan` and `plan={"review":{"draft":"..."}}`.
+local MCP `execute` with `operation=question_plan` and `arguments={"plan":{"review":{"draft":"..."}}}`.
 Send only the draft and omit history. For each signal, check attribution, degree of certainty and consequences
 against the original words. Correct unsupported claims.
 Detection covers a limited set of Russian expressions. An empty list cannot establish correctness,

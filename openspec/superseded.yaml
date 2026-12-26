@@ -117,3 +117,9 @@
   Finish recovery in the original worktree and branch before switching. Never copy a document tree across worktrees.
 - >-
   Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="пункты приёмки в плане".
+- >-
+  Before archiving, obtain Spydell's verification and finish rules through MCP ask with source=guide,
+  question="сверка" and action=verify, then action=finish. Call MCP execute with operation=action for verify and finish on the current
+  change, including the verified build when known. Compare with the actual baseline, scenarios and evidence;
+  a formal result does not authorize archive.
+  If the utility is unavailable, report the missing check and keep dependent archive work pending.

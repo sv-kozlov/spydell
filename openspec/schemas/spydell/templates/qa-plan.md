@@ -10,7 +10,7 @@
 
 <!-- Follow skills/spydell/references/test-strategy.md. In v2 generate the projection with spydell test sync.
      Keep separate executions for E2E and direct checks. Expected results come from the linked scenarios.
-     Legacy only: create each case using MCP execute operation=resource, kind=qa. In v2 edit YAML and run test sync.
+     Legacy only: create each case using MCP execute operation=resource, arguments.change and arguments.resource.kind=qa. In v2 edit YAML and run test sync.
      Fill all eight columns and state an actual absence as such;
      placeholders do not count as a case. Use the executor from the plan. -->
 

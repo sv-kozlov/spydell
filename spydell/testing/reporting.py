@@ -95,7 +95,7 @@ def published(project, change, build):
     return result
 
 
-def report(project, args):
+def report(project, args, *, status_only=False):
     change, build = args["change"], args["build"]
     source = args.get(
         "source", "local" if args["operation"] == "status" else "published"
@@ -140,6 +140,9 @@ def report(project, args):
                 result.update(
                     decisions=public["decisions"], findings=public["findings"]
                 )
+    if status_only:
+        return dict(change=change, build=build, source=source,
+                    **{k: result[k] for k in ("revision", "complete") if k in result})
     reviews = dict.fromkeys(KINDS, "pending")
     reviews.update((d["kind"], d["outcome"]) for d in result["decisions"])
     findings = {(d["run_id"], d["attempt_id"]): d for d in result["findings"]}

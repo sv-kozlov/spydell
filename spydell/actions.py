@@ -144,7 +144,7 @@ def planning(state, action):
     return result
 
 
-def check(state, action, task=None, proposed=None, build=None, selection=None, *, analysis=None):
+def check(state, action, task=None, proposed=None, build=None, selection=None, *, analysis=None, observations=None):
     if action in ("explore", "spec", "update", "tasks"):
         result = planning(state, action)
     else:
@@ -170,7 +170,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
                 result.pop("trial", None)
         if action in ("verify", "finish"):
             proof = (
-                evidence(state.directory, result["revision"], build, index=analysis.index, details=result)
+                evidence(state.directory, result["revision"], build, index=analysis.index, details=result, observations=observations)
                 if state.schema == "spydell"
                 else []
             )

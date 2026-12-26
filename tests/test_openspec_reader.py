@@ -323,7 +323,7 @@ class NativeTests(unittest.TestCase):
             async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
                 await client.initialize()
                 for operation in ("coverage", "readiness"):
-                    request = {"operation": operation, "change": "reader-demo"}
+                    request = {"operation": operation, "arguments": {"change": "reader-demo"}}
                     response = await client.call_tool("execute", request)
                     self.assertFalse(response.isError, response)
                     direct = json.loads(
@@ -405,8 +405,6 @@ class NativeTests(unittest.TestCase):
                     args = {"change": "reader-demo", **kwargs}
                     if kwargs.get("source") == "guide":
                         args.pop("change")
-                    if method == "execute":
-                        args["operation"] = name
                     cmd = [sys.executable, "-m", "spydell", *options]
                     cmd += (
                         ["ask", kwargs["question"]]
@@ -414,7 +412,7 @@ class NativeTests(unittest.TestCase):
                         else ["check", name]
                     )
                     for k, v in args.items():
-                        if k in {"operation", "question"}:
+                        if k == "question":
                             continue
                         if k == "paths":
                             cmd.extend(["--path", v[0]])
@@ -423,7 +421,8 @@ class NativeTests(unittest.TestCase):
                         else:
                             cmd.extend(["--" + k, str(v)])
                     before = snapshot(self.root)
-                    response = await client.call_tool(method, args)
+                    request = args if method == "ask" else {"operation": name, "arguments": args}
+                    response = await client.call_tool(method, request)
                     self.assertFalse(response.isError, response)
                     direct = json.loads(
                         await asyncio.to_thread(subprocess.check_output, cmd)

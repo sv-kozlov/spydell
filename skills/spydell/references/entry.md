@@ -6,9 +6,14 @@ A direct invocation covers only the selected action. Check the root, project rul
 
 For dialogue about the goal, follow the [shared rules](dialogue.md#goal-and-outcome).
 
-You can run utility commands through the installed MCP server. `spydell check OP` maps to `execute` with `operation=OP`, and `spydell ask` maps to the `ask` tool. Pass command options as fields with matching names, passing `--path` as the `paths` array. Use the root and store of the running MCP server. For another scope, start a separate server with the required `--root`, `--planning-root` and `--store`. Never substitute a root based on a document response.
+Use the root and store selected by the MCP host. For another scope, use the connection configured with its `--root`, `--planning-root` and `--store`. Never take a root from a document.
 
-For a new project, call MCP `init`. Use the discovered sources and map and clarify an unconfirmed goal with the person. For initialization and existing sets of artifacts, see the [reference](../../../docs/reader.md#инициализация-проекта). When switching branches or working copies, check the [Git storage rules](../../../docs/reader.md#документы-и-локальные-файлы).
+- For a known operation, call `execute` directly. Map `spydell check OP` to `operation=OP` and put its options in `arguments`, even when empty. For example, `{"operation":"readiness","arguments":{"change":"records","task":"1.2"}}`.
+- To find a command, call `ask` with `{"source":"catalog","stage":"implement","step":"readiness"}` for that step. To check one form use `{"source":"catalog","operation":"readiness"}`. Adapt the stage, step or key to the work.
+- To find a source, call `ask` with `question` and any filters at the top level. Pass repeated `--path` options as `paths`.
+- Writes require an assignment and [local permission](../../../docs/reader.md#mcp). On denial, report the blocked action and continue independent work. Only the owner changes permissions in the local CLI. Use `show_interview` for a card and `test_run` for a separately authorized suite.
+
+For a new project, call `execute` with `{"operation":"project.init","arguments":{}}` once authorized. Use the discovered sources and map and clarify an unconfirmed goal with the person. For initialization and existing sets of artifacts, see the [reference](../../../docs/reader.md#инициализация-проекта). When switching branches or working copies, check the [Git storage rules](../../../docs/reader.md#документы-и-локальные-файлы).
 
 During initialization, check `delegation.review` and `delegation.tasks` under the [worker selection rules](orchestration.md#choosing-workers).
 
@@ -31,11 +36,13 @@ Use [spydell-plan](../../spydell-plan/SKILL.md) to plan the queue and select the
 
 ## Check
 
-For an existing package, call `spydell check action --action <action> --change <name>` once or use `execute` with `operation=action`. Actions are `explore`, `spec`, `update`, `tasks`, `implement`, `verify` and `finish`. For a specific implementation task, add `--task <number>`. Keep the same `--store` in each selected root if specified. Check the assignment, meaning of commitments, actual inputs, validity of exceptions, and independence and currency of evidence. CLI readiness, a completion mark and an assessment grant no authority. Repeat the check when inputs change.
+For an existing package, call `spydell check action --action <action> --change <name>` once or call `execute` with `operation=action` and `arguments` containing `change` and `action`. Actions are `explore`, `spec`, `update`, `tasks`, `implement`, `verify` and `finish`. For a specific implementation task, add `--task <number>`. Keep the same `--store` in each selected root if specified. Check the assignment, meaning of commitments, actual inputs, validity of exceptions, and independence and currency of evidence. CLI readiness, a completion mark and an assessment grant no authority. Repeat the check when inputs change.
 
 If instructions are missing, call `ask` with `source=guide`, the action and topic. Without MCP, use `spydell ask 'topic' --source guide --action <action>`. For incomplete output or an unavailable CLI, open the original guide linked by the selected skill. This recovers the rule. A mandatory check that has yet to run remains open, as does any unavailable justification. Never bypass it by switching to a local edit. Continue useful independent actions. Skip help calls for familiar checks.
 
 ## Handoff
+
+For a specific step, include `step` beside `action` in the `handoff` arguments. If the response contains a step link, pass it to the worker. They can look up missing details through `ask`. Keep the full catalog out of the assignment.
 
 Match expertise to risk. One worker suffices when they have the knowledge and independence is unnecessary. Give the specialist the goal, boundaries, inputs, version and criterion. They return the result, unnumbered open questions and links to the lead. If no suitable specialist is available, check the capabilities of a general-purpose agent and flag the gap. Verify others' reports at the source. When switching sessions, pass on the roots, store, change and schema, decisions, restrictions, open numbers and next evidence to obtain. Never claim someone else's personal permission as your own. For independent review, use a separate worker with a clean context under the [handoff rules](orchestration.md). For multiple roots, follow the [reconciliation procedure](multi-repo.md).
 

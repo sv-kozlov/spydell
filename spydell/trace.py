@@ -516,7 +516,7 @@ def results(directory, version, required, build=None, *, index=None, details=Non
     return sources, records, issues
 
 
-def evidence(directory: Path, version: str, build=None, *, index=None, details=None) -> list[str]:
+def evidence(directory: Path, version: str, build=None, *, index=None, details=None, observations=None) -> list[str]:
     """Cross-check a reported run independently of the planning matrix."""
     index = index or Trace(directory)
     if not index.path.is_file():
@@ -529,4 +529,8 @@ def evidence(directory: Path, version: str, build=None, *, index=None, details=N
             f"acceptance/{source} — уточнить смешанную проверку {label}"
             for label in notes
         )
-    return issues + results(directory, version, required, build, index=index, details=details)[2]
+    sources, rows, errors = results(directory, version, required, build, index=index, details=details)
+    if observations is not None:
+        observations.update({key: rows.get(key, {"source": source, "status": "missing"})
+                             for key, source in required.items()})
+    return issues + errors

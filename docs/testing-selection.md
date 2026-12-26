@@ -12,7 +12,7 @@
 
 `--suite NAME` выбирает один именованный набор проекта. Неизвестное имя набора в этом параметре вызывает ошибку. Для вида без одноимённого набора `quick`, `regression` или `release` в ответе появится `missing_suite`.
 
-Параметры объединяют выборки. Например, `spydell test plan --change retry-save --base main --suite regression` включает затронутые правила и регрессию. Через MCP передайте в `test_query` те же параметры `{"operation":"plan","change":"retry-save","base":"main","suite":"regression"}`. Только `--base` и `--view change` требуют Git. Если неопределённые связи или неясный стык мешают сузить проверку, в выдачу добавляется запасной набор `fallback`. Его отсутствие отмечается в `gaps`. Цепочки влияния остаются в `affected`.
+Параметры объединяют выборки. Например, `spydell test plan --change retry-save --base main --suite regression` включает затронутые правила и регрессию. Через MCP передайте в [`execute`](reader.md#mcp) те же параметры `{"operation":"test.plan","arguments":{"change":"retry-save","base":"main","suite":"regression"}}`. Только `--base` и `--view change` требуют Git. Если неопределённые связи или неясный стык мешают сузить проверку, в выдачу добавляется запасной набор `fallback`. Его отсутствие отмечается в `gaps`. Цепочки влияния остаются в `affected`.
 
 ## Что ещё нужно спланировать
 

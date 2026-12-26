@@ -61,7 +61,7 @@ Separate facts, hypotheses and unverified items. For a reproducible failure, sen
 
 ## V2 evidence
 
-- For a human or agent, prepare one `spydell.run/v1` attempt following the [recording rules](../../docs/testing.md#прямой-проход). Verify the build, `revision`, `case_revision`, assignment and actual author. Run `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Humans must use the CLI. The operator confirms the fingerprint of the specific record in `confirmation`. An agent may use MCP `test_record` with `operation=record`. Check `trusted` and recalculate the summary.
+- For a human or agent, prepare one `spydell.run/v1` attempt following the [recording rules](../../docs/testing.md#прямой-проход). Verify the build, `revision`, `case_revision`, assignment and actual author. Run `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Humans must use the CLI. The operator confirms the fingerprint of the specific record in `confirmation`. An authorized agent may use MCP `execute` with `operation=test.record` and `change`, `build`, `revision` and `path` in `arguments`. Check `trusted` and recalculate the summary.
 - For an automated run through Spydell, follow the [execution permissions](../../docs/testing-permission.md) and use only `test run` or MCP `test_run`. Submit an existing report through [test import](../../docs/testing.md#история-попыток). If the outcome is unknown, check the original `request_id` and cleanup before starting another run.
 
 <a id="отчёт-и-дефекты"></a>
@@ -78,7 +78,7 @@ For v2, send the [build summary](../../docs/testing-report.md) with reasons for 
 
 ## Legacy format
 
-Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. To write via MCP use `execute`, `operation=resource`, `kind=qa` following the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
+Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. To write via MCP use `execute`, `operation=resource`, `arguments.change` and `arguments.resource.kind=qa` following the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
 
 For an older change with a [single JSON source](../../docs/reader.md#единый-источник-результатов), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
 

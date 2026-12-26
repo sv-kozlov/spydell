@@ -104,7 +104,7 @@ class TransferredMethods(unittest.TestCase):
             shutil.copytree(ROOT / "openspec/schemas", root / "openspec/schemas")
             shutil.copy2(ROOT / "install.py", root)
             (root / "docs").mkdir()
-            for manual in ("reader.md", "review.md", "dashboard-data.md"):
+            for manual in ("reader.md", "mcp-access.md", "review.md", "dashboard-data.md"):
                 shutil.copy2(ROOT / "docs" / manual, root / "docs")
             definition = (
                 root

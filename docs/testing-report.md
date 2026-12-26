@@ -8,7 +8,7 @@ spydell test report --change retry-save --build build-18 --source local
 spydell test report --change retry-save --build build-18 --case Q01
 ```
 
-По умолчанию источник сводки — локальная история, источник заключения — [публикация](testing-portable.md). В MCP вызовите `test_query` с полями `operation`, `change`, `build`, при необходимости `case` и `source`. Отбор по одному ID меняет детализацию, сохраняя общий итог, включая препятствия остальных проверок.
+По умолчанию источник сводки — локальная история, источник заключения — [публикация](testing-portable.md). В MCP вызовите [`execute`](reader.md#mcp) с `operation=test.report`. В `arguments` укажите `change`, `build`, при необходимости `case` и `source`. Отбор по одному ID меняет детализацию, сохраняя общий итог, включая препятствия остальных проверок.
 
 ## Сводка исполнителя
 

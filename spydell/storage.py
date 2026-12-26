@@ -3,6 +3,7 @@
 import fcntl
 import os
 import stat
+from threading import local
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -112,8 +113,27 @@ def _lock_folder(root):
     return folder
 
 
+_operation = local()
+
+
+@contextmanager
+def locked_operation(root):
+    """Reuse the outer lock for this synchronous writer, never across roots."""
+    with project_lock(root) as folder:
+        previous = getattr(_operation, "lease", None)
+        _operation.lease = (os.getpid(), root, folder)
+        try:
+            yield
+        finally:
+            _operation.lease = previous
+
+
 @contextmanager
 def project_lock(root):
+    lease = getattr(_operation, "lease", None)
+    if lease is not None and lease[:2] == (os.getpid(), root):
+        yield lease[2]
+        return
     folder = _lock_folder(root)
     flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
     fd = os.open(folder / ".resources.lock", flags, 0o600)

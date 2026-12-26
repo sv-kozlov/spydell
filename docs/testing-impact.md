@@ -1,6 +1,6 @@
 # Какие проверки затрагивает изменение
 
-`spydell test inventory --change retry-save --base main` читает локальный Git, каталог и матрицу пакета. В MCP передайте `test_query` с `{"operation":"inventory","change":"retry-save","base":"main"}`. Команда не запускает проверки, не создаёт карточек, планов или истории и не засчитывает прохождение.
+`spydell test inventory --change retry-save --base main` читает локальный Git, каталог и матрицу пакета. В MCP передайте [`execute`](reader.md#mcp) с `{"operation":"test.inventory","arguments":{"change":"retry-save","base":"main"}}`. Команда не запускает проверки, не создаёт карточек, планов или истории и не засчитывает прохождение.
 
 ## База сравнения
 

@@ -2,6 +2,7 @@
 
 import re
 from threading import Lock
+from contextlib import nullcontext
 
 from .actions import check, guide, next_step
 from .api import SCHEMAS as SCHEMAS, VIEWS, question_plan, validate
@@ -16,21 +17,27 @@ from .trace import evidence
 from .workspace import guard as guard_workspace
 
 
+def _compatibility_issue(action):
+    return runtime_issue() or (action and skill_issue(action))
+
+
 class Reader:
     def __init__(self, project: Project):
         self.project = project
         self.answers = Answers()
         self.indexes = {}
         self.checkout = None
+        from uuid import uuid4
+        self.page_scope = uuid4().hex
         self.lock = Lock()
 
-    def call(self, name, args, *, channel='mcp'):
+    def call(self, name, args, *, channel='mcp', effect_guard=None, status_only=False):
         validate(name, args)
         if name == "test_run":
             from .testing.runner import run
             guard_workspace(self.project.planning)
             return run(self.project, args, channel)
-        with self.lock:
+        with self.lock, effect_guard if effect_guard is not None else nullcontext():
             if name not in ("transaction_recover", "ids_compare", "init"):
                 current = guard_workspace(self.project.planning)
                 if current != self.checkout:
@@ -39,10 +46,12 @@ class Reader:
                     self.checkout = current
             if name in ("test_query","test_record"):
                 from .testing import handle
+                if status_only and "request_id" not in args:
+                    from .testing.reporting import report
+                    return report(self.project, args, status_only=True)
                 return handle(self.project, name, args, channel)
             if (name != "ask" or args.get("source") == "guide") and (
-                issue := runtime_issue()
-                or (args.get("action") and skill_issue(args["action"]))
+                issue := _compatibility_issue(args.get("action"))
             ):
                 return {"issues": [issue], "authorized": False, "complete": False}
             if name == "ask":
@@ -77,8 +86,31 @@ class Reader:
                 return compare_identities(args["left"], args["right"])
             return self.execute(**args)
 
-    def _action(self, state, change, action, task, proposed, build, selection, options, *, analysis):
-        result = check(state, action, task, proposed, build, selection, analysis=analysis)
+    def summary(self, change, build):
+        """One locked snapshot, shared with the existing verify decision."""
+        from .acceptance import summarize
+        from .state import StateError
+        with self.lock:
+            guard_workspace(self.project.planning)
+            if issue := _compatibility_issue("verify"):
+                return (dict(change=change, build=build, authorized=False,
+                             complete=False, evidence_complete=False, issues=[issue]), [], None)
+            for attempt in range(2):
+                try:
+                    state = self.project.read(change)
+                    rows = {}
+                    result = self._action(state, change, "verify", None, None, build, None, {},
+                                          analysis=analysis_for(state, self.project), observations=rows)
+                    state.check_current()
+                    return (*summarize(result, rows, build), digest(sorted((str(k),v) for k,v in state.files.items())))
+                except StateError as error:
+                    if not attempt:
+                        continue
+                    return (dict(change=change, build=build, authorized=False,
+                                 evidence_complete=False, issues=[str(error)]), [], None)
+
+    def _action(self, state, change, action, task, proposed, build, selection, options, *, analysis, observations=None):
+        result = check(state, action, task, proposed, build, selection, analysis=analysis, observations=observations)
         if action in ("implement", "verify", "finish"):
             from .project_guidance import collect
 
@@ -130,7 +162,7 @@ class Reader:
         build = options.get("build")
         with self.lock:
             checkout = guard_workspace(self.project.planning, writing=True)
-            issue = runtime_issue() or skill_issue("implement")
+            issue = _compatibility_issue("implement")
             if issue:
                 raise ValueError(issue)
             priorities = self.project.planning / "openspec/priorities.md"
@@ -304,6 +336,15 @@ class Reader:
             build=build,
             selection=selection,
         )
+        # A normal check has no confirmed delivery address. Name the needed
+        # outcome once, independently of the complete list of blockers.
+        target = task or proposed
+        waiting = result.get("blocked", {}).get(target)
+        if waiting and not result.get("issues"):
+            result["next"] = (
+                f"Для задачи {target} сначала подтвердите выполнение {waiting[0]}. "
+                "CLI не выдаёт полномочий. Поручение текущей сессии действует в своих границах."
+            )
         state.check_current()
         return result
 
@@ -332,7 +373,7 @@ class Reader:
             key = (
                 str(project.root),
                 str(project.planning),
-                project.store,
+                project.store or "-",
                 source,
                 action,
                 question,

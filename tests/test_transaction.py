@@ -398,26 +398,34 @@ class BundleMoveReviewTests(BundleTests):
         self.assertEqual(reader.call('bundle_create',payload)['changed'], [])
 
     def test_new_tools_through_real_mcp_transport(self):
-        import asyncio, importlib.util, json, os, sys
+        import asyncio, importlib.util, json, sys
         if not importlib.util.find_spec('mcp'):
             self.skipTest('MCP SDK unavailable')
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from tests.mcp_environment import mcp_environment
         f = self.fixture
         async def run():
-            env = dict(os.environ)
-            env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
+            env = mcp_environment(self, f.root, 'bundle.create', 'transaction.recover')
             params = StdioServerParameters(command=sys.executable, args=['-m','spydell','--root',str(f.root),'mcp'], env=env)
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as client:
                     await client.initialize()
                     task=f.obj('task')
-                    answer=await client.call_tool('bundle_create', {'change':'demo','resources':[task],'matrix':[]})
+                    payload = {
+                        'operation': 'bundle.create',
+                        'arguments': {'change': 'demo', 'resources': [task], 'matrix': []},
+                    }
+                    answer = await client.call_tool('execute', payload)
                     self.assertFalse(answer.isError, answer)
                     data=json.loads(answer.content[0].text)
                     self.assertEqual(data['resources'][0]['id'],'1.8')
-                    again=await client.call_tool('bundle_create', {'change':'demo','resources':[task],'matrix':[]})
+                    again = await client.call_tool('execute', payload)
+                    self.assertFalse(again.isError, again)
                     self.assertEqual(json.loads(again.content[0].text)['changed'], [])
-                    recovery=await client.call_tool('transaction_recover', {})
+                    recovery = await client.call_tool('execute', {
+                        'operation': 'transaction.recover', 'arguments': {},
+                    })
+                    self.assertFalse(recovery.isError, recovery)
                     self.assertTrue(json.loads(recovery.content[0].text)['complete'])
         asyncio.run(run())

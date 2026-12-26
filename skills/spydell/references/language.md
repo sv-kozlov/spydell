@@ -51,7 +51,7 @@ _Avoid_: purchase line
 
 ## Validation
 
-Run `spydell check glossary` for the vocabulary. If a map exists, add `--domain Orders`. To find candidates before creating a change, pass the source document with `--path docs/requirements.md`. Check requirements and tasks with `spydell check glossary --change NAME`. In MCP use `execute` with `operation=glossary`. Inspect each warning at the source line. Correct only confirmed discrepancies within scope. Resolve inconsistent definitions with the owner before making a decision that depends on them. In a review, cite a case where the expected outcome changes. A style preference alone is no defect.
+Run `spydell check glossary` for the vocabulary. If a map exists, add `--domain Orders`. To find candidates before creating a change, pass the source document with `--path docs/requirements.md`. Check requirements and tasks with `spydell check glossary --change NAME`. In MCP use `execute` with `operation=glossary` and the filters in `arguments`. Inspect each warning at the source line. Correct only confirmed discrepancies within scope. Resolve inconsistent definitions with the owner before making a decision that depends on them. In a review, cite a case where the expected outcome changes. A style preference alone is no defect.
 
 ## Shared Spydell concepts
 

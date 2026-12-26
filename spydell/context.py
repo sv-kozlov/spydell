@@ -9,6 +9,26 @@ VERSION = re.compile(r"\bv\d+(?:\.\d+)*\b", re.IGNORECASE)
 AUTO_PAGE_CHARS = 12_000
 
 
+def _revoked(text):
+    """Report affirmative status only. Keep the source text for ambiguous cases."""
+    # A trailing condition qualifies the status even after a comma.
+    for clause in re.split(r"[.;\n]|,(?![ \t]*(?:если|if)\b)|\b(?:но|but)\b", text.casefold()):
+        status = re.search(r"\b(?:отозван[аоы]?|отмен[её]н[аоы]?|revoked)\b", clause)
+        if not status or "?" in clause or re.search(r"\b(?:если|if)\b", clause):
+            continue
+        # A negated consequence after "and" does not negate the status.
+        following = re.search(r"\b(?:и|and)\b", clause[status.end():])
+        if following:
+            clause = clause[:status.end() + following.start()]
+        if not re.search(
+            r"\b(?:не|нет|может|могут|будет|будут|not|never|no|may|might|could|will|would)\b"
+            r"|n['’]t\b",
+            clause,
+        ):
+            return True
+    return False
+
+
 def classify(hit):
     kind = hit["kind"]
     text = hit["text"]
@@ -235,7 +255,7 @@ class Answers:
         revoked = [
             {"path": h["path"], "line": h["line"]}
             for h in hits
-            if re.search(r"\b(отозван\w*|отменено|revoked)\b", h["text"], re.IGNORECASE)
+            if _revoked(h["text"])
         ]
         if revoked:
             result["revoked"] = revoked
@@ -246,6 +266,10 @@ class Answers:
                 for p, line in sorted({(p, line) for p, line, _ in prior} - present)
             ]
             if result["unavailable"]:
+                # Preserve missing addresses across a chain of deltas. A future
+                # reappearance must be delivered even with the original text.
+                version = digest([version, result["unavailable"]])
+                result["version"] = version
                 result["complete"] = False
                 result["issues"].append(
                     "Сверить исчезнувшие адреса. Недоступность не означает отзыв."
@@ -274,7 +298,9 @@ class Answers:
                 "Для постраничной выдачи задайте limit и прочитайте все страницы."
             )
         if prior is not None:
-            result["unchanged"] = items == prior
+            # The version also includes missing addresses, which persist as
+            # placeholders in the cache but are absent from the current hits.
+            result["unchanged"] = version == previous
         if auto_page and not full and limit is None and sum(len(h["text"]) for h in selected) > AUTO_PAGE_CHARS:
             limit = AUTO_PAGE_CHARS
             result["page_limit"] = limit
@@ -320,8 +346,10 @@ class Answers:
         else:
             result["hits"] = selected
         result["required_complete"] = not result["issues"]
-        if result["complete"] and all(key):
-            self.cache[key, version] = items
+        if all(key) and (result["complete"] or (result["unavailable"] and not result.get("omitted"))):
+            self.cache[key, version] = items + [
+                (h["path"], h["line"], None) for h in result["unavailable"]
+            ]
             self.cache.move_to_end((key, version))
             if len(self.cache) > 32:
                 self.cache.popitem(last=False)

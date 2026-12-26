@@ -311,7 +311,12 @@ class Interfaces(unittest.TestCase):
                 from evals.check_codex_mcp import REQUIRED
 
                 tools = {t.name: t for t in (await client.list_tools()).tools}
+                self.assertEqual(set(tools), {"ask", "execute", "show_interview", "test_run"})
                 self.assertEqual(set(tools), REQUIRED)
+                self.assertTrue(tools["ask"].annotations.readOnlyHint)
+                self.assertFalse(tools["execute"].annotations.readOnlyHint)
+                self.assertFalse(tools["execute"].annotations.openWorldHint)
+                self.assertTrue(tools["test_run"].annotations.openWorldHint)
                 for tool in tools.values():
                     self.assertTrue(tool.description)
                     self.assertNotRegex(tool.description, r"[А-Яа-яЁё]")
@@ -348,7 +353,9 @@ class Interfaces(unittest.TestCase):
 
                 plan = {"groups": [{"count": 8, "difficulty": "medium", "presentation": "shared",
                                     "visual_id": "floor"}], "visible_limit": 3}
-                result = await client.call_tool("execute", {"operation": "question_plan", "plan": plan})
+                result = await client.call_tool(
+                    "execute", {"operation": "question_plan", "arguments": {"plan": plan}}
+                )
                 self.assertFalse(result.isError, result)
                 self.assertEqual(result.structuredContent, {"sizes": [3, 3, 2], "answer": "3, 3, 2"})
                 self.assertEqual(json.loads(result.content[0].text), result.structuredContent)
@@ -356,7 +363,9 @@ class Interfaces(unittest.TestCase):
                                  self.cli("check", "question_plan", "--plan", json.dumps(plan)))
 
                 review = {"review": {"draft": "Павел отмечает, что данные не утекают."}}
-                checked = await client.call_tool("execute", {"operation": "question_plan", "plan": review})
+                checked = await client.call_tool(
+                    "execute", {"operation": "question_plan", "arguments": {"plan": review}}
+                )
                 self.assertFalse(checked.isError, checked)
                 checked_json = json.loads(checked.content[0].text)
                 self.assertEqual([x["text"] for x in checked_json["review"]["signals"]],
@@ -385,7 +394,7 @@ class Interfaces(unittest.TestCase):
                 self.assertTrue(
                     (
                         await client.call_tool(
-                            "execute", {"operation": "write", "change": "demo"}
+                            "execute", {"operation": "write", "arguments": {"change": "demo"}}
                         )
                     ).isError
                 )

@@ -4,24 +4,13 @@ import json
 from tests.test_testing_permission import PermissionProject
 
 
-class LaunchCLI(PermissionProject):
-    def invoke(self, **changes):
-        args = dict(self.args, **changes)
-        args.pop("change")
-        return self.cli(
-            "run",
-            *(v for k, s in args.items() for v in ("--" + k.replace("_", "-"), s)),
-        )
-
-    def test_denied(self):
-        self.profile["channels"] = ["mcp"]
-        self.write_policy()
-        self.assertIn("channel_denied", self.invoke().stderr)
-        self.assertNotEqual(self.invoke(argv="bad").returncode, 0)
-
-    def adapter(self, fail_phase=None, status="passed"):
+class LaunchProject(PermissionProject):
+    def adapter(self, fail_phase=None, status="passed", *, counter=None):
         self.script.write_text(f"""import json
 with open("assignment.json") as f: data=json.load(f)
+if {counter is not None}:
+    with open({str(counter)!r}, "a") as out:
+        print(data["phase"], file=out)
 if data["phase"]=={fail_phase!r}:
     raise SystemExit(7)
 if data["phase"]=="run":
@@ -35,6 +24,22 @@ if data["phase"]=="run":
         print(json.dumps(dict(facts,execution_id="execution-"+key)))
 """)
         self.allow()
+
+
+class LaunchCLI(LaunchProject):
+    def invoke(self, **changes):
+        args = dict(self.args, **changes)
+        args.pop("change")
+        return self.cli(
+            "run",
+            *(v for k, s in args.items() for v in ("--" + k.replace("_", "-"), s)),
+        )
+
+    def test_denied(self):
+        self.profile["channels"] = ["mcp"]
+        self.write_policy()
+        self.assertIn("channel_denied", self.invoke().stderr)
+        self.assertNotEqual(self.invoke(argv="bad").returncode, 0)
 
     def test_execute_cli(self):
         self.adapter()
@@ -113,10 +118,11 @@ if data["phase"]=="run":
             await client.initialize()
             tools = {t.name: t for t in (await client.list_tools()).tools}
             self.assertTrue(tools["test_run"].annotations.openWorldHint)
-            self.assertTrue(tools["test_query"].annotations.readOnlyHint)
-            self.assertFalse(tools["test_record"].annotations.openWorldHint)
+            self.assertEqual(set(tools), {"ask", "execute", "show_interview", "test_run"})
+            self.assertTrue(tools["ask"].annotations.readOnlyHint)
+            self.assertFalse(tools["execute"].annotations.openWorldHint)
             for name, args in [
-                ("execute", dict(self.args, operation="run")),
+                ("execute", dict(arguments=self.args, operation="run")),
                 ("test_run", dict(self.args, argv="bad")),
                 ("test_run", dict(self.args, suite="other")),
             ]:

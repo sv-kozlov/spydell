@@ -108,3 +108,28 @@ def project_results(summary, version, required, issues):
         }
     source = {key: summary[key] for key in ("revision", "build")}
     return {RESULTS: source}, records, issues
+
+
+def summarize(verification, records, build):
+    """Keep failures visible independently of the selected page of checks."""
+    fields = ("change", "revision", "progress", "strict_valid", "evidence_complete",
+              "issues", "blockers", "authorized", "blocked")
+    result = {k: verification[k] for k in fields if k in verification}
+    rows, failures = [], []
+    for key, record in records.items():
+        row = dict(id=key, status=record["status"], source=record["source"])
+        rows.append(row)
+        if row["status"] in ("failed", "blocked", "unknown"):
+            reasons = [v["reason"] for v in record.get("variants", ())
+                       if v.get("reason") and v["status"] != "passed"]
+            reason = ", ".join(dict.fromkeys(reasons)) or record.get("proof") or row["status"]
+            failures.append(dict(row, reason=reason[:180], detail={"operation":"report",
+                "arguments":{"change":verification["change"],"build":build,"case":key}}))
+    issues = verification.get("evidence_issues", [])
+    result.update(build=build, failure_count=len(failures), failures=failures[:20],
+                  evidence_issue_count=len(issues), evidence_issues=issues[:5],
+                  omitted_failures=max(0,len(failures)-20))
+    if len(issues)>5 or len(failures)>20:
+        result.update(evidence_complete=False,
+                      details={"operation":"report","arguments":{"change":verification["change"],"build":build}})
+    return result, rows

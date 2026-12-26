@@ -1,4 +1,4 @@
-"""Check the installed Codex plugin MCP in an ephemeral, model-free thread."""
+"""Verify the four MCP tools, plugin build and project roots in an ephemeral Codex thread without a model call."""
 
 import argparse
 import json
@@ -10,9 +10,17 @@ import tomllib
 from pathlib import Path
 
 
-REQUIRED = {'ask', 'execute', 'init', 'config_check', 'ids_export', 'ids_compare',
-            'bundle_create', 'move_preview', 'move_apply', 'transaction_recover', 'show_interview',
-            'test_query', 'test_record', 'test_run'}
+REQUIRED = {"ask", "execute", "show_interview", "test_run"}
+
+
+def operation(key, **args):
+    return {"operation":key, "arguments":args}
+
+
+def check_inventory(tools):
+    names = set(tools)
+    if names != REQUIRED or len(tools) != len(names):
+        raise ValueError(f'MCP tool mismatch. Missing {sorted(REQUIRED - names)}, unexpected {sorted(names - REQUIRED)}')
 
 
 def check_server(row, expected_build=None):
@@ -71,13 +79,12 @@ def inspect(project, change=None, expected_build=None):
             if row.get('toolsError'):
                 raise ValueError('MCP startup failed: ' + row['toolsError'])
             check_server(row, expected_build)
-            tools = set(row.get('tools', {}))
-            if REQUIRED != tools:
-                raise ValueError(f'MCP tool mismatch. Missing {sorted(REQUIRED - tools)}, unexpected {sorted(tools - REQUIRED)}')
+            tools = row.get('tools', {})
+            check_inventory(tools)
             result = {'status':'ok', 'root':str(project), 'plugin':row.get('pluginId'),
                       'server':row.get('serverInfo'), 'tools':sorted(tools)}
             config = request(4, 'mcpServer/tool/call', {'threadId':thread_id, 'server':'spydell',
-                'tool':'config_check', 'arguments':{}})
+                'tool':'execute', 'arguments':operation('config.check')})
             if config.get('isError'):
                 raise ValueError('MCP could not verify the project root')
             content = next(item['text'] for item in config['content'] if item.get('type') == 'text')
@@ -86,7 +93,7 @@ def inspect(project, change=None, expected_build=None):
             result.update(planning=actual['planning'], config=actual)
             if change:
                 answer = request(5, 'mcpServer/tool/call', {'threadId':thread_id, 'server':'spydell',
-                    'tool':'execute', 'arguments':{'operation':'next', 'change':change}})
+                    'tool':'execute', 'arguments':operation('next',change=change)})
                 if answer.get('isError'):
                     raise ValueError('MCP could not read the selected change')
                 content = next(item['text'] for item in answer['content'] if item.get('type') == 'text')

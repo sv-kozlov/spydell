@@ -107,7 +107,7 @@ async def measure(p, size, transport):
             response = json.loads(result.stdout)
         else:
             result = await client.call_tool(
-                "test_query", dict(args, operation=operation)
+                "execute", {"operation": "test." + operation + ("_preview" if operation in ("sync","publish") else ""), "arguments": args}
             )
             check(not result.isError, result.content)
             response = json.loads(result.content[0].text)

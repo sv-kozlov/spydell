@@ -62,3 +62,49 @@ for line in sys.stdin:
                          ["Павел отмечает", "не утекают"])
         self.assertNotIn("interview_review", other)
         self.assertEqual(log.read_text().splitlines().count("turn/start"), 2)
+
+
+@unittest.skipUnless(shutil.which("codex") and shutil.which("node"), "Codex app-server and Node")
+class InterviewAppServer(Sandbox):
+    def test_interview_app(self):
+        """Q64. Only tool and resource calls in a fresh Codex profile."""
+        import shlex
+
+        runner = self.root.parent / "spydell-cli"
+        write(runner, "#!/bin/sh\n"
+              f"export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH={shlex.quote(str(ROOT))}\n"
+              f'exec {shlex.quote(sys.executable)} -m spydell --root {shlex.quote(str(self.root))} "$@"\n')
+        runner.chmod(0o700)
+        write(self.root / "docs/.spydell/demo/map.md", "# Карта\n№17 Порядок\n№18 Получатель\n")
+        before = self.snapshot()
+        script = """
+import assert from "node:assert/strict"
+import {connect} from "./codex.mjs"
+const questions = [
+  {number:17,text:"Порядок?",options:[{label:"Вместе"},{label:"Отдельно"}],
+   diagram:{steps:["Старт",["А","Б"],"Итог"]}},
+  {number:18,text:"Кого уведомить?"}
+]
+const card = {title:"Проверка 91728",questions}
+const lab = await connect(false, null, card)
+try {
+  assert.deepEqual(lab.open.structuredContent, {interview:card})
+  const text = lab.open.content[0].text
+  for (const part of ["№17","№18","одновременно","отложить"]) assert(text.includes(part))
+  assert(!lab.html.includes(card.title))
+  const next = await lab.show({title:"Другой блок",questions:[{text:"Что уточнить?"}]})
+  assert(!JSON.stringify(next).includes(card.title))
+  assert(!JSON.stringify(next).includes("№17"))
+  assert.deepEqual(lab.events, [])
+} finally { lab.close() }
+"""
+        result = subprocess.run(
+            ["node", "--input-type=module", "-e", script],
+            cwd=ROOT / "evals/interview-mcp-prototype",
+            env=dict(os.environ, SPYDELL_BIN=str(runner), CODEX_BIN=shutil.which("codex")),
+            timeout=30, check=False, text=True, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        details = json.loads(result.stdout)
+        self.assertEqual(set(details["tools"]), {"ask", "execute", "show_interview", "test_run"})
+        self.assertEqual(self.snapshot(), before)

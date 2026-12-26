@@ -119,13 +119,14 @@ External or irreversible actions require explicit permission in the session that
 ### What runs without a model?
 
 The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
-The 17 skills guide the agent through the work. The MCP server exposes [14 tools](openspec/changes/own-agent-workflow/specs/agent-routing/spec.md#requirement-r15), including separate tools for reading test results, recording observations and running approved suites.
+The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#mcp) cover the workflow. Use `ask` to search or find commands for a step, `execute` for one operation, `show_interview` for questions and `test_run` for approved test suites. Project writes require [local permission](docs/mcp-access.md). The `summary` operation checks the same build and verification skill as `verify` before reporting readiness. When dependencies block a task, `readiness` names the first prerequisite. The project uses Codex for MCP acceptance checks.
 
 | Command from the project root | Result |
 | --- | --- |
 | `spydell check next` | The [next task](docs/reader.md#очередь-проекта) or a draft queue if priorities are still open |
 | `spydell migrate` | [Preview English field names](docs/reader.md#миграция-служебных-полей) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
 | `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
+| `spydell check matrix --change retry-save --markdown` | Links scenarios to tasks, tests and QA cases |
 | `spydell test plan --change retry-save` | The [test plan](docs/testing.md) without running tests |
 | `spydell test status --change retry-save --build build-18` | A [build summary](docs/testing-report.md) with results and outstanding checks |
 | `spydell check action --action verify --change retry-save --build build-18` | Checks the plan and reports missing or failed evidence for that build separately |

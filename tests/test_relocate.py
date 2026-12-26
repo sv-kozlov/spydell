@@ -160,24 +160,28 @@ class MoveReviewTests(RelocateTests):
             self.reader.call('move_preview', {'request':self.request})
 
     def test_move_over_real_mcp_transport(self):
-        import asyncio, importlib.util, json, os, sys
-        from pathlib import Path
+        import asyncio, importlib.util, json, sys
         if not importlib.util.find_spec('mcp'):
             self.skipTest('MCP SDK unavailable')
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from tests.mcp_environment import mcp_environment
         async def run():
-            env = dict(os.environ)
-            env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
+            env = mcp_environment(self, self.fixture.root, 'move.apply')
             params = StdioServerParameters(command=sys.executable, args=['-m','spydell','--root',str(self.fixture.root),'mcp'], env=env)
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as client:
                     await client.initialize()
-                    answer=await client.call_tool('move_preview', {'request':self.request})
+                    answer = await client.call_tool('execute', {
+                        'operation': 'move.preview', 'arguments': {'request': self.request},
+                    })
                     self.assertFalse(answer.isError, answer)
                     preview=json.loads(answer.content[0].text)
                     self.assertFalse(preview['applied'])
-                    result=await client.call_tool('move_apply', {'request':self.request,'version':preview['version']})
+                    result = await client.call_tool('execute', {
+                        'operation': 'move.apply',
+                        'arguments': {'request': self.request, 'version': preview['version']},
+                    })
                     self.assertFalse(result.isError, result)
                     self.assertTrue(json.loads(result.content[0].text)['applied'])
         asyncio.run(run())

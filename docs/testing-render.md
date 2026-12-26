@@ -12,10 +12,10 @@ spydell test render --change retry-save --suite regression --recipient human --s
 
 Первый вызов печатает Markdown с полями для факта, доказательства и дефекта на каждом шаге. Второй выдаёт агенту JSON с теми же условиями, шагами, остановкой и очисткой. Используйте только тестовые данные, которые можно показывать всем получателям из `allowed`. При запрете хотя бы одной выбранной карточки уточните выбор. Выдача не запускает проверку и не меняет назначенного исполнителя.
 
-В MCP вызовите `test_query`. Ответ для инженера содержит `markdown`, для агента — `cards`.
+В MCP вызовите [`execute`](reader.md#mcp). Ответ для инженера содержит `markdown`, для агента — `cards`.
 
 ```json
-{"operation":"render","change":"retry-save","suite":"regression","recipient":"agent","session":"qa1","limit":1}
+{"operation":"test.render","arguments":{"change":"retry-save","suite":"regression","recipient":"agent","session":"qa1","limit":1}}
 ```
 
 Каждая среда и этап получают целую карточку. В начале прогона все шаги входят в `unchecked`. Для возврата наблюдений сохраните `revision`, `check_id`, `environment` и `stage`.

@@ -18,3 +18,7 @@ def decode_json(raw, *, parse_float=float):
     return json.loads(
         raw, object_pairs_hook=_unique, parse_constant=_reject, parse_float=parse_float
     )
+
+
+def encode(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))

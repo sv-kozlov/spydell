@@ -69,7 +69,8 @@ artifacts:
       For terminology and phrasing follow skills/spydell/references/language.md in the Spydell distribution.
 
       For each new ADDED requirement and its first scenario, create the spec shell from the template,
-      then call Spydell MCP execute with operation=resource and kind=requirement. Use its ID and link.
+      then, with write access, call Spydell MCP execute with operation=resource,
+      arguments.change and arguments.resource.kind=requirement. Use its ID and link.
       For existing requirements retain the existing ID and full MODIFIED block; never allocate a new ID
       merely because a requirement is copied into a delta.
 
@@ -219,7 +220,7 @@ artifacts:
 
       Each case: ID, role, preconditions, exact actions, expected result, how it is observed, linked scenario,
       executor (agent, human or a bound v2 runner). Fill every field and use a unique ID in the Q01 or QA-1 form; state an actual absence explicitly.
-      Legacy only: create the table shell from the template, then use Spydell MCP execute operation=resource, kind=qa
+      Legacy only: create the table shell from the template, then use Spydell MCP execute operation=resource, arguments.change and arguments.resource.kind=qa
       for each case. In v2 edit YAML and run test sync with the new links.
       Cases with irreversible actions or visual judgement go to a human.
       For risky UI add at most one exploratory session: what to look for and a timebox.
@@ -313,7 +314,7 @@ artifacts:
       - Group related tracked tasks under ## numbered headings
       - Each tracked task MUST be a checkbox: `- [ ] X.Y Task description`
       - Create the group shell from the template, then use Spydell MCP execute operation=resource,
-        kind=task for each item. Use its assigned ID in subsequent dependencies. If the utility is
+        arguments.change and arguments.resource.kind=task for each item. Use its assigned ID in subsequent dependencies. If the utility is
         unavailable, leave numbering unresolved and continue independent work.
       - Tasks should be small enough to complete in one session
       - For a new plan include only direct blockers in every task description:
@@ -387,12 +388,12 @@ apply:
     Read all returned pages. Use the engineering guide before starting each task and review
     the result against the same criteria before marking it complete. If missing, use
     Spydell MCP ask with source=guide, action=implement and question=engineering.
-    Before choosing or editing a task, call Spydell MCP execute with operation=action,
-    action=implement and the current change; include task when known. Read the selected task's
-    context through operation=context with action=implement and the task's profiles. Check the returned blockers, source scenarios, current
+    Before choosing or editing a task, call Spydell MCP execute with operation=action.
+    Put action=implement, change and any known task in arguments. For operation=context,
+    put change, task, action=implement and the task's profiles in arguments. Check the returned blockers, source scenarios, current
     permissions and applicable project rules. Continue independent work when only a branch is blocked.
     Consider returned OpenSpec lifecycle actions at their checkpoints using current permissions;
     an action is an instruction, not proof it ran. Resolve any lifecycle configuration error.
-    Before marking a task complete, call action=implement again with task and proposed set to its ID;
-    verify the checkpoint and evidence. If Spydell is unavailable, report the missing check and
+    Before marking a task complete, repeat operation=action. In arguments keep change and action=implement,
+    and set both task and proposed to the task ID. Then verify the checkpoint and evidence. If Spydell is unavailable, report the missing check and
     keep dependent edits and task completion pending. Follow the installed execution.md for details.

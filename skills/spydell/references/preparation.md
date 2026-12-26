@@ -15,7 +15,7 @@ Use the `to-spec` method. In the proposal, link the problem, benefit, roles, end
 
 For each capability, create a delta with observable conditions and outcomes. Include negative outcomes, failures and retries wherever they change the criterion. Link scenarios to checks in the matrix by path, requirement and name. Resolve ambiguous names.
 
-Write a completed requirement and its scenario through MCP `execute` with `operation=resource` and `kind=requirement` using the [utility format](../../../docs/reader.md#задачи-требования-и-проверки). Use the returned identifier and link.
+Write a completed requirement and its scenario through MCP `execute` with `operation=resource`, `arguments.change` and `arguments.resource.kind=requirement` using the [utility format](../../../docs/reader.md#задачи-требования-и-проверки). Use the returned identifier and link.
 
 For check planning, see [strategy and plan](test-strategy.md).
 

@@ -4,7 +4,7 @@
 
 An initiative spanning multiple repositories has one home. Follow [multi-repo.md](multi-repo.md). “Project root” below means the root of that repository.
 
-Identify the project root and look for existing sets of artifacts in `docs/.spydell/`, `doc/.spydell/` and `.spydell/`. For a new project, call MCP `init`. The utility creates `docs/.spydell/<project-slug>/` and the minimum links according to the [initialization rules](../../../docs/reader.md#инициализация-проекта). If an existing set lives elsewhere, preserve it and resolve the location before creating another. Keep subdirectories within the root. Check the [Git storage rules for documents](../../../docs/reader.md#документы-и-локальные-файлы) at initialization, when switching branches or working copies, and before committing.
+Identify the project root and look for existing sets of artifacts in `docs/.spydell/`, `doc/.spydell/` and `.spydell/`. For a new project, follow the [MCP initialization instructions](entry.md#границы-действия). The utility creates `docs/.spydell/<project-slug>/` and the minimum links according to the [initialization rules](../../../docs/reader.md#инициализация-проекта). If an existing set lives elsewhere, preserve it and resolve the location before creating another. Keep subdirectories within the root. Check the [Git storage rules for documents](../../../docs/reader.md#документы-и-локальные-файлы) at initialization, when switching branches or working copies, and before committing.
 
 For work without a project, treat the environment's designated output directory as the root. Store the artifacts in `<output-root>/.spydell/<project-slug>/`.
 

@@ -131,7 +131,7 @@ async def check(source, root, command):
                 raise AssertionError("Неоднозначный код привязан к карте")
             r20.append(dict(stage=stage, sources=sources, complete=cli["complete"], issues=cli["issues"]))
 
-        gate = await pair("Q26", "execute", {"operation": "readiness", "change": "reader-demo"}, readiness)
+        gate = await pair("Q26", "execute", {"operation": "readiness", "arguments": {"change": "reader-demo"}}, readiness)
         if (gate["issues"] or gate["candidates"] or gate["ready"] != ["1.1"]
                 or gate["blockers"] != {"1.1": ["design.md:2 — - [ ] 1.1 R1_Q2 — срок?"]}):
             raise AssertionError("Q26: задача должна ждать только решения R1_Q2 из design.md:2")

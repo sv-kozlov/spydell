@@ -1,0 +1,1568 @@
+[
+  {
+    "tools": [
+      {
+        "name": "test_run",
+        "description": "Run a locally authorized test suite in the selected environment.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "change",
+            "revision",
+            "build",
+            "suite",
+            "environment",
+            "request_id"
+          ],
+          "properties": {
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "suite": {
+              "type": "string",
+              "minLength": 1
+            },
+            "environment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": true
+        }
+      },
+      {
+        "name": "test_query",
+        "description": "Read test plans, QA cards, results and reports without running tests.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "change"
+          ],
+          "properties": {
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "plan",
+                "publish",
+                "report",
+                "inventory",
+                "retest",
+                "sync",
+                "status",
+                "render"
+              ]
+            },
+            "attempt_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "base": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "case": {
+              "type": "string",
+              "minLength": 1
+            },
+            "defect": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "minLength": 1
+            },
+            "from_build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "previous": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "restore_context": {
+              "type": "boolean"
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "selection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "suite": {
+              "type": "string",
+              "minLength": 1
+            },
+            "view": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "test_record",
+        "description": "Import test runs or record observations locally without running tests.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "change"
+          ],
+          "properties": {
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "publish",
+                "sync",
+                "reconcile",
+                "record",
+                "import"
+              ]
+            },
+            "actor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cleanup": {
+              "type": "string",
+              "minLength": 1
+            },
+            "environment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lease": {
+              "type": "string",
+              "minLength": 1
+            },
+            "outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proof": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "selection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "init",
+        "description": "Create missing Spydell maps and add local exclusions to .gitignore.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "ids_export",
+        "description": "Export IDs assigned by Spydell to compare project copies.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "config_check",
+        "description": "Check local OpenSpec settings and the availability of configured external stores without downloading data.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "bundle_create",
+        "description": "Write linked resources and matrix rows as one recoverable bundle.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "change",
+            "resources",
+            "matrix"
+          ],
+          "properties": {
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resources": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "matrix": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "transaction_recover",
+        "description": "Restore the original documents after an interrupted bundle write.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "move_preview",
+        "description": "Preview a task, requirement or check move and the affected direct links.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request"
+          ],
+          "properties": {
+            "request": {
+              "type": "object"
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "move_apply",
+        "description": "Recheck the revision and apply a previously previewed move.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request",
+            "version"
+          ],
+          "properties": {
+            "request": {
+              "type": "object"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "ids_compare",
+        "description": "Compare two ID inventories and report assignment conflicts.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left",
+            "right"
+          ],
+          "properties": {
+            "left": {
+              "type": "object"
+            },
+            "right": {
+              "type": "object"
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "ask",
+        "description": "Find project context and sources. Use relative paths. For previous, supply the response version for the same session and recipient.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "minLength": 1
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "history": {
+              "type": "boolean"
+            },
+            "full": {
+              "type": "boolean"
+            },
+            "defer_evidence": {
+              "type": "boolean"
+            },
+            "include_evidence": {
+              "type": "boolean",
+              "description": "Read spydell:evid sources during search"
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            },
+            "previous": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "budget": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "planning",
+                "code",
+                "guide"
+              ]
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "execute",
+        "description": "Check the project and retrieve context. The questions, resource and resource_edit operations write prepared documents.",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation"
+          ],
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "next",
+                  "questions",
+                  "question_plan",
+                  "glossary"
+                ]
+              }
+            }
+          },
+          "else": {
+            "required": [
+              "change"
+            ]
+          },
+          "properties": {
+            "operation": {
+              "type": "string",
+              "enum": [
+                "next",
+                "readiness",
+                "dependencies",
+                "coverage",
+                "glossary",
+                "action",
+                "incoming",
+                "questions",
+                "question_plan",
+                "resource",
+                "resource_edit",
+                "matrix",
+                "report",
+                "context",
+                "handoff"
+              ]
+            },
+            "domain": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Context name in GLOSSARY-MAP.md for glossary without a change"
+            },
+            "brief": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Goal for a quick project check before priorities are approved"
+            },
+            "profiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "system",
+                  "contract"
+                ]
+              },
+              "description": "Assignment profiles for context or handoff"
+            },
+            "include_instructions": {
+              "type": "boolean",
+              "description": "Include the instructions along with their references"
+            },
+            "restore_context": {
+              "type": "boolean",
+              "description": "Restore context or handoff after compaction even if a previous version was supplied"
+            },
+            "goal": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Current assignment goal for context or handoff"
+            },
+            "criterion": {
+              "type": "string",
+              "minLength": 1,
+              "description": "How to verify the assignment result"
+            },
+            "constraints": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Constraints on the current assignment"
+            },
+            "change": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "explore",
+                "spec",
+                "update",
+                "tasks",
+                "implement",
+                "verify",
+                "finish",
+                "plan"
+              ]
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "plan": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "description": "Preview question_plan without writing files. Supply groups and known limits for sizing. Check joined_before against the request for groups sharing a message.",
+              "properties": {
+                "visible_limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Screen capacity, only when specified as a number"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Maximum questions per message requested by the user"
+                },
+                "presentation": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "shared",
+                    "diagram",
+                    "prototype",
+                    "comparison",
+                    "animation",
+                    "voice"
+                  ],
+                  "description": "Default presentation for all groups. Choose voice for audio only, comparison for visual choices, prototype for hands-on trials, or animation for motion. Use shared for one visual per group, diagram for one per question, or text for no visuals."
+                },
+                "visual_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Use with shared when one visual applies to the whole series."
+                },
+                "groups": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "Supply groups in order. A new group can share a message. Specify count, difficulty and any change in presentation.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "difficulty"
+                    ],
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10000,
+                        "description": "Number of independent answers. Count a shared choice once."
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Limit for this group only"
+                      },
+                      "break_before": {
+                        "type": "boolean",
+                        "description": "Set on the group after a required message break. A change in difficulty alone does not require a break."
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "enum": [
+                          "simple",
+                          "medium",
+                          "complex"
+                        ]
+                      },
+                      "presentation": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "shared",
+                          "diagram",
+                          "prototype",
+                          "comparison",
+                          "animation",
+                          "voice"
+                        ],
+                        "description": "Choose voice for audio only, comparison for visual choices, prototype for hands-on trials, or animation for motion. Use shared for one visual per group, diagram for one per question, or text for no visuals."
+                      },
+                      "visual_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "For shared only. Use the same ID for the same visual across groups and a new ID for a different visual."
+                      }
+                    }
+                  }
+                },
+                "checks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "expected",
+                      "actual"
+                    ],
+                    "properties": {
+                      "expected": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "minItems": 1
+                            }
+                          ]
+                        }
+                      },
+                      "actual": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "minItems": 1
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "colors": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^#[a-fA-F0-9]{6}$"
+                    }
+                  }
+                },
+                "review": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "draft"
+                  ],
+                  "description": "Flag wording for manual review of the draft. This check cannot establish meaning or authorship.",
+                  "properties": {
+                    "draft": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20000
+                    }
+                  }
+                }
+              }
+            },
+            "question": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Final question text to record"
+            },
+            "references": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label",
+                  "target",
+                  "type"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "rule",
+                      "req",
+                      "evid",
+                      "nav"
+                    ]
+                  }
+                }
+              }
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "references": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "label",
+                        "target",
+                        "type"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "target": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "rule",
+                            "req",
+                            "evid",
+                            "nav"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "resource": {
+              "type": "object",
+              "description": "Task, requirement or check record",
+              "required": [
+                "kind",
+                "path"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "task",
+                    "requirement",
+                    "qa"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "update"
+                  ]
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "replacements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "old",
+                      "new"
+                    ],
+                    "properties": {
+                      "old": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "new": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "dependencies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "profiles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "system",
+                      "contract"
+                    ]
+                  }
+                },
+                "required_skills": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "explore": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "spydell-grilling",
+                          "spydell-interviewer",
+                          "spydell-glossary",
+                          "spydell-roadmap",
+                          "spydell-spec-review",
+                          "spydell-qa",
+                          "spydell-ui-design",
+                          "spydell-ui-review",
+                          "spydell-pencil",
+                          "spydell-critic",
+                          "spydell-retro",
+                          "spydell-architecture"
+                        ]
+                      }
+                    },
+                    "plan": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "spydell-grilling",
+                          "spydell-interviewer",
+                          "spydell-glossary",
+                          "spydell-roadmap",
+                          "spydell-spec-review",
+                          "spydell-qa",
+                          "spydell-ui-design",
+                          "spydell-ui-review",
+                          "spydell-pencil",
+                          "spydell-critic",
+                          "spydell-retro",
+                          "spydell-architecture"
+                        ]
+                      }
+                    },
+                    "spec": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "spydell-grilling",
+                          "spydell-interviewer",
+                          "spydell-glossary",
+                          "spydell-roadmap",
+                          "spydell-spec-review",
+                          "spydell-qa",
+                          "spydell-ui-design",
+                          "spydell-ui-review",
+                          "spydell-pencil",
+                          "spydell-critic",
+                          "spydell-retro",
+                          "spydell-architecture"
+                        ]
+                      }
+                    },
+                    "implement": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "spydell-grilling",
+                          "spydell-interviewer",
+                          "spydell-glossary",
+                          "spydell-roadmap",
+                          "spydell-spec-review",
+                          "spydell-qa",
+                          "spydell-ui-design",
+                          "spydell-ui-review",
+                          "spydell-pencil",
+                          "spydell-critic",
+                          "spydell-retro",
+                          "spydell-architecture"
+                        ]
+                      }
+                    },
+                    "verify": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "spydell-grilling",
+                          "spydell-interviewer",
+                          "spydell-glossary",
+                          "spydell-roadmap",
+                          "spydell-spec-review",
+                          "spydell-qa",
+                          "spydell-ui-design",
+                          "spydell-ui-review",
+                          "spydell-pencil",
+                          "spydell-critic",
+                          "spydell-retro",
+                          "spydell-architecture"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "target",
+                      "type"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "target": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "rule",
+                          "req",
+                          "evid",
+                          "nav"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "scenario": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "when",
+                    "then"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "when": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "then": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "case": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "preconditions",
+                    "actions",
+                    "expected",
+                    "observed",
+                    "scenario",
+                    "executor"
+                  ],
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "preconditions": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "actions": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "expected": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "observed": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "scenario": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "executor": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "task": {
+              "type": "string",
+              "minLength": 1
+            },
+            "proposed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "build": {
+              "type": "string",
+              "minLength": 1
+            },
+            "case": {
+              "type": "string",
+              "minLength": 1
+            },
+            "section": {
+              "type": "string",
+              "enum": [
+                "technical",
+                "qa"
+              ]
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient": {
+              "type": "string",
+              "minLength": 1
+            },
+            "previous": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        }
+      },
+      {
+        "name": "show_interview",
+        "title": "Spydell interview",
+        "description": "Show a prepared group of independent questions in the conversation. Omit options for free text. Attach a diagram to the group, a question or an option. Use only question numbers from the map. Custom answers and deferral are built in. Wait for the confirmed result.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 120,
+              "pattern": "\\S"
+            },
+            "hint": {
+              "type": "string",
+              "maxLength": 420,
+              "pattern": "\\S"
+            },
+            "diagram": {
+              "type": "object",
+              "properties": {
+                "caption": {
+                  "type": "string",
+                  "maxLength": 180,
+                  "pattern": "\\S"
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "\\S"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 64,
+                          "pattern": "\\S"
+                        },
+                        "minItems": 2,
+                        "maxItems": 4
+                      }
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 8
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "\\S"
+                      },
+                      "to": {
+                        "type": "string",
+                        "maxLength": 64,
+                        "pattern": "\\S"
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 10
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "required": [
+                    "steps"
+                  ]
+                },
+                {
+                  "required": [
+                    "links"
+                  ]
+                }
+              ],
+              "description": "Use steps for a sequence, with nested arrays for simultaneous actions, or links for directed relationships."
+            },
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 480,
+                    "pattern": "\\S"
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 96,
+                    "pattern": "\\S"
+                  },
+                  "number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "hint": {
+                    "type": "string",
+                    "maxLength": 420,
+                    "pattern": "\\S"
+                  },
+                  "diagram": {
+                    "type": "object",
+                    "properties": {
+                      "caption": {
+                        "type": "string",
+                        "maxLength": 180,
+                        "pattern": "\\S"
+                      },
+                      "steps": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "\\S"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 64,
+                                "pattern": "\\S"
+                              },
+                              "minItems": 2,
+                              "maxItems": 4
+                            }
+                          ]
+                        },
+                        "minItems": 2,
+                        "maxItems": 8
+                      },
+                      "links": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "\\S"
+                            },
+                            "to": {
+                              "type": "string",
+                              "maxLength": 64,
+                              "pattern": "\\S"
+                            },
+                            "label": {
+                              "type": "string",
+                              "maxLength": 80,
+                              "pattern": "\\S"
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1,
+                        "maxItems": 10
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "required": [
+                          "steps"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "links"
+                        ]
+                      }
+                    ],
+                    "description": "Use steps for a sequence, with nested arrays for simultaneous actions, or links for directed relationships."
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 160,
+                          "pattern": "\\S"
+                        },
+                        "detail": {
+                          "type": "string",
+                          "maxLength": 360,
+                          "pattern": "\\S"
+                        },
+                        "diagram": {
+                          "type": "object",
+                          "properties": {
+                            "caption": {
+                              "type": "string",
+                              "maxLength": 180,
+                              "pattern": "\\S"
+                            },
+                            "steps": {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 64,
+                                    "pattern": "\\S"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 64,
+                                      "pattern": "\\S"
+                                    },
+                                    "minItems": 2,
+                                    "maxItems": 4
+                                  }
+                                ]
+                              },
+                              "minItems": 2,
+                              "maxItems": 8
+                            },
+                            "links": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "string",
+                                    "maxLength": 64,
+                                    "pattern": "\\S"
+                                  },
+                                  "to": {
+                                    "type": "string",
+                                    "maxLength": 64,
+                                    "pattern": "\\S"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "maxLength": 80,
+                                    "pattern": "\\S"
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "minItems": 1,
+                              "maxItems": 10
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false,
+                          "oneOf": [
+                            {
+                              "required": [
+                                "steps"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "links"
+                              ]
+                            }
+                          ],
+                          "description": "Use steps for a sequence, with nested arrays for simultaneous actions, or links for directed relationships."
+                        },
+                        "recommended": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2,
+                    "maxItems": 10
+                  },
+                  "multiple": {
+                    "type": "boolean",
+                    "description": "Allow multiple selections."
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 15
+            }
+          },
+          "required": [
+            "title",
+            "questions"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "_meta": {
+          "ui": {
+            "resourceUri": "ui://spydell/questions-7b13a018bb1b51ef.html"
+          },
+          "openai/ui": {
+            "preferredModelDisplayMode": "inline"
+          }
+        }
+      }
+    ]
+  }
+]

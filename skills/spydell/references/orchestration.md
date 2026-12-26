@@ -197,7 +197,7 @@ brief marked “read the detailed level”.
 
 ## Choosing workers
 
-Ask the owner separately about availability of an external reviewer and a worker for other tasks. During `init`, use `delegation`. Offer detected configurations, a custom client or no worker. Never ask for keys.
+Ask the owner separately about availability of an external reviewer and a worker for other tasks. During project initialization, use `delegation`. Offer detected configurations, a custom client or no worker. Never ask for keys.
  Ask both outstanding questions in one round. With the owner's consent, save the choices via [init options](../../../docs/reader.md#выбор-исполнителей). Skip questions already answered. An installed client or detected configuration alone grants no permission.
 
 With `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#поручение-любому-клиенту) to hand work to the selected client. A single failed call does not change availability.

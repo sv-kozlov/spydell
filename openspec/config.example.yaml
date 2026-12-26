@@ -101,8 +101,9 @@ operations:
     guidance:
       - >-
         Before archiving, obtain Spydell's verification and finish rules through MCP ask with source=guide,
-        question="сверка" and action=verify, then action=finish. Call MCP execute with operation=action for verify and finish on the current
-        change, including the verified build when known. Compare with the actual baseline, scenarios and evidence;
+        question="сверка" and action=verify, then action=finish. Call MCP execute twice with operation=action.
+        In arguments pass the current change and action=verify, then the same change and action=finish.
+        Include the verified build in arguments when known. Compare with the actual baseline, scenarios and evidence;
         a formal result does not authorize archive.
         If the utility is unavailable, report the missing check and keep dependent archive work pending.
       - >-

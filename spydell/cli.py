@@ -7,11 +7,8 @@ from pathlib import Path
 
 from .api import SCHEMAS, question_plan
 from .core import Reader
+from .formats import encode
 from .state import Project
-
-
-def encode(data):
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 def format_pi(view, *, root=None, files=None, role=None, session=None, recipient=None):
@@ -44,69 +41,9 @@ def format_init(result):
 
 
 async def serve(reader):
-    import asyncio
+    from .mcp_adapter import serve as serve_mcp
 
-    from mcp import types
-    from mcp.server import Server
-    from mcp.server.stdio import stdio_server
-
-    from .doctor import PACKAGE, package_info
-    from . import interview
-
-    build = package_info(PACKAGE)
-    server = Server("spydell", version=build["version"] + "+" + build["build"])
-
-    @server.list_tools()
-    async def tools():
-        descriptions = {
-            "test_run": "Run a locally authorized test suite in the selected environment.",
-            "test_record": "Import test runs or record observations locally without running tests.",
-            "test_query": "Read test plans, QA cards, results and reports without running tests.",
-            "init": "Create missing Spydell maps and add local exclusions to .gitignore.",
-            "ids_export": "Export IDs assigned by Spydell to compare project copies.",
-            "config_check": "Check local OpenSpec settings and the availability of configured external stores without downloading data.",
-            "bundle_create": "Write linked resources and matrix rows as one recoverable bundle.",
-            "transaction_recover": "Restore the original documents after an interrupted bundle write.",
-            "move_preview": "Preview a task, requirement or check move and the affected direct links.",
-            "move_apply": "Recheck the revision and apply a previously previewed move.",
-            "ids_compare": "Compare two ID inventories and report assignment conflicts.",
-            "ask": "Find project context and sources. Use relative paths. For previous, supply the response version for the same session and recipient.",
-            "execute": "Check the project and retrieve context. The questions, resource and resource_edit operations write prepared documents.",
-        }
-        return [
-            types.Tool(
-                name=k,
-                description=descriptions[k],
-                inputSchema=v,
-                annotations=types.ToolAnnotations(
-                    readOnlyHint=(k in ("test_query", "ask", "ids_export", "ids_compare", "config_check", "move_preview")), openWorldHint=k == "test_run"
-                ),
-            )
-            for k, v in SCHEMAS.items()
-        ] + [interview.tool()]
-
-    @server.list_resources()
-    async def resources():
-        return [interview.resource()]
-
-    @server.read_resource()
-    async def read(uri):
-        return interview.read(uri)
-
-    @server.call_tool()
-    async def call(name, arguments):
-        if name == interview.NAME:
-            return interview.show(arguments)
-        result = await asyncio.to_thread(reader.call, name, arguments)
-        content = [types.TextContent(type="text", text=encode(result))]
-        if name == "execute" and arguments.get("operation") == "question_plan" and "answer" in result:
-            return types.CallToolResult(content=content, structuredContent=result)
-        return content
-
-    async with stdio_server() as (input_stream, output_stream):
-        await server.run(
-            input_stream, output_stream, server.create_initialization_options()
-        )
+    await serve_mcp(reader)
 
 
 def parser():
@@ -210,6 +147,12 @@ def parser():
     mode.add_argument("--summary", action="store_true", help="Summarize accepted tasks and usage")
     delegate.add_argument("--run-tests", action="store_true",
                           help="Run trusted Python code and tests in a copy without OS isolation")
+    access = commands.add_parser("mcp-access", help="Manage local MCP operation permissions")
+    actions = access.add_subparsers(dest="action", required=True)
+    actions.add_parser("show", help="Show effective permissions")
+    actions.add_parser("mode", help="Switch access mode").add_argument("target", choices=("read_only", "custom"))
+    for action in ("allow", "deny", "remove"):
+        actions.add_parser(action).add_argument("target", metavar="RULE")
     commands.add_parser("mcp", help="Start the local MCP server over stdio")
     commands.add_parser("facts", help="Report on a test snapshot and conditions from stdin without a model")
     codex = commands.add_parser("codex", help="Send JSONL assignments to a separate Codex session")
@@ -341,6 +284,10 @@ def main():
             result = run(args)
             print(encode(result))
             return int(args["request"] == "test" and result.get("generation") is not True)
+        if command == "mcp-access":
+            from .mcp_access_cli import run
+
+            return run(**args)
         reader = Reader(
             Project(args.pop("root"), args.pop("planning_root"), args.pop("store"))
         )

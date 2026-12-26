@@ -682,14 +682,15 @@ class Review(unittest.TestCase):
                 await client.initialize()
                 self.assertEqual(
                     {tool.name for tool in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run", "show_interview"},
+                    {"ask", "execute", "show_interview", "test_run"},
                 )
                 info = await client.call_tool("ask", {"question": "review"})
                 self.assertFalse(info.isError)
                 blocked = await client.call_tool(
-                    "execute", {"operation": "review", "change": "a"}
+                    "execute", {"operation": "review", "arguments": {"change": "a"}}
                 )
                 self.assertTrue(blocked.isError)
+                self.assertEqual(json.loads(blocked.content[0].text)["code"], "unknown_operation")
 
         asyncio.run(verify())
         self.assertEqual(before, self.path.read_bytes())

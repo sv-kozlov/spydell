@@ -20,6 +20,8 @@ jobs:
           npm install -g @fission-ai/openspec@2.4.1
           openspec --version
       - run: pip install .
+      - name: Check installed MCP inventory and operation discovery
+        run: python3 evals/check_mcp_install.py
       - run: python3 -m unittest discover -s tests
 
   routing-eval:

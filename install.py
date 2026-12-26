@@ -257,7 +257,7 @@ def portable_skill(source, staging):
         manuals = target / "docs"
         manuals.mkdir()
         testing = sorted(p.name for p in (ROOT / "docs").glob("testing*.md"))
-        for name in ("reader.md", "review.md", "dashboard-data.md", *testing):
+        for name in ("reader.md", "mcp-access.md", "review.md", "dashboard-data.md", *testing):
             original = ROOT / "docs" / name
             if original.resolve() != original or not original.is_file():
                 raise ValueError(f"Missing or linked manual: {original}")

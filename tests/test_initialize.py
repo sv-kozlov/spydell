@@ -1,6 +1,5 @@
 import concurrent.futures
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -132,16 +131,19 @@ class InitializationTests(unittest.TestCase):
         import asyncio
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from tests.mcp_environment import mcp_environment
 
         async def run():
+            env = mcp_environment(self, self.root, 'project.init')
             p = StdioServerParameters(command=sys.executable,
-                args=['-m', 'spydell', '--root', str(self.root), 'mcp'], env=dict(os.environ))
+                args=['-m', 'spydell', '--root', str(self.root), 'mcp'], env=env)
             async with stdio_client(p) as (r, w), ClientSession(r, w) as client:
                 await client.initialize()
                 tools = {tool.name: tool for tool in (await client.list_tools()).tools}
-                self.assertIn('init', tools)
-                self.assertFalse(tools['init'].annotations.readOnlyHint)
-                reply = await client.call_tool('init', {})
+                self.assertIn('execute', tools)
+                self.assertNotIn('init', tools)
+                self.assertFalse(tools['execute'].annotations.readOnlyHint)
+                reply = await client.call_tool('execute', {'operation': 'project.init', 'arguments': {}})
                 self.assertFalse(reply.isError, reply)
                 self.assertEqual(json.loads(reply.content[0].text)['created'], [])
         asyncio.run(run())
