@@ -71,7 +71,7 @@ codex plugin add spydell@spydell
 codex plugin add spydell-plan-hook@spydell
 ```
 
-For the planning hint, approve `spydell-plan-hook@spydell` once in `/hooks`. The hook has its own version so updating the main plugin leaves that approval in place.
+For the planning hint, approve `spydell-plan-hook@spydell` once in `/hooks`. The hook shares the Spydell icon and has its own version, so updating the main plugin leaves that approval in place.
 
 The plugin connects the MCP server. Make sure `python3` and `uv` are on your PATH. [Codex setup](INSTALL.md#codex)
 

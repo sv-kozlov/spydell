@@ -1,6 +1,12 @@
 {
   "name": "spydell-plan-hook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Suggest Spydell planning at session start in OpenSpec projects.",
-  "hooks": "./hooks/codex.json"
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Spydell Plan Hook",
+    "logo": "./assets/spydell.svg",
+    "logoDark": "./assets/spydell.svg",
+    "composerIcon": "./assets/spydell.svg"
+  }
 }

@@ -71,7 +71,7 @@ codex plugin add spydell@spydell
 codex plugin add spydell-plan-hook@spydell
 ```
 
-Для подсказки планирования один раз подтвердите `spydell-plan-hook@spydell` в `/hooks`. Хук имеет собственную версию, поэтому при обновлении основного плагина подтверждение сохраняется.
+Для подсказки планирования один раз подтвердите `spydell-plan-hook@spydell` в `/hooks`. У хука та же иконка Spydell и своя версия, поэтому при обновлении основного плагина подтверждение сохраняется.
 
 Плагин подключает сервер MCP. Для запуска нужны `python3` и `uv` в PATH. [Настройка Codex](INSTALL.md#codex)
 

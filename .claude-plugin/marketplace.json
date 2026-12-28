@@ -21,7 +21,7 @@
       "name": "spydell-plan-hook",
       "source": "./plugins/spydell-plan-hook",
       "description": "Suggest Spydell planning at session start in OpenSpec projects.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity"
     }
   ]

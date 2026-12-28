@@ -100,11 +100,16 @@ class CodexPluginTests(unittest.TestCase):
 
     def test_plugin_icons_resolve_inside_package(self):
         interface = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["interface"]
+        hook = ROOT / "plugins/spydell-plan-hook"
+        hook_interface = json.loads((hook / ".codex-plugin/plugin.json").read_text())["interface"]
         for field in ("logo", "logoDark", "composerIcon"):
             with self.subTest(field=field):
                 icon = (ROOT / interface[field]).resolve()
                 self.assertTrue(icon.is_relative_to(ROOT))
                 self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+                hook_icon = (hook / hook_interface[field]).resolve()
+                self.assertTrue(hook_icon.is_relative_to(hook))
+                self.assertEqual(hook_icon.read_bytes(), icon.read_bytes())
 
     def test_codex_marketplace_locates_plugin_without_changing_project(self):
         manifest=json.loads((ROOT/'.codex-plugin/plugin.json').read_text())
