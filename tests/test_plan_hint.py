@@ -24,7 +24,7 @@ class PlanningHook(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work).resolve()
             (root / "openspec/changes").mkdir(parents=True)
-            hook = dict(pluginId="spydell@spydell", eventName="sessionStart", enabled=True)
+            hook = dict(pluginId="spydell-plan-hook@spydell", eventName="sessionStart", enabled=True)
             entry = dict(cwd=str(root), errors=[], hooks=[hook])
             for value, expected in (("trusted", "ready"), ("managed", "ready"),
                                     ("modified", "modified"), ("untrusted", "untrusted"),
@@ -37,7 +37,7 @@ class PlanningHook(unittest.TestCase):
     def test_diagnostics_require_this_plugin_event_and_project(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work).resolve()
-            hook = dict(pluginId="spydell@spydell", eventName="sessionStart",
+            hook = dict(pluginId="spydell-plan-hook@spydell", eventName="sessionStart",
                         enabled=True, trustStatus="trusted")
             entry = dict(cwd=str(root), errors=[], hooks=[
                 dict(hook, pluginId="other"), dict(hook, eventName="userPromptSubmit")
@@ -51,8 +51,15 @@ class PlanningHook(unittest.TestCase):
             self.assertEqual(verdict(response, root), "unknown")
 
     def test_registered_command_works_from_a_subdirectory(self):
-        manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
-        config = json.loads((ROOT / manifest["hooks"]).read_text())
+        main = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
+        self.assertNotIn("hooks", main)
+        market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        entry, = [p for p in market["plugins"] if p["name"] == "spydell-plan-hook"]
+        package = ROOT / entry["source"]
+        manifest = json.loads((package / ".codex-plugin/plugin.json").read_text())
+        self.assertEqual(manifest["version"], entry["version"])
+        self.assertEqual(manifest["name"], entry["name"])
+        config = json.loads((package / manifest["hooks"]).read_text())
         (handler,) = config["hooks"]["SessionStart"]
         (hook,) = handler["hooks"]
         with tempfile.TemporaryDirectory() as work:
@@ -64,7 +71,7 @@ class PlanningHook(unittest.TestCase):
                 return subprocess.run(
                     ["/bin/sh", "-c", hook["command"]],
                     cwd=inner,
-                    env={"PATH": os.environ["PATH"], "CLAUDE_PLUGIN_ROOT": str(ROOT)},
+                    env={"PATH": os.environ["PATH"], "CLAUDE_PLUGIN_ROOT": str(package)},
                     input="ignored",
                     capture_output=True,
                     check=True,

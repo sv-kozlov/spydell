@@ -7,6 +7,9 @@ import subprocess
 import threading
 
 
+PLUGIN = "spydell-plan-hook@spydell"
+
+
 def inspect_hooks(cwd):
     with subprocess.Popen(
         ["codex", "app-server"], cwd=cwd, stdin=subprocess.PIPE,
@@ -42,11 +45,11 @@ def verdict(reply, cwd):
     entry, = reply["data"]
     if Path(entry["cwd"]).resolve() != cwd or entry["errors"]:
         return "unknown"
-    hooks = [h for h in entry["hooks"] if h.get("pluginId") == "spydell@spydell"
+    hooks = [h for h in entry["hooks"] if h.get("pluginId") in (PLUGIN, "spydell@spydell")
              and h["eventName"] == "sessionStart"]
     if not hooks:
         return "missing"
-    if len(hooks) != 1:
+    if len(hooks) != 1 or hooks[0]["pluginId"] != PLUGIN:
         return "unknown"
     hook = hooks[0]
     if hook["enabled"] is not True:
@@ -67,7 +70,7 @@ def main():
         status = verdict(inspect_hooks(cwd), cwd)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         status = "unknown"
-    print("spydell@spydell SessionStart:", status)
+    print(PLUGIN, "SessionStart:", status)
     return 0 if status == "ready" else 1
 
 

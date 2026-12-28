@@ -9,12 +9,16 @@ import sys
 import tempfile
 
 
-def installed_plugin():
+def installed_plugins():
     output = subprocess.check_output(
         ["codex", "plugin", "list", "--marketplace", "spydell", "--json"], timeout=20
     )
+    return json.loads(output)["installed"]
+
+
+def installed_plugin(plugins):
     matches = [
-        row for row in json.loads(output)["installed"]
+        row for row in plugins
         if row["pluginId"] == "spydell@spydell" and row["enabled"] is True
     ]
     if len(matches) != 1:
@@ -29,6 +33,21 @@ def installed_plugin():
     if meta["name"] != "spydell" or meta["version"] != version:
         raise ValueError("installed plugin metadata does not match")
     return root
+
+
+def update_hook(root, plugins):
+    manifest = root / "plugins/spydell-plan-hook/.codex-plugin/plugin.json"
+    if not manifest.is_file():
+        return  # A release before the hook was split out.
+    version = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+    hook = "spydell-plan-hook@spydell"
+    for row in plugins:
+        if row["pluginId"] == hook:
+            if not row["enabled"] or row["version"] == version:
+                return
+            break
+    subprocess.run(["codex", "plugin", "add", hook], check=True)
+    print("Review Spydell SessionStart in /hooks.")
 
 
 def install(root, command):
@@ -51,7 +70,8 @@ def main():
     if installing:
         subprocess.run(["codex", "plugin", "marketplace", "upgrade", "spydell"], check=True)
         subprocess.run(["codex", "plugin", "add", "spydell@spydell"], check=True)
-    root = installed_plugin()
+    plugins = installed_plugins()
+    root = installed_plugin(plugins)
     # Match the MCP launcher so a sandboxed CLI can reuse its private uv cache.
     if not os.environ.get("UV_CACHE_DIR"):
         cache = Path(tempfile.gettempdir()) / f"spydell-uv-{os.getuid()}"
@@ -63,6 +83,7 @@ def main():
     command = ["uv", "run", "--no-project", "--no-config", "--python", ">=3.12", "--with", str(root), "--", "spydell"]
     if installing:
         install(root, command)
+        update_hook(root, plugins)
     else:
         os.execvp("uv", [*command, *sys.argv[1:]])
 

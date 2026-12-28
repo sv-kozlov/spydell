@@ -66,6 +66,9 @@ class CodexPluginTests(unittest.TestCase):
             env["FAKE_PLUGIN_LIST"] = json.dumps(dict(installed=[
                 dict(pluginId="spydell@spydell", enabled=True, version=version)
             ]))
+            hook = plugin / "plugins/spydell-plan-hook/.codex-plugin"
+            hook.mkdir(parents=True)
+            (hook / "plugin.json").write_text(json.dumps({"version": "1.0.0"}))
             return plugin
 
         first = select("1.0.0")
@@ -73,6 +76,8 @@ class CodexPluginTests(unittest.TestCase):
         self.assertEqual(log.read_text().splitlines()[:2], [
             "plugin marketplace upgrade spydell", "plugin add spydell@spydell"
         ])
+        hook_add = "plugin add spydell-plan-hook@spydell"
+        self.assertEqual(log.read_text().count(hook_add), 1)
         self.assertEqual(old.read_text(), "previous installation")
         self.assertFalse(target.is_symlink())
         second = select("1.0.1")
@@ -83,6 +88,12 @@ class CodexPluginTests(unittest.TestCase):
         self.assertEqual(args[-3:], ["--root", "two words", "doctor"])
         self.assertEqual(Path(self.probe.read_text().strip()), self.work)
         self.assertEqual(log.read_text().count("marketplace upgrade"), 1)
+        for enabled, version, expected in [(True, "1.0.0", 1), (False, "0.9.0", 1), (True, "0.9.0", 2)]:
+            listing = json.loads(env["FAKE_PLUGIN_LIST"])
+            listing["installed"][1:] = [dict(pluginId="spydell-plan-hook@spydell", enabled=enabled, version=version)]
+            env["FAKE_PLUGIN_LIST"] = json.dumps(listing)
+            subprocess.run([target, "--install"], cwd=self.work, env=env, check=True, capture_output=True)
+            self.assertEqual(log.read_text().count(hook_add), expected)
         env["FAKE_PLUGIN_LIST"] = '{"installed":[]}'
         result = subprocess.run([target, "doctor"], cwd=self.work, env=env, capture_output=True)
         self.assertNotEqual(result.returncode, 0)

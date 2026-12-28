@@ -1,0 +1,6 @@
+{
+  "name": "spydell-plan-hook",
+  "version": "1.0.0",
+  "description": "Suggest Spydell planning at session start in OpenSpec projects.",
+  "hooks": "./hooks/codex.json"
+}

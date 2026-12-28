@@ -1,6 +1,6 @@
 {
   "name": "spydell",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Plan and deliver OpenSpec changes with five core skills, twelve specialists and shared guides for design, implementation and QA.",
   "author": {
     "name": "sv-kozlov",
@@ -22,7 +22,6 @@
     "qa"
   ],
   "skills": "./skills/",
-  "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Spydell",
     "logo": "./assets/spydell.svg",
