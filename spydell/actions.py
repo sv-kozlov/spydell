@@ -24,6 +24,7 @@ def add_profiles(names, question):
         ("вопрос|опрос|решени|диалог|конфликт", "dialogue"),
         ("профил|cjm|интерфейс|контракт|архитектур", "profiles"),
         ("пользовательск|cjm|экран", "profiles-user"),
+        (r"cjm|journey|пользовательск\w*\s+(?:пут|сценари)|пут\w*\s+пользовател", "journeys"),
         ("системн|инфраструктур|бекенд", "profiles-system"),
         ("контракт|договор|protobuf|openapi", "profiles-contract"),
         ("s03", "profiles-s03"),
@@ -63,9 +64,14 @@ def guide(action, question):
             issues.append("Нет указателя методик")
     else:
         add_profiles(names, question)
+    if "journeys" in names and re.search(r"шаблон|template", query):
+        names.append("journey-template")
     for name in dict.fromkeys(names):
-        file = directory / (name + ".md")
-        path = f"skills/spydell/references/{name}.md"
+        template = name == "journey-template"
+        file = (directory / "journey-template.md" if directory.name == "guides"
+                else directory.parent / "assets/journey-template.md") if template else directory / (name + ".md")
+        path = ("skills/spydell/assets/journey-template.md" if template
+                else f"skills/spydell/references/{name}.md")
         if not file.is_file() or file.resolve() != file.absolute():
             issues.append("Нет оригинала " + path)
             continue

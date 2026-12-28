@@ -61,6 +61,16 @@ class TransferredMethods(unittest.TestCase):
             text = file.read_text(encoding="utf-8")
             self.assertFalse(any(name in text for name in obsolete), file)
 
+    def test_journey_question_includes_journey_guidance(self):
+        for question in ("Как вести CJM?", "Как обновить пользовательский сценарий?", "Пользовательский путь"):
+            with self.subTest(question=question):
+                hits, issues = guide("spec", question)
+                self.assertFalse(issues)
+                self.assertTrue(any(hit["path"].endswith("/journeys.md") for hit in hits))
+        hits, issues = guide("spec", "шаблон CJM")
+        self.assertFalse(issues)
+        self.assertTrue(any(hit["path"].endswith("/assets/journey-template.md") for hit in hits))
+
     def test_method_lookup_is_scoped_to_one_guide(self):
         self.assertEqual(
             {c["id"] for c in CASES},
