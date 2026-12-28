@@ -19,6 +19,12 @@ Read the project's testing rules and skills and the review requirements section 
 - For a build, check the plan revision and assignment. Within a change, first run `spydell test plan --change NAME`. For `legacy`, use the [legacy format](#legacy-format). On a read error, state the cause and stop the dependent run.
 - In v2, edit conditions and cards in YAML. Update the matrix and Cases table through [test sync](../../docs/testing-sync.md). Retain `revision` from a fresh read of the plan.
 
+## Test output
+
+Before a run, direct screenshots, recordings, traces, logs and intermediate exports to a fresh `docs/qa/evidence/<run>/`. In the checkout receiving the files, verify a sample path with `git check-ignore` and confirm the run directory is untracked with `git ls-files`. [Project initialization](../../docs/reader.md#документы-и-локальные-файлы) installs the ignore rule. If the path is unsafe, use a temporary directory outside Git. For imports requiring a project-relative path, first arrange an ignored directory in the code checkout.
+
+When staging is assigned, include only the [report](#report-and-defects) from the run. Never force-add raw files. Describe the build, checks, observations, defects and gaps so readers can understand the verdict without local files. Keep raw evidence local, even on failure. Before handoff, check the staged paths for stray output. Flag already tracked files to the lead and leave the user's index intact.
+
 ## Shared environment
 
 For a scenario that spans a possible deployment, obtain the running build from the target at entry and exit. Check each participating service. Record both observations with the attempt. If a build changed or cannot be identified, keep the affected result unverified. Read back any side effect before retrying. Never blindly replay a payment, send or other write. Coordinate with the deployment owner and repeat only the affected checks on a stable build. Preserve independent evidence.
@@ -88,7 +94,7 @@ Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `A
 
 For an older change with a [single JSON source](../../docs/reader.md#единый-источник-результатов), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
 
-For reruns, preserve previous results and revisions in a separate history. Keep one row per ID in the active report with a history link in `Evidence`. Indicate whether cases that were not repeated still apply.
+For reruns, preserve detailed history locally. Keep one row per ID in the active report and summarize relevant earlier results and revisions in `Evidence`. Indicate whether cases that were not repeated still apply.
 
 ## Boundaries
 

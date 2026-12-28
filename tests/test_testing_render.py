@@ -23,6 +23,9 @@ class RenderTests(TestingProject):
         human = sheet["markdown"]
         agent = self.view(case="records.retry", recipient="agent")
         (card,) = agent["cards"]
+        self.assertIn("docs/qa/evidence/<run>/", card["test_output"])
+        self.assertIn("только отчёт", card["test_output"])
+        self.assertIn(card["test_output"], human)
         self.assertEqual(card["check_id"], "Q01")
         self.assertEqual(card["environment"], "lab-chromium")
         self.assertEqual(card["stage"], "integrated")

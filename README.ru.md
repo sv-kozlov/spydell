@@ -115,7 +115,7 @@ claude plugin install spydell@spydell
 
 Ведущий следует [правилам завершения работы](skills/spydell/SKILL.md#when-to-stop-and-what-to-return). [Разбор процесса](skills/spydell-retro/SKILL.md#when-to-run) — отдельная задача.
 
-[Сводка по интервью](skills/spydell-grilling/SKILL.md#progress-by-goal) показывает, что осталось решить для достижения цели. Команда согласует [общий пример](skills/spydell/references/test-strategy.md#shared-example) для нескольких компонентов и [сверяет сборку на стенде](skills/spydell-qa/SKILL.md#shared-environment) при приёмке.
+[Сводка по интервью](skills/spydell-grilling/SKILL.md#progress-by-goal) показывает, что осталось решить для достижения цели. Команда согласует [общий пример](skills/spydell/references/test-strategy.md#shared-example) для нескольких компонентов и [сверяет сборку на стенде](skills/spydell-qa/SKILL.md#shared-environment) при приёмке. Из [результатов тестирования](skills/spydell-qa/SKILL.md#test-output) в Git попадает только отчёт. `spydell init` добавляет `docs/qa/evidence/` в `.gitignore`.
 
 ### Что можно поручить агенту?
 

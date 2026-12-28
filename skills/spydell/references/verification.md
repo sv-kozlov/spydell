@@ -6,6 +6,8 @@ For terminology and wording, follow the [specification language guide](language.
 
 To check published results, supply the build label under review to `spydell check report --change NAME --build BUILD`. For local attempts and publication, follow [v2 acceptance](../../spydell-verify/SKILL.md#приёмка-v2). You must check the original evidence and restrictions across the entire change. See the [reference](../../../docs/reader.md#единый-источник-результатов) for format and export.
 
+For files produced by checks, follow the [test output rules](../../spydell-qa/SKILL.md#test-output).
+
 Before assessment, record the goal and criteria, checks required by risk and assignment, comparison baseline,
 revisions of documents, inputs and builds, and the actual diff including uncommitted changes. For multiple
 repositories, specify the combination of versions. Recover an unknown baseline or flag what remains unverified.

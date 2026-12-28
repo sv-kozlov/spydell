@@ -14,7 +14,7 @@
 
 ## История попыток
 
-`spydell test import --change retry-save --build b18 --revision "$REV" --source ci --path artifacts/run.json` принимает [spydell.run/v1](../tests/fixtures/testing/run.json). Передайте реальную сборку, карту версий, редакцию плана и карточек. В MCP передайте в `execute` имя `operation=test.import` и те же поля в `arguments`. Пути считаются от корня проекта.
+`spydell test import --change retry-save --build b18 --revision "$REV" --source ci --path docs/qa/evidence/b18/run.json` принимает [spydell.run/v1](../tests/fixtures/testing/run.json). Передайте реальную сборку, карту версий, редакцию плана и карточек. В MCP передайте в `execute` имя `operation=test.import` и те же поля в `arguments`. Пути считаются от корня проекта.
 
 При построении локальной сводки утилита выбирает в SQLite запуски нужной сборки по проверкам плана. Дополнительно учитывает незакрытые команды текущей редакции и все конфликтующие доставки совпавшего запуска. Для отметки `wrong_build` достаточно указателя на вариант другой сборки.
 
@@ -24,7 +24,7 @@
 
 ## Прямой проход
 
-`spydell test record --change retry-save --build b18 --revision "$REV" --path manual.json` сохраняет одну попытку формата run/v1. Укажите назначенного executor, actor, method, case_revision и пройденные steps с observed, proof и status. Для исследования отделяйте факты от hypothesis и unverified. Правила доверия задаёт оператор в `actors` профиля проекта, например `{"qa":{"executor":"human","channels":["cli"]}}`. Для человека оператор дополнительно задаёт в записи автора поле `confirmation` с отпечатком конкретного протокола. Подтверждение человека доступно только через CLI. Агент с разрешением на запись передаёт в `execute` имя `operation=test.record` и поля попытки `change`, `build`, `revision`, `path` в `arguments`.
+`spydell test record --change retry-save --build b18 --revision "$REV" --path docs/qa/evidence/b18/manual.json` сохраняет одну попытку формата run/v1. Укажите назначенного executor, actor, method, case_revision и пройденные steps с observed, proof и status. Для исследования отделяйте факты от hypothesis и unverified. Правила доверия задаёт оператор в `actors` профиля проекта, например `{"qa":{"executor":"human","channels":["cli"]}}`. Для человека оператор дополнительно задаёт в записи автора поле `confirmation` с отпечатком конкретного протокола. Подтверждение человека доступно только через CLI. Агент с разрешением на запись передаёт в `execute` имя `operation=test.record` и поля попытки `change`, `build`, `revision`, `path` в `arguments`.
 
 Если исход действия неизвестен, остановитесь, зафиксируйте outcome_unknown и data_state=unknown. До продолжения установите состояние данных на стенде. Укажите исходный run_id в previous, data_state=confirmed и наблюдение в reason. Новая попытка требует собственных доказательств каждого шага. Команда не повторяет действие на стенде.
 

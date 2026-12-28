@@ -199,6 +199,29 @@ class WorkspaceTests(unittest.TestCase):
             '.gitignore', 'README.md', 'docs/product-map.md', result['maps'][0],
             'docs/.spydell/test/artifacts/results.jsonl', 'docs/.spydell/test/requirements.md'})
 
+    def test_only_reports_from_qa_runs_are_staged(self):
+        old = 'docs/qa/evidence/previous/screen.png'
+        (self.root / old).parent.mkdir(parents=True)
+        (self.root / old).touch()
+        self.git('add', old)
+        self.git('commit', '-qm', 'historical screenshot')
+        initialize(self.project)
+        self.assertEqual(initialize(self.project)['storage']['gitignore'], 'unchanged')
+        shared = {'assets/icon.png', 'docs/qa/report.md',
+                  'openspec/changes/legacy/acceptance/qa-report.md',
+                  'openspec/changes/current/acceptance/results.json'}
+        raw = {'docs/qa/evidence/run/step/' + name
+               for name in ('screen.png', 'trace.zip', 'run.json', 'debug.log')}
+        for name in shared | raw:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        self.git('add', '.')
+        staged = set(self.git('diff', '--cached', '--name-only').splitlines())
+        self.assertTrue(shared <= staged)
+        self.assertFalse(raw & staged)
+        self.assertEqual(self.git('ls-files', 'docs/qa/evidence').splitlines(), [old])
+
     def test_ignore_conflicts(self):
         self.ignore.write_text('.spydell/\n')
         with self.assertRaisesRegex(StateError, 'gitignore'):

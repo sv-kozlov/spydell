@@ -2,6 +2,7 @@
 
 import json
 
+from ..workspace import QA_EVIDENCE
 from .plan import digest
 from .schema import fields, items, refs, require, text
 
@@ -42,6 +43,11 @@ def _assignment(state, row):
     name = card["cleanup"]
     item["cleanup"] = dict(id=name, **catalog["cleanups"][name])
     item["unchecked"] = [step["id"] for step in card["steps"]]
+    item["test_output"] = (
+        "Из результатов прогона в Git идёт только отчёт. Для скриншотов, логов и выгрузок "
+        f"используйте новую папку `{QA_EVIDENCE}<run>/`, если Git её игнорирует, "
+        "или временную папку вне репозитория."
+    )
     check = row["check_id"]
     parameters = state["plan"]["checks"][check].get("parameters", {})
     if "exploration" in parameters:
@@ -56,6 +62,7 @@ def _sheet(item):
         f"# {item['check_id']} · {item['title']}",
         f"Карточка {item['case']} · {item['case_revision']}",
         f"Роль — {item['role']}. Цель — {item['goal']}",
+        item["test_output"],
         f"Среда — {item['environment']} · {item['stage']}",
         " · ".join(
             f"{key}={value}" for key, value in sorted(item["conditions"].items())

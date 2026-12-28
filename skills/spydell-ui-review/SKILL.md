@@ -7,7 +7,7 @@ description: >-
 
 # Review a user interface
 
-For a design, find the basis in requirements, a reference screen or `DESIGN.md`. To compare an implementation, open the approved view in the same state, size and role. Check component composition and layout first. Assess styling fidelity against design system rules and agreed criteria. When comparing screenshots, assess what is visible. Report a missing reference as a limitation.
+For a design, find the basis in requirements, a reference screen or `DESIGN.md`. To compare an implementation, open the approved view in the same state, size and role. Check component composition and layout first. Assess styling fidelity against design system rules and agreed criteria. For screenshots, follow the [test output rules](../spydell-qa/SKILL.md#test-output). When comparing screenshots, assess what is visible. Report a missing reference as a limitation.
 
 **Using the index.** To check a token, reuse or a variant, open `design-index.md` in the project's shared `.spydell` root and choose the relevant system section. See [path and format](../spydell-ui-design/references/design-index.md).
 Verify source coverage and revision, then follow the entry to the original. Check the library directly for omissions.

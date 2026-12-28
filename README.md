@@ -115,7 +115,7 @@ A new agent can start without reading the whole conversation.
 
 The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
 
-The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance.
+The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance. Of the [test output](skills/spydell-qa/SKILL.md#test-output), only the report goes into Git. `spydell init` configures Git to ignore `docs/qa/evidence/`.
 
 ### How much can we delegate?
 

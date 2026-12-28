@@ -27,7 +27,7 @@ Create these only as needed.
 - `concept.md` — a coherent view of the idea before formal requirements.
 - `roadmap.md` — epics, slices, dependencies, waves and links to verification results.
 - `spec-review.md` — independent review verdict before implementation.
-- `waves/<wave>/qa-plan.md` and `waves/<wave>/qa-report.md` — required for an implemented wave with a user interface. In an OpenSpec change, draft the schema artifact `acceptance/qa-plan.md` immediately after the specs. Write the report in `acceptance/qa-report.md`.
+- `waves/<wave>/qa-plan.md` and `waves/<wave>/qa-report.md` — required for an implemented wave with a user interface. In an OpenSpec change, draft the schema artifact `acceptance/qa-plan.md` immediately after the specs. Use `acceptance/results.json` or `acceptance/qa-report.md` according to the [report format](../../spydell-qa/SKILL.md#report-and-defects). Follow the [test output rules](../../spydell-qa/SKILL.md#test-output).
 - `waves/<wave>/review.md` — code and spec reviews, findings, rechecks and the wave's final outcome. For an OpenSpec change, store these in its directory (`acceptance.md` and `acceptance/`) and link to them from the initiative artifacts.
 - Wave traceability matrix — `acceptance/spec-matrix.md` in an OpenSpec change or `waves/<wave>/spec-matrix.md` otherwise. Use Requirement | Scenario | Implementation | Test | Status. Copy Requirement and Scenario names verbatim from the specs to avoid false positives from `check.py trace`. Distinguish tested, implemented without a test, checked only in QA and unimplemented.
 - `cjm-coverage.md` — for initiatives with a UI, map user journey step → screen → requirement → scenario. Use this as input to the QA plan. See the [CJM guide](journeys.md).

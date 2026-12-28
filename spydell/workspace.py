@@ -13,7 +13,8 @@ from . import dashboard_cache
 BASE = 'docs/.spydell'
 MARKER = BASE + '/.worktree.json'
 LOCAL = (BASE + '/.resources.lock', BASE + '/.transaction.json', BASE + '/.transaction-*', MARKER)
-GENERATED = (BASE + '/*/dashboard.html', BASE + '/*/dashboard.json')
+QA_EVIDENCE = 'docs/qa/evidence/'
+GENERATED = (BASE + '/*/dashboard.html', BASE + '/*/dashboard.json', QA_EVIDENCE)
 SHARED = ('.gitignore', 'docs/product-map.md', BASE + '/**')
 
 
@@ -211,7 +212,7 @@ def configure(root, folder, slug):
         content += newline.join(missing) + newline
     status = publish(root / '.gitignore', old, content, folder)
     if current:
-        probes = [p.replace('*', 'probe') for p in LOCAL]
+        probes = [p.replace('*', 'probe') for p in LOCAL] + [QA_EVIDENCE + 'probe/screen.png']
         names = probes + ['.gitignore', 'docs/product-map.md', f'{BASE}/{slug}/map.md']
         names.extend(p.relative_to(root).as_posix() for p in folder.glob('*/map.md')
                      if not p.is_symlink() and not p.parent.is_symlink())

@@ -11,3 +11,4 @@ __pycache__/
 /docs/.spydell/.worktree.json
 /docs/.spydell/*/dashboard.html
 /docs/.spydell/*/dashboard.json
+/docs/qa/evidence/
