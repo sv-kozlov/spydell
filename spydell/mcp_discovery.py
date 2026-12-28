@@ -6,6 +6,13 @@ from .mcp_pages import page
 
 # The English phrase is the public label. Extra terms support native queries.
 LABELS = {
+    "matrices.check": ("Audit related changes", "матрицы пересечения пакетов"),
+    "matrices.compare": ("Compare matrix snapshots", "сравнение матриц архива"),
+    "task.complete": ("Record verified completion", "завершить задачу свидетельство"),
+    "resources.preview": ("Preview record edits", "групповая правка предпросмотр записей"),
+    "resources.apply": ("Apply record edits", "применить изменения записей"),
+    "design.audit": ("Audit screen layouts", "макет компоненты перекрытия Pencil"),
+    "journey.check": ("Check journey recovery", "CJM ожидание восстановление"),
     "ask": ("Find project, code or guide sources", "поиск найти основания"),
     "catalog": ("Discover operations", "каталог команды"),
     "next": ("Choose the next task", "очередь следующая задача"),
@@ -119,6 +126,23 @@ def example(key):
     args = {k: values.get(k, k + "-1") for k in entry.schema["required"]}
     if key in ("resource", "resource_edit", "bundle.create"):
         args["change"] = "demo"
+    if key == "journey.check":
+        args["steps"] = [dict(id="save", mode="sync", result="saved", ui=False, qa="Q1")]
+    if key == "matrices.check":
+        args["changes"] = ["records", "retry-save"]
+    if key == "matrices.compare":
+        snapshot = dict(change="records", planning="/project", revision="a"*64, rows=[],
+                        operation="matrix", scope="change",
+                        complete=False, issues=["missing scenario"], unlinked_qa_cases=[])
+        args["pairs"] = [dict(before=snapshot, after=snapshot)]
+    if key == "task.complete":
+        args.update(decision="verified", evidence="acceptance.md#retry", revision="a"*64, source_revision="b"*64)
+    if key in ("resources.preview", "resources.apply"):
+        item = dict(task, id="1.1", mode="read")
+        if key == "resources.apply":
+            item.update(mode="update", revision="a"*64, replacements=[{"old":"once", "new":"twice"}])
+            args["expected"] = "b"*64
+        args.update(change="demo", resources=[item])
     if key == "questions":
         args["question"] = "Retry?"
     if key == "test.status":
@@ -177,6 +201,12 @@ def row(key, allowed):
                 dict(resource=dict(mode=rule.split(".")[1], kind=rule.split(".")[2])),
             )
         ]
+        if not value["allowed"]:
+            value["restricted"] = True
+    elif key in ("resources.preview", "resources.apply"):
+        from .mcp_access import batch_kinds
+
+        value["allowed"] = batch_kinds(allowed, key)
         if not value["allowed"]:
             value["restricted"] = True
     elif entry.effect == "run":

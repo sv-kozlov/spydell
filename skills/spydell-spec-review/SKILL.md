@@ -34,7 +34,7 @@ Review the test plan using the [plan review](../spydell/references/test-strategy
 3. Check clarity and observable acceptance. For decisive requirements, ask how someone could comply literally, pass acceptance and still miss the goal. Such a path indicates incomplete acceptance or a missing requirement. For vague wording, see “Where questions come from” in [spydell-grilling](../spydell-grilling/SKILL.md).
 4. Check [specification language](../spydell/references/language.md), actors, terms, states, permissions, paths, exceptions, retries, concurrency, partial failure and conflicting rules.
    UI specs link to approved layouts, `DESIGN.md` and the UI spec. Keep visual decisions out of technical design. Use glossary terminology in UX copy.
-5. Across capabilities and changes, check shared requirements, contract discrepancies, overlapping MODIFIED entries and the delta-spec baseline.
+5. Run [matrices.check or matrices.compare](../../docs/matrix-batch.md) across related changes or snapshots. Resolve overlaps against contracts and the delta baseline.
 6. For each new task, check the rationale for class and effort, candidates for parallel work, divisibility and testability. Verify dependency reasons, references and cycles. Distinguish logical independence from independence confirmed after design. Check older lists against their existing format.
 7. After a wave, compare code, tests and QA against documents. Derive expectations from agreed behavior and coverage from the diff. UI states and responses observed in QA but absent from requirements are spec gaps.
 8. Assess effects on decisions, requirements, UI instructions, tests, metrics and later waves. Decisive claims about change safety require at least the “ran it” level on the evidence ladder in [planning-methods.md](../spydell/references/planning-methods.md). If a metric's meaning or denominator changes, reassess comparability of previous evidence.
@@ -72,6 +72,6 @@ Before implementation, a fresh reviewer conducts each repeat round independently
 
 Check the plan revision, including assigned tasks, before review and again before issuing the verdict. Assess only the claims provided in an anonymized summary. Verify the revision against primary materials.
 In `acceptance/spec-review.md`, write each field on its own line outside examples and comments. Start a positive independent assessment with `Independent review: pass` followed by exactly one `Reviewed revision: <revision>`. Take the revision from the action check. For a negative verdict use `Independent review: open`. Leave earlier records intact.
-After verifying the predecessor's integrated result, the lead adds `Verified 1.1: <revision> <link>` with the actual task number and a link to evidence for the verified version. For read-only work, return these details to the lead. Never carry the verdict over to a changed plan automatically.
+The lead records `Verified 1.1: <revision> <link>` via [task.complete](../../docs/workflow.md#task-complete) after checking integration. Return evidence to the lead for read-only work. Reassess changed plans.
 
 When reading or creating annotated links, apply the [link types](../spydell/references/link-types.md).

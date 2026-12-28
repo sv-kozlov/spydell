@@ -1,5 +1,6 @@
 """Edit one existing OpenSpec item without changing its identity or other links."""
 
+from contextlib import contextmanager
 import hashlib
 import re
 from urllib.parse import urlsplit
@@ -15,8 +16,22 @@ _REQUIREMENT = re.compile(r'^###\s+Requirement:\s*(.+?)\s*$', re.I)
 _CODE = re.compile(r'[A-Za-z]+\d+')
 
 
-def _locate(path, kind, code):
-    visible = list(trace._lines(path, preserve_indent=True))
+class RevisionError(StateError):
+    """Distinguish revision errors without changing the single-record message."""
+
+
+@contextmanager
+def _field(name):
+    try:
+        yield
+    except (ValueError, OSError) as exc:
+        raise StateError(f'{name}: {exc}') from exc
+
+
+def _locate(path, kind, code, document=None):
+    if document is None:
+        document = path.read_bytes().decode('utf-8')
+    visible = list(trace._visible_lines(document, preserve_indent=True))
     found = []
     for number, line in visible:
         match = (TASK.match(line) if kind == 'task' else
@@ -31,7 +46,7 @@ def _locate(path, kind, code):
     if len(found) != 1:
         raise StateError('Запись не найдена или её идентификатор неоднозначен')
     start = found[0]
-    lines = path.read_bytes().decode('utf-8').splitlines(keepends=True)
+    lines = document.splitlines(keepends=True)
     if kind == 'requirement':
         end = next((number - 1 for number, line in visible if number > start + 1
                     and re.match(r'^#{1,3}\s+', line)), len(lines))
@@ -97,7 +112,7 @@ def _validate_path(project, change, resource):
     if mode == 'read' and set(resource) != {'kind', 'path', 'id', 'mode'}:
         raise StateError('Чтение принимает только вид, путь, идентификатор и режим')
     if mode == 'update' and not re.fullmatch(r'[0-9a-f]{64}', resource.get('revision', '') if isinstance(resource.get('revision'), str) else ''):
-        raise StateError('Для изменения нужна редакция из read')
+        raise RevisionError('Для изменения нужна редакция из read')
     return root, path, path_name, kind, code, mode
 
 
@@ -122,10 +137,9 @@ def _replace(record, kind, changes):
             raise StateError('Проверьте текст замены')
         if any(c in value for value in (old, new) for c in '\n\r<>[]|`'):
             raise StateError('Замены выполняются внутри текста одной строки; ссылки передаются отдельно')
-        locations = [m.start() for m in re.finditer(re.escape(old), record)]
-        if len(locations) != 1:
+        pos = record.find(old)
+        if pos < 0 or record.find(old, pos + 1) >= 0:
             raise StateError('Исходный фрагмент не найден или неоднозначен')
-        pos = locations[0]
         if kind == 'requirement':
             line_start = record.rfind('\n', 0, pos) + 1
             line_end = record.find('\n', pos)
@@ -154,20 +168,20 @@ def _replace(record, kind, changes):
             if pos < match.end() and pos + len(old) > match.start():
                 raise StateError('Служебные метки и адреса сохраняются')
         record = record[:pos] + new + record[pos + len(old):]
+        if kind == 'task' and (not (updated_task := TASK.match(record)) or updated_task[1] != task[1]):
+            raise StateError('Номер и отметка задачи сохраняются')
     if kind == 'requirement' and structure(record) != before_structure:
         raise StateError('Структура требования и сценариев должна сохраняться')
     return record
 
 
-def _tasks(path, replacement=None, at=None):
-    from .state import task_paragraph
-    lines = path.read_text(encoding='utf-8').splitlines()
-    if replacement is not None and at is not None:
-        lines[at] = replacement.rstrip('\r\n')
+def _tasks(path, document=None):
+    from .state import _BOX, task_paragraph
+    if document is None:
+        document = path.read_text(encoding='utf-8')
+    lines = document.splitlines()
     tasks = []
-    for number, line in trace._lines(path, preserve_indent=True):
-        line = replacement if number - 1 == at else line
-        from .state import _BOX
+    for number, line in trace._visible_lines(document, preserve_indent=True):
         if _BOX.match(line):
             checked, description, _ = task_paragraph(lines, number)
             tasks.append({'description': description, 'done': checked,
@@ -175,45 +189,54 @@ def _tasks(path, replacement=None, at=None):
     return tasks
 
 
-def edit(project, change, resource):
-    """Read an item or apply a revision-checked change under the project lock."""
-    root, path, path_name, kind, code, mode = _validate_path(project, change, resource)
-    with writing(root) as folder:
-        path = _regular(root, path_name)
-        if kind == 'qa' and mode == 'update':
-            guard_qa_table(path, code)
-        original = path.read_bytes()
-        start, end, lines = _locate(path, kind, code)
-        match = (TASK.match(lines[start]) if kind == 'task' else
-                 _REQUIREMENT.match(lines[start]) if kind == 'requirement' else QA.match(lines[start]))
-        heading = match[1].rstrip('#').strip() if kind == 'requirement' else match[1]
-        code = heading.split(maxsplit=1)[0] if kind == 'requirement' and _CODE.fullmatch(code) else heading
-        record = ''.join(lines[start:end])
-        current_revision = _revision(record)
-        anchor = (links.slug('Requirement: ' + heading) if kind == 'requirement' and not _CODE.fullmatch(code)
-                  else f'{kind}-{code.lower().replace(".", "-")}')
-        document = original.decode('utf-8')
-        natural_anchor = kind == 'requirement' and links.slug('Requirement: ' + heading) == anchor
-        anchors = links.explicit_anchor_lines(document, anchor)
-        if len(anchors) > 1 or (anchors and not start + 1 <= anchors[0] <= end
-                                 and not (kind == 'requirement' and anchors[0] == start)):
-            raise StateError('Постоянный адрес занят другой записью')
-        if anchors and not links.address(path_name, document, list(links.parse(path_name, document)), anchor):
-            raise StateError('Постоянный адрес неоднозначен')
-        if natural_anchor and not links.address(path_name, document, list(links.parse(path_name, document)), anchor):
-            raise StateError('Заголовок требования неоднозначен')
-        current_link = f'{path_name}#{anchor}' if anchors or natural_anchor else None
-        if mode == 'read':
-            return {'id': code, 'path': path_name, 'link': current_link, 'revision': current_revision,
-                    'content': record, 'complete': True}
-        if resource['revision'] != current_revision:
-            raise StateError('Запись изменилась после чтения; прочитайте её снова')
-        if kind != 'task' and 'dependencies' in resource:
-            raise StateError('Зависимости доступны только для задач')
-        changes = resource.get('replacements', [])
-        refs = resource.get('references', [])
-        if not changes and not refs and 'dependencies' not in resource:
-            raise StateError('Нет изменений')
+def validate_dependencies(root, change, proposed):
+    """Check all edited task files together, including changes in the same file."""
+    from .task_files import files as task_files
+    tracked = task_files(root, change)
+    base = root / 'openspec' / 'changes' / change
+    for snapshot, error in (({}, 'Сначала исправьте существующий граф задач'),
+                            (proposed, 'Изменение нарушает граф задач или отметки')):
+        tasks = [item for source in tracked for item in _tasks(source, snapshot.get(source))]
+        if issues := graph.analyze(tasks, directory=base)['issues']:
+            raise StateError(f'dependencies: {error}. {issues[0]}')
+
+
+def prepare(root, resource, path, document):
+    """Plan a single edit against a snapshot. The caller owns validation of the path and the lock."""
+    path_name, kind, code, mode = (resource[k] for k in ('path', 'kind', 'id', 'mode'))
+    if kind == 'qa' and mode == 'update':
+        guard_qa_table(path, code)
+    start, end, lines = _locate(path, kind, code, document)
+    match = (TASK.match(lines[start]) if kind == 'task' else
+             _REQUIREMENT.match(lines[start]) if kind == 'requirement' else QA.match(lines[start]))
+    heading = match[1].rstrip('#').strip() if kind == 'requirement' else match[1]
+    code = heading.split(maxsplit=1)[0] if kind == 'requirement' and _CODE.fullmatch(code) else heading
+    record = ''.join(lines[start:end])
+    current_revision = _revision(record)
+    anchor = (links.slug('Requirement: ' + heading) if kind == 'requirement' and not _CODE.fullmatch(code)
+              else f'{kind}-{code.lower().replace(".", "-")}')
+    natural_anchor = kind == 'requirement' and links.slug('Requirement: ' + heading) == anchor
+    anchors = links.explicit_anchor_lines(document, anchor)
+    if len(anchors) > 1 or (anchors and not start + 1 <= anchors[0] <= end
+                             and not (kind == 'requirement' and anchors[0] == start)):
+        raise StateError('Постоянный адрес занят другой записью')
+    if anchors and not links.address(path_name, document, list(links.parse(path_name, document)), anchor):
+        raise StateError('Постоянный адрес неоднозначен')
+    if natural_anchor and not links.address(path_name, document, list(links.parse(path_name, document)), anchor):
+        raise StateError('Заголовок требования неоднозначен')
+    current_link = f'{path_name}#{anchor}' if anchors or natural_anchor else None
+    if mode == 'read':
+        return start, end, record, {'id': code, 'path': path_name, 'link': current_link, 'revision': current_revision,
+                'content': record, 'complete': True}
+    if resource['revision'] != current_revision:
+        raise RevisionError('Запись изменилась после чтения; прочитайте её снова')
+    if kind != 'task' and 'dependencies' in resource:
+        raise StateError('dependencies: Зависимости доступны только для задач')
+    changes = resource.get('replacements', [])
+    refs = resource.get('references', [])
+    if not changes and not refs and 'dependencies' not in resource:
+        raise StateError('Нет изменений')
+    with _field('replacements'):
         updated = _replace(record, kind, changes)
         if kind == 'task':
             from .assignments import task_settings
@@ -223,7 +246,8 @@ def edit(project, change, resource):
                 after = task_metadata.dependencies(task_metadata.graph_description(updated)[0])
                 if [d[2] for d in before] != [d[2] for d in after]:
                     raise StateError('Для зависимостей используйте dependencies')
-        if 'dependencies' in resource:
+    if 'dependencies' in resource:
+        with _field('dependencies'):
             dependencies = resource['dependencies']
             if not isinstance(dependencies, list) or any(not isinstance(d, str) or not re.fullmatch(r'\d+(?:\.\d+)*', d) for d in dependencies) or len(set(dependencies)) != len(dependencies):
                 raise StateError('Проверьте зависимости')
@@ -238,61 +262,70 @@ def edit(project, change, resource):
             if not suffix.startswith('.'):
                 suffix = '.' + suffix
             updated = updated[:left] + task_metadata.dependency_text(dependencies) + suffix
-            from .task_files import files as task_files
-            tracked = task_files(root, change)
-            all_tasks = [item for source in tracked for item in _tasks(source)]
-            proposed_tasks = [item for source in tracked for item in _tasks(source, updated if source == path else None, start if source == path else None)]
-            base = root / 'openspec' / 'changes' / change
-            if graph.analyze(all_tasks, directory=base)['issues']:
-                raise StateError('Сначала исправьте существующий граф задач')
-            if graph.analyze(proposed_tasks, directory=base)['issues']:
-                raise StateError('Изменение нарушает граф задач или отметки')
+    with _field('references'):
         addition, issues = _additions(root, path, path_name, updated, refs)
         if kind == 'qa' and any('|' in ref for ref in addition):
             raise StateError('Символ | недопустим в ссылках таблицы QA')
-        newline = '\r\n' if '\r\n' in document else '\n'
-        if not anchors and not natural_anchor:
-            if any(p.heading and links.slug(p.heading) == anchor for p in links.parse(path_name, document)):
-                raise StateError('Постоянный адрес занят заголовком')
-            if kind == 'task':
-                match = TASK.match(updated)
-                updated = updated[:match.end()] + f' <a id="{anchor}"></a>' + updated[match.end():]
-            elif kind == 'requirement':
-                first_end = updated.find('\n')
-                if first_end < 0:
-                    raise StateError('Заголовок требования должен оканчиваться переводом строки')
-                updated = updated[:first_end + 1] + f'<a id="{anchor}"></a>{newline}' + updated[first_end + 1:]
-            else:
-                position = updated.rfind('|')
-                if position < 0:
-                    raise StateError('Некорректная таблица проверок')
-                updated = updated[:position].rstrip() + f' <a id="{anchor}"></a> ' + updated[position:]
-        if addition:
-            if kind == 'task':
-                updated = updated.rstrip('\r\n') + ' ' + ' '.join(addition) + newline
-            elif kind == 'requirement':
-                lines_in_record = updated.splitlines(keepends=True)
-                where = next((i for i, line in enumerate(lines_in_record) if re.match(r'^####\s+Scenario:', line)), len(lines_in_record))
-                lines_in_record.insert(where, newline + newline.join(f'- {ref}' for ref in addition) + newline + newline)
-                updated = ''.join(lines_in_record)
-            else:
-                cells = re.split(r'(?<!\\)\|', updated.rstrip('\r\n'))
-                if len(cells) != 10 or cells[1].strip().casefold() != code.casefold():
-                    raise StateError('Нужна таблица QA с восемью столбцами')
-                cells[6] = cells[6].rstrip() + ' ' + ' '.join(addition) + ' '
-                updated = '|'.join(cells) + newline
-        lines[start:end] = [updated]
-        result = ''.join(lines)
-        parts = list(links.parse(path_name, result))
-        if not links.address(path_name, result, parts, anchor):
-            raise StateError('Постоянный адрес не разрешается однозначно')
-        initialization = None
-        if result != document:
+    newline = '\r\n' if '\r\n' in document else '\n'
+    if not anchors and not natural_anchor:
+        if any(p.heading and links.slug(p.heading) == anchor for p in links.parse(path_name, document)):
+            raise StateError('Постоянный адрес занят заголовком')
+        if kind == 'task':
+            match = TASK.match(updated)
+            updated = updated[:match.end()] + f' <a id="{anchor}"></a>' + updated[match.end():]
+        elif kind == 'requirement':
+            first_end = updated.find('\n')
+            if first_end < 0:
+                raise StateError('Заголовок требования должен оканчиваться переводом строки')
+            updated = updated[:first_end + 1] + f'<a id="{anchor}"></a>{newline}' + updated[first_end + 1:]
+        else:
+            position = updated.rfind('|')
+            if position < 0:
+                raise StateError('Некорректная таблица проверок')
+            updated = updated[:position].rstrip() + f' <a id="{anchor}"></a> ' + updated[position:]
+    if addition:
+        if kind == 'task':
+            updated = updated.rstrip('\r\n') + ' ' + ' '.join(addition) + newline
+        elif kind == 'requirement':
+            lines_in_record = updated.splitlines(keepends=True)
+            where = next((i for i, line in enumerate(lines_in_record) if re.match(r'^####\s+Scenario:', line)), len(lines_in_record))
+            lines_in_record.insert(where, newline + newline.join(f'- {ref}' for ref in addition) + newline + newline)
+            updated = ''.join(lines_in_record)
+        else:
+            cells = re.split(r'(?<!\\)\|', updated.rstrip('\r\n'))
+            if len(cells) != 10 or cells[1].strip().casefold() != code.casefold():
+                raise StateError('Нужна таблица QA с восемью столбцами')
+            cells[6] = cells[6].rstrip() + ' ' + ' '.join(addition) + ' '
+            updated = '|'.join(cells) + newline
+    lines[start:end] = [updated]
+    result = ''.join(lines)
+    parts = list(links.parse(path_name, result))
+    if not links.address(path_name, result, parts, anchor):
+        raise StateError('Постоянный адрес не разрешается однозначно')
+    return start, end, updated, {
+        'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'revision': _revision(updated),
+        'changed': result != document, 'complete': not issues, 'issues': issues,
+    }
+
+
+def edit(project, change, resource):
+    """Read an item or apply a revision-checked change under the project lock."""
+    root, path, path_name, kind, code, mode = _validate_path(project, change, resource)
+    with writing(root) as folder:
+        path = _regular(root, path_name)
+        original = path.read_bytes()
+        document = original.decode('utf-8')
+        start, end, updated, output = prepare(root, resource, path, document)
+        if output.get('changed') or 'dependencies' in resource:
+            lines = document.splitlines(keepends=True)
+            lines[start:end] = [updated]
+            result = ''.join(lines)
+            if 'dependencies' in resource:
+                validate_dependencies(root, change, {path: result})
+        if output.get('changed'):
             from .initialize import initialize_missing_locked
             initialization = initialize_missing_locked(project, folder)
             commit(root, [(path_name, original, result)])
-        a, b, after = _locate(path, kind, code)
-        revised = ''.join(after[a:b])
-        return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'revision': _revision(revised),
-                'changed': result != document, 'complete': not issues, 'issues': issues,
-                **({'initialization': initialization} if initialization else {})}
+            if initialization:
+                output['initialization'] = initialization
+        return output

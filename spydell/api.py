@@ -3,6 +3,8 @@
 import re
 from pathlib import Path
 
+from .journey import FIELDS as JOURNEY_FIELDS
+from .design_audit import SCHEMA as DESIGN_SCHEMA
 from .actions import GUIDES
 from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
 from .state import identifier
@@ -204,6 +206,36 @@ SCHEMAS = {
         },
     },
 }
+
+
+def _request(required, **properties):
+    return {"type": "object", "additionalProperties": False, "required": required.split(),
+            "properties": properties}
+
+
+def _list(item, **limits):
+    return {"type": "array", "items": item, **limits}
+
+
+_EDIT_LIST = _list(SCHEMAS["execute"]["properties"]["resource"], minItems=1, maxItems=30)
+_SNAPSHOT = {"type": "object"}
+WORKFLOW = {
+    "design_audit": DESIGN_SCHEMA,
+    "matrices_check": _request("changes", changes=_list(TEXT, minItems=1, maxItems=128),
+                               baseline=_list(_SNAPSHOT, maxItems=128), export=FLAG, details=FLAG),
+    "matrices_compare": _request("pairs", pairs=_list(
+        _request("before after", before=_SNAPSHOT, after=_SNAPSHOT), minItems=1, maxItems=128), details=FLAG),
+    "task_complete": _request("change task revision source_revision evidence decision",
+                              change=TEXT, task=TEXT, revision=TEXT, source_revision=TEXT,
+                              decision={"type":"string","enum":["verified"]}, evidence=TEXT, build=TEXT),
+    "resources_preview": _request("change resources", change=TEXT, resources=_EDIT_LIST),
+    "resources_apply": _request("change resources expected", change=TEXT, resources=_EDIT_LIST, expected=TEXT),
+    "journey_check": dict(_request("", steps=_list(
+        _request("", **{k: FLAG if k=="ui" else {"type":"string"} for k in JOURNEY_FIELDS})),
+        markdown=TEXT, screens=_list(TEXT), cases=_list(TEXT)),
+        oneOf=[{"required":["markdown"]},{"required":["steps"]}]),
+}
+SCHEMAS.update(WORKFLOW)
 
 
 def validate(name, args):

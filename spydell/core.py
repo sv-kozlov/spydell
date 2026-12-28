@@ -38,8 +38,8 @@ class Reader:
             guard_workspace(self.project.planning)
             return run(self.project, args, channel)
         with self.lock, effect_guard if effect_guard is not None else nullcontext():
-            if name not in ("transaction_recover", "ids_compare", "init"):
-                preview = name == "config_check" and args.get("bundle", False)
+            if name not in ("transaction_recover", "ids_compare", "init", "matrices_compare", "design_audit", "journey_check"):
+                preview = name in ("matrices_check", "resources_preview") or (name == "config_check" and args.get("bundle", False))
                 current = guard_workspace(self.project.planning, preview=preview)
                 if current != self.checkout:
                     self.answers = Answers()
@@ -69,6 +69,23 @@ class Reader:
                 from .doctor import openspec_config
 
                 return openspec_config(self.project, **args)
+            if name in ("matrices_check", "matrices_compare"):
+                from .matrix_batch import run
+                return run(self.project, args)
+            if name == "journey_check":
+                from .journey import check as check_journey
+                return check_journey(args)
+            if name == "design_audit":
+                from .design_audit import run
+                return run(args)
+            if name in ("resources_preview", "resources_apply"):
+                from .resource_batch import run
+                return run(self.project, args, apply=name == "resources_apply")
+            if name == "task_complete":
+                from .completion import complete
+                if issue := skill_issue("implement"):
+                    raise ValueError(issue)
+                return complete(self, args)
             if name == "bundle_create":
                 from .bundle import create
 

@@ -18,10 +18,8 @@ including the other scenarios. For REMOVED, include the reason and transition. F
 Leave code and verification history intact. Distinguish the CLI's actual status marks from the need to
 [recheck results](verification.md). For a preview, show the proposed diff without writing.
 
-To change an existing task, requirement, or check and its links, use MCP `execute` with
-`operation=resource_edit`. Pass `change` and `resource` in `arguments`. Set `resource.mode` to
-`read`, then `update` with the returned revision following the
-[utility format](../../../docs/reader.md#изменение-существующей-записи). Reread the entry on conflict.
+Use [resources.preview and resources.apply](../../../docs/resource-batch.md) for related edits in one change.
+Review the diff, reread conflicts and retain [resource_edit](../../../docs/reader.md#изменение-существующей-записи) for single records.
 
 ## Moving documents and updating links
 

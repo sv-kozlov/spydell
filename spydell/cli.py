@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from .api import SCHEMAS, question_plan
+from .api import SCHEMAS, WORKFLOW, question_plan
 from .core import Reader
 from .formats import encode
 from .state import Project
@@ -185,7 +185,12 @@ def parser():
     ids_compare = commands.add_parser("ids-compare", help="Compare two ID inventories")
     ids_compare.add_argument("--left", type=Path, required=True)
     ids_compare.add_argument("--right", type=Path, required=True)
+    for name in WORKFLOW:
+        cmd = commands.add_parser(name.replace("_", "-"), help=f"Run {name.replace('_', '.')} on a JSON request")
+        cmd.add_argument("--request", type=Path, required=True)
     for name, spec in SCHEMAS.items():
+        if name in WORKFLOW:
+            continue
         if name.startswith("test_") or name in ("init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"):
             continue
         cmd = commands.add_parser(
@@ -302,6 +307,14 @@ def main():
         reader = Reader(
             Project(args.pop("root"), args.pop("planning_root"), args.pop("store"))
         )
+        handler = command.replace("-", "_")
+        if handler in WORKFLOW:
+            from .formats import decode_json
+            from .observations import _read
+            request = decode_json(_read(args["request"].absolute(), limit=32_000_000).decode())
+            data = reader.call(handler, request, channel="cli")
+            print(encode(data))
+            return 0 if data.get("complete") else 1
         if command == "dashboard":
             output = {key: args.pop(key) for key in ("snapshot", "repo", "out", "json_path", "no_openspec")}
             if output["snapshot"]:

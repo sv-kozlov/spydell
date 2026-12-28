@@ -47,10 +47,10 @@ def _scalar(value):
     return type(value) in (str, bool, int) or (type(value) is float and math.isfinite(value))
 
 
-def _read(path):
+def _read(path, *, limit=1_000_000):
     if (path.resolve() != path or not path.is_file()
-            or path.stat().st_nlink != 1 or path.stat().st_size > 1_000_000):
-        raise ValueError("Нужен обычный файл до 1 МБ без ссылок")
+            or path.stat().st_nlink != 1 or path.stat().st_size > limit):
+        raise ValueError(f"Нужен обычный файл до {limit // 1_000_000} МБ без ссылок")
     return path.read_bytes()
 
 

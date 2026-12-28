@@ -90,11 +90,6 @@ on any change in meaning, integrate again and check affected paths. Keep the tas
 3. After the minimal edit and again after simplification, rerun the check and affected regression tests. Include
    the command, version, expectation and observations before and after. For each unconfirmed criterion, including
    human inspection or a device check, name the responsible party and next step.
-4. Before marking completion, check the [result against the original scope](engineering.md#set-scope-before-work-and-check-it-afterward). Keep the task open while mandatory checks remain outstanding.
-   Only the lead, after verifying the shared version and evidence, repeats the implement action for
-   the same ID with `--task ID --proposed ID`. Compare `checkpoint` with the current `sourcePath`, `line`, number, text, mark and
-   file revision. On mismatch, locate the line again. A move preserves the result under the same conditions.
-   A changed criterion requires rechecking. Stop on ambiguity or loss of eligibility.
-5. If assigned to mark completion, change only the relevant checkbox on the current line.
-   Reread `openspec instructions apply --change NAME --json` and check the diff, text and counts.
-   Preserve others' changes. Unlocking the next task does not extend the assignment.
+4. The lead checks [scope and evidence](engineering.md#set-scope-before-work-and-check-it-afterward) on the shared build.
+   Keep mandatory gaps open. When assigned to mark a verified task, use [task.complete](../../../docs/workflow.md#task-complete)
+   with the current plan and checkpoint revisions. Reassess conflicts and changed criteria. A new candidate grants no authority.

@@ -117,6 +117,8 @@ claude plugin install spydell@spydell
 
 [Сводка по интервью](skills/spydell-grilling/SKILL.md#progress-by-goal) показывает, что осталось решить для достижения цели. Команда согласует [общий пример](skills/spydell/references/test-strategy.md#shared-example) для нескольких компонентов и [сверяет сборку на стенде](skills/spydell-qa/SKILL.md#shared-environment) при приёмке. Из [результатов тестирования](skills/spydell-qa/SKILL.md#test-output) в Git попадает только отчёт. `spydell init` добавляет `docs/qa/evidence/` в `.gitignore`.
 
+[Операции CLI и MCP](docs/workflow.md) сверяют связанные изменения, проверяют макеты и восстановление в CJM, показывают общую правку записей и сохраняют результат проверки вместе с отметкой задачи.
+
 ### Что можно поручить агенту?
 
 Можно ограничиться планом или заказать реализацию с тестами и [независимым ревью](skills/spydell/references/wave-review.md).

@@ -508,7 +508,9 @@ class Review(unittest.TestCase):
             self.assertEqual(r.run(dict(args, root=self.root))["status"], "reviewed")
         self.assertEqual(len(self.sent), 1)
         reader = Reader(Project(self.root))
-        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run"})
+        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run",
+                                        "task_complete", "resources_preview", "resources_apply", "matrices_check",
+                                        "matrices_compare", "journey_check", "design_audit"})
         with patch.object(b, "transaction", side_effect=AssertionError):
             for op, fields in [
                 ("review", {}),

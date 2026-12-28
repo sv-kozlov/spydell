@@ -91,6 +91,19 @@ class Policy:
             return False
         if any(rule == x or rule.startswith(x + ".") for x in self.deny):
             return False
+        if key in ("resources.preview", "resources.apply"):
+            for resource in args.get("resources", []):
+                if not isinstance(resource, dict) or resource.get("kind") not in _KINDS:
+                    return False
+                kind = resource["kind"]
+                if self.deny & {"resource_edit", "resource_edit.read", f"resource_edit.read.{kind}"}:
+                    return False
+                if key == "resources.apply" and self.deny & {
+                    "resources.preview", "resource_edit.update", f"resource_edit.update.{kind}"
+                }:
+                    return False
+        if key == "task.complete" and self.deny & {"resource_edit.update", "resource_edit.update.task"}:
+            return False
         if visibility(self, key, args) == "deny":
             return False
         effect = entry.access(args)
@@ -103,6 +116,10 @@ class Policy:
         )
 
 
+def batch_kinds(allowed, key):
+    return [kind for kind in _KINDS if allowed(key, {"resources": [{"kind": kind}]})]
+
+
 def effective(policy):
     result = set()
     for rule, key in RULES.items():
@@ -110,7 +127,10 @@ def effective(policy):
         if key == "resource_edit":
             _, mode, kind = rule.split(".")
             args = {"resource": {"mode": mode, "kind": kind}}
-        if policy.allowed(key, args):
+        if key in ("resources.preview", "resources.apply"):
+            if batch_kinds(policy.allowed, key):
+                result.add(rule)
+        elif policy.allowed(key, args):
             result.add(rule)
     return result
 
@@ -352,6 +372,12 @@ def visibility(policy, key, args):
     if not policy.restricted or key in ("catalog", "test_run", "show_interview"):
         return "full"
     denied = policy.deny
+    if key == "task.complete" and denied & (_EVIDENCE | _DOCUMENTS | _AGGREGATES):
+        return "deny"
+    if key == "matrices.check" and denied & (_EVIDENCE | _DOCUMENTS | {"matrix", "coverage"}):
+        return "deny"
+    if key in ("resources.preview", "resources.apply") and denied & (_EVIDENCE | {"ids.export"}):
+        return "deny"
     evidence = denied & _EVIDENCE
     records = denied & _DOCUMENTS
     if key == "ask" and (evidence or records or denied & _AGGREGATES):

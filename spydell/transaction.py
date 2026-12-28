@@ -95,7 +95,12 @@ def _checksum(content):
     return hashlib.sha256(content).hexdigest() if content is not None else None
 
 
-def commit(root, changes):
+def commit_or_rollback(root, changes):
+    """As commit, but attempt recovery of this transaction on ordinary write errors."""
+    return commit(root, changes, rollback=True)
+
+
+def commit(root, changes, *, rollback=False):
     """Apply UTF-8 edits and optional creation of a testing plan; caller owns .resources.lock throughout."""
     folder = _lock_folder(root)
     pending(folder)
@@ -131,6 +136,15 @@ def commit(root, changes):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
+    try:
+        return _publish(root, folder, file, rows, payload)
+    except Exception:
+        if rollback:
+            _recover_locked(root, folder, expected=payload)
+        raise
+
+
+def _publish(root, folder, file, rows, payload):
     _sync(folder)
     records = []
     digest = hashlib.sha256(payload).hexdigest()
@@ -151,57 +165,63 @@ def commit(root, changes):
 def recover(project):
     root = project.planning
     with project_lock(root) as folder:
-        journal = folder / JOURNAL
-        if not journal.exists() and not journal.is_symlink():
-            return {'recovered': [], 'complete': True}
-        if journal.is_symlink() or not journal.is_file() or journal.stat().st_nlink != 1 or journal.stat().st_size > LIMIT:
-            raise StateError('Журнал недоступен или неоднозначен')
-        try:
-            payload = journal.read_bytes()
-            digest = hashlib.sha256(payload).hexdigest()
-            data = json.loads(payload)
-            if (not isinstance(data, dict) or data.get('format') not in ('spydell-transaction/v1', 'spydell-transaction/v2', 'spydell-transaction/v3', 'spydell-transaction/v4')
-                    or not isinstance(data.get('rows'), list) or not data['rows']):
+        return _recover_locked(root, folder)
+
+
+def _recover_locked(root, folder, *, expected=None):
+    journal = folder / JOURNAL
+    if not journal.exists() and not journal.is_symlink():
+        return {'recovered': [], 'complete': True}
+    if journal.is_symlink() or not journal.is_file() or journal.stat().st_nlink != 1 or journal.stat().st_size > LIMIT:
+        raise StateError('Журнал недоступен или неоднозначен')
+    try:
+        payload = journal.read_bytes()
+        if expected is not None and payload != expected:
+            raise StateError('Журнал транзакции изменён, автоматический откат остановлен')
+        digest = hashlib.sha256(payload).hexdigest()
+        data = json.loads(payload)
+        if (not isinstance(data, dict) or data.get('format') not in ('spydell-transaction/v1', 'spydell-transaction/v2', 'spydell-transaction/v3', 'spydell-transaction/v4')
+                or not isinstance(data.get('rows'), list) or not data['rows']):
+            raise ValueError()
+        if data.get('checkout') != checkout(root, revision=True):
+            raise StateError('Журнал не привязан к этой рабочей копии, ветке и коммиту. '
+                             'Проверьте исходную копию и редакцию до восстановления.')
+        rows = []
+        seen = set()
+        for i, row in enumerate(data['rows']):
+            name = row['path']
+            current = data['format'] == 'spydell-transaction/v4'
+            creating = current and row['before'] is None
+            path = _document(root, name, seen, creating, allow_plan=current)
+            before = None if creating else base64.b64decode(row['before'], validate=True)
+            after = base64.b64decode(row['after'], validate=True)
+            if current and (_checksum(before) != row['before_sha256'] or _checksum(after) != row['after_sha256']):
                 raise ValueError()
-            if data.get('checkout') != checkout(root, revision=True):
-                raise StateError('Журнал не привязан к этой рабочей копии, ветке и коммиту. '
-                                 'Проверьте исходную копию и редакцию до восстановления.')
-            rows = []
-            seen = set()
-            for i, row in enumerate(data['rows']):
-                name = row['path']
-                current = data['format'] == 'spydell-transaction/v4'
-                creating = current and row['before'] is None
-                path = _document(root, name, seen, creating, allow_plan=current)
-                before = None if creating else base64.b64decode(row['before'], validate=True)
-                after = base64.b64decode(row['after'], validate=True)
-                if current and (_checksum(before) != row['before_sha256'] or _checksum(after) != row['after_sha256']):
-                    raise ValueError()
-                if before is not None:
-                    before.decode('utf-8')
-                after.decode('utf-8')
-                slot = _slot(folder, digest, i)
+            if before is not None:
+                before.decode('utf-8')
+            after.decode('utf-8')
+            slot = _slot(folder, digest, i)
+            _check_slot(slot, before, after)
+            actual = path.read_bytes() if path.exists() else None
+            if actual not in (before, after):
+                raise StateError(f'{name} изменён после сбоя; автоматическое восстановление остановлено')
+            rows.append((path, before, after, slot))
+    except StateError:
+        raise
+    except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+        raise StateError('Некорректный журнал транзакции') from exc
+    recovered = []
+    for path, before, after, slot in rows:
+        if (path.read_bytes() if path.exists() else None) != before:
+            _check_slot(slot, before, after)
+            slot.unlink(missing_ok=True)
+            if before is None:
+                _exchange(path, slot, exclusive=True)
+                _sync(path.parent)
+                _sync(slot.parent)
                 _check_slot(slot, before, after)
-                actual = path.read_bytes() if path.exists() else None
-                if actual not in (before, after):
-                    raise StateError(f'{name} изменён после сбоя; автоматическое восстановление остановлено')
-                rows.append((path, before, after, slot))
-        except StateError:
-            raise
-        except (ValueError, KeyError, TypeError, UnicodeError) as exc:
-            raise StateError('Некорректный журнал транзакции') from exc
-        recovered = []
-        for path, before, after, slot in rows:
-            if (path.read_bytes() if path.exists() else None) != before:
-                _check_slot(slot, before, after)
-                slot.unlink(missing_ok=True)
-                if before is None:
-                    _exchange(path, slot, exclusive=True)
-                    _sync(path.parent)
-                    _sync(slot.parent)
-                    _check_slot(slot, before, after)
-                else:
-                    _atomic(path, after, before, slot)
-                recovered.append(path.relative_to(root).as_posix())
-        _finish(journal, rows, rollback=True)
-        return {'recovered': recovered, 'complete': True}
+            else:
+                _atomic(path, after, before, slot)
+            recovered.append(path.relative_to(root).as_posix())
+    _finish(journal, rows, rollback=True)
+    return {'recovered': recovered, 'complete': True}

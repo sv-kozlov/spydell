@@ -65,6 +65,13 @@ _EXEC = {
 }
 
 _STANDALONE = {
+    "matrices.check": ("matrices_check", "read"),
+    "matrices.compare": ("matrices_compare", "read"),
+    "task.complete": ("task_complete", "write"),
+    "resources.preview": ("resources_preview", "read"),
+    "resources.apply": ("resources_apply", "write"),
+    "design.audit": ("design_audit", "read"),
+    "journey.check": ("journey_check", "read"),
     "config.check": ("config_check", "read"),
     "ids.export": ("ids_export", "read"),
     "ids.compare": ("ids_compare", "read"),
@@ -88,7 +95,10 @@ STEPS = {
     "spec.author": ("resource", "resource_edit", "bundle.create"),
     "spec.checks": ("coverage", "matrix", "test.inventory", "test.plan"),
     "update.impact": ("incoming", "ids.export", "ids.compare", "test.inventory"),
-    "update.edit": ("resource_edit", "move.preview", "move.apply"),
+    "update.edit": ("resource_edit", "move.preview", "move.apply", "resources.preview", "resources.apply"),
+    "spec.matrices": ("matrices.check", "matrices.compare"),
+    "verify.design": ("design.audit", "journey.check"),
+    "implement.complete": ("task.complete",),
     "update.recovery": ("transaction.recover", "config.check"),
     "update.cards": ("test.sync_preview", "test.sync"),
     "tasks.split": ("resource", "resource_edit", "bundle.create", "dependencies"),
@@ -390,6 +400,10 @@ def _standalone(handler):
             schema,
             properties={**schema["properties"], "request": _object(request, fields)},
         )
+    if handler in ("resources_preview", "resources_apply"):
+        result = deepcopy(schema)
+        result["properties"]["resources"]["items"] = _resource(edit=True)
+        return result
     if handler == "bundle_create":
         index = {"type": "integer", "minimum": 0}
         indices = {"type": "array", "minItems": 1, "items": index}

@@ -117,6 +117,8 @@ The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-w
 
 The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance. Of the [test output](skills/spydell-qa/SKILL.md#test-output), only the report goes into Git. `spydell init` configures Git to ignore `docs/qa/evidence/`.
 
+The [CLI and MCP workflow operations](docs/workflow.md) compare changes, audit layouts and journey recovery, preview related edits, and record a verified task with its evidence.
+
 ### How much can we delegate?
 
 Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
