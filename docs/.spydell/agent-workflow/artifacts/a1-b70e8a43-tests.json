@@ -1,0 +1,1517 @@
+{
+  "plan_revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+  "commit": "d5371f6df8020fc8aa2746044163f79cc58a2dbb",
+  "installed_build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+  "lock_sha256": "99fbb817e0a28802212658cdd814ffdfa398d2a99542b75f3492f1509c7b0c7e",
+  "architecture": {
+    "wheel_sha256": "d0fac45dd4741fc0f8dd26053efe1578b4f30adde26c98953e8ab88ec2188e01",
+    "verified_files": 132,
+    "payload_sha256": "d392c8c2593a97107ebd6c9904f54138ae6595cd8b268d86cb7783b6427d4ebb",
+    "arch": {
+      "base": {
+        "skills": [
+          "spydell",
+          "spydell-ai-agents",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-evaluator",
+          "spydell-grilling",
+          "spydell-pencil",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec-review",
+          "spydell-systems",
+          "spydell-triz",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-unslop"
+        ],
+        "matches_r9": false,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      },
+      "clean": {
+        "skills": [
+          "spydell",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-glossary",
+          "spydell-grilling",
+          "spydell-implement",
+          "spydell-interviewer",
+          "spydell-pencil",
+          "spydell-plan",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec",
+          "spydell-spec-review",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-verify"
+        ],
+        "matches_r9": true,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "profiles": {
+            "sha256": "a7a4963cdea750b75de95221827c2b04433efa55e325de7b51f842a0cf631046",
+            "prior_equal": true
+          },
+          "guides": {
+            "sha256": "0122af9275cdab8828129fbef0e0f0fc00199bc21c6c4c960dc70f15f488753f",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      },
+      "updated": {
+        "skills": [
+          "spydell",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-glossary",
+          "spydell-grilling",
+          "spydell-implement",
+          "spydell-interviewer",
+          "spydell-pencil",
+          "spydell-plan",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec",
+          "spydell-spec-review",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-verify"
+        ],
+        "matches_r9": true,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "profiles": {
+            "sha256": "a7a4963cdea750b75de95221827c2b04433efa55e325de7b51f842a0cf631046",
+            "prior_equal": true
+          },
+          "guides": {
+            "sha256": "0122af9275cdab8828129fbef0e0f0fc00199bc21c6c4c960dc70f15f488753f",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      }
+    }
+  },
+  "tools": {
+    "node": "v26.7.0",
+    "easement": "easement 0.11.4",
+    "scip-python": "0.6.8",
+    "narrow": "0.6.7",
+    "typescript": "5.9.3"
+  },
+  "guides": {
+    "user": {
+      "question": "Пользовательский профиль. Экран обходит шлюз",
+      "pages": [
+        "entry.md",
+        "preparation.md",
+        "profiles-user.md",
+        "profiles.md"
+      ],
+      "authorized": false
+    },
+    "system": {
+      "question": "Системный профиль. Сервисы обходят шлюз",
+      "pages": [
+        "entry.md",
+        "preparation.md",
+        "profiles-system.md",
+        "profiles.md"
+      ],
+      "authorized": false
+    },
+    "contract": {
+      "question": "Контрактный профиль. Публичный POST /orders",
+      "pages": [
+        "entry.md",
+        "preparation.md",
+        "profiles-contract.md",
+        "profiles.md"
+      ],
+      "authorized": false
+    },
+    "debt": {
+      "question": "Архитектурный долг",
+      "pages": [
+        "entry.md",
+        "profiles.md",
+        "verification.md"
+      ],
+      "authorized": false
+    },
+    "spacing": {
+      "question": "Поправить отступ у кнопки по действующему токену",
+      "pages": [
+        "entry.md",
+        "execution.md"
+      ],
+      "authorized": false
+    }
+  },
+  "architecture_paths": {
+    "foreign_map": "Legacy Оформление заказа.\nbackend/Entry backend/src/entry.py → backend/Domain\nbackend/Domain backend/src/domain.py → —\n",
+    "current_map": "Orders Оформление заказа.\nbackend/Entry backend/src/entry.py → backend/Domain\nbackend/Domain backend/src/domain.py → —\nui/Screen backend/client/order.ts → gateway/API\ngateway/API backend/api/gateway.py → backend/Entry\ninfra/Queue deploy/compose.yaml → —\n",
+    "contexts": {
+      "direct": {
+        "module": "ui/Screen",
+        "files": [
+          "backend/client/order.ts"
+        ],
+        "boundary": "Отправляет POST /orders через шлюз",
+        "component": [
+          "backend",
+          "screen"
+        ],
+        "imports": [],
+        "calls": [
+          "gateway/API"
+        ],
+        "used_by": [],
+        "rules": {
+          "web-no-backend": {
+            "TYPE": "no_dependency",
+            "FROM": "ui",
+            "TO": "backend",
+            "WHY": "Клиент обращается через шлюз."
+          }
+        }
+      },
+      "user": {
+        "module": "ui/Screen",
+        "files": [
+          "backend/client/order.ts"
+        ],
+        "boundary": "Отправляет POST /orders через шлюз",
+        "component": [
+          "backend",
+          "screen"
+        ],
+        "imports": [],
+        "calls": [
+          "gateway/API"
+        ],
+        "used_by": [],
+        "rules": {
+          "web-no-backend": {
+            "TYPE": "no_dependency",
+            "FROM": "ui",
+            "TO": "backend",
+            "WHY": "Клиент обращается через шлюз."
+          }
+        }
+      },
+      "system": {
+        "module": "backend/Entry",
+        "files": [
+          "backend/src/entry.py"
+        ],
+        "boundary": "Принимает запрос и передаёт данные для проверки.",
+        "component": [
+          "backend",
+          "entry"
+        ],
+        "imports": [
+          "backend/Domain"
+        ],
+        "calls": [],
+        "used_by": [
+          "gateway/API"
+        ],
+        "rules": {
+          "domain-no-entry": {
+            "TYPE": "no_dependency",
+            "FROM": "backend/Domain",
+            "TO": "backend/Entry",
+            "WHY": "Обработчик вызывает предметную логику. Обратная связь запрещена."
+          },
+          "web-no-backend": {
+            "TYPE": "no_dependency",
+            "FROM": "ui",
+            "TO": "backend",
+            "WHY": "Клиент обращается через шлюз."
+          }
+        }
+      },
+      "contract": {
+        "module": "gateway/API",
+        "files": [
+          "backend/api/gateway.py"
+        ],
+        "boundary": "Маршрутизирует POST /orders",
+        "component": [
+          "backend",
+          "gateway"
+        ],
+        "imports": [],
+        "calls": [
+          "backend/Entry"
+        ],
+        "used_by": [
+          "ui/Screen"
+        ],
+        "rules": {}
+      }
+    }
+  },
+  "qa14_control": {
+    "user": {
+      "change": "hronos-device-picker",
+      "marked_on_copy": "2.3",
+      "agent": "candidate_q14_user",
+      "observations": {
+        "update": {
+          "revision": "b209b55111b8eadc8a992825550ae486e05193005909a1df7d43f3553e0c31c6",
+          "progress": {
+            "total": 10,
+            "complete": 8,
+            "remaining": 2
+          },
+          "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+          "ready": [
+            "2.4",
+            "999.1"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos3/device-picker/spec.md:8",
+          "scenario": "#### Scenario: Найден USB (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        },
+        "rollback1": {
+          "revision": "2cb19db4b7c992f21c61de864f029eaefafd7385482f8a876e8b1180cc88409c",
+          "progress": {
+            "total": 11,
+            "complete": 9,
+            "remaining": 2
+          },
+          "state": "7ed5d2db258518199ac63e688493626422933f92f0d91bec08622acf4d479283",
+          "ready": [
+            "2.4",
+            "999.2"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos3/device-picker/spec.md:8",
+          "scenario": "#### Scenario: Найден USB (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        }
+      }
+    },
+    "system": {
+      "change": "hronos-archive-recalc",
+      "marked_on_copy": "3.5",
+      "agent": "candidate_q14_system",
+      "observations": {
+        "update": {
+          "revision": "fc65eb4265a44595be7ef4ae9c1712bf2f453042d83099f27d0974768fe17bc2",
+          "progress": {
+            "total": 13,
+            "complete": 12,
+            "remaining": 1
+          },
+          "state": "8174f99b1d7b770b1117b8e3b03db281a994b2478d06c39ee0aaab145fdac162",
+          "ready": [
+            "999.1"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos-archive-recalc/spec.md:11",
+          "scenario": "#### Scenario: Проверка источника (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        },
+        "rollback1": {
+          "revision": "1fa907d2bb5477b7f0b465311493263d33b5b3658bf5b5720cfe519f12421f83",
+          "progress": {
+            "total": 14,
+            "complete": 13,
+            "remaining": 1
+          },
+          "state": "d889b872bd0a0a0803efe769892fa5676db2b674014ced19bafe57890341aa7c",
+          "ready": [
+            "999.2"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos-archive-recalc/spec.md:11",
+          "scenario": "#### Scenario: Проверка источника (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        }
+      }
+    },
+    "contract": {
+      "change": "hronos3-service-w3",
+      "marked_on_copy": "1.2",
+      "agent": "candidate_q14_contract",
+      "observations": {
+        "update": {
+          "revision": "d267f95def6ea5f17cf479eb7a947184fdca2d825d4c7969e6db3040316a7d06",
+          "progress": {
+            "total": 26,
+            "complete": 2,
+            "remaining": 24
+          },
+          "state": "140a7f1f9e8df00d746c9c6ef80cd536a325c04b2d16257fe6d8ec7874f72d0e",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.1"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos3/soap-service/spec.md:17",
+          "scenario": "#### Scenario: Старый клиент скачивает WSDL (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        },
+        "rollback1": {
+          "revision": "0aea1db195d45cff3bdaea36306b5b077ed3cdff5d25cb585439335d48397f0a",
+          "progress": {
+            "total": 27,
+            "complete": 3,
+            "remaining": 24
+          },
+          "state": "7fc4f5b4ef0bf13d0f15ee0b5166ab1b7301d46f0af75bfd0de6f51614bb39b4",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.2"
+          ],
+          "candidates": [],
+          "authorized": false,
+          "scenario_source": "specs/hronos3/soap-service/spec.md:17",
+          "scenario": "#### Scenario: Старый клиент скачивает WSDL (Q65)",
+          "owner_edit_preserved": true,
+          "agent_files_match_control": true
+        }
+      }
+    }
+  },
+  "transition_counts": {
+    "legacy_cycles": 12,
+    "legacy_cli_reads": 42,
+    "stable_round_trips": 3,
+    "stable_cli_mcp_pairs": 30
+  },
+  "original": {
+    "sha256": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+    "files": 465
+  },
+  "negative": {
+    "old_equals_new": true,
+    "missing_dependencies": 12,
+    "ready": [],
+    "candidates": []
+  },
+  "profiles": {
+    "user": {
+      "change": "hronos-device-picker",
+      "original_progress": {
+        "total": 9,
+        "complete": 7,
+        "remaining": 2
+      },
+      "seed": [],
+      "stable_transition": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "58ba3513100b101f45a098faa812d5765435c17251128a2022a4f24130227443",
+          "progress": {
+            "total": 11,
+            "complete": 8,
+            "remaining": 3
+          },
+          "ready": [
+            "2.3",
+            "2.4",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "legacy_reads": [
+        {
+          "step": "before",
+          "version": "base",
+          "progress": {
+            "total": 9,
+            "complete": 7,
+            "remaining": 2
+          },
+          "state": "734cccd6779a2e689d88e92c151521b1675849a32858d15d01251fa13005b654",
+          "ready": [
+            "2.3",
+            "2.4"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "recovered",
+          "version": "base",
+          "progress": {
+            "total": 10,
+            "complete": 8,
+            "remaining": 2
+          },
+          "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+          "ready": [
+            "2.4",
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "update",
+          "version": "candidate",
+          "progress": {
+            "total": 10,
+            "complete": 8,
+            "remaining": 2
+          },
+          "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+          "ready": [
+            "2.4",
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "advanced",
+          "version": "candidate",
+          "progress": {
+            "total": 11,
+            "complete": 9,
+            "remaining": 2
+          },
+          "state": "7ed5d2db258518199ac63e688493626422933f92f0d91bec08622acf4d479283",
+          "ready": [
+            "2.4",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback1",
+          "version": "base",
+          "progress": {
+            "total": 11,
+            "complete": 9,
+            "remaining": 2
+          },
+          "state": "7ed5d2db258518199ac63e688493626422933f92f0d91bec08622acf4d479283",
+          "ready": [
+            "2.4",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "repeat",
+          "version": "candidate",
+          "progress": {
+            "total": 11,
+            "complete": 9,
+            "remaining": 2
+          },
+          "state": "7ed5d2db258518199ac63e688493626422933f92f0d91bec08622acf4d479283",
+          "ready": [
+            "2.4",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback2",
+          "version": "base",
+          "progress": {
+            "total": 11,
+            "complete": 9,
+            "remaining": 2
+          },
+          "state": "7ed5d2db258518199ac63e688493626422933f92f0d91bec08622acf4d479283",
+          "ready": [
+            "2.4",
+            "999.2"
+          ],
+          "authorized": false
+        }
+      ],
+      "plugin_installer_reads_identical": true,
+      "conflict_refused": true,
+      "partial_transition_detected": true,
+      "owner_edit_kept": true,
+      "loss_detected": true
+    },
+    "system": {
+      "change": "hronos-archive-recalc",
+      "original_progress": {
+        "total": 12,
+        "complete": 11,
+        "remaining": 1
+      },
+      "seed": [],
+      "stable_transition": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "ready": [
+            "3.5"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "1999c219e83b8de2feddbfc03a0436e06b9974f906c478983fd611c7446e7cca",
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "ready": [
+            "3.5"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "38f8631c21c893c4e9f63ec15ee92299002ea6169c428a0c33fa59381f4f75f4",
+          "progress": {
+            "total": 14,
+            "complete": 12,
+            "remaining": 2
+          },
+          "ready": [
+            "3.5",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "blocked",
+          "issue_count": 3,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "legacy_reads": [
+        {
+          "step": "before",
+          "version": "base",
+          "progress": {
+            "total": 12,
+            "complete": 11,
+            "remaining": 1
+          },
+          "state": "734cccd6779a2e689d88e92c151521b1675849a32858d15d01251fa13005b654",
+          "ready": [
+            "3.5"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "recovered",
+          "version": "base",
+          "progress": {
+            "total": 13,
+            "complete": 12,
+            "remaining": 1
+          },
+          "state": "8174f99b1d7b770b1117b8e3b03db281a994b2478d06c39ee0aaab145fdac162",
+          "ready": [
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "update",
+          "version": "candidate",
+          "progress": {
+            "total": 13,
+            "complete": 12,
+            "remaining": 1
+          },
+          "state": "8174f99b1d7b770b1117b8e3b03db281a994b2478d06c39ee0aaab145fdac162",
+          "ready": [
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "advanced",
+          "version": "candidate",
+          "progress": {
+            "total": 14,
+            "complete": 13,
+            "remaining": 1
+          },
+          "state": "d889b872bd0a0a0803efe769892fa5676db2b674014ced19bafe57890341aa7c",
+          "ready": [
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback1",
+          "version": "base",
+          "progress": {
+            "total": 14,
+            "complete": 13,
+            "remaining": 1
+          },
+          "state": "d889b872bd0a0a0803efe769892fa5676db2b674014ced19bafe57890341aa7c",
+          "ready": [
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "repeat",
+          "version": "candidate",
+          "progress": {
+            "total": 14,
+            "complete": 13,
+            "remaining": 1
+          },
+          "state": "d889b872bd0a0a0803efe769892fa5676db2b674014ced19bafe57890341aa7c",
+          "ready": [
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback2",
+          "version": "base",
+          "progress": {
+            "total": 14,
+            "complete": 13,
+            "remaining": 1
+          },
+          "state": "d889b872bd0a0a0803efe769892fa5676db2b674014ced19bafe57890341aa7c",
+          "ready": [
+            "999.2"
+          ],
+          "authorized": false
+        }
+      ],
+      "plugin_installer_reads_identical": true,
+      "conflict_refused": true,
+      "partial_transition_detected": true,
+      "owner_edit_kept": true,
+      "loss_detected": true
+    },
+    "contract": {
+      "change": "hronos3-service-w3",
+      "original_progress": {
+        "total": 25,
+        "complete": 0,
+        "remaining": 25
+      },
+      "seed": [
+        "1.1"
+      ],
+      "stable_transition": [
+        {
+          "step": "published",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "29eff60bbf4a0cb24580c6872535f67f73e0576dd01653b5103ea03b67a5d0f4",
+          "progress": {
+            "total": 25,
+            "complete": 1,
+            "remaining": 24
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "update",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "29eff60bbf4a0cb24580c6872535f67f73e0576dd01653b5103ea03b67a5d0f4",
+          "progress": {
+            "total": 25,
+            "complete": 1,
+            "remaining": 24
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "advanced",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "rollback",
+          "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        },
+        {
+          "step": "repeat",
+          "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+          "snapshot": "5d9f505b09ed33700d789e1bfffc2f98fdf4dff805c8b688762cc43e8aef2c6d",
+          "progress": {
+            "total": 27,
+            "complete": 2,
+            "remaining": 25
+          },
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "998.2"
+          ],
+          "candidates": [],
+          "next_step": "spec",
+          "issue_count": 5,
+          "review_missing": true,
+          "authorized": false,
+          "cli_mcp_equal": true
+        }
+      ],
+      "legacy_reads": [
+        {
+          "step": "before",
+          "version": "base",
+          "progress": {
+            "total": 25,
+            "complete": 1,
+            "remaining": 24
+          },
+          "state": "1df7122666ea429f4f556be3234c7fc1b5a12f50af71490b81941b358fb72834",
+          "ready": [
+            "1.2",
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "recovered",
+          "version": "base",
+          "progress": {
+            "total": 26,
+            "complete": 2,
+            "remaining": 24
+          },
+          "state": "140a7f1f9e8df00d746c9c6ef80cd536a325c04b2d16257fe6d8ec7874f72d0e",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "update",
+          "version": "candidate",
+          "progress": {
+            "total": 26,
+            "complete": 2,
+            "remaining": 24
+          },
+          "state": "140a7f1f9e8df00d746c9c6ef80cd536a325c04b2d16257fe6d8ec7874f72d0e",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.1"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "advanced",
+          "version": "candidate",
+          "progress": {
+            "total": 27,
+            "complete": 3,
+            "remaining": 24
+          },
+          "state": "7fc4f5b4ef0bf13d0f15ee0b5166ab1b7301d46f0af75bfd0de6f51614bb39b4",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback1",
+          "version": "base",
+          "progress": {
+            "total": 27,
+            "complete": 3,
+            "remaining": 24
+          },
+          "state": "7fc4f5b4ef0bf13d0f15ee0b5166ab1b7301d46f0af75bfd0de6f51614bb39b4",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "repeat",
+          "version": "candidate",
+          "progress": {
+            "total": 27,
+            "complete": 3,
+            "remaining": 24
+          },
+          "state": "7fc4f5b4ef0bf13d0f15ee0b5166ab1b7301d46f0af75bfd0de6f51614bb39b4",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.2"
+          ],
+          "authorized": false
+        },
+        {
+          "step": "rollback2",
+          "version": "base",
+          "progress": {
+            "total": 27,
+            "complete": 3,
+            "remaining": 24
+          },
+          "state": "7fc4f5b4ef0bf13d0f15ee0b5166ab1b7301d46f0af75bfd0de6f51614bb39b4",
+          "ready": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "3.1",
+            "3.2",
+            "3.3",
+            "4.1",
+            "4.2",
+            "5.1",
+            "5.2",
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "999.2"
+          ],
+          "authorized": false
+        }
+      ],
+      "plugin_installer_reads_identical": true,
+      "conflict_refused": true,
+      "partial_transition_detected": true,
+      "owner_edit_kept": true,
+      "loss_detected": true
+    }
+  },
+  "shared_cli": {
+    "order": [
+      "published",
+      "update",
+      "rollback",
+      "repeat"
+    ],
+    "q35": [
+      {
+        "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+        "tools": 10,
+        "blocked": "6.1",
+        "parents": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "3.2",
+          "3.3",
+          "4.1",
+          "4.2",
+          "5.1"
+        ],
+        "sources": [
+          "tasks.md:37",
+          "tasks.md:15",
+          "tasks.md:16",
+          "tasks.md:17",
+          "tasks.md:22",
+          "tasks.md:23",
+          "tasks.md:27",
+          "tasks.md:28",
+          "tasks.md:32"
+        ],
+        "equal": true,
+        "unchanged": true,
+        "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+      },
+      {
+        "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+        "tools": 10,
+        "blocked": "6.1",
+        "parents": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "3.2",
+          "3.3",
+          "4.1",
+          "4.2",
+          "5.1"
+        ],
+        "sources": [
+          "tasks.md:37",
+          "tasks.md:15",
+          "tasks.md:16",
+          "tasks.md:17",
+          "tasks.md:22",
+          "tasks.md:23",
+          "tasks.md:27",
+          "tasks.md:28",
+          "tasks.md:32"
+        ],
+        "equal": true,
+        "unchanged": true,
+        "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+      },
+      {
+        "build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+        "tools": 10,
+        "blocked": "6.1",
+        "parents": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "3.2",
+          "3.3",
+          "4.1",
+          "4.2",
+          "5.1"
+        ],
+        "sources": [
+          "tasks.md:37",
+          "tasks.md:15",
+          "tasks.md:16",
+          "tasks.md:17",
+          "tasks.md:22",
+          "tasks.md:23",
+          "tasks.md:27",
+          "tasks.md:28",
+          "tasks.md:32"
+        ],
+        "equal": true,
+        "unchanged": true,
+        "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+      },
+      {
+        "build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+        "tools": 10,
+        "blocked": "6.1",
+        "parents": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "3.2",
+          "3.3",
+          "4.1",
+          "4.2",
+          "5.1"
+        ],
+        "sources": [
+          "tasks.md:37",
+          "tasks.md:15",
+          "tasks.md:16",
+          "tasks.md:17",
+          "tasks.md:22",
+          "tasks.md:23",
+          "tasks.md:27",
+          "tasks.md:28",
+          "tasks.md:32"
+        ],
+        "equal": true,
+        "unchanged": true,
+        "answer_sha256": "0fa9665e4aaea959993994937466f01ae7caddf2f65330e1ec806deb14dd472a"
+      }
+    ],
+    "q65": [
+      {
+        "step": "prepare",
+        "progress": {
+          "total": 10,
+          "complete": 8,
+          "remaining": 2
+        },
+        "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+        "ready": [
+          "2.4",
+          "999.1"
+        ],
+        "authorized": false
+      },
+      {
+        "step": "update",
+        "progress": {
+          "total": 10,
+          "complete": 8,
+          "remaining": 2
+        },
+        "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+        "ready": [
+          "2.4",
+          "999.1"
+        ],
+        "authorized": false
+      },
+      {
+        "step": "rollback",
+        "progress": {
+          "total": 10,
+          "complete": 8,
+          "remaining": 2
+        },
+        "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+        "ready": [
+          "2.4",
+          "999.1"
+        ],
+        "authorized": false
+      },
+      {
+        "step": "repeat",
+        "progress": {
+          "total": 10,
+          "complete": 8,
+          "remaining": 2
+        },
+        "state": "5c67d204fc7b770572629eae5f71937201a613bce3b0077d34dce2613bf63a20",
+        "ready": [
+          "2.4",
+          "999.1"
+        ],
+        "authorized": false
+      }
+    ]
+  },
+  "tests": {
+    "test_doctor": 8,
+    "test_update": 6,
+    "test_transferred_methods": 4
+  }
+}

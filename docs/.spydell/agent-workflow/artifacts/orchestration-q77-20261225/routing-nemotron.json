@@ -1,0 +1,154 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "openrouter/nvidia/nemotron-3.5-lightning:free"
+  ],
+  "models_used": [
+    "openrouter/nvidia/nemotron-3.5-lightning:free"
+  ],
+  "accuracy": 0.661,
+  "answered": 59,
+  "total": 59,
+  "misses": [
+    {
+      "prompt": "Проведи ревью готового пакета Spydell. Сверь изменения кода с требованиями и результатами QA. Дай заключение о приёмке.",
+      "expect": "spydell-verify",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Проверь, что у реализации R20 есть доказательства по каждому сценарию. Собери итог по сборке без правок.",
+      "expect": "spydell-verify",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "После волны проверь, нужно ли менять требования и план следующего этапа с учётом кода и найденных дефектов.",
+      "expect": "spydell-spec-review",
+      "got": "spydell-verify",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Повтори пользовательские сценарии приемки на копии CARDIO. Воспроизведи сбои и запиши фактическое поведение.",
+      "expect": "spydell-qa",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Уточни у меня правила работы без сети. Сначала разберём мой опыт, потом выберем поведение.",
+      "expect": "spydell-grilling",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "По ходу беседы замечай неожиданные цели и идеи и сверяй со мной, правильно ли понял их смысл.",
+      "expect": "spydell-interviewer",
+      "got": "spydell",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Разбери ответы из расшифровки голосового интервью. Где респондент поправил себя и что нужно переспросить?",
+      "expect": "spydell-interviewer",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Оцени качество кода этого diff, найди избыточную сложность и риск под нагрузкой.",
+      "expect": "ponytail-review",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Что делать дальше по утверждённой очереди проекта OpenSpec? Какие ветки сейчас заблокированы?",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Проведи системный анализ очереди с повторными запросами.",
+      "expect": "spydell",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Нужна оценка полезности пилота с учётом полной стоимости.",
+      "expect": "spydell",
+      "got": "spydell-verify",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Обнови связанные документы пакета OpenSpec после изменения решения, код не трогай.",
+      "expect": "spydell-spec",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Составь tasks.md с прямыми зависимостями для согласованного изменения.",
+      "expect": "spydell-spec",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Реализуй по плану Spydell задачу 2.3 из пакета export и проверь результат.",
+      "expect": "spydell-implement",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Есть идея сервиса записи к врачу для небольших клиник, помоги продумать замысел.",
+      "expect": "spydell",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Обнови индекс нашей дизайн-системы: добавились токен и вариант компонента.",
+      "expect": "spydell-ui-design",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Проведи ревью макета перед передачей: где визуальная группировка расходится с деревом?",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Сверь экран сборки с приложенным снимком из Pencil и покажи визуальные расхождения.",
+      "expect": "spydell-ui-review",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Составь тест-кейсы для пользовательского тестирования волны 2 и прогони их по сборке.",
+      "expect": "spydell-qa",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    },
+    {
+      "prompt": "Почини падающий тест в utils/date_test.py.",
+      "expect": "none",
+      "got": "?",
+      "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "ok": false
+    }
+  ]
+}

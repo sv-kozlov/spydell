@@ -14,6 +14,33 @@ class StateError(ValueError):
     """No trustworthy OpenSpec snapshot is available."""
 
 
+def _git(root, *args, data=None, allowed=(0,)):
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    try:
+        proc = subprocess.run(['git', '--no-optional-locks', *args], cwd=root, env=env,
+                              input=data, capture_output=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise StateError('Для проверки рабочей копии нужен доступный Git') from exc
+    if proc.returncode not in allowed:
+        raise StateError('Не удалось проверить рабочую копию Git: ' + os.fsdecode(proc.stderr).strip())
+    return os.fsdecode(proc.stdout)
+
+
+def _repository(root):
+    return next((p for p in (root, *root.parents) if (p / '.git').exists()), None)
+
+
+def check_roots(code, planning):
+    """A separate planning repository is valid. Two checkouts of one repo are not."""
+    left, right = _repository(code), _repository(planning)
+    if left and right and left != right:
+        def common(path):
+            return (path / _git(path, 'rev-parse', '--git-common-dir').rstrip('\n')).resolve()
+        if common(left) == common(right):
+            raise StateError('Исходники и документы выбраны из разных рабочих копий одного репозитория. '
+                             'Проверьте --root и --planning-root.')
+
+
 def within(root: Path, path: Path) -> Path:
     real = path.resolve()
     if not real.is_relative_to(root):
@@ -78,6 +105,8 @@ class Project:
             object.__setattr__(self, key, p.resolve(strict=True))
         if self.store:
             identifier(self.store)
+        if self.root != self.planning:
+            check_roots(self.root, self.planning)
 
     def _json(self, *args) -> dict:
         argv = ["openspec", *args, "--json"]

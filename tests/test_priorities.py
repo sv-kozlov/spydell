@@ -5,9 +5,12 @@ import shutil
 import unittest
 from unittest.mock import patch
 
-from spydell.constraints import archives
+from spydell import dashboard_tasks, focus, graph
+from spydell.constraints import archives, hold
 from spydell.core import Reader, validate
+from spydell.priorities import priorities
 from spydell.readiness import revision
+from spydell.resource_editor import _tasks
 from spydell.state import Project, StateError
 
 if __package__:
@@ -472,6 +475,56 @@ class ProjectQueue(Sandbox):
         self.assertFalse(q["batch"])
         self.assertIn("P2", str(q["epics"]["records/find"]["blockers"]))
 
+    def test_english_tree_and_dashboard_share_the_same_path(self):
+        write(
+            self.tasks,
+            "Project goal: Ship.\nMain epic: open\n## Initiative I1 — Data\n"
+            "### Epic open — Open\nMVP: 1.1\nAcceptance: 1.2\n#### Task A — Open\n"
+            "- [ ] 1.1 Visible. Depends on none. Areas: [app]\n"
+            "- [ ] 1.2 Check. Depends on 1.1.\n",
+        )
+        tasks = _tasks(self.tasks)
+        analysis = graph.analyze(tasks, directory=self.change)
+        tree = focus.hierarchy(self.change, tasks, analysis, "", None)
+        self.assertEqual(tree["acceptance"], ["1.2"])
+        self.assertEqual(tree["paths"]["1.1"], ["I1", "open", "A"])
+        item = dashboard_tasks.tasks(self.root, self.change)["items"][0]
+        self.assertTrue(item["path"][1]["main"])
+        self.assertEqual(item["path"][1]["acceptance"], "1.2")
+        write(self.tasks, "Главный эпик: open\n" + self.tasks.read_text())
+        with self.assertRaisesRegex(ValueError, "Повтор"):
+            focus.hierarchy(self.change, _tasks(self.tasks), analysis, "", None)
+
+    @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
+    def test_english_queue_for_legacy_changes(self):
+        write(
+            self.plan,
+            "Project goal: Открыть запись после сбоя.\nPause: base — Waiting\n"
+            "| Initiative | Epic | Priority | Requires MVP |\n|---|---|---|---|\n"
+            "| I1 | records/open | 1.1 | — |\n| I2 | base/save | 2.1 | — |\n",
+        )
+        queue = self.query()
+        self.assertEqual(queue["batch"], ["records:1.1"])
+        self.assertIn("Waiting", queue["holds"]["base"])
+
+    def test_duplicate_legacy_and_english_priority_headers_are_ambiguous(self):
+        write(
+            self.plan,
+            "Project goal: Ship.\n| Initiative | Epic | Эпик | Priority | Requires MVP |\n"
+            "|---|---|---|---|---|\n| I1 | records/open | base/save | 1.1 | — |\n",
+        )
+        with self.assertRaises(StateError):
+            priorities(self.plan)
+
+    def test_english_holds_and_archive_conditions(self):
+        path = self.change / "proposal.md"
+        for value in ("Status: paused", "Status: frozen", "Status: canceled", "Superseded by change base"):
+            write(path, "> **" + value + "**\n")
+            self.assertIn(value, hold(self.change))
+        write(path, "Provisional: tasks wait for archive W1\n## Predecessor Outcomes\n| W1 `base` | archive |\n")
+        write(self.tasks, "Requires archive: other\nProvisional: tasks wait for archive `third`\n")
+        self.assertEqual(archives(self.change), ["base", "other", "third"])
+
     def test_archive_survives_rewritten_tasks_and_ambiguous_names(self):
         path = self.change / "proposal.md"
         text = "- **Предварительный**: задачи не начинаются до архива W1 и своих предпосылок.\n## Predecessor Outcomes\n| W1 `base` | архив |\n"
@@ -500,8 +553,8 @@ class ProjectQueue(Sandbox):
                 )
                 self.approve(self.change)
                 text = self.query(change="records")["task_draft"]["markdown"]
-                self.assertIn("Зависит от 2.1.", text)
-                self.assertIn("Получить запись. Зависит от — нет.", text)
+                self.assertIn("Depends on 2.1.", text)
+                self.assertIn("Получить запись. Depends on none.", text)
                 write(self.tasks, text.replace("MVP: ?", "MVP: 1.1"))
                 self.approve(self.change)
                 self.assertEqual(self.query()["batch"], ["records:2.1"])
@@ -556,8 +609,8 @@ class ProjectQueue(Sandbox):
         self.approve(self.change)
         draft = self.query(change="records")["task_draft"]
         text = draft["markdown"]
-        self.assertIn("Зависит от 2.1, 3.1, 4.1, 5.1.", text)
-        self.assertIn("Области: [internal/upload]", text)
+        self.assertIn("Depends on 2.1, 3.1, 4.1, 5.1.", text)
+        self.assertIn("Areas: [internal/upload]", text)
         write(self.tasks, text.replace("MVP: ?", "MVP: 6.1"))
         write(
             self.change / "acceptance/spec-matrix.md",

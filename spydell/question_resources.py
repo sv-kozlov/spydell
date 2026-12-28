@@ -12,9 +12,14 @@ from .transaction import commit, writing
 from .state import StateError
 from .storage import _regular, _markdown_files
 
+if (Path(__file__).parent / "doc_checks.py").is_file():
+    from .doc_checks import section_name
+else:
+    from skills.spydell.scripts.check import section_name
+
 CODE = re.compile(r'\bR(\d+)_Q(\d+)\b', re.I)
 NUMBER = re.compile(r'№\s*(\d+)')
-NEXT = re.compile(r'(Следующий свободный номер\s*[—:-]\s*)(\d+)', re.I)
+NEXT = re.compile(r'((?:Next available number|Следующий свободный номер)\s*[—:-]\s*)(\d+)', re.I)
 MARKER = re.compile(r'<!-- spydell:question:([0-9a-f]{64}):(R\d+_Q\d+) -->')
 RANGE = re.compile(r'(?:№\s*|R\d+_Q)(\d+)(?:\s*[-–—…]\s*(?:№\s*|(?:R\d+_)?Q)(\d+)|[-–—…](\d+))', re.I)
 
@@ -148,9 +153,13 @@ def record_batch(project, map_name, questions):
                 sources.append(str(path.relative_to(root)))
             maximum, round_number = max(maximum, n), max(round_number, r)
         visible = list(trace._lines(map_path))
-        headings = [(n, v) for n, v in visible if re.fullmatch(r'##\s+(?:Открытый фронтир|Открытые вопросы)', v)]
+        headings = [
+            (n, v) for n, v in visible
+            if (heading := re.fullmatch(r'##\s+(.+)', v))
+            and section_name(heading[1]) in ('open frontier', 'open questions')
+        ]
         if len(headings) > 1:
-            raise StateError('Нужен один раздел «Открытый фронтир» или «Открытые вопросы»')
+            raise StateError('Нужен один раздел Open frontier или Open questions')
         raw_lines = document.splitlines(keepends=True)
         newline = '\r\n' if '\r\n' in document else '\n'
         if headings:
@@ -159,7 +168,7 @@ def record_batch(project, map_name, questions):
         else:
             if raw_lines and not raw_lines[-1].endswith(('\n', '\r')):
                 raw_lines[-1] += newline
-            raw_lines.append(newline + '## Открытые вопросы' + newline)
+            raw_lines.append(newline + '## Open frontier' + newline)
             start = end = len(raw_lines)
         hints = [i for i in range(start, end) if NEXT.search(raw_lines[i])]
         if len(hints) > 1:
@@ -173,7 +182,7 @@ def record_batch(project, map_name, questions):
                 code = f'R{round_number + 1}_Q{maximum}'
                 existing[key] = code
                 block = (f'### {code}{newline}<!-- spydell:question:{key}:{code} -->{newline}'
-                         f'**Статус:** подготовлен к показу; ответ не подтверждён.{newline}'
+                         f'**Status:** prepared. The answer is unconfirmed.{newline}'
                          f'**№{maximum}.** {text}{newline}')
                 if rendered:
                     block += newline + newline.join(f'- {link}' for link in rendered) + newline

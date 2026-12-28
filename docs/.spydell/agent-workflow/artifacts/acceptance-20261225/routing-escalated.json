@@ -1,0 +1,13 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "models_used": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "accuracy": 1.0,
+  "answered": 60,
+  "total": 60,
+  "misses": []
+}

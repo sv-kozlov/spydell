@@ -1,4 +1,4 @@
 interface:
-  display_name: "Spydell · планирование"
-  short_description: "Выбрать следующий MVP и параллельные задачи OpenSpec"
-  default_prompt: "Используй $spydell-plan, чтобы спланировать ближайший цикл по открытым задачам проекта."
+  display_name: "Spydell Plan"
+  short_description: "Choose the next MVP and identify parallel tasks"
+  default_prompt: "Use $spydell-plan. Plan the next cycle from open project tasks."

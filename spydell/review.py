@@ -1,16 +1,17 @@
 """Separate review command. Callers supply no recipients, rates or permissions."""
 
 import hashlib
-import json
 import re
 import sqlite3
 import sys
 import time
 from pathlib import Path
 
-from . import review_budget as budget
+from . import review_budget as budget, review_routes as routespec
+from .formats import decode_json
 from .review_budget import Blocked, digest, name, require, transaction, units
 
+PROBE = {"description": "Synthetic check. A requires four blue tiles. B reports four blue tiles. Compare A and B briefly."}
 FAMILY = {"architecture", "contract", "data_loss"}
 REASONS = FAMILY | {"risk", "dispute", "wave", "required"}
 FIELDS = {"description", "code", "spec", "integration", "qa", "next", "final"}
@@ -33,11 +34,15 @@ ERRORS = (
 
 def configure(commands):
     cli = commands.add_parser(
-        "review", help="Отдельное ревью с проверкой разрешения и бюджета"
+        "review", help="Run an independent review with permission and budget checks"
     )
     cli.add_argument(
-        "request", help="JSON с материалами или - для чтения со стандартного ввода"
+        "request", help="JSON, - (stdin), providers, models, doctor, status, configure or test"
     )
+    cli.add_argument("--provider", choices=("openrouter", "opencode-go"))
+    cli.add_argument("--project", help="Project account to check or configure")
+    cli.add_argument("--route", help="Review route for doctor or test")
+    cli.add_argument("--auth", action="store_true", help="Check authentication without generating a response")
 
 
 def binding(root):
@@ -89,10 +94,25 @@ def _permission(policy):
     require(policy["start"] <= time.time() < policy["end"], "expired")
 
 
+def _wave_inputs(policy, material):
+    require(isinstance(material, dict) and policy.get("wave") in ("final", "next"), "integration")
+    for field in ("integration", "qa", policy["wave"]):
+        value = material.get(field)
+        require(isinstance(value, str) and value.strip(), "integration")
+
+
+def _version(root, policy, item):
+    if policy.get("probe_only") is True:
+        return digest(PROBE)
+    return version(root, item["sources"])
+
+
 def _part(root, policy, key, material, reasons):
     item = policy["parts"][name(key)]
-    require(version(root, item["sources"]) == item["version"], "version")
+    require(_version(root, policy, item) == item["version"], "version")
     require(item["enabled"] is True, "forbidden")
+    if "wave" in reasons:
+        _wave_inputs(policy, material)
     require(item["anonymous"] is True and clean(material) == item["clean"], "unsafe")
     require(material.keys() <= set(item["materials"]), "materials")
     require(
@@ -101,9 +121,6 @@ def _part(root, policy, key, material, reasons):
         and all(name(a) for a in item["authors"]),
         "authors",
     )
-    if "wave" in reasons:
-        require({"integration", "qa", policy["wave"]} <= material.keys(), "integration")
-        require(policy["wave"] in {"final", "next"}, "integration")
     return item
 
 
@@ -113,34 +130,44 @@ def _eligible(item, route, reasons):
         route["provider"] in item["providers"] and route["mode"] in item["modes"],
         "provider",
     )
+    if route.get("allow_balance") is True:
+        require("paid" in item["modes"], "price")
+    if "routes" in item or "id" in route:
+        allowed = item.get("routes")
+        require(isinstance(allowed, list) and route.get("id") in allowed and "id" in route, "route")
+    for field in ("upstream", "zero_retention"):
+        if item.get(field):
+            require(route.get(field) == item[field], "recipient")
     require(
         route["reviewer"].casefold() not in {a.casefold() for a in item["authors"]},
         "author",
     )
-    families = {name(f).casefold() for f in item["authors"].values()}
+    families = {routespec.family(f) for f in item["authors"].values()}
     if reasons & FAMILY:
         require(
             "unknown" not in families
-            and route["family"].casefold() not in families | {"unknown"},
+            and routespec.family(route["family"]) not in families | {"unknown"},
             "family",
         )
 
 
 def _route(policy, route):
-    for key in ("provider", "reviewer", "family", "model"):
+    for key in ("provider", "reviewer", "family"):
         name(route[key])
-    require(route["provider"] == route["recipient"], "recipient")
-    require(route["transport"] == ("https" if policy["live"] else "mock"), "transport")
-    require(route["mode"] in ("free", "subscription", "paid"), "price")
-    require((units(route["maximum"]) == 0) == (route["mode"] == "free"), "price")
+    require(route["transport"] in (("https", "operator") if policy["live"] else ("mock",)), "transport")
+    routespec.validate(route)
+    if "id" in route:
+        require(sum(other.get("id") == route["id"] for other in policy["routes"]) == 1, "route")
+        if route["transport"] == "https":
+            routespec.endpoint(route)
 
 
-def _send(route, payload):
+def _send(route, payload, **checks):
     if route["transport"] == "mock":
         return {"status": route["result"], "amount": route["actual"]}
     from .review_transport import send
 
-    return send(route, payload)
+    return send(route, payload, **checks)
 
 
 def bundle(parts):
@@ -163,7 +190,33 @@ def _findings(db, policy, keys):
         require(not match, "resolve_findings")
 
 
-def _attempt(path, root, policy, route, materials, reasons):
+def _require_settled(db, policy, keys):
+    # Route order and generation can change while an older delivery is unresolved.
+    for subject in _subjects(policy, keys):
+        pending = db.execute(
+            "SELECT 1 FROM subjects JOIN attempts USING(id) "
+            "WHERE subject=? AND state IN ('reserved', 'sent', 'unknown')",
+            (subject,),
+        ).fetchone()
+        require(not pending, "pending_attempt")
+
+
+def _selected_route(root, route=None):
+    from .agents import decision
+
+    setting = decision(root, "review")
+    require(setting["status"] != "unknown", "review_choice_required")
+    require(setting["status"] == "available", "review_disabled")
+    if route is None:
+        return
+    selected = setting["selected"]
+    # Legacy automatic routes predate client selection and speak API only.
+    require(route.get("client", "api") == selected["agent"], "client")
+    for key in ("provider", "model"):
+        require(not selected.get(key) or selected[key] == route[key], "provider")
+
+
+def _attempt(path, root, policy, route, materials, reasons, exchange=None):
     keys = sorted(materials)
     payload = {"reasons": sorted(reasons), "parts": [materials[k] for k in keys]}
     if len(keys) > 1:
@@ -172,6 +225,10 @@ def _attempt(path, root, policy, route, materials, reasons):
     provider = {
         k: route[k] for k in ("provider", "model", "family", "reviewer", "transport")
     }
+    if "id" in route:
+        provider.update(route_id=route["id"], client=route["client"], upstream=route.get("upstream"),
+                        via=route.get("via", []), protocol=route.get("protocol"),
+                        terms=digest(route))
     attempt = digest(
         [policy["project"], versions, payload, provider, route.get("generation", 0)]
     )
@@ -192,6 +249,7 @@ def _attempt(path, root, policy, route, materials, reasons):
         _findings(db, current, keys)
         require(current == policy, "policy_changed")
         _route(current, route)
+        _selected_route(root, route)
         for key in keys:
             _eligible(
                 _part(root, current, key, materials[key], reasons), route, reasons
@@ -202,27 +260,59 @@ def _attempt(path, root, policy, route, materials, reasons):
         prior = budget.entry(db, attempt)
         if prior:
             return dict(report, status=prior[0], amount=prior[1], reused=True)
+        _require_settled(db, policy, keys)
         budget.reserve(db, policy, attempt, keys, route["maximum"])
         db.executemany(
             "INSERT INTO subjects VALUES(?,?)",
             ((attempt, subject) for subject in _subjects(policy, keys)),
         )
-    try:
+    started = False
+
+    def begin_delivery():
+        nonlocal started
         with transaction(path) as db:
             verify(db)
             budget.start(db, attempt)
-    except ERRORS:
-        budget.settle(path, attempt, 0, "cancelled")
-        raise
+        started = True
 
     # No write lock while the provider runs. Failures here cannot prove
     # non-delivery. Keep the durable upper bound until reconciliation.
     try:
-        reply = _send(route, payload)
-        status, amount = reply["status"], units(reply["amount"])
+        if route["transport"] == "operator":
+            from copy import deepcopy
+            from .review_transport import verdict
+
+            # Only a trusted caller supplies the callback. Nothing executable in project JSON.
+            proof = dict(report, maximum=route["maximum"])
+            begin_delivery()
+            try:
+                receipt = exchange(deepcopy(proof), deepcopy(payload))
+            except Exception:
+                raise Blocked("operator_failed") from None
+            require(receipt["confirmation"] == proof, "receipt")
+            reply = verdict(receipt, payload, units(receipt["amount"]))
+        elif route["transport"] == "https":
+            # Never mark an account/catalogue GET as delivery of review material.
+            reply = _send(route, payload, before_post=begin_delivery)
+            if "billing_source" in reply:
+                report.update(billing_source=reply["billing_source"], balance_charge=reply["balance_charge"])
+            if reply.get("reason"):
+                report["reason"] = reply["reason"]
+        else:
+            begin_delivery()
+            reply = _send(route, payload)
+        status = reply["status"]
+        if not started:
+            require(status == "unavailable" and units(reply["amount"]) == 0)
+            budget.settle(path, attempt, 0, "cancelled")
+            return dict(report, status=status, amount=0)
         require(status in {"reviewed", "changes_requested", "partial", "unavailable"})
+        amount = units(reply["amount"])
         budget.settle(path, attempt, amount, status)
     except (*ERRORS, ImportError, RuntimeError):
+        if not started:
+            budget.settle(path, attempt, 0, "cancelled")
+            raise
         budget.uncertain(path, attempt)
         return dict(report, status="unknown", amount=route["maximum"])
     if policy["live"] and isinstance(reply.get("summary"), str):
@@ -230,7 +320,7 @@ def _attempt(path, root, policy, route, materials, reasons):
     return dict(report, status=status, amount=amount)
 
 
-def _internal(policy, keys, reasons, root):
+def _internal(policy, parts, reasons, root):
     if reasons != {"wave"} or not policy.get("internal"):
         return None
     review = policy["internal"]
@@ -243,7 +333,8 @@ def _internal(policy, keys, reasons, root):
     )
     reviewer = name(review["reviewer"])
     versions = {}
-    for key in keys:
+    for key, material in parts.items():
+        _wave_inputs(policy, material)
         item = policy["parts"][key]
         require(
             isinstance(item["authors"], dict)
@@ -258,7 +349,7 @@ def _internal(policy, keys, reasons, root):
     return {"reviewer": reviewer, "versions": versions}
 
 
-def _execute(root, request, report):
+def _execute(root, request, report, *, operator=None, probe=None):
     require(request.keys() == {"project", "reasons", "parts"})
     root = root.resolve(strict=True)
     path = budget.location(request["project"])
@@ -267,6 +358,12 @@ def _execute(root, request, report):
     require(isinstance(parts, dict) and parts and isinstance(request["reasons"], list))
     with transaction(path) as db:
         policy = _current(db, request["project"], root)
+    if probe is not None:
+        require(policy.get("probe_only") is True and policy["live"] is True
+                and len(policy["routes"]) == 1 and policy["routes"][0].get("id") == probe
+                and policy["routes"][0]["transport"] == "https", "probe_not_approved")
+    else:
+        require(not policy.get("probe_only"), "probe_not_approved")
     reasons = set(request["reasons"])
     for key in parts:
         reasons.update(policy["parts"][name(key)]["reasons"])
@@ -303,7 +400,14 @@ def _execute(root, request, report):
                 issues.append({"part": key, "reason": str(error)})
         for route in policy["routes"]:
             try:
+                if operator is not None:
+                    if route["transport"] != "operator" or route.get("id") != operator[0]:
+                        continue
+                elif route["transport"] == "operator":
+                    issues.append({"reason": "operator_required"})
+                    continue
                 _route(policy, route)
+                _selected_route(root, route)
                 eligible = set()
                 for key, item in permitted.items():
                     try:
@@ -322,15 +426,20 @@ def _execute(root, request, report):
     # covers only its own material. Never forward another part's excluded code.
     pending = set(parts)
     complete = False
+    reviewed_routes = []
     for eligible, route in sorted(routes, key=lambda pair: -len(pair[0])):
         selected = pending & eligible
         if not selected:
             continue
         try:
             result = _attempt(
-                path, root, policy, route, {k: parts[k] for k in selected}, reasons
+                path, root, policy, route, {k: parts[k] for k in selected}, reasons,
+                operator[1] if operator else None,
             )
         except Blocked as error:
+            if str(error) in {"pending_attempt", "review_choice_required", "review_disabled"}:
+                gaps.append(str(error))
+                break
             issues.append({"reason": str(error)})
             if str(error) in {
                 "policy_changed",
@@ -343,7 +452,7 @@ def _execute(root, request, report):
             continue
         report["attempts"].append(result)
         state = result["status"]
-        if state in {"reserved", "sent"}:
+        if state in {"reserved", "sent", "unknown"}:
             gaps.append("pending_attempt")
             break
         if state == "changes_requested":
@@ -354,6 +463,7 @@ def _execute(root, request, report):
             gaps.append("partial")
             break
         if state == "reviewed":
+            reviewed_routes.append(route)
             pending -= {k for k in selected if permitted[k]["sufficient"] is True}
             complete = selected == parts.keys() and not pending
             if selected & pending:
@@ -367,14 +477,21 @@ def _execute(root, request, report):
         require(current == policy, "policy_changed")
         if report["status"] != "changes_requested":
             _findings(db, current, parts)
+            if not gaps:
+                _require_settled(db, current, parts)
+        if reviewed_routes:
+            _permission(current)
+            for route in reviewed_routes:
+                _selected_route(root, route)
         for key in parts.keys() - pending:
             item = policy["parts"][key]
-            require(item["version"] == version(root, item["sources"]), "version")
+            require(item["version"] == _version(root, policy, item), "version")
 
     if complete:
         report.update(status="reviewed", external=policy["live"])
         return
     if not gaps:
+        _selected_route(root)
         substitute = _internal(policy, parts, reasons, root)
         if substitute:
             report.update(status="internal", internal=substitute)
@@ -386,7 +503,23 @@ def _execute(root, request, report):
         issues.append({"reason": "no_provider"})
 
 
+def operator_review(root, request, route_id, exchange):
+    """Trusted operator entry point. No project-controlled commands or receipt files."""
+    require(callable(exchange))
+    return _run({"root": root}, operator=(name(route_id), exchange), request=request)
+
+
 def run(args):
+    if args.get("request") == "test":
+        if not args.get("project") or not args.get("route") or args.get("provider") or args.get("auth"):
+            return {"status": "open", "gaps": ["probe_not_approved"], "external": False}
+        return _run(args, probe=args["route"])
+    if any(args.get(k) for k in ("project", "route", "provider", "auth")):
+        return {"status": "open", "gaps": ["diagnostic_flags_only"], "external": False}
+    return _run(args)
+
+
+def _run(args, *, operator=None, request=None, probe=None):
     report = {
         "simulation": True,
         "status": "open",
@@ -397,6 +530,34 @@ def run(args):
     }
     try:
         require(not args.get("planning_root") and not args.get("store"), "root_only")
+        from .agents import decision
+
+        available = decision(Path(args["root"]), "review")
+        if available["status"] == "unknown":
+            report["gaps"].append("review_choice_required")
+            report["question"] = available["question"]
+            return report
+        if available["status"] in ("unavailable", "invalid"):
+            if available["status"] == "unavailable":
+                report.update(status="not_required", reason="owner_disabled")
+            else:
+                report["gaps"].append("invalid_agent_preferences")
+            return report
+        if probe is not None:
+            report.update(probe=True, generation=None)
+            request = dict(project=name(args["project"]), reasons=["risk"], parts={"probe": PROBE.copy()})
+            _execute(args["root"], request, report, probe=name(probe))
+            report["external"] = False
+            if report["attempts"]:
+                attempt = report["attempts"][0]
+                if attempt["status"] in ("reviewed", "changes_requested", "partial"):
+                    report["generation"] = True
+                elif attempt["status"] in ("unavailable", "cancelled"):
+                    report["generation"] = False
+            return report
+        if operator is not None:
+            _execute(args["root"], request, report, operator=operator)
+            return report
         source = args["request"]
         if source == "-":
             raw = sys.stdin.read(65537)
@@ -404,7 +565,7 @@ def run(args):
             with Path(source).open(encoding="utf-8") as stream:
                 raw = stream.read(65537)
         require(len(raw) <= 65536)
-        _execute(args["root"], json.loads(raw), report)
+        _execute(args["root"], decode_json(raw), report)
     except Blocked as error:
         report["gaps"].append(str(error))
     except ERRORS:

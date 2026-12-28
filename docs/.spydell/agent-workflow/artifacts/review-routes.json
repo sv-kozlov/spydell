@@ -1,0 +1,142 @@
+{
+  "scope": "synthetic only",
+  "openrouter": {
+    "scope": "synthetic only",
+    "authorization": "R40_Q1046",
+    "request": {
+      "project": "probe",
+      "parts": {
+        "example": {
+          "description": "Synthetic example. Requirement A says exactly three green squares. Observation B shows three green squares. Briefly check A against B."
+        }
+      },
+      "reasons": [
+        "risk"
+      ]
+    },
+    "initial_build": "db3ecb1880e55fc6f608151f18d43371b0f42d210b634697f5d60cf918a3e2b3",
+    "generation": {
+      "simulation": false,
+      "status": "reviewed",
+      "external": true,
+      "attempts": [
+        {
+          "provider": "openrouter.ai",
+          "model": "subquadratic/subq-savant-1.5",
+          "family": "subquadratic",
+          "reviewer": "expert",
+          "transport": "https",
+          "route_id": "openrouter-savant",
+          "client": "api",
+          "upstream": "subquadratic",
+          "via": [],
+          "protocol": "chat_completions",
+          "terms": "cea13bbfa186a1d5b68e9643bf376988ded690d013a1cbf73b73b8bc38a05458",
+          "id": "cf1ce56e7a364f7ad3c43478d40e08b8375bbda61b3de417b2c20143eb3ea010",
+          "versions": {
+            "example": "49b16beae94a0320f236130dc3d948604b2e4f911057f3fb958e6e35c05177c4"
+          },
+          "mode": "paid",
+          "independence": "non_author",
+          "author_families": {
+            "example": [
+              "gpt"
+            ]
+          },
+          "summary": "Finding: Requirement A (exactly three green squares) is consistent with Observation B as supplied, which reports three green squares; no discrepancy found. Evidence reference: parts[0].description. Caveat: the underlying visual for Observation B was not provided, so this check relies on the stated description.",
+          "status": "reviewed",
+          "amount": 210
+        }
+      ],
+      "gaps": [],
+      "issues": [],
+      "reasons": [
+        "risk"
+      ],
+      "revision": 1
+    },
+    "currency": "USD",
+    "unit": "microUSD",
+    "rounding": "ceiling",
+    "reserved": 1000,
+    "final_source_build": "d26768d4020428ebaf518deb5dcb5c3fefaa3fa1da8ab29172628ff2d660ec61",
+    "installed_wheel_build": "4eb22ab361bcd0b6e133e386ae0a5bdc70a8d0736fb79be1d099fa26748cadc2",
+    "offline_replay": {
+      "reused": true,
+      "attempts": 1,
+      "balance": 790,
+      "additional_charge": 0
+    }
+  },
+  "opencode_go": {
+    "first_receipt": {
+      "input_tokens": 124,
+      "output_tokens": 256,
+      "cost": 0,
+      "allowance": "0.0002808",
+      "list_cost": "0.0001404",
+      "billing_source": "go",
+      "exact_model": true
+    },
+    "reconciled": {
+      "status": "partial",
+      "amount": 281,
+      "balance_charge": 0
+    },
+    "probe": {
+      "description": "Synthetic check. A requires four blue tiles. B reports four blue tiles. Compare A and B briefly."
+    },
+    "second_result": {
+      "simulation": false,
+      "status": "reviewed",
+      "external": false,
+      "attempts": [
+        {
+          "provider": "opencode.ai",
+          "model": "subq-savant-1.5",
+          "family": "subquadratic",
+          "reviewer": "savant",
+          "transport": "https",
+          "route_id": "go-savant",
+          "client": "api",
+          "upstream": null,
+          "via": [],
+          "protocol": "responses",
+          "terms": "ac05eb400db2c9766e0e1382a931e0bd93544eca5be95335c9edfd7022e7aaed",
+          "id": "69b02a7d6ad668c3e4574960252f82e4992f174e17e3ee94cec722c0ebe585da",
+          "versions": {
+            "probe": "866e0742586eb4a271693d0939297648ef3074d3c15997ca2b51e359cc145742"
+          },
+          "mode": "subscription",
+          "independence": "non_author",
+          "author_families": {
+            "probe": [
+              "unknown"
+            ]
+          },
+          "billing_source": "go",
+          "balance_charge": 0,
+          "summary": "Finding: the two reports agree. The requirement in the first part (description field) is for four blue tiles, and the second part (description field) reports four blue tiles. Count and color both match, so no mismatch or discrepancy is identified. Evidence: parts[0].description (requirement) and parts[1].description (report).",
+          "status": "reviewed",
+          "amount": 173
+        }
+      ],
+      "gaps": [],
+      "issues": [],
+      "probe": true,
+      "generation": true,
+      "reasons": [
+        "risk"
+      ],
+      "revision": 2
+    },
+    "offline_replay": {
+      "reused": true,
+      "attempts": 2,
+      "remaining": 9546,
+      "additional_charge": 0
+    }
+  },
+  "source": "87563b3cbf6a3ce6381fa8120c533e7fe86889c6eaf8eaaab28d558c9f08fa06",
+  "installed": "85de53ce72f52407646ef43ad2301b8e8472b23bec62a74f28ab233451711fce"
+}

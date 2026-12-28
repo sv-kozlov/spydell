@@ -31,7 +31,7 @@ class MultiTaskTests(unittest.TestCase):
         updated = edit(f.project, 'demo', {**data, 'mode':'update', 'revision':original['revision'], 'dependencies':['2.1']})
         self.assertTrue(updated['changed'])
         text = self.nested.read_text()
-        self.assertIn('Зависит от 2.1', text)
+        self.assertIn('Depends on 2.1', text)
         with self.assertRaises(StateError):
             edit(f.project, 'demo', {**data, 'mode':'update', 'revision':updated['revision'], 'dependencies':['1.8']})
 

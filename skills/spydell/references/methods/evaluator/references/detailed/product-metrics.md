@@ -1,16 +1,16 @@
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task marked “read the detailed level”, or when the same gate fails twice.
 
-# Поля определения метрики
+# Metric definition fields
 
-Для каждой существенной метрики зафиксируй:
-- решение (какое решение метрика поддерживает);
-- формулу и знаменатель;
-- единицу наблюдения;
-- сегмент;
-- окно измерения;
-- исключения;
-- источник данных;
-- момент события;
-- идентичность и метод дедупликации;
-- часовой пояс;
-- фильтр тестовых пользователей.
+Record the following for each material metric.
+- The decision the metric supports
+- The formula and denominator
+- The unit of observation
+- The segment
+- The measurement window
+- Exclusions
+- Data source
+- Event time
+- Identity and deduplication method
+- Time zone
+- Test user filter

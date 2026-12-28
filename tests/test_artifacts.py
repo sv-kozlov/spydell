@@ -57,6 +57,26 @@ The service MUST retry safely.
         path.write_text(data)
         return path
 
+    def test_interview_pair_is_delivered_once_for_the_selected_action(self):
+        pair = ["spydell-grilling", "spydell-interviewer"]
+        initial = self.tasks.read_text()
+        for selected in (pair[:1], pair[1:], pair):
+            with self.subTest(selected=selected):
+                marker = f"[required-skills.explore: {', '.join(selected)}]"
+                self.tasks.write_text(initial.replace("Save.", f"Save. [profiles: user] {marker}"))
+                for op in ("context", "handoff"):
+                    result = self.view(op, action="explore", goal="Interview", include_instructions=True)
+                    self.assertTrue(result["complete"], result["issues"])
+                    assignment = result["assignment"]
+                    self.assertCountEqual(assignment["required_skills"], ["spydell", *pair])
+                    self.assertIn("show_interview", assignment["instructions"]["spydell-interviewer/references/card.md"])
+                    for name in pair:
+                        key = f"{name}/SKILL.md"
+                        self.assertIn(key, assignment["sources"])
+                        self.assertEqual(assignment["instructions"][key],
+                                         (Path(__file__).resolve().parents[1] / "skills" / key).read_text())
+                self.assertEqual(self.view(action="plan")["assignment"]["required_skills"], ["spydell-plan"])
+
     def test_assignment_task_markers(self):
         self.tasks.write_text(self.tasks.read_text().replace(
             "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))
@@ -108,6 +128,34 @@ The service MUST retry safely.
         report.write_text(report.read_text() + "| retry | pass | newer |\n")
         self.assertTrue(evidence(self.directory, self.rev, "B7"))
 
+    def test_markdown_examples_are_not_evidence(self):
+        self.json.unlink()
+        body = (f"Plan revision: {self.rev}\nBuild: B7\n"
+                "| ID | Status | Evidence |\n|---|---|---|\n"
+                "| retry | pass | log |\n| expired | pass | log |\n")
+        for hidden in (
+            "Example <!--\n" + body + "-->\n",
+            "".join("    " + line for line in body.splitlines(True)),
+            body.replace("pass | log", "pass | <!-- pending -->"),
+        ):
+            with self.subTest(hidden=hidden):
+                self.write("acceptance.md", hidden)
+                self.assertTrue(evidence(self.directory, self.rev, "B7"))
+        self.write(
+            "acceptance.md",
+            "Literal `<!--`\n" + body.replace("pass | log", "pass | `log`")
+            + "Example <!--\n| retry | failed | old |\n-->\n",
+        )
+        self.assertEqual(evidence(self.directory, self.rev, "B7"), [])
+
+    def test_indented_matrix_does_not_supply_coverage(self):
+        from spydell.trace import inspect
+
+        matrix = self.directory / "acceptance/spec-matrix.md"
+        self.assertEqual(inspect(self.directory), [])
+        matrix.write_text("".join("    " + line for line in matrix.read_text().splitlines(True)))
+        self.assertTrue(inspect(self.directory))
+
     def test_legacy_statuses_are_normalized_and_original_is_retained(self):
         from spydell.trace import results
 
@@ -140,6 +188,77 @@ The service MUST retry safely.
         self.records["checks"].pop(0)
         self.json.write_text(json.dumps(self.records))
         self.assertIn("retry", str(evidence(self.directory, rev)))
+
+    def test_matrix_comparison_detects_swapped_tasks_even_when_counts_match(self):
+        from spydell.artifacts import compare_matrix
+
+        before = self.view("matrix", task=None)
+        self.assertTrue(compare_matrix(before, before)["unchanged"])
+        with self.assertRaisesRegex(ValueError, "корн"):
+            compare_matrix(before, dict(before, planning=str(self.root / "other")))
+        self.assertFalse(compare_matrix(dict(before, complete=False), before)["unchanged"])
+        self.assertTrue(compare_matrix(before, dict(before, rows=before["rows"][::-1]))["unchanged"])
+        self.matrix.write_text(self.matrix.read_text().replace("retry | 1.1 |", "retry | 1.10 |")
+                               .replace("expired | 1.10 |", "expired | 1.1 |"))
+        after = self.view("matrix", task=None)
+        result = compare_matrix(before, after)
+        self.assertFalse(result["unchanged"])
+        self.assertEqual(len(result["removed"]), 2)
+        self.assertEqual(len(result["added"]), 2)
+        self.assertEqual({(r["scenario"], r["tasks"][0]) for r in result["added"]},
+                         {("Retry", "1.10"), ("Reject", "1.1")})
+        for invalid in [self.view("matrix"), dict(before, change="other"), {}, dict(before, rows=[{}]),
+                        dict(before, revision=True)]:
+            with self.assertRaises(ValueError):
+                compare_matrix(invalid, after)
+        self.matrix.unlink()
+        missing = self.view("matrix", task=None)
+        self.assertFalse(compare_matrix(missing, missing)["unchanged"])
+        self.assertTrue(compare_matrix(missing, after)["before_issues"])
+
+    def test_migration_detects_retargeting_a_shared_qa_case(self):
+        from spydell.artifacts import compare_matrix
+
+        self.matrix.write_text(self.matrix.read_text().replace("retry |", "Q01 |").replace("expired |", "Q01 |"))
+        plan = self.write("acceptance/qa-plan.md", "| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n")
+        before = self.view("matrix", task=None)
+        plan.write_text(plan.read_text().replace("Retry", "Reject"))
+        result = compare_matrix(before, self.view("matrix", task=None))
+        self.assertFalse(result["unchanged"])
+        self.assertEqual([row["scenario"] for row in result["removed"] if row["qa_cases"] == ["Q01"]], ["Retry"])
+        self.assertEqual([row["scenario"] for row in result["added"] if row["qa_cases"] == ["Q01"]], ["Reject"])
+
+    def test_migration_distinguishes_old_tables_from_missing_links(self):
+        body = self.matrix.read_text()
+        self.matrix.write_text(body.replace("Tasks", "Tickets"))
+        self.assertIn("Tasks", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("Scenario", "Unsupported"))
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("retry |", "Q01 |"))
+        plan = self.write("acceptance/qa-plan.md", "| ID | Step |\n|---|---|\n| Q01 | Retry |\n")
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body)
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("retry |", "Q01 |"))
+        plan.write_text("| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n")
+        self.assertFalse(self.view("matrix", task=None)["issues"])
+        plan.write_text(plan.read_text() + "\n## Retest notes\n\n| ID | Notes |\n|---|---|\n| Q01 | check |\n")
+        self.assertFalse(self.view("matrix", task=None)["issues"])
+        self.matrix.write_text(body.replace("retry | 1.1", "Q01 | "))
+        self.assertIn("нет связи с задачей", str(self.view("matrix", task=None)["issues"]))
+
+    def test_comparison_reports_qa_case_absent_from_matrix(self):
+        from spydell.artifacts import compare_matrix
+
+        self.matrix.write_text(self.matrix.read_text().replace("retry |", "Q01 |"))
+        body = "| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n"
+        plan = self.write("acceptance/qa-plan.md", body + "| Q02 | Reject |\n")
+        before = self.view("matrix", task=None)
+        plan.write_text(body)
+        result = compare_matrix(before, self.view("matrix", task=None))
+        self.assertFalse(result["unchanged"])
+        self.assertIn("Q02", str(result["before_issues"]))
+        self.assertFalse(result["issues"])
 
     def test_build_matrix_draft_and_scope(self):
         from spydell.artifacts import matrix
@@ -378,6 +497,12 @@ The service MUST retry safely.
                         self.assertEqual((a["action"], a["skill"], a["profiles"]), (action, skill, [profile]))
                         self.assertIn("name: " + skill, a["instructions"][skill + "/SKILL.md"])
                         self.assertIn("spydell/references/profiles-" + profile + ".md", a["instructions"])
+                        engineering = "spydell/references/engineering.md"
+                        if action in ("spec", "implement", "verify"):
+                            expected = Path(__file__).resolve().parents[1] / "skills" / engineering
+                            self.assertEqual(a["instructions"][engineering], expected.read_text())
+                        else:
+                            self.assertNotIn(engineering, a["sources"])
                         self.assertEqual(list(a["criteria"]), [profile])
                         self.assertIn("defer", v["rows"][0]["criteria"])
                         self.assertNotIn("Reject", str(v["rows"]))
@@ -415,6 +540,7 @@ The service MUST retry safely.
                 self.assertNotIn("instructions", a)
                 self.assertEqual(set(a["sources"]), {
                     "spydell-verify/SKILL.md", "spydell-qa/SKILL.md",
+                    "spydell/references/engineering.md",
                     "spydell/references/profiles-user.md", "spydell/references/profiles-contract.md",
                 })
                 self.assertIn("по одному разу", a["loading_rule"])
@@ -459,6 +585,34 @@ The service MUST retry safely.
                 other = self.view(op, **(kw | {"build": "B8"}), restore_context=True)
                 self.assertNotIn("observations", other)
                 self.assertNotEqual(other["version"], first["version"])
+
+    def test_pi_selects_only_mandatory_skills_and_preserves_task(self):
+        from spydell.cli import format_pi
+
+        self.tasks.write_text(self.tasks.read_text().replace(
+            "Save.", "Save. [profiles: user, contract] [required-skills.verify: spydell-qa]"))
+        for operation, inline in (("context", False), ("handoff", True)):
+            view = self.view(operation, action="verify", goal="Review", include_instructions=inline)
+            hint, payload = format_pi(view).split("\n", 1)
+            self.assertIn("spydell-verify, spydell-qa", hint)
+            self.assertIn("user, contract", hint)
+            self.assertNotIn("spydell-spec-review", hint)
+            self.assertNotIn("ponytail", hint)
+            self.assertEqual(json.loads(payload), view)
+            self.assertEqual(payload.count("name: spydell-qa"), int(inline))
+            self.assertFalse(view["authorized"])
+
+    def test_pi_rejects_missing_blocked_and_short_assignments(self):
+        from spydell.cli import format_pi
+
+        kw = dict(action="implement", profiles=["system"], goal="Save", session="one", recipient="pi")
+        full = self.view(**kw)
+        self.assertIn("spydell-implement", format_pi(full))
+        for invalid in (self.view(), self.view(task="1.10", **kw),
+                        self.view(previous=full["version"], **kw), dict(full, complete=False),
+                        dict(full, user_goal=None)):
+            with self.assertRaises(ValueError):
+                format_pi(invalid)
 
     def test_assignment_repeat(self):
         from unittest.mock import patch
@@ -639,6 +793,58 @@ The service MUST retry safely.
         self.assertEqual(changed["mode"], "full")
         self.assertIn("Keep data.", str(changed["scope_context"]))
 
+    def test_optional_project_knowledge_follows_selected_branch(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Project participants: Operators\nProject motivation: Reduce delays\n")
+        self.tasks.write_text(
+            "## Инициатива I — Records\nBenefits: Less waiting\n"
+            "### Эпик E — Recovery\nResources: One operator\n"
+            "#### Задача T — Retry\nEffects: More alerts for operators\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n  - findings: Possible duplicate alerts\n"
+            "#### Задача U — Other\nBenefits: Other branch\n"
+            "- [ ] 1.10 Reject. Зависит от 1.1.\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        scope = first["scope_context"]
+        by_field = {item["field"]: item for item in scope["items"]}
+        for field in ("participants", "motivation", "benefits", "resources", "effects", "findings"):
+            self.assertIn(field, by_field)
+            self.assertTrue(by_field[field]["sources"])
+        self.assertNotIn("Other branch", str(scope))
+        self.assertFalse(any(field in str(scope["missing"]) for field in ("benefits", "resources", "effects")))
+        repeat = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(repeat["mode"], "unchanged")
+        source.write_text("Project participants: Customers\nProject motivation: Reduce delays\n")
+        changed = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("Customers", str(changed["scope_context"]))
+
+    def test_optional_knowledge_accepts_russian_and_linked_sources(self):
+        source = self.root / "docs/product-map.md"
+        source.parent.mkdir(exist_ok=True)
+        source.write_text("Участники проекта: Операторы\n")
+        linked = self.root / "docs/effects.md"
+        linked.write_text("# Эффекты\nПольза: меньше ожидания.\n")
+        self.tasks.write_text(
+            "## Инициатива I — Records\nМотивация: Меньше задержек\n"
+            "### Эпик E — Recovery\nРесурсы: Один оператор\n"
+            "#### Задача T — Retry\n"
+            "- [ ] 1.1 Retry. Зависит от — нет.\n"
+            "  - побочные эффекты: [Эффекты](../../../docs/effects.md#эффекты)\n"
+        )
+        kw = {"goal": "Recover orders", "session": "s", "recipient": "r"}
+        first = self.view("handoff", **kw)
+        scope = first["scope_context"]
+        self.assertIn("Меньше задержек", str(scope))
+        self.assertIn("меньше ожидания", str(scope))
+        self.assertIn("docs/effects.md#эффекты", str(scope))
+        linked.write_text("# Эффекты\nРиск: больше уведомлений.\n")
+        changed = self.view("handoff", **kw, previous=first["version"])
+        self.assertEqual(changed["mode"], "full")
+        self.assertIn("больше уведомлений", str(changed["scope_context"]))
+
     def test_selected_branch_and_changed_outcome(self):
         self.tasks.write_text(
             "## Инициатива I — Records\nGoal: Keep records\n"
@@ -818,6 +1024,20 @@ The service MUST retry safely.
                                  "--profile", "user", "--profile", "contract", "--goal", "Review"))
         self.assertEqual(handoff["assignment"]["profiles"], ["user", "contract"])
         self.assertNotIn("instructions", handoff["assignment"])
+        hint, payload = cli("handoff", "--pi", "--task", "1.1", "--action", "verify",
+                            "--profile", "user", "--profile", "contract", "--goal", "Review").split("\n", 1)
+        self.assertIn("spydell-verify", hint)
+        self.assertEqual(json.loads(payload), handoff)
+        with tempfile.TemporaryDirectory() as work:
+            manifest = Path(work).resolve() / "files.json"
+            source = self.tasks.relative_to(self.root).as_posix()
+            request = "Check once\n" + self.tasks.read_text()
+            manifest.write_text(json.dumps(dict(files=[source], pin=[source], request=request)))
+            prompt = cli("context", "--pi", "--include-instructions", "--pi-files", str(manifest), "--task", "1.1",
+                         "--action", "verify", "--profile", "user", "--goal", "Review")
+            _, payload, delivered = prompt.split("\n", 2)
+            self.assertEqual(delivered, request + "\n")
+            self.assertEqual(json.loads(payload)["pi_files"]["provided"], {source: "full"})
         self.assertIn("logs/retry", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("формальная", cli("report", "--markdown", "--build", "B7"))
         self.assertIn("Retry", cli("matrix", "--markdown"))
@@ -891,12 +1111,12 @@ The service MUST retry safely.
                 await client.initialize()
                 self.assertEqual(
                     {t.name for t in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
+                    {"ask", "execute", "show_interview", "test_run"},
                 )
 
                 async def query(op, **kw):
                     response = await client.call_tool(
-                        "execute", dict(change="demo", operation=op, **kw)
+                        "execute", {"operation": op, "arguments": {"change": "demo", **kw}}
                     )
                     self.assertFalse(response.isError, response)
                     return json.loads(response.content[0].text)

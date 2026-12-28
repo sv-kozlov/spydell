@@ -1,21 +1,46 @@
-# Пример компонентных токенов кнопки
+# Button component token example
 
-Условная кнопка `Button`. Имена путей и алиасов иллюстрируют структуру. Для проекта бери его каталог.
+This sample `Button` illustrates the structure of paths and aliases. Use the project's own catalog for actual names.
 
-| Ось | Значения | Что меняется |
+| Axis | Values | What changes |
 | --- | --- | --- |
-| `size` | `s`, `m` | Высота кнопки |
-| `variant` | `primary`, `secondary` | Оформление основного и второстепенного действия |
-| `state` | `default`, `disabled` | Фон кнопки для выбранного варианта |
+| `size` | `s`, `m` | Button height |
+| `variant` | `primary`, `secondary` | Styling for primary and secondary actions |
+| `state` | `default`, `disabled` | Background override for a disabled button |
 
-| Путь компонентного токена | Ссылка на алиас |
-| --- | --- |
-| `button.size.s.height` | `{control.height.compact}` |
-| `button.size.m.height` | `{control.height.regular}` |
-| `button.variant.primary.state.default.background` | `{action.primary.background}` |
-| `button.variant.secondary.state.default.background` | `{action.secondary.background}` |
-| `button.variant.primary.state.disabled.background` | `{action.disabled.background}` |
-| `button.variant.secondary.state.disabled.background` | `{action.disabled.background}` |
+Here is a complete JSON example for a project that uses `value`, `type`, and `description` fields.
 
-Кнопка `m / primary / disabled` берёт высоту из ветки `size.m`, а фон — из `variant.primary.state.disabled`.
-Видимость иконки задаётся в контракте слота.
+```json
+{
+  "button": {
+    "size": {
+      "s": {
+        "height": { "value": "{control.height.compact}", "type": "sizing", "description": "Compact button height" }
+      },
+      "m": {
+        "height": { "value": "{control.height.regular}", "type": "sizing", "description": "Regular button height" }
+      }
+    },
+    "variant": {
+      "primary": {
+        "background": { "value": "{action.primary.background}", "type": "color", "description": "Primary action background" }
+      },
+      "secondary": {
+        "background": { "value": "{action.secondary.background}", "type": "color", "description": "Secondary action background" }
+      }
+    },
+    "state": {
+      "disabled": {
+        "background": { "value": "{action.disabled.background}", "type": "color", "description": "Disabled action background" }
+      }
+    }
+  }
+}
+```
+
+The build tool selects height by `size`. In the `default` state, `variant` sets the background. In the `disabled` state,
+a shared token overrides the background for both variants. Thus `m / primary / disabled` gets its height from `size.m`
+and its background from `state.disabled`. The slot contract controls icon visibility. Text-dependent width remains a layout rule.
+
+If disabled buttons have different backgrounds, move the override into each variant, for example
+`button.variant.primary.state.disabled.background` and `button.variant.secondary.state.disabled.background`.

@@ -1,24 +1,25 @@
-# Типы ссылок Spydell
+# Spydell link types
 
-Укажи тип в заголовке обычной ссылки Markdown.
-Поддерживаются двойные и одинарные кавычки, а также скобки вокруг заголовка.
+Set the type in the title of a standard Markdown link.
+Enclose the title in double quotes, single quotes or parentheses.
 
-- `spydell:rule` — обязательное правило или ограничение.
-- `spydell:req` — требование результата. Сохраняй его сценарии.
-- `spydell:evid` — источник доказательства. Сверяй содержание, область, версию и фактический результат. Ссылка не подтверждает успех.
-- `spydell:nav` — только навигация, без обязательных условий или необходимых оснований в данном месте.
+- `spydell:rule` — a mandatory rule or constraint.
+- `spydell:req` — a requirement for the outcome. Keep its scenarios.
+- `spydell:evid` — an evidence source. Check the content, scope, revision and actual result. A link alone proves no success.
+- `spydell:nav` — navigation only. No required condition or essential basis depends on it here.
 
 ```md
-[Правило](path.md#section "spydell:rule")
-[Требование](spec.md#section "spydell:req")
-[Свидетельство](report.md#section "spydell:evid")
-[Карта](map.md "spydell:nav")
+[Rule](path.md#section "spydell:rule")
+[Requirement](spec.md#section "spydell:req")
+[Evidence](report.md#section "spydell:evid")
+[Map](map.md "spydell:nav")
 ```
 
-Проверяй цель и применимость правила или требования по оригиналу. Пометка не утверждает источник и не выдаёт полномочий. При недоступном, неполном или неоднозначном обязательном источнике сохраняй пробел и останови зависимый вывод. Не помечай обязательные условия и необходимые основания как навигацию или необязательное свидетельство.
+Check the target and the applicability of the rule or requirement against the original. A tag neither approves the source nor grants authority. If a required source is unavailable, incomplete or ambiguous, record the gap and withhold any conclusion that depends on it. Do not mark mandatory conditions or essential grounds as navigation or optional evidence.
 
-Указывай раздел или диапазон номеров, если нужен конкретный фрагмент. Помечай обязательные переходы на каждом уровне. `rule` и `req` раскрываются по цепочке, даже если на ту же цель ведёт `nav` или отложенная `evid`.
+Link to a section or line range when you need a specific passage. Mark required links at every level. The utility follows chains of `rule` and `req` links even when `nav` or deferred `evid` links point to the same target.
 
-Обычную ссылку, в том числе с неизвестным заголовком, поиск открывает из исходной выборки на один переход. Дальше сохраняет адрес в тексте. Для старых документов также учитывает признаки ограничения перед ссылкой или в подписи в пределах той же строки и ячейки, адресные связи интерфейса и зависимости задач. Для точного чтения используй `--path`.
+Search follows an ordinary link one hop from the initial selection, including links with unrecognized titles. Beyond that it keeps the address in the text. For older documents, search also recognizes constraint cues before a link or in its label within the same line and table cell, explicit UI links and task dependencies. Use `--path` for an exact lookup.
 
-При `inspect` смотри `deferred_evidence`. До вывода о доказанности открой нужный адрес или повтори с `--include-evidence`. При `verify`, `finish` и полном чтении откладывание исключено. [Полнота и бюджет](../../../docs/reader.md#контекст-и-повтор).
+For `inspect`, check `deferred_evidence`. Before concluding that the evidence supports a claim, open the relevant address or repeat the request with `--include-evidence`. The utility never defers evidence during `verify`, `finish` or a full read.
+See [completeness and budget](../../../docs/reader.md#контекст-и-повтор).

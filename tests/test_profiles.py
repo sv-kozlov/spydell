@@ -96,9 +96,9 @@ class ProfileRoutes(unittest.TestCase):
 
             write(
                 "map.md",
-                "# Восстановление\nТолько анализ службы. [Решение](api.md#договор)",
+                "# Восстановление\nТолько анализ службы. [Решение](api.md#контракт)",
             )
-            write("api.md", "# Договор\nv2 принято. Проверен повтор.\n# Черновик\nv3")
+            write("api.md", "# Контракт\nv2 принято. Проверен повтор.\n# Черновик\nv3")
             first = Index(root).search("Восстановление")
             self.assertIn("v2 принято", str(first["hits"]))
             write(

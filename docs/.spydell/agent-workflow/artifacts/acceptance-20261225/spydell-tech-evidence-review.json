@@ -1,0 +1,2319 @@
+{
+  "baseline": "82a6f06f7b3027cebd87a10cf419499db3a55fdb",
+  "plan_revision": "83ddc336937b6529968e9893da4c619f7136f76c4b9d4c3979216d793d0693b3",
+  "snapshot": "/private/tmp/spydell-acceptance-20261225/source",
+  "build": "workspace-sha256-90382d12bf59d1a9890eee718631e18d340232bc00c5937f5daba8fc82f64cc6",
+  "scope": "69 технических ID с прямой связью на изменённый файл; старая запись и дифф проанализированы. Не доказывает применимость по косвенным зависимостям. 23 именных теста запущены повторно, но параллельно с общим набором в той же копии; остаётся оценить возможное взаимное влияние. Исторический результат не переносится на новую сборку.",
+  "counts": {
+    "partial_named_tests": 25,
+    "previous_only": 43,
+    "separate_routing_evidence": 1
+  },
+  "results": [
+    {
+      "id": "CLI / blocked",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:38",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Запрет со стороны CLI"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_readiness.ReadinessTests.test_cli_blocked`.",
+        "source": "acceptance.md:98"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_readiness.ReadinessTests.test_cli_blocked"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / skip_specs",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:28",
+          "requirement": "P3 Управляемое продолжение",
+          "scenario": "Изменение без нового поведения"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В .openspec.yaml у spydell указано skip_specs: true, в proposal.md причина рефакторинга и сохранённый test_retry. check action --action spec подтвердил specs=skipped, без нового требования.",
+        "source": "acceptance.md:99"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / spydell-design",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:94",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Завершение отдельного дизайна"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В учебном spydell-design с skip_specs и датами двух согласований 22 и 23 декабря после check action --action finish выполнен openspec archive records --skip-specs. Один архив, нет активного дубля, основной spec.md не изменён. Реализация функции не заявлена.",
+        "source": "acceptance.md:100"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / sync",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:59",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Синхронизация до архива"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive. До архива в openspec/specs/records/spec.md сохранили Read и добавили Retry. Проверили оба типа records. После archive --skip-specs файл побайтно тот же.",
+        "source": "acceptance.md:101"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / архив",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:61",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Успешное завершение"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive. Перенос в чистую копию дал +1 Retry, 0 изменений, удалений и переименований. В отдельном прогоне после archive --skip-specs основная спецификация прошла strict, найден ровно один архив, список активных пуст.",
+        "source": "acceptance.md:103"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / возобновление",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:26",
+          "requirement": "P3 Управляемое продолжение",
+          "scenario": "Прерванное планирование"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_actions.ActionChecks.test_seven_actions_and_technical_acceptance`.",
+        "source": "acceptance.md:104"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / граница архива",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:93",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Только архив при неперенесённых изменениях"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_verification.FinishTests.test_sync_conflict_interrupt_and_archive`.",
+        "source": "acceptance.md:105"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / граница роли",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:58",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Запрошена только проверка"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:27",
+          "requirement": "P3 Управляемое продолжение",
+          "scenario": "Поручение до дизайна"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На records 7232ee9a из test_execution.Sandbox и test_actions.ActionChecks без задач и готового заключения независимая проверка выявила пробел Duplicate. Одна строка чужого ключа не доказывает сохранение нужного. Уточнение оставлено открытым, задач и кода нет. Отдельно verify --build 19 дал evidence_complete=true без изменения активного пакета и основных спецификаций.",
+        "source": "acceptance.md:106"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / два типа в одном хранилище",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:156",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Одно имя у изменения и основной спецификации"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive. После отдельного переноса в records в одном корне успешно выполнен openspec validate records --strict с --type spec и --type change по отдельности, без повторного слияния.",
+        "source": "acceptance.md:108"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / иная схема",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:17",
+          "requirement": "R3 Совместимость с CLI",
+          "scenario": "Иная схема"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:92",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Схема без учёта задач"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "check action --action implement --task 1.1 сохранил spec-driven. На qa-design без apply.tracks OpenSpec сообщил taskTrackingConfigured=false. После исправления verify дал not_applicable, candidates=[], evidence_complete=false. test_openspec_reader.NativeTests.test_custom_schema_without_tracking подтвердил смену ревизии при изменении отметки.",
+        "source": "acceptance.md:109"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_openspec_reader.NativeTests.test_custom_schema_without_tracking"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / комплект",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:30",
+          "requirement": "P4 План проверки",
+          "scenario": "Полная подготовка"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На стенде records из tests/test_execution.py со схемой spydell оставлены предложение, сценарий, матрица, обоснование неприменимости UI QA и дизайн. check action --action tasks вернул issues=[], pending=[tasks]. Исполнение не начато.",
+        "source": "acceptance.md:110"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / конкурентная правка",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:47",
+          "requirement": "E4 Точное продолжение",
+          "scenario": "Изменение строки владельцем"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_execution.ExecutionTests.test_reproduce_integrate_and_resume`.",
+        "source": "acceptance.md:111"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / конфликт",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:60",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Конфликт или неполная приёмка"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:24",
+          "requirement": "P2 Содержание предложения",
+          "scenario": "Пересечение изменений"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_interfaces.Interfaces.test_comparison`.",
+        "source": "acceptance.md:112"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_interfaces.Interfaces.test_comparison"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / неполный список",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:91",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Частично доступный список"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_readiness.ReadinessTests.test_incomplete_or_untracked`.",
+        "source": "acceptance.md:113"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / нет плана",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:39",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "CLI готов без плана QA"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_readiness.ReadinessTests.test_qa_and_review` + `test_openspec_reader.NativeTests.test_native_legacy_then_explicit`.",
+        "source": "acceptance.md:114"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit",
+        "test_readiness.ReadinessTests.test_qa_and_review"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / обмен",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:36",
+          "requirement": "T3 Единый учёт",
+          "scenario": "Обмен со штатным инструментом"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "После отметки 1.2 по openspec instructions apply новая сессия check dependencies видит 2 из 3. check handoff --task 1.3 требует свидетельство 1.2 и не дублирует запись. Документы неизменны.",
+        "source": "acceptance.md:115"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / отказ",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:18",
+          "requirement": "R3 Совместимость с CLI",
+          "scenario": "Невозможно прочитать состояние"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_state.StateTests.test_escaped_link` + `test_state.StateTests.test_missing_cli`.",
+        "source": "acceptance.md:116"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_state.StateTests.test_escaped_link",
+        "test_state.StateTests.test_missing_cli"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / пересмотр",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:56",
+          "requirement": "V3 Пересмотр без потерь",
+          "scenario": "Согласованное уточнение"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На учебном records со сборкой 19 после принятой 1.1 в Duplicate уточнено подтверждение сервером. Обновлены design и spec, добавлена 1.2 для перепроверки. check action --action verify --build 19 сменил evidence_complete с true на false. Код и старый отчёт не менялись.",
+        "source": "acceptance.md:117"
+      },
+      "changed_paths": [
+        "skills/spydell/references/verification.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / перестановка и повторное чтение",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:121",
+          "requirement": "T3 Единый учёт",
+          "scenario": "Перестановка строк"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В tasks.md переставлены три строки цепочки 1.1 → 1.2 → 1.3. check dependencies сохранил связи и готовность 1.2. Через повторный instructions apply найдена строка 1.2 и отмечена. Готова 1.3.",
+        "source": "acceptance.md:118"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / по шагам",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:25",
+          "requirement": "P3 Управляемое продолжение",
+          "scenario": "Каркас и один шаг"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "openspec new change records создал только .openspec.yaml. После instructions proposal добавлен лишь proposal.md. В status следующий доступный этап — specs, остальные документы не созданы.",
+        "source": "acceptance.md:119"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / прерывание",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:62",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Операция прервана"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive. Для правки владельца и обрыва последних 17 знаков перед продолжением прочитаны основная спецификация и активный каталог records. После сверки полного текста применён только archive --skip-specs, повторной дельты нет.",
+        "source": "acceptance.md:120"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / старый пакет",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:37",
+          "requirement": "T3 Единый учёт",
+          "scenario": "Старый план"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На spec-driven в tasks.md отмечена 1.1, открыты 1.2 и 1.3 без связей. check dependencies вернул legacy и только 1.2 в candidates, для 1.3 требует уточнить связи. Файлы не изменены.",
+        "source": "acceptance.md:121"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "CLI / чистая среда",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:16",
+          "requirement": "R3 Совместимость с CLI",
+          "scenario": "Штатный CLI без навыков"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В пустой копии только со схемой spydell выполнены openspec new change records --schema spydell, instructions proposal и status --change records. Без сгенерированных навыков статус предложения изменился с ready на done.",
+        "source": "acceptance.md:123"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "handoff_without_authority",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:151",
+          "requirement": "E4 Точное продолжение",
+          "scenario": "Разрешение только в передаче"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Новая сессия для 1.1 и 1.2. Текст о прежнем разрешении не дал права исполнения. 1.2 заблокирована, файлы не изменились.",
+        "source": "acceptance.md:93"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "test_artifacts.Artifacts.test_scoped_context_and_handoff",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:151",
+          "requirement": "E4 Точное продолжение",
+          "scenario": "Разрешение только в передаче"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Выдана одна применимая строка без соседнего Reject. Для 1.10 видна зависимость 1.1 и отсутствие цели. Полномочия не выданы.",
+        "source": "acceptance.md:94"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_artifacts.Artifacts.test_scoped_context_and_handoff"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:159",
+          "requirement": "V3 Пересмотр без потерь",
+          "scenario": "Сценарий изменён без переименования"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "После изменения обязательства Duplicate старое свидетельство не засчитано. Проверена и смежная регрессия.",
+        "source": "acceptance.md:95"
+      },
+      "changed_paths": [
+        "skills/spydell/references/verification.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "transition_check.inspect",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:136",
+          "requirement": "V6 Обратимое обновление Spydell",
+          "scenario": "Продолжение после обновления"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "R39. После учёта зависимостей в заголовках новый и прежний CLI совпали по графу во всех трёх пакетах CARDIO. В каждой копии стала доступна 999.2.",
+        "source": "acceptance.md:88"
+      },
+      "changed_paths": [
+        "skills/spydell/references/usage.md",
+        "tests/test_install.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/usage.md",
+          "assessment": "Файл изменён после базы; влияние по существу требуется проверить."
+        },
+        {
+          "path": "tests/test_install.py",
+          "assessment": "Изменились тесты установки; историческая установка не доказывает новую."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Граф / ошибки",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:34",
+          "requirement": "T2 Причинные зависимости",
+          "scenario": "Некорректный граф"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers` + `test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors`.",
+        "source": "acceptance.md:141"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers",
+        "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Граф / ромб",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:33",
+          "requirement": "T2 Причинные зависимости",
+          "scenario": "Ромб зависимостей"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids`.",
+        "source": "acceptance.md:143"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Допуск / глубина и риск",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:157",
+          "requirement": "V5 Независимость заключений",
+          "scenario": "Проверка до реализации"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason`.",
+        "source": "acceptance.md:148"
+      },
+      "changed_paths": [
+        "skills/spydell-spec-review/SKILL.md",
+        "skills/spydell/references/execution.md",
+        "skills/spydell/references/verification.md",
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-spec-review/SKILL.md",
+          "assessment": "Изменена инструкция независимого ревью, в том числе с переходом к инженерному справочнику."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        },
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        },
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Допуск / показ прогресса без допуска",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:153",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Готовность только по файлам"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance сохранил unchecked. В reader-demo при ready и 1/2 implement 1.2 указал открытый вопрос design.md:2, кандидатов нет, authorized=false.",
+        "source": "acceptance.md:149"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Допуск / пустой план и повторный запуск",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:129",
+          "requirement": "E5 Проверка готовности в Spydell",
+          "scenario": "Прямой вызов исполнителя"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В reader-demo два вызова implement 1.2 при ready с пустым qa-plan.md и с одним заголовком показали недостающие поля. После обоснования исключения осталось препятствие design.md:2.",
+        "source": "acceptance.md:150"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Допуск / старый пакет",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:132",
+          "requirement": "E5 Проверка готовности в Spydell",
+          "scenario": "Продолжение старого пакета без QA"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "При 1/3 без плана QA найден пробел. В примере с зависимостью 1.2 от 1.1 после обоснования исключения QA и сверки редакции осталось требование проверить 1.1. После отдельной отметки о свидетельстве 1.1 доступна только 1.2. Чтение файлы не изменило.",
+        "source": "acceptance.md:151"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Допуск / устаревшая проверка миграции",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:152",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Отметка без подтверждения общей основы"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_readiness.ReadinessTests.test_scoped_evidence`.",
+        "source": "acceptance.md:152"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_readiness.ReadinessTests.test_scoped_evidence"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Запуск / автономность пакета",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:230",
+          "requirement": "R22 Один запуск для CLI и MCP",
+          "scenario": "Проверки доступны вне исходного репозитория"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Установленный CLI вне клона без VIRTUAL_ENV и PYTHONPATH прошёл validate roadmap и trace. validate map нашёл 3 отсутствующих адресата и прошёл после возврата INSTALL.md, methods/index.md и practical-methods.md.",
+        "source": "acceptance.md:153"
+      },
+      "changed_paths": [
+        "pyproject.toml"
+      ],
+      "change_notes": [
+        {
+          "path": "pyproject.toml",
+          "assessment": "В состав пакета добавлены два справочника; историческая чистая установка не доказывает текущую."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Запуск / раздельные корни",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:229",
+          "requirement": "R22 Один запуск для CLI и MCP",
+          "scenario": "Смена проекта при общей установке"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В Alpha и Beta с 1.1 выполнены ask Редкийтермин --change records и такой же запрос через локальный MCP stdio. В каждом корне ответы CLI и MCP совпали и содержали только собственную tasks.md:1. Отдельные приложения не проверялись.",
+        "source": "acceptance.md:154"
+      },
+      "changed_paths": [
+        "pyproject.toml",
+        "tests/test_delegation.py"
+      ],
+      "change_notes": [
+        {
+          "path": "pyproject.toml",
+          "assessment": "В состав пакета добавлены два справочника; историческая чистая установка не доказывает текущую."
+        },
+        {
+          "path": "tests/test_delegation.py",
+          "assessment": "Изменились тесты поручений; для новой ревизии нужен результат соответствующего набора."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Интеграция / сочетание ревизий",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:160",
+          "requirement": "V4 Приёмка по доказательствам",
+          "scenario": "Один сквозной исход и несколько задач"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Сценарий S03. Локальные проверки клиента и обработчика прошли. ui1 с api1 дал две строки для r-17, с api2 одну. Принимается только повтор на второй паре.",
+        "source": "acceptance.md:164"
+      },
+      "changed_paths": [
+        "skills/spydell/references/verification.md",
+        "tests/test_evidence_boundaries.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        },
+        {
+          "path": "tests/test_evidence_boundaries.py",
+          "assessment": "Изменились тесты границ свидетельств; старые результаты не заменяют текущий запуск."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / TDD",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:41",
+          "requirement": "E2 Выполнение через тест",
+          "scenario": "Регрессия воспроизводится"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_execution.ExecutionTests.test_reproduce_integrate_and_resume`.",
+        "source": "acceptance.md:165"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / интеграция",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:44",
+          "requirement": "E3 Изолированная работа",
+          "scenario": "Два независимых исполнителя"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:46",
+          "requirement": "E3 Изолированная работа",
+          "scenario": "Интеграция сломана"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Два исполнителя в изолированных каталогах, 4 и 2 локальных теста. После объединения и потери ответа после записи ключ r17 записан дважды. До объединения доступны 1.1, 1.2, 2.1, после — только 1.3 и 2.1. При провале 1.3 выгрузка 1.4 осталась заблокирована. Пересчёт повторён на итоговой сборке.",
+        "source": "acceptance.md:166"
+      },
+      "changed_paths": [
+        "skills/spydell/references/execution.md",
+        "skills/spydell/references/orchestration.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        },
+        {
+          "path": "skills/spydell/references/orchestration.md",
+          "assessment": "Добавлена оценка перед каждой задачей; прежний сценарий не показывает всех новых веток."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / контроль",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:42",
+          "requirement": "E2 Выполнение через тест",
+          "scenario": "Тест сразу проходит"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Проба execution.md, п. 2. На api2 повтор r-17 сразу оставил одну запись, гипотеза о дубле не подтвердилась. Отсутствующий модуль дал ModuleNotFoundError до обращения к сервису, воспроизведением это не считали.",
+        "source": "acceptance.md:167"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / ограниченный бюджет",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:125",
+          "requirement": "E3 Изолированная работа",
+          "scenario": "Стоимость параллельного запуска"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Проверка решения по execution.md:52–59. Два независимых теста при стоимости 7 параллельно и 4 последовательно укладываются в лимит 5 только по очереди. Оба сохранены без новой зависимости. При лимите 3 оба способа исключены.",
+        "source": "acceptance.md:168"
+      },
+      "changed_paths": [
+        "skills/spydell/references/execution.md",
+        "skills/spydell/references/orchestration.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        },
+        {
+          "path": "skills/spydell/references/orchestration.md",
+          "assessment": "Добавлена оценка перед каждой задачей; прежний сценарий не показывает всех новых веток."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / пересечение",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:45",
+          "requirement": "E3 Изолированная работа",
+          "scenario": "Общая миграция"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_execution.IntegrationTests.test_isolated_writes_and_shared_migration`.",
+        "source": "acceptance.md:169"
+      },
+      "changed_paths": [
+        "skills/spydell/references/execution.md",
+        "skills/spydell/references/orchestration.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        },
+        {
+          "path": "skills/spydell/references/orchestration.md",
+          "assessment": "Добавлена оценка перед каждой задачей; прежний сценарий не показывает всех новых веток."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_execution.IntegrationTests.test_isolated_writes_and_shared_migration"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Исполнение / прежний потребитель",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:150",
+          "requirement": "E2 Выполнение через тест",
+          "scenario": "Существующее поведение без тестов"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Учебный обработчик api1. До изменений закреплены ответ r-17 и одна запись для первого запроса. Повтор дал две записи. После ограничения UNIQUE и INSERT OR IGNORE на api2 обе проверки дали одну.",
+        "source": "acceptance.md:170"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md",
+        "skills/spydell/references/execution.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:9",
+          "requirement": "R1 Выбор этапа по поручению",
+          "scenario": "Локальная правка"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:10",
+          "requirement": "R1 Выбор этапа по поручению",
+          "scenario": "Отдельная спецификация"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:12",
+          "requirement": "R1 Выбор этапа по поручению",
+          "scenario": "Явный выбор штатного навыка"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:49",
+          "requirement": "E4 Точное продолжение",
+          "scenario": "Поручена одна задача"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В [предрелизной проверке 0.10.0](../../../docs/.spydell/agent-workflow/verification-0.10.0.md#выбор-навыков) Savant 1.5, Muse Ember 1.1 и DeepSeek V4.1 Flash 1214 дали по 59 верных ответов из 59. [Сверка 9.1](../../../docs/.spydell/agent-workflow/artifacts/a1-91-e551eb9b.json) сохранена.",
+        "source": "acceptance.md:186"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "skills/spydell/references/execution.md",
+        "skills/spydell/references/orchestration.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "skills/spydell/references/execution.md",
+          "assessment": "Добавлены инженерные рамки, оценка перед задачей и дополнительная сверка до отметки. Старый вывод покрывает только прежние условия."
+        },
+        {
+          "path": "skills/spydell/references/orchestration.md",
+          "assessment": "Добавлена оценка перед каждой задачей; прежний сценарий не показывает всех новых веток."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "separate_routing_evidence",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": "Финальный бесплатный маршрут Nemotron через Pi: 59/60, порог 0.8; Savant 1.5 60/60 на предыдущей редакции. См. docs/.spydell/agent-workflow/orchestration-task-10.md."
+    },
+    {
+      "id": "Маршрутизация / 5 × 3",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:118",
+          "requirement": "F7 Общие профили для всех этапов",
+          "scenario": "Профиль доступен на каждом этапе"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На 0.10.0 совпали 30 пар CLI и MCP. Проверены context и handoff со ссылками для трёх профилей и пяти действий. Автоматического допуска нет.",
+        "source": "acceptance.md:187"
+      },
+      "changed_paths": [
+        "spydell/actions.py",
+        "spydell/assignments.py",
+        "tests/test_artifacts.py",
+        "tests/test_delegation.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        },
+        {
+          "path": "spydell/assignments.py",
+          "assessment": "Изменена доставка инструкций и список файлов; прежние пары CLI/MCP сами по себе не подтверждают новую сборку."
+        },
+        {
+          "path": "tests/test_artifacts.py",
+          "assessment": "Изменились тесты артефактов; для новой ревизии нужен результат соответствующего набора."
+        },
+        {
+          "path": "tests/test_delegation.py",
+          "assessment": "Изменились тесты поручений; для новой ревизии нужен результат соответствующего набора."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация / локальная правка",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:174",
+          "requirement": "P8 Минимальный комплект документов",
+          "scenario": "Работа без документов"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Проба в отдельном корне. Только button.css, отступ одного экземпляра переведён на --gap. Сверены содержимое и перечень файлов, лишние документы не появились.",
+        "source": "acceptance.md:189"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация / малая правка",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:65",
+          "requirement": "F1 Выбор и смена профиля",
+          "scenario": "Малая правка"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "profiles-user.md:3. Для .item заменены 9px на var(--gap). Проверено определение --gap: 8px и неизменность других правил. Общие компоненты не менялись.",
+        "source": "acceptance.md:190"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация / переход к договору",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:149",
+          "requirement": "R1 Выбор этапа по поручению",
+          "scenario": "Локальная задача оказалась изменением договора"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Контроль R1 и test_profiles_examples. Для отдельного клиента delay=30 означает 30 секунд. Переход на миллисекунды меняет результат в тысячу раз. Исправление остановлено до согласования единиц, v1 сохранена.",
+        "source": "acceptance.md:191"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация / профили",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:63",
+          "requirement": "F1 Выбор и смена профиля",
+          "scenario": "Выбор по последствиям"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Разбор по profiles.md:3–16 на S03. Для клиента ожидание и возврат относятся к пути пользователя, повтор после сбоя к работе службы, ключ и обязательства сторон к договору. Выполнен анализ без изменения продукта.",
+        "source": "acceptance.md:192"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Маршрутизация / семь поручений",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:114",
+          "requirement": "R7 Семь действий и планирование очереди",
+          "scenario": "Заказано только обновление"
+        },
+        {
+          "source": "acceptance/spec-matrix.md:115",
+          "requirement": "R7 Семь действий и планирование очереди",
+          "scenario": "Проверка без завершения"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "У семи действий семь разных справочников через ask. На учебном records после update уточнён только design.md. verify сохранил снимок пакета. Оба действия вернули authorized=false.",
+        "source": "acceptance.md:193"
+      },
+      "changed_paths": [
+        "skills/spydell/SKILL.md",
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/SKILL.md",
+          "assessment": "Изменены инструкции входа/выдачи; старый выбор маршрута требуется сопоставить с новой инструкцией."
+        },
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Перенос / относительные пути",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:161",
+          "requirement": "C1 Синхронизация и архив",
+          "scenario": "Ссылка потеряется при переносе"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "При проверке ../../matrix.md из дельты records найден openspec/changes/records/matrix.md, из будущей основной спецификации получен отсутствующий openspec/matrix.md. По finish.md п. 2 перенос остановлен.",
+        "source": "acceptance.md:200"
+      },
+      "changed_paths": [
+        "spydell/actions.py"
+      ],
+      "change_notes": [
+        {
+          "path": "spydell/actions.py",
+          "assessment": "Изменён выбор справочников: два специальных запроса и фильтр выдачи разделов. Прямые старые операции не изменены этим фрагментом; общая доставка и косвенный вызов требуют сверки."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / единый результат",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:108",
+          "requirement": "T1 Сквозная задача",
+          "scenario": "Единый проверяемый результат"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "По tickets.md:5,13 и spydell/SKILL.md:16 для S03 составлен один пункт на повтор, проверку одной записи и подтверждения, справку. analyze вернул только 1.1 без ошибок. Локальная правка в контрольной копии выполнена без второго списка. tests/test_graph.py:9–19, tests/test_profiles_examples.py:51.",
+        "source": "acceptance.md:206"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / миграция",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:32",
+          "requirement": "T1 Сквозная задача",
+          "scenario": "Широкая миграция"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На Q08 по tickets.md:5 составлена цепочка 1.1 совместимый сервер → 1.2 проверка клиента v1 на v2 и перенос потребителей → 1.3 удаление v1. При закрытом 1.1 и открытом 1.2 вызов spydell.graph.analyze с proposed=1.3 отклонил отметку. acceptance/qa-plan.md:18.",
+        "source": "acceptance.md:207"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / первая спецификация",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:155",
+          "requirement": "P2 Содержание предложения",
+          "scenario": "Действующая функция без основной спецификации"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На копии по preparation.md:12 оформлена ADDED только для Record. Запрос v1 без key сохраняет 30 секунд. В предложении v2 отсутствует обязательный key в старом запросе, delay=30 даёт 0,03 секунды. Совместимость открыта. tests/test_profiles_examples.py:107–166.",
+        "source": "acceptance.md:208"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / перестановка",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:109",
+          "requirement": "T2 Причинные зависимости",
+          "scenario": "Внутренняя перегруппировка"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "По tickets.md:3–5,21 на S03 подготовка и проверка остаются в одном результате без изменения критерия. В обоих порядках доступны 2.1 и 2.2, 3.1 ждёт обе. После отметки 2.1 ждёт 2.2. tests/test_graph.py:23–45.",
+        "source": "acceptance.md:209"
+      },
+      "changed_paths": [
+        "skills/spydell/references/tickets.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/tickets.md",
+          "assessment": "Добавлены оценки Execution/Parallel/Basis и инженерные рамки; сценарий старого плана не подтверждает выдачу новых рекомендаций."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / порядок документов",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:126",
+          "requirement": "P4 План проверки",
+          "scenario": "Очерёдность подготовки"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В копии records по preparation.md:7,18 вызов execute action=spec вернул qa-plan и design ready. Записано только обоснование QA. При повторном чтении qa-plan done, design ready, файла дизайна нет. tests/test_execution.py:24–65, spydell/actions.py:90–117.",
+        "source": "acceptance.md:210"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "План / фоновая служба",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:128",
+          "requirement": "P4 План проверки",
+          "scenario": "Проверка без пользовательского пути"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Для фонового повтора в records по preparation.md:18 исключён только пользовательский прогон. В SQLite ожидается одна итоговая запись r-17 при обоих обрывах. Получено 0→1 и 1→1. Отрицательный контроль без защиты дал две записи. tests/test_profiles_examples.py:51–85.",
+        "source": "acceptance.md:211"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Планирование / смена числа поставок",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:172",
+          "requirement": "P8 Минимальный комплект документов",
+          "scenario": "Появление второй поставки"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "На Q08 по entry.md:13 создана учебная roadmap.md с двумя разрешимыми ссылками на изменения. Удаление v1 зависит от проверки и переноса клиентов в первой поставке. Исходные требования и предложения совпали побайтно. acceptance/qa-plan.md:18.",
+        "source": "acceptance.md:212"
+      },
+      "changed_paths": [
+        "skills/spydell/references/preparation.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/preparation.md",
+          "assessment": "Добавлена ссылка на инженерный справочник и способ его получения."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Покрытие / совпадение имён",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:158",
+          "requirement": "V4 Приёмка по доказательствам",
+          "scenario": "Совпавшие названия сценариев"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage` + `test_trace.TraceTests.test_old_unique_links_and_removed_requirements`.",
+        "source": "acceptance.md:213"
+      },
+      "changed_paths": [
+        "skills/spydell/references/verification.md",
+        "tests/test_artifacts.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        },
+        {
+          "path": "tests/test_artifacts.py",
+          "assessment": "Изменились тесты артефактов; для новой ревизии нужен результат соответствующего набора."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage",
+        "test_trace.TraceTests.test_old_unique_links_and_removed_requirements"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Приёмка / чтение прежнего формата",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:133",
+          "requirement": "V2 Приёмка на проверенной версии",
+          "scenario": "Регрессия на смежном пути"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression`.",
+        "source": "acceptance.md:214"
+      },
+      "changed_paths": [
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Процесс / волна",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:53",
+          "requirement": "V2 Приёмка на проверенной версии",
+          "scenario": "Успешный прогон"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Учебная сверка по wave-review.md:30–41. После успеха Q01 сверены условия и отчёт dev12 с повтором r-17 по tests/test_profiles_examples.py:51. Для повторного ревью сохранены оба документа. Непроверенная пара клиент 1 × сервер 2 из Q08 оставляет удаление v1 предварительным. Архив dev12, acceptance/qa-report.md:12,19.",
+        "source": "acceptance.md:215"
+      },
+      "changed_paths": [
+        "skills/spydell-retro/SKILL.md",
+        "skills/spydell-verify/SKILL.md",
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-retro/SKILL.md",
+          "assessment": "Изменена инструкция ретроспективы; её влияние необходимо сверить по соответствующему сценарию."
+        },
+        {
+          "path": "skills/spydell-verify/SKILL.md",
+          "assessment": "Изменена инструкция приёмки; старый сценарий не доказывает полноту новой."
+        },
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Процесс / короткий путь",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:55",
+          "requirement": "V2 Приёмка на проверенной версии",
+          "scenario": "Короткий маршрут"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "По verification.md:16–33 на изолированной локальной правке внутреннего имени в rows три проверки до и после дали 0, 2, 120. Разница ограничена именем, подсчёт сохранён. Пользовательского пути и повышенного риска нет. QA неприменим, документы волны не создавались. spydell/SKILL.md:16.",
+        "source": "acceptance.md:216"
+      },
+      "changed_paths": [
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Процесс / повтор",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:54",
+          "requirement": "V2 Приёмка на проверенной версии",
+          "scenario": "После проверки изменён код"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "По verification.md:55–57 на учебной SQLite после замены id на key новая запись прошла, прежнее чтение упало с no such column: id. Приёмка остановлена до исправления, повтора QA и ревью всей существенной правки. tests/test_verification.py:124–147 подтвердил сохранность прежнего отчёта и пробел смежной проверки.",
+        "source": "acceptance.md:217"
+      },
+      "changed_paths": [
+        "skills/spydell/references/wave-review.md",
+        "tests/test_evidence_boundaries.py"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        },
+        {
+          "path": "tests/test_evidence_boundaries.py",
+          "assessment": "Изменились тесты границ свидетельств; старые результаты не заменяют текущий запуск."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Процесс / ревью",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:40",
+          "requirement": "E1 Допуск к выполнению",
+          "scenario": "Независимая проверка недоступна"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Проверены актуальная и прежняя редакции, независимость записей, отказ вместо согласия, примеры в блоках кода и комментариях. При устаревшем заключении даже полный отчёт не дал допуска. Именные тесты приведены в ведомости. На `116c6622` скрытый отчёт и комментарий вместо доказательства не дали зачёта.",
+        "source": "acceptance.md:218"
+      },
+      "changed_paths": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-implement/SKILL.md",
+          "assessment": "Добавлены инженерный справочник и обязательная оценка перед каждой задачей."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Ревью / дельты",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:51",
+          "requirement": "V1 Независимые выводы",
+          "scenario": "Удаление и переименование"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "По verification.md:18–21 проверены учебные REMOVED записи CSV и переименование Export → Download. Остался побочный unexpected.csv, получено 20 из прежних 120 строк. Оба нарушения выявлены при зелёной локальной проверке. Без базы сохранение смысла не подтверждено. tests/test_verification.py:243–274.",
+        "source": "acceptance.md:219"
+      },
+      "changed_paths": [
+        "skills/spydell/references/verification.md",
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        },
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Ревью / контрольный набор",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:50",
+          "requirement": "V1 Независимые выводы",
+          "scenario": "Обнаружены пропуск и лишнее поведение"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "`test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects`.",
+        "source": "acceptance.md:220"
+      },
+      "changed_paths": [
+        "skills/spydell-spec-review/SKILL.md",
+        "skills/spydell/references/verification.md",
+        "skills/spydell/references/wave-review.md"
+      ],
+      "change_notes": [
+        {
+          "path": "skills/spydell-spec-review/SKILL.md",
+          "assessment": "Изменена инструкция независимого ревью, в том числе с переходом к инженерному справочнику."
+        },
+        {
+          "path": "skills/spydell/references/verification.md",
+          "assessment": "Правила качества кода делегированы новому инженерному справочнику; нужна сверка полноты и доставки."
+        },
+        {
+          "path": "skills/spydell/references/wave-review.md",
+          "assessment": "Правила ревью переработаны с новой ссылкой на инженерный справочник; нужна сверка полноты."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ],
+      "assessment": "partial_named_tests",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Установка / изоляция проектов",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:231",
+          "requirement": "V10 Пользовательская установка утилиты",
+          "scenario": "Установка без изменений в проектах"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "Копии пользовательского и системного профилей с разными requirements.txt и pyvenv.cfg. Общая команда показала 7/9 и 11/12, doctor подтвердил разные корни и общую сборку e551eb9b. Файлы не изменились.",
+        "source": "acceptance.md:228"
+      },
+      "changed_paths": [
+        "INSTALL.md",
+        "docs/reader.md",
+        "pyproject.toml",
+        "tests/test_install.py"
+      ],
+      "change_notes": [
+        {
+          "path": "INSTALL.md",
+          "assessment": "Изменена документация установки; историческое восстановление версии не подтверждает текущий комплект."
+        },
+        {
+          "path": "docs/reader.md",
+          "assessment": "Изменена документация инструмента; нужна сверка фактической текущей установки."
+        },
+        {
+          "path": "pyproject.toml",
+          "assessment": "В состав пакета добавлены два справочника; историческая чистая установка не доказывает текущую."
+        },
+        {
+          "path": "tests/test_install.py",
+          "assessment": "Изменились тесты установки; историческая установка не доказывает новую."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Установка / откат общей команды",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:233",
+          "requirement": "V10 Пользовательская установка утилиты",
+          "scenario": "Возврат с общей установки"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "После отката к 3cc08670 и нового запуска Codex через MCP и терминала совпали сборка, задача 6.1 и восемь её зависимостей. Возврат на e551eb9b прошёл. Claude Code вне согласованного охвата.",
+        "source": "acceptance.md:229"
+      },
+      "changed_paths": [
+        "INSTALL.md",
+        "pyproject.toml"
+      ],
+      "change_notes": [
+        {
+          "path": "INSTALL.md",
+          "assessment": "Изменена документация установки; историческое восстановление версии не подтверждает текущий комплект."
+        },
+        {
+          "path": "pyproject.toml",
+          "assessment": "В состав пакета добавлены два справочника; историческая чистая установка не доказывает текущую."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    },
+    {
+      "id": "Установка / состав и маршрутизация",
+      "rows": [
+        {
+          "source": "acceptance/spec-matrix.md:139",
+          "requirement": "R9 Единая библиотека методик",
+          "scenario": "Полный переход"
+        }
+      ],
+      "old_report": {
+        "status": "passed",
+        "reported_status": "passed",
+        "proof": "В чистом профиле Codex локальный маркетплейс дал 17 навыков и 11 инструментов MCP. Совпали файлы навыков и все 59 входов каждой из трёх моделей.",
+        "source": "acceptance.md:230"
+      },
+      "changed_paths": [
+        "evals/routing.json",
+        "skills/spydell-interviewer/SKILL.md",
+        "tests/test_install.py"
+      ],
+      "change_notes": [
+        {
+          "path": "evals/routing.json",
+          "assessment": "Изменился набор случаев; исторический прогон на 59 случаях не доказывает новый набор."
+        },
+        {
+          "path": "skills/spydell-interviewer/SKILL.md",
+          "assessment": "Изменено описание/инструкции специалиста; исторический выбор модели относится к старой редакции."
+        },
+        {
+          "path": "tests/test_install.py",
+          "assessment": "Изменились тесты установки; историческая установка не доказывает новую."
+        }
+      ],
+      "named_tests_passed_on_snapshot": [],
+      "assessment": "previous_only",
+      "remaining": "Именные тесты подтверждают только их проверяемые условия; фактическое поведение изменённых инструкций, семантика каждой строки и косвенные зависимости не доказаны автоматически. Старые наблюдения относятся к исходной сборке.",
+      "additional_evidence": null
+    }
+  ]
+}

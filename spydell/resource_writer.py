@@ -40,6 +40,29 @@ def _section(path, document, name):
     return start, end
 
 
+def guard_qa_table(path, code=None):
+    target = path.with_name("testing.yaml")
+    if target.exists() or target.is_symlink():
+        from .testing.inputs import read_yaml
+        plan = read_yaml(_regular(path.parent, target.name), "spydell.plan/v2")
+        address = "acceptance/testing.yaml#checks"
+        if code:
+            address += "." + code.upper()
+            checks = plan.get("checks")
+            if isinstance(checks, dict) and isinstance(item := checks.get(code.upper()), dict):
+                if case := item.get("case"):
+                    address += f' и {Path(plan["catalog"]).parent}/cases/{case}.yaml'
+        raise StateError(f"Таблицу Cases обновляет sync. Исправьте {address}")
+
+
+def next_qa_number(history):
+    ids = []
+    for source in history:
+        for _, line in trace._lines(source):
+            ids.extend(int(n) for n in re.findall(r'\bQ(?:A-)?(\d+)\b', line, re.I))
+    return max(ids, default=0) + 1
+
+
 def write(project, change, resource, *, identity_resource=None):
     """Append one item. The request content is its idempotency key."""
     identifier(change)
@@ -79,6 +102,8 @@ def write(project, change, resource, *, identity_resource=None):
         raise StateError('Проверьте ссылки')
     with writing(root) as folder:
         path = _regular(root, path_name)
+        if kind == 'qa':
+            guard_qa_table(path)
         original = path.read_bytes()
         document = original.decode('utf-8')
         rendered = [_reference(root, path, r) for r in refs]
@@ -106,10 +131,21 @@ def write(project, change, resource, *, identity_resource=None):
             _regular(root, item.relative_to(root).as_posix())
         if kind == 'task':
             text = _text(resource.get('text'), 'текст задачи')
-            if re.search(r'\bЗависит\s+от\b', text, re.I):
-                raise StateError('Укажите зависимости в dependencies')
+            from .task_metadata import controls, dependency_hint, dependency_text, graph_description, has_assessment
+            description, metadata_errors = graph_description(text)
+            if metadata_errors:
+                raise StateError('; '.join(metadata_errors))
+            if hint := dependency_hint(description):
+                raise StateError(hint)
+            if re.search(r'\bblocked-by:[^;)\n]*$', text, re.I):
+                text += ';'
+            elif has_assessment(text) and text[-1] not in '.;!?':
+                text += '.'
             from .assignments import task_fields, task_settings
-            text += task_fields(resource)
+            from .focus import AREA_LABEL
+            text = controls(text) + task_fields(resource)
+            if len(AREA_LABEL.findall(text)) > 1:
+                raise StateError('Укажите одно поле Areas')
             task_settings(text)
             dependencies = resource.get('dependencies', [])
             if not isinstance(dependencies, list) or any(not isinstance(d, str) or not re.fullmatch(r'\d+(?:\.\d+)*', d) for d in dependencies) or len(set(dependencies)) != len(dependencies):
@@ -135,9 +171,9 @@ def write(project, change, resource, *, identity_resource=None):
                     mentioned += [m[1] for m in re.finditer(r'(?<![\d.])(' + re.escape(group) + r'\.\d+)(?![\d.])', line)]
             number = max((int(t.rsplit('.', 1)[1]) for t in mentioned), default=0) + 1
             code = f'{group}.{number}'
-            dep = ', '.join(dependencies) if dependencies else '— нет'
+            dep = dependency_text(dependencies)
             anchor = f'task-{code.replace(".", "-")}'
-            block = f'<!-- spydell:resource:{key}:{code} -->{newline}- [ ] {code} <a id="{anchor}"></a>{text} Зависит от {dep}. {reftext}'.rstrip() + newline
+            block = f'<!-- spydell:resource:{key}:{code} -->{newline}- [ ] {code} <a id="{anchor}"></a>{text} {dep}. {reftext}'.rstrip() + newline
         elif kind == 'requirement':
             title = _text(resource.get('title'), 'название требования')
             text = _text(resource.get('text'), 'текст требования')
@@ -170,24 +206,17 @@ def write(project, change, resource, *, identity_resource=None):
                 raise StateError('Символ | недопустим в ячейках QA')
             if '|' in reftext:
                 raise StateError('Символ | недопустим в ссылках таблицы QA')
-            ids = []
-            for source in history:
-                for _, line in trace._lines(source):
-                    ids.extend(int(n) for n in re.findall(r'\bQ(?:A-)?(\d+)\b', line, re.I))
-            number = max(ids, default=0) + 1
+            number = next_qa_number(history)
             code = f'Q{number:02d}'
             anchor = f'qa-{code.lower()}'
             values[4] += (' ' + reftext) if reftext else ''
             values[-1] += f' <a id="{anchor}"></a><!-- spydell:resource:{key}:{code} -->'
             block = '| ' + ' | '.join([code, *values]) + ' |' + newline
-            accepted = [
-                ['id', 'роль', 'предусловие', 'действия', 'ожидаемый результат', 'наблюдение', 'сценарий', 'исполнитель'],
-                ['id', 'role', 'preconditions', 'actions', 'expected result', 'observed by', 'scenario', 'executor'],
-            ]
+            from .readiness import QA_HEADER, normalize_qa_header
             tables = []
             for i in range(start, end - 1):
-                columns = [c.strip().casefold() for c in raw[i].strip().strip('|').split('|')]
-                if columns in accepted and re.fullmatch(r'\|[ :|\-]+\|\s*', raw[i + 1]):
+                columns = normalize_qa_header(raw[i].strip().strip('|').split('|'))
+                if columns == QA_HEADER and re.fullmatch(r'\|[ :|\-]+\|\s*', raw[i + 1]):
                     last = i + 2
                     while last < end and raw[last].lstrip().startswith('|'):
                         if not QA.match(raw[last]):

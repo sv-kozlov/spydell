@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "Delays v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "prepare",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/delays"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('prepare.status', () => pm.response.to.have.status(200));",
+              "let clean = false;",
+              "pm.test('prepare.empty', () => {",
+              "  pm.expect(pm.response.json()).to.eql([]);",
+              "  clean = true;",
+              "});",
+              "if (!clean || pm.response.code !== 200) pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "create",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/delays",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{key}}\",\"delay_ms\":{{delay_ms}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('create.status', () => pm.response.to.have.status(201));",
+              "const expected = {key: pm.iterationData.get('key'), delay_ms: pm.iterationData.get('delay_ms')};",
+              "pm.test('create.body', () => pm.expect(pm.response.json()).to.eql(expected));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/delays",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{key}}\",\"delay_ms\":{{delay_ms}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('retry.status', () => pm.response.to.have.status(200));",
+              "const expected = {key: pm.iterationData.get('key'), delay_ms: pm.iterationData.get('delay_ms')};",
+              "pm.test('retry.body', () => pm.expect(pm.response.json()).to.eql(expected));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "read",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/delays"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('read.status', () => pm.response.to.have.status(200));",
+              "const expected = {key: pm.iterationData.get('key'), delay_ms: pm.iterationData.get('delay_ms')};",
+              "pm.test('read.shape', () => {",
+              "  pm.response.to.have.jsonSchema({type: 'array', items: {",
+              "    type: 'object', required: ['key', 'delay_ms'], additionalProperties: false,",
+              "    properties: {key: {type: 'string'}, delay_ms: {type: 'integer', minimum: 1}}",
+              "  }});",
+              "});",
+              "pm.test('read.effect', () => pm.expect(pm.response.json()).to.eql([expected]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cleanup",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/delays/{{key}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('cleanup.status', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "verify-cleanup",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/delays"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('verify-cleanup.status', () => pm.response.to.have.status(200));",
+              "pm.test('verify-cleanup.empty', () => pm.expect(pm.response.json()).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

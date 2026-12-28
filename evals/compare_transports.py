@@ -51,7 +51,7 @@ async def trial(cli, root, project):
     async with stdio_client(params) as (r, w), ClientSession(r, w) as client:
         await client.initialize()
         tools = (await client.list_tools()).tools
-        assert {t.name for t in tools} == {"ask", "execute"}
+        assert {t.name for t in tools} == {"ask", "execute", "test_run", "show_interview"}
         catalog = count(
             encode([t.model_dump(exclude_none=True, mode="json") for t in tools])
         )

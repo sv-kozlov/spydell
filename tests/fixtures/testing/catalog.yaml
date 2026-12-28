@@ -1,0 +1,26 @@
+schema: spydell.catalog/v1
+project: notes
+components:
+  store: {paths: ["server/store/**"], consumers: complete}
+  records: {paths: ["server/records/**", "web/editor/**"], depends_on: [store], consumers: complete}
+rules:
+  records/retry:
+    components: [records]
+    surfaces: [user_path]
+    risk: critical
+    reason: Повтор может привести к потере данных или дубликату
+    cards: [records.retry]
+    checks: [test_retry_e2e]
+fixtures:
+  empty_author: {setup: empty-author, resource: notes-author}
+  drop_first_ack_after_commit: {setup: drop-ack, resource: notes-author}
+cleanups:
+  reset_test_author: {runner: reset-author, resource: notes-author}
+environments:
+  lab-chromium: {target: lab, browser: chromium, exclusive: notes-author}
+bindings:
+  retry.flow: {method: e2e, runner: web-tests, test: records.retry.e2e}
+  retry.card: {method: direct_ui, runner: browser-cases, test: records.retry.card}
+suites:
+  regression: [records/retry]
+  release: [records/retry]

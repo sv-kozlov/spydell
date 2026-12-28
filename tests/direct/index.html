@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестовый автор · Записи</title>
+<style>
+  body { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; font: 18px system-ui }
+  button, textarea { font: inherit; margin: .4rem 0; padding: .5rem; overflow-wrap: anywhere }
+  textarea { display: block; width: 100%; box-sizing: border-box }
+  #message { min-height: 1.5em }
+</style>
+<h1>Записи тестового автора</h1>
+<section id="editor">
+  <label>Текст записи<textarea rows="4"></textarea></label>
+  <button id="submit" disabled>Сохранить</button>
+  <button id="list">В список</button>
+</section>
+<section id="entries" hidden><h2>Список</h2><ol></ol></section>
+<p role="status" id="message"></p>
+<button id="reset">Очистить данные</button>
+<script>
+  const field = document.querySelector("textarea");
+  const submitButton = document.querySelector("#submit");
+  const messageBox = document.querySelector("#message");
+  const operation = crypto.randomUUID();
+  field.oninput = () => { submitButton.disabled = !field.value.trim(); };
+  submitButton.onclick = async () => {
+    submitButton.disabled = field.readOnly = true;
+    messageBox.textContent = "";
+    const response = await fetch("/records", {
+      method: "POST", headers: { "X-Operation": operation }, body: field.value
+    }).catch(() => null);
+    if (response?.ok) {
+      messageBox.textContent = "Сохранено";
+    } else {
+      messageBox.textContent = "Нет подтверждения";
+      submitButton.textContent = "Повторить";
+      submitButton.disabled = false;
+    }
+  };
+  document.querySelector("#list").onclick = async () => {
+    const { records } = await (await fetch("/records")).json();
+    const list = document.querySelector("ol");
+    list.replaceChildren();
+    field.value = "";
+    document.querySelector("#editor").hidden = true;
+    document.querySelector("#entries").hidden = false;
+    messageBox.textContent = records.length ? "" : "Список пуст";
+    for (const text of records) {
+      const open = document.createElement("button");
+      open.textContent = text;
+      open.onclick = () => {
+        document.querySelector("#entries").hidden = true;
+        document.querySelector("#editor").hidden = false;
+        field.value = text;
+        field.readOnly = submitButton.disabled = true;
+      };
+      list.appendChild(document.createElement("li")).appendChild(open);
+    }
+  };
+  document.querySelector("#reset").onclick = async () => {
+    if ((await fetch("/records", { method: "DELETE" })).ok) location.reload();
+  };
+</script>
+</html>

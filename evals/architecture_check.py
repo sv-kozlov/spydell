@@ -21,7 +21,7 @@ SYSTEM_TEMP = tempfile.gettempdir()
 SOURCE = Path(__file__).resolve().parents[1]
 MAIN = {"spydell", "spydell-plan", "spydell-spec", "spydell-implement", "spydell-verify"}
 SPECIALISTS = {"spydell-" + s for s in (
-    "grilling", "glossary", "roadmap", "spec-review", "qa", "ui-design", "ui-review",
+    "grilling", "interviewer", "glossary", "roadmap", "spec-review", "qa", "ui-design", "ui-review",
     "pencil", "critic", "retro", "architecture",
 )}
 RETIRED = {"spydell-" + s for s in ("ai-agents", "evaluator", "systems", "triz", "unslop")}
@@ -195,12 +195,12 @@ def browser(root, skill, original):
 def profiles(root, skill, example):
     refs = skill.parent / "spydell/references"
     lead = (refs.parent / "SKILL.md").read_text()
-    assert "Короткий путь" in lead and "references/profiles.md" in lead
+    assert "Short path" in lead and "references/profiles.md" in lead
     assert "../spydell/references/profiles.md" in (skill.parent / "spydell-spec/SKILL.md").read_text()
     profiles_text = (refs / "profiles.md").read_text()
     assert "../../spydell-architecture/SKILL.md" in profiles_text
     direct = (skill / "SKILL.md").read_text()
-    assert "без записи" in direct and "другого проекта" in direct
+    assert "without writing files" in direct and "maps from other projects" in direct
     model = root / "shop.arch"
     other = root.parent / "foreign" / "shop.arch"
     other.parent.mkdir(exist_ok=True)
@@ -331,11 +331,20 @@ def guides(root, cli):
         assert report["complete"] and not report["authorized"]
         pages = {Path(h["path"]).name for h in report["hits"]}
         for hit in report["hits"]:
-            assert hit["text"] in (root / hit["path"]).read_text()
+            text = hit["text"]
+            assert text in (SOURCE / hit["path"]).read_text()
+            # Standalone installation relocates exactly these two CLI manuals.
+            for name in ("reader.md", "review.md"):
+                link = f"](../../../docs/{name}"
+                if link in text:
+                    manual = root / "skills/spydell/docs" / name
+                    assert manual.is_file() and manual.resolve() == manual
+                    text = text.replace(link, f"](../docs/{name}")
+            assert text in (root / hit["path"]).read_text()
         if key == "spacing":
             assert pages == {"entry.md", "execution.md"}
         elif key == "debt":
-            assert any("## Архитектурный долг" in h["text"] for h in report["hits"])
+            assert any("## Architectural debt" in h["text"] for h in report["hits"])
         else:
             assert {"profiles.md", f"profiles-{key}.md"} <= pages
             assert any("../../spydell-architecture/SKILL.md" in h["text"] for h in report["hits"])
@@ -385,7 +394,7 @@ def main():
             assert info == reference, mode
             save(root / "profiles.json", profiles(services, skill, original))
             guide = root / "skills/spydell/references/verification.md"
-            assert "Архитектурный долг" in guide.read_text()
+            assert "## Architectural debt" in guide.read_text()
             if args.cli:
                 guides(root, args.cli.resolve())
         print(mode, sorted(names), len(info["files"]), "generated files", flush=True)

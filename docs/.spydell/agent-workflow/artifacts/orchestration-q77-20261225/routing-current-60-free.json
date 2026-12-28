@@ -1,0 +1,56 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "models_used": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "accuracy": 0.9,
+  "answered": 60,
+  "total": 60,
+  "misses": [
+    {
+      "prompt": "Уточни у меня правила работы без сети. Сначала разберём мой опыт, потом выберем поведение.",
+      "expect": "spydell-grilling",
+      "got": "spydell-interviewer",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "По открытым пакетам OpenSpec спланируй следующую волну и выбери, какую проверку начать первой.",
+      "expect": "spydell-plan",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Примени редактуру Spydell к README для пользователя, сохрани точные коды ошибок.",
+      "expect": "spydell",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Заверши изменение Spydell, синхронизируй спецификации без архивирования.",
+      "expect": "spydell",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Проверь готовые компонентные токены Select: оси, состояния и ссылки на алиасы. Покажи расхождения.",
+      "expect": "spydell-ui-review",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    },
+    {
+      "prompt": "Проверь в checkout.pen, сохранилась ли связь кнопки с общей библиотекой .lib.pen.",
+      "expect": "spydell-pencil",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    }
+  ]
+}

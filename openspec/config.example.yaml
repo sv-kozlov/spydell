@@ -13,6 +13,12 @@ context: |
   When CONSTRAINTS.md exists it is the project's engineering bar: designs and tasks respect it and never lower it silently.
   File existence, completed task boxes and OpenSpec validation do not establish wave acceptance.
   Dependent next-wave specs remain provisional until predecessor implementation and evidence are reviewed.
+  Commit the ignore rules from spydell init once. Spydell binds each clean planning worktree or branch on first use.
+  Preserve local edits and recovery files. Resolve conflicts in the original worktree before retrying.
+  Version .gitignore, docs/product-map.md and project documents under docs/.spydell/ including selected evidence.
+  Keep .resources.lock, .transaction.json, .transaction-* and .worktree.json in docs/.spydell/ local.
+  Generated docs/.spydell/*/dashboard.html and dashboard.json stay local unless the project versions them.
+  Finish recovery in the original worktree and branch before switching. Never copy a document tree across worktrees.
 
 rules:
   proposal:
@@ -23,6 +29,8 @@ rules:
       For each predecessor, name the required outcome, reason, readiness evidence and whether it blocks
       implementation, integration or release. Distinguish verified baseline from proposed active changes.
   specs:
+    - >-
+      Plan checks using skills/spydell/references/test-strategy.md and trace each example to its expected outcome.
     - >-
       Describe observable behavior, rules, applicable alternatives, errors and acceptance scenarios before
       selecting implementation mechanisms. Trace requirements to accepted outcomes or decisions.
@@ -41,7 +49,7 @@ rules:
       Link implementation groups to scenarios, dependencies and completion evidence. Include their own tests and
       docs. Separate build, integration and release order.
     - >-
-      Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="пункты приёмки в плане".
+      Plan acceptance tasks using Spydell MCP ask source=guide, action=verify, question="acceptance items in the plan".
     - >-
       Keep archive as an untracked follow-up, not a checkbox required before archive.
 
@@ -93,8 +101,9 @@ operations:
     guidance:
       - >-
         Before archiving, obtain Spydell's verification and finish rules through MCP ask with source=guide,
-        question="сверка" and action=verify, then action=finish. Call MCP execute with operation=action for verify and finish on the current
-        change, including the verified build when known. Compare with the actual baseline, scenarios and evidence;
+        question="сверка" and action=verify, then action=finish. Call MCP execute twice with operation=action.
+        In arguments pass the current change and action=verify, then the same change and action=finish.
+        Include the verified build in arguments when known. Compare with the actual baseline, scenarios and evidence;
         a formal result does not authorize archive.
         If the utility is unavailable, report the missing check and keep dependent archive work pending.
       - >-

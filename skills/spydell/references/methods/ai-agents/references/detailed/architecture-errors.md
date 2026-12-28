@@ -1,5 +1,5 @@
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task marked “read the detailed level”, or when the same gate fails twice.
 
-# Режимы сбоев агентной траектории
+# Failure modes in an agent’s sequence of actions
 
-Проверь сбои понимания цели, выбора инструмента, полноты данных, сохранения ограничения, порядка шагов, проверки и завершения.
+Check for failures in understanding the goal, selecting a tool, obtaining complete data, retaining a constraint, ordering steps, verifying and finishing.

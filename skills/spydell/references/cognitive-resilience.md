@@ -1,46 +1,46 @@
-# Когнитивная устойчивость при ИИ и автоматизации
+# Cognitive resilience with AI and automation
 
-Применяй этот модуль, когда проект передаёт ИИ или автоматизации существенные решения, знания, диагностику либо операции. Масштаб проверки зависит от критичности и последствий отказа.
+Apply this module when a project delegates important decisions, knowledge, diagnosis or operations to AI or automation. Scale the review to the criticality of the work and the consequences of failure.
 
-Сначала установи форму делегирования: инструмент предлагает варианты, усиливает работу человека, самостоятельно выполняет задачу под проверкой или заменяет человеческий контур целиком. Не приравнивай использование инструмента к утрате навыка; ищи конкретный механизм изменения практики, контроля и ответственности.
+First determine the form of delegation. Does the tool propose options, augment human work, complete a task independently under review or replace the human process entirely? Tool use alone does not establish skill loss. Look for a specific mechanism that changes practice, control and responsibility.
 
-## Контур человеческого контроля
+## Human oversight
 
-Проверь не наличие формального «человека в контуре», а его реальную способность:
+Go beyond the formal presence of a “human in the loop”. Check whether that person actually has the following capabilities.
 
-- обладать достаточной предметной компетенцией;
-- получать независимые сигналы и исходные данные;
-- распознавать правдоподобную ошибку или систематическое смещение;
-- иметь время, полномочия и стимул не согласиться;
-- остановить, переопределить или обжаловать решение;
-- отвечать за окончательный выбор.
+- Sufficient domain expertise.
+- Access to independent signals and raw data.
+- Ability to recognize a plausible error or systematic bias.
+- Time, authority and incentive to disagree.
+- Ability to stop, override or appeal a decision.
+- Accountability for the final choice.
 
-## Сохраняемая компетенция
+## Skills to retain
 
-Определи, какие навыки перестанут регулярно упражняться, насколько они критичны и каковы последствия их ослабления. Зафиксируй минимальный уровень человеческой компетенции, владельцев знания, обучение, ротацию, тренировки и проверку квалификации. Не предполагай, что любой делегированный навык обязательно нужно сохранять.
+Identify which skills people will stop practicing regularly, how critical those skills are and the consequences if they weaken. Record the minimum level of human competence, knowledge owners, training, rotation, drills and proficiency checks. Decide which delegated skills need to be retained on a case-by-case basis.
 
-## Отказ и восстановление
+## Failure and recovery
 
-Проверь обнаружение ошибки, задержку перехвата управления, режим ограниченной функциональности, независимые резервные входы, ручной или альтернативный процесс, восстановление данных и состояния, доступность архитектурного знания и регулярные учения. Штатная доступность инструмента не доказывает способность пережить его неверную работу.
+Check error detection, delay before a human can take control, degraded operation, independent backup inputs, a manual or alternative process, data and state recovery, access to architectural knowledge and regular drills. Normal tool availability cannot establish the ability to withstand incorrect operation.
 
-## Контакт с реальностью
+## Reality check
 
-Отдели текстовую убедительность от локальной работоспособности. Требуй прототип, пилот, измерение или наблюдение в условиях, близких к применению, когда поведение и осуществимость неизвестны. Предварительно определи критерии продолжения, изменения и остановки.
+Distinguish persuasive text from performance in the local environment. When behavior and feasibility are unknown, require a prototype, pilot, measurement or observation under conditions close to actual use. Define criteria for continuing, changing and stopping in advance.
 
-## Происхождение знания и разнообразие
+## Knowledge provenance and diversity
 
-- Если сгенерированные результаты возвращаются в обучение, оценку, исследование или доказательную базу, проверь происхождение данных, независимую реальную опору, загрязнение и сохранение редких случаев.
-- Для поиска и инноваций оценивай не только среднее качество идей, но и разнообразие. При необходимости сначала получи независимые варианты от разных людей или методов, затем своди их.
-- Проверь зависимость от единственного поставщика, модели или узкой группы экспертов, передачу знаний и способность сопровождать систему после смены людей или инструмента.
+- If generated results feed back into training, evaluation, research or the evidence base, check data provenance, independent grounding in real observations, contamination and retention of rare cases.
+- For exploration and innovation, assess the diversity of ideas alongside average quality. When needed, first obtain independent options from different people or methods, then synthesize them.
+- Check dependence on one provider, model or small group of experts, knowledge transfer and the ability to maintain the system after a change of personnel or tools.
 
-## Дисциплина утверждений
+## Standards for claims
 
-Не встраивай как факты неизбежную деградацию интеллекта, неспособность ИИ создавать новое, обязательный коллапс науки, фиксированные доли «интеллектуальной элиты» или биологическую редукцию мозга. Это спекулятивные сценарии без универсальной опоры.
+Treat inevitable intellectual decline, AI’s inability to create anything new, inevitable collapse of science, fixed proportions of an “intellectual elite” and biological shrinkage of the brain as speculative scenarios. They lack universal support and must not be presented as facts.
 
-Различай:
+Distinguish the following categories.
 
-- подтверждённый риск: автоматизационная предвзятость, необходимость надзора, восстановления и реальной проверки;
-- контекстную гипотезу: утрата конкретного навыка, сужение разнообразия, концентрация экспертизы;
-- спекуляцию: универсальный или неизбежный долгосрочный исход.
+- Established risk — automation bias and the need for oversight, recovery and real-world verification.
+- Context-dependent hypothesis — loss of a particular skill, reduced diversity or concentration of expertise.
+- Speculation — a universal or inevitable long-term outcome.
 
-Для гипотезы указывай механизм, временной горизонт, условия истинности, контрсценарий, наблюдаемые сигналы и способ проверки.
+For a hypothesis, specify the mechanism, time horizon, conditions under which it holds, counter-scenario, observable signals and verification method.

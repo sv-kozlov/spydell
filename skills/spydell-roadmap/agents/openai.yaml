@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell Roadmap"
-  short_description: "Эпики, зависимости и волны реализации"
-  default_prompt: "Используй $spydell-roadmap для построения волн и зависимостей по согласованным требованиям."
+  short_description: "Plan epics, dependencies and delivery waves"
+  default_prompt: "Use $spydell-roadmap. Group the agreed requirements into delivery waves and map their dependencies."

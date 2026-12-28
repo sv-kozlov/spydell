@@ -1,14 +1,14 @@
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task marked “read the detailed level”, or when the same gate fails twice.
 
-# Подробный рабочий цикл Spydell Critic
+# Detailed Spydell Critic workflow
 
-При самостоятельном запуске начни с короткой карты разбора: сильнейшая версия идеи, затем попытка опровержения, затем дефекты по важности и вердикт; назови, что потребуется от владельца. Во встроенном режиме карту даёт ведущий.
+When invoked independently, start with a short outline of the critique. Present the strongest version of the idea first, then the attempted refutation, defects ranked by importance, and the verdict. State what you need from the owner. When embedded, use the lead's outline.
 
-1. Зафиксируй проверяемую версию проблемы, предложения, требований и заявленных границ.
-2. Построй сильнейшую разумную версию идеи: цель, механизм, доказательства, ограничения и ожидаемый результат. Получи подтверждение только если реконструкция существенно неоднозначна.
-3. Для проверки методики испытаний, автоматизации или динамики выбери нужный раздел [библиотеки](../../../spydell/references/methods/index.md). При выходе за рамки сообщи ведущему о недостающей проверке.
-4. Выполни протокол из [critic-method.md](../critic-method.md): контргипотезы, граничные условия, чувствительность, каскады отказов, стимулы, альтернативы, критерии опровержения и синтез ремонта. До вывода «нужен новый API» или «решение невозможно» проверь доступные API, локальные расширения, разрешённый доступ к данным и аналогичные реализации.
-5. Раздели дефекты на фатальные, существенные и исправимые. Не смешивай дефект идеи с нехваткой сведений.
-6. Для каждого решающего дефекта предложи лестницу вариантов: удаление или упрощение, если цель сохраняется; локальный ремонт в принятых границах; минимальное изменение архитектуры или области; явное принятие риска с эксплуатационными ограничениями. Включай только жизнеспособные варианты и называй их цену и остаточный риск. Если ремонта нет, докажи почему.
-7. Проверь собственную критику на: ложный баланс; придирки без влияния на решение; двойные стандарты; игнорирование сильных доказательств; преждевременное объявление дефекта фатальным при наличии пропорционального обхода.
-8. Запиши канонический результат в `critique.md`, не переписывая исходные документы. Если критик ведущий, добавь в `map.md` специализированное критическое заключение, не меняя общий вердикт существующей работы; во встроенном режиме верни ведущему краткое заключение и ссылку. Заканчивай ответ строкой «Не проверено: …».
+1. Record the version of the problem, proposal, requirements, and stated boundaries under review.
+2. Reconstruct the strongest reasonable version of the idea, covering its goal, mechanism, evidence, constraints, and expected outcome. Seek confirmation only if the reconstruction is materially ambiguous.
+3. To examine test methodology, automation, or dynamics, select the relevant section of the [library](../../../spydell/references/methods/index.md). If a check falls outside scope, notify the lead of the gap.
+4. Follow [critic-method.md](../critic-method.md). Examine counterhypotheses, boundary conditions, sensitivity, cascading failures, incentives, alternatives, refutation criteria, and potential repairs. Before concluding that a new API is necessary or a solution is impossible, check available APIs, local extensions, authorized data access, and similar implementations.
+5. Classify defects as fatal, material, or fixable. Keep missing information separate from defects in the idea.
+6. For each decisive defect, consider removal or simplification if the goal survives, local repair within accepted boundaries, the smallest change to architecture or scope, then explicit risk acceptance with operational constraints. Include only viable options, stating their cost and residual risk. If no repair exists, demonstrate why.
+7. Check your critique for false balance, objections that cannot affect the decision, double standards, disregard for strong evidence, and premature fatal verdicts where a proportionate workaround exists.
+8. Record the canonical result in `critique.md` and leave the source documents intact. When leading, add a specialist critique conclusion to `map.md` and preserve the overall verdict of the existing work. When embedded, return a brief conclusion and a link to the lead. End with a final “Unverified: …” line in the user’s language.

@@ -1,0 +1,265 @@
+{
+  "installed_build": "b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+  "plan_revision": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4",
+  "wheel_delta": [
+    "spydell/assignment_skills/spydell-interviewer.md"
+  ],
+  "architecture": {
+    "wheel_sha256": "d0fac45dd4741fc0f8dd26053efe1578b4f30adde26c98953e8ab88ec2188e01",
+    "verified_files": 132,
+    "payload_sha256": "d392c8c2593a97107ebd6c9904f54138ae6595cd8b268d86cb7783b6427d4ebb",
+    "arch": {
+      "base": {
+        "skills": [
+          "spydell",
+          "spydell-ai-agents",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-evaluator",
+          "spydell-grilling",
+          "spydell-pencil",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec-review",
+          "spydell-systems",
+          "spydell-triz",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-unslop"
+        ],
+        "matches_r9": false,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      },
+      "clean": {
+        "skills": [
+          "spydell",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-glossary",
+          "spydell-grilling",
+          "spydell-implement",
+          "spydell-interviewer",
+          "spydell-pencil",
+          "spydell-plan",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec",
+          "spydell-spec-review",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-verify"
+        ],
+        "matches_r9": true,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "profiles": {
+            "sha256": "a7a4963cdea750b75de95221827c2b04433efa55e325de7b51f842a0cf631046",
+            "prior_equal": true
+          },
+          "guides": {
+            "sha256": "0122af9275cdab8828129fbef0e0f0fc00199bc21c6c4c960dc70f15f488753f",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      },
+      "updated": {
+        "skills": [
+          "spydell",
+          "spydell-architecture",
+          "spydell-critic",
+          "spydell-glossary",
+          "spydell-grilling",
+          "spydell-implement",
+          "spydell-interviewer",
+          "spydell-pencil",
+          "spydell-plan",
+          "spydell-qa",
+          "spydell-retro",
+          "spydell-roadmap",
+          "spydell-spec",
+          "spydell-spec-review",
+          "spydell-ui-design",
+          "spydell-ui-review",
+          "spydell-verify"
+        ],
+        "matches_r9": true,
+        "comparisons": {
+          "evidence": {
+            "sha256": "5a2fe9a8affcfdbbbc5f5fee90146b2377c6cebc7b8f754a0a8ef986a189ca20",
+            "prior_equal": true
+          },
+          "profiles": {
+            "sha256": "a7a4963cdea750b75de95221827c2b04433efa55e325de7b51f842a0cf631046",
+            "prior_equal": true
+          },
+          "guides": {
+            "sha256": "0122af9275cdab8828129fbef0e0f0fc00199bc21c6c4c960dc70f15f488753f",
+            "prior_equal": true
+          },
+          "release": {
+            "sha256": "7c468878ccde296d2c05e1718e572926b8fea0658da0e1630d16974739c099a3",
+            "prior_equal": true
+          },
+          "no-base": {
+            "sha256": "b2fb6c4e782b282ba70ef044ae555019097385a8388b1ad876eecb7aa6f213fe",
+            "prior_equal": true
+          }
+        }
+      }
+    }
+  },
+  "replay": {
+    "user": {
+      "update": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "b209b55111b8eadc8a992825550ae486e05193005909a1df7d43f3553e0c31c6",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "blocked",
+          "step": "blocked",
+          "revision": "b209b55111b8eadc8a992825550ae486e05193005909a1df7d43f3553e0c31c6",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      },
+      "rollback1": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "2cb19db4b7c992f21c61de864f029eaefafd7385482f8a876e8b1180cc88409c",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "blocked",
+          "step": "blocked",
+          "revision": "2cb19db4b7c992f21c61de864f029eaefafd7385482f8a876e8b1180cc88409c",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      }
+    },
+    "system": {
+      "update": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "fc65eb4265a44595be7ef4ae9c1712bf2f453042d83099f27d0974768fe17bc2",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "blocked",
+          "step": "blocked",
+          "revision": "fc65eb4265a44595be7ef4ae9c1712bf2f453042d83099f27d0974768fe17bc2",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      },
+      "rollback1": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "1fa907d2bb5477b7f0b465311493263d33b5b3658bf5b5720cfe519f12421f83",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "blocked",
+          "step": "blocked",
+          "revision": "1fa907d2bb5477b7f0b465311493263d33b5b3658bf5b5720cfe519f12421f83",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      }
+    },
+    "contract": {
+      "update": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "d267f95def6ea5f17cf479eb7a947184fdca2d825d4c7969e6db3040316a7d06",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "spec",
+          "step": "spec",
+          "revision": "d267f95def6ea5f17cf479eb7a947184fdca2d825d4c7969e6db3040316a7d06",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      },
+      "rollback1": {
+        "dependencies": {
+          "identical": true,
+          "original_step": null,
+          "step": null,
+          "revision": "0aea1db195d45cff3bdaea36306b5b077ed3cdff5d25cb585439335d48397f0a",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        },
+        "next": {
+          "identical": true,
+          "original_step": "spec",
+          "step": "spec",
+          "revision": "0aea1db195d45cff3bdaea36306b5b077ed3cdff5d25cb585439335d48397f0a",
+          "equal_ready": true,
+          "equal_candidates": true,
+          "authorized": false
+        }
+      }
+    }
+  }
+}

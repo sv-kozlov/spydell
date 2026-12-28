@@ -7,13 +7,90 @@ from .actions import GUIDES
 from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
 from .state import identifier
 
+if (Path(__file__).parent / "question_plan.py").is_file():
+    from . import question_plan
+else:
+    from skills.spydell.scripts import questions as question_plan
+
 TEXT = {"type": "string", "minLength": 1}
 FLAG = {"type": "boolean"}
 VIEWS = ("matrix", "report", "context", "handoff")
+POSITIVE = {"type": "integer", "minimum": 1}
+STEP_LIST = {"type": "array", "items": {"oneOf": [
+    TEXT, {"type": "array", "items": TEXT, "minItems": 1},
+]}}
+PRESENTATION = {
+    "type": "string", "enum": list(question_plan.PRESENTATION_LIMIT),
+    "description": "Choose voice for audio only, comparison for visual choices, prototype for hands-on trials, or animation for motion. Use shared for one visual per group, diagram for one per question, or text for no visuals.",
+}
+PLAN = {
+    "type": "object", "additionalProperties": False, "minProperties": 1,
+    "description": "Preview question_plan without writing files. Supply groups and known limits for sizing. Check joined_before against the request for groups sharing a message.",
+    "properties": {
+        "visible_limit": {**POSITIVE, "description": "Screen capacity, only when specified as a number"},
+        "limit": {**POSITIVE, "description": "Maximum questions per message requested by the user"},
+        "presentation": {**PRESENTATION, "description": "Default presentation for all groups. " + PRESENTATION["description"]},
+        "visual_id": {**TEXT, "description": "Use with shared when one visual applies to the whole series."},
+        "groups": {"type": "array", "minItems": 1,
+                   "description": "Supply groups in order. A new group can share a message. Specify count, difficulty and any change in presentation.",
+                   "items": {
+            "type": "object", "additionalProperties": False, "required": ["difficulty"],
+            "properties": {
+                "count": {**POSITIVE, "maximum": 10000, "description": "Number of independent answers. Count a shared choice once."},
+                "limit": {**POSITIVE, "description": "Limit for this group only"},
+                "break_before": {"type": "boolean", "description": "Set on the group after a required message break. A change in difficulty alone does not require a break."},
+                "difficulty": {"type": "string", "enum": list(question_plan.LIMIT)},
+                "presentation": PRESENTATION,
+                "visual_id": {**TEXT, "description": "For shared only. Use the same ID for the same visual across groups and a new ID for a different visual."},
+            },
+        }},
+        "checks": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": False, "required": ["expected", "actual"],
+            "properties": {"expected": STEP_LIST, "actual": STEP_LIST},
+        }},
+        "colors": {"type": "array", "minItems": 1, "items": {
+            "type": "array", "minItems": 2, "maxItems": 2,
+            "items": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+        }},
+        "review": {"type": "object", "additionalProperties": False, "required": ["draft"],
+                   "description": "Flag wording for manual review of the draft. This check cannot establish meaning or authorship.",
+                   "properties": {"draft": {"type": "string", "minLength": 1, "maxLength": 20000}}},
+    },
+}
+TEST_OPERATIONS = {
+    "test_query": {
+        "plan": ("", "base suite view"),
+        "publish": ("build revision selection","review"),
+        "report": ("build","source case selection"),
+        "inventory": ("","base"),
+        "retest": ("from_build build run_id attempt_id owner defect","base"),
+        "sync": ("","path revision"),
+        "status": ("", "build selection request_id source case"),
+        "render": ("", "case suite recipient session previous limit restore_context format"),
+    },
+    "test_record": {"publish": ("build revision selection expected","review"),
+                    "sync": ("revision","path"),
+                    "reconcile": ("request_id lease version actor proof outcome cleanup",""), "record": ("build revision path", ""), "import": ("build revision source path", "format run_id environment")},
+}
+
+
+def testing_schema(operations):
+    keys = set(" ".join(" ".join(fields) for fields in operations.values()).split())
+    types = {"version":POSITIVE, "limit": POSITIVE, "restore_context": FLAG}
+    return {"type": "object", "additionalProperties": False, "required": ["operation","change"],
+            "properties": {"change": TEXT, "operation":{"type":"string","enum":list(operations)},
+                           **{key:types.get(key,TEXT) for key in sorted(keys)}}}
+
+
+RUN_FIELDS = "change revision build suite environment request_id".split()
 SCHEMAS = {
+    "test_run": {"type":"object", "additionalProperties":False, "required":RUN_FIELDS,
+                 "properties":{key:TEXT for key in RUN_FIELDS}},
+    **{tool:testing_schema(ops) for tool,ops in TEST_OPERATIONS.items()},
     "init": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
     "ids_export": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
-    "config_check": {"type": "object", "additionalProperties": False, "properties": {}, "required": []},
+    "config_check": {"type": "object", "additionalProperties": False, "required": [],
+                     "properties": {"bundle": {**FLAG, "description": "Check shared bundle history and limits before preparing resources."}}},
     "bundle_create": {"type": "object", "additionalProperties": False, "required": ["change", "resources", "matrix"],
                       "properties": {"change": TEXT, "resources": {"type": "array", "items": {"type": "object"}},
                                      "matrix": {"type": "array", "items": {"type": "object"}}}},
@@ -34,7 +111,7 @@ SCHEMAS = {
             "history": FLAG,
             "full": FLAG,
             "defer_evidence": FLAG,
-            "include_evidence": {**FLAG, "description": "Прочитать источники spydell:evid при поиске"},
+            "include_evidence": {**FLAG, "description": "Read spydell:evid sources during search"},
             "paths": {"type": "array", "items": TEXT},
             "session": TEXT,
             "recipient": TEXT,
@@ -51,7 +128,7 @@ SCHEMAS = {
         "type": "object",
         "additionalProperties": False,
         "required": ["operation"],
-        "if": {"properties": {"operation": {"enum": ["next", "questions", "glossary"]}}},
+        "if": {"properties": {"operation": {"enum": ["next", "questions", "question_plan", "glossary"]}}},
         "else": {"required": ["change"]},
         "properties": {
             "operation": {
@@ -65,26 +142,28 @@ SCHEMAS = {
                     "action",
                     "incoming",
                     "questions",
+                    "question_plan",
                     "resource",
                     "resource_edit",
                     *VIEWS,
                 ],
             },
-            "domain": {**TEXT, "description": "Имя контекста GLOSSARY-MAP.md для glossary без пакета"},
+            "domain": {**TEXT, "description": "Context name in GLOSSARY-MAP.md for glossary without a change"},
             "brief": {
                 **TEXT,
-                "description": "Цель для краткой сверки проекта до утверждения очереди",
+                "description": "Goal for a quick project check before priorities are approved",
             },
-            "profiles": {**PROFILE_LIST, "description": "Профили поручения для context или handoff"},
-            "include_instructions": {**FLAG, "description": "Вложить инструкции вместо одних ссылок"},
-            "restore_context": {**FLAG, "description": "Восстановить context или handoff после сжатия, даже если передана прежняя версия"},
-            "goal": {**TEXT, "description": "Текущая цель поручения для context или handoff"},
-            "criterion": {**TEXT, "description": "Как проверить результат поручения"},
-            "constraints": {**TEXT, "description": "Ограничения текущего поручения"},
+            "profiles": {**PROFILE_LIST, "description": "Assignment profiles for context or handoff"},
+            "include_instructions": {**FLAG, "description": "Include the instructions along with their references"},
+            "restore_context": {**FLAG, "description": "Restore context or handoff after compaction even if a previous version was supplied"},
+            "goal": {**TEXT, "description": "Current assignment goal for context or handoff"},
+            "criterion": {**TEXT, "description": "How to verify the assignment result"},
+            "constraints": {**TEXT, "description": "Constraints on the current assignment"},
             "change": TEXT,
             "action": {"type": "string", "enum": [*GUIDES, "plan"]},
             "paths": {"type": "array", "items": TEXT},
-            "question": {**TEXT, "description": "Готовый текст вопроса для записи"},
+            "plan": PLAN,
+            "question": {**TEXT, "description": "Final question text to record"},
             "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                 "required": ["label", "target", "type"], "properties": {
                     "label": TEXT, "target": TEXT,
@@ -95,7 +174,7 @@ SCHEMAS = {
                         "required": ["label", "target", "type"], "properties": {
                             "label": TEXT, "target": TEXT,
                             "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}}}}},
-            "resource": {"type": "object", "description": "Запись задачи, требования или проверки",
+            "resource": {"type": "object", "description": "Task, requirement or check record",
                 "required": ["kind", "path"], "additionalProperties": False,
                 "properties": {"kind": {"type": "string", "enum": ["task", "requirement", "qa"]},
                     "path": TEXT, "section": TEXT, "title": TEXT, "text": TEXT,
@@ -148,6 +227,18 @@ def validate(name, args):
             raise ValueError(f"Недопустимый параметр {option}")
         if "enum" in field and value not in field["enum"]:
             raise ValueError(f"Неизвестное значение {option}")
+    if name == "test_run":
+        identifier(args["change"])
+        return
+    if name in TEST_OPERATIONS:
+        if args["operation"]=="status":
+            if bool(args.get("build")) == bool(args.get("request_id")) or ("request_id" in args and {"selection","source","case"} & args.keys()):
+                raise ValueError("Укажите сборку либо исходный request_id")
+        needed, options = TEST_OPERATIONS[name][args["operation"]]
+        required = {"change","operation",*needed.split()}
+        if not required <= args.keys() <= required.union(options.split()):
+            raise ValueError("Пропущенные или лишние параметры операции")
+        return
     if name == "execute":
         op = args["operation"]
         if "brief" in args and (op != "next" or "change" in args):
@@ -158,6 +249,12 @@ def validate(name, args):
             raise ValueError("Для критерия и ограничений укажите goal или brief")
         if "domain" in args and (op != "glossary" or "change" in args):
             raise ValueError("Укажите domain только для glossary без пакета")
+        if op == "question_plan":
+            if set(args) != {"operation", "plan"}:
+                raise ValueError("Для question_plan передайте только объект plan")
+            return
+        if "plan" in args:
+            raise ValueError("plan доступен только для question_plan")
         if op not in ("next", "questions", "glossary") and "change" not in args:
             raise ValueError("Укажите пакет через --change")
         if op == "questions":

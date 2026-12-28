@@ -1,0 +1,484 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "opencode-go/subq-savant-1.4-free"
+  ],
+  "models_used": [],
+  "accuracy": 0.0,
+  "answered": 0,
+  "total": 59,
+  "misses": [
+    {
+      "prompt": "Проведи ревью готового пакета Spydell. Сверь изменения кода с требованиями и результатами QA. Дай заключение о приёмке.",
+      "expect": "spydell-verify",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь, что у реализации R20 есть доказательства по каждому сценарию. Собери итог по сборке без правок.",
+      "expect": "spydell-verify",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "До начала реализации проверь план задач, спецификацию OpenSpec и принятые решения на противоречия.",
+      "expect": "spydell-spec-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "После волны проверь, нужно ли менять требования и план следующего этапа с учётом кода и найденных дефектов.",
+      "expect": "spydell-spec-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Повтори пользовательские сценарии приемки на копии CARDIO. Воспроизведи сбои и запиши фактическое поведение.",
+      "expect": "spydell-qa",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проведи ревью экрана выбора прибора по утверждённому макету и снимку сборки.",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь предметный словарь. Раздели разные значения слова «запись» в двух областях и сверь синонимы.",
+      "expect": "spydell-glossary",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проведи стресс-тест предпосылок RFC и покажи пример, который опровергает идею.",
+      "expect": "spydell-critic",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Уточни у меня правила работы без сети. Сначала разберём мой опыт, потом выберем поведение.",
+      "expect": "spydell-grilling",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Мне тяжело отвечать на длинные анкеты. Подстрой темп и тон интервью под меня, дай время на обдумывание.",
+      "expect": "spydell-interviewer",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "По ходу беседы замечай неожиданные цели и идеи и сверяй со мной, правильно ли понял их смысл.",
+      "expect": "spydell-interviewer",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Разбери ответы из расшифровки голосового интервью. Где респондент поправил себя и что нужно переспросить?",
+      "expect": "spydell-interviewer",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сделай ревью изменений относительно коммита по стандартам репозитория и постановке исходной задачи методом Matt Pocock.",
+      "expect": "code-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Оцени качество кода этого diff, найди избыточную сложность и риск под нагрузкой.",
+      "expect": "ponytail-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "По открытым пакетам OpenSpec спланируй следующую волну и выбери, какую проверку начать первой.",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сформируй предметный глоссарий Spydell до подготовки спецификации. Разбери синонимы и запиши термины в GLOSSARY.md.",
+      "expect": "spydell-glossary",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Уточни границы понятий «счёт» и «платёж» в словаре проекта на примерах из кода.",
+      "expect": "spydell-glossary",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Спланируй ближайший рабочий цикл по текущим пакетам OpenSpec. Какая задача первой даст работающий результат и что можно делать параллельно?",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Спланируй и выполни ближайший цикл по текущим пакетам OpenSpec. Выбери первый MVP, реализуй его и проверь поведение в браузере.",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проведи пользовательское тестирование собранной страницы. Встроенный браузер не запускается. Проверь чтение с телефона и навигацию с клавиатуры другим доступным способом.",
+      "expect": "spydell-qa",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "В проекте несколько инициатив и эпиков. Расставь приоритеты уже открытых задач по цели проекта. Ничего не меняй.",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Что делать дальше по утверждённой очереди проекта OpenSpec? Какие ветки сейчас заблокированы?",
+      "expect": "spydell-plan",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Примени редактуру Spydell к README для пользователя, сохрани точные коды ошибок.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проведи системный анализ очереди с повторными запросами.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Нужна оценка полезности пилота с учётом полной стоимости.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Нужно проектирование агентных систем для обработки заявок с контролем человека.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Чем быстрее фиксируем запись, тем выше риск потери подтверждённых данных. Как сохранить оба свойства?",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Обнови связанные документы пакета OpenSpec после изменения решения, код не трогай.",
+      "expect": "spydell-spec",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Составь tasks.md с прямыми зависимостями для согласованного изменения.",
+      "expect": "spydell-spec",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Реализуй по плану Spydell задачу 2.3 из пакета export и проверь результат.",
+      "expect": "spydell-implement",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь готовую реализацию пакета Spydell по коду, спецификациям и QA без архива.",
+      "expect": "spydell-verify",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Заверши изменение Spydell, синхронизируй спецификации без архивирования.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Примени именно openspec-new-change для каркаса audit.",
+      "expect": "openspec-new-change",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Построй C4 по коду, покажи потребителей модуля и проверь запрет импорта через Easement.",
+      "expect": "spydell-architecture",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Есть идея сервиса записи к врачу для небольших клиник, помоги продумать замысел.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Добавь в приложение экспорт отчётов в PDF — сначала нужна спека.",
+      "expect": "spydell-spec",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Разнеси наш RFC о переходе на Kafka: где он развалится?",
+      "expect": "spydell-critic",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Разбей согласованные требования на срезы и волны с зависимостями.",
+      "expect": "spydell-roadmap",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь specs и roadmap на согласованность перед реализацией второй волны.",
+      "expect": "spydell-spec-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Опиши по снимку и библиотеке компонентов экран для фронтенда. Покажи вложенность, общую панель и её слоты.",
+      "expect": "spydell-ui-design",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Обнови индекс нашей дизайн-системы: добавились токен и вариант компонента.",
+      "expect": "spydell-ui-design",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Подготовь компонентные токены для Input из утверждённого макета и каталога алиасов.",
+      "expect": "spydell-ui-design",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проведи ревью макета перед передачей: где визуальная группировка расходится с деревом?",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сверь экран сборки с утверждённым макетом и покажи визуальные расхождения.",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь готовые компонентные токены Select: оси, состояния и ссылки на алиасы. Покажи расхождения.",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Открой ui/checkout.pen в Pencil, поменяй подпись одного экземпляра кнопки и сохрани документ.",
+      "expect": "spydell-pencil",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Проверь в checkout.pen, сохранилась ли связь кнопки с общей библиотекой .lib.pen.",
+      "expect": "spydell-pencil",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сверь DESIGN.md с библиотекой ui.lib.pen, примени утверждённые токены и собери в Pencil отдельный фрейм дизайн-системы.",
+      "expect": "spydell-pencil",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сверь экран сборки с приложенным снимком из Pencil и покажи визуальные расхождения.",
+      "expect": "spydell-ui-review",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Составь тест-кейсы для пользовательского тестирования волны 2 и прогони их по сборке.",
+      "expect": "spydell-qa",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Почисти этот отчёт для заказчика от канцелярита и машинного стиля.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Волна закончилась, я дважды поправлял агента — разбери уроки.",
+      "expect": "spydell-retro",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Нужен ли нам ИИ-агент для разбора входящих заявок или хватит правил и скрипта?",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Как доказательно оценить, что новый процесс обработки заявок эффективнее старого? Нужен план оценки.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Улучшаем скорость — падает надёжность, компромисс не устраивает. Разбери по ТРИЗ.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Сделай системную карту цепочки передачи воздействий в нашей логистике и найди каскадные риски.",
+      "expect": "spydell",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Опроси меня по замыслу: остались существенные развилки по требованиям.",
+      "expect": "spydell-grilling",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Поправь опечатку в README.",
+      "expect": "none",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    },
+    {
+      "prompt": "Почини падающий тест в utils/date_test.py.",
+      "expect": "none",
+      "got": "?",
+      "model": null,
+      "ok": false,
+      "error": "opencode-go/subq-savant-1.4-free: Pi exited 1: opencode-go API error (410): {\"type\":\"ModelDeprecated\",\"message\":\"Model subq-savant-1.4-free has been deprecated. Use subq-savant-1.5 instead.\"}"
+    }
+  ]
+}

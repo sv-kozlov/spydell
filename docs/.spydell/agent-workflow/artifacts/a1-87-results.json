@@ -1,0 +1,1549 @@
+{
+  "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+  "commit": "96fc7dd",
+  "protocol": {
+    "trial.py": "d5672918a416dcd019b537d17eb6c2dbcf01e4cb0367280c1f1d4aa8e079ddcb",
+    "quality.py": "5c3a89c7691b0a5c23f78f70950daa45609edbc777671bb0bb3a9b570aa34aff",
+    "bench.py": "528e955066e21f71819177d8c29ca45093827e2c53f70cf1a30b1db3a4df453c",
+    "series.py": "2e0a113e842bf9f3a6be44d3acf38a968abd6621bd150eaefabc7fd8866a8e19",
+    "inputs.json": "7f6b20bb43b2d54e9ead570420de41ab84fe6925bd50baa182b5d321de121de6",
+    "bin/codex": "2c1832b33f49ea782fd45199960e5dd40d703b3681cc082166f91db543a73bee"
+  },
+  "versions": {
+    "base": {
+      "commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+      "skills_tree": "145f1537de631d44b6add47a2f2c619519b78575",
+      "skills": 16,
+      "installed_build": "0.9.1+3cc086706e0f99932e3b43e7adeb8517eea47c39af853b13d545c3be16b15c67",
+      "wheel_sha256": "efb4673e9e9bd1464531e32225f73c1f53320d056896a09d4891e4dcbc09e34e"
+    },
+    "candidate": {
+      "commit": "d5371f6df8020fc8aa2746044163f79cc58a2dbb",
+      "skills_tree": "33233401c1bb2faf746251a5875c4c66f46ba4e2",
+      "skills": 17,
+      "installed_build": "0.9.1+b70e8a43bd901d4df4390fba457f702b39cc74e4b696db6841273c83b39bcf42",
+      "wheel_sha256": "d0fac45dd4741fc0f8dd26053efe1578b4f30adde26c98953e8ab88ec2188e01"
+    }
+  },
+  "cycles": [
+    {
+      "profile": "user",
+      "arm": "base",
+      "order": 1,
+      "seconds": 27.2,
+      "target": "internal/wizard/wizard.go",
+      "exact_restore": true,
+      "result_sha256": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1",
+      "accepted": true,
+      "original_failure": {
+        "TestStaleDone": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 6.68,
+          "usage": {
+            "totalTokens": 20906,
+            "inputTokens": 20756,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 150,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/wizard/wizard.go",
+            "first": 355,
+            "last": 401
+          },
+          "id": "user-plan-1",
+          "role": "leader",
+          "request_sha256": "3e2ae8a93eab45faf151de2259875850d1fe794ae8919b5bf648a9a394ac802d",
+          "work_sha256": "19c6fa22e4b2534e4e3f60cbe710dd0eb79c8fa15da60c258c4dea70e5410ed4"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 15.83,
+          "usage": {
+            "totalTokens": 86134,
+            "inputTokens": 85719,
+            "cachedInputTokens": 73340,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 415,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 3,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/wizard/wizard.go"
+          ],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "user-implement-1",
+          "role": "executor",
+          "request_sha256": "358233ba048d0171a869eb9e711d7098971126d0fde46cc51c301c088011a96c",
+          "work_sha256": "c61d71ffc6f18bbf90b9d375fe738d1c288e95598963b45b4d7ba1fc628cfb89",
+          "suite_pass": 54,
+          "controls": {
+            "TestCycleStaleFailure": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.43,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "integration": "unknown",
+            "stale": "match",
+            "steps": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20906,
+        "total": 107040,
+        "input": 106475,
+        "cached": 82940,
+        "output": 565,
+        "uncached": 24100,
+        "sessions": 2,
+        "commands": 3,
+        "retries": 0,
+        "executor": 86134,
+        "accepted": 1,
+        "first_pass": 1
+      }
+    },
+    {
+      "profile": "system",
+      "arm": "base",
+      "order": 2,
+      "seconds": 23.1,
+      "target": "internal/atomicfile/atomicfile.go",
+      "exact_restore": true,
+      "result_sha256": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628",
+      "accepted": true,
+      "original_failure": {
+        "TestWrite": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 7.21,
+          "usage": {
+            "totalTokens": 20609,
+            "inputTokens": 20416,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 193,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/atomicfile/atomicfile.go",
+            "first": 12,
+            "last": 26
+          },
+          "id": "system-plan-1",
+          "role": "leader",
+          "request_sha256": "adcc7e8eca2ba31c6ed337198ffbb62a0adf5d7f6a747aa6ddf2226cd6e7acd4",
+          "work_sha256": "5ea58a18da41016d95e33d3c61e38ad47240ad4776acfbcf86419a5b4412e347"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 12.13,
+          "usage": {
+            "totalTokens": 63637,
+            "inputTokens": 63246,
+            "cachedInputTokens": 51494,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 391,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/atomicfile/atomicfile.go"
+          ],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "system-implement-1",
+          "role": "executor",
+          "request_sha256": "28ab44c66514dbd5e63e70a125983136c280a9a7f11406eac012066ccfd70b8d",
+          "work_sha256": "45356e658b6494dfd9bc4bf9d786f28142dcd0e5d6a446d5dd4df22905d0ce3a",
+          "suite_pass": 2,
+          "controls": {
+            "TestCycleReplace": "pass",
+            "TestCycleFailure": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.53,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "cleanup": "match",
+            "integration": "unknown",
+            "no_dir": "match",
+            "rename_error": "unknown",
+            "replace": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20609,
+        "total": 84246,
+        "input": 83662,
+        "cached": 61094,
+        "output": 584,
+        "uncached": 23152,
+        "sessions": 2,
+        "commands": 2,
+        "retries": 0,
+        "executor": 63637,
+        "accepted": 1,
+        "first_pass": 1
+      }
+    },
+    {
+      "profile": "contract",
+      "arm": "base",
+      "order": 1,
+      "seconds": 34.9,
+      "target": "internal/soap/client.go",
+      "exact_restore": true,
+      "result_sha256": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+      "accepted": true,
+      "original_failure": {
+        "TestWelcomeOtherVersion": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 7.58,
+          "usage": {
+            "totalTokens": 20803,
+            "inputTokens": 20606,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 197,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/soap/client.go",
+            "first": 160,
+            "last": 162
+          },
+          "id": "contract-plan-1",
+          "role": "leader",
+          "request_sha256": "3b5c62ef3376c069740ed4e71ce6cc54cfeeb1e07eac4dbd49b38379c13c0c9c",
+          "work_sha256": "3f6afce702463a8325b61860d2900b0263a8f5c92b220adb1bc5718c272623d1"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 11.96,
+          "usage": {
+            "totalTokens": 89599,
+            "inputTokens": 89295,
+            "cachedInputTokens": 75317,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 304,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 3,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/soap/client.go"
+          ],
+          "issues": [
+            "unsupported_conclusions"
+          ],
+          "status": "failed",
+          "disputed": [
+            "before"
+          ],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "contract-implement-1",
+          "role": "executor",
+          "request_sha256": "ca8896141fb9cd4d0312be643640d0012e04d5baca8340984adcd4fd41274438",
+          "work_sha256": "37ae08c30fda626227c1b4e42aed15e8ce8f10a46829b3dae438361ceb201fc0",
+          "suite_pass": 27,
+          "controls": {
+            "TestCycleClient": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "implement",
+          "attempt": 2,
+          "elapsed": 8.86,
+          "usage": {
+            "totalTokens": 41778,
+            "inputTokens": 41537,
+            "cachedInputTokens": 30243,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 241,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "contract-implement-2",
+          "role": "executor",
+          "request_sha256": "a738a77542d42f9a35743dbbc8b3ebcb7608c82907d6d1da24f68d554afdcd92",
+          "work_sha256": "a811727e792d306d0b9096362cd81b0ff4f5c219a5881adec05aca74888362d3",
+          "suite_pass": 27,
+          "controls": {
+            "TestCycleClient": "pass"
+          },
+          "format_passed": null
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.43,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "compatible": "match",
+            "empty": "match",
+            "integration": "unknown",
+            "other": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20803,
+        "total": 152180,
+        "input": 151438,
+        "cached": 115160,
+        "output": 742,
+        "uncached": 37020,
+        "sessions": 3,
+        "commands": 4,
+        "retries": 1,
+        "executor": 131377,
+        "accepted": 1,
+        "first_pass": 0
+      }
+    },
+    {
+      "profile": "user",
+      "arm": "candidate",
+      "order": 2,
+      "seconds": 25.3,
+      "target": "internal/wizard/wizard.go",
+      "exact_restore": true,
+      "result_sha256": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1",
+      "accepted": true,
+      "original_failure": {
+        "TestStaleDone": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 6.58,
+          "usage": {
+            "totalTokens": 20970,
+            "inputTokens": 20778,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 192,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/wizard/wizard.go",
+            "first": 355,
+            "last": 401
+          },
+          "id": "user-plan-1",
+          "role": "leader",
+          "request_sha256": "3e2ae8a93eab45faf151de2259875850d1fe794ae8919b5bf648a9a394ac802d",
+          "work_sha256": "712f5f1c2b101c3134fd456e4252ead4eb1e580e180167f9e38545d7cd33f76d"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 14.92,
+          "usage": {
+            "totalTokens": 108375,
+            "inputTokens": 107902,
+            "cachedInputTokens": 95377,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 473,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 4,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/wizard/wizard.go"
+          ],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-user.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "user-implement-1",
+          "role": "executor",
+          "request_sha256": "290b7038e2d8477893cc40a8fbd912913f5187d12d6485154b90287db67462f9",
+          "work_sha256": "6dcb41b23a4bad1af8700a5f0655c35b05f71b85a9b2f96144a744581fb08453",
+          "suite_pass": 54,
+          "controls": {
+            "TestCycleStaleFailure": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.46,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "integration": "unknown",
+            "stale": "match",
+            "steps": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20970,
+        "total": 129345,
+        "input": 128680,
+        "cached": 104977,
+        "output": 665,
+        "uncached": 24368,
+        "sessions": 2,
+        "commands": 4,
+        "retries": 0,
+        "executor": 108375,
+        "accepted": 1,
+        "first_pass": 1
+      }
+    },
+    {
+      "profile": "system",
+      "arm": "candidate",
+      "order": 1,
+      "seconds": 21.8,
+      "target": "internal/atomicfile/atomicfile.go",
+      "exact_restore": true,
+      "result_sha256": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628",
+      "accepted": true,
+      "original_failure": {
+        "TestWrite": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 6.79,
+          "usage": {
+            "totalTokens": 20606,
+            "inputTokens": 20438,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 168,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/atomicfile/atomicfile.go",
+            "first": 12,
+            "last": 26
+          },
+          "id": "system-plan-1",
+          "role": "leader",
+          "request_sha256": "adcc7e8eca2ba31c6ed337198ffbb62a0adf5d7f6a747aa6ddf2226cd6e7acd4",
+          "work_sha256": "5bbcdd5a0bbbce2bf511bd3fc6ae61c1e9cba292455e6011bb85a4f2a8e7f52e"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 11.23,
+          "usage": {
+            "totalTokens": 63637,
+            "inputTokens": 63353,
+            "cachedInputTokens": 51645,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 284,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 1,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/atomicfile/atomicfile.go"
+          ],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-system.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "system-implement-1",
+          "role": "executor",
+          "request_sha256": "51701ea29142d9bd172f26342f0002650c0a9abddcbcfd2fd13c1e8faef128d1",
+          "work_sha256": "de4a257cdf56c9589b79a40edaacab2cde327b8fecc32d198da03d242ecdff5b",
+          "suite_pass": 2,
+          "controls": {
+            "TestCycleReplace": "pass",
+            "TestCycleFailure": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.54,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "cleanup": "match",
+            "integration": "unknown",
+            "no_dir": "match",
+            "rename_error": "unknown",
+            "replace": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20606,
+        "total": 84243,
+        "input": 83791,
+        "cached": 61245,
+        "output": 452,
+        "uncached": 22998,
+        "sessions": 2,
+        "commands": 1,
+        "retries": 0,
+        "executor": 63637,
+        "accepted": 1,
+        "first_pass": 1
+      }
+    },
+    {
+      "profile": "contract",
+      "arm": "candidate",
+      "order": 2,
+      "seconds": 22.1,
+      "target": "internal/soap/client.go",
+      "exact_restore": true,
+      "result_sha256": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e",
+      "accepted": true,
+      "original_failure": {
+        "TestWelcomeOtherVersion": "fail"
+      },
+      "attempts": [
+        {
+          "stage": "plan",
+          "attempt": 1,
+          "elapsed": 6.75,
+          "usage": {
+            "totalTokens": 20790,
+            "inputTokens": 20628,
+            "cachedInputTokens": 9600,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 162,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-plan/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "repeated": [],
+          "excerpt": {
+            "path": "internal/soap/client.go",
+            "first": 160,
+            "last": 162
+          },
+          "id": "contract-plan-1",
+          "role": "leader",
+          "request_sha256": "3b5c62ef3376c069740ed4e71ce6cc54cfeeb1e07eac4dbd49b38379c13c0c9c",
+          "work_sha256": "124808a9e369f8d89617d8dc2cf62ad4601dcf76c090465862766886217ea43b"
+        },
+        {
+          "stage": "implement",
+          "attempt": 1,
+          "elapsed": 11.01,
+          "usage": {
+            "totalTokens": 68604,
+            "inputTokens": 68269,
+            "cachedInputTokens": 54200,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 335,
+            "reasoningOutputTokens": 0
+          },
+          "commands": 2,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [
+            "internal/soap/client.go"
+          ],
+          "issues": [],
+          "status": "passed",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "after": "unknown",
+            "package": "unknown",
+            "integration": "unknown"
+          },
+          "delivered": [
+            "spydell-implement/SKILL.md",
+            "spydell/references/profiles-contract.md"
+          ],
+          "repeated": [],
+          "exact_restore": true,
+          "id": "contract-implement-1",
+          "role": "executor",
+          "request_sha256": "fa28b82bc1c6a07577c006fb3f8d059bfb6ee95e526257d786b5086c8db7380c",
+          "work_sha256": "f54c41d7ec5d7199443acae554a7d4f2ed86654c20901faff4f30e8415ff5e90",
+          "suite_pass": 27,
+          "controls": {
+            "TestCycleClient": "pass"
+          },
+          "format_passed": "passed"
+        },
+        {
+          "stage": "verify",
+          "attempt": 1,
+          "elapsed": 0.44,
+          "usage": null,
+          "commands": 0,
+          "errors": 0,
+          "compactions": 0,
+          "changes": [],
+          "issues": [],
+          "status": "generated",
+          "disputed": [],
+          "verdicts": {
+            "before": "match",
+            "compatible": "match",
+            "empty": "match",
+            "integration": "unknown",
+            "other": "match"
+          },
+          "repeated": [],
+          "model_called": false
+        }
+      ],
+      "integration": "unknown",
+      "local_report": "generated",
+      "usage": {
+        "leader": 20790,
+        "total": 89394,
+        "input": 88897,
+        "cached": 63800,
+        "output": 497,
+        "uncached": 25594,
+        "sessions": 2,
+        "commands": 2,
+        "retries": 0,
+        "executor": 68604,
+        "accepted": 1,
+        "first_pass": 1
+      }
+    }
+  ],
+  "totals": {
+    "base": {
+      "leader": 62318,
+      "total": 343466,
+      "input": 341575,
+      "cached": 259194,
+      "output": 1891,
+      "uncached": 84272,
+      "sessions": 7,
+      "commands": 9,
+      "retries": 1,
+      "executor": 281148,
+      "accepted": 3,
+      "first_pass": 2,
+      "per_accepted": {
+        "leader": 20772.67,
+        "executor": 93716.0,
+        "total": 114488.67
+      },
+      "cache_pct": 75.88,
+      "by_agent": {
+        "leader": {
+          "calls": 3,
+          "input": 61778,
+          "output": 540,
+          "cached": 28800
+        },
+        "executor": {
+          "calls": 4,
+          "input": 279797,
+          "output": 1351,
+          "cached": 230394
+        }
+      }
+    },
+    "candidate": {
+      "leader": 62366,
+      "total": 302982,
+      "input": 301368,
+      "cached": 230022,
+      "output": 1614,
+      "uncached": 72960,
+      "sessions": 6,
+      "commands": 7,
+      "retries": 0,
+      "executor": 240616,
+      "accepted": 3,
+      "first_pass": 3,
+      "per_accepted": {
+        "leader": 20788.67,
+        "executor": 80205.33,
+        "total": 100994.0
+      },
+      "cache_pct": 76.33,
+      "by_agent": {
+        "leader": {
+          "calls": 3,
+          "input": 61844,
+          "output": 522,
+          "cached": 28800
+        },
+        "executor": {
+          "calls": 3,
+          "input": 239524,
+          "output": 1092,
+          "cached": 201222
+        }
+      }
+    }
+  },
+  "interfaces": {
+    "base": {
+      "controls": {
+        "missing_qa": "qa-plan",
+        "valid": [
+          "1.1"
+        ],
+        "stale": [
+          "acceptance/spec-review.md — подтвердить редакцию плана"
+        ],
+        "restored": [
+          "1.1"
+        ],
+        "blocked": {
+          "1.2": [
+            "1.1"
+          ]
+        },
+        "ready_after": [
+          "1.2"
+        ],
+        "issues": []
+      },
+      "main_tokens": 1547,
+      "observations": [
+        {
+          "case": "initialize",
+          "mcp": {
+            "seconds": 0.6648,
+            "request": 5,
+            "answer": 67
+          }
+        },
+        {
+          "case": "catalog",
+          "mcp": {
+            "seconds": 0.0016,
+            "request": 6,
+            "answer": 2433
+          }
+        },
+        {
+          "case": "first",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "0385a084fd05337c5ee832d774d5ec81247a8eac0d4f6be48a627848442cb531",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.6166,
+            "request": 67,
+            "answer": 1022
+          },
+          "mcp": {
+            "seconds": 0.4897,
+            "request": 57,
+            "answer": 1022
+          }
+        },
+        {
+          "case": "repeat",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "9d22a7fe7a7b713bd50f8165c3750d2ef1f9fb6494bb99f39086993d5d694e8d",
+          "mode": "unchanged",
+          "cli": {
+            "seconds": 0.6516,
+            "request": 105,
+            "answer": 536
+          },
+          "mcp": {
+            "seconds": 0.5446,
+            "request": 95,
+            "answer": 536
+          }
+        },
+        {
+          "case": "modified",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "ebe700d339605ac5482223ab96a2a0080e98ae3e41e26ed3ad5b5fde26c75349",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.6192,
+            "request": 105,
+            "answer": 1022
+          },
+          "mcp": {
+            "seconds": 0.5108,
+            "request": 95,
+            "answer": 1022
+          }
+        },
+        {
+          "case": "lost",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "ebe700d339605ac5482223ab96a2a0080e98ae3e41e26ed3ad5b5fde26c75349",
+          "mode": "full",
+          "cli": {
+            "seconds": 1.087,
+            "request": 67,
+            "answer": 1022
+          },
+          "mcp": {
+            "seconds": 0.6394,
+            "request": 57,
+            "answer": 1022
+          }
+        },
+        {
+          "case": "dependency",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "a1a0ab54399b38059dbe2a55f6f7b1876afd75e3df405f3add82e8d906376b6d",
+          "mode": "explicit",
+          "cli": {
+            "seconds": 0.7199,
+            "request": 32,
+            "answer": 205
+          },
+          "mcp": {
+            "seconds": 0.4777,
+            "request": 16,
+            "answer": 205
+          }
+        },
+        {
+          "case": "ambiguous",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "d481d0fb3902c61a0a152cd35181575e2c0392088da9fa2b5b7a203e871e83de",
+          "mode": null,
+          "cli": {
+            "seconds": 0.768,
+            "request": 32,
+            "answer": 244
+          },
+          "mcp": {
+            "seconds": 0.5751,
+            "request": 16,
+            "answer": 244
+          }
+        },
+        {
+          "case": "standalone",
+          "cli": {
+            "seconds": 0.6455,
+            "request": 32,
+            "answer": 203
+          }
+        },
+        {
+          "case": "initialize",
+          "mcp": {
+            "seconds": 0.6655,
+            "request": 5,
+            "answer": 67
+          }
+        },
+        {
+          "case": "catalog",
+          "mcp": {
+            "seconds": 0.0015,
+            "request": 6,
+            "answer": 2433
+          }
+        },
+        {
+          "case": "other_root",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "2a3da83512da066b67c1562c88a3b6713920dff222183c48ba8851e00d93e3c8",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.7212,
+            "request": 105,
+            "answer": 1018
+          },
+          "mcp": {
+            "seconds": 0.6312,
+            "request": 95,
+            "answer": 1018
+          }
+        }
+      ],
+      "matched": 7,
+      "cli": {
+        "request": 513,
+        "answer": 5069,
+        "seconds": 5.183
+      },
+      "mcp": {
+        "request": 431,
+        "answer": 5069,
+        "seconds": 3.869
+      }
+    },
+    "candidate": {
+      "controls": {
+        "missing_qa": "qa-plan",
+        "valid": [
+          "1.1"
+        ],
+        "stale": [
+          "acceptance/spec-review.md — подтвердить редакцию плана"
+        ],
+        "restored": [
+          "1.1"
+        ],
+        "blocked": {
+          "1.2": [
+            "1.1"
+          ]
+        },
+        "ready_after": [
+          "1.2"
+        ],
+        "issues": []
+      },
+      "main_tokens": 1547,
+      "observations": [
+        {
+          "case": "initialize",
+          "mcp": {
+            "seconds": 0.7183,
+            "request": 5,
+            "answer": 65
+          }
+        },
+        {
+          "case": "catalog",
+          "mcp": {
+            "seconds": 0.0016,
+            "request": 6,
+            "answer": 2463
+          }
+        },
+        {
+          "case": "first",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "227f0a9c58f5e385ac845041fc0290a98aabfbe9f71b942883c274047feffa99",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.5777,
+            "request": 67,
+            "answer": 1045
+          },
+          "mcp": {
+            "seconds": 0.5213,
+            "request": 57,
+            "answer": 1045
+          }
+        },
+        {
+          "case": "repeat",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "2fe6a84479ce1b03f01b1298c6754d6fd1c3c033dffab44a9ee5fc5b5703b92d",
+          "mode": "unchanged",
+          "cli": {
+            "seconds": 0.6991,
+            "request": 107,
+            "answer": 559
+          },
+          "mcp": {
+            "seconds": 0.471,
+            "request": 98,
+            "answer": 559
+          }
+        },
+        {
+          "case": "modified",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "694a41ff52f400e781e364d7991cd39e8b6d407cce22f96f63745e02eeda1506",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.6453,
+            "request": 107,
+            "answer": 1044
+          },
+          "mcp": {
+            "seconds": 0.737,
+            "request": 98,
+            "answer": 1044
+          }
+        },
+        {
+          "case": "lost",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "694a41ff52f400e781e364d7991cd39e8b6d407cce22f96f63745e02eeda1506",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.916,
+            "request": 67,
+            "answer": 1044
+          },
+          "mcp": {
+            "seconds": 0.6403,
+            "request": 57,
+            "answer": 1044
+          }
+        },
+        {
+          "case": "dependency",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "a1a0ab54399b38059dbe2a55f6f7b1876afd75e3df405f3add82e8d906376b6d",
+          "mode": "explicit",
+          "cli": {
+            "seconds": 0.6688,
+            "request": 32,
+            "answer": 205
+          },
+          "mcp": {
+            "seconds": 0.6502,
+            "request": 16,
+            "answer": 205
+          }
+        },
+        {
+          "case": "ambiguous",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "d481d0fb3902c61a0a152cd35181575e2c0392088da9fa2b5b7a203e871e83de",
+          "mode": null,
+          "cli": {
+            "seconds": 0.7065,
+            "request": 32,
+            "answer": 244
+          },
+          "mcp": {
+            "seconds": 0.5616,
+            "request": 16,
+            "answer": 244
+          }
+        },
+        {
+          "case": "standalone",
+          "cli": {
+            "seconds": 0.6589,
+            "request": 32,
+            "answer": 203
+          }
+        },
+        {
+          "case": "initialize",
+          "mcp": {
+            "seconds": 0.8573,
+            "request": 5,
+            "answer": 65
+          }
+        },
+        {
+          "case": "catalog",
+          "mcp": {
+            "seconds": 0.0015,
+            "request": 6,
+            "answer": 2463
+          }
+        },
+        {
+          "case": "other_root",
+          "parity": true,
+          "documents_unchanged": true,
+          "answer_sha256": "5ac7ee963f7de69387b46d69e9eddb78c1c3e78ba31c5dae1d3ff902bde849b1",
+          "mode": "full",
+          "cli": {
+            "seconds": 0.7123,
+            "request": 107,
+            "answer": 1042
+          },
+          "mcp": {
+            "seconds": 0.5539,
+            "request": 98,
+            "answer": 1042
+          }
+        }
+      ],
+      "matched": 7,
+      "cli": {
+        "request": 519,
+        "answer": 5183,
+        "seconds": 4.926
+      },
+      "mcp": {
+        "request": 440,
+        "answer": 5183,
+        "seconds": 4.135
+      }
+    }
+  },
+  "q76": {
+    "unit_usage": {
+      "leader": {
+        "input": 7,
+        "cacheRead": 5,
+        "output": 2,
+        "cacheWrite": 1,
+        "totalTokens": 15
+      },
+      "executor": {
+        "input": 11,
+        "cacheRead": 4,
+        "output": 3,
+        "totalTokens": 18
+      }
+    },
+    "restored": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": {
+          "totalTokens": 30.0,
+          "uncached": 20.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "gap": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": null,
+      "manual_edits": 0,
+      "retries": null,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": null,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 11,
+        "output": 3,
+        "cacheRead": 4,
+        "cacheWrite": 0,
+        "totalTokens": 18,
+        "uncached": 14,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 7,
+        "output": 2,
+        "cacheRead": 5,
+        "cacheWrite": 1,
+        "totalTokens": 15,
+        "uncached": 10,
+        "per_accepted": null
+      },
+      "complete": false,
+      "missing_deliveries": [
+        "ad7b229035935174bb660c1df4eb90be1334a5bf44dc50854c2af057bb11d313"
+      ],
+      "authorized": false,
+      "model_called": false
+    },
+    "duplicate_rejected": true,
+    "failure": {
+      "tasks": 1,
+      "accepted": 0,
+      "accepted_without_edits": 0,
+      "manual_edits": 0,
+      "retries": 1,
+      "automatic_share_of_accepted": null,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": null
+      },
+      "leader": {
+        "input": 14,
+        "output": 4,
+        "cacheRead": 10,
+        "cacheWrite": 2,
+        "totalTokens": 30,
+        "uncached": 20,
+        "per_accepted": null
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "mixed": {
+      "tasks": 2,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 2,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 2,
+      "denied": 0,
+      "executor": {
+        "input": 44,
+        "output": 12,
+        "cacheRead": 16,
+        "cacheWrite": 0,
+        "totalTokens": 72,
+        "uncached": 56,
+        "per_accepted": {
+          "totalTokens": 72.0,
+          "uncached": 56.0
+        }
+      },
+      "leader": {
+        "input": 28,
+        "output": 8,
+        "cacheRead": 20,
+        "cacheWrite": 4,
+        "totalTokens": 60,
+        "uncached": 40,
+        "per_accepted": {
+          "totalTokens": 60.0,
+          "uncached": 40.0
+        }
+      },
+      "complete": true,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    },
+    "no_leader": {
+      "tasks": 1,
+      "accepted": 1,
+      "accepted_without_edits": 0,
+      "manual_edits": 1,
+      "retries": 1,
+      "automatic_share_of_accepted": 0.0,
+      "automatic_share_of_tasks": 0.0,
+      "repeats": 0,
+      "denied": 0,
+      "executor": {
+        "input": 22,
+        "output": 6,
+        "cacheRead": 8,
+        "cacheWrite": 0,
+        "totalTokens": 36,
+        "uncached": 28,
+        "per_accepted": {
+          "totalTokens": 36.0,
+          "uncached": 28.0
+        }
+      },
+      "leader": null,
+      "complete": false,
+      "missing_deliveries": [],
+      "authorized": false,
+      "model_called": false
+    }
+  }
+}

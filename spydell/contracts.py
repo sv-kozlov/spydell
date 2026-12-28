@@ -499,11 +499,11 @@ class _Index:
             target = matches[0]
             if not version:
                 self.gaps[target].append(
-                    f"{path}: для потребителя {name} не указана версия договора"
+                    f"{path}: для потребителя {name} не указана версия контракта"
                 )
             elif not self.nodes[target]["version"]:
                 self.gaps[target].append(
-                    f"{path}: у {name} не подтверждена версия договора {version}"
+                    f"{path}: у {name} не подтверждена версия контракта {version}"
                 )
             key = (path, target, index)
             line = getattr(entry, "line", self.nodes[target]["line"])
@@ -539,7 +539,7 @@ class _Index:
             }
             if not candidates:
                 issues.append(
-                    "Не найдена версия договора " + ", ".join(sorted(versions))
+                    "Не найдена версия контракта " + ", ".join(sorted(versions))
                 )
         if len(candidates) > 1:
             issues.append(

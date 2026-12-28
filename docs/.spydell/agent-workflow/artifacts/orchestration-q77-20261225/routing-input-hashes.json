@@ -1,0 +1,22 @@
+{
+  "skills/spydell/SKILL.md": "18d58268a781970746623fdd89adfefcbea759a0fe8eb97cb2bd15464ba81418",
+  "skills/spydell-architecture/SKILL.md": "17e7149b61dd38fd43d27175c63f5f35fc4ca9fdf3ffda24f6e3dce667324b6f",
+  "skills/spydell-critic/SKILL.md": "97815d8a8437ae199df6478ce46fb6f402216ade8ac5daf16c957d25242b26b7",
+  "skills/spydell-glossary/SKILL.md": "6885de710fc7e9216f1b2db74883f1b9b6f69b178e82d4a4956c1e6eb51dc20f",
+  "skills/spydell-grilling/SKILL.md": "0423232534ac616fd887f07113e25ad0a87898657ceb30c0e8c8ee81a3f06b01",
+  "skills/spydell-implement/SKILL.md": "134086b90a929ebda34aa810af825c6eeef086002f5f58a7c5238116169337c8",
+  "skills/spydell-interviewer/SKILL.md": "1a50c56ac99f5977e0224d4de9fb277fd317f712a0d75bb2259aac70bbfccc08",
+  "skills/spydell-pencil/SKILL.md": "0c281b82c9f8af32e9b6bedc7c0a31ed66530cdd90308291c9ccad1f11856008",
+  "skills/spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+  "skills/spydell-qa/SKILL.md": "0ca1e66b23e2bd4882c9d6cf6cfeb6edc03f2d983f638b81cfda2b90e5fecbbc",
+  "skills/spydell-retro/SKILL.md": "332bc979ee3f853c19c6cf5e6bd284c53597a222a17352b3c096e9baeed9d19c",
+  "skills/spydell-roadmap/SKILL.md": "381ca26b57c43055346d5ec0e4e1dbf930d37209fd11c62ff1de9e6c9f99b895",
+  "skills/spydell-spec/SKILL.md": "b2ea581c82e55279cef20c7dc23244206140aedaec4c71aabe59421035b74895",
+  "skills/spydell-spec-review/SKILL.md": "bff755bbbdbd22ce7a06a2af22871056df1cc8f85904d56d774434d30a0d64d0",
+  "skills/spydell-ui-design/SKILL.md": "02a9b25f918743e4952ec39bb8722aec7648e38018c6db8f03cc3f39ac502cd2",
+  "skills/spydell-ui-review/SKILL.md": "76ac5fc54f4e753961886aa735374c2c153fbfb5a50a7b22eb92878a60d81aaf",
+  "skills/spydell-verify/SKILL.md": "8d76ff1577f83dc59be10110402fa7122969562d811d92cfdf0920ff3ad183fd",
+  "evals/routing.json": "5d30372cc3e805da74d36933ccd3ec316698aa6a600cb84a3aa1b0e9b906ff43",
+  "skills/spydell/assets/agents-block.md": "b76acfd7031182e14cb9579b87f0d1679d897425f5b08ea84bc8ce3dd8615e07",
+  "evals/run_routing.py": "ac6a623669dcfd2c7dbd555a3196d461cca522604457b9ba502189d8b546e20d"
+}

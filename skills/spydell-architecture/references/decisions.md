@@ -1,29 +1,29 @@
-# Решения об архитектуре и контексте
+# Architecture and context decisions
 
-| Задача | Предпочтительный источник | Как перепроверить |
+| Task | Preferred source | Cross-check |
 |---|---|---|
-| Удержать цель и критерий готовности | Требование, сценарий, задача | Проверка наблюдаемого результата |
-| Понять причину границы | Принятый ADR, контракт | Найти код и тест, на которые влияет решение |
-| Найти место изменения | Владелец файла и соседи | Реальный импорт, вызов, зависимые модули |
-| Оценить последствия | Входящие и исходящие связи | Сверить API, очередь, хранилища и потребителей |
-| Объяснить устройство | Обзор C4, затем один контейнер или сценарий | Сверить уровень детализации и направление связей с кодом |
-| Найти отклонение | Исполняемое правило | Проверить исходное состояние, нарушение и разрешённое изменение |
+| Keep the goal and completion criterion in view | Requirement, scenario, task | Check the observable outcome |
+| Understand why a boundary exists | Accepted ADR, contract | Find the code and test affected by the decision |
+| Locate the change | File owner and adjacent modules | Trace actual imports, calls, and dependent modules |
+| Assess the impact | Incoming and outgoing relationships | Check the API, queue, data stores, and consumers |
+| Explain the structure | C4 overview, then one container or scenario | Check the level of detail and relationship directions against the code |
+| Detect drift | Executable rule | Check the baseline, a violation, and an allowed change |
 
-## Охват
+## Scope
 
-При разрешённом ведении документации найди принятый источник. Недоступная модель оставляет пробел, создание второй копии его не устраняет.
+When authorized to maintain documentation, find the project's accepted source. If the model is unavailable, record the gap. A second copy cannot fill it.
 
-- **По умолчанию** начни модель при первом изменении ответственности модуля, допустимой зависимости или способа взаимодействия. Опиши затронутый путь, ограничения и ссылки на основания. Например, отправитель → очередь → получатель. Добавляя потребителя, используй тот же узел очереди, сверь связанные ограничения и сохрани прочие сведения. Подключение проекта и локальные правки без изменения связей сами по себе не требуют модели.
-- **По просьбе об общем обзоре** сразу определи основные модули по точкам входа, сборке, развёртыванию и документации. Сопоставь перечень с имеющейся моделью. Покажи ответственность, связи и источники каждого модуля. Для недоступных частей укажи известные границы и что осталось непроверенным.
+- **By default**, start a model when a module's responsibility, an allowed dependency, or an interaction pattern first changes. Describe the affected path, constraints, and links to supporting evidence. For example, trace sender → queue → receiver. When adding a consumer, reuse the queue node, check related constraints, and preserve other details. Project onboarding and local edits that leave relationships unchanged do not by themselves require a model.
+- **When asked for an overview**, start by identifying the main modules from entry points, build and deployment definitions, and documentation. Compare the inventory with the existing model. Show each module's responsibility, relationships, and sources. For inaccessible parts, identify known boundaries and outstanding checks.
 
-## Один редактируемый источник
+## One editable source
 
-Оставь принятую в проекте модель владельцем описания компонентов и связей. Строй представления и конфигурации из неё в отдельном каталоге. При поручении обновить инструкции укажи в них путь, способ обновления и проверку расхождений. Если уже есть Structurizr DSL, LikeC4 или другой поддерживаемый формат, оцени стоимость миграции и потери смыслов. Сначала попробуй адаптер или запрос к имеющейся модели. Для небольшого проекта достаточно карты с проверяемыми ссылками.
+Keep the project's accepted model authoritative for components and relationships. Generate views and configurations from it in a separate directory. When asked to update instructions, include the model path, update procedure, and drift check. If the project already uses Structurizr DSL, LikeC4, or another supported format, assess migration costs and potential loss of meaning. First try an adapter or a query against the existing model. A map with verifiable links suffices for a small project.
 
-ADR хранит причину и последствия выбора. Спецификация задаёт ожидаемое поведение. Модель связывает обязанности и ограничения с кодом. Каждый новый вид проверки требует алгоритма исполнения. Список намерений сам по себе ничего не блокирует.
+An ADR records the rationale and consequences of a choice. A specification defines expected behavior. The model ties responsibilities and constraints to code. Each new kind of check needs an algorithm to execute it. A list of intentions alone blocks nothing.
 
-## Контекст агента
+## Agent context
 
-Начни с вопроса и одного модуля. По необходимости раскрой соседей, затем нормативный документ и конкретные реализации. Подключай MCP в режиме чтения для последовательных запросов к большой модели. Сверяй путь и версию сервера с рабочей копией. Для короткого ответа обычно хватает локального запроса. Для обсуждения с человеком пригодится обзорная диаграмма с переходом к деталям.
+Start with the question and one module. Expand as needed to adjacent modules, then the governing document and specific implementations. Use read-only MCP for successive queries against a large model. Check the server path and version against the working copy. A local query usually suffices for a short answer. For discussion with a person, use an overview diagram with links to detail.
 
-Для сравнения Markdown, DSL и MCP зафиксируй одну задачу, контрольный снимок, модель агента, лимит и критерии оценки до прогона. Повторяй в чистых сессиях, считай вход, повторно использованные токены, выход, ответы инструментов и ошибки отдельно. Отметь число прогонов. Вывод об экономии переноси только на сопоставимые задачи. Передавать закрытые исходники внешнему сервису можно в пределах полученного разрешения.
+To compare Markdown, DSL, and MCP, fix the task, baseline snapshot, agent model, budget, and evaluation criteria before the run. Repeat in clean sessions. Count input, reused tokens, output, tool responses, and errors separately. Report the number of runs. Generalize savings only to comparable tasks. Send private source code to an external service only within the scope of the permission granted.

@@ -1,36 +1,36 @@
-# Pencil и DESIGN.md
+# Pencil and DESIGN.md
 
-Сначала установи источник конкретной правки. Если оба документа есть, следуй указанию пользователя или
-правилам проекта. Сверь расхождения до переноса, а при существенном конфликте без подтверждённого источника
-вынеси выбор дизайнеру. Обновляй целевой документ в согласованном направлении.
+First establish the source for this particular change. If both documents exist, follow the user's instructions
+or project rules. Reconcile discrepancies before transfer. For a material conflict with no confirmed source,
+ask the designer to choose. Update the target document in the agreed direction.
 
-## Сначала Pencil
+## Starting from Pencil
 
-1. Открой утверждённый `.pen` или исходную `.lib.pen`. Через Pencil MCP считай определения базовых
-   компонентов, привязки свойств, переменные и значения по темам. Сверь их на показательных фреймах.
-2. Создай или обнови `DESIGN.md` с подтверждёнными токенами, правилами композиции и областью применения компонентов.
-   Опирайся на привязки, имена и назначение в библиотеке. Если виден цвет, но его роль не подтверждена,
-   оставь вопрос по роли. Адреса оригиналов и ID узлов веди в [индексе](../../spydell-ui-design/references/design-index.md).
-3. Сверь документ с источником и проверь формат по [правилам DESIGN.md](../../spydell/references/ux-design.md#дизайн-система).
-   Если задача включает оформление системы на холсте, собери её отдельный фрейм из тех же оригиналов.
+1. Open the approved `.pen` or source `.lib.pen`. Use Pencil MCP to read base component definitions,
+   property bindings, variables, and values by theme. Check them against representative frames.
+2. Create or update `DESIGN.md` with confirmed tokens, composition rules, and the scope of each component.
+   Use library bindings, names, and intended purposes. If a color is visible but its role is unconfirmed,
+   leave the role as an open question. Maintain original locations and node IDs in the [index](../../spydell-ui-design/references/design-index.md).
+3. Compare the document with the source and verify the format against the [DESIGN.md rules](../../spydell/references/ux-design.md#design-system).
+   If the assignment includes presenting the system on the canvas, assemble a separate frame from the same originals.
 
-## Сначала DESIGN.md
+## Starting from DESIGN.md
 
-1. Прочитай правила, токены и ограничения `DESIGN.md`. Открой целевой `.pen` и доступную библиотеку Pencil.
-   Если макета ещё нет, создай документ. Сопоставь имеющиеся компоненты и переменные с правилами проекта.
-   Сверь назначение, тип и значение по применимым темам.
-2. Подготовь переменные и темы. Возьми подходящие оригиналы из подключённой библиотеки. Если библиотеки ещё нет,
-   создай в документе нужные базовые компоненты по подтверждённым определениям. Привяжи их свойства к переменным
-   и проверь привязки на экземпляре.
-3. Собери или обнови фрейм дизайн-системы. Затем используй те же компоненты и токены в экранах и фреймах
-   состояний. Сверь вид и привязки в затронутых темах. Неподтверждённые компоненты и токены вынеси в вопросы.
+1. Read the rules, tokens, and constraints in `DESIGN.md`. Open the target `.pen` and available Pencil library.
+   If no layout exists yet, create a document. Map existing components and variables to project rules.
+   Check purpose, type, and value across applicable themes.
+2. Prepare variables and themes. Use suitable originals from the linked library. If no library exists yet,
+   create the required base components in the document from confirmed definitions. Bind their properties
+   to variables and verify the bindings on an instance.
+3. Assemble or update the design system frame. Then use the same components and tokens in screens and
+   state frames. Check appearance and bindings in affected themes. List unconfirmed components and tokens as open questions.
 
-## Фрейм дизайн-системы
+## Design system frame
 
-Создай или обнови отдельный верхнеуровневый фрейм `Design System` рядом с экранами. Покажи в нём используемые
-токены и базовые компоненты с важными вариантами и слотами. Для демонстрации вставь экземпляры оригиналов
-с привязками к переменным. Оригиналы и переменные храни в библиотеке проекта или в документе, если библиотеку
-ещё не выделили. Размести фрейм по [правилам холста](../SKILL.md#работа-с-макетом-в-pencil).
+Create or update a separate top-level `Design System` frame alongside the screens. Show the tokens and
+base components in use, including important variants and slots. Demonstrate them with instances of the originals
+bound to variables. Keep originals and variables in the project library or, until the library is separate,
+in the document. Position the frame according to the [canvas rules](../SKILL.md#работа-с-макетом-в-pencil).
 
-[Спецификация DESIGN.md](https://github.com/google-labs-code/design.md) ·
-[Переменные и темы Pencil](https://docs.pencil.dev/design-systems/variables)
+[DESIGN.md specification](https://github.com/google-labs-code/design.md) ·
+[Pencil variables and themes](https://docs.pencil.dev/design-systems/variables)

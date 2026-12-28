@@ -1,0 +1,5728 @@
+{
+  "revision": "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d",
+  "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+  "matrix_sha256": "b5a16017c9b5943b9227ac8a0ae20702dc2d114ad6d15fbfccc64bf346d62d86",
+  "rows": {
+    "9": {
+      "scenario": "Локальная правка",
+      "spec": "specs/agent-routing/spec.md:13",
+      "checks": [
+        "Маршрутизация"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "10": {
+      "scenario": "Отдельная спецификация",
+      "spec": "specs/agent-routing/spec.md:18",
+      "checks": [
+        "Маршрутизация"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "11": {
+      "scenario": "Несколько областей",
+      "spec": "specs/agent-routing/spec.md:23",
+      "checks": [
+        "Q01"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "149": {
+      "scenario": "Локальная задача оказалась изменением договора",
+      "spec": "specs/agent-routing/spec.md:28",
+      "checks": [
+        "Маршрутизация / переход к договору"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "12": {
+      "scenario": "Явный выбор штатного навыка",
+      "spec": "specs/agent-routing/spec.md:33",
+      "checks": [
+        "Маршрутизация"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "13": {
+      "scenario": "Чужое хранилище по умолчанию",
+      "spec": "specs/agent-routing/spec.md:42",
+      "checks": [
+        "CLI / два корня"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "14": {
+      "scenario": "Связанный проект",
+      "spec": "specs/agent-routing/spec.md:47",
+      "checks": [
+        "CLI / хранилище"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "15": {
+      "scenario": "Неоднозначное продолжение",
+      "spec": "specs/agent-routing/spec.md:52",
+      "checks": [
+        "CLI / отказ"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "16": {
+      "scenario": "Штатный CLI без навыков",
+      "spec": "specs/agent-routing/spec.md:61",
+      "checks": [
+        "CLI / чистая среда"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "17": {
+      "scenario": "Иная схема",
+      "spec": "specs/agent-routing/spec.md:66",
+      "checks": [
+        "CLI / иная схема",
+        "Q69"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "18": {
+      "scenario": "Невозможно прочитать состояние",
+      "spec": "specs/agent-routing/spec.md:71",
+      "checks": [
+        "CLI / отказ"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "95": {
+      "scenario": "Равноценные способы",
+      "spec": "specs/agent-routing/spec.md:80",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "96": {
+      "scenario": "Метод задан явно",
+      "spec": "specs/agent-routing/spec.md:85",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "97": {
+      "scenario": "Выбор изменяет обязательство",
+      "spec": "specs/agent-routing/spec.md:90",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "98": {
+      "scenario": "Найдено готовое доказательство",
+      "spec": "specs/agent-routing/spec.md:99",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "99": {
+      "scenario": "Гипотеза опровергнута",
+      "spec": "specs/agent-routing/spec.md:104",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "100": {
+      "scenario": "Действие перестало давать сведения",
+      "spec": "specs/agent-routing/spec.md:109",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "101": {
+      "scenario": "Нет внешнего профиля",
+      "spec": "specs/agent-routing/spec.md:118",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md",
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "102": {
+      "scenario": "Чужой шаблон задаёт лишнее правило",
+      "spec": "specs/agent-routing/spec.md:123",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md",
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "114": {
+      "scenario": "Заказано только обновление",
+      "spec": "specs/agent-routing/spec.md:132",
+      "checks": [
+        "Маршрутизация / семь поручений"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "115": {
+      "scenario": "Проверка без завершения",
+      "spec": "specs/agent-routing/spec.md:137",
+      "checks": [
+        "Маршрутизация / семь поручений"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "328": {
+      "scenario": "Очередь без запуска",
+      "spec": "specs/agent-routing/spec.md:142",
+      "checks": [
+        "test_priorities.ProjectQueue.test_project_cycle_and_local_gates"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "116": {
+      "scenario": "Запрос прежней функции",
+      "spec": "specs/agent-routing/spec.md:151",
+      "checks": [
+        "Q11"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "117": {
+      "scenario": "Обнаружена потеря возможности",
+      "spec": "specs/agent-routing/spec.md:156",
+      "checks": [
+        "Переход / пять методик"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "134": {
+      "scenario": "Сравнение ещё не завершено",
+      "spec": "specs/agent-routing/spec.md:161",
+      "checks": [
+        "retire_four_of_five",
+        "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide",
+        "Q11"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "139": {
+      "scenario": "Полный переход",
+      "spec": "specs/agent-routing/spec.md:170",
+      "checks": [
+        "Установка / состав и маршрутизация",
+        "Q44"
+      ],
+      "changed_references": [
+        "evals/architecture_check.py",
+        "evals/routing.json",
+        "install.py",
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell-interviewer/agents/openai.yaml",
+        "tests/test_install.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "140": {
+      "scenario": "Явный запрос ТРИЗ",
+      "spec": "specs/agent-routing/spec.md:175",
+      "checks": [
+        "Q11"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "141": {
+      "scenario": "Выбор по предмету задачи",
+      "spec": "specs/agent-routing/spec.md:180",
+      "checks": [
+        "Библиотека / повторная доставка без внешних ролей"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "147": {
+      "scenario": "Ссылка из действующей методики",
+      "spec": "specs/agent-routing/spec.md:185",
+      "checks": [
+        "Библиотека / дерево метрик и поля определения"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "175": {
+      "scenario": "Просмотр без побочных действий",
+      "spec": "specs/agent-routing/spec.md:194",
+      "checks": [
+        "Утилита / неизменность источников"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "176": {
+      "scenario": "Готовность CLI при незакрытой зависимости",
+      "spec": "specs/agent-routing/spec.md:199",
+      "checks": [
+        "Q23"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "177": {
+      "scenario": "Пропуск в цепочке проверок",
+      "spec": "specs/agent-routing/spec.md:204",
+      "checks": [
+        "Утилита / актуальность свидетельств"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "178": {
+      "scenario": "Неполный ответ штатного CLI",
+      "spec": "specs/agent-routing/spec.md:209",
+      "checks": [
+        "Утилита / неполные данные"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "320": {
+      "scenario": "Смена пакета при завершении проверки",
+      "spec": "specs/agent-routing/spec.md:214",
+      "checks": [
+        "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "179": {
+      "scenario": "Изменение связи без обновления индекса",
+      "spec": "specs/agent-routing/spec.md:223",
+      "checks": [
+        "Утилита / повторное чтение графа"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "180": {
+      "scenario": "Текст запроса не совпал с договором",
+      "spec": "specs/agent-routing/spec.md:228",
+      "checks": [
+        "Утилита / полнота связей"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "181": {
+      "scenario": "Поиск без подключённых сервисов",
+      "spec": "specs/agent-routing/spec.md:233",
+      "checks": [
+        "Утилита / поиск и изоляция"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "182": {
+      "scenario": "Точный вопрос по принятому решению",
+      "spec": "specs/agent-routing/spec.md:242",
+      "checks": [
+        "Q24"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "183": {
+      "scenario": "Раскрытие пакета по запросу",
+      "spec": "specs/agent-routing/spec.md:247",
+      "checks": [
+        "Контекст / раскрытие источников"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "184": {
+      "scenario": "Превышение ради обязательного условия",
+      "spec": "specs/agent-routing/spec.md:252",
+      "checks": [
+        "Q24"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "185": {
+      "scenario": "Непереданное ограничение",
+      "spec": "specs/agent-routing/spec.md:257",
+      "checks": [
+        "Контекст / неполная передача"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "319": {
+      "scenario": "Смена редакции между частями ответа",
+      "spec": "specs/agent-routing/spec.md:262",
+      "checks": [
+        "Q68"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "186": {
+      "scenario": "Повтор без изменений",
+      "spec": "specs/agent-routing/spec.md:271",
+      "checks": [
+        "Контекст / неизменная выдача"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "187": {
+      "scenario": "Исправление и отзыв условия",
+      "spec": "specs/agent-routing/spec.md:276",
+      "checks": [
+        "Q25"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "188": {
+      "scenario": "Смена получателя или потеря основы",
+      "spec": "specs/agent-routing/spec.md:281",
+      "checks": [
+        "Q25"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "189": {
+      "scenario": "Сверка выводов CLI и MCP",
+      "spec": "specs/agent-routing/spec.md:290",
+      "checks": [
+        "Q26"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "190": {
+      "scenario": "Работа при отключённом MCP",
+      "spec": "specs/agent-routing/spec.md:295",
+      "checks": [
+        "CLI / автономное выполнение"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "191": {
+      "scenario": "Вопрос без обязательной второй команды",
+      "spec": "specs/agent-routing/spec.md:304",
+      "checks": [
+        "Q26"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "192": {
+      "scenario": "Прямой вызов проверки по имени",
+      "spec": "specs/agent-routing/spec.md:309",
+      "checks": [
+        "Q26"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "193": {
+      "scenario": "Отказ от неподдерживаемой операции",
+      "spec": "specs/agent-routing/spec.md:314",
+      "checks": [
+        "MCP / границы операций",
+        "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "321": {
+      "scenario": "Чтение до восстановления",
+      "spec": "specs/agent-routing/spec.md:319",
+      "checks": [
+        "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init"
+      ],
+      "changed_references": [
+        "spydell/initialize.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "322": {
+      "scenario": "Изменение по устаревшей редакции",
+      "spec": "specs/agent-routing/spec.md:324",
+      "checks": [
+        "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "323": {
+      "scenario": "Повтор записи вопросов",
+      "spec": "specs/agent-routing/spec.md:329",
+      "checks": [
+        "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "324": {
+      "scenario": "Повтор комплекта ресурсов",
+      "spec": "specs/agent-routing/spec.md:334",
+      "checks": [
+        "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "325": {
+      "scenario": "Восстановление прерванной записи",
+      "spec": "specs/agent-routing/spec.md:339",
+      "checks": [
+        "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "326": {
+      "scenario": "Перенос после изменения ссылки",
+      "spec": "specs/agent-routing/spec.md:344",
+      "checks": [
+        "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "194": {
+      "scenario": "Первый запрос без подготовки индекса",
+      "spec": "specs/agent-routing/spec.md:353",
+      "checks": [
+        "Индекс / первый запрос"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "195": {
+      "scenario": "Обновление в живом процессе",
+      "spec": "specs/agent-routing/spec.md:358",
+      "checks": [
+        "Индекс / изменения рабочей копии"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "196": {
+      "scenario": "Изоляция результатов и неполное чтение",
+      "spec": "specs/agent-routing/spec.md:363",
+      "checks": [
+        "Индекс / смена области доступа"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "197": {
+      "scenario": "Текущая спецификация и активное изменение",
+      "spec": "specs/agent-routing/spec.md:372",
+      "checks": [
+        "Индекс / область автоматического чтения"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "198": {
+      "scenario": "Проверка обработчика по ссылке",
+      "spec": "specs/agent-routing/spec.md:377",
+      "checks": [
+        "Индекс / выборочное чтение кода"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "199": {
+      "scenario": "Историческое решение в выдаче",
+      "spec": "specs/agent-routing/spec.md:382",
+      "checks": [
+        "Q27"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "200": {
+      "scenario": "Архивирование в текущей сессии",
+      "spec": "specs/agent-routing/spec.md:387",
+      "checks": [
+        "Индекс / смена статуса документа"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "206": {
+      "scenario": "Три срока хранения",
+      "spec": "specs/agent-routing/spec.md:396",
+      "checks": [
+        "Q29"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "207": {
+      "scenario": "Переход без текущего дефекта",
+      "spec": "specs/agent-routing/spec.md:401",
+      "checks": [
+        "Q29"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "208": {
+      "scenario": "Черновик и неизвестная реализация",
+      "spec": "specs/agent-routing/spec.md:406",
+      "checks": [
+        "Источники / неполные основания"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "209": {
+      "scenario": "Исходный контракт и более новая копия",
+      "spec": "specs/agent-routing/spec.md:415",
+      "checks": [
+        "Источники / правило проекта"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "210": {
+      "scenario": "Замена только для одной версии",
+      "spec": "specs/agent-routing/spec.md:420",
+      "checks": [
+        "Источники / область замены"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "211": {
+      "scenario": "Новая дата без приоритета",
+      "spec": "specs/agent-routing/spec.md:425",
+      "checks": [
+        "Q30"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "214": {
+      "scenario": "Документы без дополнительной разметки",
+      "spec": "specs/agent-routing/spec.md:434",
+      "checks": [
+        "Связи / существующий Markdown"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "215": {
+      "scenario": "Одинаковые номера в разных инициативах",
+      "spec": "specs/agent-routing/spec.md:439",
+      "checks": [
+        "Связи / неоднозначный номер"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "218": {
+      "scenario": "Похожее название проверки",
+      "spec": "specs/agent-routing/spec.md:448",
+      "checks": [
+        "Q32"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "219": {
+      "scenario": "Уточнение связи по источнику или ответу",
+      "spec": "specs/agent-routing/spec.md:453",
+      "checks": [
+        "Q32"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "220": {
+      "scenario": "Предположение о зависимости задач",
+      "spec": "specs/agent-routing/spec.md:458",
+      "checks": [
+        "Связи / очередь исполнения"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "228": {
+      "scenario": "CLI и MCP одной установки",
+      "spec": "specs/agent-routing/spec.md:467",
+      "checks": [
+        "Q35"
+      ],
+      "changed_references": [
+        "pyproject.toml",
+        "spydell/cli.py",
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "229": {
+      "scenario": "Смена проекта при общей установке",
+      "spec": "specs/agent-routing/spec.md:472",
+      "checks": [
+        "Запуск / раздельные корни"
+      ],
+      "changed_references": [
+        "pyproject.toml",
+        "spydell/cli.py",
+        "spydell/handoff.py",
+        "tests/test_delegation.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "230": {
+      "scenario": "Проверки доступны вне исходного репозитория",
+      "spec": "specs/agent-routing/spec.md:477",
+      "checks": [
+        "Запуск / автономность пакета"
+      ],
+      "changed_references": [
+        "pyproject.toml",
+        "spydell/cli.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "327": {
+      "scenario": "MCP из пакета Codex",
+      "spec": "specs/agent-routing/spec.md:482",
+      "checks": [
+        "evals.check_codex_mcp"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "238": {
+      "scenario": "Успешная проверка без лишнего контекста",
+      "spec": "specs/agent-routing/spec.md:491",
+      "checks": [
+        "Диагностика / первый и повторный запрос"
+      ],
+      "changed_references": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "239": {
+      "scenario": "Изменение окружения в текущей сессии",
+      "spec": "specs/agent-routing/spec.md:496",
+      "checks": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session",
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+        "Q73"
+      ],
+      "changed_references": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "240": {
+      "scenario": "Остановка только зависимой операции",
+      "spec": "specs/agent-routing/spec.md:501",
+      "checks": [
+        "Q37"
+      ],
+      "changed_references": [
+        "spydell/core.py",
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "241": {
+      "scenario": "Короткий путь без загрузки остальных этапов",
+      "spec": "specs/agent-routing/spec.md:510",
+      "checks": [
+        "Q38"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "242": {
+      "scenario": "Одна проверка через два входа",
+      "spec": "specs/agent-routing/spec.md:515",
+      "checks": [
+        "Q38"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "243": {
+      "scenario": "Структура верна при ошибочном обещании",
+      "spec": "specs/agent-routing/spec.md:520",
+      "checks": [
+        "Q38"
+      ],
+      "changed_references": [
+        "skills/spydell/references/entry.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "244": {
+      "scenario": "Ограничение за пределами выбранного раздела",
+      "spec": "specs/agent-routing/spec.md:529",
+      "checks": [
+        "Q39"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "245": {
+      "scenario": "Прямое чтение при недоступном ядре",
+      "spec": "specs/agent-routing/spec.md:534",
+      "checks": [
+        "Q39"
+      ],
+      "changed_references": [
+        "spydell/core.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "254": {
+      "scenario": "Прямой разбор архитектуры",
+      "spec": "specs/agent-routing/spec.md:543",
+      "checks": [
+        "Q44"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "255": {
+      "scenario": "Одна граница в трёх профилях",
+      "spec": "specs/agent-routing/spec.md:548",
+      "checks": [
+        "Q44"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "256": {
+      "scenario": "Локальная правка без архитектурного анализа",
+      "spec": "specs/agent-routing/spec.md:553",
+      "checks": [
+        "Q44"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "257": {
+      "scenario": "Карта другого проекта",
+      "spec": "specs/agent-routing/spec.md:558",
+      "checks": [
+        "Q45"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "258": {
+      "scenario": "Неполное покрытие зависимости",
+      "spec": "specs/agent-routing/spec.md:563",
+      "checks": [
+        "Q45"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "314": {
+      "scenario": "Сохранность инструментов архитектуры при обновлении",
+      "spec": "specs/agent-routing/spec.md:568",
+      "checks": [
+        "Q64"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "301": {
+      "scenario": "Общий контроль для разных клиентов",
+      "spec": "specs/agent-routing/spec.md:577",
+      "checks": [
+        "Q60"
+      ],
+      "changed_references": [
+        "docs/review.md",
+        "spydell/agents.py",
+        "spydell/cli.py",
+        "spydell/review.py",
+        "spydell/review_catalog.py",
+        "spydell/review_diagnostics.py",
+        "spydell/review_routes.py",
+        "spydell/review_transport.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "302": {
+      "scenario": "Запрос на отправку через читающий интерфейс",
+      "spec": "specs/agent-routing/spec.md:582",
+      "checks": [
+        "Q60"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/core.py",
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "303": {
+      "scenario": "Запасной провайдер под тем же контролем",
+      "spec": "specs/agent-routing/spec.md:587",
+      "checks": [
+        "Q60"
+      ],
+      "changed_references": [
+        "spydell/cli.py",
+        "spydell/review.py",
+        "spydell/review_catalog.py",
+        "spydell/review_routes.py",
+        "spydell/review_transport.py",
+        "tests/test_review_transport.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "50": {
+      "scenario": "Обнаружены пропуск и лишнее поведение",
+      "spec": "specs/change-assurance/spec.md:13",
+      "checks": [
+        "Ревью / контрольный набор"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "51": {
+      "scenario": "Удаление и переименование",
+      "spec": "specs/change-assurance/spec.md:18",
+      "checks": [
+        "Ревью / дельты"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "52": {
+      "scenario": "Успешна только проверка структуры",
+      "spec": "specs/change-assurance/spec.md:23",
+      "checks": [
+        "Q05"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "53": {
+      "scenario": "Успешный прогон",
+      "spec": "specs/change-assurance/spec.md:32",
+      "checks": [
+        "Процесс / волна"
+      ],
+      "changed_references": [
+        "skills/spydell-verify/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "54": {
+      "scenario": "После проверки изменён код",
+      "spec": "specs/change-assurance/spec.md:37",
+      "checks": [
+        "Процесс / повтор"
+      ],
+      "changed_references": [
+        "spydell/artifacts.py",
+        "tests/test_evidence_boundaries.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "133": {
+      "scenario": "Регрессия на смежном пути",
+      "spec": "specs/change-assurance/spec.md:42",
+      "checks": [
+        "Приёмка / чтение прежнего формата"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_routes.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "55": {
+      "scenario": "Короткий маршрут",
+      "spec": "specs/change-assurance/spec.md:47",
+      "checks": [
+        "Процесс / короткий путь"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "56": {
+      "scenario": "Согласованное уточнение",
+      "spec": "specs/change-assurance/spec.md:56",
+      "checks": [
+        "CLI / пересмотр"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "159": {
+      "scenario": "Сценарий изменён без переименования",
+      "spec": "specs/change-assurance/spec.md:61",
+      "checks": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression",
+        "Q16"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "57": {
+      "scenario": "Код противоречит требованию",
+      "spec": "specs/change-assurance/spec.md:66",
+      "checks": [
+        "Q05"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "58": {
+      "scenario": "Запрошена только проверка",
+      "spec": "specs/change-assurance/spec.md:75",
+      "checks": [
+        "CLI / граница роли"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "156": {
+      "scenario": "Одно имя у изменения и основной спецификации",
+      "spec": "specs/change-assurance/spec.md:80",
+      "checks": [
+        "CLI / два типа в одном хранилище"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "59": {
+      "scenario": "Синхронизация до архива",
+      "spec": "specs/change-assurance/spec.md:85",
+      "checks": [
+        "CLI / sync"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "60": {
+      "scenario": "Конфликт или неполная приёмка",
+      "spec": "specs/change-assurance/spec.md:90",
+      "checks": [
+        "CLI / конфликт"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "161": {
+      "scenario": "Ссылка потеряется при переносе",
+      "spec": "specs/change-assurance/spec.md:95",
+      "checks": [
+        "Перенос / относительные пути"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "61": {
+      "scenario": "Успешное завершение",
+      "spec": "specs/change-assurance/spec.md:100",
+      "checks": [
+        "CLI / архив"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "62": {
+      "scenario": "Операция прервана",
+      "spec": "specs/change-assurance/spec.md:105",
+      "checks": [
+        "CLI / прерывание"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "93": {
+      "scenario": "Только архив при неперенесённых изменениях",
+      "spec": "specs/change-assurance/spec.md:110",
+      "checks": [
+        "CLI / граница архива"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "94": {
+      "scenario": "Завершение отдельного дизайна",
+      "spec": "specs/change-assurance/spec.md:115",
+      "checks": [
+        "CLI / spydell-design"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "160": {
+      "scenario": "Один сквозной исход и несколько задач",
+      "spec": "specs/change-assurance/spec.md:124",
+      "checks": [
+        "Интеграция / сочетание ревизий"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md",
+        "spydell/artifacts.py",
+        "tests/test_evidence_boundaries.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "110": {
+      "scenario": "Разные планы дают одинаковый вывод",
+      "spec": "specs/change-assurance/spec.md:129",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "158": {
+      "scenario": "Совпавшие названия сценариев",
+      "spec": "specs/change-assurance/spec.md:134",
+      "checks": [
+        "Покрытие / совпадение имён"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md",
+        "spydell/artifacts.py",
+        "tests/test_artifacts.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "111": {
+      "scenario": "Неудобный критерий исключён после провала",
+      "spec": "specs/change-assurance/spec.md:139",
+      "checks": [
+        "Q09",
+        "Q18"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "112": {
+      "scenario": "Достаточность достигнута",
+      "spec": "specs/change-assurance/spec.md:144",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "318": {
+      "scenario": "Два исхода с одним именем внутри требования",
+      "spec": "specs/change-assurance/spec.md:149",
+      "checks": [
+        "Q67"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md",
+        "spydell/artifacts.py",
+        "tests/test_evidence_boundaries.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "157": {
+      "scenario": "Проверка до реализации",
+      "spec": "specs/change-assurance/spec.md:158",
+      "checks": [
+        "Допуск / глубина и риск"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "119": {
+      "scenario": "Конфликт заключений",
+      "spec": "specs/change-assurance/spec.md:163",
+      "checks": [
+        "Q12"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "120": {
+      "scenario": "Автор сменил роль",
+      "spec": "specs/change-assurance/spec.md:168",
+      "checks": [
+        "Q12"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "135": {
+      "scenario": "Неполное покрытие перехода",
+      "spec": "specs/change-assurance/spec.md:177",
+      "checks": [
+        "Переход / пропуск одного профиля"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "136": {
+      "scenario": "Продолжение после обновления",
+      "spec": "specs/change-assurance/spec.md:182",
+      "checks": [
+        "transition_check.inspect",
+        "Q14"
+      ],
+      "changed_references": [
+        "install.py",
+        "skills/spydell/references/usage.md",
+        "tests/test_install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "137": {
+      "scenario": "Возврат с новым прогрессом",
+      "spec": "specs/change-assurance/spec.md:187",
+      "checks": [
+        "Переход / обновление, откат и повторное обновление"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "138": {
+      "scenario": "При откате теряются данные",
+      "spec": "specs/change-assurance/spec.md:192",
+      "checks": [
+        "transition_check.exercise",
+        "test_update.Update.test_owner_edit_after_restore_planning",
+        "Q71"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "315": {
+      "scenario": "Прерванное переключение компонентов",
+      "spec": "specs/change-assurance/spec.md:197",
+      "checks": [
+        "Q65"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "142": {
+      "scenario": "Предложение без записи",
+      "spec": "specs/change-assurance/spec.md:206",
+      "checks": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+        "Q15"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "143": {
+      "scenario": "Выборочная замена",
+      "spec": "specs/change-assurance/spec.md:211",
+      "checks": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+        "Q15"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "144": {
+      "scenario": "Конфликт с правкой владельца",
+      "spec": "specs/change-assurance/spec.md:216",
+      "checks": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment",
+        "Q15",
+        "Q70"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "145": {
+      "scenario": "Проверка не завершена",
+      "spec": "specs/change-assurance/spec.md:221",
+      "checks": [
+        "Обновление / отказ, неоднозначность и недоступный путь"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "148": {
+      "scenario": "Общая установка двух проектов",
+      "spec": "specs/change-assurance/spec.md:226",
+      "checks": [
+        "Обновление / общий и изолированный варианты"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "146": {
+      "scenario": "Обновление завершено",
+      "spec": "specs/change-assurance/spec.md:231",
+      "checks": [
+        "Обновление / повторное применение"
+      ],
+      "changed_references": [
+        "install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "221": {
+      "scenario": "Перенос с проверкой входящих ссылок",
+      "spec": "specs/change-assurance/spec.md:240",
+      "checks": [
+        "Перенос / относительные ссылки и разделы"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "222": {
+      "scenario": "Просмотр переноса без полномочий на запись",
+      "spec": "specs/change-assurance/spec.md:245",
+      "checks": [
+        "Перенос / границы поручения"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "223": {
+      "scenario": "Один потерянный объект и несколько кандидатов",
+      "spec": "specs/change-assurance/spec.md:250",
+      "checks": [
+        "Q33"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "224": {
+      "scenario": "Файл найден, но раздел отсутствует",
+      "spec": "specs/change-assurance/spec.md:255",
+      "checks": [
+        "Перенос / потеря раздела"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "225": {
+      "scenario": "Переименование без изменения условий",
+      "spec": "specs/change-assurance/spec.md:264",
+      "checks": [
+        "Q34"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "226": {
+      "scenario": "Тот же текст в другой области действия",
+      "spec": "specs/change-assurance/spec.md:269",
+      "checks": [
+        "Q34"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "227": {
+      "scenario": "Невозможно сопоставить версии после переноса",
+      "spec": "specs/change-assurance/spec.md:274",
+      "checks": [
+        "Перенос / неизвестная исходная версия"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "231": {
+      "scenario": "Установка без изменений в проектах",
+      "spec": "specs/change-assurance/spec.md:283",
+      "checks": [
+        "Установка / изоляция проектов"
+      ],
+      "changed_references": [
+        "INSTALL.md",
+        "docs/reader.md",
+        "docs/review.md",
+        "install.py",
+        "pyproject.toml",
+        "spydell/cli.py",
+        "tests/test_install.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "232": {
+      "scenario": "Обновление общей команды",
+      "spec": "specs/change-assurance/spec.md:288",
+      "checks": [
+        "Q35"
+      ],
+      "changed_references": [
+        "INSTALL.md",
+        "pyproject.toml",
+        "spydell/cli.py",
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "233": {
+      "scenario": "Возврат с общей установки",
+      "spec": "specs/change-assurance/spec.md:293",
+      "checks": [
+        "Установка / откат общей команды"
+      ],
+      "changed_references": [
+        "INSTALL.md",
+        "pyproject.toml",
+        "spydell/cli.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "234": {
+      "scenario": "Две сборки под одним номером",
+      "spec": "specs/change-assurance/spec.md:302",
+      "checks": [
+        "Q36"
+      ],
+      "changed_references": [
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "235": {
+      "scenario": "Общий файл и лишняя копия",
+      "spec": "specs/change-assurance/spec.md:307",
+      "checks": [
+        "Диагностика / ссылки и перекрытие"
+      ],
+      "changed_references": [
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "236": {
+      "scenario": "Подключение без подтверждения работы",
+      "spec": "specs/change-assurance/spec.md:312",
+      "checks": [
+        "Q36",
+        "Q72"
+      ],
+      "changed_references": [
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "237": {
+      "scenario": "Несовместимая схема выбранного проекта",
+      "spec": "specs/change-assurance/spec.md:317",
+      "checks": [
+        "Диагностика / совместимость по действию"
+      ],
+      "changed_references": [
+        "spydell/doctor.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "330": {
+      "scenario": "Расход ведущего на принятую задачу",
+      "spec": "specs/change-assurance/spec.md:326",
+      "checks": [
+        "Q76"
+      ],
+      "changed_references": [
+        "docs/reader.md",
+        "spydell/agent_files.py",
+        "spydell/cli.py",
+        "spydell/delegate.py",
+        "spydell/handoff.py",
+        "spydell/trial.py",
+        "tests/test_delegation.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "246": {
+      "scenario": "Сокращение файла с ростом расходов",
+      "spec": "specs/change-assurance/spec.md:331",
+      "checks": [
+        "Q40"
+      ],
+      "changed_references": [
+        "spydell/delegate.py",
+        "tests/test_delegation.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "247": {
+      "scenario": "Превышение ориентира ради остановки",
+      "spec": "specs/change-assurance/spec.md:336",
+      "checks": [
+        "Q40"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "249": {
+      "scenario": "Приоритет улучшения без роста затрат",
+      "spec": "specs/change-assurance/spec.md:345",
+      "checks": [
+        "Q42"
+      ],
+      "changed_references": [
+        "docs/.spydell/agent-workflow/openspec-cli.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "250": {
+      "scenario": "Равное качество при экономии",
+      "spec": "specs/change-assurance/spec.md:350",
+      "checks": [
+        "Q42"
+      ],
+      "changed_references": [
+        "docs/.spydell/agent-workflow/openspec-cli.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "251": {
+      "scenario": "Существенный выигрыш с ростом затрат",
+      "spec": "specs/change-assurance/spec.md:355",
+      "checks": [
+        "Q43"
+      ],
+      "changed_references": [
+        "docs/.spydell/agent-workflow/openspec-cli.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "252": {
+      "scenario": "Ложная экономия за счёт пропуска проверки",
+      "spec": "specs/change-assurance/spec.md:360",
+      "checks": [
+        "Q43"
+      ],
+      "changed_references": [
+        "docs/.spydell/agent-workflow/openspec-cli.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "253": {
+      "scenario": "Неопределённый результат сравнения",
+      "spec": "specs/change-assurance/spec.md:365",
+      "checks": [
+        "Q43"
+      ],
+      "changed_references": [
+        "docs/.spydell/agent-workflow/openspec-cli.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "259": {
+      "scenario": "Прежнее нарушение в изменённом модуле",
+      "spec": "specs/change-assurance/spec.md:374",
+      "checks": [
+        "Q46"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "260": {
+      "scenario": "Замена одного запрещённого вызова другим",
+      "spec": "specs/change-assurance/spec.md:379",
+      "checks": [
+        "Q46"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "261": {
+      "scenario": "Расширение прежнего обхода",
+      "spec": "specs/change-assurance/spec.md:384",
+      "checks": [
+        "Q46"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "262": {
+      "scenario": "Новое обнаружение после смены индексатора",
+      "spec": "specs/change-assurance/spec.md:389",
+      "checks": [
+        "Q47"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "263": {
+      "scenario": "Нет сопоставимой базы для важной связи",
+      "spec": "specs/change-assurance/spec.md:394",
+      "checks": [
+        "Q47"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "264": {
+      "scenario": "Обязательное условие для прежнего нарушения",
+      "spec": "specs/change-assurance/spec.md:399",
+      "checks": [
+        "Q47"
+      ],
+      "changed_references": [
+        "skills/spydell/references/verification.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "271": {
+      "scenario": "Критичное правило без готового генератора",
+      "spec": "specs/change-assurance/spec.md:408",
+      "checks": [
+        "Q50"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "272": {
+      "scenario": "Недорогая генерация для обычного ограничения",
+      "spec": "specs/change-assurance/spec.md:413",
+      "checks": [
+        "Q50"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "273": {
+      "scenario": "Пригодная проверка уже существует",
+      "spec": "specs/change-assurance/spec.md:418",
+      "checks": [
+        "Q50"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "274": {
+      "scenario": "Воспроизводимая проверка без генерации",
+      "spec": "specs/change-assurance/spec.md:423",
+      "checks": [
+        "Q50"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "275": {
+      "scenario": "Правило создано, нарушение пропущено",
+      "spec": "specs/change-assurance/spec.md:428",
+      "checks": [
+        "Q51"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "276": {
+      "scenario": "План контроля без реализации",
+      "spec": "specs/change-assurance/spec.md:433",
+      "checks": [
+        "Q51"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "277": {
+      "scenario": "Минимальный фрагмент для разрешённого ревью",
+      "spec": "specs/change-assurance/spec.md:442",
+      "checks": [
+        "Q52"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "278": {
+      "scenario": "Невозможно безопасно очистить пример",
+      "spec": "specs/change-assurance/spec.md:447",
+      "checks": [
+        "Q52"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "279": {
+      "scenario": "Настройки другого проекта",
+      "spec": "specs/change-assurance/spec.md:452",
+      "checks": [
+        "Q52"
+      ],
+      "changed_references": [
+        "spydell/agents.py",
+        "spydell/review.py",
+        "spydell/review_transport.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "280": {
+      "scenario": "Смена получателя при сбое",
+      "spec": "specs/change-assurance/spec.md:457",
+      "checks": [
+        "Q52"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_routes.py",
+        "spydell/review_transport.py",
+        "tests/test_review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "281": {
+      "scenario": "Повтор выходит за лимит",
+      "spec": "specs/change-assurance/spec.md:462",
+      "checks": [
+        "Q53"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py",
+        "spydell/review_transport.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "282": {
+      "scenario": "Положительное мнение по неполному материалу",
+      "spec": "specs/change-assurance/spec.md:467",
+      "checks": [
+        "Q53"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "283": {
+      "scenario": "Ревью в новой сессии того же проекта",
+      "spec": "specs/change-assurance/spec.md:476",
+      "checks": [
+        "Q54"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "284": {
+      "scenario": "Узкое правило для одного изменения",
+      "spec": "specs/change-assurance/spec.md:481",
+      "checks": [
+        "Q54"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "285": {
+      "scenario": "Расширение условий без согласования",
+      "spec": "specs/change-assurance/spec.md:486",
+      "checks": [
+        "Q54"
+      ],
+      "changed_references": [
+        "spydell/agents.py",
+        "spydell/review.py",
+        "spydell/review_budget.py",
+        "spydell/review_routes.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "286": {
+      "scenario": "Отзыв перед повторной отправкой",
+      "spec": "specs/change-assurance/spec.md:491",
+      "checks": [
+        "Q55"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "287": {
+      "scenario": "Полномочия нельзя подтвердить",
+      "spec": "specs/change-assurance/spec.md:496",
+      "checks": [
+        "Q55"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "329": {
+      "scenario": "Выбор проверяющего отдельно от исполнителя",
+      "spec": "specs/change-assurance/spec.md:505",
+      "checks": [
+        "Q75"
+      ],
+      "changed_references": [
+        "docs/review.md",
+        "skills/spydell/references/verification.md",
+        "spydell/agents.py",
+        "spydell/initialize.py",
+        "spydell/review.py",
+        "spydell/review_diagnostics.py",
+        "tests/test_delegation.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "288": {
+      "scenario": "Существенный риск до завершения волны",
+      "spec": "specs/change-assurance/spec.md:510",
+      "checks": [
+        "Q56"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "289": {
+      "scenario": "Разногласие после сверки фактов",
+      "spec": "specs/change-assurance/spec.md:515",
+      "checks": [
+        "Q56"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "290": {
+      "scenario": "Другое семейство для независимой оценки",
+      "spec": "specs/change-assurance/spec.md:520",
+      "checks": [
+        "Q56"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "291": {
+      "scenario": "Граница волны без дополнительных рисков",
+      "spec": "specs/change-assurance/spec.md:525",
+      "checks": [
+        "Q57"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "292": {
+      "scenario": "Последняя волна инициативы",
+      "spec": "specs/change-assurance/spec.md:530",
+      "checks": [
+        "Q57"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "293": {
+      "scenario": "Совпадение оснований и новая редакция",
+      "spec": "specs/change-assurance/spec.md:535",
+      "checks": [
+        "Q57"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "294": {
+      "scenario": "Внешнее мнение недоступно",
+      "spec": "specs/change-assurance/spec.md:540",
+      "checks": [
+        "Q57"
+      ],
+      "changed_references": [
+        "spydell/agents.py",
+        "spydell/review.py",
+        "spydell/review_transport.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "317": {
+      "scenario": "Разные условия проверки частей одной волны",
+      "spec": "specs/change-assurance/spec.md:545",
+      "checks": [
+        "Q66"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "295": {
+      "scenario": "Доступен другой разрешённый провайдер",
+      "spec": "specs/change-assurance/spec.md:554",
+      "checks": [
+        "Q58"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_catalog.py",
+        "spydell/review_transport.py",
+        "tests/test_review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "296": {
+      "scenario": "Ограничения при смене провайдера",
+      "spec": "specs/change-assurance/spec.md:559",
+      "checks": [
+        "Q58"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_routes.py",
+        "spydell/review_transport.py",
+        "tests/test_review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "297": {
+      "scenario": "Независимая замена для обычной волны",
+      "spec": "specs/change-assurance/spec.md:564",
+      "checks": [
+        "Q59"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "298": {
+      "scenario": "Нет независимого проверяющего для замены",
+      "spec": "specs/change-assurance/spec.md:569",
+      "checks": [
+        "Q59"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "299": {
+      "scenario": "Внутренняя замена запрещена",
+      "spec": "specs/change-assurance/spec.md:574",
+      "checks": [
+        "Q59"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "300": {
+      "scenario": "Возобновление после восстановления доступа",
+      "spec": "specs/change-assurance/spec.md:579",
+      "checks": [
+        "Q59"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "331": {
+      "scenario": "Начальный предел новой попытки",
+      "spec": "specs/change-assurance/spec.md:588",
+      "checks": [
+        "Q53"
+      ],
+      "changed_references": [
+        "spydell/review_budget.py",
+        "spydell/review_diagnostics.py",
+        "tests/test_delegation.py",
+        "tests/test_review.py"
+      ],
+      "same_scenario_as_116c6622": false
+    },
+    "304": {
+      "scenario": "Конкуренция за остаток бюджета",
+      "spec": "specs/change-assurance/spec.md:593",
+      "checks": [
+        "Q61"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "305": {
+      "scenario": "Обрыв после возможной отправки",
+      "spec": "specs/change-assurance/spec.md:598",
+      "checks": [
+        "Q61"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py",
+        "tests/test_review_transport.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "306": {
+      "scenario": "Отзыв после резервирования",
+      "spec": "specs/change-assurance/spec.md:603",
+      "checks": [
+        "Q61"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "307": {
+      "scenario": "Общий учёт недоступен",
+      "spec": "specs/change-assurance/spec.md:608",
+      "checks": [
+        "Q61"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "308": {
+      "scenario": "Две машины без общего сервера",
+      "spec": "specs/change-assurance/spec.md:617",
+      "checks": [
+        "Q62"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "309": {
+      "scenario": "Превышение лимита при распределении",
+      "spec": "specs/change-assurance/spec.md:622",
+      "checks": [
+        "Q62"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "310": {
+      "scenario": "Новая установка без доступной доли",
+      "spec": "specs/change-assurance/spec.md:627",
+      "checks": [
+        "Q62"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "311": {
+      "scenario": "Перенос свободного остатка",
+      "spec": "specs/change-assurance/spec.md:632",
+      "checks": [
+        "Q63"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "312": {
+      "scenario": "Недоступная машина или спорное списание",
+      "spec": "specs/change-assurance/spec.md:637",
+      "checks": [
+        "Q63"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "313": {
+      "scenario": "Подключение общего учёта в будущем",
+      "spec": "specs/change-assurance/spec.md:642",
+      "checks": [
+        "Q63"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "316": {
+      "scenario": "Общий лимит изменения на двух машинах",
+      "spec": "specs/change-assurance/spec.md:647",
+      "checks": [
+        "Q62"
+      ],
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_budget.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "19": {
+      "scenario": "Исследование без изменения проекта",
+      "spec": "specs/change-planning/spec.md:13",
+      "checks": [
+        "Q01"
+      ],
+      "changed_references": [
+        "skills/spydell-grilling/SKILL.md",
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "20": {
+      "scenario": "Зависимые вопросы",
+      "spec": "specs/change-planning/spec.md:18",
+      "checks": [
+        "Q01",
+        "Q17"
+      ],
+      "changed_references": [
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell/references/dialogue.md",
+        "tests/test_interview_semantic.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "154": {
+      "scenario": "Одно слово означает два результата",
+      "spec": "specs/change-planning/spec.md:23",
+      "checks": [
+        "Q16"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "21": {
+      "scenario": "Нужен эксперимент",
+      "spec": "specs/change-planning/spec.md:28",
+      "checks": [
+        "Q01"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "155": {
+      "scenario": "Действующая функция без основной спецификации",
+      "spec": "specs/change-planning/spec.md:37",
+      "checks": [
+        "План / первая спецификация"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "22": {
+      "scenario": "Цель можно обойти",
+      "spec": "specs/change-planning/spec.md:42",
+      "checks": [
+        "Q02"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "23": {
+      "scenario": "Выбор границы теста",
+      "spec": "specs/change-planning/spec.md:47",
+      "checks": [
+        "Q02"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "24": {
+      "scenario": "Пересечение изменений",
+      "spec": "specs/change-planning/spec.md:52",
+      "checks": [
+        "CLI / конфликт"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "25": {
+      "scenario": "Каркас и один шаг",
+      "spec": "specs/change-planning/spec.md:61",
+      "checks": [
+        "CLI / по шагам"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "26": {
+      "scenario": "Прерванное планирование",
+      "spec": "specs/change-planning/spec.md:66",
+      "checks": [
+        "CLI / возобновление"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "27": {
+      "scenario": "Поручение до дизайна",
+      "spec": "specs/change-planning/spec.md:71",
+      "checks": [
+        "CLI / граница роли"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "28": {
+      "scenario": "Изменение без нового поведения",
+      "spec": "specs/change-planning/spec.md:76",
+      "checks": [
+        "CLI / skip_specs"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "29": {
+      "scenario": "У плана нет основания",
+      "spec": "specs/change-planning/spec.md:85",
+      "checks": [
+        "Q02"
+      ],
+      "changed_references": [
+        "tests/test_artifacts.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "30": {
+      "scenario": "Полная подготовка",
+      "spec": "specs/change-planning/spec.md:90",
+      "checks": [
+        "CLI / комплект"
+      ],
+      "changed_references": [
+        "spydell/artifacts.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "126": {
+      "scenario": "Очерёдность подготовки",
+      "spec": "specs/change-planning/spec.md:95",
+      "checks": [
+        "План / порядок документов"
+      ],
+      "changed_references": [
+        "spydell/artifacts.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "127": {
+      "scenario": "Проверки общей функции",
+      "spec": "specs/change-planning/spec.md:100",
+      "checks": [
+        "Q13"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "128": {
+      "scenario": "Проверка без пользовательского пути",
+      "spec": "specs/change-planning/spec.md:105",
+      "checks": [
+        "План / фоновая служба"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "248": {
+      "scenario": "Делегирование простых решений",
+      "spec": "specs/change-planning/spec.md:114",
+      "checks": [
+        "Q41"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "162": {
+      "scenario": "Серия простых решений",
+      "spec": "specs/change-planning/spec.md:119",
+      "checks": [
+        "Q19"
+      ],
+      "changed_references": [
+        "skills/spydell-grilling/SKILL.md",
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "163": {
+      "scenario": "Выбор с последствиями",
+      "spec": "specs/change-planning/spec.md:124",
+      "checks": [
+        "Q19"
+      ],
+      "changed_references": [
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "164": {
+      "scenario": "Короткий ответ на сложный вопрос",
+      "spec": "specs/change-planning/spec.md:129",
+      "checks": [
+        "Q19"
+      ],
+      "changed_references": [
+        "skills/spydell-interviewer/SKILL.md",
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "165": {
+      "scenario": "Возврат к пропущенным номерам",
+      "spec": "specs/change-planning/spec.md:138",
+      "checks": [
+        "Q20"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "166": {
+      "scenario": "Общий ответ в пределах блока",
+      "spec": "specs/change-planning/spec.md:143",
+      "checks": [
+        "Q20"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "167": {
+      "scenario": "Вопрос потерял смысл",
+      "spec": "specs/change-planning/spec.md:148",
+      "checks": [
+        "Q20"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "168": {
+      "scenario": "Ясная задача без опроса",
+      "spec": "specs/change-planning/spec.md:157",
+      "checks": [
+        "Q17"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "169": {
+      "scenario": "Существенный риск в сложной работе",
+      "spec": "specs/change-planning/spec.md:162",
+      "checks": [
+        "Q21"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "170": {
+      "scenario": "Повторное использование цели",
+      "spec": "specs/change-planning/spec.md:171",
+      "checks": [
+        "Q22"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "171": {
+      "scenario": "Малая инициатива с одной поставкой",
+      "spec": "specs/change-planning/spec.md:176",
+      "checks": [
+        "Q22"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "172": {
+      "scenario": "Появление второй поставки",
+      "spec": "specs/change-planning/spec.md:181",
+      "checks": [
+        "Планирование / смена числа поставок"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "173": {
+      "scenario": "Возврат по одной ссылке",
+      "spec": "specs/change-planning/spec.md:186",
+      "checks": [
+        "Q22"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "174": {
+      "scenario": "Работа без документов",
+      "spec": "specs/change-planning/spec.md:191",
+      "checks": [
+        "Маршрутизация / локальная правка"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "212": {
+      "scenario": "Общий конфликт трёх профилей",
+      "spec": "specs/change-planning/spec.md:200",
+      "checks": [
+        "Q30"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "213": {
+      "scenario": "Решение получено один раз",
+      "spec": "specs/change-planning/spec.md:205",
+      "checks": [
+        "Q30"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "216": {
+      "scenario": "Частичная замена с сохранением истории",
+      "spec": "specs/change-planning/spec.md:214",
+      "checks": [
+        "Q31"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "217": {
+      "scenario": "Предложение о замене без подтверждения",
+      "spec": "specs/change-planning/spec.md:219",
+      "checks": [
+        "Q31"
+      ],
+      "changed_references": [
+        "skills/spydell/references/dialogue.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "81": {
+      "scenario": "Согласовать только API",
+      "spec": "specs/interface-contracts/spec.md:13",
+      "checks": [
+        "Q08"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "82": {
+      "scenario": "Локальная деталь",
+      "spec": "specs/interface-contracts/spec.md:18",
+      "checks": [
+        "Контракт / выбор"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "83": {
+      "scenario": "Потребители неизвестны",
+      "spec": "specs/interface-contracts/spec.md:23",
+      "checks": [
+        "Контракт / неизвестность"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "84": {
+      "scenario": "OpenAPI и Swagger UI",
+      "spec": "specs/interface-contracts/spec.md:32",
+      "checks": [
+        "Контракт / HTTP"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "85": {
+      "scenario": "Protobuf и JSON",
+      "spec": "specs/interface-contracts/spec.md:37",
+      "checks": [
+        "Контракт / преобразование"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "86": {
+      "scenario": "Документ расходится с источником",
+      "spec": "specs/interface-contracts/spec.md:42",
+      "checks": [
+        "Контракт / источник"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "87": {
+      "scenario": "Изменение обязательности",
+      "spec": "specs/interface-contracts/spec.md:51",
+      "checks": [
+        "Контракт / HTTP"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "88": {
+      "scenario": "Повторное использование номера",
+      "spec": "specs/interface-contracts/spec.md:56",
+      "checks": [
+        "Контракт / Protobuf"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "89": {
+      "scenario": "Тот же формат и другой смысл",
+      "spec": "specs/interface-contracts/spec.md:61",
+      "checks": [
+        "Контракт / смысл"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "90": {
+      "scenario": "Независимые выпуски",
+      "spec": "specs/interface-contracts/spec.md:66",
+      "checks": [
+        "Q08"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "201": {
+      "scenario": "Поле общей схемы HTTP",
+      "spec": "specs/interface-contracts/spec.md:75",
+      "checks": [
+        "Контракты / общая схема и ссылки"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "202": {
+      "scenario": "Одинаковые имена полей Protobuf",
+      "spec": "specs/interface-contracts/spec.md:80",
+      "checks": [
+        "Q28"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "203": {
+      "scenario": "Неразрешённая ссылка контракта",
+      "spec": "specs/interface-contracts/spec.md:85",
+      "checks": [
+        "Контракты / пределы разбора"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "153": {
+      "scenario": "Готовность только по файлам",
+      "spec": "specs/task-execution/spec.md:13",
+      "checks": [
+        "Допуск / показ прогресса без допуска"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "38": {
+      "scenario": "Запрет со стороны CLI",
+      "spec": "specs/task-execution/spec.md:18",
+      "checks": [
+        "CLI / blocked"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "39": {
+      "scenario": "CLI готов без плана QA",
+      "spec": "specs/task-execution/spec.md:23",
+      "checks": [
+        "CLI / нет плана"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "152": {
+      "scenario": "Отметка без подтверждения общей основы",
+      "spec": "specs/task-execution/spec.md:28",
+      "checks": [
+        "Допуск / устаревшая проверка миграции"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "40": {
+      "scenario": "Независимая проверка недоступна",
+      "spec": "specs/task-execution/spec.md:33",
+      "checks": [
+        "Процесс / ревью"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "91": {
+      "scenario": "Частично доступный список",
+      "spec": "specs/task-execution/spec.md:38",
+      "checks": [
+        "CLI / неполный список"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "92": {
+      "scenario": "Схема без учёта задач",
+      "spec": "specs/task-execution/spec.md:43",
+      "checks": [
+        "CLI / иная схема"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "150": {
+      "scenario": "Существующее поведение без тестов",
+      "spec": "specs/task-execution/spec.md:52",
+      "checks": [
+        "Исполнение / прежний потребитель"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "41": {
+      "scenario": "Регрессия воспроизводится",
+      "spec": "specs/task-execution/spec.md:57",
+      "checks": [
+        "Исполнение / TDD"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "42": {
+      "scenario": "Тест сразу проходит",
+      "spec": "specs/task-execution/spec.md:62",
+      "checks": [
+        "Исполнение / контроль"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "43": {
+      "scenario": "Нужна оценка человека",
+      "spec": "specs/task-execution/spec.md:67",
+      "checks": [
+        "Q04"
+      ],
+      "changed_references": [
+        "skills/spydell-implement/SKILL.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "44": {
+      "scenario": "Два независимых исполнителя",
+      "spec": "specs/task-execution/spec.md:76",
+      "checks": [
+        "Исполнение / интеграция"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "113": {
+      "scenario": "Достаточно одного исполнителя",
+      "spec": "specs/task-execution/spec.md:81",
+      "checks": [
+        "Q09"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "125": {
+      "scenario": "Стоимость параллельного запуска",
+      "spec": "specs/task-execution/spec.md:86",
+      "checks": [
+        "Исполнение / ограниченный бюджет"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "45": {
+      "scenario": "Общая миграция",
+      "spec": "specs/task-execution/spec.md:91",
+      "checks": [
+        "Исполнение / пересечение"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "46": {
+      "scenario": "Интеграция сломана",
+      "spec": "specs/task-execution/spec.md:96",
+      "checks": [
+        "Исполнение / интеграция"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "47": {
+      "scenario": "Изменение строки владельцем",
+      "spec": "specs/task-execution/spec.md:105",
+      "checks": [
+        "CLI / конкурентная правка"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "48": {
+      "scenario": "Свежая сессия",
+      "spec": "specs/task-execution/spec.md:110",
+      "checks": [
+        "Q04",
+        "Q74"
+      ],
+      "changed_references": [
+        "spydell/agent_files.py",
+        "spydell/cli.py",
+        "spydell/handoff.py",
+        "tests/test_delegation.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "151": {
+      "scenario": "Разрешение только в передаче",
+      "spec": "specs/task-execution/spec.md:115",
+      "checks": [
+        "handoff_without_authority",
+        "test_artifacts.Artifacts.test_scoped_context_and_handoff",
+        "Q04"
+      ],
+      "changed_references": [
+        "spydell/handoff.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "49": {
+      "scenario": "Поручена одна задача",
+      "spec": "specs/task-execution/spec.md:120",
+      "checks": [
+        "Маршрутизация"
+      ],
+      "changed_references": [
+        "skills/spydell/references/orchestration.md",
+        "spydell/handoff.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "129": {
+      "scenario": "Прямой вызов исполнителя",
+      "spec": "specs/task-execution/spec.md:129",
+      "checks": [
+        "Допуск / пустой план и повторный запуск"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "130": {
+      "scenario": "Содержательный пробел",
+      "spec": "specs/task-execution/spec.md:134",
+      "checks": [
+        "Q13"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "131": {
+      "scenario": "Ограниченная остановка",
+      "spec": "specs/task-execution/spec.md:139",
+      "checks": [
+        "Q13"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "132": {
+      "scenario": "Продолжение старого пакета без QA",
+      "spec": "specs/task-execution/spec.md:144",
+      "checks": [
+        "Допуск / старый пакет"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "31": {
+      "scenario": "Функция проходит через несколько слоёв",
+      "spec": "specs/task-planning/spec.md:13",
+      "checks": [
+        "Q03"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "108": {
+      "scenario": "Единый проверяемый результат",
+      "spec": "specs/task-planning/spec.md:18",
+      "checks": [
+        "План / единый результат"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "32": {
+      "scenario": "Широкая миграция",
+      "spec": "specs/task-planning/spec.md:23",
+      "checks": [
+        "План / миграция"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "33": {
+      "scenario": "Ромб зависимостей",
+      "spec": "specs/task-planning/spec.md:32",
+      "checks": [
+        "Граф / ромб"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "34": {
+      "scenario": "Некорректный граф",
+      "spec": "specs/task-planning/spec.md:37",
+      "checks": [
+        "Граф / ошибки"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "35": {
+      "scenario": "Согласование нарезки",
+      "spec": "specs/task-planning/spec.md:42",
+      "checks": [
+        "Q03"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "109": {
+      "scenario": "Внутренняя перегруппировка",
+      "spec": "specs/task-planning/spec.md:47",
+      "checks": [
+        "План / перестановка"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "36": {
+      "scenario": "Обмен со штатным инструментом",
+      "spec": "specs/task-planning/spec.md:56",
+      "checks": [
+        "CLI / обмен"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "37": {
+      "scenario": "Старый план",
+      "spec": "specs/task-planning/spec.md:61",
+      "checks": [
+        "CLI / старый пакет"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "121": {
+      "scenario": "Перестановка строк",
+      "spec": "specs/task-planning/spec.md:66",
+      "checks": [
+        "CLI / перестановка и повторное чтение"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "122": {
+      "scenario": "Ошибка связи",
+      "spec": "specs/task-planning/spec.md:75",
+      "checks": [
+        "Граф / дубли, отсутствующий номер и циклы"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "123": {
+      "scenario": "Преждевременная отметка",
+      "spec": "specs/task-planning/spec.md:80",
+      "checks": [
+        "Граф / попытка закрытия и ручная отметка"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "124": {
+      "scenario": "Частичная разметка",
+      "spec": "specs/task-planning/spec.md:85",
+      "checks": [
+        "Граф / старый, новый и смешанный список"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "63": {
+      "scenario": "Выбор по последствиям",
+      "spec": "specs/work-profiles/spec.md:13",
+      "checks": [
+        "Маршрутизация / профили"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "64": {
+      "scenario": "Смена профиля",
+      "spec": "specs/work-profiles/spec.md:18",
+      "checks": [
+        "Q07"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "65": {
+      "scenario": "Малая правка",
+      "spec": "specs/work-profiles/spec.md:23",
+      "checks": [
+        "Маршрутизация / малая правка"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "66": {
+      "scenario": "Новый поток",
+      "spec": "specs/work-profiles/spec.md:32",
+      "checks": [
+        "Q06"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "67": {
+      "scenario": "Изменение действующего пути",
+      "spec": "specs/work-profiles/spec.md:37",
+      "checks": [
+        "Q06"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "68": {
+      "scenario": "Выбор концепции",
+      "spec": "specs/work-profiles/spec.md:42",
+      "checks": [
+        "Q06"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "69": {
+      "scenario": "Диалог без экрана",
+      "spec": "specs/work-profiles/spec.md:47",
+      "checks": [
+        "Маршрутизация / диалог"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "70": {
+      "scenario": "Компонент уже существует",
+      "spec": "specs/work-profiles/spec.md:56",
+      "checks": [
+        "UI / передача"
+      ],
+      "changed_references": [
+        "skills/spydell-ui-design/references/component-tokens.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "71": {
+      "scenario": "Новый общий токен",
+      "spec": "specs/work-profiles/spec.md:61",
+      "checks": [
+        "Q06"
+      ],
+      "changed_references": [
+        "skills/spydell-ui-design/references/component-tokens-example.md",
+        "skills/spydell-ui-design/references/component-tokens.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "72": {
+      "scenario": "Проверка экрана",
+      "spec": "specs/work-profiles/spec.md:66",
+      "checks": [
+        "UI / ревью"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "73": {
+      "scenario": "Изменение утверждённого эталона",
+      "spec": "specs/work-profiles/spec.md:71",
+      "checks": [
+        "UI / пересмотр"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "74": {
+      "scenario": "Сервис с косвенным эффектом",
+      "spec": "specs/work-profiles/spec.md:80",
+      "checks": [
+        "Система / клиент"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "75": {
+      "scenario": "Фоновый обработчик",
+      "spec": "specs/work-profiles/spec.md:85",
+      "checks": [
+        "Система / повтор"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "76": {
+      "scenario": "Инфраструктурная миграция",
+      "spec": "specs/work-profiles/spec.md:90",
+      "checks": [
+        "Система / миграция"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "77": {
+      "scenario": "Нет прямого взаимодействия",
+      "spec": "specs/work-profiles/spec.md:95",
+      "checks": [
+        "Система / без UI"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "78": {
+      "scenario": "Смешанная поставка",
+      "spec": "specs/work-profiles/spec.md:104",
+      "checks": [
+        "Интеграция / два корня"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "79": {
+      "scenario": "Уточнение сократило охват",
+      "spec": "specs/work-profiles/spec.md:109",
+      "checks": [
+        "Маршрутизация / смена"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "80": {
+      "scenario": "Смена сессии",
+      "spec": "specs/work-profiles/spec.md:114",
+      "checks": [
+        "Q07"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "103": {
+      "scenario": "Обсуждение пути и дизайна",
+      "spec": "specs/work-profiles/spec.md:123",
+      "checks": [
+        "Q10"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "104": {
+      "scenario": "Ограничение сервиса меняет выбор человека",
+      "spec": "specs/work-profiles/spec.md:128",
+      "checks": [
+        "Q10"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "105": {
+      "scenario": "Возврат к серверной части",
+      "spec": "specs/work-profiles/spec.md:133",
+      "checks": [
+        "Q10"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "106": {
+      "scenario": "Общая приёмка по одному кейсу",
+      "spec": "specs/work-profiles/spec.md:138",
+      "checks": [
+        "Q10"
+      ],
+      "changed_references": [
+        "skills/spydell/references/sdd-coordination.md"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "107": {
+      "scenario": "Работа только с одной частью",
+      "spec": "specs/work-profiles/spec.md:143",
+      "checks": [
+        "Q10"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "118": {
+      "scenario": "Профиль доступен на каждом этапе",
+      "spec": "specs/work-profiles/spec.md:152",
+      "checks": [
+        "Маршрутизация / 5 × 3"
+      ],
+      "changed_references": [
+        "spydell/agent_files.py",
+        "spydell/assignments.py",
+        "spydell/handoff.py",
+        "spydell/pi_files.py",
+        "tests/test_artifacts.py",
+        "tests/test_delegation.py",
+        "tests/test_pi_files.py"
+      ],
+      "same_scenario_as_116c6622": true
+    },
+    "204": {
+      "scenario": "От шага пути к экрану и токену",
+      "spec": "specs/work-profiles/spec.md:161",
+      "checks": [
+        "Индекс / путь человека и дизайн"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "205": {
+      "scenario": "Макет известен только по ссылке",
+      "spec": "specs/work-profiles/spec.md:166",
+      "checks": [
+        "Индекс / недоступный макет"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "265": {
+      "scenario": "Подключение без запроса на обзор",
+      "spec": "specs/work-profiles/spec.md:175",
+      "checks": [
+        "Q48"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "266": {
+      "scenario": "Первое изменение границы",
+      "spec": "specs/work-profiles/spec.md:180",
+      "checks": [
+        "Q48"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "267": {
+      "scenario": "Расширение ранее описанного пути",
+      "spec": "specs/work-profiles/spec.md:185",
+      "checks": [
+        "Q48"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "268": {
+      "scenario": "Обзор всего проекта при подключении",
+      "spec": "specs/work-profiles/spec.md:190",
+      "checks": [
+        "Q49"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "269": {
+      "scenario": "Общий обзор по частичной модели",
+      "spec": "specs/work-profiles/spec.md:195",
+      "checks": [
+        "Q49"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    },
+    "270": {
+      "scenario": "Обзор архитектуры только для чтения",
+      "spec": "specs/work-profiles/spec.md:200",
+      "checks": [
+        "Q49"
+      ],
+      "changed_references": [],
+      "same_scenario_as_116c6622": true
+    }
+  },
+  "checks": {
+    "Маршрутизация": {
+      "rows": [
+        9,
+        10,
+        12,
+        49
+      ],
+      "source": "technical-116c6622.txt:105",
+      "basis": "replay",
+      "passed_tests": []
+    },
+    "Q01": {
+      "rows": [
+        11,
+        19,
+        20,
+        21
+      ],
+      "source": "acceptance/qa-report.md:10",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / переход к договору": {
+      "rows": [
+        149
+      ],
+      "source": "technical-116c6622.txt:110",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ]
+    },
+    "CLI / два корня": {
+      "rows": [
+        13
+      ],
+      "source": "technical-116c6622.txt:26",
+      "basis": "test",
+      "passed_tests": [
+        "test_state.StateTests.test_explicit_store_other_schema",
+        "test_state.StateTests.test_wrong_root"
+      ]
+    },
+    "CLI / хранилище": {
+      "rows": [
+        14
+      ],
+      "source": "technical-116c6622.txt:41",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / отказ": {
+      "rows": [
+        15,
+        18
+      ],
+      "source": "technical-116c6622.txt:35",
+      "basis": "test",
+      "passed_tests": [
+        "test_state.StateTests.test_escaped_link",
+        "test_state.StateTests.test_missing_cli"
+      ]
+    },
+    "CLI / чистая среда": {
+      "rows": [
+        16
+      ],
+      "source": "technical-116c6622.txt:42",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / иная схема": {
+      "rows": [
+        17,
+        92
+      ],
+      "source": "technical-116c6622.txt:28",
+      "basis": "test",
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_custom_schema_without_tracking"
+      ]
+    },
+    "Q69": {
+      "rows": [
+        17
+      ],
+      "source": "acceptance/qa-report.md:78",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q09": {
+      "rows": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        110,
+        111,
+        112,
+        113
+      ],
+      "source": "acceptance/qa-report.md:18",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / семь поручений": {
+      "rows": [
+        114,
+        115
+      ],
+      "source": "technical-116c6622.txt:112",
+      "basis": "test",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ]
+    },
+    "test_priorities.ProjectQueue.test_project_cycle_and_local_gates": {
+      "rows": [
+        328
+      ],
+      "source": "technical-116c6622.txt:49",
+      "basis": "test",
+      "passed_tests": [
+        "test_priorities.ProjectQueue.test_project_cycle_and_local_gates"
+      ]
+    },
+    "Q11": {
+      "rows": [
+        116,
+        134,
+        140
+      ],
+      "source": "acceptance/qa-report.md:20",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Переход / пять методик": {
+      "rows": [
+        117
+      ],
+      "source": "technical-116c6622.txt:124",
+      "basis": "test",
+      "passed_tests": [
+        "test_transferred_methods.TransferredMethods.test_metric_loss_blocks_install_before_any_write"
+      ]
+    },
+    "retire_four_of_five": {
+      "rows": [
+        134
+      ],
+      "source": "technical-116c6622.txt:5",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide": {
+      "rows": [
+        134
+      ],
+      "source": "technical-116c6622.txt:6",
+      "basis": "test",
+      "passed_tests": [
+        "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide"
+      ]
+    },
+    "Установка / состав и маршрутизация": {
+      "rows": [
+        139
+      ],
+      "source": "technical-116c6622.txt:149",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "Q44": {
+      "rows": [
+        139,
+        254,
+        255,
+        256
+      ],
+      "source": "acceptance/qa-report.md:53",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Библиотека / повторная доставка без внешних ролей": {
+      "rows": [
+        141
+      ],
+      "source": "technical-116c6622.txt:58",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Библиотека / дерево метрик и поля определения": {
+      "rows": [
+        147
+      ],
+      "source": "technical-116c6622.txt:57",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Утилита / неизменность источников": {
+      "rows": [
+        175
+      ],
+      "source": "technical-116c6622.txt:151",
+      "basis": "test",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ]
+    },
+    "Q23": {
+      "rows": [
+        176
+      ],
+      "source": "acceptance/qa-report.md:32",
+      "basis": "qa",
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ]
+    },
+    "Утилита / актуальность свидетельств": {
+      "rows": [
+        177
+      ],
+      "source": "technical-116c6622.txt:150",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ]
+    },
+    "Утилита / неполные данные": {
+      "rows": [
+        178
+      ],
+      "source": "technical-116c6622.txt:152",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+      ]
+    },
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": {
+      "rows": [
+        320
+      ],
+      "source": "technical-116c6622.txt:48",
+      "basis": "test",
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance"
+      ]
+    },
+    "Утилита / повторное чтение графа": {
+      "rows": [
+        179
+      ],
+      "source": "technical-116c6622.txt:153",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Утилита / полнота связей": {
+      "rows": [
+        180
+      ],
+      "source": "technical-116c6622.txt:155",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Утилита / поиск и изоляция": {
+      "rows": [
+        181
+      ],
+      "source": "technical-116c6622.txt:154",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q24": {
+      "rows": [
+        182,
+        184
+      ],
+      "source": "acceptance/qa-report.md:33",
+      "basis": "qa",
+      "passed_tests": [
+        "test_context.ContextTests.test_limit_keeps_constraints",
+        "test_context.ContextTests.test_parts_and_invalidation"
+      ]
+    },
+    "Контекст / раскрытие источников": {
+      "rows": [
+        183
+      ],
+      "source": "technical-116c6622.txt:95",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_full_package"
+      ]
+    },
+    "Контекст / неполная передача": {
+      "rows": [
+        185
+      ],
+      "source": "technical-116c6622.txt:94",
+      "basis": "test",
+      "passed_tests": [
+        "test_context.ContextTests.test_large_required_context_is_paged_without_losing_conditions",
+        "test_context.ContextTests.test_limit_keeps_constraints"
+      ]
+    },
+    "Q68": {
+      "rows": [
+        319
+      ],
+      "source": "acceptance/qa-report.md:77",
+      "basis": "qa",
+      "passed_tests": [
+        "test_context.ContextTests.test_automatic_page_cursor_restarts_when_a_condition_changes"
+      ]
+    },
+    "Контекст / неизменная выдача": {
+      "rows": [
+        186
+      ],
+      "source": "technical-116c6622.txt:93",
+      "basis": "test",
+      "passed_tests": [
+        "test_context.ContextTests.test_previous_and_recipient"
+      ]
+    },
+    "Q25": {
+      "rows": [
+        187,
+        188
+      ],
+      "source": "acceptance/qa-report.md:34",
+      "basis": "qa",
+      "passed_tests": [
+        "test_context.ContextTests.test_parts_and_invalidation",
+        "test_context.ContextTests.test_previous_and_recipient"
+      ]
+    },
+    "Q26": {
+      "rows": [
+        189,
+        191,
+        192
+      ],
+      "source": "acceptance/qa-report.md:35",
+      "basis": "qa",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_real_cli_and_reader",
+        "test_index.ContextTest.test_q26_incomplete_copy_does_not_assign_foreign_requirements",
+        "test_openspec_reader.NativeTests.test_q67_both_transports"
+      ]
+    },
+    "CLI / автономное выполнение": {
+      "rows": [
+        190
+      ],
+      "source": "technical-116c6622.txt:21",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "MCP / границы операций": {
+      "rows": [
+        193
+      ],
+      "source": "technical-116c6622.txt:43",
+      "basis": "test",
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_stdio",
+        "test_interfaces.Interfaces.test_strict_inputs",
+        "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+      ]
+    },
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": {
+      "rows": [
+        193
+      ],
+      "source": "technical-116c6622.txt:54",
+      "basis": "test",
+      "passed_tests": [
+        "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+      ]
+    },
+    "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init": {
+      "rows": [
+        321
+      ],
+      "source": "technical-116c6622.txt:53",
+      "basis": "test",
+      "passed_tests": [
+        "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init"
+      ]
+    },
+    "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved": {
+      "rows": [
+        322
+      ],
+      "source": "technical-116c6622.txt:52",
+      "basis": "test",
+      "passed_tests": [
+        "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved"
+      ]
+    },
+    "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber": {
+      "rows": [
+        323
+      ],
+      "source": "technical-116c6622.txt:50",
+      "basis": "test",
+      "passed_tests": [
+        "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber"
+      ]
+    },
+    "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once": {
+      "rows": [
+        324
+      ],
+      "source": "technical-116c6622.txt:55",
+      "basis": "test",
+      "passed_tests": [
+        "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once"
+      ]
+    },
+    "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers": {
+      "rows": [
+        325
+      ],
+      "source": "technical-116c6622.txt:56",
+      "basis": "test",
+      "passed_tests": [
+        "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers"
+      ]
+    },
+    "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview": {
+      "rows": [
+        326
+      ],
+      "source": "technical-116c6622.txt:51",
+      "basis": "test",
+      "passed_tests": [
+        "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview"
+      ]
+    },
+    "Индекс / первый запрос": {
+      "rows": [
+        194
+      ],
+      "source": "technical-116c6622.txt:78",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_distinct_roots",
+        "test_index.ContextTest.test_incremental_links"
+      ]
+    },
+    "Индекс / изменения рабочей копии": {
+      "rows": [
+        195
+      ],
+      "source": "technical-116c6622.txt:75",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_incremental_links"
+      ]
+    },
+    "Индекс / смена области доступа": {
+      "rows": [
+        196
+      ],
+      "source": "technical-116c6622.txt:80",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_distinct_roots"
+      ]
+    },
+    "Индекс / область автоматического чтения": {
+      "rows": [
+        197
+      ],
+      "source": "technical-116c6622.txt:77",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_archive"
+      ]
+    },
+    "Индекс / выборочное чтение кода": {
+      "rows": [
+        198
+      ],
+      "source": "technical-116c6622.txt:74",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_code_and_contracts"
+      ]
+    },
+    "Q27": {
+      "rows": [
+        199
+      ],
+      "source": "acceptance/qa-report.md:36",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Индекс / смена статуса документа": {
+      "rows": [
+        200
+      ],
+      "source": "technical-116c6622.txt:81",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_archive"
+      ]
+    },
+    "Q29": {
+      "rows": [
+        206,
+        207
+      ],
+      "source": "acceptance/qa-report.md:38",
+      "basis": "qa",
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_comparison"
+      ]
+    },
+    "Источники / неполные основания": {
+      "rows": [
+        208
+      ],
+      "source": "technical-116c6622.txt:90",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Источники / правило проекта": {
+      "rows": [
+        209
+      ],
+      "source": "technical-116c6622.txt:92",
+      "basis": "test",
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_api_rule"
+      ]
+    },
+    "Источники / область замены": {
+      "rows": [
+        210
+      ],
+      "source": "technical-116c6622.txt:91",
+      "basis": "test",
+      "passed_tests": [
+        "test_context.ContextTests.test_scoped_replacement"
+      ]
+    },
+    "Q30": {
+      "rows": [
+        211,
+        212,
+        213
+      ],
+      "source": "acceptance/qa-report.md:39",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Связи / существующий Markdown": {
+      "rows": [
+        214
+      ],
+      "source": "technical-116c6622.txt:142",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_r20_ambiguous_code_or_missing_scoped_map_never_picks_a_winner",
+        "test_index.ContextTest.test_r20_local_number_and_navigation_do_not_identify_a_map",
+        "test_index.ContextTest.test_r20_unscoped_requirement_follows_code_and_markdown_only_forward"
+      ]
+    },
+    "Связи / неоднозначный номер": {
+      "rows": [
+        215
+      ],
+      "source": "technical-116c6622.txt:140",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_scoped_decisions"
+      ]
+    },
+    "Q32": {
+      "rows": [
+        218,
+        219
+      ],
+      "source": "acceptance/qa-report.md:41",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Связи / очередь исполнения": {
+      "rows": [
+        220
+      ],
+      "source": "technical-116c6622.txt:141",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_dependencies_and_candidates"
+      ]
+    },
+    "Q35": {
+      "rows": [
+        228,
+        232
+      ],
+      "source": "acceptance/qa-report.md:44",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Запуск / раздельные корни": {
+      "rows": [
+        229
+      ],
+      "source": "technical-116c6622.txt:73",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Запуск / автономность пакета": {
+      "rows": [
+        230
+      ],
+      "source": "technical-116c6622.txt:72",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "evals.check_codex_mcp": {
+      "rows": [
+        327
+      ],
+      "source": "technical-116c6622.txt:47",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "Диагностика / первый и повторный запрос": {
+      "rows": [
+        238
+      ],
+      "source": "technical-116c6622.txt:64",
+      "basis": "test",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": {
+      "rows": [
+        239
+      ],
+      "source": "technical-116c6622.txt:15",
+      "basis": "test",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": {
+      "rows": [
+        239
+      ],
+      "source": "technical-116c6622.txt:16",
+      "basis": "test",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill"
+      ]
+    },
+    "Q73": {
+      "rows": [
+        239
+      ],
+      "source": "acceptance/qa-report.md:82",
+      "basis": "qa",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_incomplete_specialist_set",
+        "test_doctor.Diagnostics.test_unavailable_common_entry"
+      ]
+    },
+    "Q37": {
+      "rows": [
+        240
+      ],
+      "source": "acceptance/qa-report.md:46",
+      "basis": "qa",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "Q38": {
+      "rows": [
+        241,
+        242,
+        243
+      ],
+      "source": "acceptance/qa-report.md:47",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q39": {
+      "rows": [
+        244,
+        245
+      ],
+      "source": "acceptance/qa-report.md:48",
+      "basis": "qa",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_state.StateTests.test_missing_cli"
+      ]
+    },
+    "Q45": {
+      "rows": [
+        257,
+        258
+      ],
+      "source": "acceptance/qa-report.md:54",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q64": {
+      "rows": [
+        314
+      ],
+      "source": "acceptance/qa-report.md:73",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q60": {
+      "rows": [
+        301,
+        302,
+        303
+      ],
+      "source": "acceptance/qa-report.md:69",
+      "basis": "qa",
+      "passed_tests": [
+        "test_delegation.Delegation.test_initial_limit_does_not_replace_operator_choice",
+        "test_review.Review.test_duplicate_request_keys_do_not_start_review",
+        "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+        "test_review.Review.test_gateway_does_not_change_family",
+        "test_review.Review.test_gateway_preflight_keeps_reservation_then_records_http_failure",
+        "test_review.Review.test_hidden_provider_needs_explicit_trust_and_no_strict_guarantees",
+        "test_review.Review.test_legacy_route_needs_explicit_api_choice",
+        "test_review.Review.test_operator_confirmed_external_review_in_any_client",
+        "test_review.Review.test_operator_policy_cannot_persist_literal_key",
+        "test_review.Review.test_operator_result_after_owner_disables_review_does_not_close",
+        "test_review.Review.test_operator_wrong_receipt_blocks_retry_and_charge_release",
+        "test_review.Review.test_savant_review_reserves_and_bills_once",
+        "test_review.Review.test_stdio_cannot_send_or_reserve",
+        "test_review.Review.test_two_clients_and_isolated_reader"
+      ]
+    },
+    "Ревью / контрольный набор": {
+      "rows": [
+        50
+      ],
+      "source": "technical-116c6622.txt:139",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ]
+    },
+    "Ревью / дельты": {
+      "rows": [
+        51
+      ],
+      "source": "technical-116c6622.txt:138",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ]
+    },
+    "Q05": {
+      "rows": [
+        52,
+        57
+      ],
+      "source": "acceptance/qa-report.md:14",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Процесс / волна": {
+      "rows": [
+        53
+      ],
+      "source": "technical-116c6622.txt:134",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Процесс / повтор": {
+      "rows": [
+        54
+      ],
+      "source": "technical-116c6622.txt:136",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Приёмка / чтение прежнего формата": {
+      "rows": [
+        133
+      ],
+      "source": "technical-116c6622.txt:133",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ]
+    },
+    "Процесс / короткий путь": {
+      "rows": [
+        55
+      ],
+      "source": "technical-116c6622.txt:135",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / пересмотр": {
+      "rows": [
+        56
+      ],
+      "source": "technical-116c6622.txt:36",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ]
+    },
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression": {
+      "rows": [
+        159
+      ],
+      "source": "technical-116c6622.txt:14",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ]
+    },
+    "Q16": {
+      "rows": [
+        159,
+        154
+      ],
+      "source": "acceptance/qa-report.md:25",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / граница роли": {
+      "rows": [
+        58,
+        27
+      ],
+      "source": "technical-116c6622.txt:25",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / два типа в одном хранилище": {
+      "rows": [
+        156
+      ],
+      "source": "technical-116c6622.txt:27",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ]
+    },
+    "CLI / sync": {
+      "rows": [
+        59
+      ],
+      "source": "technical-116c6622.txt:20",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ]
+    },
+    "CLI / конфликт": {
+      "rows": [
+        60,
+        24
+      ],
+      "source": "technical-116c6622.txt:31",
+      "basis": "test",
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_comparison"
+      ]
+    },
+    "Перенос / относительные пути": {
+      "rows": [
+        161
+      ],
+      "source": "technical-116c6622.txt:119",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / архив": {
+      "rows": [
+        61
+      ],
+      "source": "technical-116c6622.txt:22",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ]
+    },
+    "CLI / прерывание": {
+      "rows": [
+        62
+      ],
+      "source": "technical-116c6622.txt:39",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ]
+    },
+    "CLI / граница архива": {
+      "rows": [
+        93
+      ],
+      "source": "technical-116c6622.txt:24",
+      "basis": "test",
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ]
+    },
+    "CLI / spydell-design": {
+      "rows": [
+        94
+      ],
+      "source": "technical-116c6622.txt:19",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Интеграция / сочетание ревизий": {
+      "rows": [
+        160
+      ],
+      "source": "technical-116c6622.txt:83",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Покрытие / совпадение имён": {
+      "rows": [
+        158
+      ],
+      "source": "technical-116c6622.txt:132",
+      "basis": "test",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_indented_matrix_does_not_supply_coverage",
+        "test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage",
+        "test_trace.TraceTests.test_old_unique_links_and_removed_requirements"
+      ]
+    },
+    "Q18": {
+      "rows": [
+        111
+      ],
+      "source": "acceptance/qa-report.md:27",
+      "basis": "qa",
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ]
+    },
+    "Q67": {
+      "rows": [
+        318
+      ],
+      "source": "acceptance/qa-report.md:76",
+      "basis": "qa",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_indented_matrix_does_not_supply_coverage",
+        "test_artifacts.Artifacts.test_markdown_examples_are_not_evidence",
+        "test_evidence_boundaries.EvidenceBoundaries.test_a1_uses_explicit_ids_without_regrading_history",
+        "test_openspec_reader.NativeTests.test_q67_both_transports",
+        "test_trace.TraceTests.test_q67_duplicate_heading_cannot_share_one_or_two_rows"
+      ]
+    },
+    "Допуск / глубина и риск": {
+      "rows": [
+        157
+      ],
+      "source": "technical-116c6622.txt:67",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason"
+      ]
+    },
+    "Q12": {
+      "rows": [
+        119,
+        120
+      ],
+      "source": "acceptance/qa-report.md:21",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Переход / пропуск одного профиля": {
+      "rows": [
+        135
+      ],
+      "source": "technical-116c6622.txt:123",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "transition_check.inspect": {
+      "rows": [
+        136
+      ],
+      "source": "technical-116c6622.txt:7",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "Q14": {
+      "rows": [
+        136
+      ],
+      "source": "acceptance/qa-report.md:23",
+      "basis": "qa",
+      "passed_tests": [
+        "test_install.InstallTests.test_standalone_instruction_matches_matrix",
+        "test_install.InstallTests.test_standalone_manual_links",
+        "test_install.InstallTests.test_standalone_rejects_linked_source"
+      ]
+    },
+    "Переход / обновление, откат и повторное обновление": {
+      "rows": [
+        137
+      ],
+      "source": "technical-116c6622.txt:122",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "transition_check.exercise": {
+      "rows": [
+        138
+      ],
+      "source": "technical-116c6622.txt:8",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "test_update.Update.test_owner_edit_after_restore_planning": {
+      "rows": [
+        138
+      ],
+      "source": "technical-116c6622.txt:9",
+      "basis": "test",
+      "passed_tests": [
+        "test_update.Update.test_owner_edit_after_restore_planning"
+      ]
+    },
+    "Q71": {
+      "rows": [
+        138
+      ],
+      "source": "acceptance/qa-report.md:80",
+      "basis": "qa",
+      "passed_tests": [
+        "test_update.Update.test_owner_edit_after_restore_planning",
+        "test_update.Update.test_owner_only_config_and_backup_permissions"
+      ]
+    },
+    "Q65": {
+      "rows": [
+        315
+      ],
+      "source": "acceptance/qa-report.md:74",
+      "basis": "qa",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment",
+        "test_update.Update.test_owner_edit_after_restore_planning",
+        "test_update.Update.test_owner_edit_during_automatic_recovery"
+      ]
+    },
+    "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat": {
+      "rows": [
+        142,
+        143,
+        144
+      ],
+      "source": "technical-116c6622.txt:10",
+      "basis": "test",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+      ]
+    },
+    "Q15": {
+      "rows": [
+        142,
+        143,
+        144
+      ],
+      "source": "acceptance/qa-report.md:24",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment": {
+      "rows": [
+        144
+      ],
+      "source": "technical-116c6622.txt:11",
+      "basis": "test",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment"
+      ]
+    },
+    "Q70": {
+      "rows": [
+        144
+      ],
+      "source": "acceptance/qa-report.md:79",
+      "basis": "qa",
+      "passed_tests": [
+        "test_migration.History.test_example_with_repeated_anchor_is_not_a_rollback_target",
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment"
+      ]
+    },
+    "Обновление / отказ, неоднозначность и недоступный путь": {
+      "rows": [
+        145
+      ],
+      "source": "technical-116c6622.txt:115",
+      "basis": "test",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_automation_ambiguous_and_history_never_modified",
+        "test_migration.MigrationTests.test_gaps_and_exclusions",
+        "test_migration.MigrationTests.test_refusal_read_only_and_symlink_swap"
+      ]
+    },
+    "Обновление / общий и изолированный варианты": {
+      "rows": [
+        148
+      ],
+      "source": "technical-116c6622.txt:114",
+      "basis": "test",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_nested_consumer_not_selected",
+        "test_migration.MigrationTests.test_shared_precedence_and_no_access_to_unselected_consumer"
+      ]
+    },
+    "Обновление / повторное применение": {
+      "rows": [
+        146
+      ],
+      "source": "technical-116c6622.txt:116",
+      "basis": "test",
+      "passed_tests": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+      ]
+    },
+    "Перенос / относительные ссылки и разделы": {
+      "rows": [
+        221
+      ],
+      "source": "technical-116c6622.txt:120",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Перенос / границы поручения": {
+      "rows": [
+        222
+      ],
+      "source": "technical-116c6622.txt:117",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q33": {
+      "rows": [
+        223
+      ],
+      "source": "acceptance/qa-report.md:42",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Перенос / потеря раздела": {
+      "rows": [
+        224
+      ],
+      "source": "technical-116c6622.txt:121",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q34": {
+      "rows": [
+        225,
+        226
+      ],
+      "source": "acceptance/qa-report.md:43",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Перенос / неизвестная исходная версия": {
+      "rows": [
+        227
+      ],
+      "source": "technical-116c6622.txt:118",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Установка / изоляция проектов": {
+      "rows": [
+        231
+      ],
+      "source": "technical-116c6622.txt:147",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "Установка / откат общей команды": {
+      "rows": [
+        233
+      ],
+      "source": "technical-116c6622.txt:148",
+      "basis": "local",
+      "passed_tests": []
+    },
+    "Q36": {
+      "rows": [
+        234,
+        236
+      ],
+      "source": "acceptance/qa-report.md:45",
+      "basis": "qa",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Диагностика / ссылки и перекрытие": {
+      "rows": [
+        235
+      ],
+      "source": "technical-116c6622.txt:66",
+      "basis": "test",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Q72": {
+      "rows": [
+        236
+      ],
+      "source": "acceptance/qa-report.md:81",
+      "basis": "qa",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ]
+    },
+    "Диагностика / совместимость по действию": {
+      "rows": [
+        237
+      ],
+      "source": "technical-116c6622.txt:65",
+      "basis": "test",
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ]
+    },
+    "Q76": {
+      "rows": [
+        330
+      ],
+      "source": "acceptance/qa-report.md:85",
+      "basis": "qa",
+      "passed_tests": [
+        "test_delegation.Delegation.test_continue_keeps_complete_functions_only",
+        "test_delegation.Delegation.test_continue_with_optional_helper",
+        "test_delegation.Delegation.test_exact_interventions_and_automatic_acceptance_rates",
+        "test_delegation.Delegation.test_limits_and_accounting",
+        "test_delegation.Delegation.test_planning_root_and_store_separate_task_and_refresh",
+        "test_delegation.Delegation.test_refresh_is_one_task_and_both_costs",
+        "test_delegation.Delegation.test_truncation_checks_source_before_retry"
+      ]
+    },
+    "Q40": {
+      "rows": [
+        246,
+        247
+      ],
+      "source": "acceptance/qa-report.md:49",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q42": {
+      "rows": [
+        249,
+        250
+      ],
+      "source": "acceptance/qa-report.md:51",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q43": {
+      "rows": [
+        251,
+        252,
+        253
+      ],
+      "source": "acceptance/qa-report.md:52",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q46": {
+      "rows": [
+        259,
+        260,
+        261
+      ],
+      "source": "acceptance/qa-report.md:55",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q47": {
+      "rows": [
+        262,
+        263,
+        264
+      ],
+      "source": "acceptance/qa-report.md:56",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q50": {
+      "rows": [
+        271,
+        272,
+        273,
+        274
+      ],
+      "source": "acceptance/qa-report.md:59",
+      "basis": "qa",
+      "passed_tests": [
+        "test_profiles_architecture.Boundaries.test_existing_generated_and_manual_controls"
+      ]
+    },
+    "Q51": {
+      "rows": [
+        275,
+        276
+      ],
+      "source": "acceptance/qa-report.md:60",
+      "basis": "qa",
+      "passed_tests": [
+        "test_profiles_architecture.Boundaries.test_extend_path_and_inspect_existing_model_without_generation"
+      ]
+    },
+    "Q52": {
+      "rows": [
+        277,
+        278,
+        279,
+        280
+      ],
+      "source": "acceptance/qa-report.md:61",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_duplicate_request_keys_do_not_start_review",
+        "test_review.Review.test_minimal_materials_redaction_and_project_boundary",
+        "test_review.Review.test_stdio_cannot_send_or_reserve"
+      ]
+    },
+    "Q53": {
+      "rows": [
+        281,
+        282,
+        331
+      ],
+      "source": "acceptance/qa-report.md:62",
+      "basis": "qa",
+      "passed_tests": [
+        "test_delegation.Delegation.test_initial_limit_does_not_replace_operator_choice",
+        "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+        "test_review.Review.test_go_subscription_does_not_grant_balance_fallback",
+        "test_review.Review.test_joint_author_and_material_restrictions",
+        "test_review.Review.test_savant_review_reserves_and_bills_once",
+        "test_review.Review.test_scoped_extension_free_only_and_new_period",
+        "test_review.Review.test_two_processes_restart_and_settle_once",
+        "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review",
+        "test_review_transport.ReviewTransportTests.test_router_checks_exact_tariff_before_rounding",
+        "test_review_transport.ReviewTransportTests.test_unverified_router_receipt_holds_reservation"
+      ]
+    },
+    "Q54": {
+      "rows": [
+        283,
+        284,
+        285
+      ],
+      "source": "acceptance/qa-report.md:63",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_project_permission_change_exception_and_revoke",
+        "test_review.Review.test_scoped_extension_free_only_and_new_period"
+      ]
+    },
+    "Q55": {
+      "rows": [
+        286,
+        287
+      ],
+      "source": "acceptance/qa-report.md:64",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_project_permission_change_exception_and_revoke",
+        "test_review.Review.test_withdraw_after_reservation_and_before_fallback"
+      ]
+    },
+    "Q75": {
+      "rows": [
+        329
+      ],
+      "source": "acceptance/qa-report.md:84",
+      "basis": "qa",
+      "passed_tests": [
+        "test_delegation.Delegation.test_profile_discovery_is_not_consent",
+        "test_delegation.Delegation.test_review_and_other_work_are_independent",
+        "test_review.Review.test_legacy_route_needs_explicit_api_choice",
+        "test_review.Review.test_manual_offline_review_example",
+        "test_review.Review.test_manual_probe_setup_without_dispatch",
+        "test_review.Review.test_review_choice_removed_before_send",
+        "test_review.Review.test_review_choice_removed_during_delivery",
+        "test_review.Review.test_unanswered_review_choice_stops_before_read_and_reserve"
+      ]
+    },
+    "Q56": {
+      "rows": [
+        288,
+        289,
+        290
+      ],
+      "source": "acceptance/qa-report.md:65",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_family_and_mandatory_triggers",
+        "test_review.Review.test_unknown_family_and_case_variants"
+      ]
+    },
+    "Q57": {
+      "rows": [
+        291,
+        292,
+        293,
+        294
+      ],
+      "source": "acceptance/qa-report.md:66",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_internal_does_not_replace_missing_wave_inputs",
+        "test_review.Review.test_reject_incomplete_wave_and_unsafe_combination",
+        "test_review.Review.test_wave_versions_reuse_and_feedback"
+      ]
+    },
+    "Q66": {
+      "rows": [
+        317
+      ],
+      "source": "acceptance/qa-report.md:75",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_joint_author_and_material_restrictions"
+      ]
+    },
+    "Q58": {
+      "rows": [
+        295,
+        296
+      ],
+      "source": "acceptance/qa-report.md:67",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+        "test_review.Review.test_prior_findings_survive_route_reordering",
+        "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review"
+      ]
+    },
+    "Q59": {
+      "rows": [
+        297,
+        298,
+        299,
+        300
+      ],
+      "source": "acceptance/qa-report.md:68",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_internal_does_not_replace_missing_wave_inputs",
+        "test_review.Review.test_internal_only_for_ordinary_wave",
+        "test_review.Review.test_internal_waits_for_unsettled_wave"
+      ]
+    },
+    "Q61": {
+      "rows": [
+        304,
+        305,
+        306,
+        307
+      ],
+      "source": "acceptance/qa-report.md:70",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_two_processes_restart_and_settle_once",
+        "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+        "test_review.Review.test_withdraw_after_reservation_and_before_fallback",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review"
+      ]
+    },
+    "Q62": {
+      "rows": [
+        308,
+        309,
+        310,
+        316
+      ],
+      "source": "acceptance/qa-report.md:71",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_parallel_limits_across_machines",
+        "test_review.Review.test_shares_and_interrupted_transfer"
+      ]
+    },
+    "Q63": {
+      "rows": [
+        311,
+        312,
+        313
+      ],
+      "source": "acceptance/qa-report.md:72",
+      "basis": "qa",
+      "passed_tests": [
+        "test_review.Review.test_shares_and_interrupted_transfer"
+      ]
+    },
+    "Q17": {
+      "rows": [
+        20,
+        168
+      ],
+      "source": "acceptance/qa-report.md:26",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "План / первая спецификация": {
+      "rows": [
+        155
+      ],
+      "source": "technical-116c6622.txt:127",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q02": {
+      "rows": [
+        22,
+        23,
+        29
+      ],
+      "source": "acceptance/qa-report.md:11",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / по шагам": {
+      "rows": [
+        25
+      ],
+      "source": "technical-116c6622.txt:38",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / возобновление": {
+      "rows": [
+        26
+      ],
+      "source": "technical-116c6622.txt:23",
+      "basis": "test",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ]
+    },
+    "CLI / skip_specs": {
+      "rows": [
+        28
+      ],
+      "source": "technical-116c6622.txt:18",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / комплект": {
+      "rows": [
+        30
+      ],
+      "source": "technical-116c6622.txt:29",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "План / порядок документов": {
+      "rows": [
+        126
+      ],
+      "source": "technical-116c6622.txt:129",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q13": {
+      "rows": [
+        127,
+        130,
+        131
+      ],
+      "source": "acceptance/qa-report.md:22",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "План / фоновая служба": {
+      "rows": [
+        128
+      ],
+      "source": "technical-116c6622.txt:130",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.S03.test_loss_before_and_after_commit"
+      ]
+    },
+    "Q41": {
+      "rows": [
+        248
+      ],
+      "source": "acceptance/qa-report.md:50",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q19": {
+      "rows": [
+        162,
+        163,
+        164
+      ],
+      "source": "acceptance/qa-report.md:28",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Q20": {
+      "rows": [
+        165,
+        166,
+        167
+      ],
+      "source": "acceptance/qa-report.md:29",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q21": {
+      "rows": [
+        169
+      ],
+      "source": "acceptance/qa-report.md:30",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q22": {
+      "rows": [
+        170,
+        171,
+        173
+      ],
+      "source": "acceptance/qa-report.md:31",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Планирование / смена числа поставок": {
+      "rows": [
+        172
+      ],
+      "source": "technical-116c6622.txt:131",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / локальная правка": {
+      "rows": [
+        174
+      ],
+      "source": "technical-116c6622.txt:108",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q31": {
+      "rows": [
+        216,
+        217
+      ],
+      "source": "acceptance/qa-report.md:40",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q08": {
+      "rows": [
+        81,
+        90
+      ],
+      "source": "acceptance/qa-report.md:17",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Контракт / выбор": {
+      "rows": [
+        82
+      ],
+      "source": "technical-116c6622.txt:98",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Контракт / неизвестность": {
+      "rows": [
+        83
+      ],
+      "source": "technical-116c6622.txt:100",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Контракт / HTTP": {
+      "rows": [
+        84,
+        87
+      ],
+      "source": "technical-116c6622.txt:96",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ]
+    },
+    "Контракт / преобразование": {
+      "rows": [
+        85
+      ],
+      "source": "technical-116c6622.txt:101",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Контракт / источник": {
+      "rows": [
+        86
+      ],
+      "source": "technical-116c6622.txt:99",
+      "basis": "test",
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_api_rule"
+      ]
+    },
+    "Контракт / Protobuf": {
+      "rows": [
+        88
+      ],
+      "source": "technical-116c6622.txt:97",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Контракт / смысл": {
+      "rows": [
+        89
+      ],
+      "source": "technical-116c6622.txt:102",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ]
+    },
+    "Контракты / общая схема и ссылки": {
+      "rows": [
+        201
+      ],
+      "source": "technical-116c6622.txt:103",
+      "basis": "test",
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_http_shared_schema"
+      ]
+    },
+    "Q28": {
+      "rows": [
+        202
+      ],
+      "source": "acceptance/qa-report.md:37",
+      "basis": "qa",
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_q28"
+      ]
+    },
+    "Контракты / пределы разбора": {
+      "rows": [
+        203
+      ],
+      "source": "technical-116c6622.txt:104",
+      "basis": "test",
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_swagger_external_and_unresolved_refs"
+      ]
+    },
+    "Допуск / показ прогресса без допуска": {
+      "rows": [
+        153
+      ],
+      "source": "technical-116c6622.txt:68",
+      "basis": "test",
+      "passed_tests": [
+        "test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance"
+      ]
+    },
+    "CLI / blocked": {
+      "rows": [
+        38
+      ],
+      "source": "technical-116c6622.txt:17",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_cli_blocked"
+      ]
+    },
+    "CLI / нет плана": {
+      "rows": [
+        39
+      ],
+      "source": "technical-116c6622.txt:33",
+      "basis": "test",
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit",
+        "test_readiness.ReadinessTests.test_example_only_qa_does_not_allow_implementation",
+        "test_readiness.ReadinessTests.test_qa_and_review"
+      ]
+    },
+    "Допуск / устаревшая проверка миграции": {
+      "rows": [
+        152
+      ],
+      "source": "technical-116c6622.txt:71",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_scoped_evidence"
+      ]
+    },
+    "Процесс / ревью": {
+      "rows": [
+        40
+      ],
+      "source": "technical-116c6622.txt:137",
+      "basis": "test",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance",
+        "test_artifacts.Artifacts.test_markdown_examples_are_not_evidence",
+        "test_readiness.ReadinessTests.test_example_does_not_confirm_or_revoke_review",
+        "test_readiness.ReadinessTests.test_qa_and_review",
+        "test_readiness.ReadinessTests.test_verdict_belongs_to_its_review_record"
+      ]
+    },
+    "CLI / неполный список": {
+      "rows": [
+        91
+      ],
+      "source": "technical-116c6622.txt:32",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+      ]
+    },
+    "Исполнение / прежний потребитель": {
+      "rows": [
+        150
+      ],
+      "source": "technical-116c6622.txt:89",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Исполнение / TDD": {
+      "rows": [
+        41
+      ],
+      "source": "technical-116c6622.txt:84",
+      "basis": "test",
+      "passed_tests": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ]
+    },
+    "Исполнение / контроль": {
+      "rows": [
+        42
+      ],
+      "source": "technical-116c6622.txt:86",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q04": {
+      "rows": [
+        43,
+        48,
+        151
+      ],
+      "source": "acceptance/qa-report.md:13",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Исполнение / интеграция": {
+      "rows": [
+        44,
+        46
+      ],
+      "source": "technical-116c6622.txt:85",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Исполнение / ограниченный бюджет": {
+      "rows": [
+        125
+      ],
+      "source": "technical-116c6622.txt:87",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Исполнение / пересечение": {
+      "rows": [
+        45
+      ],
+      "source": "technical-116c6622.txt:88",
+      "basis": "test",
+      "passed_tests": [
+        "test_execution.IntegrationTests.test_isolated_writes_and_shared_migration"
+      ]
+    },
+    "CLI / конкурентная правка": {
+      "rows": [
+        47
+      ],
+      "source": "technical-116c6622.txt:30",
+      "basis": "test",
+      "passed_tests": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ]
+    },
+    "Q74": {
+      "rows": [
+        48
+      ],
+      "source": "acceptance/qa-report.md:83",
+      "basis": "qa",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_restore_context_after_compaction",
+        "test_delegation.Delegation.test_compaction_invalidates_the_whole_delivery",
+        "test_delegation.Delegation.test_profile_in_request_needs_no_read_event",
+        "test_delegation.Delegation.test_session_and_compaction"
+      ]
+    },
+    "handoff_without_authority": {
+      "rows": [
+        151
+      ],
+      "source": "technical-116c6622.txt:12",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff": {
+      "rows": [
+        151
+      ],
+      "source": "technical-116c6622.txt:13",
+      "basis": "test",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_scoped_context_and_handoff"
+      ]
+    },
+    "Допуск / пустой план и повторный запуск": {
+      "rows": [
+        129
+      ],
+      "source": "technical-116c6622.txt:69",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_example_only_qa_does_not_allow_implementation",
+        "test_readiness.ReadinessTests.test_qa_case_requires_the_complete_template_and_unique_ids"
+      ]
+    },
+    "Допуск / старый пакет": {
+      "rows": [
+        132
+      ],
+      "source": "technical-116c6622.txt:70",
+      "basis": "test",
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_qa_and_review"
+      ]
+    },
+    "Q03": {
+      "rows": [
+        31,
+        35
+      ],
+      "source": "acceptance/qa-report.md:12",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "План / единый результат": {
+      "rows": [
+        108
+      ],
+      "source": "technical-116c6622.txt:125",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "План / миграция": {
+      "rows": [
+        32
+      ],
+      "source": "technical-116c6622.txt:126",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Граф / ромб": {
+      "rows": [
+        33
+      ],
+      "source": "technical-116c6622.txt:62",
+      "basis": "test",
+      "passed_tests": [
+        "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids"
+      ]
+    },
+    "Граф / ошибки": {
+      "rows": [
+        34
+      ],
+      "source": "technical-116c6622.txt:60",
+      "basis": "test",
+      "passed_tests": [
+        "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers",
+        "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+      ]
+    },
+    "План / перестановка": {
+      "rows": [
+        109
+      ],
+      "source": "technical-116c6622.txt:128",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / обмен": {
+      "rows": [
+        36
+      ],
+      "source": "technical-116c6622.txt:34",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / старый пакет": {
+      "rows": [
+        37
+      ],
+      "source": "technical-116c6622.txt:40",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "CLI / перестановка и повторное чтение": {
+      "rows": [
+        121
+      ],
+      "source": "technical-116c6622.txt:37",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Граф / дубли, отсутствующий номер и циклы": {
+      "rows": [
+        122
+      ],
+      "source": "technical-116c6622.txt:59",
+      "basis": "test",
+      "passed_tests": [
+        "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers"
+      ]
+    },
+    "Граф / попытка закрытия и ручная отметка": {
+      "rows": [
+        123
+      ],
+      "source": "technical-116c6622.txt:61",
+      "basis": "test",
+      "passed_tests": [
+        "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids",
+        "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+      ]
+    },
+    "Граф / старый, новый и смешанный список": {
+      "rows": [
+        124
+      ],
+      "source": "technical-116c6622.txt:63",
+      "basis": "test",
+      "passed_tests": [
+        "test_graph.GraphTests.test_legacy_order_is_not_a_graph_edge",
+        "test_graph.GraphTests.test_malformed_markers_never_fall_back_to_legacy",
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ]
+    },
+    "Маршрутизация / профили": {
+      "rows": [
+        63
+      ],
+      "source": "technical-116c6622.txt:111",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles.ProfileRoutes.test_fifteen_paths"
+      ]
+    },
+    "Q07": {
+      "rows": [
+        64,
+        80
+      ],
+      "source": "acceptance/qa-report.md:16",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / малая правка": {
+      "rows": [
+        65
+      ],
+      "source": "technical-116c6622.txt:109",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q06": {
+      "rows": [
+        66,
+        67,
+        68,
+        71
+      ],
+      "source": "acceptance/qa-report.md:15",
+      "basis": "qa",
+      "passed_tests": []
+    },
+    "Маршрутизация / диалог": {
+      "rows": [
+        69
+      ],
+      "source": "technical-116c6622.txt:107",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "UI / передача": {
+      "rows": [
+        70
+      ],
+      "source": "technical-116c6622.txt:44",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "UI / ревью": {
+      "rows": [
+        72
+      ],
+      "source": "technical-116c6622.txt:46",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "UI / пересмотр": {
+      "rows": [
+        73
+      ],
+      "source": "technical-116c6622.txt:45",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Система / клиент": {
+      "rows": [
+        74
+      ],
+      "source": "technical-116c6622.txt:144",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Система / повтор": {
+      "rows": [
+        75
+      ],
+      "source": "technical-116c6622.txt:146",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.S03.test_loss_before_and_after_commit"
+      ]
+    },
+    "Система / миграция": {
+      "rows": [
+        76
+      ],
+      "source": "technical-116c6622.txt:145",
+      "basis": "test",
+      "passed_tests": [
+        "test_profiles_examples.S03.test_interrupted_migration_restores_old_reader_and_data"
+      ]
+    },
+    "Система / без UI": {
+      "rows": [
+        77
+      ],
+      "source": "technical-116c6622.txt:143",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Интеграция / два корня": {
+      "rows": [
+        78
+      ],
+      "source": "technical-116c6622.txt:82",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / смена": {
+      "rows": [
+        79
+      ],
+      "source": "technical-116c6622.txt:113",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q10": {
+      "rows": [
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "source": "acceptance/qa-report.md:19",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Маршрутизация / 5 × 3": {
+      "rows": [
+        118
+      ],
+      "source": "technical-116c6622.txt:106",
+      "basis": "local",
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_assignment_matrix",
+        "test_artifacts.Artifacts.test_review_selected_checks_and_terms",
+        "test_artifacts.Artifacts.test_review_selection"
+      ]
+    },
+    "Индекс / путь человека и дизайн": {
+      "rows": [
+        204
+      ],
+      "source": "technical-116c6622.txt:79",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_cjm"
+      ]
+    },
+    "Индекс / недоступный макет": {
+      "rows": [
+        205
+      ],
+      "source": "technical-116c6622.txt:76",
+      "basis": "test",
+      "passed_tests": [
+        "test_index.ContextTest.test_cjm"
+      ]
+    },
+    "Q48": {
+      "rows": [
+        265,
+        266,
+        267
+      ],
+      "source": "acceptance/qa-report.md:57",
+      "basis": "same_condition",
+      "passed_tests": []
+    },
+    "Q49": {
+      "rows": [
+        268,
+        269,
+        270
+      ],
+      "source": "acceptance/qa-report.md:58",
+      "basis": "same_condition",
+      "passed_tests": []
+    }
+  }
+}

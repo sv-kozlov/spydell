@@ -52,7 +52,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledger", type=Path)
     parser.add_argument(
-        "--expected", type=int, help="Число вызовов по журналу всех участников"
+        "--expected", type=int, help="Number of calls logged across all participants"
     )
     parser.add_argument(
         "--skill",

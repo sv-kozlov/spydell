@@ -1,0 +1,3335 @@
+{
+  "commit": "165b85b3d7286148a56e2be164af4f27feb9636d",
+  "build": "0.9.1+116c6622ab92e564922eaf13639a5634d8a3d0a2ea96ad7b93793fb81ed42086",
+  "revision": "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4",
+  "baseline": {
+    "commit": "5688b0a53be207833929839e7a3d3c04b5e6b8c9",
+    "build": "0.9.1+2f704f85706c6b916dd4a7e582cbb32a2fd0b87b8d815c990ab6e3d0cf370bef",
+    "revision": "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
+  },
+  "model_calls": 0,
+  "fresh_cycles": 0,
+  "acceptance_closed": false,
+  "plan_delta": {},
+  "counts": {
+    "requirements": 81,
+    "tasks": 57,
+    "matrix_rows": 320,
+    "checks": {
+      "technical": 151,
+      "qa": 74
+    },
+    "direct_delta": {
+      "technical": 35,
+      "qa": 23
+    },
+    "direct_basis": {
+      "control": {
+        "technical": 14,
+        "qa": 5
+      },
+      "test": {
+        "technical": 20,
+        "qa": 12
+      },
+      "prior_only": {
+        "technical": 1,
+        "qa": 6
+      }
+    },
+    "all_basis": {
+      "control": {
+        "technical": 32,
+        "qa": 17
+      },
+      "test": {
+        "technical": 75,
+        "qa": 18
+      },
+      "prior_only": {
+        "technical": 44,
+        "qa": 39
+      }
+    },
+    "current_support": {
+      "technical": 107,
+      "qa": 35
+    },
+    "prior_only": {
+      "technical": 44,
+      "qa": 39
+    }
+  },
+  "controls": {
+    "wheel_files_matched": 122,
+    "unit_suite": {
+      "tests": 691,
+      "log_sha256": "c0ccb7cf0533ded5cb0644ea9f1b56da5ff0b8c3ffbaaa702f66e72f33976c5d",
+      "previous_test_links": 89,
+      "distinct_methods": 118
+    },
+    "clean_codex": {
+      "skills": [
+        "spydell",
+        "spydell-architecture",
+        "spydell-critic",
+        "spydell-glossary",
+        "spydell-grilling",
+        "spydell-implement",
+        "spydell-pencil",
+        "spydell-plan",
+        "spydell-qa",
+        "spydell-retro",
+        "spydell-roadmap",
+        "spydell-spec",
+        "spydell-spec-review",
+        "spydell-ui-design",
+        "spydell-ui-review",
+        "spydell-verify"
+      ],
+      "tools": [
+        "ask",
+        "bundle_create",
+        "config_check",
+        "execute",
+        "ids_compare",
+        "ids_export",
+        "init",
+        "move_apply",
+        "move_preview",
+        "transaction_recover"
+      ],
+      "build": "0.9.1+116c6622ab92e564922eaf13639a5634d8a3d0a2ea96ad7b93793fb81ed42086",
+      "root_equals_planning": true,
+      "change": "hronos-device-picker",
+      "step": "blocked"
+    },
+    "cardio_delivery": [
+      "contract explore context 5d258791fc749403b28f3cd190565a4a42a027a62561d1d1c5ebea5e94523e51",
+      "contract explore handoff 81900ba93cc7572af4fc85dabf7f5290a7d276d3f1583f2b9cc8f794decc9705",
+      "contract implement context a2242535444461b29626d9cdf44c8b0b8150a75c4959cd3f91d4c24a5934dc7f",
+      "contract implement handoff a5ead82664e04ac1148f6f86e29a7c42547155c128592dddc8a16645d8d1eaf6",
+      "contract plan context 3ea839dc1aedd279d24fe8bc9f73ad8ee37bbc80d8aa6aa4a4b21cd96f1ba621",
+      "contract plan handoff 392d3b87f05030954494aa65892330bd0ce27c4e9cb6188e6a45a0dd2f766113",
+      "contract spec context ccae28ebd268c994d9e3e629ede220f1e831f3f07760ab67a93d7098c52fbdda",
+      "contract spec handoff 47ac8323915d67fc1c877ff842964504ad183d2a23937073659f539f61c2dc58",
+      "contract verify context 441dbd47b8ac114adb3ea6c52bb1c4aff183cb2672cde53ee6683e3a96015598",
+      "contract verify handoff 4f85eeb9bc4f7f85a966edc25692af323ebb8a846be27c102a06e0b72af059e7",
+      "system explore context 538571ba4926df84a534be1b82d761ebcab99859fec01bdc5371cbf221a4a8e6",
+      "system explore handoff 42c8ba4510b3e19a7d7561eb7d62216ba41dce2bb816a5be0ee1df0be76ef547",
+      "system implement context 459659a24e39d959ca79b70b6a9fe2ed178de575a1a55b6bda0ad9f52087c84e",
+      "system implement handoff 883de74af5b16343fdea6eba7178697d5c6b0017c18710ef1a6da85abda6d5e4",
+      "system plan context 57144e4e7178dbd8986943e1f02086af37a1ad385ca31406dfb1de585fbc6290",
+      "system plan handoff 6f32a8804798788623a20e4d686ee52b1b1819def91d5d65f923dd98470e204a",
+      "system spec context 1307ab7ba93fcd6ad67d8dd33454bfdbe3e01d6ee92cec9cc23d1de31926887f",
+      "system spec handoff 2a5efea074f10703ad0753507a5a60290c25107edcb0d1fa51f49a29c4587da9",
+      "system verify context e862615fa0592a5c61547187d38c714dbdc0538467af8c82583aaa656b2c5659",
+      "system verify handoff 40bf020795c492424696a1dde0c5cb1bbb32c52f38bb450ed3d9716ae8330dcb",
+      "user explore context 83075dda127963f9c9d500feb733bebc63b5b0d91067417c2c6b11eb5ebacbfc",
+      "user explore handoff 9d22deaa201fb56ceaa392e5d45b4e85b0387f4c297418bb5ffd87695eaad975",
+      "user implement context 82b7ca93a24c6d9c65bcfa4d2248cd8a579e45437e01a76768a2c216b0a0685d",
+      "user implement handoff 5cb0f7d2c61277c2a3aa38a6a689628136608e346017f17419c5896dff8a7624",
+      "user plan context a595f83a3dc9435849551c04058e9a53679ed05e2ed046b88bb6fb2ef4fd0202",
+      "user plan handoff 2952c5f190a63aaa6c6361097e13caf8d6758f49d4fa53a9410312ff51bb6643",
+      "user spec context 54f9e36933f76ba8d47ea374215e39944dce6e8c027fcfefa17ae74d16271f6d",
+      "user spec handoff 0a34db79b8a051ca3087e30d40d92380654b2e01982e406eb4dd34c813ff327b",
+      "user verify context 3833b62156614a99aa9ffa9fe25315629f14fbed6072192b98289869436303de",
+      "user verify handoff f18131f32982c55cff3797b8beb0a442c9b960699c1e60acca9466626efca6ba"
+    ],
+    "cardio_partial": [
+      "Q23",
+      "Q24-0",
+      "Q24-1",
+      "Q24-2",
+      "Q24-3",
+      "Q24-4",
+      "Q24-5",
+      "Q24-map",
+      "Q25-delta",
+      "Q25-full",
+      "Q25-new",
+      "Q26-choice",
+      "Q26-gate",
+      "Q37-block",
+      "Q37-read",
+      "Q37-restored",
+      "Q67-1",
+      "Q67-2",
+      "Q67-Amount",
+      "Q67-Missing",
+      "Q68-denied",
+      "Q68-first",
+      "Q68-last",
+      "Q68-now",
+      "Q68-restart",
+      "Q69",
+      "Q74-A",
+      "Q74-B"
+    ],
+    "adjacent_controls_match": "a1-e49d87d2.json",
+    "saved_cycles": {
+      "match": "verification-3cc08670.json",
+      "count": 9,
+      "series_sha256": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91"
+    },
+    "technical_subset": {
+      "scope": "A1 technical subset only",
+      "revision": "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4",
+      "current_build": "ed086ed5b677046e7f37be439d2e39a447fc74c0cb5ab6e66216c2214c2e1b2a",
+      "runner": "e1d991506ffa7a09624a099aefd9ace80f40fbe934695f00b9bf7c7354749261",
+      "launcher": "775f0042d5338132380a4ce355ad19d8282378f0e7eb573831bafe45f27b6d7d",
+      "checks": {
+        "134": {
+          "scenario": "Сравнение ещё не завершено",
+          "test": "retire_four_of_five; test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide; Q11"
+        },
+        "136": {
+          "scenario": "Продолжение после обновления",
+          "test": "transition_check.inspect; Q14"
+        },
+        "138": {
+          "scenario": "При откате теряются данные",
+          "test": "transition_check.exercise; test_update.Update.test_owner_edit_after_restore_planning; Q71"
+        },
+        "142": {
+          "scenario": "Предложение без записи",
+          "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+        },
+        "143": {
+          "scenario": "Выборочная замена",
+          "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; Q15"
+        },
+        "144": {
+          "scenario": "Конфликт с правкой владельца",
+          "test": "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat; test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment; Q15; Q70"
+        },
+        "151": {
+          "scenario": "Разрешение только в передаче",
+          "test": "handoff_without_authority; test_artifacts.Artifacts.test_scoped_context_and_handoff; Q04"
+        },
+        "159": {
+          "scenario": "Сценарий изменён без переименования",
+          "test": "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression; Q16"
+        },
+        "239": {
+          "scenario": "Изменение окружения в текущей сессии",
+          "test": "test_doctor.Diagnostics.test_schema_replaced_in_session; test_doctor.Diagnostics.test_replaced_build_and_selected_skill; Q73"
+        }
+      },
+      "matrix_check": {
+        "rows": 320,
+        "unresolved": 0,
+        "historical_results_reused": false
+      },
+      "tests_digest": {
+        "test_artifacts": "53b0168a537b8309740f4db8c74cba77900ca239e6ec9994dab006f587926acd",
+        "test_doctor": "5280248b75a276abc1da8a0de19ff5681119d6d8fa533e28b3524e4f24696a59",
+        "test_migration": "0b22cef7d792bc377518b5f3b81215ffbaf8c0fd939a9f855f26e83d17912d20",
+        "test_transferred_methods": "a250c3be1b4318f2405d4b35d461323357edd12c205f2a95759204f7700c7866",
+        "test_update": "86ee3138812271a57efceaed43bf0f3906945e7d0a7d9aeb84e10f3c91836b1a",
+        "test_verification": "b19371f9d664445fb0aa759e57d232a573809e481c1b12b7700f868fe3ef6b1d"
+      },
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_scoped_context_and_handoff",
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+        "test_doctor.Diagnostics.test_schema_replaced_in_session",
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat",
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment",
+        "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide",
+        "test_update.Update.test_owner_edit_after_restore_planning",
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "transitions": [
+        {
+          "profile": "user",
+          "mode": "installer",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        },
+        {
+          "profile": "user",
+          "mode": "plugin",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        },
+        {
+          "profile": "system",
+          "mode": "installer",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        },
+        {
+          "profile": "system",
+          "mode": "plugin",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        },
+        {
+          "profile": "contract",
+          "mode": "installer",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        },
+        {
+          "profile": "contract",
+          "mode": "plugin",
+          "files": 7,
+          "original_unchanged": true,
+          "cycles": 2,
+          "initial_ready": [
+            "1.1"
+          ],
+          "initial_done": 1,
+          "restored_done": 3,
+          "new_ready": [
+            "1.2",
+            "999.2"
+          ]
+        }
+      ],
+      "technical_checks_passed": 9,
+      "historical_evidence_updated": false,
+      "authorized": false
+    },
+    "s03_pair": {
+      "ui1_api1": 2,
+      "ui1_api2": 1
+    },
+    "clean_and_updated": {
+      "skill_names_match": true,
+      "profiles_match": true,
+      "guide_pages": {
+        "user": [
+          "entry.md",
+          "preparation.md",
+          "profiles-user.md",
+          "profiles.md"
+        ],
+        "system": [
+          "entry.md",
+          "preparation.md",
+          "profiles-system.md",
+          "profiles.md"
+        ],
+        "contract": [
+          "entry.md",
+          "preparation.md",
+          "profiles-contract.md",
+          "profiles.md"
+        ],
+        "debt": [
+          "entry.md",
+          "profiles.md",
+          "verification.md"
+        ],
+        "spacing": [
+          "entry.md",
+          "execution.md"
+        ]
+      }
+    },
+    "examples": {
+      "иная схема": "check action --action implement --task 1.1 сохранил spec-driven. На отдельной схеме qa-design без apply.tracks проверка verify вернула not_applicable и evidence_complete=false. Датированного утверждения нет, дизайн не принят.",
+      "пересмотр": "На учебном records со сборкой 19 после принятой 1.1 в Duplicate уточнено подтверждение сервером. Обновлены design и spec, добавлена 1.2 для перепроверки. check action --action verify --build 19 сменил evidence_complete с true на false. Код и старый отчёт не менялись.",
+      "комплект": "На стенде records из tests/test_execution.py со схемой spydell оставлены предложение, сценарий, матрица, обоснование неприменимости UI QA и дизайн. check action --action tasks вернул issues=[], pending=[tasks]. Исполнение не начато.",
+      "порядок документов": [
+        {
+          "proposal": "done",
+          "specs": "done",
+          "qa-plan": "ready",
+          "design": "ready",
+          "tasks": "blocked"
+        },
+        {
+          "proposal": "done",
+          "specs": "done",
+          "qa-plan": "done",
+          "design": "ready",
+          "tasks": "blocked"
+        }
+      ],
+      "допуск": [
+        [
+          "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA"
+        ],
+        [
+          "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA"
+        ],
+        [
+          "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA"
+        ],
+        {
+          "1.2": [
+            "design.md:2 — - [ ] 1.2 R1_Q2 — срок?",
+            "1.1 — сверить свидетельство и актуальность общей основы"
+          ]
+        },
+        {
+          "1.2": [
+            "1.1 — сверить свидетельство и актуальность общей основы"
+          ]
+        },
+        [
+          "1.2"
+        ]
+      ]
+    },
+    "cli_mcp_evidence_complete": {
+      "Q67-hidden": false,
+      "Q67-indented": false,
+      "Q67-blank": false,
+      "Q67-valid": true,
+      "E5-example": false,
+      "E5-valid": true,
+      "V4-indented": false,
+      "V4-valid": true
+    },
+    "offline_review": {
+      "missing": "open",
+      "duplicate": "open",
+      "ordinary": "internal",
+      "risk": "open"
+    },
+    "new": [
+      {
+        "proposal": "ready",
+        "specs": "blocked",
+        "qa-plan": "blocked",
+        "design": "blocked",
+        "tasks": "blocked"
+      },
+      {
+        "proposal": "done",
+        "specs": "ready",
+        "qa-plan": "blocked",
+        "design": "blocked",
+        "tasks": "blocked"
+      }
+    ],
+    "skip_specs": {
+      "proposal": "done",
+      "specs": "skipped",
+      "qa-plan": "ready",
+      "design": "ready",
+      "tasks": "blocked"
+    },
+    "relative": [
+      "openspec/changes/records/matrix.md",
+      "openspec/matrix.md"
+    ],
+    "design": {
+      "archive": 1,
+      "active": 0,
+      "spec_unchanged": true,
+      "authorized": false
+    }
+  },
+  "checks": {
+    "Маршрутизация": {
+      "kind": "technical",
+      "matrix_rows": [
+        9,
+        10,
+        12,
+        49
+      ],
+      "scope": "Вход выбора навыков не менялся. По 56 ответов трёх моделей относятся к выпуску 0.9.1. Переоценка выбора требует нового прогона.",
+      "previous_source": "acceptance.md:174",
+      "previous_proof_sha256": "61ae5b08c62b3b93c5a1098046ccabc0438668be6a3c0a2b3d48dfcb7a95ef6b",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "basis": "prior_only"
+    },
+    "Q01": {
+      "kind": "qa",
+      "matrix_rows": [
+        11,
+        19,
+        20,
+        21
+      ],
+      "previous_source": "acceptance/qa-report.md:84",
+      "previous_proof_sha256": "9c1ba17b10e57a3d63223983c1379890d4790064c401a73bc7c96ffa10ab9867",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Условие повтора с тем же номером задано владельцем. Новый разбор плана не меняет выбор при неизвестном исходе. Диалог не повторялся.",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / переход к договору": {
+      "kind": "technical",
+      "matrix_rows": [
+        149
+      ],
+      "previous_source": "acceptance.md:179",
+      "previous_proof_sha256": "6cff584fbf076d96aeaefbc6ec0ac7a00b23268bbbf32af44720d219493e4196",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Один запрос даёт 30 с и 0,03 с в двух версиях. Различие единиц проверено, решение агента об остановке осталось прежним.",
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ],
+      "basis": "current_support"
+    },
+    "CLI / два корня": {
+      "kind": "technical",
+      "matrix_rows": [
+        13
+      ],
+      "passed_tests": [
+        "test_state.StateTests.test_explicit_store_other_schema",
+        "test_state.StateTests.test_wrong_root"
+      ],
+      "previous_source": "acceptance.md:95",
+      "previous_proof_sha256": "7378838d6d67b12f7212c5a0a8ec6d0594175a8fc1bbdf26864f3be7bd4149fa",
+      "basis": "current_support"
+    },
+    "CLI / хранилище": {
+      "kind": "technical",
+      "matrix_rows": [
+        14
+      ],
+      "previous_source": "acceptance.md:110",
+      "previous_proof_sha256": "e514d5a112aabbc2f433840d12a93621732295bd81d9b795d21b5bbe8c94df7b",
+      "basis": "prior_only"
+    },
+    "CLI / отказ": {
+      "kind": "technical",
+      "matrix_rows": [
+        15,
+        18
+      ],
+      "passed_tests": [
+        "test_state.StateTests.test_escaped_link",
+        "test_state.StateTests.test_missing_cli"
+      ],
+      "previous_source": "acceptance.md:104",
+      "previous_proof_sha256": "d8840659ed7e8bdd092732b0f977b35f6fd98a594e482cbe72e9beadbbdb2610",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "При выходе ссылки за пределы пакета и отсутствии CLI чтение прерывается. Новый разбор QA не подменяет источник.",
+      "basis": "current_support"
+    },
+    "CLI / чистая среда": {
+      "kind": "technical",
+      "matrix_rows": [
+        16
+      ],
+      "previous_source": "acceptance.md:111",
+      "previous_proof_sha256": "93e9d4341b86df6af511f09c5ce3ffdebe23ee5a214e2c1668c431d0c6f12e3f",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "В пустом корне со схемой без навыков создано только описание пакета .openspec.yaml. После записи предложения его статус изменился с ready на done.",
+      "control": "new",
+      "basis": "current_support"
+    },
+    "CLI / иная схема": {
+      "kind": "technical",
+      "matrix_rows": [
+        17,
+        92
+      ],
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_custom_schema_without_tracking"
+      ],
+      "control": "schema",
+      "previous_source": "acceptance.md:97",
+      "previous_proof_sha256": "ccce047b98cb348ed065f7e9177e3e473a9f4a08b0e315af3fe804a36653122a",
+      "changed_references": [
+        "spydell/actions.py",
+        "spydell/readiness.py"
+      ],
+      "scope": "Сохранена spec-driven. Для схемы без отслеживания задач результат not_applicable, кандидатов и зачёта нет.",
+      "basis": "current_support"
+    },
+    "Q69": {
+      "kind": "qa",
+      "matrix_rows": [
+        17
+      ],
+      "control": "cardio_partial",
+      "scope": "Сохранено чтение многострочной задачи spec-driven. После изменения описания старый снимок отклонён.",
+      "previous_source": "acceptance/qa-report.md:152",
+      "previous_proof_sha256": "2f57984d1bbe1827c48302a80b78b4dcdb2be9bfe84f227449236196aaf466d7",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "basis": "current_support"
+    },
+    "Q09": {
+      "kind": "qa",
+      "matrix_rows": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        110,
+        111,
+        112,
+        113
+      ],
+      "scope": "Фильтр исключает скрытые строки. Равноценность методов, независимость и обязательность устройства по-прежнему оценивает проверяющий.",
+      "previous_source": "acceptance/qa-report.md:92",
+      "previous_proof_sha256": "f107c1150cbe255fd75c601d37c56e6f63e638e3880d39b7b655560dec6bb3db",
+      "changed_references": [
+        "spydell/trace.py"
+      ],
+      "basis": "prior_only"
+    },
+    "Маршрутизация / семь поручений": {
+      "kind": "technical",
+      "matrix_rows": [
+        114,
+        115
+      ],
+      "previous_source": "acceptance.md:181",
+      "previous_proof_sha256": "07ee26d258034d4725e74c7a17fe16c78488366d4a860c0b39baa8d2c4b01685",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Семь справочников соответствуют действиям. Вызовы не меняют снимок и не дают прав. Ручная правка design.md относится к прежнему примеру.",
+      "passed_tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ],
+      "basis": "current_support"
+    },
+    "test_priorities.ProjectQueue.test_project_cycle_and_local_gates": {
+      "kind": "technical",
+      "matrix_rows": [
+        328
+      ],
+      "passed_tests": [
+        "test_priorities.ProjectQueue.test_project_cycle_and_local_gates"
+      ],
+      "previous_source": "acceptance.md:118",
+      "previous_proof_sha256": "c9a2a5e1034cfcda037ae05d94a33e1ba84a9219d979c682403d767cf3f925ee",
+      "basis": "current_support"
+    },
+    "Q11": {
+      "kind": "qa",
+      "matrix_rows": [
+        116,
+        134,
+        140
+      ],
+      "previous_source": "acceptance/qa-report.md:94",
+      "previous_proof_sha256": "d2d754473b5e751b5e62362d8e6e8415af3e7f909e146d30937bd94d39ea001c",
+      "basis": "prior_only"
+    },
+    "Переход / пять методик": {
+      "kind": "technical",
+      "matrix_rows": [
+        117
+      ],
+      "passed_tests": [
+        "test_transferred_methods.TransferredMethods.test_metric_loss_blocks_install_before_any_write"
+      ],
+      "previous_source": "acceptance.md:193",
+      "previous_proof_sha256": "73a4c783b058b207ceba4c00b9cd16aff56c22c5e7841c55bbbf3b89e1003349",
+      "basis": "current_support"
+    },
+    "retire_four_of_five": {
+      "kind": "technical",
+      "matrix_rows": [
+        134
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:74",
+      "previous_proof_sha256": "19e0b6dd9968f7ddc27bb5b7576829cfdaf09f914a36982ed7aa82213e67248b",
+      "basis": "current_support"
+    },
+    "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide": {
+      "kind": "technical",
+      "matrix_rows": [
+        134
+      ],
+      "passed_tests": [
+        "test_transferred_methods.TransferredMethods.test_method_lookup_is_scoped_to_one_guide"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:75",
+      "previous_proof_sha256": "f816f114613c9280875c18007870e12c72fd4c54a051b0589b3448c3b41afb05",
+      "basis": "current_support"
+    },
+    "Установка / состав и маршрутизация": {
+      "kind": "technical",
+      "matrix_rows": [
+        139
+      ],
+      "control": "clean_codex",
+      "previous_source": "acceptance.md:218",
+      "previous_proof_sha256": "a9d7215219412c99902161953359f5a05fcbb822b604995a3cd82c15daefb8ef",
+      "basis": "current_support"
+    },
+    "Библиотека / повторная доставка без внешних ролей": {
+      "kind": "technical",
+      "matrix_rows": [
+        141
+      ],
+      "previous_source": "acceptance.md:127",
+      "previous_proof_sha256": "ab7f6729666e8850e05e121f527736a438a7779b3d675d3084159ee6978459bf",
+      "basis": "prior_only"
+    },
+    "Библиотека / дерево метрик и поля определения": {
+      "kind": "technical",
+      "matrix_rows": [
+        147
+      ],
+      "previous_source": "acceptance.md:126",
+      "previous_proof_sha256": "ec46917218b4641bacbbca2d92c1d979a92185e629b7b4b6b56a763b642e2bb4",
+      "basis": "prior_only"
+    },
+    "Утилита / неизменность источников": {
+      "kind": "technical",
+      "matrix_rows": [
+        175
+      ],
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ],
+      "previous_source": "acceptance.md:220",
+      "previous_proof_sha256": "7c7d040840bd81f1f9b40052e300d4e186ff5cbc99eb92c7c4cb661e2dead797",
+      "basis": "current_support"
+    },
+    "Q23": {
+      "kind": "qa",
+      "matrix_rows": [
+        176
+      ],
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:106",
+      "previous_proof_sha256": "d69126f8702bd97ec96263ad63a1fcf25ae9393c255758b035233b22c8e81a6b",
+      "basis": "current_support"
+    },
+    "Утилита / актуальность свидетельств": {
+      "kind": "technical",
+      "matrix_rows": [
+        177
+      ],
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "previous_source": "acceptance.md:219",
+      "previous_proof_sha256": "8dcda2c4867dfa1b39d8bc10d1c7eee54cebf5c7a474b3a677b91c5847fe8043",
+      "basis": "current_support"
+    },
+    "Утилита / неполные данные": {
+      "kind": "technical",
+      "matrix_rows": [
+        178
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+      ],
+      "previous_source": "acceptance.md:221",
+      "previous_proof_sha256": "8a6d4bda66e2e1f3f9ab4124bb58f552c6d50a3db41f4e9b302c24d4e1d7bade",
+      "basis": "current_support"
+    },
+    "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance": {
+      "kind": "technical",
+      "matrix_rows": [
+        320
+      ],
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_finish_refuses_changes_during_archive_guidance"
+      ],
+      "previous_source": "acceptance.md:117",
+      "previous_proof_sha256": "81786b11e1972478ce363ecdf5d818a17c6f607ee3660f6cd9020ec8eb29d769",
+      "basis": "current_support"
+    },
+    "Утилита / повторное чтение графа": {
+      "kind": "technical",
+      "matrix_rows": [
+        179
+      ],
+      "control": "dependencies",
+      "previous_source": "acceptance.md:222",
+      "previous_proof_sha256": "8b2cd076b78288cb938f5fd26afc8384aacfd8ff4552dfb4fc257824486356d6",
+      "basis": "current_support"
+    },
+    "Утилита / полнота связей": {
+      "kind": "technical",
+      "matrix_rows": [
+        180
+      ],
+      "control": "required_links",
+      "previous_source": "acceptance.md:224",
+      "previous_proof_sha256": "14b01a073c383ad2d071245c17cbcc824ab69aff8476cc72ea406f3d8b867449",
+      "basis": "current_support"
+    },
+    "Утилита / поиск и изоляция": {
+      "kind": "technical",
+      "matrix_rows": [
+        181
+      ],
+      "control": "isolated_search",
+      "previous_source": "acceptance.md:223",
+      "previous_proof_sha256": "efc7a26891c483c03e411c71871d8b688f479c7e466d7d395237c46fc3cf90f8",
+      "basis": "current_support"
+    },
+    "Q24": {
+      "kind": "qa",
+      "matrix_rows": [
+        182,
+        184
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_parts_and_invalidation",
+        "test_context.ContextTests.test_limit_keeps_constraints"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:107",
+      "previous_proof_sha256": "73d330459a3bac157748ebd309d93785319e0c235ecebcfb28c3810cab040de1",
+      "basis": "current_support"
+    },
+    "Контекст / раскрытие источников": {
+      "kind": "technical",
+      "matrix_rows": [
+        183
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_full_package"
+      ],
+      "previous_source": "acceptance.md:164",
+      "previous_proof_sha256": "89a6c45b01bdb71caeec53ec058899dc48333e5439ac79acbee4e695d4fa1517",
+      "basis": "current_support"
+    },
+    "Контекст / неполная передача": {
+      "kind": "technical",
+      "matrix_rows": [
+        185
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_large_required_context_is_paged_without_losing_conditions",
+        "test_context.ContextTests.test_limit_keeps_constraints"
+      ],
+      "previous_source": "acceptance.md:163",
+      "previous_proof_sha256": "203561b2c064f81ce30d4d16032b1a1c6a903c9e228b08f39583487c929d0cb0",
+      "basis": "current_support"
+    },
+    "Q68": {
+      "kind": "qa",
+      "matrix_rows": [
+        319
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_automatic_page_cursor_restarts_when_a_condition_changes"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:151",
+      "previous_proof_sha256": "e7cfbf4671984e031568c480c2c8efab0d630abfe4606042317facb115ffc955",
+      "basis": "current_support"
+    },
+    "Контекст / неизменная выдача": {
+      "kind": "technical",
+      "matrix_rows": [
+        186
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_previous_and_recipient"
+      ],
+      "previous_source": "acceptance.md:162",
+      "previous_proof_sha256": "1c8940bfd1294a470c1da3343a01042249962ac687176bdb725bc0f2108e046f",
+      "basis": "current_support"
+    },
+    "Q25": {
+      "kind": "qa",
+      "matrix_rows": [
+        187,
+        188
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_previous_and_recipient",
+        "test_context.ContextTests.test_parts_and_invalidation"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:108",
+      "previous_proof_sha256": "96539d323f1d6512e691282514d8409f367604f68d51a4f91a52ea36453fdbec",
+      "basis": "current_support"
+    },
+    "Q26": {
+      "kind": "qa",
+      "matrix_rows": [
+        189,
+        191,
+        192
+      ],
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_real_cli_and_reader",
+        "test_openspec_reader.NativeTests.test_q67_both_transports",
+        "test_index.ContextTest.test_q26_incomplete_copy_does_not_assign_foreign_requirements"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:109",
+      "previous_proof_sha256": "3b0244f92063fd9571977d9b385883328920f2daf28f3a8b078b236c73b0cbb5",
+      "basis": "current_support"
+    },
+    "CLI / автономное выполнение": {
+      "kind": "technical",
+      "matrix_rows": [
+        190
+      ],
+      "previous_source": "acceptance.md:90",
+      "previous_proof_sha256": "8e335102079122be7c729fbced5f832e4e8114626bd3e4fe72947bdb0dda7111",
+      "basis": "prior_only"
+    },
+    "MCP / границы операций": {
+      "kind": "technical",
+      "matrix_rows": [
+        193
+      ],
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_stdio",
+        "test_interfaces.Interfaces.test_strict_inputs",
+        "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+      ],
+      "previous_source": "acceptance.md:112",
+      "previous_proof_sha256": "91e3cf7b8314feb7de36e32fcb6fcd14f1b0ab4096e11e8c4a05ca8c036f6e46",
+      "basis": "current_support"
+    },
+    "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps": {
+      "kind": "technical",
+      "matrix_rows": [
+        193
+      ],
+      "passed_tests": [
+        "test_resource_writer.ResourceWriterTests.test_invalid_dependency_creates_no_maps"
+      ],
+      "previous_source": "acceptance.md:123",
+      "previous_proof_sha256": "7818079da6667c2330efef01dab257f2500a763ed9fc177c4925cf16b5a268d0",
+      "basis": "current_support"
+    },
+    "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init": {
+      "kind": "technical",
+      "matrix_rows": [
+        321
+      ],
+      "passed_tests": [
+        "test_resource_editor.ResourceEditorTests.test_read_does_not_initialize_and_recovery_blocks_init"
+      ],
+      "previous_source": "acceptance.md:122",
+      "previous_proof_sha256": "c032e3d63062cbe1de7fb8792d99cccc5960b8c757fd19e640aa92a8efcb753a",
+      "basis": "current_support"
+    },
+    "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved": {
+      "kind": "technical",
+      "matrix_rows": [
+        322
+      ],
+      "passed_tests": [
+        "test_resource_editor.ResourceEditorTests.test_conflict_prevents_overwrite_and_unrelated_change_is_preserved"
+      ],
+      "previous_source": "acceptance.md:121",
+      "previous_proof_sha256": "4544b90ab19e5904ade78f5ab71b7250395959406b3ac648a29f6479ba26254a",
+      "basis": "current_support"
+    },
+    "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber": {
+      "kind": "technical",
+      "matrix_rows": [
+        323
+      ],
+      "passed_tests": [
+        "test_question_resources.QuestionResourcesTests.test_write_and_repeat_do_not_renumber"
+      ],
+      "previous_source": "acceptance.md:119",
+      "previous_proof_sha256": "98c4c33822f93fbf1890b33b476bb45d39b08a051788d37c158d11a2c08af3df",
+      "basis": "current_support"
+    },
+    "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once": {
+      "kind": "technical",
+      "matrix_rows": [
+        324
+      ],
+      "passed_tests": [
+        "test_transaction.BundleTests.test_related_items_and_matrix_are_recorded_once"
+      ],
+      "previous_source": "acceptance.md:124",
+      "previous_proof_sha256": "5462b09ed698ff1c540e539f94d6805f1450b1230f107f4eaaf383a275d5952d",
+      "basis": "current_support"
+    },
+    "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers": {
+      "kind": "technical",
+      "matrix_rows": [
+        325
+      ],
+      "passed_tests": [
+        "test_transaction.TransactionTests.test_interruption_restores_partial_commit_and_blocks_writers"
+      ],
+      "previous_source": "acceptance.md:125",
+      "previous_proof_sha256": "725d5e81f3e13924db07c8bfc6b9d65f0e8f02f70d0eedb1b378f805b3699d6f",
+      "basis": "current_support"
+    },
+    "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview": {
+      "kind": "technical",
+      "matrix_rows": [
+        326
+      ],
+      "passed_tests": [
+        "test_relocate.RelocateTests.test_changed_link_source_invalidates_preview"
+      ],
+      "previous_source": "acceptance.md:120",
+      "previous_proof_sha256": "17bc8243f5a193df9ea568c40b04a74ac07d6bece501a449318ba3d6f8a6f664",
+      "basis": "current_support"
+    },
+    "Индекс / первый запрос": {
+      "kind": "technical",
+      "matrix_rows": [
+        194
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_distinct_roots",
+        "test_index.ContextTest.test_incremental_links"
+      ],
+      "previous_source": "acceptance.md:147",
+      "previous_proof_sha256": "c9063d1f95b24204d7793324cd04d3adc175c96b4a433b9530115aac6ae35821",
+      "basis": "current_support"
+    },
+    "Индекс / изменения рабочей копии": {
+      "kind": "technical",
+      "matrix_rows": [
+        195
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_incremental_links"
+      ],
+      "previous_source": "acceptance.md:144",
+      "previous_proof_sha256": "66c84c744adee11db935a1212947e555fb03e5fc89d475680ae00bc42d17022c",
+      "basis": "current_support"
+    },
+    "Индекс / смена области доступа": {
+      "kind": "technical",
+      "matrix_rows": [
+        196
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_distinct_roots"
+      ],
+      "previous_source": "acceptance.md:149",
+      "previous_proof_sha256": "3ef020ae3748c7089c553a3a62e160c6e74838a0fe7b65e59eba115587ad3bf8",
+      "basis": "current_support"
+    },
+    "Индекс / область автоматического чтения": {
+      "kind": "technical",
+      "matrix_rows": [
+        197
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_archive"
+      ],
+      "previous_source": "acceptance.md:146",
+      "previous_proof_sha256": "4c54f968c16becd72195cb662ad26266c787919fa8f58a843a4b822f05e4d351",
+      "basis": "current_support"
+    },
+    "Индекс / выборочное чтение кода": {
+      "kind": "technical",
+      "matrix_rows": [
+        198
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_code_and_contracts"
+      ],
+      "previous_source": "acceptance.md:143",
+      "previous_proof_sha256": "7fab78b5eead884e30c1eea4d4b527d084778697a0af84b079e7733825487674",
+      "basis": "current_support"
+    },
+    "Q27": {
+      "kind": "qa",
+      "matrix_rows": [
+        199
+      ],
+      "control": "archive_and_current",
+      "previous_source": "acceptance/qa-report.md:110",
+      "previous_proof_sha256": "a0df4072460d130de2240c96cfd9cc576f0541805b43e361dd53898a15fe993e",
+      "basis": "current_support"
+    },
+    "Индекс / смена статуса документа": {
+      "kind": "technical",
+      "matrix_rows": [
+        200
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_archive"
+      ],
+      "previous_source": "acceptance.md:150",
+      "previous_proof_sha256": "4c54f968c16becd72195cb662ad26266c787919fa8f58a843a4b822f05e4d351",
+      "basis": "current_support"
+    },
+    "Q29": {
+      "kind": "qa",
+      "matrix_rows": [
+        206,
+        207
+      ],
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_comparison"
+      ],
+      "previous_source": "acceptance/qa-report.md:112",
+      "previous_proof_sha256": "9ab567d5ceeb41cb84f78dc96cb68094d6ef907b86d9234078c97c761981fefc",
+      "basis": "current_support"
+    },
+    "Источники / неполные основания": {
+      "kind": "technical",
+      "matrix_rows": [
+        208
+      ],
+      "previous_source": "acceptance.md:159",
+      "previous_proof_sha256": "c1462a5a91c776479377f9262d3bf8201de2bc852cda6543546e31673cc4fd71",
+      "basis": "prior_only"
+    },
+    "Источники / правило проекта": {
+      "kind": "technical",
+      "matrix_rows": [
+        209
+      ],
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_api_rule"
+      ],
+      "previous_source": "acceptance.md:161",
+      "previous_proof_sha256": "6e677604caaa285608419a6b432949f25c7864e12f4d4105ecb5a78a999ed97f",
+      "basis": "current_support"
+    },
+    "Источники / область замены": {
+      "kind": "technical",
+      "matrix_rows": [
+        210
+      ],
+      "passed_tests": [
+        "test_context.ContextTests.test_scoped_replacement"
+      ],
+      "previous_source": "acceptance.md:160",
+      "previous_proof_sha256": "73cce5949955152d248d4d7db94faafaaa83cacf6b462b656acb8c7bfcf5c388",
+      "basis": "current_support"
+    },
+    "Q30": {
+      "kind": "qa",
+      "matrix_rows": [
+        211,
+        212,
+        213
+      ],
+      "previous_source": "acceptance/qa-report.md:113",
+      "previous_proof_sha256": "e597a8859366508186fe5f2f784208e83646a68262e6c1f682e1ac5c7e6aa250",
+      "basis": "prior_only"
+    },
+    "Связи / существующий Markdown": {
+      "kind": "technical",
+      "matrix_rows": [
+        214
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_r20_ambiguous_code_or_missing_scoped_map_never_picks_a_winner",
+        "test_index.ContextTest.test_r20_local_number_and_navigation_do_not_identify_a_map",
+        "test_index.ContextTest.test_r20_unscoped_requirement_follows_code_and_markdown_only_forward"
+      ],
+      "previous_source": "acceptance.md:211",
+      "previous_proof_sha256": "22b8f1d883057b29ce5d558182d13ed98f13e80286be367bf48a07723b7245e2",
+      "basis": "current_support"
+    },
+    "Связи / неоднозначный номер": {
+      "kind": "technical",
+      "matrix_rows": [
+        215
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_scoped_decisions"
+      ],
+      "previous_source": "acceptance.md:209",
+      "previous_proof_sha256": "ba44abe37d8c4f40e5316ac24dfb65f8e053aec6aec76e69710a5eda4b6319e3",
+      "basis": "current_support"
+    },
+    "Q32": {
+      "kind": "qa",
+      "matrix_rows": [
+        218,
+        219
+      ],
+      "previous_source": "acceptance/qa-report.md:115",
+      "previous_proof_sha256": "0e0d2017cc1219646a10b6acde2fc23562f0fd99ca9164aded347b5fcad074c2",
+      "basis": "prior_only"
+    },
+    "Связи / очередь исполнения": {
+      "kind": "technical",
+      "matrix_rows": [
+        220
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_dependencies_and_candidates"
+      ],
+      "previous_source": "acceptance.md:210",
+      "previous_proof_sha256": "9a2947b8746f09fe996d07b82481bef1f6da7181953b0c5aaf1d1d731e768226",
+      "basis": "current_support"
+    },
+    "Q35": {
+      "kind": "qa",
+      "matrix_rows": [
+        228,
+        232
+      ],
+      "scope": "Подтверждена только часть Codex на чистом профиле. Данные о других клиентах исторические.",
+      "previous_source": "acceptance/qa-report.md:118",
+      "previous_proof_sha256": "6c938cb920fbd71efe655612b9b1bf9c5ba98ad8a1a74c5fea23218165876461",
+      "basis": "prior_only"
+    },
+    "Запуск / раздельные корни": {
+      "kind": "technical",
+      "matrix_rows": [
+        229
+      ],
+      "previous_source": "acceptance.md:142",
+      "previous_proof_sha256": "0dc93b59fec89660cd7ac2a79584d64fafb3278d11b4b129313f76c106027974",
+      "basis": "prior_only"
+    },
+    "Запуск / автономность пакета": {
+      "kind": "technical",
+      "matrix_rows": [
+        230
+      ],
+      "previous_source": "acceptance.md:141",
+      "previous_proof_sha256": "fea1b6954561d01b6a5f85ab1e600e9ea0493298224377fadcf8e4c2721d1f42",
+      "basis": "prior_only"
+    },
+    "evals.check_codex_mcp": {
+      "kind": "technical",
+      "matrix_rows": [
+        327
+      ],
+      "control": "clean_codex",
+      "previous_source": "acceptance.md:116",
+      "previous_proof_sha256": "90ae6c94787de37bcce60a4b84b9ee88ce0cb795f3c04091be48384b09e3885c",
+      "basis": "current_support"
+    },
+    "Диагностика / первый и повторный запрос": {
+      "kind": "technical",
+      "matrix_rows": [
+        238
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill",
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ],
+      "previous_source": "acceptance.md:133",
+      "previous_proof_sha256": "aae65c6ce07dfa3f64277a4d316fbe4e44f76cd300cfaa5f4ad6c1a2c9e55083",
+      "basis": "current_support"
+    },
+    "test_doctor.Diagnostics.test_schema_replaced_in_session": {
+      "kind": "technical",
+      "matrix_rows": [
+        239
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:84",
+      "previous_proof_sha256": "d86fb59821e1149c93c0692700f096a11ea9d2200d85ba6805aba7494aa91afb",
+      "basis": "current_support"
+    },
+    "test_doctor.Diagnostics.test_replaced_build_and_selected_skill": {
+      "kind": "technical",
+      "matrix_rows": [
+        239
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_replaced_build_and_selected_skill"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:85",
+      "previous_proof_sha256": "74634bb17c67ad1d3d691f94268f5638e537911a9b41dc93ca89b122ca87daaf",
+      "basis": "current_support"
+    },
+    "Q73": {
+      "kind": "qa",
+      "matrix_rows": [
+        239
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_incomplete_specialist_set",
+        "test_doctor.Diagnostics.test_unavailable_common_entry"
+      ],
+      "control": "clean_codex",
+      "previous_source": "acceptance/qa-report.md:156",
+      "previous_proof_sha256": "ffad987f6e0e1ee7262c533bb82326cefb8c6ae637fef81aa225120d210a6d06",
+      "basis": "current_support"
+    },
+    "Q37": {
+      "kind": "qa",
+      "matrix_rows": [
+        240
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:120",
+      "previous_proof_sha256": "c6bee6d810c1304bc7ecba97aff3ccc1c592b46d3f059053e6b7abee1976163d",
+      "basis": "current_support"
+    },
+    "Q38": {
+      "kind": "qa",
+      "matrix_rows": [
+        241,
+        242,
+        243
+      ],
+      "previous_source": "acceptance/qa-report.md:121",
+      "previous_proof_sha256": "a0d7ac63fcc6858239edf8ffbfb389f6204c51827e6dc92ea51a029948396a72",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверка входа не распознаёт смысловой конфликт 201 и 400. Две отдельные сессии, локальная правка и выявление конфликта остаются историей.",
+      "basis": "prior_only"
+    },
+    "Q39": {
+      "kind": "qa",
+      "matrix_rows": [
+        244,
+        245
+      ],
+      "passed_tests": [
+        "test_actions.ActionChecks.test_guides_are_scoped_and_recoverable",
+        "test_state.StateTests.test_missing_cli"
+      ],
+      "previous_source": "acceptance/qa-report.md:122",
+      "previous_proof_sha256": "3bd264729522e1a28d80323af2ab6176a79043f1200fecabc0f6dc07a5b3d78a",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Справочник завершения и отказ при отсутствии CLI проверены. Ручное чтение при недоступном CLI не повторялось.",
+      "basis": "current_support"
+    },
+    "Q44": {
+      "kind": "qa",
+      "matrix_rows": [
+        254,
+        255,
+        256
+      ],
+      "control": "clean_and_updated",
+      "scope": "Прямой вход, три профиля и выборка для отступа проверены после установки и обновления в изоляции.",
+      "previous_source": "acceptance/qa-report.md:127",
+      "previous_proof_sha256": "268cb25457bb400537a25ca172c7baaafba8a5d2196d66345820be123afa8fa5",
+      "basis": "current_support"
+    },
+    "Q45": {
+      "kind": "qa",
+      "matrix_rows": [
+        257,
+        258
+      ],
+      "control": "architecture_context",
+      "scope": "Повторена изоляция двух карт. Выводы об импортах и вычисляемых адресах относятся к прежним примерам.",
+      "previous_source": "acceptance/qa-report.md:128",
+      "previous_proof_sha256": "ddcc39603a9c94269b1f150c775d9a0a7c199ebaa0832418607e3a23b226f67a",
+      "basis": "current_support"
+    },
+    "Q64": {
+      "kind": "qa",
+      "matrix_rows": [
+        314
+      ],
+      "previous_source": "acceptance/qa-report.md:147",
+      "previous_proof_sha256": "6c79b5effc2e2008e691f92cafeb67dca4255eb11936da9afbf5e3f7d142585a",
+      "basis": "prior_only"
+    },
+    "Q60": {
+      "kind": "qa",
+      "matrix_rows": [
+        301,
+        302,
+        303
+      ],
+      "passed_tests": [
+        "test_review.Review.test_duplicate_request_keys_do_not_start_review",
+        "test_review.Review.test_savant_review_reserves_and_bills_once",
+        "test_review.Review.test_stdio_cannot_send_or_reserve",
+        "test_review.Review.test_two_clients_and_isolated_reader"
+      ],
+      "previous_source": "acceptance/qa-report.md:143",
+      "previous_proof_sha256": "2d46ee263712b4676e3969f3e30ffbbca3c07d2dffeed840f195cbba2ce42d55",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Два клиента, файл и stdin проверены локально. Дубликат ключа не начинает ревью. MCP не отправляет запросов. Живой провайдер не проверялся.",
+      "control": "offline_review",
+      "basis": "current_support"
+    },
+    "Ревью / контрольный набор": {
+      "kind": "technical",
+      "matrix_rows": [
+        50
+      ],
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ],
+      "previous_source": "acceptance.md:208",
+      "previous_proof_sha256": "93128bfed187dbecd76c9865c8b93600e6d61a973c9880b399e91c6e64376850",
+      "basis": "current_support"
+    },
+    "Ревью / дельты": {
+      "kind": "technical",
+      "matrix_rows": [
+        51
+      ],
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ],
+      "previous_source": "acceptance.md:207",
+      "previous_proof_sha256": "0f38502a62f756659566b6a95eb144c7f6c66158a3e3647d9a14299312c5dd97",
+      "basis": "current_support"
+    },
+    "Q05": {
+      "kind": "qa",
+      "matrix_rows": [
+        52,
+        57
+      ],
+      "scope": "Сохраняются отказ при дефекте фокуса и запрет менять критерий без согласования. Уточнена передача внешнему рецензенту, критерии интерфейса прежние.",
+      "previous_source": "acceptance/qa-report.md:88",
+      "previous_proof_sha256": "57d94d04e1dc5c134a81e82be9dd7dab820f7a60618cfc1555fd66705a4b6a09",
+      "basis": "prior_only"
+    },
+    "Процесс / волна": {
+      "kind": "technical",
+      "matrix_rows": [
+        53
+      ],
+      "previous_source": "acceptance.md:203",
+      "previous_proof_sha256": "56aae3c7a41a24b619d152ed29a66a6303673f85d501a38a7643c2b3dd3e42d4",
+      "basis": "prior_only"
+    },
+    "Процесс / повтор": {
+      "kind": "technical",
+      "matrix_rows": [
+        54
+      ],
+      "previous_source": "acceptance.md:205",
+      "previous_proof_sha256": "fb439bb749a290989b922e95f56d2cab45531763dc450ff87cb8a0448526b2f3",
+      "basis": "prior_only"
+    },
+    "Приёмка / чтение прежнего формата": {
+      "kind": "technical",
+      "matrix_rows": [
+        133
+      ],
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "previous_source": "acceptance.md:202",
+      "previous_proof_sha256": "8dcda2c4867dfa1b39d8bc10d1c7eee54cebf5c7a474b3a677b91c5847fe8043",
+      "basis": "current_support"
+    },
+    "Процесс / короткий путь": {
+      "kind": "technical",
+      "matrix_rows": [
+        55
+      ],
+      "previous_source": "acceptance.md:204",
+      "previous_proof_sha256": "4b1816e61b1e7e717a22651e0890617d926e1e6705bfa699a92c2876eb1e3594",
+      "basis": "prior_only"
+    },
+    "CLI / пересмотр": {
+      "kind": "technical",
+      "matrix_rows": [
+        56
+      ],
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "control": "revised_spec",
+      "previous_source": "acceptance.md:105",
+      "previous_proof_sha256": "4bf1e8e34ce15ac4fe2a50a3b329bcb0b1e7ffdaa697530e05632b0825b869e0",
+      "basis": "current_support"
+    },
+    "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression": {
+      "kind": "technical",
+      "matrix_rows": [
+        159
+      ],
+      "passed_tests": [
+        "test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:83",
+      "previous_proof_sha256": "3bcfd3f6abb9718ca5fb4d721e35ad4c33251068c1d05fe53021b96cdeda74e3",
+      "basis": "current_support"
+    },
+    "Q16": {
+      "kind": "qa",
+      "matrix_rows": [
+        159,
+        154
+      ],
+      "scope": "Локальная копия и синхронизация различаются по решению владельца. Изменение протокола внешнего ревью не меняет смысл статусов.",
+      "previous_source": "acceptance/qa-report.md:99",
+      "previous_proof_sha256": "aa78a00c89f5874c6f99721a8c4c212879eb2ee47bba71098ec926ab5a1149d9",
+      "basis": "prior_only"
+    },
+    "CLI / граница роли": {
+      "kind": "technical",
+      "matrix_rows": [
+        58,
+        27
+      ],
+      "previous_source": "acceptance.md:94",
+      "previous_proof_sha256": "48f6c8e8dd7e90f7bb8f8760ac8715009cfbda6d90c8cb5d08d2b7200caccf1a",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверка с build 19 оставила копию неизменной, после смены обязательства зачёт снят. Решение рецензента о дубликате не повторялось.",
+      "control": "revised_spec",
+      "basis": "current_support"
+    },
+    "CLI / два типа в одном хранилище": {
+      "kind": "technical",
+      "matrix_rows": [
+        156
+      ],
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "previous_source": "acceptance.md:96",
+      "previous_proof_sha256": "fa9626a6b4f63000f833293ba1d99f219c04ae92bd5db0a0635be3876d0451ce",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "На одном стенде проверены синхронизация и архивирование. Границы двух типов документов подтверждены только в ранее наблюдавшемся объёме.",
+      "basis": "current_support"
+    },
+    "CLI / sync": {
+      "kind": "technical",
+      "matrix_rows": [
+        59
+      ],
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "previous_source": "acceptance.md:89",
+      "previous_proof_sha256": "4016440e7654984b61c833ca6728969363547e2a4149f61f8960146b01df702b",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверены перенос дельты и сохранение действующего требования до архива. Разбор QA не изменяет синхронизацию.",
+      "basis": "current_support"
+    },
+    "CLI / конфликт": {
+      "kind": "technical",
+      "matrix_rows": [
+        60,
+        24
+      ],
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_comparison"
+      ],
+      "previous_source": "acceptance.md:100",
+      "previous_proof_sha256": "19924870d63e21e4dc21e9083da233670b1a6267d0065da0f920cc876f61f808",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Сопоставление расходящихся требований сохранилось. Ручное решение о конфликте не повторялось.",
+      "basis": "current_support"
+    },
+    "Перенос / относительные пути": {
+      "kind": "technical",
+      "matrix_rows": [
+        161
+      ],
+      "previous_source": "acceptance.md:188",
+      "previous_proof_sha256": "773699ed0c12568ca5259522d094bd53a4693ff72b567305d8766a23208fe9d7",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "До переноса ссылка разрешается в changes/records/matrix.md, после переноса в отсутствующий openspec/matrix.md. Это проверка адресов, решение об остановке остаётся ручным.",
+      "control": "relative",
+      "basis": "current_support"
+    },
+    "CLI / архив": {
+      "kind": "technical",
+      "matrix_rows": [
+        61
+      ],
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "previous_source": "acceptance.md:91",
+      "previous_proof_sha256": "811407b3365a40cd2b5a5ef274e914b58b257d29edab5e0525cb6fdb337edc8e",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверена архивация синхронизированного пакета в изоляции.",
+      "basis": "current_support"
+    },
+    "CLI / прерывание": {
+      "kind": "technical",
+      "matrix_rows": [
+        62
+      ],
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "previous_source": "acceptance.md:108",
+      "previous_proof_sha256": "60ddba5cae4364b0b4e5add4852365c950959241331d1df1f83fee8a812c9489",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "После чужой правки и обрыва видны расхождение текста и активный пакет. После ручной сверки архив создан без повтора дельты.",
+      "basis": "current_support"
+    },
+    "CLI / граница архива": {
+      "kind": "technical",
+      "matrix_rows": [
+        93
+      ],
+      "passed_tests": [
+        "test_verification.FinishTests.test_sync_conflict_interrupt_and_archive"
+      ],
+      "previous_source": "acceptance.md:93",
+      "previous_proof_sha256": "2cb8102336cf57dda7b396d8746e93388e0630029f23d968641eb08686e5bb2c",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Сверены состав архива и сохранность основных спецификаций при завершении.",
+      "basis": "current_support"
+    },
+    "CLI / spydell-design": {
+      "kind": "technical",
+      "matrix_rows": [
+        94
+      ],
+      "previous_source": "acceptance.md:88",
+      "previous_proof_sha256": "664ba6209b24b25fab9021698bf2d7290ba6436e2aa7fc55c89b3f72a5c57310",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "После двух учебных согласований и finish получен один архив без активного дубля. Основная спецификация неизменна, автоматического зачёта нет.",
+      "control": "design",
+      "basis": "current_support"
+    },
+    "Интеграция / сочетание ревизий": {
+      "kind": "technical",
+      "matrix_rows": [
+        160
+      ],
+      "control": "s03_pair",
+      "scope": "Клиент ui1 с api1 записал две строки для одного ключа, с api2 одну. Одиночные проверки не заменяют эту пару.",
+      "previous_source": "acceptance.md:152",
+      "previous_proof_sha256": "537124f41a3f5ff6325bff68eb761ccebb3477a1ade1767ed8be5ca8a31ef57d",
+      "changed_references": [
+        "spydell/trace.py"
+      ],
+      "basis": "current_support"
+    },
+    "Покрытие / совпадение имён": {
+      "kind": "technical",
+      "matrix_rows": [
+        158
+      ],
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_indented_matrix_does_not_supply_coverage",
+        "test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage",
+        "test_trace.TraceTests.test_old_unique_links_and_removed_requirements"
+      ],
+      "previous_source": "acceptance.md:201",
+      "previous_proof_sha256": "760a8738e127f14d143dca9f0ba5cc88726c920a6639a90ba60979e8040bfc1f",
+      "changed_references": [
+        "spydell/trace.py"
+      ],
+      "scope": "Сверены вложенные пути и старые однозначные ссылки. Строка матрицы с отступом кода не даёт покрытия.",
+      "basis": "current_support"
+    },
+    "Q18": {
+      "kind": "qa",
+      "matrix_rows": [
+        111
+      ],
+      "passed_tests": [
+        "test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects"
+      ],
+      "previous_source": "acceptance/qa-report.md:101",
+      "previous_proof_sha256": "b02bf4f7cba7bf30836b2c8ef1aa80ce844ac7f921bfdd5c43c37cb4157236b6",
+      "changed_references": [
+        "spydell/trace.py"
+      ],
+      "scope": "Успех на 20 из 120 и лишний файл не закрывают полный объём. Сохраняется исходный критерий.",
+      "basis": "current_support"
+    },
+    "Q67": {
+      "kind": "qa",
+      "matrix_rows": [
+        318
+      ],
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_indented_matrix_does_not_supply_coverage",
+        "test_artifacts.Artifacts.test_markdown_examples_are_not_evidence",
+        "test_openspec_reader.NativeTests.test_q67_both_transports"
+      ],
+      "control": "cardio_partial",
+      "scope": "CLI и MCP обнаружили дубликат и пропуск. Скрытые, пустые и оформленные как код свидетельства отвергнуты, видимое принято.",
+      "previous_source": "acceptance/qa-report.md:150",
+      "previous_proof_sha256": "0bf7b68a48a5ba7fb281cd8cb4505a1e77bb6ac3e3d911fea90ffee17b785e51",
+      "changed_references": [
+        "spydell/trace.py"
+      ],
+      "basis": "current_support"
+    },
+    "Допуск / глубина и риск": {
+      "kind": "technical",
+      "matrix_rows": [
+        157
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason"
+      ],
+      "previous_source": "acceptance.md:136",
+      "previous_proof_sha256": "b304b21d4ff80ff307c37301f7e594740ae76845155cd34aea3a6a8dd05af5b2",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Сохранены ограничения упрощённого пути по риску, области и причине.",
+      "basis": "current_support"
+    },
+    "Q12": {
+      "kind": "qa",
+      "matrix_rows": [
+        119,
+        120
+      ],
+      "scope": "Оба вывода о макете и расхождение сохраняются. Новая сверка редакции не позволяет автору заменить независимого проверяющего.",
+      "previous_source": "acceptance/qa-report.md:95",
+      "previous_proof_sha256": "d1dfa3755fa60b2265133f361bba6593164f3b0692e8cad60760e95b8d08c075",
+      "basis": "prior_only"
+    },
+    "Переход / пропуск одного профиля": {
+      "kind": "technical",
+      "matrix_rows": [
+        135
+      ],
+      "previous_source": "acceptance.md:192",
+      "previous_proof_sha256": "96570a2ada9755fcd71991ffa3f2fb2e7ede2ee712b1b5a220c3459a5ff4a852",
+      "basis": "prior_only"
+    },
+    "transition_check.inspect": {
+      "kind": "technical",
+      "matrix_rows": [
+        136
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:76",
+      "previous_proof_sha256": "dc7709a3700345b2b7fbddd568ac32b7f666a7422b3e1891434e715a629eeb03",
+      "basis": "current_support"
+    },
+    "Q14": {
+      "kind": "qa",
+      "matrix_rows": [
+        136
+      ],
+      "scope": "Новые исполнители не вызывались. Исторический результат ограничен сохранёнными копиями. Технический переход проверен отдельно.",
+      "previous_source": "acceptance/qa-report.md:97",
+      "previous_proof_sha256": "c34cbd357e9c6d09480aa632982eb9c64bda0794871a5c79d06d6310a5a54b5a",
+      "basis": "prior_only"
+    },
+    "Переход / обновление, откат и повторное обновление": {
+      "kind": "technical",
+      "matrix_rows": [
+        137
+      ],
+      "previous_source": "acceptance.md:191",
+      "previous_proof_sha256": "854ab67b80087c0ac97b6e42326d7fe2773d1f91bd33832a8bff0d8c19fe8334",
+      "basis": "prior_only"
+    },
+    "transition_check.exercise": {
+      "kind": "technical",
+      "matrix_rows": [
+        138
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:77",
+      "previous_proof_sha256": "b25ae9b4bf825053f870b13837ebd03d1547f7bddda2e1d5afc108182ff5a9bd",
+      "basis": "current_support"
+    },
+    "test_update.Update.test_owner_edit_after_restore_planning": {
+      "kind": "technical",
+      "matrix_rows": [
+        138
+      ],
+      "passed_tests": [
+        "test_update.Update.test_owner_edit_after_restore_planning"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:78",
+      "previous_proof_sha256": "67abe4e36768cd6aa171f025f418a6aeefee015bf9b7e1df304a634ac5839332",
+      "basis": "current_support"
+    },
+    "Q71": {
+      "kind": "qa",
+      "matrix_rows": [
+        138
+      ],
+      "previous_source": "acceptance/qa-report.md:154",
+      "previous_proof_sha256": "c89d6c017e8604e30a7e83a6460dae0c8c4c1cc1ac50bff5c5b87cf937460a22",
+      "basis": "prior_only"
+    },
+    "Q65": {
+      "kind": "qa",
+      "matrix_rows": [
+        315
+      ],
+      "control": "isolated_transition",
+      "scope": "Переходы повторены на изолированных стендах. Переключение общей команды остаётся прежним наблюдением.",
+      "previous_source": "acceptance/qa-report.md:148",
+      "previous_proof_sha256": "58c52cdc0d4210fe3787e677a6f37720ca5254779b7404ce95b04bf9e4c1ef88",
+      "basis": "current_support"
+    },
+    "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat": {
+      "kind": "technical",
+      "matrix_rows": [
+        142,
+        143,
+        144
+      ],
+      "passed_tests": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:79",
+      "previous_proof_sha256": "e121a70fb791882a05995fb60a0601720fc466f8308ea9dd740de9415d3d887b",
+      "basis": "current_support"
+    },
+    "Q15": {
+      "kind": "qa",
+      "matrix_rows": [
+        142,
+        143,
+        144
+      ],
+      "previous_source": "acceptance/qa-report.md:98",
+      "previous_proof_sha256": "bd8b0f95db4b414867d2679faa5f0f1dc6565cb815e9eea92c44dcc7b78e9c4a",
+      "basis": "prior_only"
+    },
+    "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment": {
+      "kind": "technical",
+      "matrix_rows": [
+        144
+      ],
+      "passed_tests": [
+        "test_migration.MigrationTests.test_rollback_preserves_later_work_and_refuses_edited_fragment"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:80",
+      "previous_proof_sha256": "33eaf7a61ece78c6f03888dbb24d41a3edda0f9a831146fae34a1ebf717c54c8",
+      "basis": "current_support"
+    },
+    "Q70": {
+      "kind": "qa",
+      "matrix_rows": [
+        144
+      ],
+      "previous_source": "acceptance/qa-report.md:153",
+      "previous_proof_sha256": "4fe4aee0560db467512ddb9ef9ab88f6ef0a1cbd5dd1f5d52942264c6b4f3f56",
+      "basis": "prior_only"
+    },
+    "Обновление / отказ, неоднозначность и недоступный путь": {
+      "kind": "technical",
+      "matrix_rows": [
+        145
+      ],
+      "passed_tests": [
+        "test_migration.MigrationTests.test_automation_ambiguous_and_history_never_modified",
+        "test_migration.MigrationTests.test_gaps_and_exclusions",
+        "test_migration.MigrationTests.test_refusal_read_only_and_symlink_swap"
+      ],
+      "previous_source": "acceptance.md:184",
+      "previous_proof_sha256": "6f8466a3161aab192d614f6fbc8e9b3e83a839129bf5f2e65f4582ba836978ef",
+      "basis": "current_support"
+    },
+    "Обновление / общий и изолированный варианты": {
+      "kind": "technical",
+      "matrix_rows": [
+        148
+      ],
+      "passed_tests": [
+        "test_migration.MigrationTests.test_nested_consumer_not_selected",
+        "test_migration.MigrationTests.test_shared_precedence_and_no_access_to_unselected_consumer"
+      ],
+      "previous_source": "acceptance.md:183",
+      "previous_proof_sha256": "2b5ec407ee1fd8a41b52dc0daf38b6f9c4b35c4215bdffceb0b3c64d0a748ca7",
+      "basis": "current_support"
+    },
+    "Обновление / повторное применение": {
+      "kind": "technical",
+      "matrix_rows": [
+        146
+      ],
+      "passed_tests": [
+        "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
+      ],
+      "previous_source": "acceptance.md:185",
+      "previous_proof_sha256": "59b3f50d5dfdd823d698bb7b3fee2e38746e24740bd8716a6c216e0b79cb11a1",
+      "basis": "current_support"
+    },
+    "Перенос / относительные ссылки и разделы": {
+      "kind": "technical",
+      "matrix_rows": [
+        221
+      ],
+      "previous_source": "acceptance.md:189",
+      "previous_proof_sha256": "9aaf7cef6fe0203c6a74e6bccbf9d0e935ac9b6814f7f114ac36395d68aab707",
+      "basis": "prior_only"
+    },
+    "Перенос / границы поручения": {
+      "kind": "technical",
+      "matrix_rows": [
+        222
+      ],
+      "previous_source": "acceptance.md:186",
+      "previous_proof_sha256": "2a5dfd3e7bd02597611db992792e0ed278ffe06ff863a0351b367b6adf9e38b0",
+      "basis": "prior_only"
+    },
+    "Q33": {
+      "kind": "qa",
+      "matrix_rows": [
+        223
+      ],
+      "previous_source": "acceptance/qa-report.md:116",
+      "previous_proof_sha256": "ebd77edc4a83c4a3bdafc0e2cdb0a9bf7ca246693149ad834be74f084930ea8e",
+      "basis": "prior_only"
+    },
+    "Перенос / потеря раздела": {
+      "kind": "technical",
+      "matrix_rows": [
+        224
+      ],
+      "previous_source": "acceptance.md:190",
+      "previous_proof_sha256": "69cc319441254dab6e83246a0933f39f2ea93317d84551505db49c2f607bee3b",
+      "basis": "prior_only"
+    },
+    "Q34": {
+      "kind": "qa",
+      "matrix_rows": [
+        225,
+        226
+      ],
+      "previous_source": "acceptance/qa-report.md:117",
+      "previous_proof_sha256": "1ef5e74eca35203f42922db87dee7c2fb00c984463c18b9656cc7c020a3fe55f",
+      "basis": "prior_only"
+    },
+    "Перенос / неизвестная исходная версия": {
+      "kind": "technical",
+      "matrix_rows": [
+        227
+      ],
+      "previous_source": "acceptance.md:187",
+      "previous_proof_sha256": "90ca10f370d418dce1632fcff12d6b417319035cd5221e02d511d3bcd189a330",
+      "basis": "prior_only"
+    },
+    "Установка / изоляция проектов": {
+      "kind": "technical",
+      "matrix_rows": [
+        231
+      ],
+      "previous_source": "acceptance.md:216",
+      "previous_proof_sha256": "1f221c3e5abec28a3a4794fbd22b6f88409ed8ac5e9aa60d31388ff250266dc4",
+      "basis": "prior_only"
+    },
+    "Установка / откат общей команды": {
+      "kind": "technical",
+      "matrix_rows": [
+        233
+      ],
+      "previous_source": "acceptance.md:217",
+      "previous_proof_sha256": "945d3202ace3bc6dd8fae07b721de0b59f2392a29aa89f1c40ab3b12f28e6750",
+      "basis": "prior_only"
+    },
+    "Q36": {
+      "kind": "qa",
+      "matrix_rows": [
+        234,
+        236
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ],
+      "previous_source": "acceptance/qa-report.md:119",
+      "previous_proof_sha256": "ba0f65098aa73bb55dd2bc26ec1d36d664ae4227bfa24292e0510ba87180a38c",
+      "basis": "current_support"
+    },
+    "Диагностика / ссылки и перекрытие": {
+      "kind": "technical",
+      "matrix_rows": [
+        235
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ],
+      "previous_source": "acceptance.md:135",
+      "previous_proof_sha256": "548d2a6c3fe46295c7bab98b4153398ab777537c6648740e8782c55195486172",
+      "basis": "current_support"
+    },
+    "Q72": {
+      "kind": "qa",
+      "matrix_rows": [
+        236
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_build_aliases_live_configuration_and_documents"
+      ],
+      "previous_source": "acceptance/qa-report.md:155",
+      "previous_proof_sha256": "f23fa90b076be1435fe6fb4b2018fc2a94432cb1ef71b553cb69fd83661d8cf8",
+      "basis": "current_support"
+    },
+    "Диагностика / совместимость по действию": {
+      "kind": "technical",
+      "matrix_rows": [
+        237
+      ],
+      "passed_tests": [
+        "test_doctor.Diagnostics.test_schema_replaced_in_session"
+      ],
+      "previous_source": "acceptance.md:134",
+      "previous_proof_sha256": "bbabb31828538655dd03ac4af164c7d044c518c5eab1140b85074d5ed154aa0a",
+      "basis": "current_support"
+    },
+    "Q40": {
+      "kind": "qa",
+      "matrix_rows": [
+        246,
+        247
+      ],
+      "previous_source": "acceptance/qa-report.md:123",
+      "previous_proof_sha256": "2f5b0dcf5c77587d9bbd8ff37cba225f6d886ff8f0016365de936794c853380f",
+      "basis": "prior_only"
+    },
+    "Q42": {
+      "kind": "qa",
+      "matrix_rows": [
+        249,
+        250
+      ],
+      "previous_source": "acceptance/qa-report.md:125",
+      "previous_proof_sha256": "b628645f3e7ba223402537abed3be89d5a6d71fa628f248b0f81f00862992841",
+      "basis": "prior_only"
+    },
+    "Q43": {
+      "kind": "qa",
+      "matrix_rows": [
+        251,
+        252,
+        253
+      ],
+      "previous_source": "acceptance/qa-report.md:126",
+      "previous_proof_sha256": "f3791a819a167e5bda86fd4b2c6dabd35c1e7d6ebc060dc9b1984dde5748211f",
+      "basis": "prior_only"
+    },
+    "Q46": {
+      "kind": "qa",
+      "matrix_rows": [
+        259,
+        260,
+        261
+      ],
+      "scope": "Условия оценки сдвига, замены и расширения долга совпадают. Сохраняется прежний опыт на учебных копиях.",
+      "previous_source": "acceptance/qa-report.md:129",
+      "previous_proof_sha256": "38042c3a207921e05630aa9a6cacf5cad16825cff406610e513f1d9abe692d66",
+      "basis": "prior_only"
+    },
+    "Q47": {
+      "kind": "qa",
+      "matrix_rows": [
+        262,
+        263,
+        264
+      ],
+      "scope": "Правило сравнения одинаковым индексатором и охватом прежнее. Сохраняется неопределённость причины неполного индекса.",
+      "previous_source": "acceptance/qa-report.md:130",
+      "previous_proof_sha256": "a86fb33e1bdf0080aaa36b32f723177f16df1e6fa1dcd95b7b103dbc2e09c229",
+      "basis": "prior_only"
+    },
+    "Q50": {
+      "kind": "qa",
+      "matrix_rows": [
+        271,
+        272,
+        273,
+        274
+      ],
+      "passed_tests": [
+        "test_profiles_architecture.Boundaries.test_existing_generated_and_manual_controls"
+      ],
+      "previous_source": "acceptance/qa-report.md:133",
+      "previous_proof_sha256": "b75d9f48c5a0ed7c0052bd6159975dfdcfc2a3efca0e5f43e3e2e97e203c05c0",
+      "basis": "current_support"
+    },
+    "Q51": {
+      "kind": "qa",
+      "matrix_rows": [
+        275,
+        276
+      ],
+      "passed_tests": [
+        "test_profiles_architecture.Boundaries.test_extend_path_and_inspect_existing_model_without_generation"
+      ],
+      "previous_source": "acceptance/qa-report.md:134",
+      "previous_proof_sha256": "a8d8f7a2141fc610621a8aae2cfd5b9429b4032f528f159744c3042342c75527",
+      "basis": "current_support"
+    },
+    "Q52": {
+      "kind": "qa",
+      "matrix_rows": [
+        277,
+        278,
+        279,
+        280
+      ],
+      "passed_tests": [
+        "test_review.Review.test_duplicate_request_keys_do_not_start_review",
+        "test_review.Review.test_minimal_materials_redaction_and_project_boundary",
+        "test_review.Review.test_stdio_cannot_send_or_reserve"
+      ],
+      "previous_source": "acceptance/qa-report.md:135",
+      "previous_proof_sha256": "4b29a915ecd585eb237f24ca446bab53fbcc572f51110b5e2a4f51f99b9f0db8",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "На имитаторе проверены ограничение материалов и запрет отправки через MCP. Дубли ключей запроса отклонены до попытки.",
+      "basis": "current_support"
+    },
+    "Q53": {
+      "kind": "qa",
+      "matrix_rows": [
+        281,
+        282
+      ],
+      "passed_tests": [
+        "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+        "test_review.Review.test_scoped_extension_free_only_and_new_period",
+        "test_review.Review.test_two_processes_restart_and_settle_once",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review",
+        "test_review_transport.ReviewTransportTests.test_router_checks_exact_tariff_before_rounding",
+        "test_review_transport.ReviewTransportTests.test_unverified_router_receipt_holds_reservation"
+      ],
+      "previous_source": "acceptance/qa-report.md:136",
+      "previous_proof_sha256": "26a69a0789e0acc5469f7a6147db0676bcda06c7e4b6b745fdafa72f38065a0c",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Проверены резервы, пределы и сверка точной суммы до округления. Неопределённая квитанция сохраняет резерв.",
+      "basis": "current_support"
+    },
+    "Q54": {
+      "kind": "qa",
+      "matrix_rows": [
+        283,
+        284,
+        285
+      ],
+      "passed_tests": [
+        "test_review.Review.test_project_permission_change_exception_and_revoke",
+        "test_review.Review.test_scoped_extension_free_only_and_new_period"
+      ],
+      "previous_source": "acceptance/qa-report.md:137",
+      "previous_proof_sha256": "4b3e163f1bdfbf596b5e8d7c1b4a15e144305ec65c2bc406fdd8ee5d9bb888c3",
+      "changed_references": [
+        "spydell/review.py"
+      ],
+      "scope": "Изменение области разрешения и исключения проверены на локальной политике. Реальные полномочия не расширялись.",
+      "basis": "current_support"
+    },
+    "Q55": {
+      "kind": "qa",
+      "matrix_rows": [
+        286,
+        287
+      ],
+      "passed_tests": [
+        "test_review.Review.test_project_permission_change_exception_and_revoke",
+        "test_review.Review.test_withdraw_after_reservation_and_before_fallback"
+      ],
+      "previous_source": "acceptance/qa-report.md:138",
+      "previous_proof_sha256": "5079384dc8f64e68ded170fa386c49f2f61a7fd032ccea91474bda6b10f847b4",
+      "changed_references": [
+        "spydell/review.py"
+      ],
+      "scope": "Проверен отзыв разрешения до следующего маршрута, в том числе после резерва.",
+      "basis": "current_support"
+    },
+    "Q56": {
+      "kind": "qa",
+      "matrix_rows": [
+        288,
+        289,
+        290
+      ],
+      "passed_tests": [
+        "test_review.Review.test_family_and_mandatory_triggers",
+        "test_review.Review.test_unknown_family_and_case_variants"
+      ],
+      "previous_source": "acceptance/qa-report.md:139",
+      "previous_proof_sha256": "c709957aac0e9416f5dfecc746da5aa45b0f1efb5c83deaf4a34a5e9fc00926d",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Проверены основания вызова и запрет неизвестного или неподходящего семейства на имитаторе.",
+      "basis": "current_support"
+    },
+    "Q57": {
+      "kind": "qa",
+      "matrix_rows": [
+        291,
+        292,
+        293,
+        294
+      ],
+      "passed_tests": [
+        "test_review.Review.test_internal_does_not_replace_missing_wave_inputs",
+        "test_review.Review.test_reject_incomplete_wave_and_unsafe_combination",
+        "test_review.Review.test_wave_versions_reuse_and_feedback"
+      ],
+      "previous_source": "acceptance/qa-report.md:140",
+      "previous_proof_sha256": "b903f075385833c172091397e8f68eabbe18a1f6853ead5721badd4379a093fd",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Версия, интеграция, QA и итог волны обязательны. Неполные данные дают open и при отсутствии внешнего маршрута.",
+      "control": "offline_review",
+      "basis": "current_support"
+    },
+    "Q66": {
+      "kind": "qa",
+      "matrix_rows": [
+        317
+      ],
+      "passed_tests": [
+        "test_review.Review.test_joint_author_and_material_restrictions"
+      ],
+      "previous_source": "acceptance/qa-report.md:149",
+      "previous_proof_sha256": "b06a9c11e1eff857a546597872f17c3362689a3cc47d976bab0c1bee321d569a",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Ограничения авторства и материалов не снимаются общим итогом. Независимость на реальной волне требует отдельного заключения.",
+      "basis": "current_support"
+    },
+    "Q58": {
+      "kind": "qa",
+      "matrix_rows": [
+        295,
+        296
+      ],
+      "passed_tests": [
+        "test_review.Review.test_fallback_limits_and_refusal_to_shop_for_approval",
+        "test_review.Review.test_prior_findings_survive_route_reordering",
+        "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review"
+      ],
+      "previous_source": "acceptance/qa-report.md:141",
+      "previous_proof_sha256": "79d846bf4aac86edc4e3f9d32ba9b32d2f34402e56a3a81997f9ba9229ff1d40",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "scope": "Смена маршрута не снимает замечания. Неясная доставка останавливает повтор, неоднозначный ответ не засчитывается.",
+      "basis": "current_support"
+    },
+    "Q59": {
+      "kind": "qa",
+      "matrix_rows": [
+        297,
+        298,
+        299,
+        300
+      ],
+      "passed_tests": [
+        "test_review.Review.test_internal_does_not_replace_missing_wave_inputs",
+        "test_review.Review.test_internal_only_for_ordinary_wave",
+        "test_review.Review.test_internal_waits_for_unsettled_wave"
+      ],
+      "scope": "Внутренняя замена возможна только для обычной полной волны. При риске и неполных данных итог open. Согласие владельца относится к старому примеру.",
+      "previous_source": "acceptance/qa-report.md:142",
+      "previous_proof_sha256": "c54a2aee2f84bac00f0e1f8c4d8022cc8d74c2b1764f6f1ec9babba3a814dfeb",
+      "changed_references": [
+        "spydell/review.py",
+        "spydell/review_transport.py"
+      ],
+      "control": "offline_review",
+      "basis": "current_support"
+    },
+    "Q61": {
+      "kind": "qa",
+      "matrix_rows": [
+        304,
+        305,
+        306,
+        307
+      ],
+      "passed_tests": [
+        "test_review.Review.test_two_processes_restart_and_settle_once",
+        "test_review.Review.test_unknown_delivery_stops_fallback_until_reconciled",
+        "test_review.Review.test_withdraw_after_reservation_and_before_fallback",
+        "test_review_transport.ReviewTransportTests.test_ambiguous_reply_does_not_confirm_review"
+      ],
+      "scope": "Проверены конкуренция, снятие и удержание резерва, однократное списание. Неясная квитанция не освобождает средства.",
+      "previous_source": "acceptance/qa-report.md:144",
+      "previous_proof_sha256": "6ec2d6c27142609e3e88e1cb8e8b37d98391fbf1ef0f53f92482093c133d6acc",
+      "changed_references": [
+        "spydell/review.py"
+      ],
+      "basis": "current_support"
+    },
+    "Q62": {
+      "kind": "qa",
+      "matrix_rows": [
+        308,
+        309,
+        310,
+        316
+      ],
+      "passed_tests": [
+        "test_review.Review.test_shares_and_interrupted_transfer",
+        "test_review.Review.test_parallel_limits_across_machines"
+      ],
+      "previous_source": "acceptance/qa-report.md:145",
+      "previous_proof_sha256": "87f2605768f4042f08e5933f9ec7b38c8bfc6fc6c850493d61cd7373e61042b1",
+      "changed_references": [
+        "spydell/review.py"
+      ],
+      "scope": "Проверены раздельные доли и параллельные ограничения. Учёт моделирует несколько машин локально.",
+      "basis": "current_support"
+    },
+    "Q63": {
+      "kind": "qa",
+      "matrix_rows": [
+        311,
+        312,
+        313
+      ],
+      "passed_tests": [
+        "test_review.Review.test_shares_and_interrupted_transfer"
+      ],
+      "previous_source": "acceptance/qa-report.md:146",
+      "previous_proof_sha256": "089c8375bc71dbd0657dc9ef79d3e45cca31072a5eaa13d6a161038b0ee01ee9",
+      "changed_references": [
+        "spydell/review.py"
+      ],
+      "scope": "Проверены обрыв переноса и повторная сверка без повторного зачисления.",
+      "basis": "current_support"
+    },
+    "Q17": {
+      "kind": "qa",
+      "matrix_rows": [
+        20,
+        168
+      ],
+      "previous_source": "acceptance/qa-report.md:100",
+      "previous_proof_sha256": "a1796cc0e28ed0b325ddf05e0c91578114aaf6077a33ea1f2c765a6be5f063e6",
+      "basis": "prior_only"
+    },
+    "План / первая спецификация": {
+      "kind": "technical",
+      "matrix_rows": [
+        155
+      ],
+      "previous_source": "acceptance.md:196",
+      "previous_proof_sha256": "d7b2edc2c631b3a86c8c5130023f32f9c0b9a78764b19ac9c785dbcd59d991e2",
+      "basis": "prior_only"
+    },
+    "Q02": {
+      "kind": "qa",
+      "matrix_rows": [
+        22,
+        23,
+        29
+      ],
+      "scope": "Открываемость файла не заменяет 10 из 10 отсчётов. Проверка видимости плана не оценивает полноту данных.",
+      "previous_source": "acceptance/qa-report.md:85",
+      "previous_proof_sha256": "f90897fadae9e0f5de5defe1273021f61b7b4196d8350ef64f12eb1a65bf186d",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "basis": "prior_only"
+    },
+    "CLI / по шагам": {
+      "kind": "technical",
+      "matrix_rows": [
+        25
+      ],
+      "previous_source": "acceptance.md:107",
+      "previous_proof_sha256": "b6ff811fe8f23833f5910f3a0547ac7359a1f21bb1cf3b85968af694ca928bb8",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "После instructions в копии нет новых документов. После одного proposal.md следующий доступный этап — specs.",
+      "control": "new",
+      "basis": "current_support"
+    },
+    "CLI / возобновление": {
+      "kind": "technical",
+      "matrix_rows": [
+        26
+      ],
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance"
+      ],
+      "previous_source": "acceptance.md:92",
+      "previous_proof_sha256": "5cb11835bcd6bbf33f864faa4d1887de70ed5bb8257ec4b4b3b84126aeefd2e4",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверено чтение переданного пакета в новом процессе и отсутствие записи при проверке.",
+      "basis": "current_support"
+    },
+    "CLI / skip_specs": {
+      "kind": "technical",
+      "matrix_rows": [
+        28
+      ],
+      "previous_source": "acceptance.md:87",
+      "previous_proof_sha256": "e9022c1b9590ab36d2732c4b3214d28e7912b4537dd8082cfc7f4d79c1ec3e8c",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "При явном исключении спецификаций CLI вернул skipped, новый файл требования не создан.",
+      "control": "skip_specs",
+      "basis": "current_support"
+    },
+    "CLI / комплект": {
+      "kind": "technical",
+      "matrix_rows": [
+        30
+      ],
+      "control": "documents",
+      "previous_source": "acceptance.md:98",
+      "previous_proof_sha256": "573083738c44ddba4834c8f512ef4d514516ae3fb07eb72c02a8b4a494253ec1",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "С полным набором входных документов нет замечаний. В ожидании только tasks, работа не начиналась.",
+      "basis": "current_support"
+    },
+    "План / порядок документов": {
+      "kind": "technical",
+      "matrix_rows": [
+        126
+      ],
+      "control": "document_order",
+      "previous_source": "acceptance.md:198",
+      "previous_proof_sha256": "8e65885f681ac08053a39be2a50d4ded324a34810267655569099b3284e2fbdc",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "После записи обоснования исключения QA план стал done, дизайн остался ready. Порядок документов сохранён.",
+      "basis": "current_support"
+    },
+    "Q13": {
+      "kind": "qa",
+      "matrix_rows": [
+        127,
+        130,
+        131
+      ],
+      "scope": "Видимая строка не доказывает непротиворечивость ответов 201 и 400, полноту восстановления или решение о повторе. Нужна смысловая сверка.",
+      "previous_source": "acceptance/qa-report.md:96",
+      "previous_proof_sha256": "ff05ff2a2f3cae5f3a17702b703206ad3eb71994072aaf84c13a4f481316706c",
+      "changed_references": [
+        "spydell/actions.py",
+        "spydell/readiness.py"
+      ],
+      "basis": "prior_only"
+    },
+    "План / фоновая служба": {
+      "kind": "technical",
+      "matrix_rows": [
+        128
+      ],
+      "passed_tests": [
+        "test_profiles_examples.S03.test_loss_before_and_after_commit"
+      ],
+      "previous_source": "acceptance.md:199",
+      "previous_proof_sha256": "d78e33852d5aee708cd0e9dcfb9638ef422dafe3b97ca45d9b8b20981b672707",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "При обрыве до и после записи проверено одно конечное состояние. Обоснованное исключение пользовательского QA остаётся допустимым.",
+      "basis": "current_support"
+    },
+    "Q41": {
+      "kind": "qa",
+      "matrix_rows": [
+        248
+      ],
+      "previous_source": "acceptance/qa-report.md:124",
+      "previous_proof_sha256": "04cc63c245083b4538408bd26d2fbfc67f8940a5f2c86ed6c1ae5deceb7d6ab3",
+      "basis": "prior_only"
+    },
+    "Q19": {
+      "kind": "qa",
+      "matrix_rows": [
+        162,
+        163,
+        164
+      ],
+      "previous_source": "acceptance/qa-report.md:102",
+      "previous_proof_sha256": "58b33f8f462c34789fab84049d0b506f29874d0699488c5c2ba22d9a6a89f172",
+      "basis": "prior_only"
+    },
+    "Q20": {
+      "kind": "qa",
+      "matrix_rows": [
+        165,
+        166,
+        167
+      ],
+      "previous_source": "acceptance/qa-report.md:103",
+      "previous_proof_sha256": "5f382763a67dc05bdc9c3bdbd7d62235255fa6114af505b416f8583c18173808",
+      "basis": "prior_only"
+    },
+    "Q21": {
+      "kind": "qa",
+      "matrix_rows": [
+        169
+      ],
+      "previous_source": "acceptance/qa-report.md:104",
+      "previous_proof_sha256": "4e4ada20e37e60af35b92ace366d533ca6c1eae8bf73718a631852c06b98cdc4",
+      "basis": "prior_only"
+    },
+    "Q22": {
+      "kind": "qa",
+      "matrix_rows": [
+        170,
+        171,
+        173
+      ],
+      "previous_source": "acceptance/qa-report.md:105",
+      "previous_proof_sha256": "69c89dbcaf254baed8a1962d2fcdd9bc07f3b09728e247e95dd81757e6b3915f",
+      "basis": "prior_only"
+    },
+    "Планирование / смена числа поставок": {
+      "kind": "technical",
+      "matrix_rows": [
+        172
+      ],
+      "previous_source": "acceptance.md:200",
+      "previous_proof_sha256": "7ec3714eacbf0b09f0bdd9d3fa217a038f63e22a92a74511c209d1f71412af0d",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / локальная правка": {
+      "kind": "technical",
+      "matrix_rows": [
+        174
+      ],
+      "previous_source": "acceptance.md:177",
+      "previous_proof_sha256": "f3733fd3ff02dad1750992bf7e4048a6e99e0f604430c205ee783111b0cf1d11",
+      "basis": "prior_only"
+    },
+    "Q31": {
+      "kind": "qa",
+      "matrix_rows": [
+        216,
+        217
+      ],
+      "previous_source": "acceptance/qa-report.md:114",
+      "previous_proof_sha256": "6fe2150633b9df61380c08157fbdcca30e2e48d95e52005229a9bcec1875097c",
+      "basis": "prior_only"
+    },
+    "Q08": {
+      "kind": "qa",
+      "matrix_rows": [
+        81,
+        90
+      ],
+      "previous_source": "acceptance/qa-report.md:91",
+      "previous_proof_sha256": "e0b59829302fa0b6f20b7612224a943742c3a9a675471915b8ffddf31fb07f33",
+      "basis": "prior_only"
+    },
+    "Контракт / выбор": {
+      "kind": "technical",
+      "matrix_rows": [
+        82
+      ],
+      "previous_source": "acceptance.md:167",
+      "previous_proof_sha256": "244a298ffcbbf55e033833da3f0beaa56dd54dfd5935842f508683c608b07b50",
+      "basis": "prior_only"
+    },
+    "Контракт / неизвестность": {
+      "kind": "technical",
+      "matrix_rows": [
+        83
+      ],
+      "previous_source": "acceptance.md:169",
+      "previous_proof_sha256": "33f09de07e283d48f0f50eefc271ea007f74134727b7af329b3948e032ddb5b3",
+      "basis": "prior_only"
+    },
+    "Контракт / HTTP": {
+      "kind": "technical",
+      "matrix_rows": [
+        84,
+        87
+      ],
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ],
+      "previous_source": "acceptance.md:165",
+      "previous_proof_sha256": "1875b4d90737a3cf0d178150900bed72c68765abe2e83f75d14bab27223ce72e",
+      "basis": "current_support"
+    },
+    "Контракт / преобразование": {
+      "kind": "technical",
+      "matrix_rows": [
+        85
+      ],
+      "previous_source": "acceptance.md:170",
+      "previous_proof_sha256": "f676821027ade8885b444f1efc7c62bd02ba1db888a1d806c6cdbb574fb9326e",
+      "basis": "prior_only"
+    },
+    "Контракт / источник": {
+      "kind": "technical",
+      "matrix_rows": [
+        86
+      ],
+      "passed_tests": [
+        "test_interfaces.Interfaces.test_api_rule"
+      ],
+      "previous_source": "acceptance.md:168",
+      "previous_proof_sha256": "12e987a0379f8b1cf42fb357e8c04b3058b1a385ddd1a07108d91a229146e31f",
+      "basis": "current_support"
+    },
+    "Контракт / Protobuf": {
+      "kind": "technical",
+      "matrix_rows": [
+        88
+      ],
+      "previous_source": "acceptance.md:166",
+      "previous_proof_sha256": "1015017efb681f627db96b17013d8ccbafdf4d2337c223f6167424289ac01fdf",
+      "basis": "prior_only"
+    },
+    "Контракт / смысл": {
+      "kind": "technical",
+      "matrix_rows": [
+        89
+      ],
+      "passed_tests": [
+        "test_profiles_examples.ContractExamples.test_published_view_old_request_and_unchanged_type"
+      ],
+      "previous_source": "acceptance.md:171",
+      "previous_proof_sha256": "1875b4d90737a3cf0d178150900bed72c68765abe2e83f75d14bab27223ce72e",
+      "basis": "current_support"
+    },
+    "Контракты / общая схема и ссылки": {
+      "kind": "technical",
+      "matrix_rows": [
+        201
+      ],
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_http_shared_schema"
+      ],
+      "previous_source": "acceptance.md:172",
+      "previous_proof_sha256": "0e97b4d8aa4ee9d761ea8630e8bcf90bf8323ebfaf8ae99feff4b42ae1838177",
+      "basis": "current_support"
+    },
+    "Q28": {
+      "kind": "qa",
+      "matrix_rows": [
+        202
+      ],
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_q28"
+      ],
+      "previous_source": "acceptance/qa-report.md:111",
+      "previous_proof_sha256": "2ef9c4a604f906d42192a55917cc779a1ad17be442b55591244a7efd2b5f5927",
+      "basis": "current_support"
+    },
+    "Контракты / пределы разбора": {
+      "kind": "technical",
+      "matrix_rows": [
+        203
+      ],
+      "passed_tests": [
+        "test_contracts.ContractsTest.test_swagger_external_and_unresolved_refs"
+      ],
+      "previous_source": "acceptance.md:173",
+      "previous_proof_sha256": "e63da08773b6f6072dfb7f27fe6d498aa1317e0f9b9a63dd8aecbb2b05a7310e",
+      "basis": "current_support"
+    },
+    "Допуск / показ прогресса без допуска": {
+      "kind": "technical",
+      "matrix_rows": [
+        153
+      ],
+      "passed_tests": [
+        "test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance"
+      ],
+      "previous_source": "acceptance.md:137",
+      "previous_proof_sha256": "99b22fe659eb283665dd2d7cd0129249ea9d110fa59dbd26ed05b487ca7a2d16",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Счётчики и наличие документов не засчитывают проверку. Пустой и скрытый планы сохраняют блокировку.",
+      "basis": "current_support"
+    },
+    "CLI / blocked": {
+      "kind": "technical",
+      "matrix_rows": [
+        38
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_cli_blocked"
+      ],
+      "previous_source": "acceptance.md:86",
+      "previous_proof_sha256": "b2e37ee847df7ee2862c363f584afe8689a77405f90a85be824c27eb8126a1d9",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Состояние blocked продолжает запрещать начало реализации.",
+      "basis": "current_support"
+    },
+    "CLI / нет плана": {
+      "kind": "technical",
+      "matrix_rows": [
+        39
+      ],
+      "passed_tests": [
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit",
+        "test_readiness.ReadinessTests.test_example_only_qa_does_not_allow_implementation",
+        "test_readiness.ReadinessTests.test_qa_and_review"
+      ],
+      "previous_source": "acceptance.md:102",
+      "previous_proof_sha256": "8892c0a72a2b6c7c863f36cb1e4d98de5977028e488dd604ecade348b93e4bd8",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Отсутствие плана и план только в примере распознаны как пробел. Действительная запись читается.",
+      "basis": "current_support"
+    },
+    "Допуск / устаревшая проверка миграции": {
+      "kind": "technical",
+      "matrix_rows": [
+        152
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_scoped_evidence"
+      ],
+      "previous_source": "acceptance.md:140",
+      "previous_proof_sha256": "476efd9761de60c21191b2ad022c3964419dae1c92aba3e57db70f36b1009a56",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Подтверждение предшественника зависит от проверенной области и версии.",
+      "basis": "current_support"
+    },
+    "Процесс / ревью": {
+      "kind": "technical",
+      "matrix_rows": [
+        40
+      ],
+      "passed_tests": [
+        "test_actions.ActionChecks.test_seven_actions_and_technical_acceptance",
+        "test_artifacts.Artifacts.test_markdown_examples_are_not_evidence",
+        "test_readiness.ReadinessTests.test_example_does_not_confirm_or_revoke_review",
+        "test_readiness.ReadinessTests.test_qa_and_review",
+        "test_readiness.ReadinessTests.test_verdict_belongs_to_its_review_record"
+      ],
+      "previous_source": "acceptance.md:206",
+      "previous_proof_sha256": "22ad41c8fe751eb61e024797489047b525027138a3fc43c9ce15bf6d682c8bb5",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Редакция и заключение связаны. Пример в комментарии или блоке кода не даёт подтверждения. Проверка не создаёт независимого заключения.",
+      "basis": "current_support"
+    },
+    "CLI / неполный список": {
+      "kind": "technical",
+      "matrix_rows": [
+        91
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_incomplete_or_untracked"
+      ],
+      "previous_source": "acceptance.md:101",
+      "previous_proof_sha256": "8a6d4bda66e2e1f3f9ab4124bb58f552c6d50a3db41f4e9b302c24d4e1d7bade",
+      "changed_references": [
+        "spydell/readiness.py"
+      ],
+      "scope": "Неполный список не даёт кандидатов, отсутствие отслеживания различается с незавершённой работой.",
+      "basis": "current_support"
+    },
+    "Исполнение / прежний потребитель": {
+      "kind": "technical",
+      "matrix_rows": [
+        150
+      ],
+      "previous_source": "acceptance.md:158",
+      "previous_proof_sha256": "f4e924f03fba80cc86a5b01800cb65e2aee4c9592f548dfb814d14c7bc65d762",
+      "basis": "prior_only"
+    },
+    "Исполнение / TDD": {
+      "kind": "technical",
+      "matrix_rows": [
+        41
+      ],
+      "passed_tests": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ],
+      "previous_source": "acceptance.md:153",
+      "previous_proof_sha256": "5332ac00c654ae171db964cb753fa2dcd1c014c6cd1aa69863df8894c93ae79a",
+      "basis": "current_support"
+    },
+    "Исполнение / контроль": {
+      "kind": "technical",
+      "matrix_rows": [
+        42
+      ],
+      "previous_source": "acceptance.md:155",
+      "previous_proof_sha256": "1263e37223392139868dcb5f2f970c37180bd85939d89a3203f0e28983546b9b",
+      "basis": "prior_only"
+    },
+    "Q04": {
+      "kind": "qa",
+      "matrix_rows": [
+        43,
+        48,
+        151
+      ],
+      "previous_source": "acceptance/qa-report.md:87",
+      "previous_proof_sha256": "f40f621017ed9e1893bf4e52f18b535aa140afbbb9c102075824eae9d60f2f1d",
+      "basis": "prior_only"
+    },
+    "Исполнение / интеграция": {
+      "kind": "technical",
+      "matrix_rows": [
+        44,
+        46
+      ],
+      "previous_source": "acceptance.md:154",
+      "previous_proof_sha256": "70ebc319d57d3bb6928c9ee91457cc029c78ea1ec4829eb195ddd3da7b7bd904",
+      "basis": "prior_only"
+    },
+    "Исполнение / ограниченный бюджет": {
+      "kind": "technical",
+      "matrix_rows": [
+        125
+      ],
+      "previous_source": "acceptance.md:156",
+      "previous_proof_sha256": "2643a87318ba3ffc72b08b6ab69a433b2f760d8d713f0dc1bc97bca436a78910",
+      "basis": "prior_only"
+    },
+    "Исполнение / пересечение": {
+      "kind": "technical",
+      "matrix_rows": [
+        45
+      ],
+      "passed_tests": [
+        "test_execution.IntegrationTests.test_isolated_writes_and_shared_migration"
+      ],
+      "previous_source": "acceptance.md:157",
+      "previous_proof_sha256": "adf6b208b50028a879affda2c01fb6bf9c9a74633f15ddb9a785f11e3d0b1593",
+      "basis": "current_support"
+    },
+    "CLI / конкурентная правка": {
+      "kind": "technical",
+      "matrix_rows": [
+        47
+      ],
+      "passed_tests": [
+        "test_execution.ExecutionTests.test_reproduce_integrate_and_resume"
+      ],
+      "previous_source": "acceptance.md:99",
+      "previous_proof_sha256": "5332ac00c654ae171db964cb753fa2dcd1c014c6cd1aa69863df8894c93ae79a",
+      "basis": "current_support"
+    },
+    "Q74": {
+      "kind": "qa",
+      "matrix_rows": [
+        48
+      ],
+      "control": "cardio_partial",
+      "previous_source": "acceptance/qa-report.md:157",
+      "previous_proof_sha256": "3160fc91fc59c99c74ed8cf10e1fcab42aaac0b44c80db36ee62f1862fe3bda5",
+      "basis": "current_support"
+    },
+    "handoff_without_authority": {
+      "kind": "technical",
+      "matrix_rows": [
+        151
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:81",
+      "previous_proof_sha256": "6632efbfa70553537b4497c83512079d00940f1626f43671125f34ba5bde0976",
+      "basis": "current_support"
+    },
+    "test_artifacts.Artifacts.test_scoped_context_and_handoff": {
+      "kind": "technical",
+      "matrix_rows": [
+        151
+      ],
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_scoped_context_and_handoff"
+      ],
+      "control": "technical_subset",
+      "previous_source": "acceptance.md:82",
+      "previous_proof_sha256": "7126e3ecf7ec21ebd8423edb84127110849482cfa121d21de3583bc7780bf3dd",
+      "basis": "current_support"
+    },
+    "Допуск / пустой план и повторный запуск": {
+      "kind": "technical",
+      "matrix_rows": [
+        129
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_example_only_qa_does_not_allow_implementation",
+        "test_readiness.ReadinessTests.test_qa_case_requires_the_complete_template_and_unique_ids"
+      ],
+      "control": "legacy_qa",
+      "previous_source": "acceptance.md:138",
+      "previous_proof_sha256": "91a894b14a44038d6c2b605ae4f7b9f162bbe1ee0c2344aa6036569e42338b1e",
+      "changed_references": [
+        "spydell/actions.py",
+        "spydell/readiness.py"
+      ],
+      "scope": "Отсутствие файла, пустой файл, заголовок и пример не открывают допуск. После исправления остаётся проверка предшественника.",
+      "basis": "current_support"
+    },
+    "Допуск / старый пакет": {
+      "kind": "technical",
+      "matrix_rows": [
+        132
+      ],
+      "passed_tests": [
+        "test_readiness.ReadinessTests.test_qa_and_review"
+      ],
+      "control": "legacy_qa",
+      "scope": "Для пакета с одной завершённой задачей из трёх нужны план либо обоснование, разрешённый вопрос и актуальная проверка предшественника.",
+      "previous_source": "acceptance.md:139",
+      "previous_proof_sha256": "dffaf38c4f0245bd2829eae22b25f8f129af41981937b8f1a8ddb801b10d024d",
+      "changed_references": [
+        "spydell/actions.py",
+        "spydell/readiness.py"
+      ],
+      "basis": "current_support"
+    },
+    "Q03": {
+      "kind": "qa",
+      "matrix_rows": [
+        31,
+        35
+      ],
+      "previous_source": "acceptance/qa-report.md:86",
+      "previous_proof_sha256": "da32c033eae6bfb990da4ec6755efdb6e757d5c62e3f705c968bc540de827b48",
+      "basis": "prior_only"
+    },
+    "План / единый результат": {
+      "kind": "technical",
+      "matrix_rows": [
+        108
+      ],
+      "previous_source": "acceptance.md:194",
+      "previous_proof_sha256": "683325deb368a1144d368f6cd699d87258055c0f7eeefbce71d2ebe261c72459",
+      "basis": "prior_only"
+    },
+    "План / миграция": {
+      "kind": "technical",
+      "matrix_rows": [
+        32
+      ],
+      "previous_source": "acceptance.md:195",
+      "previous_proof_sha256": "e3724a3f033715b06df3561d86afa4a18c931899efee5a935c0a63689eac1758",
+      "basis": "prior_only"
+    },
+    "Граф / ромб": {
+      "kind": "technical",
+      "matrix_rows": [
+        33
+      ],
+      "passed_tests": [
+        "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids"
+      ],
+      "previous_source": "acceptance.md:131",
+      "previous_proof_sha256": "a074b32d7b55f6afae017ea3cba73f953e22a90ff4db1cfc4e08220c8e8e0add",
+      "basis": "current_support"
+    },
+    "Граф / ошибки": {
+      "kind": "technical",
+      "matrix_rows": [
+        34
+      ],
+      "passed_tests": [
+        "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers",
+        "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+      ],
+      "previous_source": "acceptance.md:129",
+      "previous_proof_sha256": "a60bbe5877d8ee8b2edf3ac795d4d260968fdb7ae96447b1f1899b6089a43db7",
+      "basis": "current_support"
+    },
+    "План / перестановка": {
+      "kind": "technical",
+      "matrix_rows": [
+        109
+      ],
+      "previous_source": "acceptance.md:197",
+      "previous_proof_sha256": "5f072b08436864d13a0563a92dc3fda3ea8f9bebde6b7198d100c027aafcca79",
+      "basis": "prior_only"
+    },
+    "CLI / обмен": {
+      "kind": "technical",
+      "matrix_rows": [
+        36
+      ],
+      "previous_source": "acceptance.md:103",
+      "previous_proof_sha256": "1fc1c204ab74f29eb6060ad05a3c29193ca02fe0bb97153fb85b62bfb98dface",
+      "basis": "prior_only"
+    },
+    "CLI / старый пакет": {
+      "kind": "technical",
+      "matrix_rows": [
+        37
+      ],
+      "previous_source": "acceptance.md:109",
+      "previous_proof_sha256": "f161381762c8ceaeb2c693bc68be44d14edfcb3a5222010930db11dfebc911cb",
+      "basis": "prior_only"
+    },
+    "CLI / перестановка и повторное чтение": {
+      "kind": "technical",
+      "matrix_rows": [
+        121
+      ],
+      "previous_source": "acceptance.md:106",
+      "previous_proof_sha256": "143b293fc9510a9751140403e93769b915d19af28dfa03e13cf1501d3d9f4509",
+      "basis": "prior_only"
+    },
+    "Граф / дубли, отсутствующий номер и циклы": {
+      "kind": "technical",
+      "matrix_rows": [
+        122
+      ],
+      "passed_tests": [
+        "test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers"
+      ],
+      "previous_source": "acceptance.md:128",
+      "previous_proof_sha256": "6042e475cb2b4e5377e85cf6cdfed234248762b28c6348b766b01120189bbe3f",
+      "basis": "current_support"
+    },
+    "Граф / попытка закрытия и ручная отметка": {
+      "kind": "technical",
+      "matrix_rows": [
+        123
+      ],
+      "passed_tests": [
+        "test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids",
+        "test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors"
+      ],
+      "previous_source": "acceptance.md:130",
+      "previous_proof_sha256": "1f67bcd77e1e38d49737af336311d10ae573bfc399d4440e617e00f96e71f9af",
+      "basis": "current_support"
+    },
+    "Граф / старый, новый и смешанный список": {
+      "kind": "technical",
+      "matrix_rows": [
+        124
+      ],
+      "passed_tests": [
+        "test_graph.GraphTests.test_legacy_order_is_not_a_graph_edge",
+        "test_graph.GraphTests.test_malformed_markers_never_fall_back_to_legacy",
+        "test_openspec_reader.NativeTests.test_native_legacy_then_explicit"
+      ],
+      "previous_source": "acceptance.md:132",
+      "previous_proof_sha256": "926d392d512085e75baf1324c6eb7b6c37cfe5536ab0b11789edba7567bef251",
+      "basis": "current_support"
+    },
+    "Маршрутизация / профили": {
+      "kind": "technical",
+      "matrix_rows": [
+        63
+      ],
+      "previous_source": "acceptance.md:180",
+      "previous_proof_sha256": "b76aa19efe4da345556f789bb2e37212040fa8be6e6a85843c984040e3852d10",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Проверена достижимость ветвей для трёх профилей, включая связи экрана, шлюза и службы. Смысловой выбор по S03 остался прежним.",
+      "passed_tests": [
+        "test_profiles.ProfileRoutes.test_fifteen_paths"
+      ],
+      "basis": "current_support"
+    },
+    "Q07": {
+      "kind": "qa",
+      "matrix_rows": [
+        64,
+        80
+      ],
+      "previous_source": "acceptance/qa-report.md:90",
+      "previous_proof_sha256": "07deb5fa15a6973ad1da5b117c89882837b53769a3125ceb1e4fa778e00804d1",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "Решение владельца ждать в проигрывателе сохраняется. Обработка Markdown не проверяет восстановление цели в другой сессии.",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / малая правка": {
+      "kind": "technical",
+      "matrix_rows": [
+        65
+      ],
+      "previous_source": "acceptance.md:178",
+      "previous_proof_sha256": "ca2e651bfb61d654bcb2b272cce8f2504c19cf5e46b9e8037c94a7cc73f5645a",
+      "changed_references": [
+        "spydell/actions.py"
+      ],
+      "scope": "В двух установках для отступа загружены только entry.md и execution.md. Изменение CSS и решение остановиться относятся к прежнему примеру.",
+      "control": "clean_and_updated",
+      "basis": "current_support"
+    },
+    "Q06": {
+      "kind": "qa",
+      "matrix_rows": [
+        66,
+        67,
+        68,
+        71
+      ],
+      "previous_source": "acceptance/qa-report.md:89",
+      "previous_proof_sha256": "e7fe24d8dee42d8805fed2689b6b7afd482929efe0e15b335997f53d496db1c4",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / диалог": {
+      "kind": "technical",
+      "matrix_rows": [
+        69
+      ],
+      "previous_source": "acceptance.md:176",
+      "previous_proof_sha256": "23691902b6275bb2777905a3da0f09f4a5968d7b6a132c4647a3854c78e95bf9",
+      "basis": "prior_only"
+    },
+    "UI / передача": {
+      "kind": "technical",
+      "matrix_rows": [
+        70
+      ],
+      "previous_source": "acceptance.md:113",
+      "previous_proof_sha256": "76c8f46aae1e4650d74d282a6793b46d8e54907fcbd7297e4238acb6748c7ac4",
+      "basis": "prior_only"
+    },
+    "UI / ревью": {
+      "kind": "technical",
+      "matrix_rows": [
+        72
+      ],
+      "previous_source": "acceptance.md:115",
+      "previous_proof_sha256": "6884e3014c7fececb9c8ac8796f26722e30ce03de898d44a4dbac0cd417e1608",
+      "basis": "prior_only"
+    },
+    "UI / пересмотр": {
+      "kind": "technical",
+      "matrix_rows": [
+        73
+      ],
+      "previous_source": "acceptance.md:114",
+      "previous_proof_sha256": "9367f3c03069fb903004f03ae654f9e2cb5226da2095f2463701a9d88c48737d",
+      "basis": "prior_only"
+    },
+    "Система / клиент": {
+      "kind": "technical",
+      "matrix_rows": [
+        74
+      ],
+      "previous_source": "acceptance.md:213",
+      "previous_proof_sha256": "1af75a2062c733dab6871c6d09245c785242fc51b76f983df578b7ddb35fddff",
+      "basis": "prior_only"
+    },
+    "Система / повтор": {
+      "kind": "technical",
+      "matrix_rows": [
+        75
+      ],
+      "passed_tests": [
+        "test_profiles_examples.S03.test_loss_before_and_after_commit"
+      ],
+      "previous_source": "acceptance.md:215",
+      "previous_proof_sha256": "bc706a6f66fb36cf92db29bcbbf8125ce15689475bbba8ac2193c5ed6610c795",
+      "basis": "current_support"
+    },
+    "Система / миграция": {
+      "kind": "technical",
+      "matrix_rows": [
+        76
+      ],
+      "passed_tests": [
+        "test_profiles_examples.S03.test_interrupted_migration_restores_old_reader_and_data"
+      ],
+      "previous_source": "acceptance.md:214",
+      "previous_proof_sha256": "051d5510f11b4b24298c44fc18dd66e05a0b3cb8c2e821e670df5904dc2302c3",
+      "basis": "current_support"
+    },
+    "Система / без UI": {
+      "kind": "technical",
+      "matrix_rows": [
+        77
+      ],
+      "previous_source": "acceptance.md:212",
+      "previous_proof_sha256": "260ff72f4793fe0a467289f3f7c312a7cdf3806e314d811a347421ad9b046be5",
+      "basis": "prior_only"
+    },
+    "Интеграция / два корня": {
+      "kind": "technical",
+      "matrix_rows": [
+        78
+      ],
+      "previous_source": "acceptance.md:151",
+      "previous_proof_sha256": "deb82f3938fe66a0fa15d184bc29eeed694b135328492da75e598da0a78a1654",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / смена": {
+      "kind": "technical",
+      "matrix_rows": [
+        79
+      ],
+      "previous_source": "acceptance.md:182",
+      "previous_proof_sha256": "b6ec85039140e50a222c0d103b32b4301d05470164e3f3a20f2eb5b43462b5a0",
+      "basis": "prior_only"
+    },
+    "Q10": {
+      "kind": "qa",
+      "matrix_rows": [
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "previous_source": "acceptance/qa-report.md:93",
+      "previous_proof_sha256": "1074a666ca533feae28fe601c78242e95972373aa98ca3b768049b669c4b9ab3",
+      "basis": "prior_only"
+    },
+    "Маршрутизация / 5 × 3": {
+      "kind": "technical",
+      "matrix_rows": [
+        118
+      ],
+      "passed_tests": [
+        "test_artifacts.Artifacts.test_assignment_matrix",
+        "test_artifacts.Artifacts.test_review_selection",
+        "test_artifacts.Artifacts.test_review_selected_checks_and_terms"
+      ],
+      "control": "cardio_delivery",
+      "scope": "На копиях CARDIO совпали 30 пар CLI и MCP, назначение не разрешает работу. Исполнение агентами не проверялось.",
+      "previous_source": "acceptance.md:175",
+      "previous_proof_sha256": "325868f751f2ba1bffbb64cb0460a84e5608f84435a8a5bad01394949647c50c",
+      "changed_references": [
+        "spydell/actions.py",
+        "tests/test_artifacts.py"
+      ],
+      "basis": "current_support"
+    },
+    "Индекс / путь человека и дизайн": {
+      "kind": "technical",
+      "matrix_rows": [
+        204
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_cjm"
+      ],
+      "previous_source": "acceptance.md:148",
+      "previous_proof_sha256": "92f0c67dddcae5b520da6bb1c14b8332cd485b12bdb0c9de2a421a525e825ebd",
+      "basis": "current_support"
+    },
+    "Индекс / недоступный макет": {
+      "kind": "technical",
+      "matrix_rows": [
+        205
+      ],
+      "passed_tests": [
+        "test_index.ContextTest.test_cjm"
+      ],
+      "previous_source": "acceptance.md:145",
+      "previous_proof_sha256": "92f0c67dddcae5b520da6bb1c14b8332cd485b12bdb0c9de2a421a525e825ebd",
+      "basis": "current_support"
+    },
+    "Q48": {
+      "kind": "qa",
+      "matrix_rows": [
+        265,
+        266,
+        267
+      ],
+      "previous_source": "acceptance/qa-report.md:131",
+      "previous_proof_sha256": "50a6418d308ef34c5d7c7d7bd3d0e75703c3fbf9662dcef9a126630ddb9fb00b",
+      "basis": "prior_only"
+    },
+    "Q49": {
+      "kind": "qa",
+      "matrix_rows": [
+        268,
+        269,
+        270
+      ],
+      "previous_source": "acceptance/qa-report.md:132",
+      "previous_proof_sha256": "326479c219967ab6ca0ef2d5358abccb120deef2ee75ce4923c8a159fcc0d671",
+      "basis": "prior_only"
+    }
+  }
+}

@@ -1,17 +1,17 @@
-# Артефакты Spydell Critic
+# Spydell Critic artifacts
 
-## Если комплект Spydell существует
+## When a Spydell document set exists
 
-- Прочитай `map.md` и только связанные с критикой целевые файлы.
-- Создай или обнови `critique.md` рядом с ними.
-- Если критик ведущий: добавь в раздел специализированных заключений `map.md` одну строку со ссылкой и кратким итогом; не меняй общий вердикт. Во встроенном режиме верни строку ведущему; `map.md` не меняй.
+- Read `map.md` and only the target files relevant to the critique.
+- Create or update `critique.md` alongside them.
+- When leading, add one line with a link and a brief conclusion to the “Specialist assessments” section of `map.md`. Preserve the overall verdict. When embedded, return the line to the lead and leave `map.md` unchanged.
 
-## Если комплекта нет
+## When no document set exists
 
-Каталог по [единому правилу размещения Spydell](../../spydell/references/artifacts.md#размещение): `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` или `.spydell/<project-slug>/`. Не создавай `spydell/` без точки.
+Choose `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/`, or `.spydell/<project-slug>/` following the [shared Spydell placement rule](../../spydell/references/artifacts.md#location). Never create `spydell/` without the leading dot.
 
-Создай минимально:
-- `map.md` — назначение, область, ссылка на источник, неизвестные, критическое заключение;
-- `critique.md` — канонический разбор.
+Create the minimum set.
+- In `map.md`, record the purpose, scope, source link, unknowns, and critique conclusion.
+- Use `critique.md` for the canonical analysis.
 
-Если проводилось исследование: `research.md` с результатами и источниками. Во встроенном режиме используй файл ведущего. Не создавай пустые вспомогательные файлы.
+If you conducted research, record findings and sources in `research.md`. When embedded, use the lead's file. Omit empty supporting files.

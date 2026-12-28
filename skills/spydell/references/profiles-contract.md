@@ -1,17 +1,18 @@
-# Контрактный профиль
+# Contract profile
 
-Для самостоятельного согласования укажи владельца границы, участников, целевую версию, операции и полномочия, смысл данных и единицы, ошибки, повтор, примеры и предел проверки. Первый выпуск без предшественника можно принять по описанию и примерам. Проверки реальных сторон остаются открытыми. Изменение машиночитаемого исходника, генерация, разработка сторон и публикация требуют соответствующего поручения.
+For stand-alone agreement on a contract, specify the boundary owner, participants, target version, operations and permissions, data semantics and units, errors, retries, examples, and limits of verification. A first release with no predecessor can be accepted on the description and examples. Checks of the actual parties remain open. Editing the machine-readable source, generation, development on either side, and publication each require a corresponding assignment.
 
-## Источник
+## Source
 
-Найди принятое правило поведения и редактируемый источник формата с версией. Проследи направление генерации. Если код, выгрузка и пример расходятся, покажи расхождение, до правок выясни источник и редакцию. Производные файлы обновляй штатной генерацией. При недоступной норме ограничь вывод наблюдениями.
+Find the accepted behavior rule and the editable, versioned source of the format. Trace the direction of generation. If code, export, and example disagree, show the discrepancy and establish the source and revision before editing. Update derived files through the standard generation process. If the governing rule is unavailable, limit conclusions to observations.
 
-- **HTTP.** От Swagger UI перейди к загружаемому OpenAPI или Swagger и его первоисточнику. Сверь адрес, метод, доступ, обязательность, тело, статусы и ошибки на примерах. Обновлённая страница подтверждает только отображение.
-- **Protobuf.** По исходным `.proto` проверь полное имя сообщения, номера, типы и имена полей, присутствие и перечисления. На старых байтах проверь чтение новым получателем. Удалённые номера сохрани в `reserved`. Переиспользование номера может превратить прежнее значение в другое даже при успешном чтении.
-- **Несколько представлений.** Проверь преобразование в обе стороны на одинаковых примерах. Для JSON отдельно сопоставь имена, пропуск, пустое значение и `null`, перечисления и коды ошибок.
+- **HTTP.** From Swagger UI, trace the loaded OpenAPI or Swagger document back to its original source. Check the address, method, access, required fields, body, statuses, and errors against examples. An updated page confirms only the rendering.
+- **Protobuf.** Check the fully qualified message name, field numbers, types and names, presence, and enums against the source `.proto` files. Verify that a new receiver can read old bytes. Keep removed field numbers in `reserved`. Reusing a number can change the meaning of an old value even when decoding succeeds.
+- **Events.** Check [what the receiver must do](methods/service.md#event-delivery).
+- **Multiple representations.** Check conversion in both directions using the same examples. For JSON, separately compare names, omission, empty values and `null`, enums, and error codes.
 
-## Обновление
+## Updating
 
-Установи исходную версию, владельцев и версии потребителей. Для каждой допустимой при выпуске и откате пары клиента и поставщика различай формат, работу клиентского кода и смысл. Укажи доказательство или пробел по каждому. Например, отправь старый допустимый запрос без ставшего обязательным поля. Сравни задержку `30` в секундах и миллисекундах даже при том же типе числа.
+Identify the baseline version, owners, and consumer versions. For each client-provider pair during release and rollback, give evidence or gaps separately for format, client code behavior, and semantics. Examples include an old request missing a newly required field and a delay of `30` in seconds versus milliseconds with the same data type.
 
-Согласуй последовательность перехода до зависимых изменений. Например, сначала поставщик поддерживает оба формата, затем обновляются клиенты. Проверь нового клиента на прежнем сервере для отката или явно исключи эту пару с основанием и опиши восстановление. Укажи проверяемое условие вывода старого варианта. Пока есть неизвестные потребители или непроверенные нужные пары, сохраняй поддержку. Наличие одного репозитория не доказывает полноту перечня.
+Agree on transition order before dependent changes. Find the first step after which rollback would require data or client changes. Before that step, test the new client against the old server or justify excluding the pair and describe recovery. Give a verifiable condition for retiring the old version. Keep it supported while consumers remain unknown or required pairs remain untested. A single repository cannot establish completeness.

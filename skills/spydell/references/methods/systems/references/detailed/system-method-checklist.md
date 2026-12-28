@@ -1,89 +1,89 @@
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task marked “read the detailed level”, or when the same gate fails twice.
 
-# Чек-листы анализа сложной системы
+# Checklists for analyzing a complex system
 
-Ведущий файл: [../system-method.md](../system-method.md).
+See the main guide in [../system-method.md](../system-method.md).
 
-## 1. Граница и уровни — полный список проверок
+## 1. Boundary and levels — complete checklist
 
-- Что внутри системы, что — внешняя среда, какие взаимодействия пересекают границу?
-- На каком уровне детализации нужен ответ?
-- Системный оператор (таблица 3×3): подсистема / система / надсистема × прошлое / настоящее / будущее. Пустая клетка — не доказательство отсутствия, а непроверенный участок.
-- Не исчезает ли выигрыш на интеграции, координации, снабжении или эксплуатации?
+- What is inside the system, what belongs to the external environment and which interactions cross the boundary?
+- What level of detail does the answer require?
+- Apply the system operator (3×3 table) across subsystem / system / supersystem × past / present / future. An empty cell marks an unchecked area and provides no evidence of absence.
+- Does integration, coordination, supply or operation erase the gain?
 
-## 2. Участники — полный список атрибутов
+## 2. Participants — complete list of attributes
 
-Для каждого значимого участника:
-- цели и критерии успеха;
-- ресурсы и ограничения;
-- права и доступная информация;
-- стимулы и терпимость к потерям;
-- способность к обучению, координации и изменению поведения;
-- зависимости и возможные коалиции.
+For each significant participant, record the following.
+- Goals and success criteria.
+- Resources and constraints.
+- Authority and available information.
+- Incentives and loss tolerance.
+- Ability to learn, coordinate and change behavior.
+- Dependencies and possible coalitions.
 
-## 3. Запасы, потоки и мощности — полный список проверок
+## 3. Stocks, flows and capacity — complete checklist
 
-- Как каждый ключевой запас пополняется и истощается?
-- Пропускная способность потоков и задержки.
-- Номинальная мощность vs фактический выпуск и коэффициент использования.
-- Обязательный недостающий компонент (бутылочное горлышко).
-- Резерв, избыточность, заменяемость, время восстановления, стратегическая глубина.
-- Физические, финансовые, институциональные и организационные пределы.
+- How does each key stock replenish and deplete?
+- Flow throughput and delays.
+- Nominal capacity compared with actual output and utilization.
+- Required component in short supply (the bottleneck).
+- Reserves, redundancy, substitutability, recovery time and strategic depth.
+- Physical, financial, institutional and organizational limits.
 
-## 4. Состав агрегата — ошибки двойного счёта
+## 4. Composition of an aggregate — double counting errors
 
-Не путай:
-- высокий процентный рост малой категории с большим вкладом в итог;
-- изменение запаса с текущим потоком;
-- сезонность, низкую базу, накопление запасов или разовую меру с устойчивым драйвером;
-- номинальный показатель с реальной доступностью;
-- среднее значение с распределением и хвостовым риском.
+Distinguish the following.
+- High percentage growth in a small category from a large contribution to the total.
+- A change in stock from a current flow.
+- Seasonality, a low baseline, stockpiling or a one-time measure from a sustained driver.
+- A nominal figure from actual availability.
+- The mean from the distribution and tail risk.
 
-Проверь единицы, знаменатели, периоды, двойной счёт и сопоставимость.
+Check units, denominators, periods, double counting and comparability.
 
-## 5. Причинная карта — атрибуты каждой связи
+## 5. Causal map — attributes of each link
 
-Для каждой существенной связи:
-- направление и знак воздействия;
-- механизм передачи;
-- сила или диапазон;
-- задержка;
-- условия существования;
-- источник и уверенность (наблюдаемая / подтверждённая / выведенная / гипотетическая);
-- конкурирующее объяснение;
-- наблюдение, способное опровергнуть связь.
+For each material link, record the following.
+- Direction and sign of the effect.
+- Transmission mechanism.
+- Strength or range.
+- Delay.
+- Conditions under which the link holds.
+- Source and confidence (observed / confirmed / inferred / hypothetical).
+- A competing explanation.
+- An observation that could disprove the link.
 
-## 6. Обратные связи и адаптация — полный список
+## 6. Feedback and adaptation — complete list
 
-Учитывай:
-- накопление и исчерпание;
-- насыщение и убывающую отдачу;
-- перенос риска между подсистемами;
-- самоподдерживающийся рост или спад;
-- стабилизирующие резервы и ограничения;
-- реакцию, которая устраняет первоначальное преимущество (обратная связь меняет знак).
+Account for the following.
+- Accumulation and depletion.
+- Saturation and diminishing returns.
+- Transfer of risk between subsystems.
+- Self-sustaining growth or decline.
+- Stabilizing reserves and constraints.
+- A response that eliminates the initial advantage (feedback changes sign).
 
-## 7. Цепочка передачи — детали каждого перехода
+## 7. Transmission chain — details of each transition
 
-Для каждого перехода в цепочке укажи:
-- задержку;
-- канал передачи;
-- запас прочности;
-- возможное усиление или ослабление;
-- альтернативный маршрут;
-- ранний сигнал.
+For each transition in the chain, specify the following.
+- Delay.
+- Transmission channel.
+- Safety margin.
+- Potential amplification or damping.
+- Alternative route.
+- Early signal.
 
-Отделяй параллельные каналы от последовательных. Не считай один эффект несколько раз.
+Distinguish parallel channels from sequential ones. Count each effect only once.
 
-## 9. Сценарии — шаблон каждого сценария
+## 9. Scenarios — template for each scenario
 
-Для каждого зафиксируй:
-- начальные условия и внешние предпосылки;
-- решающие причинные связи;
-- последовательность и задержки;
-- поведение участников;
-- ограничения и резервы;
-- пороги, развилки и точки необратимости;
-- ранние сигналы;
-- конечное или временное равновесие;
-- условия восстановления или перехода в другой сценарий.
+For each scenario, record the following.
+- Initial conditions and external assumptions.
+- Decisive causal links.
+- Sequence and delays.
+- Participant behavior.
+- Constraints and reserves.
+- Thresholds, branching points and points of no return.
+- Early signals.
+- Final or temporary equilibrium.
+- Conditions for recovery or transition to another scenario.

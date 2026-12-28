@@ -1,0 +1,30 @@
+.................................................................................................................................................................  pi local worker настройки найдены
+Доступен ли внешний проверяющий? Если нет, требование внешнего ревью будет снято. Введите нет или имя клиента [провайдер [модель]]. Enter — отложить.
+Доступен ли внешний исполнитель для других задач? Введите нет или имя клиента [провайдер [модель]]. Enter — отложить.
+Укажите имя клиента [провайдер [модель]]. Enter — отложить.
+  codex клиент в PATH
+  pi local worker настройки найдены
+  claude клиент в PATH
+  opencode клиент в PATH
+..........................................................................................................................................................................................................................................................................................................Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-architecture
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-critic
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-glossary
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-grilling
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-implement
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-interviewer
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-pencil
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-plan
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-qa
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-retro
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-roadmap
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-spec
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-spec-review
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-ui-design
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-ui-review
+Install: /var/folders/rn/7bxgz5b56txcpwnpy8b4whc80000gn/T/spydell-install-test-byylu9ym/agent-skills/spydell-verify
+...............................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 810 tests in 190.334s
+
+OK

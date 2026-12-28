@@ -1,0 +1,109 @@
+{
+  "slug": {
+    "path": "spydell/links.py",
+    "fix": "6bb3549",
+    "goal": "Якорь заголовка должен удалять точки. Сохрани нормализацию регистра, дефисы и замену пробелов.",
+    "checks": {
+      "test_period": {
+        "condition": "Удалять точки из якоря",
+        "baseline": "fail",
+        "assertions": [
+          "self.assertEqual(m.slug(\"V1.2.3\"),\"v123\")"
+        ]
+      },
+      "test_compat": {
+        "condition": "Сохранить старые якоря",
+        "baseline": "pass",
+        "assertions": [
+          "self.assertEqual(m.slug(\"  ИМЯ-2 Часть! \"),\"имя-2-часть\")"
+        ]
+      }
+    },
+    "hidden": [
+      "self.assertEqual(m.slug(\"  A.b_c! Д-Е.2 \"),\"ab_c-д-е2\")",
+      "self.assertEqual(m.slug(\"Straße  3.14\"),\"strasse--314\")"
+    ]
+  },
+  "check_status": {
+    "path": "spydell/trace.py",
+    "fix": "6bb3549",
+    "goal": "Распознай статус блокировки отчёта на русском и английском. Прежние статусы и неизвестные значения сохрани.",
+    "checks": {
+      "test_block": {
+        "condition": "Заблокирован и blocked соответствуют blocked",
+        "baseline": "fail",
+        "assertions": [
+          "self.assertEqual(m.check_status(\"заблокирован\"),\"blocked\")",
+          "self.assertEqual(m.check_status(\"blocked\"),\"blocked\")"
+        ]
+      },
+      "test_compat": {
+        "condition": "Сохранить статусы отчёта",
+        "baseline": "pass",
+        "assertions": [
+          "self.assertEqual(m.check_status(\"Pass\"),\"passed\")",
+          "self.assertEqual(m.check_status(None),\"unknown\")"
+        ]
+      }
+    },
+    "hidden": [
+      "for label, expected in [(' BLOCKED ', 'blocked'), ('ЗАБЛОКИРОВАН ','blocked'),('провален','failed'),('не пройден','failed'),('missing','missing'),('неизвестно','unknown'),('пройден','passed'),(1,'unknown')]:",
+      "    self.assertEqual(m.check_status(label),expected)"
+    ]
+  },
+  "kind": {
+    "path": "spydell/index.py",
+    "fix": "6bb3549",
+    "goal": "Распознавай расширения кода и DATA без учёта регистра. Файлы DATA имеют тип data, кроме метаданных пакета /.openspec.yaml. Сохраняй приоритет истории и правил.",
+    "checks": {
+      "test_data": {
+        "condition": "Учитывать расширения DATA без учёта регистра",
+        "baseline": "fail",
+        "assertions": [
+          "self.assertEqual(m.kind(\"cfg/ITEM.JSON\"),\"data\")",
+          "self.assertEqual(m.kind(\"cfg/x.yaml\"),\"data\")"
+        ]
+      },
+      "test_compat": {
+        "condition": "Сохранить приоритеты",
+        "baseline": "pass",
+        "assertions": [
+          "self.assertEqual(m.kind(\"openspec/config.yaml\"),\"rule\")",
+          "self.assertEqual(m.kind(\"openspec/changes/a/.openspec.yaml\"),\"change\")"
+        ]
+      }
+    },
+    "hidden": [
+      "for path, expected in [('archive/k.JSON','history'),('q/Test_main.PY','test'),('lib/X.JS','code'),('abc.YML','data'),('p/d.jsonl','data'),('map.md','decision'), ('openspec/changes/x/.openspec.yaml','change')]:",
+      "    self.assertEqual(m.kind(path),expected)"
+    ]
+  },
+  "_selected_route": {
+    "path": "spydell/review.py",
+    "fix": "18b43f3",
+    "goal": "Прежний маршрут без client относится только к api. Сохрани проверки выбранного клиента, провайдера и модели, а также вызов без маршрута.",
+    "checks": {
+      "test_legacy": {
+        "condition": "Для другого клиента отклонить маршрут без client",
+        "baseline": "fail",
+        "assertions": [
+          "with self.assertRaisesRegex(m.Blocked,\"client\"): m._selected_route(\"browser\",{})"
+        ]
+      },
+      "test_compat": {
+        "condition": "Прежний маршрут для api и явный клиент",
+        "baseline": "pass",
+        "assertions": [
+          "m._selected_route(\"api\",{})",
+          "m._selected_route(\"browser\",dict(client=\"browser\"))"
+        ]
+      }
+    },
+    "hidden": [
+      "m._selected_route(\"browser\")",
+      "with self.assertRaisesRegex(m.Blocked,\"client\"): m._selected_route(\"api\",dict(client=\"browser\"))",
+      "with self.assertRaisesRegex(m.Blocked,\"provider\"): m._selected_route(\"provider\",dict(provider=\"b\"))",
+      "m._selected_route(\"provider\",dict(provider=\"a\"))"
+    ]
+  }
+}

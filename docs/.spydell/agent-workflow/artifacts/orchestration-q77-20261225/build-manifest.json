@@ -1,0 +1,20 @@
+{
+  "build": "c51dc1e2d2ef866a09f3846d7f9a754623bec09b76e0203465ec9aee879b4b2d",
+  "base_git": "82a6f06f7b3027cebd87a10cf419499db3a55fdb",
+  "scope": "Указанные исходники поверх base_git; план учитывается отдельно по revision Spydell.",
+  "files": {
+    "README.md": "69b3eed75aad88e7701b9fe92decd7da5c971b1b80917bb4a8c0c80f3949c1c3",
+    "docs/spydell-openspec-setup.md": "2cdd03ab896d0a7ec0dd4cce881e8577f542e2ac9f02e3d60638af68008ccadd",
+    "evals/recheck_a1.py": "18b6a56e56e83d5210988321cc873e1ff693b21492ff31d8022bdece2ff7fcbe",
+    "openspec/schemas/spydell/schema.yaml": "e4c2aae256716f5e75ac692e044aabb63116bf54ae5cd8b97fed764c2005f45e",
+    "openspec/schemas/spydell/templates/tasks.md": "fa92226ed80d043292521e44003ffc58069cd71a884b6a7e87f3f355696a7e8c",
+    "skills/spydell/SKILL.md": "18d58268a781970746623fdd89adfefcbea759a0fe8eb97cb2bd15464ba81418",
+    "skills/spydell-implement/SKILL.md": "f55fb7e186d48b88bfb4abb396bbe0b5c484dd95865b06f5b725ce4f6a0a0c43",
+    "skills/spydell-spec-review/SKILL.md": "618184605bdec30743ae444c2d209d0ebd338ea8de5b9266101d87c8a291c5b6",
+    "skills/spydell/references/execution.md": "d68b14c29eece8d753d0f715eb3ff4e1385697a797d80f9023dbae5276a16da1",
+    "skills/spydell/references/orchestration.md": "3eec5c12d51889183a64e9611fea1dbabdfd7c241cf32ef801336064ab40eff5",
+    "skills/spydell/references/tickets.md": "cebde9b0ec2e9cb8eef5e83b7535e419db1139a0ea622ec5ab83bb21851b162e",
+    "tests/test_evidence_boundaries.py": "c3767405145e83db338031dc89671c85802a7e994c2a60d6261a3728b47a5a50",
+    "tests/fixtures/own-agent-workflow-0.10.0.tar.gz": "893414d3dd10fe9ca6af8321420b0e9d99e20343d7e6ca6df2e23ddd6533a5b2"
+  }
+}

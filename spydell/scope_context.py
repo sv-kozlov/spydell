@@ -7,17 +7,29 @@ from urllib.parse import unquote
 
 from . import links, trace
 from .discovery import _lines
-from .focus import HEADER
+from .focus import HEADER, plan_line
 from .state import _BOX
 
 FIELDS = {
     "Goal": "goal", "Цель": "goal",
     "Outcome": "outcome", "Результат": "outcome",
     "Constraints": "constraints", "Ограничения": "constraints",
+    "Motivation": "motivation", "Мотивация": "motivation",
+    "Participants": "participants", "Участники": "participants",
+    "Benefits": "benefits", "Выгоды": "benefits",
+    "Resources": "resources", "Ресурсы": "resources",
+    "Effects": "effects", "Побочные эффекты": "effects",
+    "Findings": "findings", "Находки": "findings",
 }
 PROJECT_FIELDS = {
     "Project outcome": "outcome", "Результат проекта": "outcome",
     "Project constraints": "constraints", "Ограничения проекта": "constraints",
+    "Project motivation": "motivation", "Мотивация проекта": "motivation",
+    "Project participants": "participants", "Участники проекта": "participants",
+    "Project benefits": "benefits", "Выгоды проекта": "benefits",
+    "Project resources": "resources", "Ресурсы проекта": "resources",
+    "Project effects": "effects", "Побочные эффекты проекта": "effects",
+    "Project findings": "findings", "Находки проекта": "findings",
 }
 
 
@@ -97,7 +109,7 @@ def collect(root, directory, task, source=None):
     task_fields = {}
     for number, raw in lines:
         line = raw.strip()
-        match = HEADER.fullmatch(line)
+        match = HEADER.fullmatch(plan_line(line))
         if match:
             depth = len(match[1]) - 2
             branch = branch[:depth]
@@ -121,12 +133,12 @@ def collect(root, directory, task, source=None):
             if match_id and match_id[1] == task:
                 selected.append((list(branch), number))
         elif current_task and len(raw) - len(raw.lstrip()) > task_indent:
-            metadata = re.fullmatch(r"[-*+]\s+(goal|outcome|constraints|цель|результат|ограничения):\s*(.*)", line, re.I)
+            metadata = re.fullmatch(r"[-*+]\s+([^:]+):\s*(.*)", line)
             if metadata and current_task == task:
-                fields = {"goal": "goal", "цель": "goal", "outcome": "outcome",
-                          "результат": "outcome", "constraints": "constraints",
-                          "ограничения": "constraints"}
-                task_fields.setdefault(current_task, []).append((fields[metadata[1].casefold()], metadata[2].strip(), number))
+                fields = {label.casefold(): field for label, field in FIELDS.items()}
+                field = fields.get(metadata[1].casefold())
+                if field:
+                    task_fields.setdefault(current_task, []).append((field, metadata[2].strip(), number))
         elif line:
             current_task = None
             if branch and not seen_task and ":" in line:

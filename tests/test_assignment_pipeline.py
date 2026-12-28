@@ -140,7 +140,7 @@ class Pipeline(unittest.TestCase):
         self.assertIs(api.SCHEMAS, core.SCHEMAS)
         self.assertIs(api.SCHEMAS, cli.SCHEMAS)
         self.assertIs(api.validate, core.validate)
-        self.assertEqual(len(core.SCHEMAS), 10)
+        self.assertEqual(len(core.SCHEMAS), 13)
 
     @unittest.skipUnless(shutil.which("go"), "Go is optional")
     def test_auto_plan_repeat(self):

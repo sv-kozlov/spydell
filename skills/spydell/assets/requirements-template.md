@@ -1,31 +1,36 @@
-# <Название инициативы> — требования
+# <Initiative name> — requirements
 
-<!-- Каркас по профилю «Формирование требований» (references/profiles-documents.md) и разделу «Требования и правила»
-     (references/planning-methods.md). Пометки: факт, допущение, конфликт, решение. -->
+<!-- Follow the requirements profile in references/profiles-documents.md and the section on requirements
+     and rules in references/planning-methods.md. Mark each item as a fact, assumption, conflict or decision. -->
 
-## Источники и решения
-<!-- Ссылки на концепцию, коды решений карты, документы проекта. -->
+## Sources and decisions
+<!-- Link the concept, decision IDs in the map and project documents. -->
 
-## Требования
+## Requirements
 
-<!-- Пример. Плохо: «Система должна быстро и удобно экспортировать отчёты» — составное, «быстро» и «удобно»
-     не проверить, кто и когда — неясно.
-     Хорошо:
-     REQ-3 (решение R2_Q4). Менеджер выгружает отчёт за выбранный период в PDF одной командой из карточки отчёта.
-     Наблюдаемо: файл скачивается, в нём те же строки и итоги, что на экране. Нет данных за период — понятное
-     сообщение, пустой файл не создаётся. Повторная команда во время выгрузки не запускает вторую.
-     Порог: до 10 000 строк — не дольше 5 секунд на стенде с данными prod-копии (допущение, проверить в QA). -->
+<!-- Weak example. “The system must export reports quickly and conveniently” combines several demands.
+     “Quickly” and “conveniently” cannot be tested as written. The actor and timing are unclear.
+     Testable example.
+     REQ-3 (decision R2_Q4). A manager exports the report for the selected period as a PDF
+     with one command on the report card.
+     Expected result. The file downloads with the same rows and totals as on screen.
+     If there is no data for that period, show a clear message and create no empty file.
+     Repeating the command while the export is running does not start a second export.
+     Threshold. Up to 10,000 rows in at most 5 seconds in a test environment with a copy of production data
+     (assumption to verify in QA). -->
 
-## Контракт изменения
-<!-- Для команд над состоянием: инициатор + вход → цель → действия → наблюдаемый результат; чего делать нельзя;
-     «цели нет», «уже достигнуто», повтор, параллельный запуск, отказ между шагами (references/method.md). -->
+## Change contract
+<!-- For commands that change state, describe actor + input → target → actions → observable result.
+     Specify forbidden actions. Cover a missing target, a goal already reached, retries,
+     concurrent runs and failure between steps (references/method.md). -->
 
-## Правила и таблица решений
-## Требования качества
-<!-- Порог — с мерилом и стендом; без основания — открытый риск, а не выдуманный SLA. -->
+## Rules and decision table
+## Quality requirements
+<!-- Specify the metric and test environment for each threshold.
+     Record an unsupported threshold as an open risk. Do not invent an SLA. -->
 
-## Конфликты
-<!-- Конфликт | стороны | владелец решения | срок. Открытый конфликт блокирует передачу затронутого среза. -->
+## Conflicts
+<!-- Conflict | parties | decision owner | deadline. An open conflict blocks handoff of the affected slice. -->
 
-## Трассировка
-<!-- потребность → требование → решение → проверка → свидетельство, для существенных требований. -->
+## Traceability
+<!-- For significant requirements, trace need → requirement → decision → check → evidence. -->

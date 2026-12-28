@@ -1,4 +1,4 @@
-"""Exercise skills/spydell/scripts/dashboard.py on a temporary project, without the OpenSpec CLI."""
+"""Exercise spydell dashboard --snapshot on a temporary project, without the OpenSpec CLI."""
 
 import json
 from pathlib import Path
@@ -8,8 +8,7 @@ import tempfile
 import unittest
 
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/spydell/scripts/dashboard.py"
+CLI = [sys.executable, "-m", "spydell", "dashboard", "--snapshot"]
 
 MAP = """# Billing
 
@@ -86,7 +85,7 @@ class DashboardTests(unittest.TestCase):
 
     def run_dashboard(self, *extra):
         out = self.root / "out/dash.html"
-        result = subprocess.run([sys.executable, str(SCRIPT), str(self.set), "--no-openspec", "--out", str(out), *extra],
+        result = subprocess.run([*CLI, str(self.set), "--no-openspec", "--out", str(out), *extra],
                                 capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         summary = json.loads(result.stdout)
@@ -155,10 +154,25 @@ class DashboardTests(unittest.TestCase):
         (change / "tasks.md").write_text("- [x] 1.1 New task\n")
         _, data = self.run_dashboard()
         record = next(s for s in data["slices"] if s["id"] == "S1")
-        self.assertNotIn(record["status"], ("accepted", "implemented"))
+        self.assertEqual(record["status"], "tasks-complete")
+
+    def test_shared_package_counts_once_and_qa_cannot_approve(self):
+        (self.set / "roadmap.md").write_text(
+            "### S1 — One\nChange: pay-w1\nСостояние: accepted\nВолна: 1\n"
+            "### S2 — Two\nChange: pay-w1\nСостояние: implemented\nВолна: 1\n")
+        change = self.root / "openspec/changes/pay-w1"
+        (change / "tasks.md").write_text("- [x] 1.1 Done\n```md\n- [ ] 9.9 Example\n```\n")
+        (change / "acceptance/qa-report.md").write_text(
+            "| ID | Результат | Статус |\n|---|---|---|\n| Q1 | text | passed |\n| Q1 | text | failed |\n")
+        _, data = self.run_dashboard()
+        self.assertEqual(data["kpis"]["tasksTotal"], 1)
+        self.assertEqual(data["kpis"]["implemented"], 2)
+        self.assertEqual(data["kpis"]["accepted"], 0)
+        self.assertEqual(data["waves"][0]["closed"], 0)
+        self.assertEqual(data["slices"][0]["qa"], dict(passed=0, failed=1, blocked=0))
 
     def test_requires_a_set_folder(self):
-        result = subprocess.run([sys.executable, str(SCRIPT), str(self.root / "missing")], capture_output=True,
+        result = subprocess.run([*CLI, str(self.root / "missing")], capture_output=True,
                                 text=True, timeout=60)
         self.assertNotEqual(result.returncode, 0)
 

@@ -1,11 +1,11 @@
-# Испытания сервиса на Go и Python
+# Testing services in Go and Python
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Нужны воспроизводимые проверки при наличии времени, базы или внешней зависимости.
+You need reproducible checks involving time, a database, or an external dependency.
 
-Для чистой логики используй таблицу входов и ожидаемых исходов. Подставляй часы, источник случайности и управляемую реализацию зависимости. Реальную транзакцию проверяй на изолированном экземпляре нужной БД. Для Go проверь очистку после TestMain и гонки, для pytest — область фикстур и сброс состояния между тестами.
+For pure logic, use a table of inputs and expected outcomes. Inject a clock, a randomness source, and a controllable dependency implementation. Test a real transaction on an isolated instance of the required database. In Go, check cleanup after TestMain and look for races. In pytest, check fixture scope and state reset between tests.
 
-**Проверка.** Повтори проверки в другом порядке. Спровоцируй тайм-аут, конфликт и отказ при записи. Если проверка зелёная при удалении исследуемого эффекта, пересмотри наблюдение.
+**Check.** Repeat the checks in a different order. Trigger a timeout, a conflict, and a write failure. If a check still passes after removal of the effect under test, reconsider what the check observes.
 
-[Примеры и контрпримеры](examples/service-testing.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/service-testing.md) from the source materials. Check assumptions and library versions against the project.

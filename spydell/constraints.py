@@ -4,7 +4,23 @@ import re
 from collections import defaultdict
 
 from . import trace
+from .focus import plan_line
 from .state import StateError, identifier, task_paragraph, within
+from .task_metadata import blockers
+
+
+_STATUS = {
+    "заморожен": "frozen", "на паузе": "paused", "отменён": "canceled",
+}
+_LEGACY_STATUS = re.compile(r"^Статус: (заморожен|на паузе|отменён)\b", re.I)
+_LEGACY_SUPERSEDED = re.compile(r"^Замен[её]н(?:а|о)? (?:change |пакетом )", re.I)
+_LEGACY_WAIT = re.compile(r"^(- )?Предварительн(?:ый|о): задачи не начинаются до архива ")
+
+
+def _condition(text):
+    text = _LEGACY_STATUS.sub(lambda m: "Status: " + _STATUS[m[1].casefold()], text)
+    text = _LEGACY_SUPERSEDED.sub("Superseded by change ", text)
+    return _LEGACY_WAIT.sub(r"\1Provisional: tasks wait for archive ", text)
 
 
 def hold(directory):
@@ -16,8 +32,8 @@ def hold(directory):
     for line, text in trace._lines(path):
         status = text.lstrip("> ").replace("**", "")
         if re.match(
-            r"^(?:Замен[её]н(?:а|о)? (?:change |пакетом )|Статус: (?:заморожен|на паузе|отменён)\b)",
-            status,
+            r"^(?:Superseded by change |Status: (?:frozen|paused|canceled)\b)",
+            _condition(status),
             re.IGNORECASE,
         ):
             return f"proposal.md:{line} — {status}"
@@ -37,8 +53,8 @@ def _archive_names(directory):
             if section and (row := re.match(r"^\|\s*([\w.-]+)\s+`([^`]+)`\s*\|", text)):
                 aliases[row[1]].add(row[2])
             if match := re.match(
-                r"^(?:- )?Предварительн(?:ый|о): задачи не начинаются до архива ([\w-]+)\b",
-                text.replace("**", ""),
+                r"^(?:- )?Provisional: tasks wait for archive ([\w-]+)\b",
+                _condition(text.replace("**", "")),
             ):
                 required[match[1]] = None
         for name in required:
@@ -51,10 +67,10 @@ def _archive_names(directory):
              else [directory / 'tasks.md'] if (directory / 'tasks.md').is_file() else [])
     for path in paths:
         for _, text in trace._lines(path):
-            if text.startswith("Требует архив:"):
+            if plan_line(text).startswith("Requires archive:"):
                 name = identifier(text.partition(":")[2].strip())
             elif m := re.match(
-                r"Предварительно: задачи не начинаются до архива `([^`]+)`", text
+                r"Provisional: tasks wait for archive `([^`]+)`", _condition(text)
             ):
                 name = identifier(m[1])
             else:
@@ -100,12 +116,12 @@ def archived(changes, name):
 
 
 def _fields(text):
-    for m in re.finditer(r"\bblocked-by:\s*([^;)\n]*)", text, re.IGNORECASE):
+    for m in re.finditer(r"\bblocked-by:\s*([^;)\n]*)", blockers(text), re.IGNORECASE):
         for value in m[1].split(","):
             token = value.strip()
             if token.startswith("`") and token.endswith("`"):
                 token = token[1:-1]
-            if token.lower() not in ("none", "нет", "—"):
+            if token.lower() not in ("none", "—"):
                 yield token or "пустое условие"
 
 
@@ -123,7 +139,7 @@ def group_headers(directory, tasks):
                 visible = dict(trace._lines(path, preserve_indent=True))
                 for line in visible.values():
                     if match := re.match(
-                        r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line.lstrip()
+                        r"^#{1,4} (?:Task [\w.-]+ — )?(\d+)\.?\s+", plan_line(line.lstrip())
                     ):
                         groups[source, match[1]].append(line.strip())
                 # Preserve native OpenSpec descriptions. Child bullets belong only
@@ -176,7 +192,7 @@ def requirements(directory, tasks, *, groups=None):
             continue
         n = text.split()[0]
         for value in fields(groups, n, task):
-            if value.startswith("архив ") and value.removeprefix("архив ") in names:
+            if value.startswith("archive ") and value.removeprefix("archive ") in names:
                 continue  # Covered by the package-level archive requirement.
             if re.fullmatch(r"\d+(?:\.\d+)*", value):
                 continue  # Local order is validated by graph.analyze.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell QA"
-  short_description: "План и прогон пользовательского тестирования"
-  default_prompt: "Используй $spydell-qa, чтобы составить QA-план из specs или протестировать сборку и записать дефекты."
+  short_description: "Plan user tests and verify a build or a fix"
+  default_prompt: "Use $spydell-qa. Prepare a QA plan from the specs or test a build and record defects."

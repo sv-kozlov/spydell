@@ -1,0 +1,302 @@
+{
+  "commit": "38fc73b3ebb7bebe260054e7afca5018508ea74d",
+  "build": "0.9.1+974e3cb2fc83ca028ca262e24877aa9fcffe0ea028288c5ee7cca8ce654423c3",
+  "revision": "5572bb38b0787c6c02eb027ac7cb00020bfd6d1b5041aaa7831172a4914e9899",
+  "baseline": "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4",
+  "sources": [
+    "docs/.spydell/agent-workflow/map.md",
+    "docs/review.md",
+    "openspec/changes/own-agent-workflow/acceptance.md",
+    "openspec/changes/own-agent-workflow/acceptance/qa-plan.md",
+    "openspec/changes/own-agent-workflow/acceptance/spec-matrix.md",
+    "openspec/changes/own-agent-workflow/design.md",
+    "openspec/changes/own-agent-workflow/proposal.md",
+    "openspec/changes/own-agent-workflow/specs/agent-routing/spec.md",
+    "openspec/changes/own-agent-workflow/specs/change-assurance/spec.md",
+    "openspec/changes/own-agent-workflow/tasks.md"
+  ],
+  "version": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f",
+  "wave_accepted": false,
+  "attempts": [
+    {
+      "scope": "initial",
+      "bundle": "867555d51dcc1839f495c59c85e63a590d84083570eff547e3894decfd8e7c15",
+      "characters": 43164,
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "5da2e1c01ee80469195feb05e75cfd077648b2249447e40ceda2d8c41004f386",
+            "id": "37a4b3d975694d5c1d5e9208bad9348accad603018091727441056c2de093c07",
+            "versions": {
+              "plan1": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f",
+              "plan2": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan1": [
+                "gpt"
+              ],
+              "plan2": [
+                "gpt"
+              ]
+            },
+            "status": "partial",
+            "amount": 2288
+          }
+        ],
+        "gaps": [
+          "partial",
+          "plan1",
+          "plan2",
+          "interaction"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "scope": "delta",
+      "bundle": "54deb831b2db66a8ddc9f0715aa224bef180bb6d726de907417965f6c1810729",
+      "characters": 22091,
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "bd839214c4f1539c1369884a0e4e8764f399eefc33fd270488f0dd10a879cf75",
+            "id": "bf40bf0db3eafebedeaf176f641237194ee0a8faf0154f8e01399a9ae370143d",
+            "versions": {
+              "delta": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "delta": [
+                "gpt"
+              ]
+            },
+            "status": "partial",
+            "amount": 1798
+          }
+        ],
+        "gaps": [
+          "partial",
+          "delta"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 3
+      }
+    },
+    {
+      "scope": "tasks",
+      "bundle": "88870c3abdf4ec4686a9ca840fdb5c105774d49f7d25de415dd407a2bc232dd4",
+      "characters": 15853,
+      "response": {
+        "simulation": false,
+        "status": "reviewed",
+        "external": true,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "b5545732a12d7959b770cf9f95771713c5d561070aacd39661e6f7ebbc6e2a0a",
+            "id": "1344d6083a5d346e352166a0eb3c6d15e4db66f98e798e98704ff42746870eab",
+            "versions": {
+              "plan": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "Условия для выполнения 6.7 и подготовки 8.7 согласованы; блокирующих противоречий в предоставленных строках не найдено. Исполнение задач до их выполнения не подтверждается и не требовалось.\n\nНаходки и ссылки:\n1. 6.7 (tasks:68) требует проверить Q75 при активной политике без выбора клиента, потере выбора, явном отключении и повторном выборе и не отправлять до ответа владельца. Это соответствует assurance:505–508: при ask команда останавливается до чтения запроса, резерва и отправки даже при действующей политике V17; исчезновение выбора не даёт зачесть ответ; временный сбой не меняет выбор владельца. Q75 (QA:85) уточняет те же ожидания, включая отсутствие чтения материалов, резерва и вызова. Противоречия нет.\n2. Явное отключение внешнего проверяющего согласовано: assurance:508 задаёт not_required, owner_disabled без отправки и резервирования, но сохраняет независимую внутреннюю проверку, QA и тесты; Q75 (QA:85) указывает, что отказ владельца не даёт положительного заключения, но независимая внутренняя проверка сохраняется; 9.6 (tasks:96) допускает подтверждённую неприменимость внешней проверки по V18 с независимым внутренним заключением. Противоречия нет.\n3. Разделение выбора проверяющего и исполнителя задач поддержано assurance:503 и assurance:507–508, а также Q75 (QA:85) и 6.7 (tasks:68). Временный отказ вынесен отдельно в Q59/6.5: assurance:508 говорит, что временный сбой не меняет выбор владельца; assurance:552 и QA:69 описывают автоматический поиск других провайдеров и допустимость внутренней проверки только на границе обычной волны. Противоречия нет.\n4. Для 8.7 (tasks:87) требование приложить отдельный расчёт по Q76 с повторной доставкой согласовано с assurance:326–329 и Q76 (QA:86): в числитель входят все затраты ведущего за серию, включая неудачи, проверку и исправления; знаменатель — число принятых задач; восстановление контекста и новая доставка не создают новую задачу; разрыв связи означает неполный учёт; при отсутствии принятых задач среднее не определено; при неполном учёте экономия не подтверждена. QA:96 отдельно указывает, что Q75 и Q76 не подтверждают экономию на реальных сессиях, а 8.7 требует и расход полных сессий, и расчёт по Q76. Противоречия нет.\n5. 8.7 (tasks:87) требует заморозить сопоставимые входы, модель, лимиты и критерии значимости, сравнить 0.8.0 и кандидата трижды на каждом входе со свежим контекстом, чередуя порядок, и отдельно сопоставить CLI и MCP. Это согласуется с ограничением QA:5 (сравнение CLI и Codex через MCP, Claude Code вне проверки), QA:45 (Q35) и ограничением области реальных проектов временными копиями проект П (tasks:12). Противоречия нет.\n6. Зависимости не создают блокировки: 8.7 зависит от 8.5 и 8.6 (tasks:85–86, оба отмечены выполненными), 9.1 зависит от 8.7 (tasks:91); 6.7 не имеет зависимостей (tasks:68), а 9.6 зависит от 9.5 и 6.7 (tasks:96).",
+            "status": "reviewed",
+            "amount": 3760
+          }
+        ],
+        "gaps": [],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 5
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "reviewed",
+        "finish": "stop",
+        "usage": {
+          "inp": 5027,
+          "out": 14032,
+          "bound": 75985,
+          "cap": 14200
+        },
+        "parsed": true
+      }
+    },
+    {
+      "scope": "alignment",
+      "bundle": "3916ef1603f212a0321a14c1dc92e1e93b448ce70912b3746fcb4d1b17ab0a66",
+      "characters": 12848,
+      "response": {
+        "simulation": false,
+        "status": "open",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "838958c8915fd76a7c469692dfd8718ef9583b1f446ab16e6b90b1eaf404932c",
+            "id": "f71258b71e196852b9505a88446ea2069b2af236b150bcfd42a6c281d64dedbe",
+            "versions": {
+              "plan": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "status": "partial",
+            "amount": 3876
+          }
+        ],
+        "gaps": [
+          "partial",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 7
+      },
+      "observed": {
+        "finish": "length",
+        "usage": {
+          "inp": 4007,
+          "out": 14700,
+          "bound": 60248,
+          "cap": 14700
+        },
+        "parsed": false
+      }
+    },
+    {
+      "scope": "alignment",
+      "bundle": "3916ef1603f212a0321a14c1dc92e1e93b448ce70912b3746fcb4d1b17ab0a66",
+      "characters": 12848,
+      "response": {
+        "simulation": false,
+        "status": "changes_requested",
+        "external": false,
+        "attempts": [
+          {
+            "provider": "openrouter.ai",
+            "model": "subquadratic/subq-savant-1.5",
+            "family": "subquadratic",
+            "reviewer": "savant",
+            "transport": "https",
+            "route_id": "router-savant",
+            "client": "spydell",
+            "upstream": "subquadratic",
+            "via": [],
+            "protocol": "chat_completions",
+            "terms": "4ec44a4a0cc0c0447202dd2303583f2e99b87fdb1f6984a9b080e35d0f2e77dd",
+            "id": "4151caff991d933aa0d850743af427215249dd752d75df000efa68921239ab23",
+            "versions": {
+              "plan": "f40064cf5c87b71210c3aefd436f563cc262821916e24dd1f13d3b40341c3f9f"
+            },
+            "mode": "paid",
+            "independence": "different_family",
+            "author_families": {
+              "plan": [
+                "gpt"
+              ]
+            },
+            "summary": "Найдены блокирующие несостыковки в прослеживаемости изменённых критериев и в описании начального лимита; часть исходных определений в предоставленных выдержках отсутствует, поэтому полная сверка невозможна без дополнительных материалов. По доступным данным Q35/Q53/Q60 остаются с риском пропуска при исполнении плана, а начальные значения V20 требуют уточнения до реализации. Требуется явно переоткрыть или привязать соответствующие задачи и уточнить, какой из трёх начальных пределов равен нулю; также предоставить определения V5, V16–V21, R15, Q59, Q75, Q76 и статусы задач 2.6, 6.2, 6.4, 6.5, 8.1 для окончательной проверки.",
+            "status": "changes_requested",
+            "amount": 4498
+          }
+        ],
+        "gaps": [
+          "resolve_findings",
+          "plan"
+        ],
+        "issues": [],
+        "reasons": [
+          "contract",
+          "required"
+        ],
+        "revision": 9
+      },
+      "observed": {
+        "echo": false,
+        "verdict": "changes_requested",
+        "finish": "stop",
+        "usage": {
+          "inp": 4007,
+          "out": 17904,
+          "bound": 60248,
+          "cap": 32768
+        },
+        "parsed": true
+      }
+    }
+  ],
+  "accounted_micro_usd": 16220
+}

@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from evals.check_codex_mcp import check_project, check_server
@@ -43,6 +44,14 @@ class CodexPluginTests(unittest.TestCase):
     def launch(self):
         return subprocess.run(['python3',*self.config['args']],cwd=self.work,env=self.env,text=True,capture_output=True,timeout=10)
 
+    def test_plugin_icons_resolve_inside_package(self):
+        interface = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["interface"]
+        for field in ("logo", "logoDark", "composerIcon"):
+            with self.subTest(field=field):
+                icon = (ROOT / interface[field]).resolve()
+                self.assertTrue(icon.is_relative_to(ROOT))
+                self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+
     def test_codex_marketplace_locates_plugin_without_changing_project(self):
         manifest=json.loads((ROOT/'.codex-plugin/plugin.json').read_text())
         self.assertEqual(manifest['mcpServers'], './.mcp.json')
@@ -78,7 +87,7 @@ class CodexPluginTests(unittest.TestCase):
         self.env['PATH']='/usr/bin:/bin'
         result=self.launch()
         self.assertNotEqual(result.returncode,0)
-        self.assertIn('установите uv',result.stderr)
+        self.assertIn('install uv',result.stderr)
         self.assertEqual(result.stdout,'')
 
     def test_prefers_local_spydell_marketplace_without_listing_all(self):
@@ -95,7 +104,7 @@ class CodexPluginTests(unittest.TestCase):
         self.env.pop('UV_CACHE_DIR', None)
         result = self.launch()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('небезопасен', result.stderr)
+        self.assertIn('unsafe', result.stderr)
         self.assertFalse(self.probe.exists())
 
 
@@ -105,9 +114,9 @@ class CodexMcpCheckTests(unittest.TestCase):
         build = version + '+' + 'a' * 64
         row = {'pluginId': 'spydell@spydell', 'serverInfo': {'name': 'spydell', 'version': build}}
         check_server(row, build)
-        with self.assertRaisesRegex(ValueError, 'сборка'):
+        with self.assertRaisesRegex(ValueError, 'build'):
             check_server(row, version + '+' + 'b' * 64)
-        with self.assertRaisesRegex(ValueError, 'плагину'):
+        with self.assertRaisesRegex(ValueError, 'spydell@spydell'):
             check_server(dict(row, pluginId=None))
         for invalid in (None, version, 'wrong+' + 'a' * 64):
             with self.subTest(version=invalid), self.assertRaises(ValueError):
@@ -120,5 +129,5 @@ class CodexMcpCheckTests(unittest.TestCase):
             for value in (None, '.', str(ROOT.parent)):
                 with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, field):
                     check_project({**config, field: value}, ROOT)
-        with self.assertRaisesRegex(ValueError, 'конфигурации'):
+        with self.assertRaisesRegex(ValueError, 'configuration'):
             check_project(dict(config, status='problem'), ROOT)

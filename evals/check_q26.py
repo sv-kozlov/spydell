@@ -65,7 +65,7 @@ async def check(source, root, command):
         raise ValueError("Вход Q26 изменился, нужны два упоминания R1_Q2 в спецификации")
     topic = root / "docs/.spydell/topic/map.md"
     topic.parent.mkdir(parents=True)
-    topic.write_text("Решение R1_Q2 — дождаться версии договора.\n", encoding="utf-8")
+    topic.write_text("Решение R1_Q2 — дождаться версии контракта.\n", encoding="utf-8")
     readiness = blocked_change(root, command)
     change = root / "openspec/changes/v2"
     if change.exists():
@@ -131,7 +131,7 @@ async def check(source, root, command):
                 raise AssertionError("Неоднозначный код привязан к карте")
             r20.append(dict(stage=stage, sources=sources, complete=cli["complete"], issues=cli["issues"]))
 
-        gate = await pair("Q26", "execute", {"operation": "readiness", "change": "reader-demo"}, readiness)
+        gate = await pair("Q26", "execute", {"operation": "readiness", "arguments": {"change": "reader-demo"}}, readiness)
         if (gate["issues"] or gate["candidates"] or gate["ready"] != ["1.1"]
                 or gate["blockers"] != {"1.1": ["design.md:2 — - [ ] 1.1 R1_Q2 — срок?"]}):
             raise AssertionError("Q26: задача должна ждать только решения R1_Q2 из design.md:2")
@@ -165,8 +165,8 @@ async def check(source, root, command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, required=True, help="Корень CARDIO")
-    parser.add_argument("--spydell", default="spydell", help="Проверяемая команда")
+    parser.add_argument("--root", type=Path, required=True, help="CARDIO project root")
+    parser.add_argument("--spydell", default="spydell", help="Command to check")
     args = parser.parse_args()
     command = shutil.which(args.spydell)
     if not command:

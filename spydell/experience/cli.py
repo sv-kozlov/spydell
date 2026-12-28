@@ -7,27 +7,32 @@ from . import sources
 
 def configure(commands):
     cli = commands.add_parser(
-        "experience", help="Локальный разбор сохранённых наблюдений"
+        "experience", help="Analyze saved observations locally"
     )
     sub = cli.add_subparsers(dest="action", required=True)
     probe = sub.add_parser(
-        "inspect", help="Определить форматы и ограничения источников"
+        "inspect", help="Identify source formats and limitations"
     )
     probe.add_argument("files", nargs="*")
     replay = sub.add_parser(
-        "compare", help="Пересчитать сохранённую серию без новых вызовов"
+        "compare", help="Recompute a saved series without new calls"
     )
     replay.add_argument(
-        "directory", metavar="SOURCE", help="Каталог серии, файл результатов или архив"
+        "directory", metavar="SOURCE", help="Series directory, results file or archive"
     )
     report = sub.add_parser(
-        "capture", help="Связать общий отчёт с запросом, вывести в stdout"
+        "capture", help="Link a full report to a request and print it to stdout"
     )
     report.add_argument("change")
     for option in ("task", "case", "section", "build"):
         report.add_argument("--" + option)
-    for name in ("preview", "sync", "status", "forget"):
-        cmd = sub.add_parser(name)
+    for name, description in {
+        "preview": "Preview observations without saving state",
+        "sync": "Update local state from the supplied sources",
+        "status": "Show the current state and unresolved issues",
+        "forget": "Remove selected sources from local state",
+    }.items():
+        cmd = sub.add_parser(name, help=description)
         if name != "status":
             cmd.add_argument("files", nargs="+" if name == "forget" else "*")
         if name in ("sync", "preview"):
@@ -36,7 +41,7 @@ def configure(commands):
                 action="append",
                 default=[],
                 metavar="SOURCE",
-                help="Каталог серии, файл результатов или архив для сверки",
+                help="Series directory, results file or archive to compare",
             )
         if name != "preview":
             cmd.add_argument("--state", required=True, type=Path)

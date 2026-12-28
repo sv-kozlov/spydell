@@ -1,0 +1,208 @@
+{
+  "revision": "13703a34a0267e4841a696447f27a916f0cb48fe15bbf4dcbf2c132217a08c02",
+  "package_files": 132,
+  "source_build": "7d2aa328f1e57a757b73e5eecf13b68f8ac11becd08f5941a46d69c185b2eeeb",
+  "build": "0.9.1+e551eb9bd278b93ce4b1f7994416ca77815c4b9adff45b2173ce8a8b3b895b7f",
+  "wheel_sha256": "0addbc5b3693fc35c69ff67a00229a782897266aab676f5f6ba8ae7fa43b6282",
+  "source_base": "96fc7dd",
+  "changed": {
+    "INSTALL.md": "3053f1496945cf6de745350595913ddbe44e37bca01bd2da93f91c3b53f0934e",
+    "README.md": "035f5d9dd6722b10352f435313b71f4921145bce82ec500c8fd255a6235a861e",
+    "docs/reader.md": "ac842f9ab873c6b0be8ac1bb3d241f9a6f0b833b693c8cd7b86ff0dd8cbab64e",
+    "docs/review.md": "5080e6230c0e5f1ce09b67df02147e7fc27b6456cab6a88b8a77be465ae794a5",
+    "evals/recheck_a1.py": "236122d3e6a197cb2872d1bf1767d602f1a6735a1a7cbcd85f74230fe3bf6f92",
+    "install.py": "357ac318a811f71b91b158cff80cfd19dbd8ccaa35740b370532e139e00b22b0",
+    "spydell/agent_files.py": "b1f602860d39b6c148db46a349674126286926f5e2b9a010b026948cc3a9992c",
+    "spydell/cli.py": "d7fca636e43b346f623a6f028f0dd7be7e2f0aa3eb2dfd5c5df7a9eb6b09edbd",
+    "spydell/delegate.py": "9b34112fdf2f4d98da3da4aaa18ac8b96d45de784de7a9f709ff1898192fb428",
+    "spydell/handoff.py": "aee0ca519903b7c7c822da654d81833c59d3a7fd7e104293df432d4b5d28a15d",
+    "spydell/review.py": "54361e21ead5a81ae24fe1240edb4a7e80300dc6734ae433cd968b8ea2f317a4",
+    "spydell/trial.py": "4ca6b0a4e6def1ae43fd36099a9125b5d648e173e00ee5e4b06cdb23acf23238",
+    "tests/test_delegation.py": "f69e91a332269758978880790c2c193aa4679e2445b64edfa9a789711c7c9074",
+    "tests/test_evidence_boundaries.py": "08c97ade31530ee0e0e82140b979fbc949ee13591263e69c2869439d7bfb3278",
+    "tests/test_install.py": "64c3fb679e6b196dfe60cde75bd6cc5fb0e7c0ba84592096066753a89cdd0455",
+    "tests/test_review.py": "3f3c2f6df14df68e0f8e93c1c1c3e3116b7e8a1a69a7a8f569829613dad3f51f",
+    "tests/test_transferred_methods.py": "b5cf7573888e79e099fce18ff67e42667c9ac7b09c35bb8d193bc70d5e0df155"
+  },
+  "strict": [
+    "Change 'own-agent-workflow' is valid",
+    "Change 'prepare-task-assignments' is valid",
+    "Note: Schema commands are experimental and may change.",
+    "✓ Schema 'spydell' is valid",
+    "Note: Schema commands are experimental and may change.",
+    "✓ Schema 'spydell-design' is valid"
+  ],
+  "matrix": {
+    "rows": 323,
+    "links": [
+      134,
+      136,
+      138,
+      142,
+      143,
+      144,
+      151,
+      159,
+      239
+    ],
+    "prior_qa": "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4"
+  },
+  "routing": {
+    "mode": "replay",
+    "original_build": "b70e8a43",
+    "provider": "LM Studio",
+    "model": [
+      "google/gemma-3-12b"
+    ],
+    "cases": 59,
+    "matches": 59,
+    "input_sha256": "13e16a85e1e346e0be408879c4d40fdaa658e1f853db80bb6fb070e376b1fc14"
+  },
+  "applicability": {
+    "original_totals": {
+      "base": {
+        "total": 343466,
+        "leader": 62318,
+        "cached": 259194,
+        "sessions": 7,
+        "retries": 1
+      },
+      "candidate": {
+        "total": 302982,
+        "leader": 62366,
+        "cached": 230022,
+        "sessions": 6,
+        "retries": 0
+      }
+    },
+    "source_sha256": "46a21b7036933903d8bbef5ae2652f948d0725ce8883f29e89a85d9bbf992679",
+    "new_inference": false,
+    "identical_requests": true,
+    "profiles": {
+      "user": {
+        "plan": {
+          "bytes": 19468,
+          "sha256": "7eb8dacf9f8b031ab99208a12b5f8e3ca3692808c0205f5785debb62cbab871f"
+        },
+        "implement": {
+          "bytes": 20284,
+          "sha256": "342fa8e2a8e70a883659dbd09eefa9e86ff3de7c910cdddf72e52b6a20d430c9"
+        },
+        "verify": {
+          "report_identical": true,
+          "answer_identical": true,
+          "model_called": false
+        },
+        "tests": 54,
+        "holdout": 1,
+        "target_sha256": "b610b065c99ddc456a790c7f9b06504d412cf6308571c629d0eb893eead6dfa1"
+      },
+      "system": {
+        "plan": {
+          "bytes": 18269,
+          "sha256": "969763db840bd824894efa085f4d08833f6817968bda3e90cd9cafda6d005e0a"
+        },
+        "implement": {
+          "bytes": 19687,
+          "sha256": "75179efa9b454fecd38b2b24f0d8d40f6ab6cabdd256decf41269d1ab7f05acd"
+        },
+        "verify": {
+          "report_identical": true,
+          "answer_identical": true,
+          "model_called": false
+        },
+        "tests": 2,
+        "holdout": 2,
+        "target_sha256": "127b016772169d00bb341890bdfebcd465741edb2973ce20b637e48afd835628"
+      },
+      "contract": {
+        "plan": {
+          "bytes": 19933,
+          "sha256": "9ec6fe327127dd7a3dbc0582c8a8ed3615d109dc11d8667795602b914b0f8abf"
+        },
+        "implement": {
+          "bytes": 21459,
+          "sha256": "37923c1666e6b0f869a6abdd37cd743f95c1fb869b1e14b66bb613ad59434840"
+        },
+        "verify": {
+          "report_identical": true,
+          "answer_identical": true,
+          "model_called": false
+        },
+        "tests": 27,
+        "holdout": 1,
+        "target_sha256": "363253a40fa98aaae160bde1f5d2edd721e98fb88309971514cdef415d03a13e"
+      }
+    },
+    "cli_mcp": [
+      "first",
+      "repeat",
+      "modified",
+      "lost",
+      "dependency",
+      "ambiguous",
+      "other_root"
+    ],
+    "controls_identical": true,
+    "q76_equal_except_delivery_id": true
+  },
+  "suite": {
+    "python": "3.12.13",
+    "tests": 762,
+    "seconds": 273.485,
+    "log_sha256": "6611f8ff290e6c48e4766d5fa8e906a89ad62e4245f2af3990770e30bc4dc72f",
+    "status": "passed"
+  },
+  "regressions": [
+    "test_truncation_checks_source_before_retry",
+    "test_continue_with_optional_helper",
+    "test_continue_keeps_complete_functions_only",
+    "test_profile_in_request_needs_no_read_event",
+    "test_planning_root_and_store_separate_task_and_refresh",
+    "test_legacy_route_needs_explicit_api_choice",
+    "test_manual_offline_review_example",
+    "test_manual_probe_setup_without_dispatch",
+    "test_standalone_instruction_matches_matrix",
+    "test_standalone_manual_links",
+    "test_standalone_rejects_linked_source"
+  ],
+  "review": {
+    "mode": "independent_static",
+    "passes": 3,
+    "requirements": "resolved",
+    "standards": "resolved",
+    "open": []
+  },
+  "recheck": [
+    {
+      "test": "D1-D6",
+      "initial": "5 failures, 1 error",
+      "final": "6 passed"
+    },
+    {
+      "test": "full",
+      "tests": 759,
+      "failed": 1,
+      "reason": "old plan revision in test_evidence_boundaries"
+    },
+    {
+      "test": "intermediate",
+      "tests": 761,
+      "failed": 0
+    },
+    {
+      "test": "final",
+      "tests": 762,
+      "failed": 0
+    }
+  ],
+  "preview": {
+    "build": "b0d8a491e91614f715a96702d3f8fa57aa50c56dda00406ed76b8312e82e39d2",
+    "changed": {
+      "skills/spydell-grilling/SKILL.md": "0423232534ac616fd887f07113e25ad0a87898657ceb30c0e8c8ee81a3f06b01",
+      "skills/spydell-interviewer/SKILL.md": "ceb795685cf5305c964235b196eaffed60737e560a6635ba8a49017e7697af95"
+    },
+    "same_requests_and_reports": true,
+    "full_suite": false
+  }
+}

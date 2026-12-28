@@ -3,6 +3,11 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv-reader/
+/.codex/config.toml
+/.agents/skills/spydell-interviewer
 /docs/.spydell/.resources.lock
 /docs/.spydell/.transaction.json
 /docs/.spydell/.transaction-*
+/docs/.spydell/.worktree.json
+/docs/.spydell/*/dashboard.html
+/docs/.spydell/*/dashboard.json

@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "CLI / старый пакет": {
+      "mode": "legacy",
+      "candidates": [
+        "1.2"
+      ],
+      "blockers": {
+        "1.3": [
+          "Ведущему уточнить связи старого списка"
+        ]
+      }
+    },
+    "CLI / перестановка и повторное чтение": {
+      "before_ready": [
+        "1.2"
+      ],
+      "after_ready": [
+        "1.3"
+      ],
+      "before_candidates": [],
+      "after_candidates": [],
+      "reason": "Нет подтверждения предшественников"
+    }
+  },
+  "reader_authorized": false,
+  "snapshot": "/private/tmp/spydell-tech-evidence-test-copy",
+  "scope": "Чтение зависимостей Reader в учебном spec-driven проекте. Отметка задачи сделана скриптом на временной копии; настоящие OpenSpec apply и модель не использовались."
+}

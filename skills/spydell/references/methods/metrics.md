@@ -1,27 +1,35 @@
-# Продуктовая аналитика
+# Product analytics
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Дерево метрик
+<a id="дерево-метрик"></a>
 
-Для выбора главного показателя назови единицу полученной ценности. Разложи её на проверяемые множители с совместимыми окнами и знаменателями. Например, успешные операции = активные пользователи × попытки на пользователя × доля успехов. Для денежной оценки раздели доход и переменные затраты на ту же единицу.
+## Metric tree
 
-Проверь, как повторные попытки или смена состава аудитории могут улучшить показатель при провале цели. Добавь ограничитель, например время до результата или число дублей. Определения сверяй по [полям метрики](evaluator/references/detailed/product-metrics.md). Дерево объясняет расчёт, причинность проверяй отдельно.
+To choose the primary metric, name the unit of value delivered. Break it down into verifiable factors with compatible windows and denominators. For example, successful operations = active users × attempts per user × success rate. For a monetary estimate, separate revenue and variable costs per unit.
 
-## Качество событий
+Check how retries or a shift in audience composition could improve the metric while the goal goes unmet. Add a guardrail such as time to result or duplicate count. Check definitions against the [metric fields](evaluator/references/detailed/product-metrics.md). The tree explains the calculation. Test causality separately.
 
-Когда вывод зависит от телеметрии, свяжи каждый показатель с моментом события, источником, версией схемы, идентификаторами попытки и операции, обязательными полями и временем поступления. Раздели показ, нажатие, принятие и завершение.
+<a id="качество-событий"></a>
 
-Пройди на тестовых данных успех, потерю связи, повтор, запоздалое событие и смену версии. Сверь исходные записи с числом уникальных результатов после фильтрации тестовых данных. Найди первый этап расхождения от источника до отчёта. Если потеря неотличима от отказа пользователя, ограничь вывод.
+## Event quality
 
-## Воронки и когорты
+When a conclusion depends on telemetry, link each metric to the event time, source, schema version, attempt and operation IDs, required fields and arrival time. Distinguish display, click, acceptance and completion.
 
-При изменении конверсии задай вход, порядок шагов, допустимые повторы, окно завершения и единицу счёта. Для удержания зафиксируй событие попадания в группу, критерий возвращения и допустимый период отсутствия. Для каждого шага покажи исходное число и потери.
+Use test data to exercise success, disconnection, retry, late arrival and a version change. Reconcile source records with the count of unique outcomes after filtering out test data. Locate the first discrepancy between source and report. Qualify the conclusion if event loss is indistinguishable from user abandonment.
 
-Сравни группы одинакового возраста. Участник с тремя днями наблюдения ещё не даёт исход на седьмой день. Повтори расчёт внутри платформ или каналов и при одинаковом составе групп. Если общий эффект исчезает, покажи изменение состава. Версию о причине отдели от наблюдаемой связи.
+<a id="воронки-и-когорты"></a>
 
-## Сравнение вариантов
+## Funnels and cohorts
 
-Для A/B до наблюдения исходов задай единицу распределения и анализа, критерий попадания в эксперимент, исходную долю, минимальный практически важный эффект в явных единицах, допустимые ошибки, мощность и правило остановки. Обоснуй объём и длительность для выбранного дизайна, учитывая повторные наблюдения.
+When conversion changes, define entry, step order, allowed repeats, completion window and counting unit. For retention, specify the cohort entry event, return criterion and permitted period of absence. Show the starting count and drop-offs at each step.
 
-Проверь устойчивость назначения, факт показа и соответствие численности групп плану. Разбери неожиданный перекос и потери событий до интерпретации. Сопоставь оценку эффекта и интервал неопределённости с ценой решения и ограничителями. Если интервал допускает и существенную пользу, и ущерб, вывод остаётся неопределённым.
+Compare cohorts of the same age. Three days of observation cannot yield a day-seven outcome. Recalculate within platforms or channels and with matched group composition. If the aggregate effect disappears, show how the composition changed. Separate a proposed cause from the observed association.
+
+<a id="сравнение-вариантов"></a>
+
+## Comparing variants
+
+Before observing A/B outcomes, define the units of assignment and analysis, eligibility, baseline rate, minimum practically important effect in explicit units, acceptable error rates, power and stopping rule. Justify sample size and duration for the chosen design, accounting for repeated observations.
+
+Check that assignments persist, participants actually see their variants and group sizes match the plan. Investigate unexpected imbalance and missing events before interpreting results. Compare the effect estimate and uncertainty interval with the cost of the decision and the guardrails. If the interval allows both substantial benefit and harm, the result remains inconclusive.

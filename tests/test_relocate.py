@@ -65,7 +65,9 @@ class MoveTaskAndQa(unittest.TestCase):
         task['text'] = 'Deliver result.'
         result = write(f.project, 'demo', task)
         path = f.root / result['path']
-        path.write_text(path.read_text().replace('Зависит от 1.1.\n', 'Зависит от 1.1.\n  - goal: Task goal\n'))
+        self.assertIn('Deliver result. Depends on 1.1.\n', path.read_text())
+        path.write_text(path.read_text().replace('Deliver result. Depends on 1.1.\n',
+                                                'Deliver result. Depends on 1.1.\n  - goal: Task goal\n'))
         notes = f.root / 'docs/notes.md'
         notes.write_text('[Task](../'+result['link']+' "spydell:req")\n')
         req = {'change':'demo', 'kind':'task', 'id':result['id'], 'source':result['path'],
@@ -77,16 +79,22 @@ class MoveTaskAndQa(unittest.TestCase):
         self.assertNotIn('Deliver result.', path.read_text())
 
     def test_move_qa_to_second_table_in_same_plan(self):
+        self._move_qa_to_table('| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |')
+
+    def test_move_qa_to_legacy_table_preserves_its_header(self):
+        self._move_qa_to_table('| ID | Роль | Предусловие | Действия | Ожидаемый результат | Наблюдение | Сценарий | Исполнитель |')
+
+    def _move_qa_to_table(self, header):
         f = self.f
         qa = write(f.project, 'demo', f.obj('qa'))
         path = f.root / qa['path']
-        table = '| ID | Role | Preconditions | Actions | Expected result | Observed by | Scenario | Executor |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
+        table = header + '\n| --- | --- | --- | --- | --- | --- | --- | --- |\n'
         path.write_text(path.read_text()+'\n## Later\n\n'+table)
         req = {'change':'demo', 'kind':'qa', 'id':qa['id'], 'source':qa['path'],
                'destination':qa['path'], 'section':'Later'}
         preview = self.reader.call('move_preview', {'request':req})
         self.reader.call('move_apply', {'request':req, 'version':preview['version']})
-        self.assertIn('| Q13 |', path.read_text().split('## Later')[1])
+        self.assertIn(table + '| Q13 |', path.read_text().split('## Later')[1])
 
 class MoveReviewTests(RelocateTests):
     def test_next_resource_marker_is_not_moved(self):
@@ -152,24 +160,28 @@ class MoveReviewTests(RelocateTests):
             self.reader.call('move_preview', {'request':self.request})
 
     def test_move_over_real_mcp_transport(self):
-        import asyncio, importlib.util, json, os, sys
-        from pathlib import Path
+        import asyncio, importlib.util, json, sys
         if not importlib.util.find_spec('mcp'):
             self.skipTest('MCP SDK unavailable')
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from tests.mcp_environment import mcp_environment
         async def run():
-            env = dict(os.environ)
-            env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])
+            env = mcp_environment(self, self.fixture.root, 'move.apply')
             params = StdioServerParameters(command=sys.executable, args=['-m','spydell','--root',str(self.fixture.root),'mcp'], env=env)
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as client:
                     await client.initialize()
-                    answer=await client.call_tool('move_preview', {'request':self.request})
+                    answer = await client.call_tool('execute', {
+                        'operation': 'move.preview', 'arguments': {'request': self.request},
+                    })
                     self.assertFalse(answer.isError, answer)
                     preview=json.loads(answer.content[0].text)
                     self.assertFalse(preview['applied'])
-                    result=await client.call_tool('move_apply', {'request':self.request,'version':preview['version']})
+                    result = await client.call_tool('execute', {
+                        'operation': 'move.apply',
+                        'arguments': {'request': self.request, 'version': preview['version']},
+                    })
                     self.assertFalse(result.isError, result)
                     self.assertTrue(json.loads(result.content[0].text)['applied'])
         asyncio.run(run())

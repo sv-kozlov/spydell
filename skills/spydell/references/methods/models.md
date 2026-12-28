@@ -1,15 +1,19 @@
-# Признаки и качество моделей
+# Features and model quality
 
-[Выбор метода](index.md)
+[Choosing a method](index.md)
 
-## Доступность признаков
+<a id="доступность-признаков"></a>
 
-Для каждого признака укажи время события, поступления и момент решения. Восстанови строку только из данных, известных к этому моменту. Сначала раздели выборку по независимым объектам или времени, затем обучай преобразования только на обучающей части каждого разбиения.
+## Feature availability
 
-Пропусти одни и те же исходные примеры через подготовку к обучению и рабочий расчёт. Сравни порядок, единицы, пропуски и неизвестные категории. Добавь данные из будущего и проверь неизменность прошлых признаков. Для нескольких записей одного человека проверь пересечение групп.
+For each feature, specify event time, arrival time and decision time. Reconstruct the row using only data known by decision time. First split the sample by independent entities or time, then fit transformations on the training portion of each split only.
 
-## Изменение качества модели
+Run the same raw examples through training preparation and production computation. Compare ordering, units, missing values and unknown categories. Add future data and check that past features stay unchanged. For multiple records per person, check for overlap between groups.
 
-После выпуска зафиксируй эталонный период, версии данных и модели. По сегментам раздели ошибки входной схемы, сдвиг признаков, распределение прогнозов и качество на примерах с известным исходом. Сопоставляй группы с одинаковой задержкой появления целевого значения.
+<a id="изменение-качества-модели"></a>
 
-При сигнале сначала проверь источник, полноту и состав потока. Сравни текущую и прежнюю версии на одних новых размеченных примерах. Определи условия наблюдения, исправления данных, возврата версии или переобучения. Без подтверждённых исходов отметь предел вывода о качестве.
+## Changes in model quality
+
+After release, record the reference period and the data and model versions. For each segment, distinguish input schema errors, feature drift, the prediction distribution and performance on examples with known outcomes. Compare groups with the same delay before labels become available.
+
+When a signal appears, first check the source, completeness and composition of the stream. Compare the current and previous versions on the same newly labeled examples. Define when to monitor, correct data, roll back or retrain. Without confirmed outcomes, state the limits of any conclusion about quality.

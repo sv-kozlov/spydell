@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from . import links, trace
+from .bundle_history import BUNDLE_LIMIT, history
 from .storage import _markdown_files, _regular
 from .resource_writer import MARK, write
 from .state import Project, StateError, identifier
@@ -138,35 +139,13 @@ def _matrix(path, entry, resources, outputs):
 
 def create(project, change, resources, matrix):
     identifier(change)
-    if not isinstance(resources, list) or not 1 <= len(resources) <= 30 or not all(isinstance(r, dict) for r in resources):
-        raise StateError('Нужен список от 1 до 30 ресурсов')
-    if not isinstance(matrix, list) or len(matrix) > 30:
+    if not isinstance(resources, list) or not 1 <= len(resources) <= BUNDLE_LIMIT or not all(isinstance(r, dict) for r in resources):
+        raise StateError(f'Нужен список от 1 до {BUNDLE_LIMIT} ресурсов')
+    if not isinstance(matrix, list) or len(matrix) > BUNDLE_LIMIT:
         raise StateError('Проверьте строки матрицы')
     root = project.planning
     with writing(root) as folder:
-        paths = _markdown_files(root, root / 'openspec') + _markdown_files(root, root / 'docs')
-        product = root / 'docs/product-map.md'
-        if product.is_file():
-            paths.append(_regular(root, 'docs/product-map.md'))
-        metadata = root / 'openspec/changes' / change / '.openspec.yaml'
-        if metadata.exists() or metadata.is_symlink():
-            paths.append(_regular(root, metadata.relative_to(root).as_posix()))
-        for config in ('openspec/config.yaml', 'openspec/config.yml'):
-            path = root / config
-            if path.exists() or path.is_symlink():
-                paths.append(_regular(root, config))
-        schema_dir = root / 'openspec/schemas'
-        if schema_dir.is_dir():
-            for schema in schema_dir.glob('*/schema.yaml'):
-                paths.append(_regular(root, schema.relative_to(root).as_posix()))
-        for resource in resources:
-            for ref in resource.get('references', []):
-                target = ref.get('target', '') if isinstance(ref, dict) else ''
-                if isinstance(target, str) and target and not target.startswith(('@', 'https://', 'http://')):
-                    paths.append(_regular(root, target.split('#', 1)[0]))
-        paths = sorted(set(paths))
-        if len(paths) > 20000 or sum(p.stat().st_size for p in paths) > 64_000_000:
-            raise StateError('История проекта слишком велика для набора')
+        paths = history(root, change, resources)
         originals = {p.relative_to(root).as_posix(): p.read_bytes() for p in paths}
         with tempfile.TemporaryDirectory(prefix='spydell-bundle-') as name:
             draft = Path(name).resolve()

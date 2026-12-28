@@ -34,18 +34,71 @@ def _lines(path, *, preserve_indent=False):
     return _visible_lines(path.read_text(encoding="utf-8"), preserve_indent=preserve_indent)
 
 
-def _visible_lines(body, *, preserve_indent=False, prose=False):
+def acceptance_lines(body):
+    """Keep inline IDs and proof links, but never treat code blocks as records."""
+    return _visible_lines(body, prose=True, inline_placeholder=None, skip_indented=True)
+
+
+_LIST_ITEM = re.compile(r"(?:[-+*]|[0-9]{1,9}[.)])( +|$)")
+_THEMATIC_BREAK = re.compile(r"(?:\* *){3,}|(?:- *){3,}")
+_FENCE = re.compile(r"```+|~~~+")
+
+
+def _list_content(line, indent, margins):
+    """Retain the content column of each active list item across blank lines."""
+    while margins[-1] > indent:
+        margins.pop()
+    start = indent
+    while start < margins[-1] + 4 and (item := _LIST_ITEM.match(line, start)):
+        if _THEMATIC_BREAK.fullmatch(line, start):
+            break
+        padding = len(item[1])
+        start = item.end()
+        if not padding or padding > 4:
+            # Empty items and indented code give the marker one space.
+            margins.append(start - padding + 1)
+            break
+        margins.append(start)
+    return start
+
+
+def _visible_lines(
+    body, *, preserve_indent=False, prose=False, inline_placeholder=" ", skip_indented=False
+):
     fence = None
+    margins = [0]
     comment = False
+
+    def replace(match):
+        nonlocal comment
+        if match[1]:
+            return match[0] if inline_placeholder is None else inline_placeholder
+        comment = not match[0].endswith("-->")
+        return " "
+
     for line, raw in enumerate(body.splitlines(), 1):
         text = raw.strip()
+        expanded = raw.expandtabs(4)
+        indent = len(expanded) - len(expanded.lstrip(" "))
         if fence:
-            if text.startswith(fence) and not text.strip(fence[0]):
-                fence = None
-            continue
-        if not comment:
-            if match := re.match(r"```+|~~~+", text):
-                fence = match[0]
+            marker, margin = fence
+            # Dedenting out of a list item ends even an unclosed example.
+            if not text or indent >= margin:
+                if indent < margin + 4 and text.startswith(marker) and not text.strip(marker[0]):
+                    fence = None
+                continue
+            fence = None
+        if not comment and text:
+            start = _list_content(expanded, indent, margins)
+            if skip_indented and start >= margins[-1] + 4:
+                continue
+            match = _FENCE.match(expanded, start)
+            if match and (match[0][0] != "`" or "`" not in expanded[match.end():]):
+                fence = match[0], margins[-1]
+                continue
+            # A list margin may delimit a fence, but cannot promote indented
+            # examples to standalone review fields or evidence records.
+            if skip_indented and indent >= 4:
                 continue
         if prose:
             # Only prose can open a comment. A literal <!-- in code is inert.
@@ -54,10 +107,7 @@ def _visible_lines(body, *, preserve_indent=False, prose=False):
                 if not end:
                     continue
                 comment = False
-            text = re.sub(r"(`+)[^`\n]*\1", " ", text)
-            text = re.sub(r"<!--.*?-->", " ", text)
-            text, start, _ = text.partition("<!--")
-            comment = bool(start)
+            text = re.sub(r"(`+)[^`\n]*\1|<!--.*?(?:-->|$)", replace, text)
             yield line, text.strip()
         elif comment or text.startswith("<!--"):
             comment = "-->" not in text
@@ -98,11 +148,25 @@ def _scenarios(directory, issues, *, headings):
     return by_title
 
 
+# Normalize only header cells so IDs, user text, evidence and column order survive.
+_LEGACY_COLUMNS = {
+    "сценарий": "scenario", "требование": "requirement", "возможность": "capability",
+    "путь возможности": "capability path", "путь": "path", "задачи": "tasks",
+    "где реализовано": "implementation", "тест": "test", "тест или qa": "test or qa",
+    "кейс": "case", "статус": "status", "доказательство": "evidence", "профиль": "profile",
+}
+
+
+def _column_name(text):
+    label = text.casefold()
+    return _LEGACY_COLUMNS.get(label, label)
+
+
 # Same table conventions as skills/spydell/scripts/check.py, with row locations.
-def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
+def _rows(path, issues, *, keys=("scenario",), lines=None):
     header = []
     if lines is None:
-        lines = list(_lines(path))
+        lines = list(acceptance_lines(path.read_text(encoding="utf-8")))
     for index, (line, text) in enumerate(lines):
         if not text.startswith("|"):
             continue
@@ -111,7 +175,7 @@ def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
             for cell in re.split(r"(?<!\\)\|", text.strip("|"))
         ]
         if index + 1 < len(lines) and re.fullmatch(r"\|[ :|\-]+", lines[index + 1][1]):
-            header = [cell.lower() for cell in cells]
+            header = [_column_name(cell) for cell in cells]
             continue
         if not set(keys).intersection(header) or all(
             set(c) <= set("-: ") for c in cells
@@ -125,15 +189,12 @@ def _rows(path, issues, *, keys=("scenario", "сценарий"), lines=None):
 
 
 def _resolve(row, by_title, location, issues, *, qa_targets=None):
-    title = row.get("сценарий", row.get("scenario", ""))
-    requirement = row.get("требование", row.get("requirement", ""))
+    title = row.get("scenario", "")
+    requirement = row.get("requirement", "")
     path = next(
         (
             row[key]
             for key in (
-                "возможность",
-                "путь возможности",
-                "путь",
                 "capability",
                 "capability path",
                 "path",
@@ -171,10 +232,14 @@ def _resolve(row, by_title, location, issues, *, qa_targets=None):
 class Trace:
     """Request-local source facts. Never store a readiness or evidence verdict."""
 
-    def __init__(self, directory):
+    def __init__(self, directory, *, matrix_text=None, qa_text=None, publication=None):
+        self.publication = publication
+        self.matrix_text = matrix_text
+        self.qa_text = qa_text
         self.directory = directory
         self.path = directory / "acceptance/spec-matrix.md"
         self.headings = {}
+        self.qa_targets = {}
         self._checks = {}
         self._reports = {}
 
@@ -202,7 +267,8 @@ class Trace:
     def _parsed(self):
         issues, rows = [], []
         if self.path.is_file():
-            for location, row in _rows(self.path, issues):
+            lines = list(acceptance_lines(self.matrix_text)) if self.matrix_text is not None else None
+            for location, row in _rows(self.path, issues, lines=lines):
                 rows.append((location, row, len(issues)))
         return rows, issues
 
@@ -238,7 +304,9 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
 
     covered = set()
     links = defaultdict(dict)
+    has_rows = False
     for location, row in index.rows(issues):
+        has_rows = True
         item = _resolve(row, by_title, location, issues)
         if item and collect is not None:
             collect[item].append((location, row))
@@ -254,6 +322,8 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
             covered.add(item)
             for case in re.findall(r"\bQ(?:A-)?[0-9]+\b", test):
                 links[case][item] = location
+    if by_title and not has_rows:
+        issues.append("spec-matrix.md — строки не распознаны. Проверьте столбец Scenario и заполнение таблицы")
     for scenarios in by_title.values():
         for item in scenarios:
             if item not in covered:
@@ -263,8 +333,11 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
 
     plan = directory / "acceptance/qa-plan.md"
     cases = set()
+    has_case_ids = False
     if plan.is_file():
-        for location, row in _rows(plan, issues):
+        body = index.qa_text if index.qa_text is not None else plan.read_text(encoding="utf-8")
+        lines = list(acceptance_lines(body))
+        for location, row in _rows(plan, issues, lines=lines):
             case = row.get("id", "")
             if case and not re.fullmatch(r"Q(?:A-)?[0-9]+", case):
                 issues.append(f"{location}: ID кейса должен иметь формат Q01 или QA-1: «{case}»")
@@ -273,13 +346,21 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
                 issues.append(f"{location}: пустой или повторный ID проверки «{case}»")
                 continue
             cases.add(case)
-            _resolve(
+            target = _resolve(
                 row,
                 by_title,
                 f"{location} ({case})",
                 issues,
                 qa_targets=links.get(case, {}),
             )
+            if target:
+                index.qa_targets[case] = target
+        # ID also occurs in author notes outside the Cases table.
+        if not cases and not links:
+            has_case_ids = any(CASE.fullmatch(row["id"]) for _, row in _rows(plan, [], keys=("id",), lines=lines))
+    if (links or has_case_ids) and not cases:
+        issues.append("qa-plan.md — проверки не распознаны. Проверьте столбцы ID и Scenario"
+                      if plan.is_file() else "Нет acceptance/qa-plan.md")
     for case, targets in links.items():
         if case not in cases:
             issues.append(
@@ -297,7 +378,7 @@ CASE = re.compile(r"\bQ(?:A-)?[0-9]+\b")
 def test_name(row):
     return "; ".join(
         row[k].strip(" —-")
-        for k in ("тест", "test", "qa", "тест или qa", "test or qa")
+        for k in ("test", "qa", "test or qa")
         if row.get(k, "").strip(" —-")
     )
 
@@ -343,7 +424,7 @@ def _structured(path):
 
 
 def _legacy(path, name, issues):
-    lines = list(_lines(path))
+    lines = list(acceptance_lines(path.read_text(encoding="utf-8")))
 
     def field(pattern):
         values = [
@@ -354,15 +435,15 @@ def _legacy(path, name, issues):
         return values[0] if len(values) == 1 else ""
 
     rows = []
-    for pos, row in _rows(path, issues, keys=("статус", "status"), lines=lines):
-        case = row.get("id", row.get("кейс", ""))
+    for pos, row in _rows(path, issues, keys=("status",), lines=lines):
+        case = row.get("id", row.get("case", ""))
         if case:
             rows.append(
                 (
                     name + ":" + pos.rsplit(":", 1)[1],
                     case,
-                    row.get("статус", row.get("status", "")),
-                    row.get("доказательство", row.get("evidence", "")),
+                    row.get("status", ""),
+                    row.get("evidence", ""),
                 )
             )
     return (
@@ -390,12 +471,16 @@ def check_status(value):
     return "missing" if label == "missing" else "unknown"
 
 
-def results(directory, version, required, build=None, *, index=None):
+def results(directory, version, required, build=None, *, index=None, details=None):
     """Match the entire matrix before selecting rows for display."""
     index = index or Trace(directory)
     issues, sources, records = [], {}, {}
     if not required:
         issues.append("Нет проверок в матрице")
+    if (directory / "acceptance/testing.yaml").exists():
+        if not index.publication:
+            return {}, {}, [*issues, "Нет источника для проверки публикации v2"]
+        return index.publication(version, required, build, issues, details)
     structured = (directory / RESULTS).is_file()
     if structured and any((directory / name).exists() for name in (TECHNICAL, QA)):
         issues.append("Смешаны results.json и отчёты Markdown. Выберите один источник.")
@@ -446,7 +531,7 @@ def results(directory, version, required, build=None, *, index=None):
     return sources, records, issues
 
 
-def evidence(directory: Path, version: str, build=None, *, index=None) -> list[str]:
+def evidence(directory: Path, version: str, build=None, *, index=None, details=None, observations=None) -> list[str]:
     """Cross-check a reported run independently of the planning matrix."""
     index = index or Trace(directory)
     if not index.path.is_file():
@@ -459,4 +544,8 @@ def evidence(directory: Path, version: str, build=None, *, index=None) -> list[s
             f"acceptance/{source} — уточнить смешанную проверку {label}"
             for label in notes
         )
-    return issues + results(directory, version, required, build, index=index)[2]
+    sources, rows, errors = results(directory, version, required, build, index=index, details=details)
+    if observations is not None:
+        observations.update({key: rows.get(key, {"source": source, "status": "missing"})
+                             for key, source in required.items()})
+    return issues + errors

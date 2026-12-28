@@ -1,58 +1,58 @@
-# Подробный уровень: требования, интерфейс, RFC
+# Detailed level: requirements, interface and RFC
 
-Читай, когда включён подробный уровень (строка в AGENTS.md проекта или просьба), когда ведущий передал задачу
-с пометкой «читай подробный уровень» или когда одни и те же ворота провалились дважды.
+Read this when the project’s AGENTS.md or a request enables the detailed level, when the lead delegates a task
+marked “read the detailed level”, or when the same gate fails twice.
 
-## Требования
+## Requirements
 
-- Классифицируй кандидата: потребность, пользовательский результат, функциональное обязательство, качество,
-  ограничение, данные или измерение.
-- Наблюдение или корреляция — не доказательство причины.
-- В таблице решений проверь пересечения условий, пропуски и противоречащие исключения.
+- Classify each candidate as a need, user outcome, functional obligation, quality attribute,
+  constraint, data or measurement.
+- An observation or correlation alone cannot establish cause.
+- Check decision tables for overlapping conditions, gaps and conflicting exceptions.
 
-## Интерфейс
+## Interface
 
-- Состояния: обычное, загрузка, пустой результат, отказ, валидация, недостаток прав, частичный результат, успех,
-  восстановление. Сохранение и возобновление, повторная отправка, отмена, потеря соединения — где релевантны.
-- Доступность: клавиатурный путь, фокус, подписи, сообщения о состоянии и ошибках. Сертификацию по чек-листу не заявляй.
-- Многошаговый путь: точки входа и остановки, обязательные данные, момент валидации, прогресс, подтверждение результата.
-- Юзабилити: наблюдаемое препятствие с воспроизводимым сценарием — дефект; гипотеза о поведении людей — вопрос исследования.
-- Матрица состояний — не предписание frontend state management.
+- Cover normal operation, loading, empty results, failure, validation, insufficient permissions, partial results, success and
+  recovery. Include saving and resuming, resubmission, cancellation and connection loss where relevant.
+- Check keyboard navigation, focus, labels, status messages and errors for accessibility. A checklist cannot establish certification.
+- For a multi-step journey, identify entry and stopping points, required data, validation timing, progress and confirmation of the outcome.
+- For usability, treat an observable obstacle with a reproducible scenario as a defect. Treat a hypothesis about human behavior as a research question.
+- A state matrix leaves the choice of frontend state management open.
 
-## Зависимости
+## Dependencies
 
-- Обещанный срок отделяй от предположения.
-- Риск ещё может возникнуть, проблема уже наблюдается; у них разные следующие действия.
-- После изменения решения проверь также UI, интеграции, совместимость, данные, эксплуатацию и измерение эффекта.
+- Distinguish a promised date from an estimate.
+- A risk may still materialize. A problem is already observable. They require different next actions.
+- After a decision changes, also check the UI, integrations, compatibility, data, operations and impact measurement.
 
-## Спорная гипотеза
+## Disputed hypothesis
 
-Симптом и свидетельство, сегмент и ситуация, предполагаемая причина, конкурирующее объяснение,
-изменение → поведение → результат, необходимые условия, опровергающее наблюдение, самая дешёвая проверка, следующее
-решение. Гипотеза эффекта не становится MUST-требованием из-за убедительной формулировки.
+Record the symptom and evidence, segment and situation, proposed cause, competing explanation,
+change → behavior → outcome, necessary conditions, disconfirming observation, cheapest test and next
+decision. Persuasive wording alone cannot turn an impact hypothesis into a MUST requirement.
 
-## Конфликт интересов
+## Conflict of interest
 
-Различай, кто испытывает последствия, кто знает факты и кто вправе решать. Отметь отсутствующий голос или неизвестного
-владельца; согласующих не выдумывай.
+Distinguish who experiences the consequences, who knows the facts and who has decision authority. Flag any missing perspective or unknown
+owner. Never invent approvers.
 
 ## RFC
 
-Помимо проблемы, целей и альтернатив: не-цели, ограничения, инварианты; архитектура и границы компонентов; интерфейсы,
-контракты, схемы и жизненный цикл данных; состояния, конкурентность, идемпотентность, ошибки; безопасность,
-конфиденциальность, угрозы; производительность и масштабирование; наблюдаемость и эксплуатация; совместимость
-и версионность; миграция, поэтапное включение, остановка, откат; стратегия тестирования; стоимость жизненного цикла,
-владельцы, нерешённые вопросы; готовность каждого уровня — компонент, модуль, процесс, интегрированная система.
+Alongside the problem, goals and alternatives, cover non-goals, constraints and invariants. Describe architecture and component boundaries, interfaces,
+contracts, schemas and data lifecycle. Cover states, concurrency, idempotency, errors, security,
+privacy, threats, performance, scaling, observability, operations, compatibility
+and versioning. Address migration, phased rollout, stopping, rollback, testing strategy, lifecycle cost,
+owners, open questions and readiness at each level — component, module, process and integrated system.
 
-Для мутации данных — точная последовательность действий, границы атомарности, источник каждого решающего чтения,
-побочные эффекты штатных API, прямых записей и кэшей, явно сохранённые данные. Несколько допустимых путей сравни
-по инвариантам до выбора. Полнота профиля растёт с радиусом поражения и необратимостью.
+For data mutations, describe the exact sequence of actions, atomicity boundaries, source of each decisive read,
+side effects of standard APIs, direct writes and caches, and the data explicitly persisted. If several paths are valid, compare them
+against the invariants before choosing. Increase coverage as potential impact and irreversibility grow.
 
-## Категории требований
+## Requirement categories
 
-Включай только релевантные: стороны, пользователи и сценарии; цели и результаты; функциональные требования; качество
-(надёжность, производительность, масштабирование, безопасность, конфиденциальность, доступность, сопровождаемость,
-наблюдаемость); данные, интерфейсы, совместимость, интеграции; правовые, организационные, временные и бюджетные
-ограничения; зависимости, переход и вывод из эксплуатации; приёмка и способ проверки; приоритет, владелец, состояние
-решения; явно исключённое. Требование однозначно, необходимо, согласовано, реализуемо, проверяемо и прослеживается
-до потребности или риска; реализацию не навязывает.
+Include only relevant categories. Consider stakeholders, users and scenarios, goals and outcomes, functional requirements and quality
+(reliability, performance, scalability, security, privacy, availability, maintainability,
+observability). Cover data, interfaces, compatibility, integrations, legal, organizational, time and budget
+constraints, dependencies, migration and decommissioning. Include acceptance and verification method, priority, owner, decision
+state and explicit exclusions. Each requirement must be unambiguous, necessary, agreed, feasible, verifiable and traceable
+to a need or risk. Leave implementation choices open.

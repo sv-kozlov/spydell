@@ -20,6 +20,21 @@ ROW = "| {path} | K1 Экспорт | Запись | test_export |\n"
 
 
 class TraceTests(unittest.TestCase):
+    def test_list_examples_are_not_matrix_rows_or_results(self):
+        from spydell import trace
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "acceptance.md"
+            path.write_text("1. ~~~md\n   | ID | Status | Evidence |\n   |---|---|---|\n"
+                            "   | hidden | passed | example |\n   ~~~\n\n"
+                            "| ID | Status | Evidence |\n|---|---|---|\n| real | passed | observed |\n")
+            self.assertEqual([row[1] for row in trace._legacy(path, path.name, [])[2]], ["real"])
+            path.write_text("- ```md\n  " + (HEADER + ROW.format(path="example")).replace("\n", "\n  ")
+                            + "```\n\n" + HEADER + ROW.format(path="real"))
+            rows = list(trace._rows(path, []))
+            self.assertEqual(len(rows), 1)
+            self.assertIn("real", rows[0][1].values())
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

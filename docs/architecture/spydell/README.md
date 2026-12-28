@@ -12,3 +12,13 @@ python3 skills/spydell-architecture/scripts/generate.py --model docs/architectur
 ```
 
 Команда `--check` выявляет расхождения производных файлов с моделью. Границу между редакторами и файловыми операциями и циклы импортов дополнительно проверяет [автотест](../../../tests/test_assignment_pipeline.py).
+
+## Представления для дашборда
+
+[Области](views/index.mmd) и [подготовка поручения](views/detail_workflow.mmd) — экспорт LikeC4. Обновляйте его после пересборки модели из корня проекта.
+
+```sh
+likec4 gen mermaid -o docs/architecture/spydell/views docs/architecture/spydell/generated/likec4
+```
+
+В `spydell dashboard` откройте «Документы» → «Схемы и изображения». Дашборд строит SVG из экспорта локально. Правки вносите в [модель](model.arch).

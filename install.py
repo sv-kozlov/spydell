@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -122,13 +123,14 @@ def check_library(skills):
         if index.count(f"]({link})") != 1 or not (methods / link).is_file():
             raise ValueError(f"Missing or ambiguous method: {method}")
     metrics = (methods / "metrics.md").read_text(encoding="utf-8")
-    tree = metrics.partition("## Дерево метрик")[2].split("\n## ", 1)[0]
+    tree = re.search(r"^## (?:Metric tree|Дерево метрик)\n(.*?)(?=^## |\Z)", metrics, re.M | re.S)
     fields = "evaluator/references/detailed/product-metrics.md"
-    if f"]({fields})" not in tree:
+    if not tree or f"]({fields})" not in tree[1]:
         raise ValueError("Missing metric definition link")
     definition = (methods / fields).read_text(encoding="utf-8").casefold()
-    for term in ("формул", "знаменател", "окно измерения"):
-        if term not in definition:
+    for term, legacy in (("formula", "формул"), ("denominator", "знаменател"),
+                         ("measurement window", "окно измерения")):
+        if term not in definition and legacy not in definition:
             raise ValueError(f"Incomplete metric definition: {term}")
     for page in methods.rglob("*.md"):
         for link in re.findall(r"\]\(([^)#\s]+)", page.read_text(encoding="utf-8")):
@@ -241,7 +243,50 @@ def restore_plan(args, candidates):
     return result
 
 
+def portable_skill(source, staging):
+    """Keep local manuals in the same backup and rollback unit as the main skill."""
+    entry = source / "SKILL.md"
+    if source.is_symlink() or entry.is_symlink():
+        raise ValueError(f"Symbolic link in source skill: {source}")
+    if source.name != "spydell" and "](../../docs/reader.md" not in entry.read_text(encoding="utf-8"):
+        return source
+    target = staging / source.name
+    shutil.copytree(source, target, symlinks=True)
+    tree_hashes(target)  # Reject links before rewriting any staged file.
+    if source.name == "spydell":
+        manuals = target / "docs"
+        manuals.mkdir()
+        testing = sorted(p.name for p in (ROOT / "docs").glob("testing*.md"))
+        for name in ("reader.md", "mcp-access.md", "review.md", "dashboard-data.md", *testing):
+            original = ROOT / "docs" / name
+            if original.resolve() != original or not original.is_file():
+                raise ValueError(f"Missing or linked manual: {original}")
+            text = original.read_text(encoding="utf-8").replace("](../skills/", "](../../")
+            # Source-only references are not part of an offline skills installation.
+            text = re.sub(r"\[([^]\n]+)\]\((\.\./INSTALL\.md|\.\./evals/[^)]+|experience\.md|"
+                          r"architecture/spydell/README\.md|product-map\.md|\.\./(?:tests|spydell)/[^)]+)[^)]*\)",
+                          r"\1 (в исходниках `\2`)", text)
+            (manuals / name).write_text(text, encoding="utf-8")
+        for folder in ("assets", "references"):
+            for file in (target / folder).glob("*.md"):
+                text = file.read_text(encoding="utf-8")
+                local = re.sub(r"\]\(\.\./\.\./\.\./docs/((?:reader|review|dashboard-data)\.md)", r"](../docs/\1", text)
+                if local != text:
+                    file.write_text(local, encoding="utf-8")
+    else:
+        file = target / "SKILL.md"
+        text = file.read_text(encoding="utf-8").replace("](../../docs/reader.md", "](../spydell/docs/reader.md")
+        text = text.replace("](../../docs/testing", "](../spydell/docs/testing")
+        file.write_text(text, encoding="utf-8")
+    return target
+
+
 def main():
+    with tempfile.TemporaryDirectory(prefix="spydell-stage-") as staging:
+        _install(Path(staging))
+
+
+def _install(staging):
     """Build an install plan, back up changed targets, and apply it."""
     parser = argparse.ArgumentParser(description=__doc__)
     default_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
@@ -275,7 +320,7 @@ def main():
         if not args.restore:
             candidates.extend(retirements(args))
         for entrypoint in sorted((ROOT / "skills").glob("*/SKILL.md")):
-            source = entrypoint.parent
+            source = entrypoint.parent if args.restore else portable_skill(entrypoint.parent, staging)
             candidates.append((source, args.skills_dir.expanduser().absolute() / source.name, f"skills/{source.name}"))
     if args.user_schema:
         for schema_source in schema_sources:

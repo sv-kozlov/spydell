@@ -10,14 +10,31 @@ from dataclasses import dataclass
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
-from .assignments import ACTIONS, PROFILES, SPECIALISTS
+from .assignments import ACTIONS, PROFILES, SPECIALISTS, instruction_paths
 from .formats import decode_json
+from . import mcp_access, mcp_delivery
+from .mcp_hints import reserve
 from .self_check import SelfCheck
 from .observations import ObservationCheck, PlanContext
 
 
 def _json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def _interview_review(answer):
+    """Return lexical signals for the CLI result, never a correctness verdict."""
+    if not answer or not answer.strip():
+        return None
+    from .api import question_plan
+
+    prefix = answer[:20000]
+    if not prefix.strip():
+        return {"scope": "lexical_only", "signals": [], "truncated": True}
+    result = question_plan.plan({"review": {"draft": prefix}})["review"]
+    if len(answer) > 20000:
+        result["truncated"] = True
+    return result if result["signals"] or result.get("truncated") else None
 
 
 def _shared_context(context, documents):
@@ -50,6 +67,8 @@ def _turn_text(payload, prompt, observations):
     route = context.pop("assignment")
     revision = context.pop("revision", None)
     parts = ["Назначение Spydell (assignment):\n" + _json(route)]
+    if "spydell-interviewer" in route.get("required_skills", []):
+        parts.append("Локальные сигналы готового ответа проверит клиент; не вызывай их повторно. Смысл проверь сам.")
     if observations:
         parts.append(observations.instruction())
         if observations.docs:
@@ -112,9 +131,7 @@ def _paths(a):
             a.get("skill") != ACTIONS[action][0] or skills[0] != a["skill"] or
             not set(skills[1:]) <= set(SPECIALISTS) or not set(profiles) <= PROFILES.keys()):
         raise ValueError("Неверный состав поручения")
-    return [f"{s}/SKILL.md" for s in skills] + [
-        f"spydell/references/profiles-{p}.md" for p in profiles
-    ]
+    return list(instruction_paths(skills, profiles))
 
 
 @dataclass(frozen=True)
@@ -124,6 +141,7 @@ class _Request:
     check: dict | None
     facts: dict | None
     planning: bool
+    target: str | None
 
     @property
     def local(self):
@@ -134,6 +152,9 @@ def _options(request, writable):
     """Normalize once, before choosing whether to open a Codex session."""
     opts = dict(request)
     action = opts.get("action")
+    if "step" in opts and (opts.get("operation", "handoff") != "handoff" or opts["step"] is None):
+        raise ValueError("invalid_arguments: ask source=catalog")
+    target = mcp_delivery.step_for(action, opts.pop("step", None))
     if writable and action != "implement":
         raise ValueError("Запись доступна только для implement")
     if "self_check" in opts and (not writable or not isinstance(opts["self_check"], dict)):
@@ -159,7 +180,7 @@ def _options(request, writable):
                               "goal", "criterion", "constraints", "build", "restore_context"}):
         raise ValueError("Нужны параметры context или handoff с действием и целью")
     opts["operation"] = "handoff"
-    return _Request(opts, prompt, check, facts, planning)
+    return _Request(opts, prompt, check, facts, planning, target)
 
 
 def _local_turn(reader, request):
@@ -309,31 +330,50 @@ class Harness:
         elif job.facts is not None:
             observations = ObservationCheck(reader.project.root, job.facts, self.provided)
         payload, receipt = self.prepare(view)
-        text = _turn_text(payload, prompt, observations)
-        params = dict(threadId=self.thread, effort="medium", input=[dict(type="text", text=text)])
-        if job.planning and not observations._current():
-            raise ValueError("Материалы плана изменились до старта")
-        if self.writable:
-            guard()
-        started = self.rpc.request("turn/start", params)
-        result = self._finish(started["turn"]["id"], on_item, final_only=bool(observations))
-        if not result["compacted"]:
-            self.confirm(view, receipt)
-            if view.get("mode") != "unchanged":
-                self.bindings = dict(rows=view.get("rows", []), places=view.get("places", {}))
+        project = reader.project
+        policy = mcp_access.load(project)
+        with reserve(policy.scope, self.thread, opts["recipient"],
+                     roots=(project.root, project.planning)) as delivery:
+            payload = mcp_delivery.attach(payload, job.target, policy, delivery,
+                                          restore=opts.get("restore_context", False))
+            text = _turn_text(payload, prompt, observations)
+            params = dict(threadId=self.thread, effort="medium", input=[dict(type="text", text=text)])
+            if job.planning and not observations._current():
+                raise ValueError("Материалы плана изменились до старта")
+            if self.writable:
+                guard()
+            if payload.get("hints") and mcp_access.load(project).version != policy.version:
+                raise ValueError("Права на подсказки изменились до старта")
+
+            def completed(item):
+                mcp_delivery.receive_page(delivery, item, policy)
+                if on_item:
+                    on_item(item)
+
+            started = self.rpc.request("turn/start", params)
+            result = self._finish(started["turn"]["id"], completed, final_only=bool(observations))
+            if not result["compacted"]:
+                self.confirm(view, receipt)
+                if not delivery.confirm() and delivery.reason == "history_unavailable":
+                    receipt["hint_issue"] = delivery.reason
+                if view.get("mode") != "unchanged":
+                    self.bindings = dict(rows=view.get("rows", []), places=view.get("places", {}))
         if check:
             result["self_check"] = check.run(self.rpc)
         if observations:
             result.update(observations.evaluate(result["answer"]))
             if not result["compacted"]:
                 self.provided.update(observations.hashes)
+        if "spydell-interviewer" in view["assignment"].get("required_skills", []):
+            if review := _interview_review(result["answer"]):
+                result["interview_review"] = review
         return dict(result, delivery=receipt, version=view["version"], mode=view["mode"],
                     delivery_ok=not result["compacted"] and not result["rereads"], authorized=False)
 
 
 @contextmanager
 def session(project, model=None, writable=False):
-    """Own a fresh ephemeral thread. Closing it discards all delivery receipts."""
+    """Own a fresh ephemeral thread. Instruction receipts expire with it. Command marks remain scoped to it."""
     with subprocess.Popen(["codex", "app-server"], cwd=project.root, text=True,
                           env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:

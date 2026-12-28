@@ -35,6 +35,16 @@ class QuestionResourcesTests(unittest.TestCase):
         self.assertIn('Следующий свободный номер — 57', text)
         self.assertLess(text.index('### R4_Q56'), text.index('## История'))
 
+    def test_frontier_in_the_skill_template(self):
+        guide = Path(__file__).resolve().parents[1] / 'skills/spydell/references/artifacts.md'
+        template = guide.read_text().split('```markdown\n', 1)[1].split('```', 1)[0]
+        self.map.write_text(template)
+        question = 'Какой результат ожидается?'
+        record(self.project, self.name, question)
+        text = self.map.read_text()
+        self.assertIn(question, text.split('## Open frontier')[1].split('## Still undefined')[0])
+        self.assertNotIn('## Открытые вопросы', text)
+
     def test_parallel_writers_get_distinct_numbers(self):
         with concurrent.futures.ProcessPoolExecutor(max_workers=4) as pool:
             jobs = [pool.submit(allocate, str(self.root), f'Вопрос {i}?') for i in range(6)]
@@ -82,7 +92,8 @@ class QuestionResourcesTests(unittest.TestCase):
         self.map.write_text('# Project\n\n## История\nРешение №54.\n')
         result = record(self.project, self.name, 'Что нужно?')
         self.assertEqual(result['number'], 55)
-        self.assertIn('## Открытые вопросы', self.map.read_text())
+        self.assertIn('## Open frontier', self.map.read_text())
+        self.assertIn('**Status:** prepared.', self.map.read_text())
         self.assertFalse(record(self.project, self.name, 'Что нужно?')['created'])
         with self.assertRaises(StateError):
             record(self.project, '../outside.md', 'Вопрос?')

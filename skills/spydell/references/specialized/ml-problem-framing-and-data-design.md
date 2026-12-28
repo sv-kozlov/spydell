@@ -1,11 +1,11 @@
-# Постановка задачи ML и выборка
+# ML problem framing and sampling
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Нужно решить, полезна ли модель и на каких данных это можно проверить.
+You need to decide whether a model helps and which data can demonstrate that.
 
-Укажи решение, момент прогноза, единицу наблюдения, горизонт и способ получить целевое значение. Оцени цену ошибок каждого вида и задай базовый вариант без модели. Опиши происхождение, допустимые границы, пропуски и задержку разметки. Раздели данные по объектам и времени с учётом будущего применения.
+Specify the decision, prediction time, unit of observation, horizon, and how to obtain the target value. Estimate the cost of each error type and define a baseline without a model. Describe data provenance, valid ranges, missing values, and labeling delays. Split by entity and time to reflect future use.
 
-**Проверка.** Сопоставь базовый вариант и кандидата на одинаковых входах. Покажи качество по значимым группам, долю непригодных примеров и случаи отказа. Если данных для важной группы нет, ограничь область вывода. См. [проверку признаков](../methods/models.md).
+**Check.** Compare the baseline and candidate on identical inputs. Report performance across relevant groups, the proportion of unusable examples, and failure cases. If an important group lacks data, limit the scope of the conclusion. See [feature checks](../methods/models.md).
 
-[Примеры и контрпримеры](examples/ml-problem-framing-and-data-design.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/ml-problem-framing-and-data-design.md) from the source materials. Check assumptions and library versions against the project.

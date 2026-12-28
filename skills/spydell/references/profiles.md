@@ -1,26 +1,26 @@
-# Профили работы
+# Work profiles
 
-Назови результат, кто его получает, что меняется и где заканчивается поручение. Выбери профиль по последствиям, независимо от репозитория, глубины и этапа. Открой только нужные ветви.
+State the outcome, who receives it, what changes and where the assignment ends. Select a profile by the consequences of the change, regardless of repository, depth or stage. Open only the relevant branches.
 
-- [Пользовательский](profiles-user.md) — человек взаимодействует с продуктом, включая диалог без экрана.
-- [Системный](profiles-system.md) — меняется работа службы, обработчика или инфраструктуры. Внутреннюю функцию без новых внешних обязательств проверяй здесь.
-- [Контрактный](profiles-contract.md) — сам интерфейс является результатом, меняются внешние обязательства, затронуты независимо обновляемые участники либо нужно решение о совместимости.
+- [User](profiles-user.md) — a person interacts with the product, including conversations without a screen.
+- [System](profiles-system.md) — a service, handler or infrastructure changes behavior. Check internal functionality here when there are no new external commitments.
+- [Contract](profiles-contract.md) — the interface itself is the deliverable, external commitments change, participants can upgrade independently or a compatibility decision is needed.
 
-В каждом профиле сохрани источники, версии и критерии при переходе между этапами. При исследовании установи факты и открытые решения. Для спецификации выбери проверки по риску до технического дизайна, подготовь только заказанный материал. При реализации меняй только порученную часть, при проверке сопоставь условия с наблюдениями на нужной версии. Профиль не даёт разрешения на следующее действие.
+Carry sources, versions and criteria through each stage for every profile. During exploration, establish the facts and identify pending decisions. When specifying the work, choose checks by risk before technical design and prepare only the requested material. Implement only the assigned part. During verification, compare conditions with observations on the required version. A profile grants no authority to take the next action.
 
-Содержание документа — по [профилям документов](profiles-documents.md), место — по [правилам проекта](artifacts.md).
-При вопросе о границах, изменении ответственности, связей или проверке ограничений обратись к [spydell-architecture](../../spydell-architecture/SKILL.md) в рамках того же сценария и действия. Для одного запроса это может быть адрес вызова с экрана, путь через шлюз или публичная операция.
+Use [document profiles](profiles-documents.md) for content and [project rules](artifacts.md) for placement.
+For questions about boundaries, changes to responsibilities or connections, or checks on constraints, you must consult [spydell-architecture](../../spydell-architecture/SKILL.md) within the same scenario and action. For one request, the relevant boundary might be the endpoint a screen calls, the route through a gateway or a public operation.
 
-## Один результат в нескольких профилях
+## One outcome across multiple profiles
 
-В существующем обзоре свяжи части ссылками, укажи владельцев, смысл границы, одну версию договора для сторон, зависимость интеграции и общий критерий. Для короткой работы достаточно ответа. В разных репозиториях используй [правила координации](multi-repo.md).
+In the existing overview, link the parts and identify their owners, what the boundary means, the contract version both sides use, the integration dependency and the shared criterion. A reply is enough for a short task. Across repositories, follow the [coordination rules](multi-repo.md).
 
-Веди раздельно обсуждения, разделы и задачи. С владельцем пути решай, что человек видит и может сделать. Техническое ограничение объясни через последствие со ссылкой. С владельцем сервиса опирайся на принятый путь. Формат и обязательства сторон согласуй в договоре. Если поручена одна часть, обозначь допущение о соседней без постановки её задач.
+Keep discussions, sections and tasks separate. Agree with the journey owner on what the user sees and can do. Explain a technical constraint through its consequences and link to it. Use the accepted journey when working with the service owner. Agree on the format and each party's obligations in the contract. When assigned only one part, state assumptions about adjacent work without creating tasks for it.
 
-Для приёмки проверь и каждую часть, и совместный исход на согласованных версиях. Если общий случай не пройден, покажи связанные задачи, нарушенное условие или пробел, сохрани независимые подтверждения. [Пример S03](profiles-s03.md).
+For acceptance, check each part and the combined outcome on the agreed versions. If the combined scenario fails or remains unverified, show the related tasks and the unmet condition or evidence gap. Keep independent confirmations. See [example S03](profiles-s03.md).
 
-## Смена охвата или сессии
+## Changes in scope or session
 
-Сохрани в текущем обзоре или ответе ссылки на принятые материалы. При продолжении по ним восстанови для каждой части профиль, последнее согласование, версию, открытые проверки и следующее решение. Сверь с текущим поручением. При новых фактах объясни изменение охвата, пересмотри только зависимые решения и проверки. Лишние шаги сними с обоснованием, сохрани утверждённые материалы и проверку совместимости.
+Keep links to accepted materials in the current overview or reply. When resuming, use them to recover each part's profile, latest agreement, version, outstanding checks and next decision. Check these against the current assignment. When new facts emerge, explain the change of scope and reconsider only the decisions and checks that depend on those facts. Explain any steps you remove. Preserve approved materials and the compatibility check.
 
-Например, при анализе службы обнаружилась задержка подтверждения. Обозначь зависимость от пользовательского профиля. Выбор доступных в ожидании действий верни владельцу через ведущего. До решения оставь зависимую часть открытой. Новая сессия продолжает с этой развилки.
+For example, a service analysis reveals a delay in confirmation. Flag the dependency on the user profile. Through the lead, ask the owner to decide which actions are available while waiting. Keep the affected part open pending that decision. Resume at this decision in the next session.

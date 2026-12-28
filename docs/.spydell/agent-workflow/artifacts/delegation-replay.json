@@ -1,0 +1,345 @@
+{
+  "source": "04cf922",
+  "new_model_calls": 0,
+  "saved_attempts": 11,
+  "current_review_rejections": {
+    "external": 18,
+    "internal": 18
+  },
+  "batches": {
+    "before-savant": {
+      "source": "savant-deepseek-pi-read.json",
+      "attempts": [
+        {
+          "name": "before-savant-strict",
+          "status": "passed",
+          "next": "accepted",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass"
+          },
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-savant-wave",
+          "status": "length",
+          "next": "continue",
+          "normalized": null,
+          "tests": {},
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-savant-wave-second",
+          "status": "passed",
+          "next": "accepted",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass"
+          },
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-savant-markdown",
+          "status": "length",
+          "next": "split",
+          "normalized": null,
+          "tests": {},
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-savant-markdown-second",
+          "status": "length",
+          "next": "stop",
+          "normalized": null,
+          "tests": {},
+          "missing": [],
+          "repeats": 0
+        }
+      ],
+      "automatic": {
+        "tasks": 3,
+        "accepted": 2,
+        "accepted_without_edits": 2,
+        "manual_edits": 0,
+        "retries": 2,
+        "automatic_share_of_accepted": 1.0,
+        "automatic_share_of_tasks": 0.6666666666666666,
+        "repeats": 0,
+        "denied": 15,
+        "executor": {
+          "input": 56330,
+          "output": 28866,
+          "cacheRead": 63872,
+          "cacheWrite": 0,
+          "totalTokens": 149068,
+          "uncached": 85196,
+          "per_accepted": {
+            "totalTokens": 74534.0,
+            "uncached": 42598.0
+          }
+        },
+        "leader": {
+          "input": 4566,
+          "output": 1484,
+          "cacheRead": 1783163,
+          "cacheWrite": 0,
+          "totalTokens": 1789213,
+          "uncached": 6050,
+          "per_accepted": {
+            "totalTokens": 894606.5,
+            "uncached": 3025.0
+          }
+        },
+        "complete": true,
+        "authorized": false,
+        "model_called": false
+      }
+    },
+    "before-deepseek": {
+      "source": "savant-deepseek-pi-read.json",
+      "attempts": [
+        {
+          "name": "before-deepseek-strict",
+          "status": "passed",
+          "next": "accepted",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass"
+          },
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-deepseek-wave",
+          "status": "test_failed",
+          "next": "repair",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "fail"
+          },
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-deepseek-markdown",
+          "status": "length",
+          "next": "continue",
+          "normalized": null,
+          "tests": {},
+          "missing": [],
+          "repeats": 0
+        },
+        {
+          "name": "before-deepseek-markdown-second",
+          "status": "test_failed",
+          "next": "stop",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass",
+            "t2": "pass",
+            "t3": "pass",
+            "t4": "fail"
+          },
+          "missing": [],
+          "repeats": 0
+        }
+      ],
+      "automatic": {
+        "tasks": 3,
+        "accepted": 1,
+        "accepted_without_edits": 1,
+        "manual_edits": 0,
+        "retries": 1,
+        "automatic_share_of_accepted": 1.0,
+        "automatic_share_of_tasks": 0.3333333333333333,
+        "repeats": 0,
+        "denied": 8,
+        "executor": {
+          "input": 47740,
+          "output": 17314,
+          "cacheRead": 39936,
+          "cacheWrite": 0,
+          "totalTokens": 104990,
+          "uncached": 65054,
+          "per_accepted": {
+            "totalTokens": 104990.0,
+            "uncached": 65054.0
+          }
+        },
+        "leader": {
+          "input": 4345,
+          "output": 1786,
+          "cacheRead": 1442771,
+          "cacheWrite": 0,
+          "totalTokens": 1448902,
+          "uncached": 6131,
+          "per_accepted": {
+            "totalTokens": 1448902.0,
+            "uncached": 6131.0
+          }
+        },
+        "complete": true,
+        "authorized": false,
+        "model_called": false
+      },
+      "including_saved_edits": {
+        "tasks": 3,
+        "accepted": 3,
+        "accepted_without_edits": 1,
+        "manual_edits": 2,
+        "retries": 1,
+        "automatic_share_of_accepted": 0.3333333333333333,
+        "automatic_share_of_tasks": 0.3333333333333333,
+        "repeats": 0,
+        "denied": 8,
+        "executor": {
+          "input": 47740,
+          "output": 17314,
+          "cacheRead": 39936,
+          "cacheWrite": 0,
+          "totalTokens": 104990,
+          "uncached": 65054,
+          "per_accepted": {
+            "totalTokens": 34996.666666666664,
+            "uncached": 21684.666666666668
+          }
+        },
+        "leader": {
+          "input": 4345,
+          "output": 1786,
+          "cacheRead": 1442771,
+          "cacheWrite": 0,
+          "totalTokens": 1448902,
+          "uncached": 6131,
+          "per_accepted": {
+            "totalTokens": 482967.3333333333,
+            "uncached": 2043.6666666666667
+          }
+        },
+        "complete": true,
+        "authorized": false,
+        "model_called": false
+      }
+    },
+    "after-savant": {
+      "source": "pi-files-strict.json",
+      "attempts": [
+        {
+          "name": "after-savant-strict",
+          "status": "passed",
+          "next": "accepted",
+          "normalized": false,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass"
+          },
+          "missing": [],
+          "repeats": 0
+        }
+      ],
+      "automatic": {
+        "tasks": 1,
+        "accepted": 1,
+        "accepted_without_edits": 1,
+        "manual_edits": 0,
+        "retries": 0,
+        "automatic_share_of_accepted": 1.0,
+        "automatic_share_of_tasks": 1.0,
+        "repeats": 0,
+        "denied": 0,
+        "executor": {
+          "input": 7137,
+          "output": 1384,
+          "cacheRead": 5120,
+          "cacheWrite": 0,
+          "totalTokens": 13641,
+          "uncached": 8521,
+          "per_accepted": {
+            "totalTokens": 13641.0,
+            "uncached": 8521.0
+          }
+        },
+        "leader": {
+          "input": 1861,
+          "output": 300,
+          "cacheRead": 383471,
+          "cacheWrite": 0,
+          "totalTokens": 385632,
+          "uncached": 2161,
+          "per_accepted": {
+            "totalTokens": 385632.0,
+            "uncached": 2161.0
+          }
+        },
+        "complete": true,
+        "authorized": false,
+        "model_called": false
+      }
+    },
+    "after-deepseek": {
+      "source": "pi-files-strict.json",
+      "attempts": [
+        {
+          "name": "after-deepseek-strict",
+          "status": "passed",
+          "next": "accepted",
+          "normalized": true,
+          "tests": {
+            "t0": "pass",
+            "t1": "pass"
+          },
+          "missing": [],
+          "repeats": 0
+        }
+      ],
+      "automatic": {
+        "tasks": 1,
+        "accepted": 1,
+        "accepted_without_edits": 1,
+        "manual_edits": 0,
+        "retries": 0,
+        "automatic_share_of_accepted": 1.0,
+        "automatic_share_of_tasks": 1.0,
+        "repeats": 0,
+        "denied": 0,
+        "executor": {
+          "input": 6970,
+          "output": 1124,
+          "cacheRead": 5376,
+          "cacheWrite": 0,
+          "totalTokens": 13470,
+          "uncached": 8094,
+          "per_accepted": {
+            "totalTokens": 13470.0,
+            "uncached": 8094.0
+          }
+        },
+        "leader": {
+          "input": 855,
+          "output": 367,
+          "cacheRead": 515995,
+          "cacheWrite": 0,
+          "totalTokens": 517217,
+          "uncached": 1222,
+          "per_accepted": {
+            "totalTokens": 517217.0,
+            "uncached": 1222.0
+          }
+        },
+        "complete": true,
+        "authorized": false,
+        "model_called": false
+      }
+    }
+  },
+  "scope": "Archived evidence replay. Per-model historical leader intervals only, excluding shared setup and aggregation. No new inference."
+}

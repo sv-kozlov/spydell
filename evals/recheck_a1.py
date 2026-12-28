@@ -6,7 +6,9 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from evals import compare_cycles, transition_check
@@ -19,7 +21,51 @@ from spydell.state import Project
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANGE = ROOT / "openspec/changes/own-agent-workflow"
-REVISION = "aaa89fb8bf12557641709514a538954b3bb1f7e4c83fd5fddeae13a9f7511d59"
+REVISION = "aea7d5e41e62f0abd9760784d09fd5d1c0748efdc94f82857a1b2d9dd07c1ddc"
+# Reports predate the change to R15/Q26. Never use them to credit the card.
+REPORT_REVISION = "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d"
+QA_REVISION = "8ca14818a3e5a90fc9e34490e2c83a806676d000ee69704821e7de90d3e794a4"
+# Independent baseline for the public and anonymized representations of A1.
+HISTORICAL_REVISION = "e7d9f5f8035ed042df836d00da2e4139c57e59ae0a4a4e34a98c3a97f62918b4"
+ADDED_CASES = frozenset({"Q75", "Q76"})
+EXPECTED_CHECKS = 225 + len(ADDED_CASES)
+
+
+def expected_gaps(revision):
+    return ADDED_CASES if revision == HISTORICAL_REVISION else frozenset()
+
+
+@contextmanager
+def historical_project():
+    """Pair the original A1 reports with today's matrix without changing the project."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        package = root / CHANGE.relative_to(ROOT)
+        # An immutable, versioned A1 fixture keeps new obligations out of old reports.
+        fixture = ROOT / "tests/fixtures/own-agent-workflow-0.10.0.tar.gz"
+        with tarfile.open(fixture, "r:gz") as archive:
+            for member in archive:
+                if member.isdir():
+                    continue
+                if not member.isfile():
+                    raise ValueError(f"Unexpected fixture member: {member.name}")
+                target = (root / member.name).resolve()
+                if not target.is_relative_to(root):
+                    raise ValueError(f"Fixture path escapes root: {member.name}")
+                source = archive.extractfile(member)
+                if source is None:
+                    raise ValueError(f"Missing fixture content: {member.name}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with source, target.open("wb") as output:
+                    shutil.copyfileobj(source, output)
+        if readiness.revision(package) != REVISION:
+            raise ValueError("The historical A1 fixture does not match its recorded revision")
+        archive = ROOT / "docs/.spydell/agent-workflow/artifacts"
+        shutil.copyfile(archive / "technical-116c6622.txt", package / trace.TECHNICAL)
+        shutil.copyfile(archive / "qa-report-116c6622.md", package / trace.QA)
+        yield root
+
+
 MIGRATION = "test_migration.MigrationTests.test_preview_partial_conflict_confirm_repeat"
 CHECKS = {
     134: [

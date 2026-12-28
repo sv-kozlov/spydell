@@ -1,7 +1,7 @@
-# Системный профиль
+# System profile
 
-Найди потребителя или триггер, действующую версию договора и исходное состояние. Задай наблюдаемый эффект и признаки отказа. Выбери проверки по последствиям. Если прямого участия человека нет, обоснуй неприменимость пользовательского QA в предусмотренном проектом плане. Для приёмки предъяви результат системных проверок, включая отказ.
+Find the consumer or trigger, current contract version, and initial state. Define the observable effect and signs of failure. Choose checks based on consequences. If no person participates directly, explain why user QA does not apply in the project's designated plan. For acceptance, present system check results, including failure.
 
-- **Сервис.** При неизменном пути проверь прежнего клиента на успешном исходе, ошибке и совместимости данных. Наблюдай результат у потребителя. По риску добавь права, конкуренцию, тайм-ауты и нагрузку с согласованным порогом.
-- **Очередь или расписание.** Проверь повторную доставку и прерывание после частичной записи. После восстановления сравни итоговое состояние, число внешних эффектов и целостность с ожидаемыми. Сопоставь сбой с журналом или метрикой.
-- **Миграция.** До выполнения уточни разрешения, порядок перехода, признаки успеха и остановки, способ отката либо восстановления. На изолированной копии воспроизведи сбой и возврат. Проверь доступность через потребителя и сохранность данных относительно исходного состояния с учётом принятых изменений. Сверка конфигурации подтверждает только настройки.
+- **Service.** For an unchanged journey, test the existing client for success, error handling, and data compatibility. Observe the result at the consumer. Depending on risk, add checks for permissions, concurrency, timeouts, and load with an agreed threshold.
+- **Queue or schedule.** Test redelivery and interruption after a partial write. After recovery, compare final state, number of external effects, and integrity with expectations. Correlate the failure with a log or metric.
+- **Migration.** Before execution, confirm permissions, transition order, success and stop signals, and how to roll back or recover. Reproduce failure and recovery on an isolated copy. Check availability through the consumer and data preservation against the baseline, accounting for accepted changes. Configuration review confirms settings alone.

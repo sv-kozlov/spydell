@@ -3,6 +3,7 @@
 import fcntl
 import os
 import stat
+from threading import local
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -45,8 +46,8 @@ def _sync(folder):
         os.close(fd)
 
 
-def _exchange(source, target, *, dir_fd=None):
-    """Atomically exchange two existing names. Never fall back to a blind replace."""
+def _exchange(source, target, *, dir_fd=None, exclusive=False):
+    """Atomically exchange names, or move to an unoccupied destination."""
     import ctypes
     import sys
 
@@ -63,7 +64,9 @@ def _exchange(source, target, *, dir_fd=None):
             raise StateError('Для обмена нужны полные пути')
         dir_fd = -1
     # Darwin RENAME_SWAP and Linux RENAME_EXCHANGE are both 0x02.
-    if swap(dir_fd, os.fsencode(source), dir_fd, os.fsencode(target), 2):
+    # RENAME_EXCL (Darwin) or RENAME_NOREPLACE (Linux).
+    flags = (4 if sys.platform == "darwin" else 1) if exclusive else 2
+    if swap(dir_fd, os.fsencode(source), dir_fd, os.fsencode(target), flags):
         error = ctypes.get_errno()
         raise OSError(error, f'Атомарный обмен не выполнен: {os.strerror(error)}')
 
@@ -110,8 +113,27 @@ def _lock_folder(root):
     return folder
 
 
+_operation = local()
+
+
+@contextmanager
+def locked_operation(root):
+    """Reuse the outer lock for this synchronous writer, never across roots."""
+    with project_lock(root) as folder:
+        previous = getattr(_operation, "lease", None)
+        _operation.lease = (os.getpid(), root, folder)
+        try:
+            yield
+        finally:
+            _operation.lease = previous
+
+
 @contextmanager
 def project_lock(root):
+    lease = getattr(_operation, "lease", None)
+    if lease is not None and lease[:2] == (os.getpid(), root):
+        yield lease[2]
+        return
     folder = _lock_folder(root)
     flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
     fd = os.open(folder / ".resources.lock", flags, 0o600)

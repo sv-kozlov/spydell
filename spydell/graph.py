@@ -4,23 +4,18 @@ import re
 from graphlib import CycleError, TopologicalSorter
 
 from . import constraints
+from .task_metadata import NUMBER as _NUMBER, dependencies as dependency_fields, graph_description
 
-_NUMBER = r"[0-9]+(?:\.[0-9]+)*"
 _START = re.compile(rf"({_NUMBER})(?=\s|$)")
-_FIELD = re.compile(
-    r"(?:^|(?<=[.!?])\s+|\b(?=Зависит\s+от\s+(?:\d|—)))Зависит\s+от\b", re.IGNORECASE
-)
-_VALUE = re.compile(
-    rf"\s+(?:—\s+нет|({_NUMBER}(?:\s*,\s*{_NUMBER})*))(?=\.(?:\s|$)|$)",
-    re.IGNORECASE,
-)
 
 
 def analyze(
     tasks: list[dict], proposed: str | None = None, *, directory=None, headers=None
 ) -> dict:
     """Return structural readiness only. A proposed mark never changes the snapshot."""
-    explicit = any(_FIELD.search(t["description"]) for t in tasks)
+    descriptions = [graph_description(t["description"]) for t in tasks]
+    parsed = [dependency_fields(text.strip()) for text, _ in descriptions]
+    explicit = any(parsed)
     locations = {}
     dependencies = {}
     done = set()
@@ -29,9 +24,10 @@ def analyze(
     unconfirmed = []
     groups = constraints.group_headers(directory, tasks) if headers is None else headers
     local = {}
-    for task in tasks:
-        text = task["description"].strip()
+    for task, (description, basis_errors), fields in zip(tasks, descriptions, parsed):
+        text = description.strip()
         place = f"{task['sourcePath']}:{task['line']}"
+        issues.extend(f"{place}: {error}" for error in basis_errors)
         match = _START.match(text)
         if not match:
             unnumbered += 1
@@ -47,17 +43,15 @@ def analyze(
 
         parents = []
         if explicit:
-            fields = _FIELD.split(text)
-            value = _VALUE.match(fields[1]) if len(fields) == 2 else None
-            if not value:
+            if len(fields) != 1 or fields[0][2] is None:
                 issues.append(
-                    f"{number} ({place}): отсутствует или неверно поле «Зависит от»"
+                    f"{number} ({place}): отсутствует или неверно поле «Depends on»"
                 )
-            elif value[1]:
-                parents = [part.strip() for part in value[1].split(",")]
+            else:
+                parents = fields[0][2]
                 if len(set(parents)) != len(parents):
                     issues.append(
-                        f"{number} ({place}): повтор предшественника {value[1]}"
+                        f"{number} ({place}): повтор предшественника {', '.join(parents)}"
                     )
         elif not task["done"] and not any(
             re.search(r"\bblocked-by:", line, re.IGNORECASE)

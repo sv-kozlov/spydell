@@ -1,61 +1,61 @@
-# Артефакты Spydell Systems
+# Spydell Systems artifacts
 
-Используй существующий скрытый комплект этой работы. Если его нет, выбери каталог по [единому правилу размещения Spydell](../../../artifacts.md#размещение): `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` или `.spydell/<project-slug>/`. Не создавай legacy-путь `spydell/` без точки и не размножай комплект при обнаружении старого расположения.
+Reuse the existing hidden document set for this work. If none exists, follow the [Spydell placement rule](../../../artifacts.md#location) to choose `docs/.spydell/<project-slug>/`, `doc/.spydell/<project-slug>/` or `.spydell/<project-slug>/`. Do not create the legacy `spydell/` path without the dot or duplicate a set found at an older location.
 
-Без поручения на запись верни результат в чате. Далее описан состав запрошенных документов. Не создавай и не меняй `map.md` или отдельный `research.md`. Передай ведущему вывод и ссылки на существующие материалы.
+Unless asked to write files, return the result in chat. The sections below describe the requested documents. Do not create or change `map.md` or a separate `research.md`. Send the lead your conclusion and links to existing materials.
 
-## Обязательный документ
+## Required document
 
-Создай `system-model.md`:
-
-```markdown
-# Системная модель: <название>
-
-## Вопрос, решение и временной горизонт
-## Граница и уровни системы
-## Участники, цели и стимулы
-## Ресурсы, запасы, потоки и мощности
-## Узкие места, ограничения и резервы
-## Причинные связи и уверенность
-## Обратные связи, задержки и адаптация
-## Возможные режимные переходы
-## Критические неизвестные
-## Вывод и условия пересмотра
-```
-
-При необходимости добавь компактную Mermaid-диаграмму, но текст должен объяснять механизм, знак связи, задержку и уверенность. Не заменяй анализ «паутиной» стрелок.
-
-## Условные документы
-
-Для анализа воздействия создай `transmission-chain.md`:
+Create `system-model.md` using this outline.
 
 ```markdown
-# Цепочка передачи: <воздействие>
+# System model: <name>
 
-## Первичное событие и условия запуска
-## Каналы передачи
-## Задержки, усилители и ограничители
-## Узкие места и каскадные последствия
-## Реакция участников и обратные связи
-## Ранние сигналы и точки разрыва цепочки
+## Question, decision and time horizon
+## System boundary and levels
+## Participants, goals and incentives
+## Resources, stocks, flows and capacity
+## Bottlenecks, constraints and reserves
+## Causal links and confidence
+## Feedback, delays and adaptation
+## Possible regime shifts
+## Critical unknowns
+## Conclusion and conditions for reconsideration
 ```
 
-Для сценарного анализа создай `scenarios.md`:
+Add a compact Mermaid diagram if needed. Explain the mechanism, sign of each link, delay and confidence in the text. A web of arrows cannot replace the analysis.
+
+## Conditional documents
+
+For impact analysis, create `transmission-chain.md` using this outline.
 
 ```markdown
-# Сценарии: <система>
+# Transmission chain: <impact>
 
-## Базовая траектория без вмешательства
-## Таблица предпосылок и развилок
-## Сценарии
-## Пороги и фазовые переходы
-## Ранние сигналы
-## Новые равновесия и восстановление
-## Решение, устойчивое между сценариями
+## Initial event and triggering conditions
+## Transmission channels
+## Delays, amplifiers and constraints
+## Bottlenecks and cascading effects
+## Participant responses and feedback
+## Early signals and points where the chain can break
 ```
 
-Не создавай условный файл, если его содержание помещается в `system-model.md` без потери навигации.
+For scenario analysis, create `scenarios.md` using this outline.
 
-## Карта и чат
+```markdown
+# Scenarios: <system>
 
-В итоговом ответе оставь вывод, уверенность, до трёх определяющих механизмов, следующий шаг и ссылки.
+## Baseline trajectory without intervention
+## Table of assumptions and branching points
+## Scenarios
+## Thresholds and phase transitions
+## Early signals
+## New equilibria and recovery
+## Decision robust across scenarios
+```
+
+Skip a conditional file if its content fits in `system-model.md` without making navigation harder.
+
+## Map and chat
+
+Keep the final answer to the conclusion, confidence, up to three decisive mechanisms, the next step and links.

@@ -1,0 +1,9 @@
+# Executable public API test suite
+
+1. For each changed public API, identify operations, consumers, and the project's existing test procedure. No user interface is required. Extend the existing suite in place without adding a second Postman directory. For HTTP with no established format, deliver a Postman collection. For other protocols, use the project's native client.
+2. Link each case to the operation, requirement, and contract version. Obtain the expected result from the consumer under the [API verification rules](../../spydell/references/methods/quality.md#consumer-api-testing). Include synthetic data, a variable template free of secrets, setup requirements, and commands for single and batch runs, cleanup, and recovery after interruption.
+3. In a clean, isolated test environment, check the response and independently read the final state through the public boundary. For creation, repeat the request with the same key and verify the number and contents of records. Clean up your data, check the initial state, and rerun. For events, trace [delivery and the outcome at the receiver](../../spydell/references/methods/service.md#event-delivery).
+4. Run a negative control with a separate case and a known incorrect response. Confirm that the specific assertion for the violated expectation failed. Passing on that response indicates a defect in the suite. Keep acceptance open, send reproduction steps to the implementer, and rerun both examples after the fix.
+5. Use the project adapter to link the result to the operation and case. State the client, provider, and contract versions, initial state, actual substitutions, and type of each test double. Record separate results for structure, meaning, and observable effect. Include cleanup and environment limitations. Passing with a double leaves verification of the real pair open.
+
+See `tests/api-collections/README.md` in the Spydell source for a teaching example.

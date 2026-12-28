@@ -1,0 +1,766 @@
+{
+  "build": "0.10.0+74ab3c8fc12345995732e69cd7692d109971fc58e4b80bc48b185439b9894057",
+  "skills_commit": "4bd497d9f97dc4702a5b99553033df15cccb32ac",
+  "candidate": "35e9df3",
+  "a1_revision": "aea7d5e41e62f0abd9760784d09fd5d1c0748efdc94f82857a1b2d9dd07c1ddc",
+  "assignment_revision": "b5074ec3cd8695b028d735d2c875836479cd65b20769fdcdefe45f11db0a5730",
+  "wheel": {
+    "sha256": "a40775eda71bc2be43d74ec8aaa8cf77648b821bfd3cd986798dc10bb6c7513e",
+    "files": 141
+  },
+  "tests_passed": 789,
+  "assignment_tests_passed": 76,
+  "clean_profile": {
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-glossary",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-interviewer",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "show_interview",
+      "transaction_recover"
+    ],
+    "version": "0.10.0+74ab3c8fc12345995732e69cd7692d109971fc58e4b80bc48b185439b9894057"
+  },
+  "interview": {
+    "widths": [
+      320,
+      736
+    ],
+    "cases": 6,
+    "client": "Chrome test host",
+    "resource": "Codex MCP",
+    "automatic_resend": false
+  },
+  "routing": {
+    "source": "verification-0.10.0.json",
+    "inputs_identical": 59,
+    "matching_answers": 177,
+    "new_calls": 0,
+    "model_runs": [
+      {
+        "provider": "OpenRouter",
+        "model": "subquadratic/subq-savant-1.5",
+        "upstream": [
+          "Subquadratic"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 137355,
+          "completion_tokens": 3952,
+          "total_tokens": 141307
+        },
+        "cost_usd": "0.00462439"
+      },
+      {
+        "provider": "OpenRouter",
+        "model": "meta/muse-ember-1.1",
+        "upstream": [
+          "Meta"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 106150,
+          "completion_tokens": 24255,
+          "total_tokens": 130405
+        },
+        "cost_usd": "0.009404262"
+      },
+      {
+        "provider": "OpenCode Go",
+        "model": "deepseek-v4.1-flash",
+        "upstream": [
+          "opencode.ai"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 131691,
+          "completion_tokens": 322,
+          "total_tokens": 132013
+        },
+        "billing": "subscription",
+        "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+        "identification": "saved provider catalog for the returned model ID"
+      }
+    ],
+    "openrouter_cost_usd": "0.014028652"
+  },
+  "cardio": {
+    "model_calls": 0,
+    "cli_mcp_pairs": 30,
+    "pairs": [
+      [
+        "contract",
+        "explore",
+        "context",
+        "3524e0cd91c9e3ee348f0fcbc9c03d0b8b3452e7e596e727c69420146fea6229"
+      ],
+      [
+        "contract",
+        "explore",
+        "handoff",
+        "4a14e8e0c8f87509dec8326acd94edf62ab00f91f7c610ae5a2a32c92ebab0b4"
+      ],
+      [
+        "contract",
+        "implement",
+        "context",
+        "a3b55d266a7b30c3de8c8ed4d5ef85dc58cfab9ba7f1acdccebb29acf0e09713"
+      ],
+      [
+        "contract",
+        "implement",
+        "handoff",
+        "419789dce21b62ed57b638fe59efa3e52fa0cb1ba4b27e3c4fb08d3cf5954830"
+      ],
+      [
+        "contract",
+        "plan",
+        "context",
+        "cc7d072c87a072d63229b317e437bb1241d49470c107945b4503397479a46b32"
+      ],
+      [
+        "contract",
+        "plan",
+        "handoff",
+        "1d328c212056968b322843cf84e49e6ea30d7c68935bf87497ebf5cd4bb1747c"
+      ],
+      [
+        "contract",
+        "spec",
+        "context",
+        "18fe307008e0c54226c6539af80d070aa916102a7ce5e6721ea4959c1abb0dba"
+      ],
+      [
+        "contract",
+        "spec",
+        "handoff",
+        "a74c8423c7feb1f90b1c3afa4d9aa39543e653afb7f91ca2492fa7be091aae79"
+      ],
+      [
+        "contract",
+        "verify",
+        "context",
+        "7b200a4847acdacba88565b7f4f34864d95dc63a834e91b324a287ab12804215"
+      ],
+      [
+        "contract",
+        "verify",
+        "handoff",
+        "df980ef1efdbc8959c02a51d925721dc2385baa6b6158ebf3256ef3abe479872"
+      ],
+      [
+        "system",
+        "explore",
+        "context",
+        "2e61d427c0f3f84eb50c94c3f91935764f1e57023e8bfc3807ca9057a2292139"
+      ],
+      [
+        "system",
+        "explore",
+        "handoff",
+        "32cb90c8733ad6ca90392276625505b05d5591e27ade9a90c949e2c8d9a39df4"
+      ],
+      [
+        "system",
+        "implement",
+        "context",
+        "e5da4472d45d526c87af036bb731e44d09a29a42f4a5298d0af4f13c1bc68d5b"
+      ],
+      [
+        "system",
+        "implement",
+        "handoff",
+        "8c704e264de9766fb954ae6d3ea9672a1d3c2fd87c1af92fdbee79a8e2f3b7aa"
+      ],
+      [
+        "system",
+        "plan",
+        "context",
+        "561e904a509b0ad5f5ecddecc08327dae66ce006095c079d5b1f14167ad31a0d"
+      ],
+      [
+        "system",
+        "plan",
+        "handoff",
+        "0d9f3f9fed1f615642cfc122e1c9abb49c0a4041d1840dccb065cf9d2d752070"
+      ],
+      [
+        "system",
+        "spec",
+        "context",
+        "5b89208c615c85882bc51320dddae7ba0b2d7770675e960523195cf0f157f522"
+      ],
+      [
+        "system",
+        "spec",
+        "handoff",
+        "011e7a708c9db573dbfc89360fdfa9f53c93ee95c9f9e148cb756a4afe2e9808"
+      ],
+      [
+        "system",
+        "verify",
+        "context",
+        "a8f5879fa3a33d1147394c86e7f5eb446cc76e6cc8f23eeccf1b7f7c70015d9e"
+      ],
+      [
+        "system",
+        "verify",
+        "handoff",
+        "8daeee89e72c7cfde81fc42d99fadf15f91724e8055701ece5e8e14df6b8052d"
+      ],
+      [
+        "user",
+        "explore",
+        "context",
+        "27ae4333dd7e977b43ce04c4af183ad042b7561d89c0481945c127ec9c92bdf7"
+      ],
+      [
+        "user",
+        "explore",
+        "handoff",
+        "df15d4063310df03b6fd5ca1d5384e92b1147f35c0331b0e9fe0030d9483f248"
+      ],
+      [
+        "user",
+        "implement",
+        "context",
+        "dbb1b95287adddd629736ac1acd7c5bcd3feedb19e4a40d71a7edfab77f90343"
+      ],
+      [
+        "user",
+        "implement",
+        "handoff",
+        "fc73162a751a032f225441dadc93adab4f1512519078a42618bd87ac5a4f5645"
+      ],
+      [
+        "user",
+        "plan",
+        "context",
+        "7281082762bbe8533e4f1d8fa673ca63574d1acc58f9dc547d165d9ff042b6d9"
+      ],
+      [
+        "user",
+        "plan",
+        "handoff",
+        "61d3fbdde8dffaac087bc3376a95e64c4669f7124d403320020d0e2b1cabd5d4"
+      ],
+      [
+        "user",
+        "spec",
+        "context",
+        "5504e8c48805a7fba5e6b3bfda7de3f977d3a4c37f7d84ac03b8043b7b83a003"
+      ],
+      [
+        "user",
+        "spec",
+        "handoff",
+        "9288ccc6a8f75aa075267ad77e58d715b2b91c11dc84978d8daffc3894d23372"
+      ],
+      [
+        "user",
+        "verify",
+        "context",
+        "e02c3b960fcafc9006e56c39c43c5b192a758ade1281e018185db5d6f6a57eec"
+      ],
+      [
+        "user",
+        "verify",
+        "handoff",
+        "2664aeb3bae159c6e7eae4d9540d8544271636de08d6008dca43337c57c66538"
+      ]
+    ],
+    "f7_saved_responses": {
+      "explore-contract": {
+        "archive": "32fbecd917f26dda032aaf010fe639dac226e9bdad17af032bf500a9d0cba821",
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        }
+      },
+      "explore-system": {
+        "archive": "8933e5d9b7700b2ebd32b155f6340af4188242a172505af08e8c52a3355c152c",
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        }
+      },
+      "explore-user": {
+        "archive": "fa6874ec97fa08ece4bfadcf7832b52b309fd228431bc84ef87017b9985fa0e8",
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        }
+      },
+      "implement-contract": {
+        "archive": "8d0ea08fad89e39b9a37402a1825bf342e50435e4848792b9eb435420e315e50",
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        }
+      },
+      "implement-system": {
+        "archive": "abfbbeae2a847a7d575aad4a98c05ee430e1bf7a9f3753ab20b5b46b05c6f84b",
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        }
+      },
+      "implement-user": {
+        "archive": "8954c4f8870caf6bc231509c9118fe1350e158b1395cdb0b660aaab5904ba917",
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        }
+      },
+      "plan-contract": {
+        "archive": "cc899ce2fef3f4bba3dd6fb9ed0e41486434dd8c655940769b72c646d5fd7baf",
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        }
+      },
+      "plan-system": {
+        "archive": "d99745af1f4787c1bfb469d4445392e32cc74781005d62c89aa9ea91f9e7f31a",
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        }
+      },
+      "plan-user": {
+        "archive": "d1390929f432567f9fb399eee75a2bc54cc8f48f51dd5513d3850d196221096f",
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        }
+      },
+      "spec-contract": {
+        "archive": "eb959411ee2cf3167fe5867c6a04fffe3cf2b2fa822ee77d33c398cb9ccb29dd",
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        }
+      },
+      "spec-system": {
+        "archive": "8cc9b7e92593ec3e8e7db1029bb56e379b4174249002a5b72030232c8fc09265",
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        }
+      },
+      "spec-user": {
+        "archive": "e569acb27dd86bc05d11adbfb7e2aa60b8bbcf5f81297fcd3d95287c8b1e6df3",
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        }
+      },
+      "verify-contract": {
+        "archive": "9084b04127c8e2558ef007af877f3850abd424085b305135493e4a8c34063336",
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        }
+      },
+      "verify-system": {
+        "archive": "39e85f575846d94ca2f729ffdf5400d76dc9aea11abad2feef049b07ea6278af",
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        }
+      },
+      "verify-user": {
+        "archive": "986779c81b7444652ae5e725cbe657da9b9771a296d3bf98bae23e2168621169",
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        }
+      }
+    },
+    "verdicts": {
+      "match": 10,
+      "mismatch": 35,
+      "unknown": 15
+    },
+    "runs": [
+      {
+        "key": "1-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "source_not_confirmed"
+        ],
+        "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "invalid_conclusions"
+        ],
+        "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      }
+    ],
+    "cycles_sha256": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91",
+    "snapshot": [
+      {
+        "op": "handoff",
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "seconds": 0.519,
+        "rpc": [
+          "thread/inject_items",
+          "turn/start"
+        ],
+        "size": 5109,
+        "delivery": true
+      },
+      {
+        "op": "handoff",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "seconds": 0.507,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2413,
+        "delivery": true
+      },
+      {
+        "op": "context",
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "seconds": 0.488,
+        "rpc": [
+          "turn/start"
+        ],
+        "size": 2413,
+        "delivery": true
+      }
+    ],
+    "q26_r20": {
+      "checks": 5,
+      "r20": 5,
+      "blocked": [
+        "1.1"
+      ],
+      "sha256": "e565772f01fc45c6366f5c6d3921a0d16d1d6a6e3ec340c678d8e1896f2fc3cb"
+    }
+  }
+}

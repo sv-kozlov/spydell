@@ -1,0 +1,21 @@
+{
+  "transport": "pi",
+  "requested_models": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "models_used": [
+    "openrouter/nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "accuracy": 0.983,
+  "answered": 60,
+  "total": 60,
+  "misses": [
+    {
+      "prompt": "Проверь в checkout.pen, сохранилась ли связь кнопки с общей библиотекой .lib.pen.",
+      "expect": "spydell-pencil",
+      "got": "none",
+      "model": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "ok": false
+    }
+  ]
+}

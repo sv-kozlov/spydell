@@ -48,6 +48,91 @@ class InstallTests(unittest.TestCase):
         after = {p.relative_to(self.skills): p.read_bytes() for p in self.skills.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
 
+    def test_standalone_manual_links(self):
+        import re
+
+        self.invoke()
+        targets = set()
+        for file in self.skills.rglob("*.md"):
+            for name in re.findall(r"\]\(((?:[^)#\s]*/)?(?:reader|review|dashboard-data|testing[\w-]*)\.md)(?:#[^)]*)?\)", file.read_text()):
+                target = (file.parent / name).resolve()
+                self.assertTrue(target.is_relative_to(self.skills.resolve()), (file, name))
+                self.assertTrue(target.is_file(), (file, name))
+                targets.add(target.name)
+        self.assertTrue({"reader.md", "review.md", "dashboard-data.md", "testing.md"} <= targets, targets)
+        reader = (self.skills / "spydell/docs/reader.md").read_text()
+        self.assertIn('`[Карта](.spydell/experience/map.md "spydell:nav")`', reader)
+        for link in ("../INSTALL.md", "../evals/", "experience.md", "architecture/spydell/README.md"):
+            self.assertNotIn("](" + link, reader)
+
+    def test_standalone_rejects_linked_source(self):
+        import install as installer
+        source = self.base / "spydell-plan"
+        source.symlink_to(ROOT / "skills/spydell-plan", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            installer.portable_skill(source, self.base / "stage")
+
+    def test_standalone_instruction_matches_matrix(self):
+        import hashlib
+        import json
+        from spydell import assignments, handoff
+
+        self.invoke()
+        assignment = assignments.prepare("plan", ["system"], "", [], False)
+        files = list(assignment["sources"])
+        view = dict(assignment=assignment, user_goal="plan", mode="full", complete=True, version="v1")
+        packet = self.base.resolve() / "files.json"
+        packet.write_text(json.dumps(dict(files=files)))
+        result = handoff.prepare(view, self.skills.resolve(), packet)
+        receipt = result["delivery"]
+        prompt = json.loads(result["prompt"].split("\n")[1])
+        self.assertEqual(prompt["assignment"]["sources"], receipt["required"])
+        name = "spydell-plan/SKILL.md"
+        path = self.skills / name
+        self.assertEqual(receipt["required"][name], hashlib.sha256(path.read_bytes()).hexdigest())
+        path.write_text(path.read_text() + "additional instruction")
+        with self.assertRaisesRegex(ValueError, "матрицей"):
+            handoff.prepare(view, self.skills.resolve(), packet)
+
+    def test_testing_workflow_install(self):
+        existing = self.project / "openspec/changes/old/acceptance/results.json"
+        existing.parent.mkdir(parents=True)
+        existing.write_text('{"build":"legacy"}')
+        for _ in range(2):
+            self.invoke("--project", self.project)
+            directory = self.project / "openspec/schemas/spydell"
+            rules = yaml.safe_load((self.project / "openspec/config.yaml").read_text())["rules"]
+            self.assertEqual(sum("test-strategy.md" in s for s in rules["specs"]), 1)
+            for name, anchor in (("spec","counterexample"),("design","invariant"),
+                                 ("qa-plan","test sync"),("tasks","TDD")):
+                self.assertIn(anchor, (directory / f"templates/{name}.md").read_text())
+            for name in ("schema.yaml", "templates/qa-plan.md"):
+                source = (directory / name).read_text()
+                self.assertNotIn("only what a script cannot", source)
+                self.assertIn("Preserve links to technical checks",source)
+                self.assertRegex(source, "Legacy only: .*kind=qa")
+                self.assertIn("In v2 edit YAML and run test sync", source)
+            self.assertTrue((self.skills / "spydell/references/test-strategy.md").is_file())
+            self.assertTrue((self.skills / "spydell/docs/testing-sync.md").is_file())
+            self.assertIn("](../spydell/docs/testing-sync.md)", (self.skills / "spydell-qa/SKILL.md").read_text())
+            self.assertFalse((existing.parent / "testing.yaml").exists())
+            self.assertEqual(existing.read_text(),'{"build":"legacy"}')
+
+    def test_installed_engineering_handoff(self):
+        import json
+        from spydell import assignments, handoff
+
+        self.invoke()
+        packet = self.base.resolve() / "files.json"
+        for action in ("spec", "implement", "verify"):
+            with self.subTest(action=action):
+                assignment = assignments.prepare(action, ["system"], "", [], False)
+                packet.write_text(json.dumps(dict(files=list(assignment["sources"]))))
+                view = dict(assignment=assignment, user_goal=action, mode="full", complete=True,
+                            cycle={"step": "act"}, version="v1")
+                receipt = handoff.prepare(view, self.skills.resolve(), packet)["delivery"]
+                self.assertIn("spydell/references/engineering.md", receipt["required"])
+
     def test_conflict_preflight_and_backed_up_replacement(self):
         target = self.skills / "spydell"
         target.mkdir(parents=True)

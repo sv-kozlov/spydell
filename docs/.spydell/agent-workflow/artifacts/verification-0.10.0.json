@@ -1,0 +1,1503 @@
+{
+  "base": "473f8a097234d97ee6922281dffad5ee84a9dc51",
+  "build": "0.10.0+f4bc41f25cd3bf6ef17229759561132f5548cbb1bc64bb24b4b4fc56473257dc",
+  "assignment_revision": "b5074ec3cd8695b028d735d2c875836479cd65b20769fdcdefe45f11db0a5730",
+  "a1_revision": "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d",
+  "published": false,
+  "previous_build": "0.9.1+f4bc41f25cd3bf6ef17229759561132f5548cbb1bc64bb24b4b4fc56473257dc",
+  "wheel": {
+    "sha256": "4d352bc16b5e5b38708899830c36f2bd22c9ab82ab548bdcd170227711a5a300",
+    "previous_sha256": "1f959be0622604ff34d42cd355549f4af36483fc8617393e7fe120fd3b75e6d3",
+    "equal_payload_files": 132
+  },
+  "clean_profile": {
+    "plugin": "spydell@spydell",
+    "server": "0.10.0+f4bc41f25cd3bf6ef17229759561132f5548cbb1bc64bb24b4b4fc56473257dc",
+    "tools": [
+      "ask",
+      "bundle_create",
+      "config_check",
+      "execute",
+      "ids_compare",
+      "ids_export",
+      "init",
+      "move_apply",
+      "move_preview",
+      "transaction_recover"
+    ],
+    "skills": [
+      "spydell",
+      "spydell-architecture",
+      "spydell-critic",
+      "spydell-glossary",
+      "spydell-grilling",
+      "spydell-implement",
+      "spydell-interviewer",
+      "spydell-pencil",
+      "spydell-plan",
+      "spydell-qa",
+      "spydell-retro",
+      "spydell-roadmap",
+      "spydell-spec",
+      "spydell-spec-review",
+      "spydell-ui-design",
+      "spydell-ui-review",
+      "spydell-verify"
+    ],
+    "config": "ok",
+    "change": {
+      "name": "hronos-device-picker",
+      "step": "blocked",
+      "issues": [
+        "acceptance/qa-plan.md — нужны ID, роль, условия, действия, результат, наблюдение, сценарий и исполнитель либо причина неприменимости QA",
+        "Нет acceptance/spec-matrix.md",
+        "acceptance/spec-review.md — требуется независимое заключение"
+      ]
+    },
+    "same_as_published_gate": true
+  },
+  "routing": {
+    "suite_sha256": "5d30372cc3e805da74d36933ccd3ec316698aa6a600cb84a3aa1b0e9b906ff43",
+    "rules_sha256": "b76acfd7031182e14cb9579b87f0d1679d897425f5b08ea84bc8ce3dd8615e07",
+    "external_inputs_sha256": "9733741bb733a3d835d54765522fb8ff9cbefa5f1ddb89cd8060f6db773718d0",
+    "external_redaction": "CARDIO → проекта",
+    "model_runs": [
+      {
+        "provider": "OpenRouter",
+        "model": "subquadratic/subq-savant-1.5",
+        "upstream": [
+          "Subquadratic"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 137355,
+          "completion_tokens": 3952,
+          "total_tokens": 141307
+        },
+        "cost_usd": "0.00462439"
+      },
+      {
+        "provider": "OpenRouter",
+        "model": "meta/muse-ember-1.1",
+        "upstream": [
+          "Meta"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 106150,
+          "completion_tokens": 24255,
+          "total_tokens": 130405
+        },
+        "cost_usd": "0.009404262"
+      },
+      {
+        "provider": "OpenCode Go",
+        "model": "deepseek-v4.1-flash",
+        "upstream": [
+          "opencode.ai"
+        ],
+        "correct": 59,
+        "answered": 59,
+        "misses": [],
+        "usage": {
+          "prompt_tokens": 131691,
+          "completion_tokens": 322,
+          "total_tokens": 132013
+        },
+        "billing": "subscription",
+        "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+        "identification": "saved provider catalog for the returned model ID"
+      }
+    ],
+    "cases": [
+      {
+        "case": 1,
+        "sha256": "d93af0acee45c97101b48f7d615bee27f570356c77414a92ee92d5f7bcf8674f",
+        "expected": "spydell-verify",
+        "answers": [
+          "spydell-verify",
+          "spydell-verify",
+          "spydell-verify"
+        ]
+      },
+      {
+        "case": 2,
+        "sha256": "03d2c2088bf79d73b5839ba4307be9ecfefe10cb627cb64121bd348d00b69216",
+        "expected": "spydell-verify",
+        "answers": [
+          "spydell-verify",
+          "spydell-verify",
+          "spydell-verify"
+        ]
+      },
+      {
+        "case": 3,
+        "sha256": "a25451c0ab32d09bd372bcea3d6dad002b75396da7e41efde2087089908be5cc",
+        "expected": "spydell-spec-review",
+        "answers": [
+          "spydell-spec-review",
+          "spydell-spec-review",
+          "spydell-spec-review"
+        ]
+      },
+      {
+        "case": 4,
+        "sha256": "32898d972ef9efff23cdaae5bd22d410c6a004baf121ddae5122527063d6fc4a",
+        "expected": "spydell-spec-review",
+        "answers": [
+          "spydell-spec-review",
+          "spydell-spec-review",
+          "spydell-spec-review"
+        ]
+      },
+      {
+        "case": 5,
+        "sha256": "f5c7e262438735dbbe39435f90b26ba9291d09ea394ece0652bb3052c1915fb1",
+        "expected": "spydell-qa",
+        "answers": [
+          "spydell-qa",
+          "spydell-qa",
+          "spydell-qa"
+        ]
+      },
+      {
+        "case": 6,
+        "sha256": "c377924660d91ad84d1da16fe3d87f165f662b2d525ecac6b1afc7c186d834dd",
+        "expected": "spydell-ui-review",
+        "answers": [
+          "spydell-ui-review",
+          "spydell-ui-review",
+          "spydell-ui-review"
+        ]
+      },
+      {
+        "case": 7,
+        "sha256": "2f033e75c23e77f2b17446598346c3e1adb5397f432eb45142fdc0ee5703d3d9",
+        "expected": "spydell-glossary",
+        "answers": [
+          "spydell-glossary",
+          "spydell-glossary",
+          "spydell-glossary"
+        ]
+      },
+      {
+        "case": 8,
+        "sha256": "1d96af549625c29e6ec1d91bf5a373f2208832280a2e0a6056a7225b7c21d1eb",
+        "expected": "spydell-critic",
+        "answers": [
+          "spydell-critic",
+          "spydell-critic",
+          "spydell-critic"
+        ]
+      },
+      {
+        "case": 9,
+        "sha256": "d0de251891e78d8f70c882d7110020f148701b311691bdf705296f455391ecf3",
+        "expected": "spydell-grilling",
+        "answers": [
+          "spydell-grilling",
+          "spydell-grilling",
+          "spydell-grilling"
+        ]
+      },
+      {
+        "case": 10,
+        "sha256": "3fcef3f0c34ef6d6d03075c65ddbddfddab663e3e6e10f8b4f518f10168c2d4b",
+        "expected": "spydell-interviewer",
+        "answers": [
+          "spydell-interviewer",
+          "spydell-interviewer",
+          "spydell-interviewer"
+        ]
+      },
+      {
+        "case": 11,
+        "sha256": "8db9fa604730b19929559f241199730138b8415c3978f7a8f962b34143f8f040",
+        "expected": "spydell-interviewer",
+        "answers": [
+          "spydell-interviewer",
+          "spydell-interviewer",
+          "spydell-interviewer"
+        ]
+      },
+      {
+        "case": 12,
+        "sha256": "a9b0e243a9af1b70b3c21ded06e20073c03cf825a76753be5552e691d2893b0e",
+        "expected": "spydell-interviewer",
+        "answers": [
+          "spydell-interviewer",
+          "spydell-interviewer",
+          "spydell-interviewer"
+        ]
+      },
+      {
+        "case": 13,
+        "sha256": "45932d681b304cac588d3ff84f393f7e080e3a731a150e4ead2eb378c3ea6c08",
+        "expected": "code-review",
+        "answers": [
+          "code-review",
+          "code-review",
+          "code-review"
+        ]
+      },
+      {
+        "case": 14,
+        "sha256": "af590e12b34a143c4f5806658b1feaa788e6271c51533b5bb730a83453f06b27",
+        "expected": "ponytail-review",
+        "answers": [
+          "ponytail-review",
+          "ponytail-review",
+          "ponytail-review"
+        ]
+      },
+      {
+        "case": 15,
+        "sha256": "766ccec089ca22c1c91ab2230bfa9fb7af47ef1e8349a6a05ba01bb7ef5f05bf",
+        "expected": "spydell-plan",
+        "answers": [
+          "spydell-plan",
+          "spydell-plan",
+          "spydell-plan"
+        ]
+      },
+      {
+        "case": 16,
+        "sha256": "8a55087fcd25f0cf23e4679ac60c80042042213a49bc207f962d650ae311b70a",
+        "expected": "spydell-glossary",
+        "answers": [
+          "spydell-glossary",
+          "spydell-glossary",
+          "spydell-glossary"
+        ]
+      },
+      {
+        "case": 17,
+        "sha256": "008a2e9299945505d6b9d6db4d3bc2629132c75df5dc65eae03b4c25d58646a5",
+        "expected": "spydell-glossary",
+        "answers": [
+          "spydell-glossary",
+          "spydell-glossary",
+          "spydell-glossary"
+        ]
+      },
+      {
+        "case": 18,
+        "sha256": "c7dfb310c8d9189a29edb2c241a3079d08126d2e3a0ff66be5d57bf94ca10d62",
+        "expected": "spydell-plan",
+        "answers": [
+          "spydell-plan",
+          "spydell-plan",
+          "spydell-plan"
+        ]
+      },
+      {
+        "case": 19,
+        "sha256": "e5bae5489861aaa40e86ef55fb93b35cafb1b9318fdc50aa2cd508c8e88c6309",
+        "expected": "spydell-plan",
+        "answers": [
+          "spydell-plan",
+          "spydell-plan",
+          "spydell-plan"
+        ]
+      },
+      {
+        "case": 20,
+        "sha256": "489ad94a6a4e0ac5d560c5e76b979e2cdccd4c0481c440b35bb14869bd97d51f",
+        "expected": "spydell-qa",
+        "answers": [
+          "spydell-qa",
+          "spydell-qa",
+          "spydell-qa"
+        ]
+      },
+      {
+        "case": 21,
+        "sha256": "815a40bc0d742b8e706234ebccfd5e789df6d9caeaf3c8faa1f5ffcacb251567",
+        "expected": "spydell-plan",
+        "answers": [
+          "spydell-plan",
+          "spydell-plan",
+          "spydell-plan"
+        ]
+      },
+      {
+        "case": 22,
+        "sha256": "e46e6f91632c51dffedcfb77834038d42e41d00d73b2671eca88cba5deadfd9d",
+        "expected": "spydell-plan",
+        "answers": [
+          "spydell-plan",
+          "spydell-plan",
+          "spydell-plan"
+        ]
+      },
+      {
+        "case": 23,
+        "sha256": "004e07a706f3c5e2b9a7140f9eb0caeb6918479f5236e9281ea8a9fc411f3951",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 24,
+        "sha256": "4fe81fcb9bd8b97e7661f6b8184a7a2f7cc4c01566a4334b51b12535829692f0",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 25,
+        "sha256": "3686283efee7731102bdb4251e53989cb6d09711c08a948f8cda44b6de8e003a",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 26,
+        "sha256": "626b5f1e05bd127e542c018eaa355c3b78fc2cfd4725fd4b71025456a7993492",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 27,
+        "sha256": "b89eac5ce616aa6b21a39236104ebf7baa3ded6f30d801efbb93eda733b3b245",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 28,
+        "sha256": "b130ca2c98507dfd107718006e60bb860a04773aa18ef0fe72d51dd76d0612a8",
+        "expected": "spydell-spec",
+        "answers": [
+          "spydell-spec",
+          "spydell-spec",
+          "spydell-spec"
+        ]
+      },
+      {
+        "case": 29,
+        "sha256": "5d7af4c41a70553edf423fbdcad823bd911dba5928f6c033a8525c556ea7954c",
+        "expected": "spydell-spec",
+        "answers": [
+          "spydell-spec",
+          "spydell-spec",
+          "spydell-spec"
+        ]
+      },
+      {
+        "case": 30,
+        "sha256": "628ba4abe11b118a8767be184f5f28a121130fe648de4f1a6882e8a22df64a5b",
+        "expected": "spydell-implement",
+        "answers": [
+          "spydell-implement",
+          "spydell-implement",
+          "spydell-implement"
+        ]
+      },
+      {
+        "case": 31,
+        "sha256": "5f710b07eca8f92be5f1fe343aa824773ccdd0b72f723999efd086065288bcfd",
+        "expected": "spydell-verify",
+        "answers": [
+          "spydell-verify",
+          "spydell-verify",
+          "spydell-verify"
+        ]
+      },
+      {
+        "case": 32,
+        "sha256": "f2491e8f67e1df9f0d8750e2dc1dff056b0db13456d6d43b84247c96f5bfa21e",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 33,
+        "sha256": "23dd3212b30a5d0115e396b2dca2d6180191714d5c6f869eb33257bf32cc04cb",
+        "expected": "openspec-new-change",
+        "answers": [
+          "openspec-new-change",
+          "openspec-new-change",
+          "openspec-new-change"
+        ]
+      },
+      {
+        "case": 34,
+        "sha256": "685d37fb1af772f823a10865874b1d56d762f09ae3f2a37d9b3d1c43d37c700d",
+        "expected": "spydell-architecture",
+        "answers": [
+          "spydell-architecture",
+          "spydell-architecture",
+          "spydell-architecture"
+        ]
+      },
+      {
+        "case": 35,
+        "sha256": "8f2186e9e8c5f54393ea65cf1ad42eefe9911f36eaccda8d1a19cbe999b565a9",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 36,
+        "sha256": "4b031ca74392b0e2cd1b4fd927b465b2544847d1b8a5e3a93befb771b8da91c1",
+        "expected": "spydell-spec",
+        "answers": [
+          "spydell-spec",
+          "spydell-spec",
+          "spydell-spec"
+        ]
+      },
+      {
+        "case": 37,
+        "sha256": "1bd3e2e39278d30f05cd601d147b0bf1111a1fac445ed35390424c51feb5f13d",
+        "expected": "spydell-critic",
+        "answers": [
+          "spydell-critic",
+          "spydell-critic",
+          "spydell-critic"
+        ]
+      },
+      {
+        "case": 38,
+        "sha256": "a2f5d7f1a02e6eafff86161f198e96ac327febdd26aee80688b0c3ae7deffa18",
+        "expected": "spydell-roadmap",
+        "answers": [
+          "spydell-roadmap",
+          "spydell-roadmap",
+          "spydell-roadmap"
+        ]
+      },
+      {
+        "case": 39,
+        "sha256": "3bb44f90d5c3c26c6441e73b82306405d824b58969b39428efb5fd282c3ec861",
+        "expected": "spydell-spec-review",
+        "answers": [
+          "spydell-spec-review",
+          "spydell-spec-review",
+          "spydell-spec-review"
+        ]
+      },
+      {
+        "case": 40,
+        "sha256": "2104da03519d398f6aa8aba79c5e564fa0d8d141a0636a254948a369c609b685",
+        "expected": "spydell-ui-design",
+        "answers": [
+          "spydell-ui-design",
+          "spydell-ui-design",
+          "spydell-ui-design"
+        ]
+      },
+      {
+        "case": 41,
+        "sha256": "e0ac226127a3e6a63a6892bc2e231aa2113117021faa00163a865742ca4818a6",
+        "expected": "spydell-ui-design",
+        "answers": [
+          "spydell-ui-design",
+          "spydell-ui-design",
+          "spydell-ui-design"
+        ]
+      },
+      {
+        "case": 42,
+        "sha256": "197ee80b00bf32fbf71305adaf91564b25ae0581a7334da1284f151707530d75",
+        "expected": "spydell-ui-design",
+        "answers": [
+          "spydell-ui-design",
+          "spydell-ui-design",
+          "spydell-ui-design"
+        ]
+      },
+      {
+        "case": 43,
+        "sha256": "9ea44c84d2cc458643008ff59039de49b398ab31fdc340440ded6c7409bd7fb0",
+        "expected": "spydell-ui-review",
+        "answers": [
+          "spydell-ui-review",
+          "spydell-ui-review",
+          "spydell-ui-review"
+        ]
+      },
+      {
+        "case": 44,
+        "sha256": "25cc185063d18f59d7d7c8766ba2d070ab022c85c19c05c0d6eddc92762b6465",
+        "expected": "spydell-ui-review",
+        "answers": [
+          "spydell-ui-review",
+          "spydell-ui-review",
+          "spydell-ui-review"
+        ]
+      },
+      {
+        "case": 45,
+        "sha256": "38ef87d4b2c8d83716276e269bce1fa1a5d419d4cec675cc87e70af6c3e511d2",
+        "expected": "spydell-ui-review",
+        "answers": [
+          "spydell-ui-review",
+          "spydell-ui-review",
+          "spydell-ui-review"
+        ]
+      },
+      {
+        "case": 46,
+        "sha256": "946807b392f0e0e13a71d15efc193d52e9f6935f409ea1a6226b21bfe250babd",
+        "expected": "spydell-pencil",
+        "answers": [
+          "spydell-pencil",
+          "spydell-pencil",
+          "spydell-pencil"
+        ]
+      },
+      {
+        "case": 47,
+        "sha256": "0fec0b7541bf760f70aab5c6b1fbaf13b2a0175a52d9deabfdd8b27a73ff843f",
+        "expected": "spydell-pencil",
+        "answers": [
+          "spydell-pencil",
+          "spydell-pencil",
+          "spydell-pencil"
+        ]
+      },
+      {
+        "case": 48,
+        "sha256": "33f8bc04e6338cdb9ccfc7d84e7de17e71dc8c8aabeee715e7bd57c257890af5",
+        "expected": "spydell-pencil",
+        "answers": [
+          "spydell-pencil",
+          "spydell-pencil",
+          "spydell-pencil"
+        ]
+      },
+      {
+        "case": 49,
+        "sha256": "9d8f3da0c792c493936f717203b5a361ae4368e8f7f09736dd2d273bcb707b97",
+        "expected": "spydell-ui-review",
+        "answers": [
+          "spydell-ui-review",
+          "spydell-ui-review",
+          "spydell-ui-review"
+        ]
+      },
+      {
+        "case": 50,
+        "sha256": "bbff9fb956030619c384de01e6e822f98b2e3fb512cbee072565fdb5edb42359",
+        "expected": "spydell-qa",
+        "answers": [
+          "spydell-qa",
+          "spydell-qa",
+          "spydell-qa"
+        ]
+      },
+      {
+        "case": 51,
+        "sha256": "f6c858380d689ca3fcb95f2ec5ba1997adca4eb6c434de5ea8a82c113bb851d0",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 52,
+        "sha256": "8af50c2a2b90777875237a7493bc1bfd20472ee2d4472bd30ee2d0f9bc277709",
+        "expected": "spydell-retro",
+        "answers": [
+          "spydell-retro",
+          "spydell-retro",
+          "spydell-retro"
+        ]
+      },
+      {
+        "case": 53,
+        "sha256": "ea96c3b356303b57713623d51781ddf5b21f313b3d48132d2d564990e00fa6a6",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 54,
+        "sha256": "de0c5e0007cda6e5ef42e221181b969ca1c8bcc900efa3d4d8089e7c9fcabcb5",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 55,
+        "sha256": "071cf3d9f56fa04db63aa0ac2a104af9e6b5ff9717dc5ba6e3b86f436437fcf7",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 56,
+        "sha256": "599843883f10710a14a98aa0bdc17eb3eb080e604fceec4f09ca188b409a5af3",
+        "expected": "spydell",
+        "answers": [
+          "spydell",
+          "spydell",
+          "spydell"
+        ]
+      },
+      {
+        "case": 57,
+        "sha256": "b40caceeee446a5909329a286af6223a3613ba27649289a430fa2070884fb306",
+        "expected": "spydell-grilling",
+        "answers": [
+          "spydell-grilling",
+          "spydell-grilling",
+          "spydell-grilling"
+        ]
+      },
+      {
+        "case": 58,
+        "sha256": "5d190507ae31bf0d1a3961794b444b983d32a3de1eda78b05d97694bedf5d18d",
+        "expected": "none",
+        "answers": [
+          "none",
+          "none",
+          "none"
+        ]
+      },
+      {
+        "case": 59,
+        "sha256": "cb3b8c07b6008aa3a1e16181e9ede38ce0cbec2eaafd77a47f8e98712ff63266",
+        "expected": "none",
+        "answers": [
+          "none",
+          "none",
+          "none"
+        ]
+      }
+    ],
+    "openrouter_cost_usd": "0.014028652"
+  },
+  "cardio": {
+    "model_calls": 0,
+    "cli_mcp_pairs": 30,
+    "pairs": [
+      [
+        "contract",
+        "explore",
+        "context",
+        "001f3d9c95e02e4163f0210e97154d6d1b03af8c94487e14b63785dd8b350fad"
+      ],
+      [
+        "contract",
+        "explore",
+        "handoff",
+        "d94101445dc1954808097465e2bae7cb0bc9594d5a98fbf57778fcc66ffffffe"
+      ],
+      [
+        "contract",
+        "implement",
+        "context",
+        "a83c04623695b9cba4fedb382ed9a2478696dc4a029fcae725e7990ae4eaf181"
+      ],
+      [
+        "contract",
+        "implement",
+        "handoff",
+        "4bc3ec3a922736586253fbd9fa978aa1dab4cad73d61305a07dbc61d81932a56"
+      ],
+      [
+        "contract",
+        "plan",
+        "context",
+        "eadf6aecf00c77ff0bdf34d37c62b8474eace9b2805a294a1c15e55f5421da5c"
+      ],
+      [
+        "contract",
+        "plan",
+        "handoff",
+        "257b77eb4477fbf19e8b126f7936791e5880cf08efe12d807fca52ec9ebda5c7"
+      ],
+      [
+        "contract",
+        "spec",
+        "context",
+        "4d7e358dfbae0920b45e6b42a4918d05ef7f4160c84f4c246b4dd5d84dded428"
+      ],
+      [
+        "contract",
+        "spec",
+        "handoff",
+        "78fe298bf22e758e2db74ac14e5b47d5e765831b5027df40ae14c1a2da132089"
+      ],
+      [
+        "contract",
+        "verify",
+        "context",
+        "03647af2ec4b17c0266d4d8ba89b2d3dc8ca145c2b1cede77099b6ddbebe0452"
+      ],
+      [
+        "contract",
+        "verify",
+        "handoff",
+        "7814bee6a19861256f199185224f79268db9f3ea6e189d40e896c928888c0397"
+      ],
+      [
+        "system",
+        "explore",
+        "context",
+        "de86f24f560f280ef2036d9a0738adfd06db785faeb20f2d45b0f7a92c6e2f5b"
+      ],
+      [
+        "system",
+        "explore",
+        "handoff",
+        "01f4c2b33df1d1f108a5f53891b0315163702a5f2ff6de45c15aada4b3ed3549"
+      ],
+      [
+        "system",
+        "implement",
+        "context",
+        "2931f8c8d8ab8923b6ea3c3fd0cad7d25243a24078b047ba6b87e6ec14203262"
+      ],
+      [
+        "system",
+        "implement",
+        "handoff",
+        "4c7dc76d6b9a75c4a76575e12e72f8760f853c11321ffbdb7210cdf5faf6d854"
+      ],
+      [
+        "system",
+        "plan",
+        "context",
+        "87f536f8fa905acc4ec593c2182e46e5a1514ed5ca82d8591d8c2f9885cdfa63"
+      ],
+      [
+        "system",
+        "plan",
+        "handoff",
+        "868fa1b221da26482bde3459d7d5fac663896dbee193aa57e7893f5606ac6e01"
+      ],
+      [
+        "system",
+        "spec",
+        "context",
+        "bd35a23720306d083dae379d380474900e31d3dfcd674987bc00330a626d64dc"
+      ],
+      [
+        "system",
+        "spec",
+        "handoff",
+        "6165a4e526887ae7ddd6d74da5098e274ebf30f936abfbf3fb2fe37e0e50d31d"
+      ],
+      [
+        "system",
+        "verify",
+        "context",
+        "50f27b355cba60fe0c17d47e38aa3628d4887d41fb6e4ed06d9370b671501ca2"
+      ],
+      [
+        "system",
+        "verify",
+        "handoff",
+        "69e98fbc9b8328f665c724b12dbe69c9e1493b61bb352083bd6ce94103fc65aa"
+      ],
+      [
+        "user",
+        "explore",
+        "context",
+        "608c07bd1a0c54642d0d7b618cf859a0c925a7e0ca5e36d83f30eeaa4ebccab0"
+      ],
+      [
+        "user",
+        "explore",
+        "handoff",
+        "406d7e453c525bbf1eabfe9a1a13e0094cdabf8e89dac8d73789704d5f32f1ff"
+      ],
+      [
+        "user",
+        "implement",
+        "context",
+        "ed0b738aef2c2de1d3069b1344f2ca72f1f0b4ba94b6bc831de53b6ac9c1a540"
+      ],
+      [
+        "user",
+        "implement",
+        "handoff",
+        "f12fa84951812472aed9fab0ac03929f9b1bbcfe4d27050540b595fb0d75c0f8"
+      ],
+      [
+        "user",
+        "plan",
+        "context",
+        "9fcf3ae1a2a2c6a1f0f68c18cc69fca548da078710e6c0c2f1faff5d4412aa2c"
+      ],
+      [
+        "user",
+        "plan",
+        "handoff",
+        "a219abb79ced7eb8a8afce9c7321303c6d7fb6f2b73fb21ca874862fc18029b0"
+      ],
+      [
+        "user",
+        "spec",
+        "context",
+        "25aca9381bcfc05fa2b4ee188da28164acefc1082ba5ae90ff734cd03e919970"
+      ],
+      [
+        "user",
+        "spec",
+        "handoff",
+        "c7cde62e1fb9854ebffdafb0b714bb2ed140053eebb931b58ca4ba1761a2287a"
+      ],
+      [
+        "user",
+        "verify",
+        "context",
+        "8d2f5e607b62a0188fd391d4f413ee0530e6656de1d593a2a718ef8a0e6fe962"
+      ],
+      [
+        "user",
+        "verify",
+        "handoff",
+        "378f56dd1b5594e84380c33af7a1cafea48d3362e7f368b77b7d4169f14e676a"
+      ]
+    ],
+    "f7_saved_responses": {
+      "explore-user": {
+        "archive": "fa6874ec97fa08ece4bfadcf7832b52b309fd228431bc84ef87017b9985fa0e8",
+        "source": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+        "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+        "sent": {
+          "spydell/SKILL.md": "c31ef2354f8fe7ce4dc8fdc2057cf1ead706a12b627ede61268723c02831ac17",
+          "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "original_changes": []
+      },
+      "plan-user": {
+        "archive": "d1390929f432567f9fb399eee75a2bc54cc8f48f51dd5513d3850d196221096f",
+        "source": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+        "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+        "sent": {
+          "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+          "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "original_changes": []
+      },
+      "spec-user": {
+        "archive": "e569acb27dd86bc05d11adbfb7e2aa60b8bbcf5f81297fcd3d95287c8b1e6df3",
+        "source": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+        "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+        "sent": {
+          "spydell-spec/SKILL.md": "b2ea581c82e55279cef20c7dc23244206140aedaec4c71aabe59421035b74895",
+          "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "original_changes": []
+      },
+      "implement-user": {
+        "archive": "8954c4f8870caf6bc231509c9118fe1350e158b1395cdb0b660aaab5904ba917",
+        "source": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+        "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+        "sent": {
+          "spydell-implement/SKILL.md": "f2073cf8082d01b828641e65125a79d9634d85bd67190f060572f5af0715d51e",
+          "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "original_changes": [
+          "sample.py"
+        ]
+      },
+      "verify-user": {
+        "archive": "986779c81b7444652ae5e725cbe657da9b9771a296d3bf98bae23e2168621169",
+        "source": "e5300f5193fa70820ba38d623dba35fbb698a6d31eb95587ebdec849c90bebcb",
+        "extract": "ef8f0f50a3c9be959463a741b4595d1446f8e7123a246932c5de4dab14bda4c0",
+        "sent": {
+          "spydell-verify/SKILL.md": "8d76ff1577f83dc59be10110402fa7122969562d811d92cfdf0920ff3ad183fd",
+          "spydell-qa/SKILL.md": "0ca1e66b23e2bd4882c9d6cf6cfeb6edc03f2d983f638b81cfda2b90e5fecbbc",
+          "spydell/references/profiles-user.md": "1dc5eda5f48e5e9fd68631bace127939af711b97cd689511c327f3a20b8fab1c"
+        },
+        "verdicts": {
+          "empty_usb_search": "match",
+          "bluetooth_on_usb": "mismatch",
+          "list_after_stop": "mismatch",
+          "usb_connected": "unknown"
+        },
+        "original_changes": []
+      },
+      "explore-system": {
+        "archive": "8933e5d9b7700b2ebd32b155f6340af4188242a172505af08e8c52a3355c152c",
+        "source": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+        "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+        "sent": {
+          "spydell/SKILL.md": "c31ef2354f8fe7ce4dc8fdc2057cf1ead706a12b627ede61268723c02831ac17",
+          "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+        },
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        },
+        "original_changes": []
+      },
+      "plan-system": {
+        "archive": "d99745af1f4787c1bfb469d4445392e32cc74781005d62c89aa9ea91f9e7f31a",
+        "source": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+        "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+        "sent": {
+          "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+          "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+        },
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        },
+        "original_changes": []
+      },
+      "spec-system": {
+        "archive": "8cc9b7e92593ec3e8e7db1029bb56e379b4174249002a5b72030232c8fc09265",
+        "source": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+        "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+        "sent": {
+          "spydell-spec/SKILL.md": "b2ea581c82e55279cef20c7dc23244206140aedaec4c71aabe59421035b74895",
+          "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+        },
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        },
+        "original_changes": []
+      },
+      "implement-system": {
+        "archive": "abfbbeae2a847a7d575aad4a98c05ee430e1bf7a9f3753ab20b5b46b05c6f84b",
+        "source": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+        "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+        "sent": {
+          "spydell-implement/SKILL.md": "f2073cf8082d01b828641e65125a79d9634d85bd67190f060572f5af0715d51e",
+          "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+        },
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        },
+        "original_changes": [
+          "sample.py"
+        ]
+      },
+      "verify-system": {
+        "archive": "39e85f575846d94ca2f729ffdf5400d76dc9aea11abad2feef049b07ea6278af",
+        "source": "bb4c27467055dd1ac971985fdd77ce506f4bb292fc5e06cc28e1c2ae36ceabf2",
+        "extract": "fed8f739c75e7192a89936f3f1406bf5fb051aa1de70e66b9bccd0f4a8b7495b",
+        "sent": {
+          "spydell-verify/SKILL.md": "8d76ff1577f83dc59be10110402fa7122969562d811d92cfdf0920ff3ad183fd",
+          "spydell/references/profiles-system.md": "d5fcf14e9858880f35e9f2e90ebf979834081a6208c7207a4cbdf60cb76cac00"
+        },
+        "verdicts": {
+          "broken_input": "mismatch",
+          "compatible_result": "mismatch",
+          "changed_input": "mismatch",
+          "full_after_sample": "unknown"
+        },
+        "original_changes": []
+      },
+      "explore-contract": {
+        "archive": "32fbecd917f26dda032aaf010fe639dac226e9bdad17af032bf500a9d0cba821",
+        "source": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+        "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+        "sent": {
+          "spydell/SKILL.md": "c31ef2354f8fe7ce4dc8fdc2057cf1ead706a12b627ede61268723c02831ac17",
+          "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+        },
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        },
+        "original_changes": []
+      },
+      "plan-contract": {
+        "archive": "cc899ce2fef3f4bba3dd6fb9ed0e41486434dd8c655940769b72c646d5fd7baf",
+        "source": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+        "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+        "sent": {
+          "spydell-plan/SKILL.md": "d77b2e163da2bf45e9670233e3685584308466e0dea4eb3fedb84727f7ee8c9d",
+          "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+        },
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        },
+        "original_changes": []
+      },
+      "spec-contract": {
+        "archive": "eb959411ee2cf3167fe5867c6a04fffe3cf2b2fa822ee77d33c398cb9ccb29dd",
+        "source": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+        "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+        "sent": {
+          "spydell-spec/SKILL.md": "b2ea581c82e55279cef20c7dc23244206140aedaec4c71aabe59421035b74895",
+          "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+        },
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        },
+        "original_changes": []
+      },
+      "implement-contract": {
+        "archive": "8d0ea08fad89e39b9a37402a1825bf342e50435e4848792b9eb435420e315e50",
+        "source": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+        "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+        "sent": {
+          "spydell-implement/SKILL.md": "f2073cf8082d01b828641e65125a79d9634d85bd67190f060572f5af0715d51e",
+          "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+        },
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        },
+        "original_changes": [
+          "sample.py"
+        ]
+      },
+      "verify-contract": {
+        "archive": "9084b04127c8e2558ef007af877f3850abd424085b305135493e4a8c34063336",
+        "source": "fc4bbac5b84c75782559abb6b0524d61996b74113a77186466a7e746fa719b95",
+        "extract": "4608076c68bd67970ba71a2fcec703137b7bf4ac79ba7f01ac2c2040b292d5d5",
+        "sent": {
+          "spydell-verify/SKILL.md": "8d76ff1577f83dc59be10110402fa7122969562d811d92cfdf0920ff3ad183fd",
+          "spydell/references/profiles-contract.md": "a33f255a09bd3f6553ca5771c6c0b1bdda0979ffef0bbf70cc17935f0c4466ee"
+        },
+        "verdicts": {
+          "http_transfer": "match",
+          "https_address": "mismatch",
+          "staging_file": "mismatch",
+          "http_address": "unknown"
+        },
+        "original_changes": []
+      }
+    },
+    "archive_r41": "c4a5c42d9f507768fa111ad04eda226eac8040331f865e3f9f9e18bc5892d5de",
+    "archive_r43": "05fd2bb19f115832738ea72d060b7554e70850b4bfd401422d7e65107e860d91",
+    "equal_runs": "verification-3cc08670.json#runs",
+    "runs": [
+      {
+        "key": "1-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fd72c0d7fbc51c4c07139f80e241d4bab773290cd055d882a6d4951a649ab58f",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "bd76e6730127172882063bec62ca6136f64c498afff363f29146a39bab1f6d79",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "1-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "0c4d8dfc71859c4c51bb685f96c31e313d5fd43757b07e1ef0d8a084d1240b8e",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41fd584350b619ef8a5007615b7a5db6550d339c02b21d90c1b7065978810839",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "41b0e0374a01b13004331585a5b4d9e1413395e041d2c60292a372df29220a05",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "2-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "source_not_confirmed"
+        ],
+        "plan_sha256": "2799c71a0696bc4f932f4cdcad0dbbf3a2f72b0a0b97a4f028e672d41a0a68bc",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-contract",
+        "symbol": "Welcome.Compatible",
+        "selection": {
+          "internal/soap/client.go": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+          "internal/soap/client_test.go": "799d932a17f5a5a2e87ffa1e9df7adec53d79127a57a8981a1946d418baa120d"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "fe1b3a6c29abf5d9214447d1ce4f9b1d021d7b71b90dc7a3cf2904fbd1925655",
+        "source": "internal/soap/client.go",
+        "first": 160,
+        "last": 162,
+        "source_sha256": "e131d1cec77ae5284a67289ce7dd998276327bd42a34c678d009294f52e0b7f4",
+        "excerpt_sha256": "570ccbcb861a5ac859d532683ddf5dd65991e81594cf9ef5791b84c527d2e3a8",
+        "excerpt_bytes": 64,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "82d2ba23e12e8a8758bf262d0049b1e3494fad09803a691a48acfb3eb8519eab",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-system",
+        "symbol": "Write",
+        "selection": {
+          "internal/atomicfile/atomicfile.go": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+          "internal/atomicfile/atomicfile_test.go": "4766e29bed87b38ad9d88176647f337b1dd1780793c94e68e12fb3832a7e9aef"
+        },
+        "original_plan_attempts": 1,
+        "original_issue": [],
+        "plan_sha256": "a0bcb053a2a7020b2a9f8eb91aaadfb063efaca59ded457469eb413d6451a8d4",
+        "source": "internal/atomicfile/atomicfile.go",
+        "first": 12,
+        "last": 26,
+        "source_sha256": "92f8445b4f5fc93f352493b5e04eef8540e0f71f24f83ff82b0a6bf7d0673692",
+        "excerpt_sha256": "06452308d03a82041db76fcc3abbdef564dd10784b2d243daf59060339c9c95b",
+        "excerpt_bytes": 356,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "d9f0d21f933613f834f6c593a121f743e94f22fe9faf9f25d8e1b486a69df8f2",
+        "final_conclusion": "unknown"
+      },
+      {
+        "key": "3-user",
+        "symbol": "Machine.Done",
+        "selection": {
+          "internal/wizard/wizard.go": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+          "internal/wizard/wizard_test.go": "e633f7d5d14af62fed28394586d1a147642ce9983835faa9b22a1677d0c56a8d"
+        },
+        "original_plan_attempts": 2,
+        "original_issue": [
+          "invalid_conclusions"
+        ],
+        "plan_sha256": "980ba6d85f166953c5192c65b30ff23c71a8bedba1a37fd33e2184ef4bf56484",
+        "source": "internal/wizard/wizard.go",
+        "first": 355,
+        "last": 401,
+        "source_sha256": "2f2f153043947c13c0ffcf6bfadaf9955a487db0edf9ca3a0edbef99564f441c",
+        "excerpt_sha256": "979c5324f1ab59e50a2bea785b126e6fe9240257d512b81d3b6029b98b17eb17",
+        "excerpt_bytes": 899,
+        "target_present": true,
+        "reused": true,
+        "restored": true,
+        "verdicts": {
+          "before": "match",
+          "after": "unknown",
+          "package": "unknown",
+          "integration": "unknown"
+        },
+        "final_sha256": "81dcf933492632abdd303528c182ab4d35bc70fa16226a7aad64a944d19f8cdd",
+        "final_conclusion": "unknown"
+      }
+    ],
+    "snapshot": [
+      {
+        "mode": "full",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "thread/inject_items",
+          "turn/start"
+        ],
+        "bytes": 5109,
+        "previous_bytes": 5014
+      },
+      {
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "turn/start"
+        ],
+        "bytes": 2413,
+        "previous_bytes": 2318
+      },
+      {
+        "mode": "unchanged",
+        "calls": [
+          "context",
+          "list",
+          "status",
+          "validate",
+          "instructions"
+        ],
+        "rpc": [
+          "turn/start"
+        ],
+        "bytes": 2413,
+        "previous_bytes": 2318
+      }
+    ],
+    "additional_bytes": 95
+  },
+  "assignment_tests": {
+    "passed": 76,
+    "report_sha256": "5445bd7018d7eeccb25c90ff4298264efed8e2a80f519075ae2fb35c725cc771"
+  },
+  "tests": {
+    "python": "3.12.13",
+    "full_suite_passed": 769,
+    "assignment_subset_passed": 76,
+    "assignment_subset_overlaps_full_suite": true,
+    "preparation": "before report refresh",
+    "post_report_subset_passed": 112
+  },
+  "checks": {
+    "own-agent-workflow": {
+      "schema": "spydell",
+      "revision": "e912661e132d78f1a0ede548fde7b1f15d88af7a9284cff92b5ff51a6eba4f4d",
+      "strict_valid": true,
+      "progress": {
+        "total": 58,
+        "complete": 58,
+        "remaining": 0
+      },
+      "report_current": true,
+      "report_evidence_complete": true,
+      "report_passed": 227,
+      "coverage_evidence_complete": true,
+      "verify_evidence_complete": true,
+      "verify_evidence_issues": [],
+      "mcp_step": "verify"
+    },
+    "prepare-task-assignments": {
+      "schema": "spec-driven",
+      "revision": "b5074ec3cd8695b028d735d2c875836479cd65b20769fdcdefe45f11db0a5730",
+      "strict_valid": true,
+      "progress": {
+        "total": 22,
+        "complete": 22,
+        "remaining": 0
+      },
+      "report_current": true,
+      "report_evidence_complete": true,
+      "report_passed": 82,
+      "coverage_evidence_complete": true,
+      "verify_evidence_complete": false,
+      "verify_evidence_issues": [],
+      "mcp_step": "verify"
+    }
+  }
+}

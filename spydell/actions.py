@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 
 from .graph import analyze
-from .readiness import Analysis, assess, missing_deltas, qa_issues, read, revision
+from .acceptance import analysis_for
+from .readiness import assess, missing_deltas, qa_plan_issues, revision
 from .trace import EVIDENCE_SCOPE, evidence
 
 GUIDES = {
@@ -17,16 +18,26 @@ GUIDES = {
     "finish": "finish",
 }
 
+# Legacy display names remain valid queries. Resolve them through the installed
+# index just like English titles and slugs, never as caller-supplied paths.
+METHOD_ALIASES = {
+    "триз": "triz",
+    "системный анализ": "systems",
+    "проектирование агентных систем": "ai-agents",
+    "оценка полезности": "evaluator",
+    "редактура": "unslop",
+}
+
 
 def add_profiles(names, question):
     for pattern, page in [
-        ("глоссар|термин|язык специфик|glossary", "language"),
-        ("вопрос|опрос|решени|диалог|конфликт", "dialogue"),
-        ("профил|cjm|интерфейс|контракт|архитектур", "profiles"),
-        ("пользовательск|cjm|экран", "profiles-user"),
+        (r"глоссар|термин|язык специфик|glossary|specification language|\bterms?\b", "language"),
+        ("вопрос|опрос|решени|диалог|конфликт|question|interview|decision|dialogue|conflict", "dialogue"),
+        ("профил|cjm|интерфейс|контракт|архитектур|profile|interface|contract|architecture", "profiles"),
+        (r"пользовательск|cjm|экран|\buser\b|screen", "profiles-user"),
         (r"cjm|journey|пользовательск\w*\s+(?:пут|сценари)|пут\w*\s+пользовател", "journeys"),
-        ("системн|инфраструктур|бекенд", "profiles-system"),
-        ("контракт|договор|protobuf|openapi", "profiles-contract"),
+        (r"системн|инфраструктур|бекенд|\bsystem\b|infrastructure|backend", "profiles-system"),
+        ("контракт|договор|protobuf|openapi|contract", "profiles-contract"),
         ("s03", "profiles-s03"),
     ]:
         if re.search(pattern, question, re.IGNORECASE):
@@ -41,14 +52,20 @@ def guide(action, question):
     hits, issues = [], []
     names = ["entry", GUIDES[action]]
     query = question.strip().casefold()
-    if re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|spydell:(?:rule|req|evid|nav)\b", query):
+    acceptance_plan = query in {"пункты приёмки в плане", "пункты приемки в плане", "acceptance items in the plan"}
+    if query in {"engineering", "инженерный справочник"}:
+        names = ["engineering"]
+    elif query in {"перед каждой задачей", "before each task"}:
+        names = ["orchestration"]
+    elif re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|link (?:types|markup)|spydell:(?:rule|req|evid|nav)\b", query):
         names.append("link-types")
-    elif re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
+    elif acceptance_plan or re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
         names.append("wave-review")
-    elif query == "методики":
+    elif query in {"методики", "methods"}:
         names.append("methods/index")
-    elif query.startswith("методика "):
-        title = query.removeprefix("методика ").strip()
+    elif query.startswith(("методика ", "method ")):
+        title = query.split(maxsplit=1)[1]
+        title = METHOD_ALIASES.get(title, title)
         index = directory / "methods/index.md"
         if index.is_file() and not index.is_symlink() and not index.parent.is_symlink():
             for label, slug in re.findall(
@@ -67,18 +84,24 @@ def guide(action, question):
     if "journeys" in names and re.search(r"шаблон|template", query):
         names.append("journey-template")
     for name in dict.fromkeys(names):
-        template = name == "journey-template"
-        file = (directory / "journey-template.md" if directory.name == "guides"
-                else directory.parent / "assets/journey-template.md") if template else directory / (name + ".md")
-        path = ("skills/spydell/assets/journey-template.md" if template
-                else f"skills/spydell/references/{name}.md")
+        file = directory / (name + ".md")
+        path = f"skills/spydell/references/{name}.md"
+        if name == "journey-template":
+            path = "skills/spydell/assets/journey-template.md"
+            if directory.name != "guides":
+                file = directory.parent / "assets/journey-template.md"
         if not file.is_file() or file.resolve() != file.absolute():
             issues.append("Нет оригинала " + path)
             continue
         body = file.read_text(encoding="utf-8")
         for section in re.finditer(r"(?ms)^#{1,2} .*?(?=^#{1,2} |\Z)", body):
-            if (name == "wave-review" and query == "пункты приёмки в плане"
-                    and not section[0].startswith("## Пункты приёмки в плане\n")):
+            if name == "orchestration" and not section[0].startswith(
+                ("## Before each task\n", "## Assigning work\n",
+                 "## Перед каждой задачей\n", "## Раздача работы\n")
+            ):
+                continue
+            if (name == "wave-review" and acceptance_plan
+                    and not section[0].startswith(("## Acceptance items in the plan\n", "## Пункты приёмки в плане\n"))):
                 continue
             hits.append(
                 {
@@ -101,7 +124,7 @@ def planning(state, action):
     if state.schema == "spydell" and (
         artifacts.get("qa-plan") == "done" or action == "tasks"
     ):
-        issues.extend(qa_issues(read(directory / "acceptance/qa-plan.md")))
+        issues.extend(qa_plan_issues(directory))
     missing = missing_deltas(state)
     issues.extend(f"Нет спецификации {f}" for f in missing)
     pending = [k for k, v in artifacts.items() if v not in {"done", "skipped"}]
@@ -128,11 +151,11 @@ def planning(state, action):
     return result
 
 
-def check(state, action, task=None, proposed=None, build=None, selection=None, *, analysis=None):
+def check(state, action, task=None, proposed=None, build=None, selection=None, *, analysis=None, observations=None):
     if action in ("explore", "spec", "update", "tasks"):
         result = planning(state, action)
     else:
-        analysis = analysis or Analysis(state)
+        analysis = analysis or analysis_for(state)
         result = assess(
             state,
             analysis=analysis,
@@ -154,7 +177,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
                 result.pop("trial", None)
         if action in ("verify", "finish"):
             proof = (
-                evidence(state.directory, result["revision"], build, index=analysis.index)
+                evidence(state.directory, result["revision"], build, index=analysis.index, details=result, observations=observations)
                 if state.schema == "spydell"
                 else []
             )
@@ -219,7 +242,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
             if "trial" in result:
                 result["next"] = (
                     "Продолжай проверку готового сценария. Для порученного исправления открой "
-                    "skills/spydell/references/execution.md, раздел «Пробная правка». "
+                    "skills/spydell/references/execution.md, раздел «Trial edit». "
                     "Обоснуй независимость от ожидаемых задач. Если условия соблюдены, "
                     "исправь дефект в изолированной копии и повтори проверку. "
                     "Изменение проекта, интеграция и отметка задачи заблокированы."
@@ -244,7 +267,7 @@ def check(state, action, task=None, proposed=None, build=None, selection=None, *
             source = f"сценарий в openspec/changes/{state.directory.name}/{location} от корня планирования"
         result["manual"].append(
             f"До вывода о готовности прочитать {source} и сверить с применимым "
-            "договором. Расхождение блокирует задачу даже при ready."
+            "контрактом. Расхождение блокирует задачу даже при ready."
         )
         # Keep the next step visible even when the issue list fills the console.
         result = {
@@ -341,7 +364,7 @@ def next_step(state, build=None, selection=None, *, analysis=None):
             task = chosen[0] if len(chosen) == 1 else None
             result.update(batch=chosen, waiting=waiting, checkpoints=checkpoints)
             step = "implement"
-            reason = "Сверить сценарии и договоры. Перед параллельной записью подтвердить независимость областей."
+            reason = "Сверить сценарии и контракты. Перед параллельной записью подтвердить независимость областей."
         elif result["blockers"]:
             reason = next(iter(result["blockers"].values()))[0]
         elif done:

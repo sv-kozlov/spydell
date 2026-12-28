@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-24",
+  "provider": "openrouter.ai",
+  "model": "subquadratic/subq-savant-1.5",
+  "source_commit": "04cf92252065a820ed0b30cf0fa2243b42e39222",
+  "scope": "published Spydell snippets only",
+  "part_of_acceptance": false,
+  "attempts": {
+    "strict": {
+      "prompt_sha256": "4f8c8a20360494483e4a74360f379c4f6dfb5452b7fcc1d0badc9c3ef0f552d6",
+      "output_limit": 5200,
+      "model": "subquadratic/subq-savant-1.5",
+      "provider": "Subquadratic",
+      "finish": "stop",
+      "seconds": 10.7,
+      "prompt": 475,
+      "completion": 1069,
+      "cost": "0.000291",
+      "cache": 0,
+      "solution_sha256": "ab35ee7f76d7170e8296f1fa7deee76b5a5323b5e7a42330434b70ef190fa0bf"
+    },
+    "wave": {
+      "prompt_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "output_limit": 5200,
+      "model": "subquadratic/subq-savant-1.5",
+      "provider": "Subquadratic",
+      "finish": "length",
+      "seconds": 92.6,
+      "prompt": 637,
+      "completion": 5200,
+      "cost": "0.00133185",
+      "cache": 0
+    },
+    "markdown": {
+      "prompt_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "output_limit": 5200,
+      "model": "subquadratic/subq-savant-1.5",
+      "provider": "Subquadratic",
+      "finish": "length",
+      "seconds": 50.3,
+      "prompt": 1097,
+      "completion": 5200,
+      "cost": "0.00135485",
+      "cache": 0
+    },
+    "wave-retry": {
+      "prompt_sha256": "5128557b0e086e329ff98411a4728734d18141bd0fe97cfd13f9e7acb029bb71",
+      "output_limit": 8500,
+      "finish": "unverified_provider",
+      "cost": null,
+      "reserved_upper_bound_usd": "0.008"
+    },
+    "markdown-retry": {
+      "prompt_sha256": "eb0c9a3a18f1e9b18b496bb2fcb8122678853ac142859754eb61dfb686ef2df4",
+      "output_limit": 8500,
+      "model": "subquadratic/subq-savant-1.5",
+      "provider": "Subquadratic",
+      "finish": "length",
+      "seconds": 65.1,
+      "prompt": 1097,
+      "completion": 8500,
+      "cost": "0.00213377",
+      "cache": 1024
+    }
+  },
+  "confirmed_cost_usd": "0.00511147",
+  "upper_bound_usd": "0.01311147",
+  "test_methods_passed": {
+    "base": [
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_wave_versions_reuse_and_feedback"
+    ],
+    "strictTrial": [
+      "test_duplicate_request_keys_do_not_start_review",
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_stream",
+      "test_wave_versions_reuse_and_feedback"
+    ],
+    "current": [
+      "test_comment",
+      "test_duplicate_request_keys_do_not_start_review",
+      "test_indented_matrix_does_not_supply_coverage",
+      "test_inline",
+      "test_internal_does_not_replace_missing_wave_inputs",
+      "test_internal_only_for_ordinary_wave",
+      "test_legacy_build_and_duplicate",
+      "test_legacy_statuses_are_normalized_and_original_is_retained",
+      "test_markdown_examples_are_not_evidence",
+      "test_minimal_materials_redaction_and_project_boundary",
+      "test_reject_incomplete_wave_and_unsafe_combination",
+      "test_stream",
+      "test_wave_versions_reuse_and_feedback"
+    ]
+  }
+}

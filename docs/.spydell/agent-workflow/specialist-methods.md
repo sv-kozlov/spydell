@@ -54,7 +54,7 @@
 | 38 | `qa-engineer/exploratory-and-session-based-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#исследовательская-сессия) |
 | 39 | `qa-engineer/performance-and-load-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#нагрузочная-проверка) |
 | 40 | `qa-engineer/test-strategy-and-planning` | [Уже есть](../../../skills/spydell-roadmap/SKILL.md#стратегия-тестирования) |
-| 41 | `system-analyst/api-contract-design` | [Метод](../../../skills/spydell/references/methods/contract.md#договор-api) |
+| 41 | `system-analyst/api-contract-design` | [Метод](../../../skills/spydell/references/methods/contract.md#api-contract) |
 | 42 | `system-analyst/data-modeling` | [Метод](../../../skills/spydell/references/methods/service.md#модель-данных) |
 | 43 | `system-analyst/functional-specification` | [Уже есть](../../../skills/spydell/references/planning-methods.md#сценарии-и-состояния) |
 | 44 | `system-analyst/integration-analysis` | [Метод](../../../skills/spydell/references/methods/contract.md#сопоставление-систем) |

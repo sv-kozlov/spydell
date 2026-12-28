@@ -1,6 +1,9 @@
 """Derived views. OpenSpec and the original evidence remain authoritative."""
 
+from collections import Counter
+
 from . import trace
+from .acceptance import analysis_for, reader_for
 
 
 def matrix(directory, task_ids, *, index=None):
@@ -11,13 +14,13 @@ def matrix(directory, task_ids, *, index=None):
     rows = []
     for item in sorted(links, key=lambda x: (x.path, x.line)):
         for location, data in links[item] or [(None, {})]:
-            if "profile" in data and "профиль" in data:
-                issues.append(f"{location} — оставьте один столбец профиля")
             test = trace.test_name(data)
             checks, notes = index.checks(test) if test else ({}, [])
-            raw = data.get("задачи", data.get("tasks", "")).strip()
+            raw = data.get("tasks", "").strip()
             numbers = [n.strip() for n in raw.split(",")] if raw else []
             source = "acceptance/" + location if location else item.location
+            if task_ids and location and "tasks" not in data:
+                issues.append(f"{source} — не распознан столбец Tasks в матрице")
             if task_ids and not numbers:
                 issues.append(f"{source} — нет связи с задачей")
             if len(set(numbers)) != len(numbers) or any(
@@ -26,8 +29,7 @@ def matrix(directory, task_ids, *, index=None):
                 issues.append(f"{source} — проверить номера задач «{raw}»")
             rows.append(
                 {
-                    **({"profile": data.get("profile", data.get("профиль", ""))}
-                       if "profile" in data or "профиль" in data else {}),
+                    **({"profile": data["profile"]} if "profile" in data else {}),
                     "path": item.path,
                     "requirement": item.requirement,
                     "scenario": item.title,
@@ -36,18 +38,69 @@ def matrix(directory, task_ids, *, index=None):
                     "tasks": numbers,
                     "test": test,
                     "checks": list(checks),
+                    "qa_cases": [case for case in checks if index.qa_targets.get(case) == item],
                     "unresolved": list(notes),
-                    "implementation": data.get(
-                        "где реализовано", data.get("implementation", "")
-                    ),
+                    "implementation": data.get("implementation", ""),
                 }
             )
     return rows, issues
 
 
+def _matrix_links(snapshot):
+    """Keep row multiplicity and task/check groupings. Ignore presentation and line numbers."""
+    if (not isinstance(snapshot, dict) or snapshot.get("operation") != "matrix"
+            or snapshot.get("scope") != "change" or not isinstance(snapshot.get("rows"), list)
+            or not isinstance(snapshot.get("issues"), list)
+            or not isinstance(snapshot.get("unlinked_qa_cases"), list)
+            or not all(isinstance(case, str) for case in snapshot["unlinked_qa_cases"])
+            or not all(isinstance(snapshot.get(k), str) and snapshot[k].strip()
+                       for k in ("revision", "change", "planning"))):
+        raise ValueError("Нужен полный JSON из check matrix без --task")
+    links = Counter()
+    for row in snapshot["rows"]:
+        if (not isinstance(row, dict)
+                or not all(isinstance(row.get(k), str) for k in ("path", "requirement", "scenario"))
+                or not all(isinstance(row.get(k), list) and all(isinstance(v, str) for v in row[k])
+                           for k in ("checks", "tasks", "unresolved", "qa_cases"))):
+            raise ValueError("Некорректная строка матрицы")
+        links[(row["path"], row["requirement"], row["scenario"],
+               tuple(sorted(row["checks"])), tuple(sorted(row["tasks"])), tuple(sorted(row["qa_cases"])))] += 1
+    return links
+
+
+def compare_matrix(before, after):
+    """Compare coverage links only. No test result or acceptance carries over."""
+    old, new = _matrix_links(before), _matrix_links(after)
+    if before["change"] != after["change"]:
+        raise ValueError("Матрицы относятся к разным пакетам")
+    if before["planning"] != after["planning"]:
+        raise ValueError("Матрицы относятся к разным корням планирования")
+
+    def differences(delta):
+        return [dict(path=path, requirement=requirement, scenario=scenario, checks=list(checks),
+                     tasks=list(tasks), qa_cases=list(qa_cases))
+                for path, requirement, scenario, checks, tasks, qa_cases in sorted(delta.elements())]
+
+    def gaps(snapshot):
+        issues = list(snapshot["issues"])
+        issues.extend(f"qa-plan.md — нет связи {case} с матрицей" for case in snapshot["unlinked_qa_cases"])
+        if snapshot.get("complete") is not True and not issues:
+            issues.append("Не подтверждена полнота матрицы")
+        for row in snapshot["rows"]:
+            if row["unresolved"] or not row["checks"] or not row["tasks"]:
+                issues.append(f"{row['path']} — неполная связь для «{row['scenario']}»")
+        return issues
+
+    previous, current = gaps(before), gaps(after)
+    return dict(change=after["change"], before_revision=before["revision"], revision=after["revision"],
+                removed=differences(old - new), added=differences(new - old),
+                before_issues=previous, issues=current, authorized=False,
+                unchanged=bool(old) and old == new and not previous and not current)
+
+
 def report(directory, revision, rows, selected, build=None, case=None, section=None, *, index=None):
     """Report only selected checks, while grading every required check."""
-    index = index or trace.Trace(directory)
+    index = index or trace.Trace(directory, publication=reader_for(directory))
     required = {}
     notes = []
     ambiguous = set()
@@ -69,7 +122,8 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         notes.extend(
             f"{row['source']} — уточнить смешанную проверку {label}" for label in extra
         )
-    sources, records, issues = trace.results(directory, revision, required, build, index=index)
+    details = {}
+    sources, records, issues = trace.results(directory, revision, required, build, index=index, details=details)
     issues.extend(notes)
     wanted = {k: required[k] for row in selected for k in row["checks"]}
     if case is not None:
@@ -83,6 +137,8 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         issues.append("Нет проверок в выборке")
     current = bool(
         build
+        and not details.get("publication_outdated")
+        and details.get("reason") != "plan_mismatch"
         and (trace.RESULTS in sources or set(required.values()) <= set(sources))
         and sources
         and all(
@@ -90,6 +146,7 @@ def report(directory, revision, rows, selected, build=None, case=None, section=N
         )
     )
     return {
+        **details,
         "expected_build": build,
         "ambiguous_matrix_lines": sorted(ambiguous),
         "unresolved_links": gaps,
@@ -159,6 +216,14 @@ def markdown(view):
         ]
     elif kind == "report":
         lines.append(view.get("evidence_scope", trace.EVIDENCE_SCOPE))
+        if view.get("source") == "published":
+            counts, scenarios = view["counts"], view["scenarios"]
+            lines.extend([
+                "",
+                f"Опубликованная приёмка по всему плану. Пройдено {counts['passed']} из {sum(counts.values())}. "
+                f"Провалено {counts['failed']}, заблокировано {counts['blocked']}, без результата {counts['missing']}.",
+                f"Подтверждено сценариев {scenarios['passed']} из {scenarios['total']}.",
+            ])
         labels = {(s["revision"], s["build"]) for s in view["sources"].values()}
         if len(labels) == 1:
             revision, build = labels.pop()
@@ -326,6 +391,9 @@ def _task_view(
         view["glossary"] = {key: value for key, value in vocabulary.items() if value}
     if action and task in tasks:
         from .assignments import prepare
+        from .agents import policy
+
+        view["delegation"] = policy(project.root)
 
         try:
             view["assignment"] = prepare(
@@ -346,7 +414,7 @@ def _task_view(
         cycle = "inspect"
     else:
         view["next"] = (
-            "Сверить поручение, сценарии, договор и актуальность свидетельств."
+            "Сверить поручение, сценарии, контракт и актуальность свидетельств."
         )
         cycle = "act"
     view["cycle"] = {"step": cycle, "advisory": True}
@@ -425,12 +493,12 @@ def derive(
     analysis=None,
     gate=None,
 ):
-    from .readiness import Analysis, assess
+    from .readiness import assess
     from .state import stamp
 
     directory = state.directory
     before = stamp(directory) if state.files is None else None
-    analysis = analysis or Analysis(state)
+    analysis = analysis or analysis_for(state, project)
     graph = analysis.graph
     rows, issues = matrix(directory, graph["dependencies"], index=analysis.index)
     issues.extend(graph["issues"])
@@ -455,6 +523,11 @@ def derive(
         "authorized": False,
     }
     if operation == "matrix":
+        view["planning"] = str(project.planning)
+        view["scope"] = "change" if task is None else "task"
+        if task is None:
+            linked = {case for row in rows for case in row["qa_cases"]}
+            view["unlinked_qa_cases"] = sorted(analysis.index.qa_targets.keys() - linked)
         view["rows"] = selected
     else:
         proof = report(directory, version, rows, selected, build, case, section, index=analysis.index)

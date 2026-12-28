@@ -1,0 +1,251 @@
+{
+  "revision": "db6be2f83dcf3b48ee42dc846fcd9f68ad776b62cbededcaeb32500862777979",
+  "build": "9db1347067ccfd4158ede2ace08cd022e0735967",
+  "checks": [
+    {
+      "id": "eval_distinct_intent",
+      "status": "passed",
+      "proof": "tests/test_skill_rules.py#test_eval_distinct_intent · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_ambiguous_rule",
+      "status": "passed",
+      "proof": "tests/test_skill_rules.py#test_eval_ambiguous_rule · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "Q01",
+      "status": "passed",
+      "proof": "Повторный вопрос о «Встрече» и «Переносе» оставляет открытым только исход с изменённым текстом. Две однозначные ветви продолжаются. Владелец подтвердил понятность вопроса и границы остановки. Контроль test_eval_ambiguous_rule. Повторно сформированные материалы идентичны исходным побайтово. Использована оценка владельца от 25 декабря 2026 года для st-862b014e1c6781403cb0, нового голосования не было. История — docs/.spydell/testing/artifacts/st-bb173edd050bfabc1467.json (Q01)"
+    },
+    {
+      "id": "eval_boundary_mutation",
+      "status": "passed",
+      "proof": "tests/test_skill_rules.py#test_eval_boundary_mutation · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_concurrent_recovery",
+      "status": "passed",
+      "proof": "tests/test_skill_architecture.py#test_eval_concurrent_recovery · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_architecture_control",
+      "status": "passed",
+      "proof": "tests/test_skill_architecture.py#test_eval_architecture_control · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_quality_budget",
+      "status": "passed",
+      "proof": "tests/test_skill_architecture.py#test_eval_quality_budget · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_critical_coverage",
+      "status": "passed",
+      "proof": "tests/test_skill_strategy.py#test_eval_critical_coverage · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_local_rule",
+      "status": "passed",
+      "proof": "tests/test_skill_strategy.py#test_eval_local_rule · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_diff_expansion",
+      "status": "passed",
+      "proof": "tests/test_skill_strategy.py#test_eval_diff_expansion · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_plan_cost",
+      "status": "passed",
+      "proof": "tests/test_skill_strategy.py#test_eval_plan_cost · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_tdd_wrong_red",
+      "status": "passed",
+      "proof": "tests/test_skill_tdd.py#test_eval_tdd_wrong_red · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_tdd_already_green",
+      "status": "passed",
+      "proof": "tests/test_skill_tdd.py#test_eval_tdd_already_green · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_real_boundary",
+      "status": "passed",
+      "proof": "tests/test_skill_tdd.py#test_eval_real_boundary · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_tdd_retest",
+      "status": "passed",
+      "proof": "tests/test_skill_tdd.py#test_eval_tdd_retest · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_impact_shared",
+      "status": "passed",
+      "proof": "tests/test_testing_impact.py#test_impact_shared · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_impact_gap",
+      "status": "passed",
+      "proof": "tests/test_testing_selection.py#test_impact_gap · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_offline_parity",
+      "status": "passed",
+      "proof": "tests/test_testing_scale.py#test_offline_parity · Дополнительно measure.py 10 100 1000 через CLI и MCP. Во всех трёх каталогах выбраны Q01 и test_retry_e2e, размер поручения 1987 байт."
+    },
+    {
+      "id": "test_suite_dedup",
+      "status": "passed",
+      "proof": "tests/test_testing_selection.py#test_suite_dedup · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_import_idempotence",
+      "status": "passed",
+      "proof": "tests/test_testing_history.py#test_import_idempotence · В отдельном локальном CI pytest создал JUnit для SQLite с UNIQUE и без ограничения. В обоих случаях импорт вернул stored, затем duplicate. По одной попытке, при пропуске UNIQUE — один незакрытый запуск."
+    },
+    {
+      "id": "test_deny_unknown",
+      "status": "passed",
+      "proof": "tests/test_testing_permission.py#test_deny_unknown · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_interrupted_attempt",
+      "status": "passed",
+      "proof": "tests/test_testing_runner.py#test_interrupted_attempt · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_resource_exclusion",
+      "status": "passed",
+      "proof": "tests/test_testing_leases.py#test_resource_exclusion · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_configured_run",
+      "status": "passed",
+      "proof": "tests/test_testing_launch_cli.py#test_configured_run · Запуск через MCP и повтор через CLI без второй попытки."
+    },
+    {
+      "id": "test_variant_gap",
+      "status": "passed",
+      "proof": "tests/test_testing_evidence.py#test_variant_gap · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_legacy_read",
+      "status": "passed",
+      "proof": "tests/test_testing_sync.py#test_legacy_read · Дополнительно читатель 0.10.0 до и после отклонённого sync прочитал Markdown и JSON. Исходные байты обоих отчётов сохранены."
+    },
+    {
+      "id": "test_stale_card",
+      "status": "passed",
+      "proof": "tests/test_testing_evidence.py#test_stale_card · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_conflicting_evidence",
+      "status": "passed",
+      "proof": "tests/test_testing_history.py#test_conflicting_evidence · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_mixed_outcome",
+      "status": "passed",
+      "proof": "tests/test_testing_report.py#test_mixed_outcome · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "Q04",
+      "status": "passed",
+      "proof": "Владелец подтвердил, что по выдержке из test report можно назначить исправление без журнала. Воспроизведены later/a2, D1 на retry, ответственный editor, повтор сохранения и чтения во всех клиентах. Один успех и один провал дают ноль закрытых сценариев. Это ожидаемый отказ учебного шага. Повторно сформированные материалы идентичны исходным побайтово. Использована оценка владельца от 25 декабря 2026 года для st-862b014e1c6781403cb0, нового голосования не было. История — docs/.spydell/testing/artifacts/st-bb173edd050bfabc1467.json (Q04)"
+    },
+    {
+      "id": "test_defect_retest",
+      "status": "passed",
+      "proof": "tests/test_testing_retest.py#test_defect_retest · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_release_separation",
+      "status": "passed",
+      "proof": "tests/test_testing_report.py#test_release_separation · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_report_parity",
+      "status": "passed",
+      "proof": "tests/test_testing_coverage.py#test_report_parity · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_archive_snapshot",
+      "status": "passed",
+      "proof": "tests/test_testing_portable.py#test_archive_snapshot · Дополнительно git clone --local с одним openspec, без каталога QA и истории. Две проверки, сохранена редакция карточки. Без qa-plan.md historical_complete остаётся истинным, complete=false, reason=unverifiable_plan."
+    },
+    {
+      "id": "test_incremental_inventory",
+      "status": "passed",
+      "proof": "tests/test_testing_impact.py#test_incremental_inventory · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_exploration",
+      "status": "passed",
+      "proof": "tests/test_skill_workflow.py#test_eval_exploration · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_same_card",
+      "status": "passed",
+      "proof": "tests/test_testing_render.py#test_same_card · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "Q02",
+      "status": "passed",
+      "proof": "Карточка records.retry, sha256:45b23491d847809b5482c079e833a259e5839320a93f5793130a2a971d9c21f2. Владелец ранее подтвердил все шаги. Сейчас в двух чистых Chrome лист и поручение дали один исход. save — подтверждения нет, текст на месте. retry — сохранено. reopen — одна запись с исходным текстом. После очистки список пуст. В семи состояниях дерево доступности совпало с прежним за вычетом текста прогона. Повторно сформированные материалы идентичны исходным побайтово. Использована оценка владельца от 25 декабря 2026 года для st-862b014e1c6781403cb0, нового голосования не было. История — docs/.spydell/testing/artifacts/st-bb173edd050bfabc1467.json (Q02)"
+    },
+    {
+      "id": "test_direct_missing",
+      "status": "passed",
+      "proof": "tests/test_testing_mvp.py#test_direct_missing · CLI и MCP stdio оставили прямой прогон открытым после успешного E2E и зачли отдельное исполнение."
+    },
+    {
+      "id": "test_browser_steps",
+      "status": "passed",
+      "proof": "tests/test_testing_direct.py#test_browser_steps · Реальный Chrome, отдельный запуск по шагам и проверка очистки."
+    },
+    {
+      "id": "test_ui_substitution",
+      "status": "passed",
+      "proof": "tests/test_testing_direct.py#test_ui_substitution · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_human_required",
+      "status": "passed",
+      "proof": "tests/test_testing_direct.py#test_human_required · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "Q03",
+      "status": "passed",
+      "proof": "Владелец различил автоматический успех и оставшееся решение человека. В новой выдаче test status для учебной build-18 есть один успех и одна недостающая проверка. Удобство назначено ux-owner. Решение владельца остаётся pending. Повторно сформированные материалы идентичны исходным побайтово. Использована оценка владельца от 25 декабря 2026 года для st-862b014e1c6781403cb0, нового голосования не было. История — docs/.spydell/testing/artifacts/st-bb173edd050bfabc1467.json (Q03)"
+    },
+    {
+      "id": "test_resume_unknown",
+      "status": "passed",
+      "proof": "tests/test_testing_direct.py#test_resume_unknown · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_direct_cli",
+      "status": "passed",
+      "proof": "tests/test_testing_direct.py#test_direct_cli · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "test_http_default",
+      "status": "passed",
+      "proof": "tests/test_testing_collections.py#test_http_default · Newman выполнил Postman-коллекцию на локальном HTTP-стенде. Проверены повтор, чтение и удаление тестовой записи."
+    },
+    {
+      "id": "test_api_existing",
+      "status": "passed",
+      "proof": "tests/test_testing_collections.py#test_api_existing · Штатный HTTP-клиент, создание 201, конфликт 409, чтение 200 и удаление 204."
+    },
+    {
+      "id": "eval_semantic_mismatch",
+      "status": "passed",
+      "proof": "tests/test_testing_contracts.py#test_eval_semantic_mismatch · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    },
+    {
+      "id": "eval_negative_control",
+      "status": "passed",
+      "proof": "tests/test_testing_contracts.py#test_eval_negative_control · Исполнено в полном прогоне unittest на 9db1347 с Chrome и Newman без пропусков."
+    }
+  ]
+}

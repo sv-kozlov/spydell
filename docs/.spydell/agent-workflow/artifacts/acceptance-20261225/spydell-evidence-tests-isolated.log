@@ -1,0 +1,28 @@
+test_seven_actions_and_technical_acceptance (test_actions.ActionChecks.test_seven_actions_and_technical_acceptance) ... ok
+test_scoped_context_and_handoff (test_artifacts.Artifacts.test_scoped_context_and_handoff) ... ok
+test_documents_and_counters_are_not_acceptance (test_dashboard.DashboardTests.test_documents_and_counters_are_not_acceptance) ... ok
+test_reproduce_integrate_and_resume (test_execution.ExecutionTests.test_reproduce_integrate_and_resume) ... ok
+test_isolated_writes_and_shared_migration (test_execution.IntegrationTests.test_isolated_writes_and_shared_migration) ... ok
+test_diamond_survives_reordering_and_new_cli_ids (test_graph.GraphTests.test_diamond_survives_reordering_and_new_cli_ids) ... ok
+test_duplicate_missing_and_cycles_have_locations_and_numbers (test_graph.GraphTests.test_duplicate_missing_and_cycles_have_locations_and_numbers) ... ok
+test_declared_cycle_unknown_and_early_completion_are_errors (test_graph.NumericConstraints.test_declared_cycle_unknown_and_early_completion_are_errors) ... ok
+test_comparison (test_interfaces.Interfaces.test_comparison) ... ok
+test_custom_schema_without_tracking (test_openspec_reader.NativeTests.test_custom_schema_without_tracking) ... ok
+test_native_legacy_then_explicit (test_openspec_reader.NativeTests.test_native_legacy_then_explicit) ... ok
+test_cli_blocked (test_readiness.ReadinessTests.test_cli_blocked) ... ok
+test_incomplete_or_untracked (test_readiness.ReadinessTests.test_incomplete_or_untracked) ... ok
+test_low_risk_single_spec_requires_current_scope_and_reason (test_readiness.ReadinessTests.test_low_risk_single_spec_requires_current_scope_and_reason) ... ok
+test_qa_and_review (test_readiness.ReadinessTests.test_qa_and_review) ... ok
+test_scoped_evidence (test_readiness.ReadinessTests.test_scoped_evidence) ... ok
+test_escaped_link (test_state.StateTests.test_escaped_link) ... ok
+test_missing_cli (test_state.StateTests.test_missing_cli) ... ok
+test_nested_capability_paths_resolve_before_coverage (test_trace.TraceTests.test_nested_capability_paths_resolve_before_coverage) ... ok
+test_old_unique_links_and_removed_requirements (test_trace.TraceTests.test_old_unique_links_and_removed_requirements) ... ok
+test_changed_obligation_same_name_and_adjacent_regression (test_verification.EvidenceTests.test_changed_obligation_same_name_and_adjacent_regression) ... ok
+test_sync_conflict_interrupt_and_archive (test_verification.FinishTests.test_sync_conflict_interrupt_and_archive) ... ok
+test_public_export_preserves_original_denominator_and_side_effects (test_verification.ReviewTests.test_public_export_preserves_original_denominator_and_side_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 28.498s
+
+OK

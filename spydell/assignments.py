@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .doctor import SKILLS
 from .trace import CASE
+from .task_metadata import controls, graph_description
 
 # A plan selects work. The existing "tasks" action authors task documents.
 ACTIONS = {
@@ -18,7 +19,7 @@ ACTIONS = {
 PROFILES = {
     "user": "Проверь путь человека, состояния, прерывание и возврат по применимым источникам.",
     "system": "Сверь исходное состояние, эффект, отказ и восстановление, включая новые данные и связи.",
-    "contract": "Сверь источник договора, версии сторон, совместимость и ошибки на примерах потребителей.",
+    "contract": "Сверь источник контракта, версии сторон, совместимость и ошибки на примерах потребителей.",
 }
 SPECIALISTS = tuple(s for s in SKILLS if s not in {v[0] for v in ACTIONS.values()})
 MATRIX = {
@@ -60,10 +61,14 @@ def task_fields(resource):
     return "".join(" " + item for item in result)
 
 
-_MARKER = re.compile(r"\[(profiles|профили|required-skills|обязательные-навыки)\b", re.I)
+_MARKER = re.compile(r"\[(profiles|required-skills)\b", re.I)
 
 
 def task_settings(text):
+    text, errors = graph_description(text)
+    if errors:
+        raise ValueError("; ".join(errors))
+    text = controls(text)
     profiles, skills = [], {}
     for match in _MARKER.finditer(text):
         end = text.find("]", match.end())
@@ -71,7 +76,7 @@ def task_settings(text):
             raise ValueError("Незакрытая метка профиля или навыка")
         key, _, raw = text[match.end():end].partition(":")
         values = [v.strip() for v in raw.split(",")]
-        if match[1].lower() in ("profiles", "профили"):
+        if match[1].lower() == "profiles":
             if key or profiles:
                 raise ValueError("Требуется одна метка profiles")
             profiles = _names(values, PROFILES, "profiles")
@@ -83,16 +88,25 @@ def task_settings(text):
     return profiles, skills
 
 
+def instruction_paths(skills, profiles):
+    """Keep delivery and receipt validation on the same list of shipped files."""
+    files = {f"{s}/SKILL.md": f"assignment_skills/{s}.md" for s in skills}
+    if {"spydell-spec", "spydell-spec-review", "spydell-implement", "spydell-verify"}.intersection(skills):
+        files["spydell/references/engineering.md"] = "guides/engineering.md"
+    if "spydell-interviewer/SKILL.md" in files:
+        files["spydell-interviewer/references/card.md"] = "guides/interview-card.md"
+    for profile in profiles:
+        files[f"spydell/references/profiles-{profile}.md"] = f"guides/profiles-{profile}.md"
+    return files
+
+
 def instructions(skills, profiles):
     """Read only allowlisted files shipped with this module, never from project root."""
     package = Path(__file__).resolve().parent
     source = (package.parent / "pyproject.toml").is_file() and not (package / "guides").exists()
     root = package.parent / "skills" if source else package
-    files = {f"{s}/SKILL.md": f"assignment_skills/{s}.md" for s in skills}
-    for profile in profiles:
-        files[f"spydell/references/profiles-{profile}.md"] = f"guides/profiles-{profile}.md"
     result = {}
-    for name, installed in files.items():
+    for name, installed in instruction_paths(skills, profiles).items():
         path = root / (name if source else installed)
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Недоступна инструкция {name}")
@@ -138,6 +152,9 @@ def prepare(action, requested, description, rows, include, *, glossary=None):
     profiles = [p for p in PROFILES if p in declared]
     skill, boundary, _ = MATRIX[action, profiles[0]]
     required = [skill, *specialists.get(action, [])]
+    interview = ("spydell-grilling", "spydell-interviewer")
+    if any(name in required for name in interview):
+        required.extend(name for name in interview if name not in required)
     if action == "verify":
         review = _review(profiles, rows, required, glossary)
         required = list(dict.fromkeys(required))
@@ -148,7 +165,7 @@ def prepare(action, requested, description, rows, include, *, glossary=None):
             "Примени все тексты assignment.instructions, файлы не перечитывай."
             if include else
             "До работы прочитай по одному разу все недостающие тексты из assignment.sources "
-            "(каждый навык и профиль), по возможности одним вызовом. "
+            "по возможности одним вызовом. "
             "Используй уже полученный текст той же версии. Одного имени недостаточно. "
             "Только пути из assignment.sources отсчитывай от каталога навыков. "
             "Пути проекта считай от рабочей папки с учётом корня планирования. "

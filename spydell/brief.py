@@ -7,7 +7,8 @@ from itertools import combinations
 
 from . import constraints, trace
 from .discovery import _legacy_areas, _lines, _section
-from .focus import HEADER, areas, overlaps
+from .focus import HEADER, areas, overlaps, plan_line
+from .task_metadata import dependencies, graph_description
 from .graph import _START, analyze
 from .readiness import assess
 from .state import _BOX, task_paragraph
@@ -92,6 +93,9 @@ def _passages(path, lines, terms, count, *, window=4):
     ]
 
 
+_PREDECESSOR_ALIASES = {"Предпосылка": "Prerequisite", "Нужно": "Needed", "Граница": "Boundary"}
+
+
 def _predecessors(lines, item):
     section = item["prerequisites"]
     if not section:
@@ -109,7 +113,7 @@ def _predecessors(lines, item):
             table = False
             if line:
                 rows.append(f"{n} {_clip(line, 215)}")
-        elif cells[:3] == ["Предпосылка", "Нужно", "Граница"]:
+        elif [_PREDECESSOR_ALIASES.get(c, c) for c in cells[:3]] == ["Prerequisite", "Needed", "Boundary"]:
             table = True
         elif table and len(cells) == 4 and re.search(r"\w", cells[0]):
             rows.append(f"{n} {cells[0]} → {cells[2]} ({_clip(cells[3], 56)})")
@@ -149,11 +153,11 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
         contents = [visible.get(n, "") for n in range(1, max(visible, default=0) + 1)]
         initiative, epic = package, set()
         for n, text in lines:
-            if heading := HEADER.fullmatch(text):
+            if heading := HEADER.fullmatch(plan_line(text)):
                 title = _scope_words(heading[3] + " " + heading[4])
-                if heading[2] == "Инициатива":
+                if heading[2] == "Initiative":
                     initiative, epic = title, set()
-                elif heading[2] == "Эпик":
+                elif heading[2] == "Epic":
                     epic = title
             elif _BOX.match(text):
                 context[relative, n] = (words & initiative, words & epic)
@@ -198,7 +202,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
             len(details) < 2
             or len(hits) >= 2
             or "blocked-by:" in text.lower()
-            or "Зависит от" in text
+            or dependencies(graph_description(text)[0])
             or "allowed-paths:" in text.lower()
         ):
             details.append(source if task['sourcePath'] == 'tasks.md' else task['sourcePath'] + ':' + source)
@@ -221,7 +225,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
 
     groups = []
     for relative, n, line in all_lines:
-        m = re.match(r"^#{1,4} (?:Задача [\w.-]+ — )?(\d+)\.?\s+", line)
+        m = re.match(r"^#{1,4} (?:Task [\w.-]+ — )?(\d+)\.?\s+", plan_line(line))
         if (
             m
             and m[1] in opened
@@ -235,7 +239,7 @@ def _backlog(directory, item, goal, matches, scopes, sources, plans):
     if not report["links"] and not item.get("declared"):
         report["impact"] = _section(
             proposal,
-            {"## Impact", "## Влияние"},
+            {"## Impact"},
             "proposal.md",
         )
     return report
@@ -385,8 +389,8 @@ def _split_review(directory, target, path):
     matrix = directory / "acceptance/spec-matrix.md"
     scenarios = []
     for source, row in trace._rows(matrix, [], lines=_lines(matrix)):
-        field = row.get("задачи", row.get("tasks", ""))
-        title = row.get("сценарий", row.get("scenario", ""))
+        field = row.get("tasks", "")
+        title = row.get("scenario", "")
         numbers = _scenario_numbers(field, path)
         if title and len(numbers) >= 2:
             scenarios.append((numbers, f"acceptance/{source} {_clip(title, 120)}"))

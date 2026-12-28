@@ -5,10 +5,12 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 import tempfile
 
-from .storage import _atomic, _lock_folder, _regular, _sync, project_lock
+from .storage import _atomic, _exchange, _lock_folder, _regular, _sync, project_lock
 from .state import StateError
+from .workspace import checkout, guard
 
 JOURNAL = '.transaction.json'
 LIMIT = 16_000_000
@@ -24,16 +26,24 @@ def pending(folder):
 def writing(root):
     with project_lock(root) as folder:
         pending(folder)
+        guard(root, locked=True)
         yield folder
 
 
-def _document(root, name, seen):
-    if (not isinstance(name, str) or not name.endswith('.md')
-            or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md')):
+def _document(root, name, seen, creating=False, *, allow_plan=True):
+    plan = allow_plan and isinstance(name, str) and re.fullmatch(
+        r'openspec/changes/(?!archive/)[a-zA-Z0-9][a-zA-Z0-9_.-]*/acceptance/testing\.yaml', name)
+    if not plan and (creating or not isinstance(name, str) or not name.endswith('.md')
+                     or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md')):
         raise StateError('Транзакция доступна только для документов проекта')
-    path = _regular(root, name)
-    info = path.stat()
-    identity = (info.st_dev, info.st_ino)
+    path = root / name
+    if creating and not path.exists():
+        if path.resolve() != path or path.is_symlink() or not path.parent.is_dir():
+            raise StateError('Путь нового плана недоступен')
+        identity = name
+    else:
+        info = _regular(root, name).stat()
+        identity = (info.st_dev, info.st_ino)
     if identity in seen:
         raise StateError('Повтор документа в транзакции')
     seen.add(identity)
@@ -49,7 +59,7 @@ def _check_slot(slot, before, after):
     if not slot.exists() and not slot.is_symlink():
         return
     if (slot.is_symlink() or not slot.is_file() or slot.stat().st_nlink != 1
-            or slot.stat().st_size not in (len(before), len(after))
+            or slot.stat().st_size not in (len(before or b""), len(after))
             or slot.read_bytes() not in (before, after)):
         raise StateError(f'Конфликт: сохраните стороннюю версию {slot} отдельно до восстановления')
 
@@ -58,6 +68,8 @@ def _finish(journal, records, *, rollback):
     # Verify the entire set before retiring any displaced file or the journal.
     for path, before, after, slot in records:
         _check_slot(slot, before, after)
+        if rollback and before is None and not path.exists() and not path.is_symlink():
+            continue
         if (path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1
                 or path.read_bytes() != (before if rollback else after)):
             raise StateError(f'Конфликт: {path} изменён, журнал сохранён')
@@ -68,8 +80,23 @@ def _finish(journal, records, *, rollback):
     _sync(journal.parent)
 
 
+def _create(path, after, slot):
+    with slot.open('xb') as out:
+        os.fchmod(out.fileno(), 0o600)
+        out.write(after)
+        out.flush()
+        os.fsync(out.fileno())
+    _exchange(slot, path, exclusive=True)
+    _sync(path.parent)
+    _sync(slot.parent)
+
+
+def _checksum(content):
+    return hashlib.sha256(content).hexdigest() if content is not None else None
+
+
 def commit(root, changes):
-    """Apply existing UTF-8 files; caller owns .resources.lock throughout."""
+    """Apply UTF-8 edits and optional creation of a testing plan; caller owns .resources.lock throughout."""
     folder = _lock_folder(root)
     pending(folder)
     if not changes:
@@ -77,12 +104,16 @@ def commit(root, changes):
     rows = []
     seen = set()
     for name, old, new in changes:
-        path = _document(root, name, seen)
-        if path.read_bytes() != old or not isinstance(new, str):
+        path = _document(root, name, seen, old is None)
+        if (path.read_bytes() if path.exists() else None) != old or not isinstance(new, str):
             raise StateError('Документ изменился во время подготовки')
-        rows.append({'path': name, 'before': base64.b64encode(old).decode(),
+        rows.append({'path': name, 'before': None if old is None else base64.b64encode(old).decode(),
+                     'before_sha256': _checksum(old), 'after_sha256': _checksum(new.encode()),
                      'after': base64.b64encode(new.encode()).decode()})
-    payload = json.dumps({'format': 'spydell-transaction/v2', 'rows': rows}, ensure_ascii=False).encode()
+    guard(root, locked=True, writing=True)
+    scope = checkout(root, revision=True)
+    payload = json.dumps({'format': 'spydell-transaction/v4', 'checkout': scope,
+                          'rows': rows}, ensure_ascii=False).encode()
     if len(payload) > LIMIT:
         raise StateError('Транзакция слишком велика')
     file = folder / JOURNAL
@@ -104,12 +135,15 @@ def commit(root, changes):
     records = []
     digest = hashlib.sha256(payload).hexdigest()
     for i, row in enumerate(rows):
-        path = _regular(root, row['path'])
-        before = base64.b64decode(row['before'], validate=True)
+        path = _document(root, row['path'], set(), row['before'] is None)
+        before = None if row['before'] is None else base64.b64decode(row['before'], validate=True)
         after = base64.b64decode(row['after'], validate=True)
         slot = _slot(folder, digest, i)
         records.append((path, before, after, slot))
-        _atomic(path, before, after, slot)
+        if before is None:
+            _create(path, after, slot)
+        else:
+            _atomic(path, before, after, slot)
     _finish(file, records, rollback=False)
     return {'changed': [row['path'] for row in rows], 'complete': True}
 
@@ -126,20 +160,29 @@ def recover(project):
             payload = journal.read_bytes()
             digest = hashlib.sha256(payload).hexdigest()
             data = json.loads(payload)
-            if (not isinstance(data, dict) or data.get('format') not in ('spydell-transaction/v1', 'spydell-transaction/v2')
+            if (not isinstance(data, dict) or data.get('format') not in ('spydell-transaction/v1', 'spydell-transaction/v2', 'spydell-transaction/v3', 'spydell-transaction/v4')
                     or not isinstance(data.get('rows'), list) or not data['rows']):
                 raise ValueError()
+            if data.get('checkout') != checkout(root, revision=True):
+                raise StateError('Журнал не привязан к этой рабочей копии, ветке и коммиту. '
+                                 'Проверьте исходную копию и редакцию до восстановления.')
             rows = []
             seen = set()
             for i, row in enumerate(data['rows']):
                 name = row['path']
-                path = _document(root, name, seen)
-                before = base64.b64decode(row['before'], validate=True)
+                current = data['format'] == 'spydell-transaction/v4'
+                creating = current and row['before'] is None
+                path = _document(root, name, seen, creating, allow_plan=current)
+                before = None if creating else base64.b64decode(row['before'], validate=True)
                 after = base64.b64decode(row['after'], validate=True)
-                before.decode('utf-8'); after.decode('utf-8')
+                if current and (_checksum(before) != row['before_sha256'] or _checksum(after) != row['after_sha256']):
+                    raise ValueError()
+                if before is not None:
+                    before.decode('utf-8')
+                after.decode('utf-8')
                 slot = _slot(folder, digest, i)
                 _check_slot(slot, before, after)
-                actual = path.read_bytes()
+                actual = path.read_bytes() if path.exists() else None
                 if actual not in (before, after):
                     raise StateError(f'{name} изменён после сбоя; автоматическое восстановление остановлено')
                 rows.append((path, before, after, slot))
@@ -149,10 +192,16 @@ def recover(project):
             raise StateError('Некорректный журнал транзакции') from exc
         recovered = []
         for path, before, after, slot in rows:
-            if path.read_bytes() != before:
+            if (path.read_bytes() if path.exists() else None) != before:
                 _check_slot(slot, before, after)
                 slot.unlink(missing_ok=True)
-                _atomic(path, after, before, slot)
+                if before is None:
+                    _exchange(path, slot, exclusive=True)
+                    _sync(path.parent)
+                    _sync(slot.parent)
+                    _check_slot(slot, before, after)
+                else:
+                    _atomic(path, after, before, slot)
                 recovered.append(path.relative_to(root).as_posix())
         _finish(journal, rows, rollback=True)
         return {'recovered': recovered, 'complete': True}

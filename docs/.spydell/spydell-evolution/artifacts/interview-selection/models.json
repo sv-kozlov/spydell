@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-24",
+  "hardware": "Apple M4, 24 GB",
+  "lm_studio": "0.4.26+4",
+  "runtime": "llama.cpp-mac-arm64-apple-metal-advsimd@2.86.1",
+  "local_endpoint": "http://127.0.0.1:1234/v1/systemone",
+  "load_config": {
+    "context_length": 2048,
+    "physical_batch_size": 1536,
+    "eval_batch_size": 1536,
+    "parallel": 1,
+    "flash_attention": true,
+    "offload_kv_cache_to_gpu": true
+  },
+  "local": [
+    {
+      "model": "clef-flash",
+      "source": "https://huggingface.co/ggml-org/Clef-Flash-GGUF/blob/c3d925454595d792d5333da8b35f3c09911f7568/Clef-Flash-Q4_K_M.gguf",
+      "sha256": "eef2968c238a80d49d340430f22410ea3db9934ad1c6fdb233a503cbf9a9b54e",
+      "bytes": 6732781824,
+      "load_seconds": 1.58,
+      "retry_ids": [15, 66]
+    },
+    {
+      "model": "kev-0.8b",
+      "source": "https://huggingface.co/ggml-org/Kev-0.8B-GGUF/blob/9231cb757e3320120077e42e52371971968f008d/Kev-0.8B-Q8_0.gguf",
+      "sha256": "27278f34eb3273bceea4c053dc50dd61a5161da21a718c4aacdf8fd5830771d0",
+      "bytes": 812406304,
+      "load_seconds": 2.84
+    }
+  ],
+  "remote": {
+    "endpoint": "https://openrouter.ai/api/v1/decisions",
+    "model": "typesafe/jev-1.16",
+    "observed_model": "typesafe/jev-1.16-20261216",
+    "provider": "TypeSafe",
+    "usd_per_million_input": 0.021
+  }
+}

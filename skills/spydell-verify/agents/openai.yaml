@@ -1,4 +1,4 @@
 interface:
-  display_name: "Spydell · Проверка"
-  short_description: "Проверка кода, соответствия требованиям и результатов QA"
-  default_prompt: "Используй $spydell-verify, чтобы проверить выполненное изменение, показать доказательства и открытые расхождения."
+  display_name: "Spydell Verify"
+  short_description: "Verify acceptance of an implemented change"
+  default_prompt: "Use $spydell-verify. Verify the completed change. Show the evidence and any unresolved discrepancies."

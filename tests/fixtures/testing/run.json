@@ -1,0 +1,31 @@
+{
+  "schema": "spydell.run/v1",
+  "project": "notes",
+  "change": "retry-save",
+  "run_id": "lab-42",
+  "revision": "plan-7",
+  "build": "build-18",
+  "versions": {"web": "w18", "api": "a9"},
+  "command": {"status": "completed", "exit": 0},
+  "cleanup": "passed",
+  "attempts": [
+    {
+      "attempt_id": "a1", "execution_id": "flow-42",
+      "check_id": "test_retry_e2e", "environment": "lab-chromium",
+      "stage": "integrated", "method": "e2e", "executor": "runner",
+      "status": "passed", "observed": "Одна запись после повторного чтения",
+      "proof": "artifact:flow-42/assertion-3"
+    },
+    {
+      "attempt_id": "a2", "execution_id": "card-42",
+      "check_id": "Q01", "environment": "lab-chromium",
+      "stage": "integrated", "method": "direct_ui", "executor": "runner",
+      "case_revision": "sha256:4567...",
+      "status": "passed",
+      "steps": [
+        {"id": "save", "status": "passed", "observed": "Текст остался", "proof": "artifact:card-42/1"},
+        {"id": "retry", "status": "passed", "observed": "Видно подтверждение", "proof": "artifact:card-42/2"}
+      ]
+    }
+  ]
+}

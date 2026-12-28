@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell UI Design"
-  short_description: "Дерево экрана и компонентные токены для фронтенда"
-  default_prompt: "Используй $spydell-ui-design, чтобы описать дерево экрана, его компоненты и состояния."
+  short_description: "Describe screens, component trees and design tokens"
+  default_prompt: "Use $spydell-ui-design. Describe the screen hierarchy, components and states."

@@ -2,6 +2,8 @@
 
 ## Context
 
+<!-- For each critical invariant describe an observable violation, recovery, measurement and test seam. -->
+
 <!-- Optional Mermaid diagram (C4, sequence, state, ER) where it saves reading; it adds no facts the text lacks. -->
 
 <!-- Current state and constraints that shape the approach. See proposal.md for motivation - don't restate it -->
@@ -24,9 +26,13 @@
 <!-- Where each spec behavior is verified. Prefer existing and highest seams; a new seam is agreed with the user before tasks.
      Classify dependencies: in-process / locally substitutable / remote but owned / foreign external. -->
 
+## Architecture
+
+<!-- Follow the design section of the Spydell engineering guide (ask source=guide, action=spec, question=engineering). -->
+
 ## Observability
 
-<!-- Production I/O only: 2-4 questions telemetry must answer, structured logs, correlation IDs. Omit otherwise. -->
+<!-- Follow the same engineering guide for observability. -->
 
 ## Threats
 

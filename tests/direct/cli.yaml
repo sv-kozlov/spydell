@@ -1,0 +1,15 @@
+schema: spydell.case/v1
+id: records.retry
+title: Проверка плана повтора сохранения
+role: operator
+goal: Узнать идентификаторы обеих проверок
+source: records/retry
+preconditions: [test_project]
+allowed: [human, agent, runner]
+steps:
+  - id: plan
+    action: Выполнить python3 -m spydell test plan --change retry-save в корне учебного проекта
+    expect: Команда завершается с кодом 0. В obligations указаны Q01 и test_retry_e2e
+    observe: Код возврата и поля check_id в стандартном выводе
+stop: Остановиться при ошибке команды
+cleanup: remove_test_project

@@ -5,9 +5,17 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import constraints, trace
-from .focus import GOAL_PREFIXES, HEADER, areas
+from .focus import AREA_LABEL, GOAL_PREFIX, HEADER, areas, plan_line
+from .task_metadata import blockers, controls, dependency_text, task_text
 from .graph import analyze
 from .state import _BOX, StateError, task_paragraph
+
+_LEGACY_SECTIONS = {
+    "## Порядок": "## Order",
+    "## Продуктовый порядок": "## Product order",
+    "## Стратегия": "## Strategy",
+    "## Влияние": "## Impact",
+}
 
 
 def _lines(path):
@@ -27,7 +35,7 @@ def _section(lines, headings, source):
         if text.startswith("#"):
             if start:
                 break
-            if text in headings:
+            if _LEGACY_SECTIONS.get(text, text) in headings:
                 start = line
         elif start and text:
             content.append(text)
@@ -58,7 +66,7 @@ def _documents(root, names, read):
                 if file == "roadmap.md" and (
                     order := _section(
                         lines,
-                        {"## Порядок", "## Продуктовый порядок", "## Стратегия"},
+                        {"## Order", "## Product order", "## Strategy"},
                         path.relative_to(root),
                     )
                 ):
@@ -81,10 +89,10 @@ def _tasks(path, lines, label=None):
     entries = defaultdict(list)
     total = 0
     for line, text in lines:
-        if match := HEADER.fullmatch(text):
-            if match[2] == "Инициатива":
+        if match := HEADER.fullmatch(plan_line(text)):
+            if match[2] == "Initiative":
                 initiative, epic = match[3], None
-            elif match[2] == "Эпик":
+            elif match[2] == "Epic":
                 epic = match[3]
                 if not initiative:
                     issues.append(f"{label}:{line} — проверьте дерево")
@@ -142,7 +150,7 @@ def project_goal(root, change=None):
         files.extend(p.relative_to(root).as_posix() for p in task_files(root, change))
     for file in files:
         for n, line in _lines(root / file):
-            if line.startswith(GOAL_PREFIXES):
+            if plan_line(line).startswith(GOAL_PREFIX):
                 text = line.partition(":")[2].strip()
                 if text not in ("", "?"):
                     goals[text].append(f"{file}:{n}")
@@ -169,10 +177,10 @@ def draft(root, names, holds, *, sources=None):
     for file in GOAL_FILES:
         for n, text in read(root / file):
             source = f"{file}:{n}"
-            if text.startswith(GOAL_PREFIXES):
+            if plan_line(text).startswith(GOAL_PREFIX):
                 goals[text.partition(":")[2].strip()].append(source)
             elif re.search(
-                r"Первый сценарий|на паузе|приостановлен|возобновл[её]н",
+                r"First scenario|on hold|paused|suspended|resumed|Первый сценарий|на паузе|приостановлен|возобновл[её]н",
                 text,
                 re.IGNORECASE,
             ):
@@ -190,8 +198,9 @@ def draft(root, names, holds, *, sources=None):
         declared = set()
         missing = []
         for line, text in source:
+            text = re.sub(r"^(- )?Инициатива\b", r"\1Initiative", text)
             for key in sorted(set(re.findall(r"\bdocs/\.spydell/([\w.-]+)/", text))):
-                if re.match(r"^(?:- )?Инициатива\b", text):
+                if re.match(r"^(?:- )?Initiative\b", text):
                     declared.add(key)
                     linked = f"docs/.spydell/{key}/map.md"
                     if key not in maps or (
@@ -243,9 +252,9 @@ def draft(root, names, holds, *, sources=None):
         item["conditions"] = {
             f"{path.relative_to(directory)}:{n}": m[1]
             for path, lines in parsed for n, t in lines
-            if (m := re.search(r"\bblocked-by:\s*([^;)]+)", t, re.IGNORECASE))
+            if (m := re.search(r"\bblocked-by:\s*([^;)]+)", blockers(t), re.IGNORECASE))
             and re.search(r"[a-zа-я]", m[1], re.IGNORECASE)
-            and m[1].strip().lower() not in ("нет", "none")
+            and m[1].strip().lower() != "none"
         }
         refs = links[name]
         item["mentions"] = refs.pop("", [])[:3]
@@ -260,7 +269,7 @@ def draft(root, names, holds, *, sources=None):
             continue
         for path, lines in parsed:
             for n, text in lines:
-                if text.startswith(GOAL_PREFIXES):
+                if plan_line(text).startswith(GOAL_PREFIX):
                     goals[text.partition(":")[2].strip()].append(
                         f"openspec/changes/{name}/{path.relative_to(directory)}:{n}"
                     )
@@ -282,13 +291,13 @@ def draft(root, names, holds, *, sources=None):
     markdown = [
         f"Project goal: {goal or '?'}",
         "",
-        "| Инициатива | Эпик | Приоритет | Требует MVP |",
+        "| Initiative | Epic | Priority | Requires MVP |",
         "|---|---|---|---|",
     ]
     for initiative, key in sorted(rows):
         markdown.append(f"| {initiative} | {key} | ? | ? |")
     if warnings:
-        markdown.extend(["", "## Уточнить перед сохранением", *warnings])
+        markdown.extend(["", "## Clarify before saving", *warnings])
     return {
         "goals": dict(goals),
         "signals": signals[:8],
@@ -301,7 +310,7 @@ def draft(root, names, holds, *, sources=None):
 
 def _legacy_areas(headers, number, task):
     """Propose only concrete paths. A missing or ambiguous scope stays unknown."""
-    if "Области:" in task["description"]:
+    if AREA_LABEL.search(controls(task["description"])):
         return None
     paths = set()
     for line in constraints.annotations(headers, number, task):
@@ -314,7 +323,7 @@ def _legacy_areas(headers, number, task):
                     return None
                 paths.add(value.rstrip("/"))
     if paths:
-        field = "Области: [" + ", ".join(sorted(paths)) + "]"
+        field = "Areas: [" + ", ".join(sorted(paths)) + "]"
         if areas(field):
             return field
     return None
@@ -339,9 +348,9 @@ def task_draft(state, selection):
     lines = path.read_text(encoding="utf-8").splitlines()
     visible = dict(_lines(path))
     if any(
-        t.startswith((*GOAL_PREFIXES, "Главный эпик:", "MVP:", "Приёмка:"))
+        t.startswith((GOAL_PREFIX, "Main epic:", "MVP:", "Acceptance:"))
         or HEADER.fullmatch(t)
-        for t in visible.values()
+        for t in map(plan_line, visible.values())
     ):
         return None
     initiative = item["initiative_id"]
@@ -351,6 +360,12 @@ def task_draft(state, selection):
     groups = {}
     heading = None
     for number, text in visible.items():
+        if "blocked-by:" in text.lower():
+            lines[number - 1] = blockers(lines[number - 1])
+        if plan_line(text).startswith("Requires archive:"):
+            lines[number - 1] = plan_line(lines[number - 1])
+        elif constraints._condition(text).startswith("Provisional: tasks wait for archive "):
+            lines[number - 1] = constraints._condition(lines[number - 1])
         if re.match(r"^#{1,4} ", text):
             heading = number
         if _BOX.match(text):
@@ -364,15 +379,18 @@ def task_draft(state, selection):
         n = task["line"]
         if n not in visible:
             return None
+        _, _, end = task_paragraph(lines, n)
+        rendered = task_text("\n".join(lines[n - 1:end])).split("\n")
+        if len(rendered) != end - n + 1:
+            return None  # A field spanning lines would move the remaining source addresses.
+        lines[n - 1:end] = rendered
         if graph["mode"] == "legacy":
             number = task["description"].split()[0]
             parents = graph["dependencies"][number]
-            parents = ", ".join(parents) or "— нет"
-            _, _, end = task_paragraph(lines, n)
             # A bare blocked-by field consumes text up to a delimiter.
             if re.search(r"\bblocked-by:[^;)\n]*$", task["description"], re.IGNORECASE):
                 lines[end - 1] += ";"
-            lines[end - 1] += f" Зависит от {parents}."
+            lines[end - 1] += f" {dependency_text(parents)}."
             if scope := _legacy_areas(headers, number, task):
                 lines[end - 1] += " " + scope
     if not groups:
@@ -380,8 +398,8 @@ def task_draft(state, selection):
     if any(f"G{i}" in (initiative, epic) for i in range(1, len(groups) + 1)):
         return None
     for index, (line, first) in reversed(list(enumerate(groups.items(), 1))):
-        title = visible[line].lstrip("# ") if line else "Рабочий сценарий"
-        group = f"#### Задача G{index} — {title}"
+        title = blockers(visible[line]).lstrip("# ") if line else "Working scenario"
+        group = f"#### Task G{index} — {title}"
         if line:
             lines[line - 1] = group
         else:
@@ -389,9 +407,9 @@ def task_draft(state, selection):
     first = min(line or start for line, start in groups.items()) - 1
     lines[first:first] = [
         "Project goal: " + selection["goal"],
-        "Главный эпик: " + epic,
-        f"## Инициатива {initiative} — {initiative}",
-        f"### Эпик {epic} — {state.directory.name}",
+        "Main epic: " + epic,
+        f"## Initiative {initiative} — {initiative}",
+        f"### Epic {epic} — {state.directory.name}",
         "MVP: ?",
     ]
     return {

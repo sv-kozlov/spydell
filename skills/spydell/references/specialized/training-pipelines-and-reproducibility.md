@@ -1,11 +1,11 @@
-# Воспроизводимое обучение
+# Reproducible training
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Нужно повторить эксперимент, сравнить версии или решить, можно ли выпускать модель.
+You need to repeat an experiment, compare versions, or decide whether to release a model.
 
-Зафиксируй ревизию кода, снимок данных и разбиения, среду, параметры, случайность и этапы подготовки. Сохрани результаты и связь с файлом модели. Настройку отдели от итоговой оценки. Проверь качество по группам, калибровку при использовании вероятностей и сравнение с базовым вариантом.
+Record the code revision, data snapshot and splits, environment, parameters, randomness settings, and preprocessing steps. Save the results and their link to the model file. Separate tuning from final evaluation. Check performance by group, calibration when using probabilities, and performance relative to the baseline.
 
-**Проверка.** Повтори запуск из сохранённого описания в чистой среде. Укажи допустимую вариативность и источник несовпадения. Свяжи решение о выпуске с ограничениями применения, доступной предыдущей версией и [проверкой сдвига](../methods/models.md).
+**Check.** Repeat the run from the saved description in a clean environment. State the acceptable variation and source of any discrepancy. The release decision must account for usage limits, an available previous version, and a [drift check](../methods/models.md).
 
-[Примеры и контрпримеры](examples/training-pipelines-and-reproducibility.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/training-pipelines-and-reproducibility.md) from the source materials. Check assumptions and library versions against the project.

@@ -1,58 +1,59 @@
-# Передача дерева фронтенду
+# Handing off the tree to frontend developers
 
-Размести дерево в UI-спецификации экрана или описании среза. Укажи сценарий, ссылку на исходный вид
-и версию, если она известна. Индекс хранит возможности библиотеки. Здесь опиши, какие из них использует экран.
+Place the tree in the screen's UI specification or the slice description. Give the scenario, a link to the source
+view, and the version if known. The index records library capabilities. Describe which ones the screen uses here.
 
-## Дерево и записи узлов
+## Tree and node entries
 
-1. Дай каждому значимому узлу имя в пределах экрана. Отступ обозначает визуального родителя.
-   В строке укажи роль или библиотечный компонент, при повторении — источник элементов, при условном показе —
-   условие. Обозначь владельца общей панели, прокрутки и переключаемого содержимого.
-2. Для экземпляра дай ссылку на оригинал через индекс, фактические значения свойств и заполнение слотов.
-   Для обычного контейнера достаточно имени и правила компоновки. Заявленное соответствие компоненту
-   фронтенда подкрепи ссылкой на символ. Предлагаемый компонент явно пометь.
-3. Для узла с несколькими конфигурациями перечисли **допустимые на этом экране** значения по осям ниже.
-   Назови начальное значение или правило выбора. Отметь ограничения сочетаний. Приложи ссылку на вид,
-   если он показывает изменение компоновки, содержимого или доступных действий. Общий набор вариантов
-   исходного компонента можно дать ссылкой, когда экран использует его целиком.
+1. Give each meaningful node a name within the screen. Indent to show the visual parent.
+   On each line, state the role or library component, the item source for repeated nodes, and the condition
+   for conditional display. Identify who owns the shared panel, scrolling, and switchable content.
+2. For an instance, link to the original through the index and give actual property values and slot contents.
+   For an ordinary container, the name and layout rule suffice. Support any claimed match to a frontend
+   component with a link to the symbol. Mark proposed components explicitly.
+3. For a node with multiple configurations, list the values **allowed on this screen** for each applicable
+   axis below. Give the initial value or selection rule. State combination constraints. Link to a view
+   if it shows a change in layout, content, or available actions. When the screen uses the source component's
+   full set of variants, a link to that set suffices.
 
-| Ось | Что передать |
+| Axis | What to hand off |
 | --- | --- |
-| Вариант компонента | Настройка (например, размер), выбранное значение и кто его задаёт. |
-| Состояние | Условия входа и выхода, видимое содержимое и доступные действия. |
-| Вид представления | Поддержанные виды (список, сетка), способ переключения и сохраняемые данные. |
-| Тема | Поддержанные темы, откуда наследуются, семантические токены и локальные исключения. |
-| Адаптивность | Условие изменения дерева, порядка или вида. Порог возьми из требований или токена. |
+| Component variant | Setting (such as size), selected value, and who sets it. |
+| State | Entry and exit conditions, visible content, and available actions. |
+| View | Supported views (list, grid), how to switch, and what data survives the switch. |
+| Theme | Supported themes, where they are inherited from, semantic tokens, and local exceptions. |
+| Responsive behavior | Condition for a change in tree structure, order, or view. Take the threshold from requirements or a token. |
 
-Опиши общую тему и виды один раз на узле-владельце. В потомках указывай отличия. Перечисляй только применимые
-оси. Если показан один вид, остальные пометь как неподтверждённые лишь тогда, когда от них зависит реализация.
-Значения по умолчанию, автопереключение вида и поддержка тёмной темы требуют собственного основания.
+Describe shared themes and views once at the owning node. Record differences in descendants. List only applicable
+axes. When only one view is shown, mark others as unconfirmed only if implementation depends on them.
+Defaults, automatic view switching, and dark theme support each require their own evidence.
 
-## Пример фрагмента передачи
+## Sample handoff excerpt
 
-Условный экран результатов поиска. Имена компонентов и токенов ниже иллюстрируют формат.
+The following example uses a hypothetical search results screen. Component and token names illustrate the format.
 
 ```text
 SearchResults
 ├─ Toolbar
-│  └─ ViewSwitch → Controls/SegmentedControl [если доступны оба вида]
-└─ ResultsBody [владеет состоянием данных и прокруткой результатов]
+│  └─ ViewSwitch → Controls/SegmentedControl [if both views are available]
+└─ ResultsBody [owns data state and results scrolling]
    ├─ LoadingIndicator [initialLoading]
-   ├─ ResultsCollection [ready] → ResultItem × число результатов
+   ├─ ResultsCollection [ready] → ResultItem × result count
    ├─ EmptyMessage [empty]
    └─ ErrorNotice [error] → RetryButton
 ```
 
-- **SearchResults.** Темы light и dark наследуются от приложения. Фон и текст используют роли
-  surface и text.primary из дизайн-системы. Дерево и действия одинаковы в обеих темах.
-- **Toolbar / ViewSwitch.** В широком окне доступны list и grid, начальный вид — list.
-  Ниже проектного порога compact доступен только list, переключатель скрыт. При смене вида запрос сохраняется.
-- **ResultsBody.** При открытии начинается первый запрос. До ответа виден initialLoading. Непустой ответ даёт
-  ready, пустой — empty, сбой — error. При повторе из error сообщение остаётся видимым, RetryButton недоступна
-  до завершения запроса. Результат определяет следующее состояние по тем же правилам. Для list и grid они одинаковы.
-- **ResultsCollection / ResultItem.** В list используется вариант row, в grid — tile.
-  Слот title получает название результата. Сочетания list + tile и compact + grid исключены.
+- **SearchResults.** Inherit light and dark themes from the app. Background and text use the design system
+  roles surface and text.primary. The tree and actions are identical in both themes.
+- **Toolbar / ViewSwitch.** A wide window supports list and grid, starting in list.
+  Below the project's compact threshold, only list is available and the switch is hidden. Switching keeps the query.
+- **ResultsBody.** Opening the screen starts the first request. Show initialLoading until a response arrives.
+  A nonempty response yields ready, an empty response yields empty, and a failure yields error. On retry from error,
+  the message stays visible and RetryButton remains disabled until the request finishes. Apply the same rules to
+  the result to determine the next state. The rules are identical for list and grid.
+- **ResultsCollection / ResultItem.** Use the row variant in list and tile in grid.
+  Fill the title slot with the result name. Exclude the combinations list + tile and compact + grid.
 
-Разработчик получает границы компонентов, допустимые свойства и переходы. Для приёмки выбери случаи,
-которые различают правила: переключение вида с сохранением запроса, сужение окна при активной сетке,
-первое открытие, ошибка с повтором и читаемость сообщения в обеих темах. Привяжи их к соответствующим узлам.
+The developer receives component boundaries, allowed properties, and transitions. For acceptance, select cases that
+distinguish the rules. Cover switching views while retaining the query, narrowing the window with the grid active,
+first opening, retry after error, and message readability in both themes. Link each case to the relevant nodes.

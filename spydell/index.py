@@ -394,13 +394,13 @@ class _Query:
         if part.path.endswith("/tasks.md") and part.ids and not schema_template:
             # Follow explicit addresses only. The CLI graph owns readiness and
             # validates malformed, cyclic and legacy sequential lists separately.
-            dependencies = re.search(
-                r"Зависит\s+от\s+(\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*)(?=\.(?:\s|$)|$)",
-                part.text,
-                re.IGNORECASE,
-            )
-            if dependencies:
-                for number in re.split(r"\s*,\s*", dependencies[1]):
+            from .task_metadata import dependencies, graph_description
+            description, errors = graph_description(part.text)
+            fields = dependencies(description)
+            if errors or len(fields) > 1 or (fields and fields[0][2] is None):
+                self.issues.append(f"{part.path}:{part.line} — проверьте поле Depends on")
+            elif fields:
+                for number in fields[0][2]:
                     self.resolve(
                         number,
                         f"{part.path}:{part.line}",

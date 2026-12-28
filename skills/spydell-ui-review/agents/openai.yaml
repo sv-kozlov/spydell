@@ -1,4 +1,4 @@
 interface:
   display_name: "Spydell UI Review"
-  short_description: "Ревью макета, реализации и компонентных токенов"
-  default_prompt: "Используй $spydell-ui-review, чтобы проверить экран и показать подтверждённые расхождения."
+  short_description: "Review a design or compare a screen with its mockup"
+  default_prompt: "Use $spydell-ui-review. Review the screen and show confirmed discrepancies."

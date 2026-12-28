@@ -1,0 +1,404 @@
+{
+  "spydell_version": "0.10.0",
+  "spydell_sha256": "747a5447d60423da186c063523047b3d580de0cf806b388a27fd644dba4161b2",
+  "system": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7",
+  "mcp": "1.30.0",
+  "yaml": "6.0.5",
+  "profile": "local_synthetic",
+  "samples": [
+    {
+      "cases": 100,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "missing": 0
+      },
+      "catalog_bytes": 19172,
+      "cli": {
+        "ms": {
+          "import": 102.348,
+          "import_earlier": 107.697,
+          "cold_plan": 107.296,
+          "repeat_plan": 107.114,
+          "plan_change": 161.634,
+          "render": 111.086,
+          "inventory": 153.934,
+          "run": 174.352,
+          "status": 120.768,
+          "report": 116.738,
+          "graph": 1.245,
+          "reserve": 1.412,
+          "adapter": 58.28
+        },
+        "response_bytes": {
+          "import": 152,
+          "import_earlier": 157,
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "inventory": 3698,
+          "run": 473,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 34635776,
+        "providers": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "mcp": {
+        "ms": {
+          "cold_plan": 35.266,
+          "repeat_plan": 28.892,
+          "plan_change": 73.792,
+          "render": 30.785,
+          "status": 39.167,
+          "report": 29.743
+        },
+        "response_bytes": {
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 70778880,
+        "providers": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "methods": [
+        "direct_ui",
+        "e2e"
+      ],
+      "suites": [
+        "quick",
+        "regression",
+        "release"
+      ],
+      "selected": [
+        "Q01",
+        "test_retry_e2e"
+      ],
+      "assignment_bytes": 1987
+    },
+    {
+      "cases": 1000,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "missing": 0
+      },
+      "catalog_bytes": 188372,
+      "cli": {
+        "ms": {
+          "import": 290.617,
+          "import_earlier": 285.914,
+          "cold_plan": 292.693,
+          "repeat_plan": 292.215,
+          "plan_change": 353.138,
+          "render": 282.21,
+          "inventory": 359.228,
+          "run": 364.441,
+          "status": 298.579,
+          "report": 300.121,
+          "graph": 11.766,
+          "reserve": 1.608,
+          "adapter": 59.367
+        },
+        "response_bytes": {
+          "import": 152,
+          "import_earlier": 157,
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "inventory": 34298,
+          "run": 473,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 52854784,
+        "providers": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "mcp": {
+        "ms": {
+          "cold_plan": 215.192,
+          "repeat_plan": 225.731,
+          "plan_change": 277.352,
+          "render": 211.742,
+          "status": 233.814,
+          "report": 207.549
+        },
+        "response_bytes": {
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 92667904,
+        "providers": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "methods": [
+        "direct_ui",
+        "e2e"
+      ],
+      "suites": [
+        "quick",
+        "regression",
+        "release"
+      ],
+      "selected": [
+        "Q01",
+        "test_retry_e2e"
+      ],
+      "assignment_bytes": 1987
+    },
+    {
+      "cases": 10000,
+      "counts": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "missing": 0
+      },
+      "catalog_bytes": 1925372,
+      "cli": {
+        "ms": {
+          "import": 2290.35,
+          "import_earlier": 2257.647,
+          "cold_plan": 2275.164,
+          "repeat_plan": 2360.63,
+          "plan_change": 2515.908,
+          "render": 2254.112,
+          "inventory": 2461.094,
+          "run": 2459.566,
+          "status": 2388.546,
+          "report": 2280.885,
+          "graph": 127.196,
+          "reserve": 1.379,
+          "adapter": 65.663
+        },
+        "response_bytes": {
+          "import": 152,
+          "import_earlier": 157,
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "inventory": 358298,
+          "run": 474,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 229818368,
+        "providers": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "import": 0,
+          "import_earlier": 0,
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "inventory": 0,
+          "run": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "mcp": {
+        "ms": {
+          "cold_plan": 2244.236,
+          "repeat_plan": 2284.261,
+          "plan_change": 2413.414,
+          "render": 2287.59,
+          "status": 2413.946,
+          "report": 2300.759
+        },
+        "response_bytes": {
+          "cold_plan": 1365,
+          "repeat_plan": 1365,
+          "plan_change": 1364,
+          "render": 1987,
+          "status": 2538,
+          "report": 2538
+        },
+        "peak_rss_bytes": 307544064,
+        "providers": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "attachments": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        },
+        "foreign_runs": {
+          "cold_plan": 0,
+          "repeat_plan": 0,
+          "plan_change": 0,
+          "render": 0,
+          "status": 0,
+          "report": 0
+        }
+      },
+      "methods": [
+        "direct_ui",
+        "e2e"
+      ],
+      "suites": [
+        "quick",
+        "regression",
+        "release"
+      ],
+      "selected": [
+        "Q01",
+        "test_retry_e2e"
+      ],
+      "assignment_bytes": 1987
+    }
+  ]
+}

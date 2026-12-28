@@ -97,7 +97,7 @@ class ContextTest(unittest.TestCase):
 
     def test_q26_incomplete_copy_does_not_assign_foreign_requirements(self):
         chosen = "docs/.spydell/topic/map.md"
-        self.write(chosen, "Решение R1_Q2 — дождаться версии договора.\n")
+        self.write(chosen, "Решение R1_Q2 — дождаться версии контракта.\n")
         self.write("openspec/specs/kairost-site/measurements/spec.md", (
             "### Requirement: KS1 Анкета\nПоля (KS-27, R1_Q2, R1_Q13).\n"
             "### Requirement: KS2 Карта\nИстория (KS-36, R1_Q2, R1_Q3).\n"
@@ -672,6 +672,16 @@ class ContextTest(unittest.TestCase):
         self.assertEqual({DELTA, PROPOSAL}, {h["path"] for h in result["hits"]})
         for hit in result["hits"]:
             self.assertEqual((self.root / hit["path"]).read_text(), hit["text"])
+
+    def test_dependency_lookup_uses_the_graph_field_outside_quoted_basis(self):
+        self.write(CHANGE + "tasks.md",
+                   '- [ ] 1.1 First. Зависит от — нет.\n'
+                   '- [ ] 1.2 Other. Depends on none.\n'
+                   '- [ ] 1.3 Last. Execution: light/low; Parallel: none; '
+                   'Basis: "depends on 1.2". Depends on 1.1.')
+        result = self.index.search("1.3")
+        self.assertFalse(result["issues"])
+        self.assertEqual({hit["line"] for hit in result["hits"]}, {1, 3})
 
     def test_dependencies_and_candidates(self):
         tasks = CHANGE + "tasks.md"

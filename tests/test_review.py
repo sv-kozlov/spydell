@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from spydell import agents
 from spydell import review as r
 from spydell import review_budget as b
 from spydell.core import SCHEMAS, Reader
@@ -41,11 +42,12 @@ class Review(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name).resolve()
-        home = patch.dict(os.environ, HOME=str(self.base / "one"))
+        home = patch.dict(os.environ, HOME=str(self.base / "one"), XDG_CONFIG_HOME=str(self.base / "config"))
         home.start()
         self.addCleanup(home.stop)
         self.root = self.base / "project"
         self.root.mkdir()
+        agents.save(self.root, "review", agents.choice("api"))
         self.paths = {"one": b.provision("demo", "one")}
         self.path = self.paths["one"]
         self.policy = {
@@ -255,6 +257,24 @@ class Review(unittest.TestCase):
         self.assertEqual([p for p, _ in self.sent], ["p", "q"])
         self.assertEqual(self.money(), 6)
 
+    def test_unknown_delivery_stops_fallback_until_reconciled(self):
+        self.policy["routes"] = [route(result="unknown", maximum=4), route("q", maximum=4)]
+        self.approve()
+        for _ in range(2):
+            report = self.call()
+            self.assertIn("pending_attempt", report["gaps"])
+            self.assertEqual(self.money(), 6)
+            self.assertEqual(len(self.sent), 1)
+        attempt = report["attempts"][0]["id"]
+        self.policy["routes"].reverse()
+        self.approve()
+        self.assertIn("pending_attempt", self.call()["gaps"])
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(self.money(), 6)
+        b.settle(self.path, attempt, 0)
+        self.call("reviewed")
+        self.assertEqual([p for p, _ in self.sent], ["p", "q"])
+
     def test_internal_only_for_ordinary_wave(self):
         self.wave()
         self.policy["routes"] = []
@@ -278,6 +298,74 @@ class Review(unittest.TestCase):
         self.approve()
         self.call()
         self.assertFalse(self.sent)
+
+    def test_duplicate_request_keys_do_not_start_review(self):
+        self.approve()
+        args = self.args()
+        path = Path(args["request"])
+        path.write_text('{"reasons": [],' + path.read_text()[1:])
+        result = r.run(args)
+        self.assertEqual(result["status"], "open")
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+
+    def test_wave_rejection_matches_both_paths(self):
+        for wave in ("next", "final"):
+            self.policy["wave"] = wave
+            self.wave()
+            self.policy["internal"] = dict(
+                approved=True, reviewer="independent", integration=True, qa_passed=True,
+                wave=wave, versions={"a": self.policy["parts"]["a"]["version"]})
+            for field in ("qa", "integration", wave):
+                for value in (None, " ", 1):
+                    material = self.request["parts"]["a"].copy()
+                    if value is None:
+                        material.pop(field)
+                    else:
+                        material[field] = value
+                    with self.subTest(wave=wave, field=field, value=value):
+                        with self.assertRaisesRegex(r.Blocked, "^integration$"):
+                            r._part(self.root, self.policy, "a", material, {"wave"})
+                        with self.assertRaisesRegex(r.Blocked, "^integration$"):
+                            r._internal(self.policy, {"a": material}, {"wave"}, self.root)
+        self.assertFalse(self.sent)
+
+    def test_internal_does_not_replace_missing_wave_inputs(self):
+        self.wave()
+        self.policy["routes"] = []
+        self.policy["internal"] = dict(
+            approved=True, reviewer="independent", integration=True, qa_passed=True,
+            wave="final", versions={"a": self.policy["parts"]["a"]["version"]},
+        )
+        self.approve()
+        material = self.request["parts"]["a"].copy()
+        for field in ("qa", "integration", "final"):
+            for value in (None, " ", 1):
+                with self.subTest(field=field, value=value):
+                    part = self.request["parts"]["a"] = material.copy()
+                    if value is None:
+                        part.pop(field)
+                    else:
+                        part[field] = value
+                    self.assertIn("integration", self.call()["gaps"])
+        self.request["parts"]["a"] = material
+        self.call("internal")
+        self.assertFalse(self.sent)
+
+    def test_internal_waits_for_unsettled_wave(self):
+        self.wave()
+        self.policy["routes"] = [route(result="unknown")]
+        self.approve()
+        attempt = self.call()["attempts"][0]["id"]
+        self.policy["routes"] = []
+        self.policy["internal"] = dict(
+            approved=True, reviewer="independent", integration=True, qa_passed=True,
+            wave="final", versions={"a": self.policy["parts"]["a"]["version"]},
+        )
+        self.approve()
+        self.assertIn("pending_attempt", self.call()["gaps"])
+        b.settle(self.path, attempt, 0)
+        self.call("internal")
 
     def test_withdraw_after_reservation_and_before_fallback(self):
         reserve = b.reserve
@@ -420,7 +508,7 @@ class Review(unittest.TestCase):
             self.assertEqual(r.run(dict(args, root=self.root))["status"], "reviewed")
         self.assertEqual(len(self.sent), 1)
         reader = Reader(Project(self.root))
-        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"})
+        self.assertEqual(set(SCHEMAS), {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply", "test_query", "test_record", "test_run"})
         with patch.object(b, "transaction", side_effect=AssertionError):
             for op, fields in [
                 ("review", {}),
@@ -498,19 +586,53 @@ class Review(unittest.TestCase):
         self.assertIn("wave_scope", self.call()["gaps"])
         self.assertFalse(self.sent)
 
+    def test_savant_review_reserves_and_bills_once(self):
+        self.policy.update(live=True, routes=[dict(
+            provider="openrouter.ai", recipient="openrouter.ai", family="subquadratic",
+            reviewer="savant", model="subquadratic/subq-savant-1.5", transport="https",
+            endpoint="https://openrouter.ai/api/v1/chat/completions",
+            mode="paid", api_key_env="OPENROUTER_API_KEY", maximum=1000,
+            input_per_million=50000, output_per_million=250000, max_tokens=300,
+        )])
+        self.policy["limits"]["project"] = {"total": 1000, "shares": {"one": 1000}}
+        self.policy["parts"]["a"].update(providers=["openrouter.ai"], sufficient=False)
+        self.request["reasons"] = ["contract"]
+        self.approve()
+        self.dispatch.side_effect = self.real_dispatch
+        reply = {
+            "model": "subquadratic/subq-savant-1.5", "provider": "Subquadratic",
+            "usage": {"cost": 0.0000071, "prompt_tokens": 123, "completion_tokens": 10},
+            "choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps({"status": "reviewed", "summary": "Scope checked."})
+            }}],
+        }
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"), patch(
+            "spydell.review_transport.http.client.HTTPSConnection"
+        ) as https, patch("spydell.review_transport.preflight", return_value="Subquadratic"), patch(
+            "spydell.review_transport.account_access"
+        ):
+            response = https.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(reply).encode()
+            result = self.call()
+            self.assertIn("insufficient", result["gaps"])
+            self.assertFalse(result["external"])
+            self.assertEqual(result["attempts"][0]["summary"], "Scope checked.")
+            self.assertTrue(self.call()["attempts"][0]["reused"])
+            self.assertEqual(self.money(), 992)
+            https.return_value.request.assert_called_once()
+
     def test_live_boundary_injected_transport(self):
         # Replace the import itself. No HTTPS, API key or provider.
         import sys
         from types import SimpleNamespace
         from unittest.mock import Mock
 
-        fake = Mock(
-            return_value={
-                "status": "reviewed",
-                "amount": 1,
-                "summary": "Mock conclusion",
-            }
-        )
+        def deliver(route, payload, *, before_post):
+            before_post()
+            return {"status": "reviewed", "amount": 1, "summary": "Mock conclusion"}
+
+        fake = Mock(side_effect=deliver)
         self.policy["live"] = True
         self.policy["routes"][0]["transport"] = "https"
         self.approve()
@@ -560,14 +682,15 @@ class Review(unittest.TestCase):
                 await client.initialize()
                 self.assertEqual(
                     {tool.name for tool in (await client.list_tools()).tools},
-                    {"ask", "execute", "init", "ids_export", "ids_compare", "config_check", "bundle_create", "transaction_recover", "move_preview", "move_apply"},
+                    {"ask", "execute", "show_interview", "test_run"},
                 )
                 info = await client.call_tool("ask", {"question": "review"})
                 self.assertFalse(info.isError)
                 blocked = await client.call_tool(
-                    "execute", {"operation": "review", "change": "a"}
+                    "execute", {"operation": "review", "arguments": {"change": "a"}}
                 )
                 self.assertTrue(blocked.isError)
+                self.assertEqual(json.loads(blocked.content[0].text)["code"], "unknown_operation")
 
         asyncio.run(verify())
         self.assertEqual(before, self.path.read_bytes())
@@ -586,3 +709,286 @@ class Review(unittest.TestCase):
         self.approve()
         self.call()
         self.assertFalse(self.sent)
+
+    def test_legacy_route_needs_explicit_api_choice(self):
+        self.approve()
+        agents.save(self.root, "review", agents.choice("browser"))
+        result = self.call()
+        self.assertIn({"reason": "client"}, result["issues"])
+        self.assertFalse(result["attempts"])
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+        agents.save(self.root, "review", agents.choice("api"))
+        self.call("reviewed")
+
+    def test_manual_offline_review_example(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        guide = (root / "docs/review.md").read_text()
+        code = guide.split("```python\n", 1)[1].split("```", 1)[0]
+        proc = subprocess.run([sys.executable, "-c", code], cwd=root, capture_output=True, text=True, timeout=30)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        first, again = map(json.loads, proc.stdout.splitlines())
+        self.assertEqual(first["status"], "reviewed")
+        self.assertTrue(again["attempts"][0]["reused"])
+
+    def test_manual_probe_setup_without_dispatch(self):
+        from spydell import review_diagnostics as diagnostics
+
+        guide = (Path(__file__).resolve().parents[1] / "docs/review.md").read_text()
+        route = json.loads(guide.split("```json\n", 1)[1].split("```", 1)[0])
+        draft = diagnostics.probe_draft(self.root, "probe", route)
+        code = guide.split("## Синтетическая проверка")[1].split("```python\n")[1].split("```")[0]
+        agents._path(self.root, "review").unlink()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, EMPTY=str(self.root)):
+            from contextlib import chdir
+            with chdir(tmp):
+                Path("draft.json").write_text(json.dumps({"draft": draft}))
+                exec(code, {})
+            with patch.object(diagnostics, "inspect_route", return_value={}) as inspect:
+                report = diagnostics.diagnose(dict(request="doctor", root=self.root, project="probe",
+                                                   route=route["id"]))
+                inspect.assert_called_once()
+            self.assertNotIn("error", report)
+            self.assertEqual(report["review"], "available")
+
+    def test_unanswered_review_choice_stops_before_read_and_reserve(self):
+        self.approve()
+        agents._path(self.root, "review").unlink()
+        args = self.args()
+        with patch("pathlib.Path.open", side_effect=AssertionError("request read")):
+            result = r.run(args)
+        self.assertIn("review_choice_required", result["gaps"])
+        self.assertEqual(result["status"], "open")
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+        agents.save(self.root, "review", agents.choice("api"))
+        self.call("reviewed")
+
+    def test_review_choice_removed_before_send(self):
+        self.approve()
+        reserve = b.reserve
+        def forget(db, *args):
+            reserve(db, *args)
+            agents._path(self.root, "review").unlink()
+        with patch.object(b, "reserve", forget):
+            result = self.call()
+        self.assertIn("review_choice_required", result["gaps"])
+        self.assertFalse(self.sent)
+        self.assertEqual(self.money(), 10)
+
+    def test_review_choice_removed_during_delivery(self):
+        self.approve()
+        def send(*args):
+            agents._path(self.root, "review").unlink()
+            return self.real_dispatch(*args)
+        self.dispatch.side_effect = send
+        result = self.call()
+        self.assertIn("review_choice_required", result["gaps"])
+        self.assertEqual(self.money(), 7)
+
+    def operator_route(self, **fields):
+        agents.save(self.root, "review", agents.choice("browser"))
+        item = self.policy["parts"]["a"]
+        item["routes"] = ["via-agent"]
+        configured = dict(route(), transport="operator", id="via-agent",
+                          client="browser", model="studio/model", upstream="studio",
+                          via=["relay"])
+        configured.update(fields)
+        self.policy.update(live=True, routes=[configured])
+        self.approve()
+        return configured
+
+    def test_operator_confirmed_external_review_in_any_client(self):
+        from unittest.mock import Mock
+        self.operator_route()
+        self.assertIn({"reason": "operator_required"}, self.call()["issues"])
+        self.assertEqual(self.money(), 10)
+
+        def confirm(proof, materials):
+            self.assertEqual(self.money(), 3)
+            self.assertEqual(proof["versions"]["a"], self.policy["parts"]["a"]["version"])
+            self.assertEqual((proof["provider"], proof["upstream"], proof["via"]),
+                             ("p", "studio", ["relay"]))
+            self.assertEqual(materials["parts"], [self.request["parts"]["a"]])
+            return dict(confirmation=proof, amount=3, status="reviewed", summary="Evidence OK")
+
+        exchange = Mock(side_effect=confirm)
+        for reused in (False, True):
+            report = r.operator_review(self.root, self.request, "via-agent", exchange)
+            self.assertTrue(report["external"], report)
+            self.assertEqual(report["attempts"][0].get("reused", False), reused)
+        exchange.assert_called_once()
+        self.assertEqual(self.money(), 7)
+        self.assertNotIn(b"Evidence OK", self.path.read_bytes())
+
+    def test_operator_wrong_receipt_blocks_retry_and_charge_release(self):
+        self.operator_route()
+        def wrong(proof, payload):
+            proof["model"] = "elsewhere"
+            return dict(confirmation=proof, amount=1, status="reviewed", summary="Looks good")
+        result = r.operator_review(self.root, self.request, "via-agent", wrong)
+        self.assertIn("pending_attempt", result["gaps"])
+        self.assertFalse(result["external"])
+        self.assertEqual(self.money(), 3)
+        result = r.operator_review(self.root, self.request, "via-agent", lambda *_: self.fail())
+        self.assertTrue(result["attempts"][0]["reused"])
+
+    def test_hidden_provider_needs_explicit_trust_and_no_strict_guarantees(self):
+        from unittest.mock import Mock
+        route = self.operator_route(upstream=None)
+        exchange = Mock(side_effect=lambda proof, _: dict(confirmation=proof, amount=0,
+                        status="reviewed", summary="Checks confirmed"))
+        item = self.policy["parts"]["a"]
+        for trust, constraints in ((False, {}), (True, {"zero_retention": True}),
+                                   (True, {"upstream": "fixed"}), (True, {"routes": []})):
+            route["trust_gateway"] = trust
+            self.policy["parts"]["a"] = item | constraints
+            self.approve()
+            self.assertFalse(r.operator_review(self.root, self.request, "via-agent", exchange)["external"])
+        exchange.assert_not_called()
+        self.policy["parts"]["a"] = item
+        self.approve()
+        self.assertTrue(r.operator_review(self.root, self.request, "via-agent", exchange)["external"])
+
+    def test_gateway_does_not_change_family(self):
+        self.request["reasons"] = ["contract"]
+        self.policy["parts"]["a"]["authors"] = {"author": "subq-savant"}
+        self.operator_route(model="subquadratic/subq-savant-1.5", family="subquadratic")
+        report = r.operator_review(self.root, self.request, "via-agent", lambda *_: self.fail())
+        self.assertIn({"reason": "family", "part": "a"}, report["issues"])
+        self.assertEqual(self.money(), 10)
+
+    def test_operator_policy_cannot_persist_literal_key(self):
+        for field in ("api_key", "api_key_env", "Authorization", "headers"):
+            self.policy["routes"] = [dict(route(), **{field: "fixture-only"})]
+            with self.assertRaises(b.Blocked):
+                self.approve()
+        self.assertNotIn(b"fixture-only", self.path.read_bytes())
+
+    def gateway_route(self):
+        item = self.policy["parts"]["a"]
+        item.update(providers=["openrouter.ai"], routes=["broker"])
+        self.policy.update(live=True, routes=[dict(
+            provider="openrouter.ai", recipient="openrouter.ai", family="subquadratic",
+            reviewer="expert", model="subquadratic/subq-savant-1.5", transport="https",
+            id="broker", client="api", protocol="chat_completions", upstream="subquadratic",
+            endpoint="https://openrouter.ai/api/v1/chat/completions",
+            mode="paid", api_key_env="OPENROUTER_API_KEY", maximum=1000,
+            input_per_million=50000, output_per_million=250000, max_tokens=300)])
+        self.policy["limits"]["project"] = {"total": 1000, "shares": {"one": 1000}}
+        self.approve()
+        self.dispatch.side_effect = self.real_dispatch
+
+    def test_gateway_preflight_keeps_reservation_then_records_http_failure(self):
+        self.gateway_route()
+        states = []
+
+        def observe(*args):
+            with b.transaction(self.path) as db:
+                states.append(db.execute("SELECT state FROM attempts").fetchone()[0])
+
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"), patch(
+            "spydell.review_transport.preflight", return_value="Subquadratic"
+        ), patch("spydell.review_transport.account_access", side_effect=observe), patch(
+            "spydell.review_transport.connect"
+        ) as connect:
+            conn = connect.return_value
+            conn.request.side_effect = observe
+            conn.getresponse.return_value.status = 429
+            report = self.call()
+            self.assertEqual(states, ["reserved", "sent"])
+            attempt = report["attempts"][0]
+            self.assertEqual((attempt["status"], attempt["reason"]), ("unknown", "http_429"))
+            self.assertIn("pending_attempt", self.call()["gaps"])
+            conn.request.assert_called_once()
+            self.assertEqual(self.money(), 0)
+            self.assertNotIn("fixture-only", json.dumps(report))
+
+    def test_operator_result_after_owner_disables_review_does_not_close(self):
+        from spydell import agents
+        self.operator_route()
+
+        def respond(proof, materials):
+            agents.save(self.root, "review", agents.choice("off"))
+            return dict(confirmation=proof, status="reviewed", summary="Confirmed.", amount=3)
+
+        result = r.operator_review(self.root, self.request, "via-agent", respond)
+        self.assertFalse(result["external"])
+        self.assertIn("review_disabled", result["gaps"])
+        self.assertEqual(self.money(), 7)
+
+    def test_authorization_failure_does_not_spend_or_send(self):
+        self.gateway_route()
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"), patch(
+            "spydell.review_transport.preflight", return_value="Subquadratic"
+        ), patch("spydell.review_transport.account_access",
+                 side_effect=b.Blocked("authorization_denied")), patch(
+            "spydell.review_transport.connect"
+        ) as connect:
+            attempt = self.call()["attempts"][0]
+            connect.assert_not_called()
+        self.assertEqual(attempt["reason"], "authorization_denied")
+        self.assertEqual(self.money(), 1000)
+        with b.transaction(self.path) as db:
+            self.assertEqual(b.entry(db, attempt["id"]), ("cancelled", 0))
+
+    def test_source_change_during_catalogue_check_prevents_post(self):
+        self.gateway_route()
+        def edit(*args):
+            (self.root / "a").write_text("New version")
+        with patch.dict(os.environ, OPENROUTER_API_KEY="fixture-only"), patch(
+            "spydell.review_transport.preflight", return_value="Subquadratic"
+        ), patch("spydell.review_transport.account_access", side_effect=edit), patch(
+            "spydell.review_transport.connect"
+        ) as connect:
+            attempt = self.call()["attempts"][0]
+            connect.return_value.request.assert_not_called()
+        self.assertEqual(attempt["reason"], "version")
+        self.assertEqual(self.money(), 1000)
+
+    def test_isolated_probe_no_project_content_or_implicit_grant(self):
+        from spydell.review_diagnostics import probe_draft
+        self.gateway_route()
+        route_spec = self.policy["routes"][0].copy()
+        del route_spec["maximum"]
+        draft = probe_draft(self.root, "demo", route_spec, machine="one")
+        self.assertFalse(draft["enabled"])
+        self.assertEqual(draft["routes"][0]["maximum"], 10000)
+        self.assertEqual(probe_draft(self.root, "demo", route_spec | {"maximum": 50})
+                         ["routes"][0]["maximum"], 50)
+        self.assertEqual(probe_draft(self.root, "demo", route_spec | {
+            "mode": "free", "input_per_million": 0, "output_per_million": 0})
+            ["routes"][0]["maximum"], 0)
+        with self.assertRaises(ValueError):
+            probe_draft(self.root, "demo", route_spec | {"api_key": "do-not-store"})
+        args = dict(root=self.root, request="test", project="demo", route="broker")
+        self.assertIn("probe_not_approved", r.run(args)["gaps"])
+        draft.update(enabled=True, revision=2, period="p1", start=1, end=4102444800)
+        b.approve(self.path, draft)
+        self.assertIn("probe_not_approved", r.run(args | {"route": "other"})["gaps"])
+        self.assertIn("probe_not_approved", self.call()["gaps"])
+
+        def send_probe(route, payload, *, before_post):
+            before_post()
+            self.assertEqual(payload["parts"], [r.PROBE])
+            return dict(status="reviewed", amount=8, summary="Matches.")
+        self.dispatch.side_effect = send_probe
+        with patch.object(r, "version", side_effect=AssertionError("read project source")):
+            result = r.run(args)
+            self.assertTrue(result["probe"])
+            self.assertTrue(result["generation"])
+            self.assertFalse(result["external"])
+            self.assertTrue(r.run(args)["attempts"][0]["reused"])
+        self.assertEqual(self.dispatch.call_count, 1)
+
+    def test_go_subscription_does_not_grant_balance_fallback(self):
+        item = self.policy["parts"]["a"]
+        item.update(modes=["subscription"], routes=["go"])
+        candidate = dict(route(), id="go", mode="subscription", allow_balance=True)
+        with self.assertRaisesRegex(b.Blocked, "price"):
+            r._eligible(item, candidate, {"risk"})
+        item["modes"].append("paid")
+        r._eligible(item, candidate, {"risk"})

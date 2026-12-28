@@ -1,11 +1,11 @@
-# Границы сервиса на Go и Python
+# Service boundaries in Go and Python
 
-[Выбор метода](../methods/index.md)
+[Choose a method](../methods/index.md)
 
-Выбираешь границы пакетов или разбираешь зависимость бизнес-логики от транспорта.
+You are choosing package boundaries or examining how business logic depends on transport.
 
-Начни с операции и минимального интерфейса, который ей требуется. Для Go проверь направление импортов, передачу контекста и преобразование ошибок на границе транспорта. Для Python раздели входную валидацию и модель предметной области. Задай время жизни сетевого клиента, соединений и фоновых задач.
+Start with an operation and the smallest interface it needs. In Go, check import direction, context propagation, and error mapping at the transport boundary. In Python, separate input validation from the domain model. Define lifetimes for the network client, connections, and background tasks.
 
-**Проверка.** Вызови ту же операцию без HTTP, затем прерви запрос и останови процесс. Покажи, что освобождение ресурсов завершается, отмена не превращается в успех, а внутренняя ошибка не уходит наружу без обработки.
+**Check.** Call the same operation without HTTP, then interrupt a request and stop the process. Show that resource cleanup completes, cancellation does not turn into success, and internal errors receive handling before they reach callers.
 
-[Примеры и контрпримеры](examples/service-design.md) из исходных материалов. Сверяй допущения и версии библиотек с проектом.
+See [examples and counterexamples](examples/service-design.md) from the source materials. Check assumptions and library versions against the project.

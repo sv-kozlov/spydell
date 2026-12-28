@@ -556,7 +556,7 @@ def rollback(roots, backup, **scope):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Проверить обращения к прежним навыкам Spydell", allow_abbrev=False
+        description="Check for references to legacy Spydell skills", allow_abbrev=False
     )
     parser.add_argument("roots", nargs="+", type=Path)
     parser.add_argument("--consumer", action="append", default=[], type=Path)
