@@ -72,6 +72,12 @@ class TransferredMethods(unittest.TestCase):
         self.assertFalse(issues)
         self.assertTrue(any(hit["path"].endswith("/assets/journey-template.md") for hit in hits))
 
+    def test_direct_editing_requests_use_the_existing_method(self):
+        for question in ("Улучши тексты", "Перепиши формулировку", "Improve this copy"):
+            self.assertEqual(guide("spec", question), guide("spec", "method unslop"))
+        hits, _ = guide("spec", "Как проверить текст без правок?")
+        self.assertFalse(any("unslop" in hit["path"] for hit in hits))
+
     def test_method_lookup_is_scoped_to_one_guide(self):
         self.assertEqual(
             {c["id"] for c in CASES},

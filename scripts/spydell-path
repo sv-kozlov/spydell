@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Run the CLI from the active spydell@spydell Codex plugin."""
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
+
+
+def installed_plugin():
+    output = subprocess.check_output(
+        ["codex", "plugin", "list", "--marketplace", "spydell", "--json"], timeout=20
+    )
+    matches = [
+        row for row in json.loads(output)["installed"]
+        if row["pluginId"] == "spydell@spydell" and row["enabled"] is True
+    ]
+    if len(matches) != 1:
+        raise ValueError("expected one enabled spydell@spydell plugin")
+    version = matches[0]["version"]
+    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser()
+    cache = (home / "plugins/cache/spydell/spydell").resolve(strict=True)
+    root = (cache / version).resolve(strict=True)
+    if root.parent != cache or root.name != version:
+        raise ValueError("invalid plugin directory")
+    meta = json.loads((root / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+    if meta["name"] != "spydell" or meta["version"] != version:
+        raise ValueError("installed plugin metadata does not match")
+    return root
+
+
+def install(root, command):
+    target = Path.home() / ".local/bin/spydell"
+    source = root / "scripts/spydell-path"
+    if not source.is_file() or source.is_symlink():
+        raise ValueError("the installed plugin does not include the PATH launcher")
+    subprocess.run([*command, "--help"], check=True, stdout=subprocess.DEVNULL)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        staged = Path(temp) / "spydell"
+        staged.write_bytes(source.read_bytes())
+        staged.chmod(0o755)
+        staged.replace(target)
+    print(f"Installed {target} from spydell@spydell {root.name}")
+
+
+def main():
+    installing = sys.argv[1:] == ["--install"]
+    if installing:
+        subprocess.run(["codex", "plugin", "marketplace", "upgrade", "spydell"], check=True)
+        subprocess.run(["codex", "plugin", "add", "spydell@spydell"], check=True)
+    root = installed_plugin()
+    # Match the MCP launcher so a sandboxed CLI can reuse its private uv cache.
+    if not os.environ.get("UV_CACHE_DIR"):
+        cache = Path(tempfile.gettempdir()) / f"spydell-uv-{os.getuid()}"
+        cache.mkdir(mode=0o700, exist_ok=True)
+        info = cache.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise ValueError("unsafe temporary uv cache")
+        os.environ["UV_CACHE_DIR"] = str(cache)
+    command = ["uv", "run", "--no-project", "--no-config", "--python", ">=3.12", "--with", str(root), "--", "spydell"]
+    if installing:
+        install(root, command)
+    else:
+        os.execvp("uv", [*command, *sys.argv[1:]])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        sys.exit(f"Spydell PATH: {error}")

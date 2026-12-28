@@ -113,15 +113,14 @@ class Visibility(Sandbox):
 
     def test_unrelated_permission_and_discovery(self):
         from spydell import mcp_access
-        from spydell.mcp_access_cli import _effective
 
         configure(self.project, deny=["ids.compare"])
-        self.assertIn("readiness", _effective(mcp_access.load(self.project)))
+        self.assertIn("readiness", mcp_access.effective(mcp_access.load(self.project)))
         with patch.object(self.reader, "call", return_value={"ready": True}):
             self.assertTrue(self.invoke("readiness")["ready"])
         configure(self.project, deny=["test.report"])
         self.assertNotIn(
-            "test.publish_preview", _effective(mcp_access.load(self.project))
+            "test.publish_preview", mcp_access.effective(mcp_access.load(self.project))
         )
         view = dispatch(
             self.reader, "ask", dict(source="catalog", operation="test.publish_preview")

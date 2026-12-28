@@ -89,6 +89,7 @@ claude plugin install spydell@spydell
 For [other agents](INSTALL.md#другие-агенты), install the skills separately.
 To work with specs, install the [OpenSpec CLI](INSTALL.md#3-openspec-cli) and [configure the Spydell schemas](INSTALL.md#4-подключить-spydell-к-проекту).
 Give the agent access to Spydell through MCP or the [command line](INSTALL.md#утилита-spydell).
+The [PATH launcher](INSTALL.md#spydell-в-path) keeps the command line in sync with the installed Codex plugin.
 
 Open a new session in your project and try one of these prompts.
 
@@ -124,7 +125,7 @@ External or irreversible actions require explicit permission in the session that
 ### What runs without a model?
 
 The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
-The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#mcp) cover the workflow. Use `ask` to search or find commands for a step, `execute` for one operation, `show_interview` for questions and `test_run` for approved test suites. Project writes require [local permission](docs/mcp-access.md). The `summary` operation checks the same build and verification skill as `verify` before reporting readiness. When dependencies block a task, `readiness` names the first prerequisite. The project uses Codex for MCP acceptance checks.
+The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#mcp) cover the workflow. Use `ask` to search or find commands for a step, `execute` for one operation, `show_interview` for questions and `test_run` for approved test suites. Project writes require [local permission](docs/mcp-access.md). In supported clients, the owner can approve access in the conversation. The `summary` operation checks the same build and verification skill as `verify` before reporting readiness. When dependencies block a task, `readiness` names the first prerequisite. The project uses Codex for MCP acceptance checks.
 
 | Command from the project root | Result |
 | --- | --- |

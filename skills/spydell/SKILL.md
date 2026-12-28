@@ -2,7 +2,7 @@
 name: spydell
 description: >-
   Lead an initiative, explore an idea, or complete, sync or archive an OpenSpec change. Review scope and
-  overengineering against a commit or upstream. Edit prose for clarity while preserving facts. Apply
+  overengineering against a commit or upstream. Improve, rewrite or edit human-facing text for clarity while preserving facts. Apply
   TRIZ to conflicting requirements. Analyze feedback loops, delays and cascading risks. Design AI
   agents, permissions and human oversight, or choose between agents, rules and scripts. Assess product
   or process value and plan how to compare costs and benefits.
@@ -17,6 +17,7 @@ Spydell commands are available through MCP. Follow the [invocation rules](refere
 **Short path.** Before each task, [assess execution](references/orchestration.md#перед-каждой-задачей) and [set scope and criteria](references/engineering.md#рамки-до-и-проверка-после). For an assigned local, reversible fix with unambiguous behavior, no changes to external contracts, data or migrations, and no tie to an OpenSpec change, make the fix and run applicable checks against those criteria. If requested, add regression tests and run them on the fixed version. Report the result in one line. Reassess scope before dependent work if a new obligation or risk emerges.
 
 For a named method or a matching task, open the [method index](references/methods/index.md). Apply the method within the assignment and stop before the next action.
+For a direct request to improve or rewrite human-facing text, apply [Editing](references/methods/unslop/guide.md) to the supplied text.
 
 ## Choose an action
 

@@ -14,6 +14,8 @@ Try a long translation, different plural forms and local date formats. If the pr
 
 ## Client state and the API
 
+For [waiting and outcomes](../journeys.md#ожидание-и-результат), test a delayed response, disconnection after submission and return before retry. Check that the confirmed effect occurs once.
+
 If a screen loads data asynchronously, describe how it distinguishes the initial load, a refresh of visible data, an empty response, a failure and an unconfirmed change. Check that the cache key accounts for the account, filter and page.
 
 Open A, then B, and deliver the response for A last. Then reject the first of two optimistic updates. Check that the screen still shows B, the rollback preserves the second change and a fresh read matches the confirmed result. Keep only visible behavior and the recovery path in the CJM.

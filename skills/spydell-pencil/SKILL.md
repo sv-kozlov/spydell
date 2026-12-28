@@ -12,6 +12,13 @@ description: >-
 
 1. Confirm the target document and frame through Pencil MCP `get_app_state`. Pass the document URI to operations. If an existing file is unavailable, ask the user to open it in Pencil. For canvas work, load the built-in `read_skill` and the references needed for the task.
 2. For a linked instance, identify its source document, original ID and variables in use. If a screen uses a linked `.lib.pen`, preserve the library connection. Apply changes specific to one screen to its instance.
+   For recomposition, compare the rendered bounds and child trees across states. Find the smallest parent that owns
+   the intended region. Exclude adjacent controls and annotations. If no parent fits, group the matching siblings.
+   Sketch the target tree before moving nodes. Extract the stable layout once, with slots for changing regions.
+   Keep shared actions at their common parent. Reuse a component variant for a changed label or action. Split structures
+   that resize, scroll or behave differently. Preserve order, sizing, constraints, overrides and library links.
+   Migrate one instance first. Verify the new parent, slot contents and rendering at supported sizes before applying
+   the rest. Check all consumers for clipping, overlap, detached instances and stale copies before removing originals.
 3. When the whole screen changes, show significant screen states in separate frames. For changes to a nested component, you can show its labeled states side by side in one frame inside a shared wrapper. Use instances of the same components. Name frames by screen and state. Place notes outside the viewport.
 4. Align added, moved and resized top-level frames along the edge of a row or column with a consistent gap. Before saving, use coordinates and dimensions to check for overlap with adjacent frames. Reposition affected frames and repeat the check if they overlap.
 5. After editing, reread the changed node, verify connections and inspect a screenshot of the target frame. Save through Pencil MCP and verify the confirmation identifies the intended document. For a review, read the nodes and inspect the screenshot without editing the document.

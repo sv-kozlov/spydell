@@ -4,6 +4,7 @@ These cases draw on work with a notification feed and sticker moderation. Compon
 
 | Situation | Pitfall | Recommended approach |
 | --- | --- | --- |
+| Several journeys start on the same screen | Drawing a separate copy for each path. | Reference one entry frame and branch at the first differing action. Reuse the header and action panel around a content slot. |
 | Moving a form from a dialog to a tab | Nesting the dialog frame in the workspace and keeping its Cancel button. | Follow the pattern of adjacent tabs. Place base fields in the workspace and the primary action in the shared panel. |
 | Dialog with tabs, search results, and shared buttons | Placing results alongside the window on the canvas. Copying the shared panel into every tab. | Keep results inside the active tab's content and shared buttons at dialog level. Show this structure in the tree. |
 | List states inside a dialog | Duplicating the entire dialog for loading, empty results, and list errors. | Show three labeled states of `SearchResults` in one `SettingsDialog` frame under a shared wrapper. |

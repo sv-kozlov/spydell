@@ -63,6 +63,12 @@ def guide(action, question):
         names.append("wave-review")
     elif query in {"методики", "methods"}:
         names.append("methods/index")
+    elif re.match(
+        r"^(?:пожалуйста,? +)?(?:улучши|перепиши|отредактируй)(?:те)? +(?:этот |эти )?(?:текст[ыа]?|формулировк[уи])\b"
+        r"|^(?:please +)?(?:improve|rewrite|polish|edit) +(?:(?:the|this) +)?(?:text|copy|wording)\b",
+        query,
+    ):
+        names.append("methods/unslop/guide")
     elif query.startswith(("методика ", "method ")):
         title = query.split(maxsplit=1)[1]
         title = METHOD_ALIASES.get(title, title)

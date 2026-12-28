@@ -44,6 +44,49 @@ class CodexPluginTests(unittest.TestCase):
     def launch(self):
         return subprocess.run(['python3',*self.config['args']],cwd=self.work,env=self.env,text=True,capture_output=True,timeout=10)
 
+    def test_path_install_and_plugin_switch(self):
+        launcher = ROOT / "scripts/spydell-path"
+        target = self.base / ".local/bin/spydell"
+        target.parent.mkdir(parents=True)
+        old = self.base / "old-cli"
+        old.write_text("previous installation")
+        target.symlink_to(old)
+        log = self.base / "commands"
+        (self.bin / "codex").write_text(
+            '#!/bin/sh\necho "$*" >> "$LOG"\n'
+            'case "$*" in "plugin list"*) echo "$FAKE_PLUGIN_LIST" ;; esac\n'
+        )
+        env = dict(self.env, HOME=str(self.base), LOG=str(log))
+
+        def select(version):
+            plugin = self.home / "plugins/cache/spydell/spydell" / version
+            shutil.copytree(self.plugin, plugin)
+            shutil.copy2(launcher, plugin / "scripts/spydell-path")
+            (plugin / ".codex-plugin/plugin.json").write_text(json.dumps(dict(name="spydell", version=version)))
+            env["FAKE_PLUGIN_LIST"] = json.dumps(dict(installed=[
+                dict(pluginId="spydell@spydell", enabled=True, version=version)
+            ]))
+            return plugin
+
+        first = select("1.0.0")
+        subprocess.run([launcher, "--install"], cwd=self.work, env=env, check=True, capture_output=True)
+        self.assertEqual(log.read_text().splitlines()[:2], [
+            "plugin marketplace upgrade spydell", "plugin add spydell@spydell"
+        ])
+        self.assertEqual(old.read_text(), "previous installation")
+        self.assertFalse(target.is_symlink())
+        second = select("1.0.1")
+        subprocess.run([target, "--root", "two words", "doctor"], cwd=self.work, env=env, check=True)
+        args = (self.base / "args").read_text().splitlines()
+        self.assertIn(str(second), args)
+        self.assertNotIn(str(first), args)
+        self.assertEqual(args[-3:], ["--root", "two words", "doctor"])
+        self.assertEqual(Path(self.probe.read_text().strip()), self.work)
+        self.assertEqual(log.read_text().count("marketplace upgrade"), 1)
+        env["FAKE_PLUGIN_LIST"] = '{"installed":[]}'
+        result = subprocess.run([target, "doctor"], cwd=self.work, env=env, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+
     def test_plugin_icons_resolve_inside_package(self):
         interface = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())["interface"]
         for field in ("logo", "logoDark", "composerIcon"):

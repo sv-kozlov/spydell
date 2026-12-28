@@ -33,6 +33,9 @@ extend it upon approval. Link to it from changes and slices without duplicating 
    in a diagram (see “Diagrams” in [planning-methods.md](planning-methods.md)).
    For each role, trace the journey from entry and prerequisites to the outcome, return and recovery from failure.
    Link steps to screens and requirements and flag gaps. When a flow changes, review the entire affected journey.
+   Map [waiting and outcomes](journeys.md#ожидание-и-результат) to visible states. For a perceptible wait, show a loader
+   or progress in the affected region. Keep useful content visible and prevent duplicate submission. Show attempt counts
+   only when known. Link each applicable state to its journey step, mockup, requirement and QA case.
 3. Prepare 2–3 mockup options and describe their trade-offs. Use `spydell-grilling` for decisions.
    For interviews, see [how to present a choice](../../spydell-interviewer/SKILL.md#как-показать-выбор).
    Compare options using the same task for the role and data typical of the product. Show which action

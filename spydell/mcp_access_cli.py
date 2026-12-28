@@ -2,46 +2,13 @@
 
 import shlex
 import sys
-from dataclasses import replace
 
-from .mcp_access import DENIALS, RULES, load, save
-from .mcp_catalog import REGISTRY
+from .mcp_access import RULES, effective, load, preview, save
 from .state import Project
-
-
-def _effective(policy):
-    result = set()
-    for rule, key in RULES.items():
-        args = {}
-        if key == "resource_edit":
-            _, mode, kind = rule.split(".")
-            args = {"resource": {"mode": mode, "kind": kind}}
-        if policy.allowed(key, args):
-            result.add(rule)
-    return result
 
 
 def _names(names):
     return ", ".join(sorted(names)) or "—"
-
-
-def _preview(policy, action, target):
-    if action == "mode":
-        return replace(policy, mode=target)
-    if target not in (RULES if action == "allow" else DENIALS):
-        raise ValueError("Неизвестное правило. Проверьте spydell mcp-access show.")
-    allow = policy.allow.copy()
-    allow.pop(target, None)
-    deny = policy.deny - {target}
-    mode = policy.mode
-    if action == "allow":
-        entry = REGISTRY[RULES[target]]
-        allow[target] = entry.version
-        if entry.effect == "write" or target.startswith("resource_edit.update."):
-            mode = "custom"
-    if action == "deny":
-        deny = deny | {target}
-    return replace(policy, mode=mode, allow=allow, deny=deny)
 
 
 def _explain(project, action, target, added):
@@ -87,7 +54,7 @@ def run(root, planning_root, store, action, target=None):
             "Не удалось прочитать права. Проверьте доступ и целостность файла "
             + f"~/.local/state/spydell/mcp/access/{policy.scope}.json"
         )
-    current = _effective(policy)
+    current = effective(policy)
     if action == "show":
         print(f"Режим {policy.mode}")
         print("Разрешены", _names(current))
@@ -97,8 +64,8 @@ def run(root, planning_root, store, action, target=None):
         return 0
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ValueError("Нужно подтверждение владельца в терминале")
-    future = _preview(policy, action, target)
-    changed = _effective(future)
+    future = preview(policy, action, target)
+    changed = effective(future)
     print(f"Режим {policy.mode} → {future.mode}")
     print(f"Выбор {action} {target}")
     print("Остаются разрешены", _names(current & changed))

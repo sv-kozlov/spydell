@@ -14,7 +14,7 @@ If the user names a method, start there. Otherwise, choose by task. Open only th
 | [Systems analysis](systems/guide.md) | Feedback, delays or cascades. Show model boundaries, scenarios and a point of intervention | Direct calculation or a linear list |
 | [AI agent design](ai-agents/guide.md) | Decide whether an AI agent is needed, what permissions it needs and when it should stop. Compare with rules and human involvement | A factual question about AI |
 | [Evaluating usefulness](evaluator/guide.md) | Plan a test or decide based on results. Compare useful work, reliability and total cost. Check for spurious improvement | Only a data extract is needed |
-| [Editing](unslop/guide.md) | Remove bureaucratic language from text for people. Return the text with facts, conditions and notation intact | Agent instructions or a review without edits |
+| [Editing](unslop/guide.md) | Improve or rewrite text for people, including a direct request to polish wording. Preserve facts, conditions and notation | Agent instructions or a review without edits |
 
 ## Applied methods
 

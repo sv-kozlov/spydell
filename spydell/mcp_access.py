@@ -6,7 +6,7 @@ import os
 import re
 import stat
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from hashlib import sha256
 from pathlib import Path
 
@@ -101,6 +101,37 @@ class Policy:
             and self.mode == "custom"
             and self.allow.get(rule) == entry.version
         )
+
+
+def effective(policy):
+    result = set()
+    for rule, key in RULES.items():
+        args = {}
+        if key == "resource_edit":
+            _, mode, kind = rule.split(".")
+            args = {"resource": {"mode": mode, "kind": kind}}
+        if policy.allowed(key, args):
+            result.add(rule)
+    return result
+
+
+def preview(policy, action, target):
+    if action == "mode":
+        return replace(policy, mode=target)
+    if target not in (RULES if action == "allow" else DENIALS):
+        raise ValueError("Неизвестное правило. Проверьте spydell mcp-access show.")
+    allow = policy.allow.copy()
+    allow.pop(target, None)
+    deny = policy.deny - {target}
+    mode = policy.mode
+    if action == "allow":
+        entry = REGISTRY[RULES[target]]
+        allow[target] = entry.version
+        if entry.effect == "write" or target.startswith("resource_edit.update."):
+            mode = "custom"
+    if action == "deny":
+        deny = deny | {target}
+    return replace(policy, mode=mode, allow=allow, deny=deny)
 
 
 def _parse(identity, raw, stamp):
@@ -234,7 +265,7 @@ def locked(project):
 
 
 def save(project, before, after, *, resolve_project):
-    """Replace only the snapshot confirmed in the local operator terminal."""
+    """Replace only the snapshot confirmed by the owner."""
     raw = (
         json.dumps(
             {

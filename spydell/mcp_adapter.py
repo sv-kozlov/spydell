@@ -86,13 +86,54 @@ def resolve(name, request):
     return key, entry, _typed_numbers(args, entry.schema)
 
 
-def _deny(key):
-    raise RequestError(
+class PermissionRequired(RequestError):
+    """Only the initial check can request permission, before starting an operation."""
+
+
+def _deny(key, error=RequestError):
+    raise error(
         "access_denied",
         key,
         "operation",
-        "Check local permissions with spydell mcp-access show.",
+        "Write or read access denied. Respect the current restrictions.",
     )
+
+
+async def request_write_access(project, key, args, session):
+    """Ask the client directly; model-supplied arguments never constitute consent."""
+    from .state import Project
+
+    capabilities = session.client_params.capabilities.elicitation if session.client_params else None
+    if capabilities is None or (capabilities.form is None and capabilities.url is not None):
+        return False
+    policy = mcp_access.load(project)
+    rule = mcp_access._rule(key, args)
+    entry = REGISTRY.get(key)
+    if (policy.error or rule not in mcp_access.RULES or not entry or entry.access(args) != "write"
+            or any(rule == denied or rule.startswith(denied + ".") for denied in policy.deny)):
+        return False
+    future = mcp_access.preview(policy, "allow", rule)
+    if not future.allowed(key, args) or policy.allowed(key, args):
+        return False
+    before, after = mcp_access.effective(policy), mcp_access.effective(future)
+    added, removed = sorted(after - before), sorted(before - after)
+    message = (f"Разрешить запись через MCP и выполнить операцию?\nИсходники: {str(project.root)!r}\n"
+               f"Планирование: {str(project.planning)!r}\nХранилище: {project.store or 'default'}\n"
+               f"Режим: {policy.mode} → {future.mode}\nЗапрошено: {rule}\n"
+               f"Откроются: {', '.join(added) or '—'}\nЗакроются: {', '.join(removed) or '—'}\n"
+               "Разрешение сохраняется для этой рабочей копии до отзыва.")
+    try:
+        response = await session.elicit_form(message, {
+            "type": "object", "properties": {"confirm": {"type": "boolean", "title": "Разрешить показанное изменение"}},
+            "required": ["confirm"],
+        })
+    except Exception:
+        return False
+    if response.action != "accept" or not isinstance(response.content, dict) or response.content.get("confirm") is not True:
+        return False
+    mcp_access.save(project, policy, future,
+                    resolve_project=lambda: Project(project.root, project.planning, project.store))
+    return True
 
 
 @contextmanager
@@ -114,7 +155,7 @@ def dispatch(reader, name, request):
     key, entry, args = resolve(name, request)
     policy = mcp_access.load(reader.project)
     if not policy.allowed(key, args):
-        _deny(key)
+        _deny(key, PermissionRequired)
     view = mcp_access.visibility(policy, key, args)
     if view == "restricted":
         if args.get("cursor"):
@@ -284,7 +325,15 @@ async def serve(reader):
         if name == interview.NAME:
             _, _, normalized = resolve(name, arguments)
             return interview.show(normalized)
-        result = await asyncio.to_thread(dispatch, reader, name, arguments)
+        try:
+            result = await asyncio.to_thread(dispatch, reader, name, arguments)
+        except PermissionRequired:
+            if name != "execute":
+                raise
+            key, _, args = resolve(name, arguments)
+            if not await request_write_access(reader.project, key, args, server.request_context.session):
+                raise
+            result = await asyncio.to_thread(dispatch, reader, name, arguments)
         key = (
             arguments.get("operation")
             if name == "execute"
