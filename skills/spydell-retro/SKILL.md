@@ -1,10 +1,8 @@
 ---
 name: spydell-retro
 description: >-
-  Review a past session or wave on request, at the lessons step of wave acceptance, or after
-  corrections, disproved findings, wrong commands or conclusions, rework or repeated questions. Use
-  these triggers to propose project improvements, lessons for Spydell, occasional issues and new project
-  skills when warranted.
+  Review a session, wave or several projects to improve skills and process. Trace owner corrections,
+  repeated questions, rework, disproved findings and incorrect instructions to a preventive check.
 ---
 
 # Spydell Retro
@@ -25,12 +23,15 @@ Watch for these signals.
 - The agent overlooked an existing script, standard, skill or decision.
 - A task escalated to higher effort or model class, or an autonomous run stopped.
 
-Run a retrospective at the end of any route with at least one signal, at the owner's request or during the lessons step of wave acceptance.
-Otherwise, with no signals, skip the retrospective and leave the turn's outcome unchanged.
+Run a retrospective on request or at the lessons step of wave acceptance. At the end of any other route, the lead must identify a signal from this list and its evidence before invoking the skill. A reviewer returns the event, impact and evidence within the assignment. Handle each event once.
 
 After every code review, spec review, QA review and retrospective, record candidates for Spydell skill improvements when a finding points to an unclear instruction, missing check or unnecessary step in Spydell itself. Add one line to the cumulative file. This alone does not constitute a retrospective. Select candidates and file issues only after the wave as described under “Spydell skills”.
 
+**No signal.** Distinguish an existing defect from an error the agent made. A new request, an intentional scope change or thanks from the owner alone provides no evidence of a process problem. Follow the [lead's stopping rules](../spydell/SKILL.md#when-to-stop-and-what-to-return).
+
 ## Reviewer and inputs
+
+For a release retrospective, use the publication time and the requested end time. Filter events inside resumed and archived sessions. Count delegated work separately and discard inherited copies. Distinguish evidence of skill use, a mention, and a matching request. Check the actual handoff and result before inferring a missed route.
 
 When available, a separate agent without the author's context leads the retrospective. Read the conversation or its summary and the results, including the diff, review and QA reports, `map.md` and `run-log.md`. Claude Code conversations live in `~/.claude/projects/<project>/*.jsonl` and Codex sessions in `~/.codex/sessions/`. If no separate agent is available, conduct the retrospective yourself and disclose that in the summary.
 

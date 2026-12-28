@@ -2,6 +2,8 @@
 """Routing eval for Spydell skills through Pi or an OpenAI-compatible endpoint.
 
   python3 evals/run_routing.py --transport pi --model PROVIDER/FREE_MODEL
+  python3 evals/run_routing.py --cases evals/routing-handoffs.json --min 1 --transport pi --model PROVIDER/FREE_MODEL
+  Repeat the handoff run with --role-only to omit linked criteria.
   OPENROUTER_API_KEY=... python3 evals/run_routing.py [--model ID]... [--min 0.8] [--base-url URL]
 
 The model sees every Spydell skill description, the competitor descriptions from routing.json and the project rules
@@ -46,6 +48,20 @@ def prompt(skills, competitors, rules, request):
             "Если по правилам достаточно прямой правки, ответь none. "
             "Верни только имя из списка или none, без пояснений.\n\n"
             f"Request: {request}")
+
+
+def handoff_prompt(role, request, *, role_only=False):
+    """Simulate an active role with or without its linked decision criteria."""
+    if role not in ("spydell", "spydell-verify"):
+        raise ValueError("Unknown handoff role")
+    text = (ROOT / "skills" / role / "SKILL.md").read_text(encoding="utf-8")
+    if not role_only and role == "spydell" and "(../spydell-retro/SKILL.md#when-to-run)" in text:
+        retro = (ROOT / "skills/spydell-retro/SKILL.md").read_text(encoding="utf-8")
+        start = retro.index("## When to run")
+        text += "\n" + retro[start:retro.index("\n## ", start)]
+    return (f"Вы действуете в роли {role}. Вот её инструкция.\n{text}\n\n"
+            "Работа уже идёт. Выбери только один дополнительный навык из упомянутых в инструкции для следующего шага. "
+            "Если такой шаг не нужен, ответь none. Верни только имя или none.\n" + request)
 
 
 def parse(answer, names):
@@ -120,6 +136,7 @@ def main():
     parser.add_argument("--min", type=float, default=0.8, help="minimum accuracy (default 0.8)")
     parser.add_argument("--base-url", default="https://openrouter.ai/api/v1")
     parser.add_argument("--cases", type=Path, default=ROOT / "evals/routing.json")
+    parser.add_argument("--role-only", action="store_true", help="omit linked criteria in handoff cases")
     args = parser.parse_args()
     key = os.environ.get("OPENROUTER_API_KEY")
     if args.jobs < 1 or args.timeout < 1:
@@ -131,6 +148,8 @@ def main():
     if args.transport == "http" and not key:
         sys.exit("OPENROUTER_API_KEY is not set")
     spec = json.loads(args.cases.read_text(encoding="utf-8"))
+    if args.role_only and any("handoff_from" not in case for case in spec["cases"]):
+        parser.error("--role-only requires handoff cases")
     skills, competitors = descriptions(), spec["competitors"]
     rules = (ROOT / spec["project_rules"]).read_text(encoding="utf-8")
     names = [*skills, *competitors]
@@ -138,7 +157,10 @@ def main():
 
     def evaluate(item):
         number, case = item
-        content, got, used, error = prompt(skills, competitors, rules, case["prompt"]), "?", None, ""
+        content = (handoff_prompt(case["handoff_from"], case["prompt"], role_only=args.role_only)
+                   if "handoff_from" in case
+                   else prompt(skills, competitors, rules, case["prompt"]))
+        got, used, error = "?", None, ""
         for model in models:
             try:
                 answer = (ask_pi(args.pi_bin, model, content, args.timeout) if args.transport == "pi"
@@ -168,6 +190,7 @@ def main():
     answered = [item for item in results if item["model"]]
     accuracy = sum(item["ok"] for item in results) / len(results)
     print(json.dumps({"transport": args.transport, "requested_models": models,
+                      "role_only": args.role_only,
                       "models_used": sorted({item["model"] for item in answered}),
                       "accuracy": round(accuracy, 3), "answered": len(answered), "total": len(results),
                       "groups": group_results(spec["cases"], results),

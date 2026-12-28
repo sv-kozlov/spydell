@@ -110,12 +110,16 @@ def commands():
     return list(entries.values())
 
 
-def openspec_config(project):
+def openspec_config(project, *, bundle=False):
     """Report local config scope and references without fetching or trusting stores."""
     paths = [project.planning / 'openspec' / name for name in ('config.yaml', 'config.yml')]
     present = [p for p in paths if p.exists() or p.is_symlink()]
     result = {'status': 'unknown', 'root': str(project.root), 'planning': str(project.planning),
               'store': project.store, 'scope': 'local config only', 'warnings': [], 'references': []}
+    if bundle:
+        from .bundle_history import preflight
+
+        result['bundle'] = preflight(project.planning)
     if not present:
         return result
     if (len(present) != 1 or present[0].is_symlink() or present[0].resolve() != present[0]
@@ -309,6 +313,7 @@ def diagnostics(
     codex=None,
     claude=None,
     observations=None,
+    bundle=False,
 ):
     records = json.loads(observations.read_bytes()) if observations else {}
     if not isinstance(records, dict):
@@ -387,7 +392,7 @@ def diagnostics(
         running=info,
         commands=commands(),
         openspec=native,
-        openspec_config=openspec_config(project),
+        openspec_config=openspec_config(project, bundle=bundle),
         schema=schema,
         documents=checks,
         skills=skill_report(project, skills),

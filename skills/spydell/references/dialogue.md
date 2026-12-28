@@ -7,6 +7,8 @@ manages the conversation and interprets answers. Both share the same rounds and 
 
 ## Choosing what to ask
 
+Before a costly change, test the [meaning of the owner's words](../../spydell-grilling/SKILL.md#choose-a-clarification) against one concrete outcome. Preserve decisions already clear from the sources.
+
 Check the rules, glossary, code, examples and accepted decisions. Verify facts yourself and label hypotheses. When you need someone's experience, ask about the most recent specific case without suggesting an answer. For a decision, give options that make sense without the chat history, their consequences and a reasoned recommendation. If an experiment is necessary, propose the smallest check with a criterion. Run it only when assigned.
 
 Handle formatting and delegated reversible decisions yourself. At handoff, distinguish owner instructions, agent decisions within delegated authority and hypotheses. Attribute agent choices correctly and seek renewed approval only for a reason. A request to move faster never implies consent to data loss. When there is no material choice, proceed without an interview. Explore unclear wording with [spydell-grilling](../../spydell-grilling/SKILL.md).

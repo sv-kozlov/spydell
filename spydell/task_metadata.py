@@ -55,6 +55,22 @@ def has_assessment(text):
     return _BASIS.search(text) is not None
 
 
+def dependency_hint(description):
+    """Distinguish free prose in an unquoted Basis from an explicit task field."""
+    label = LABEL.search(description)
+    if not label:
+        return None
+    assessment = _BASIS.search(description)
+    if assessment and assessment.end() <= label.start():
+        reason = description[assessment.end():]
+        offset = label.start() - assessment.end()
+        if (not reason.startswith('"') and not _BASIS_CONTROL.search(controls(reason[:offset]))
+                and not _VALUE.match(description, label.end())):
+            return ('Текст Basis заключите в двойные кавычки JSON, например Basis: "проверка зависит от доступа". '
+                    'Зависимости задачи укажите в dependencies.')
+    return 'Укажите зависимости в dependencies'
+
+
 def graph_description(text):
     """Mask quoted rationale and adapt legacy dependencies without shifting spans."""
     parts, errors = [], []

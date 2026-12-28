@@ -19,6 +19,10 @@ Read the project's testing rules and skills and the review requirements section 
 - For a build, check the plan revision and assignment. Within a change, first run `spydell test plan --change NAME`. For `legacy`, use the [legacy format](#legacy-format). On a read error, state the cause and stop the dependent run.
 - In v2, edit conditions and cards in YAML. Update the matrix and Cases table through [test sync](../../docs/testing-sync.md). Retain `revision` from a fresh read of the plan.
 
+## Shared environment
+
+For a scenario that spans a possible deployment, obtain the running build from the target at entry and exit. Check each participating service. Record both observations with the attempt. If a build changed or cannot be identified, keep the affected result unverified. Read back any side effect before retrying. Never blindly replay a payment, send or other write. Coordinate with the deployment owner and repeat only the affected checks on a stable build. Preserve independent evidence.
+
 ## Hand off a v2 card
 
 On the shared build, run `spydell test status --change NAME --build BUILD`. Check `next_check` against the assignment. After a successful E2E run, a pending direct walkthrough needs its own `execution_id`. If the interface is unavailable, preserve the E2E success and mark the direct walkthrough `blocked` with the reason and next executor.
@@ -67,6 +71,8 @@ Separate facts, hypotheses and unverified items. For a reproducible failure, sen
 <a id="отчёт-и-дефекты"></a>
 
 ## Report and defects
+
+Return process observations to the lead for the [retrospective decision](../spydell-retro/SKILL.md#when-to-run). Route visual discrepancies through [screen acceptance](../spydell/references/profiles-user.md).
 
 For v2, send the [build summary](../../docs/testing-report.md) with reasons for open checks, next executor and QA verdict. When attempts disagree, check the [selection basis](../../docs/testing-status.md). For older changes use the [legacy format](#legacy-format). Without a writing assignment, return facts and the report to the lead. Send results with the changes for another code review even if everything passed.
 

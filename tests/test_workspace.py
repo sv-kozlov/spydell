@@ -45,6 +45,20 @@ class WorkspaceTests(unittest.TestCase):
                        capture_output=True, check=True)
         return [folder / f'dashboard.{ext}' for ext in ('html', 'json')]
 
+    def test_bundle_preview_checks_switch_without_rebinding_or_retiring_dashboard(self):
+        name = self.snapshot()
+        files = self.dashboard(name)
+        marker = self.root / workspace.MARKER
+        before = marker.read_bytes()
+        self.git("switch", "-qc", "feature")
+        reader = Reader(self.project)
+        reader.call("config_check", {"bundle": True})
+        self.assertEqual(marker.read_bytes(), before)
+        self.assertTrue(all(path.exists() for path in files))
+        files[0].write_bytes(b"edited")
+        with self.assertRaisesRegex(StateError, "dashboard"):
+            reader.call("config_check", {"bundle": True})
+
     def test_remove_only_regenerable_pair_after_switch(self):
         name = self.snapshot()
         reader = Reader(self.project)

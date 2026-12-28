@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 
 from . import api, interview
+from .bundle_history import BUNDLE_LIMIT
 
 
 @dataclass(frozen=True)
@@ -403,10 +404,10 @@ def _standalone(handler):
                 "resources": {
                     "type": "array",
                     "minItems": 1,
-                    "maxItems": 30,
+                    "maxItems": BUNDLE_LIMIT,
                     "items": _resource(bundle=True),
                 },
-                "matrix": {"type": "array", "maxItems": 30, "items": row},
+                "matrix": {"type": "array", "maxItems": BUNDLE_LIMIT, "items": row},
             },
         )
     return schema

@@ -109,6 +109,10 @@ claude plugin install spydell@spydell
 Утилита [собирает для исполнителя](docs/reader.md#поручение-задачи) критерии задачи, нужные фрагменты кода и инструкции.
 В новой сессии можно продолжить работу без пересказа всей переписки.
 
+Ведущий следует [правилам завершения работы](skills/spydell/SKILL.md#when-to-stop-and-what-to-return). [Разбор процесса](skills/spydell-retro/SKILL.md#when-to-run) — отдельная задача.
+
+[Сводка по интервью](skills/spydell-grilling/SKILL.md#progress-by-goal) показывает, что осталось решить для достижения цели. Команда согласует [общий пример](skills/spydell/references/test-strategy.md#shared-example) для нескольких компонентов и [сверяет сборку на стенде](skills/spydell-qa/SKILL.md#shared-environment) при приёмке.
+
 ### Что можно поручить агенту?
 
 Можно ограничиться планом или заказать реализацию с тестами и [независимым ревью](skills/spydell/references/wave-review.md).
@@ -128,6 +132,8 @@ Spydell отдельно отслеживает [подтверждение ре
 | `spydell migrate` | [Предпросмотр английских имён полей](docs/reader.md#миграция-служебных-полей) в рабочих планах и картах. Для записи добавьте `--apply`. Если план изменился, проверьте актуальность прежнего ревью |
 | `spydell dashboard` | [Живой дашборд](docs/reader.md#живой-дашборд) с деревом проекта, документами и схемами в браузере |
 | `spydell check matrix --change retry-save --markdown` | Связывает сценарии с задачами, тестами и карточками QA |
+| `spydell check matrix --change retry-save --compare-matrix before.json` | [Сравнивает связи](docs/reader.md#matrix-comparison) с прежней выгрузкой |
+| `spydell doctor --bundle` | [Проверяет историю и лимиты](docs/reader.md#bundle-preflight) до подготовки набора связанных записей |
 | `spydell test plan --change retry-save` | [План проверок](docs/testing.md) без запуска тестов |
 | `spydell test status --change retry-save --build build-18` | [Сводка по сборке](docs/testing-report.md) с результатами и пробелами |
 | `spydell check action --action verify --change retry-save --build build-18` | Отдельно показывает корректность плана и пробелы в доказательствах для этой сборки |
@@ -152,9 +158,9 @@ Spydell отдельно отслеживает [подтверждение ре
 | Сверить требования, технические решения и задачи | [`spydell-spec-review`](skills/spydell-spec-review/SKILL.md) |
 | Спроектировать экраны и состояния компонентов | [`spydell-ui-design`](skills/spydell-ui-design/SKILL.md) |
 | Подготовить макет в Pencil и связать его с дизайн-системой | [`spydell-pencil`](skills/spydell-pencil/SKILL.md) |
-| Проверить удобство интерфейса и сравнить его с макетом | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
+| Сверить экраны и переходы с утверждённым макетом и путём пользователя | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
 | Подготовить сценарии, [коллекцию API](skills/spydell-qa/references/api.md) и проверить сборку | [`spydell-qa`](skills/spydell-qa/SKILL.md) |
-| Разобрать причины переделок и предложить изменения в работе команды | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
+| Разобрать поправки и переделки по сессиям и предложить улучшения навыков и процесса | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
 
 </details>
 
@@ -166,4 +172,5 @@ Spydell отдельно отслеживает [подтверждение ре
 | Схемы и шаблоны OpenSpec | [Устройство проекта](docs/spydell-openspec-setup.md) · [Схемы](openspec/schemas) · [Установщик](install.py) |
 | Утилита и плагины | [CLI и MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
 | Разработка и проверка | [Инженерный справочник](skills/spydell/references/engineering.md) · [Выбор тестов](skills/spydell/references/test-strategy.md) · [Внешнее ревью](docs/review.md) · [Анализ опыта](docs/experience.md) |
+| Ретроспективы | [Уроки и предложения по улучшению](docs/.spydell/spydell-lessons.md) |
 | Методы и источники | [Прикладные методы](skills/spydell/references/methods/index.md) · [Навыки Мэтта Покока](https://github.com/mattpocock/skills) · [Авторы и лицензии](NOTICE.md) |

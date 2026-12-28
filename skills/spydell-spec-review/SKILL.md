@@ -27,7 +27,7 @@ A missing mandatory input blocks a readiness verdict. Continue the other checks.
 
 For implementation design, use the [engineering guide](../spydell/references/engineering.md#до-кода). Check applicable decisions against the inputs within your scope.
 
-Review the test plan using the [strategy and plan](../spydell/references/test-strategy.md#ревью-плана).
+Review the test plan using the [plan review](../spydell/references/test-strategy.md#ревью-плана) and [shared example](../spydell/references/test-strategy.md#shared-example). Return any process observation to the lead with its evidence.
 
 1. Verify canonical sources and their currency. Distinguish the agreed baseline from proposed changes.
 2. Trace both directions through need → requirement → decision → change → scenario/task → evidence. Identify uncovered scope and behavior without justification. Deferred work is outside current wave obligations.

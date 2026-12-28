@@ -88,6 +88,32 @@ The system MUST store each key once.
 
 @unittest.skipUnless(shutil.which("openspec"), "OpenSpec CLI")
 class ExecutionTests(Sandbox):
+    def test_compare_matrix_cli_exit_codes_and_bundle_preflight(self):
+        import json
+
+        matrix = self.change / "acceptance/spec-matrix.md"
+        write(matrix, "| Requirement | Scenario | Test | Tasks |\n|---|---|---|---|\n"
+                      "| Retry | Duplicate | retry | 1.1 |\n")
+        base = self.root / "before.json"
+        command = [sys.executable, "-B", "-m", "spydell", "--root", str(self.root)]
+        args = ["check", "matrix", "--change", "records"]
+        write(base, self.run_command(*command, *args, root=ROOT))
+
+        def compare(expected):
+            run = subprocess.run([*command, *args, "--compare-matrix", str(base)],
+                                 cwd=ROOT, text=True, capture_output=True, timeout=30)
+            self.assertEqual(run.returncode, expected, run)
+            return json.loads(run.stderr if expected == 2 else run.stdout)
+
+        self.assertTrue(compare(0)["unchanged"])
+        matrix.write_text(matrix.read_text().replace("1.1", "1.2"))
+        self.assertEqual(compare(1)["removed"][0]["tasks"], ["1.1"])
+        base.write_text("{}")
+        self.assertIn("matrix", compare(2)["error"])
+        report = json.loads(self.run_command(*command, "doctor", "--bundle", root=ROOT))
+        self.assertEqual(report["openspec_config"]["bundle"]["status"], "ok")
+        self.assertFalse((self.root / "docs").exists())
+
     def test_manual_comparison_uses_only_an_unambiguous_spec_path(self):
         from spydell.actions import check
 

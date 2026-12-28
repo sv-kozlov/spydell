@@ -127,7 +127,7 @@ def _clean_transition(root, previous, current):
     return _expired(root, dashboards, previous, current)
 
 
-def guard(root, *, locked=False, writing=False):
+def guard(root, *, locked=False, writing=False, preview=False):
     """Bind clean checkouts on demand and retire verified local dashboard files."""
     raw = _read(root, MARKER)
     if raw is None:
@@ -141,7 +141,7 @@ def guard(root, *, locked=False, writing=False):
         raise StateError('Метка docs/.spydell относится к другой рабочей копии. Проверьте происхождение документов.')
     if previous == current:
         return current
-    if not locked:
+    if not locked and not preview:
         with project_lock(root):
             return guard(root, locked=True, writing=writing)
     _check_local(root)
@@ -157,8 +157,9 @@ def guard(root, *, locked=False, writing=False):
         raise StateError('Конфликт правил .gitignore для локальных файлов Spydell.')
     if checkout(root) != current:
         raise StateError('Рабочая копия изменилась во время проверки. Повторите команду.')
-    _discard(root, current, expired)
-    publish(root / MARKER, raw, json.dumps(current).encode(), root / BASE)
+    if not preview:
+        _discard(root, current, expired)
+        publish(root / MARKER, raw, json.dumps(current).encode(), root / BASE)
     return current
 
 

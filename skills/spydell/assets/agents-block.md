@@ -21,10 +21,10 @@ Edit directly without a skill only for a local code fix, test fix or typo outsid
 - `spydell-implement` implements a task from an OpenSpec change or a Spydell plan and checks the result.
 - `spydell-verify` compares the completed implementation with requirements and evaluates evidence for each scenario.
 - `spydell-qa` prepares QA cards and API collections, runs scenarios directly against a build and reproduces failures.
-- `spydell-retro` reviews lessons from a session or wave.
+- `spydell-retro` turns corrections, repeated work and reviews across sessions or projects into process improvements.
 - `spydell` conducts a separate review of unnecessary complexity and change scope against a commit and upstream.
 - `spydell-ui-design` describes a screen from a screenshot or component library and creates or updates design systems and tokens.
-- `spydell-ui-review` reviews existing component tokens and layouts and compares a screen visually with a reference, including a Pencil screenshot.
+- `spydell-ui-review` checks existing screens, journeys, layouts and component tokens against a reference, including a Pencil screenshot. Use it for discrepancies before assigning edits.
 - `spydell-pencil` works in Pencil `.pen` documents and checks component links to a `.lib.pen` library.
 
 Use ponytail in `lite` mode for analysis. During implementation follow the skill selection rules in the Spydell engineering guide.

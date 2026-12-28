@@ -15,6 +15,8 @@ When given a recording of someone else's conversation, distinguish the participa
 
 ## Before the next turn
 
+Use the lead's current scope for a [progress update](../spydell-grilling/SKILL.md#progress-by-goal). Give the update separately from questions that require an answer.
+
 1. Take in the entire answer, including corrections at the end. For speech, use the [recording analysis procedure](#spoken-answers).
    Separate the person's words from your interpretation. Pass every answer to Grilling, including answers to questions the person addressed out of order. Assess new thoughts using the [idea check](#new-goals-and-ideas).
    Find separate support in the answers for each material conclusion. Identify who made the claim, whom it concerns, what happened and what is merely expected. Adjacent statements do not inherit authorship or certainty from each other.

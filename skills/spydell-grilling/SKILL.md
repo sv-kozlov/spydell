@@ -33,6 +33,10 @@ The question type determines who resolves it.
 Ask the owner only for decisions, experience and actions unique to them. Establish whether a feature is needed before exploring its details.
 Keep accepted decisions and delegated authority settled.
 
+### Progress by goal
+
+When the owner asks what remains, reconcile the goal and its exclusions with the map, requirements and deferred choices. Report what is settled, what blocks the next outcome, what can wait and what surfaced since the previous answer. Include an unnumbered gap even if every issued question has an answer. Keep excluded topics outside the blockers. At later topic boundaries, show only material changes. Skip an unchanged recap. Keep the decision tree private.
+
 ## Where questions come from
 
 For needs, hypotheses and launch decisions, follow the [product research methods](../spydell/references/methods/product.md).
@@ -54,6 +58,8 @@ Choose one clarification that distinguishes the alternatives. Use the owner's cu
 | Assumption about a cause or someone else's intent | Separate observation from explanation. Test an alternative. |
 | Hidden premise | Check whether the underlying decision has been made. |
 | Two states described by one word | Find a case where only one occurred. Check the [state change contract](../spydell/references/method.md). |
+| A list that might restrict valid input | Test an item outside the list. Distinguish examples, initial content and an exhaustive set. Show the resulting amount of work before expanding a list across every item. |
+| “Separate” components | Follow the [boundary check](../spydell/references/multi-repo.md#repository-map). |
 
 <a id="как-восстановить-ход-решения"></a>
 

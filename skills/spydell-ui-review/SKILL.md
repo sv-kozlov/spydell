@@ -1,8 +1,8 @@
 ---
 name: spydell-ui-review
 description: >-
-  Review a mockup before frontend handoff or compare an implemented screen with the approved design.
-  Check visual hierarchy, states, components and component tokens.
+  Review existing screens and mockups before handoff or after changes. Compare a build with the approved
+  design or journey. Check visual hierarchy, transitions, states, components and component tokens.
 ---
 
 # Review a user interface
@@ -20,6 +20,7 @@ Check component tokens using the [token guide](../spydell-ui-design/references/c
 - **Behavior.** If requested, test the relevant transition. A form screenshot shows error text. Interact with the form to determine when the error appears and clears.
 - **Views and themes.** During handoff review, compare the [node description](../spydell-ui-design/references/frontend-handoff.md) with supported library variants. Check that the initial view, excluded combinations and changes at width breakpoints are clear. Base theme findings on its tokens or the corresponding screen view.
 - **Reference currency.** For a missing element, check the latest decision for that role and state.
+- **Journey.** In a design review, trace the [shared example](../spydell/references/test-strategy.md#shared-example) across the proposed frames. Identify who renders each surface and distinguish demo alternatives. During screen acceptance on a build, follow the initiating control to the actual destination and back. A screenshot cannot confirm a redirect or return.
 - **Filled slots and dimensions.** Inspect the actual label and icon at the required width in a screenshot of the finished instance. If the original shows the same defect with the same data, direct the finding to the design system team.
   [Check the layout with content](../spydell/references/ux-methods.md#проверка-макета-на-контенте).
 

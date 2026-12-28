@@ -84,6 +84,8 @@ and turn it into a recipe or script.
 **Parallel or sequential.** Run workers editing code in parallel only when you have verified that their paths are independent.
 Otherwise run them sequentially. Fact gathering, exploration and different kinds of checks can run freely in parallel.
 
+**Shared environment.** Assign one person or agent to deploy to each shared target. Coordinate replacements with active checks and pass the deployed build to QA. Keep isolated environments independent. Follow the [build check](../../spydell-qa/SKILL.md#shared-environment) for test results.
+
 **Isolation.** Give each task its own worktree and branch. Allow one writer per branch and file. Workers communicate
 only with the lead through their replies.
 

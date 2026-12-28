@@ -11,6 +11,14 @@ from .formats import encode
 from .state import Project
 
 
+def _read_json_input(path):
+    """Read a local, unlinked JSON input of at most 1 MB."""
+    from .formats import decode_json
+    from .observations import _read
+
+    return decode_json(_read(path.absolute()).decode())
+
+
 def format_pi(view, *, root=None, files=None, role=None, session=None, recipient=None):
     from .handoff import prepare
 
@@ -126,6 +134,7 @@ def parser():
     migration.add_argument("--json", action="store_true", help="Return a machine-readable report")
     doctor = commands.add_parser("doctor", help="Check the installation and project without making changes")
     doctor.add_argument("--change", help="OpenSpec change to check")
+    doctor.add_argument("--bundle", action="store_true", help="Check shared bundle history and limits")
     doctor.add_argument("--observations", type=Path, help="File containing observed client and server information")
     doctor.add_argument(
         "--document", type=Path, action="append", default=[], dest="documents", help="Document to check (repeatable)"
@@ -192,6 +201,8 @@ def parser():
             output.add_argument("--pi", action="store_true",
                                 help="Prepare a context or handoff assignment for Pi")
             output.add_argument("--delegate", action="store_true", help="Prepare a JSON assignment for any client")
+            output.add_argument("--compare-matrix", type=Path, metavar="JSON",
+                                help="Compare a full matrix with an earlier check matrix export")
             from .handoff import ROLES
 
             cmd.add_argument("--role", choices=ROLES)
@@ -347,7 +358,6 @@ def main():
         if command == "delegate":
             from .delegate import evaluate, summary
             from .formats import decode_json
-            from .observations import _read
 
             raw = sys.stdin.buffer.read(4_000_001)
             if len(raw) > 4_000_000:
@@ -358,7 +368,7 @@ def main():
                     raise ValueError("Для сводки не запускают тесты")
                 result = summary(record)
             else:
-                contract = decode_json(_read(args["contract"].absolute()).decode())
+                contract = _read_json_input(args["contract"])
                 result = evaluate(reader.project.root, contract, record, args["run_tests"])
             print(encode(result))
             return 0 if result.get("complete", result.get("accepted")) else 1
@@ -429,6 +439,9 @@ def main():
             if answer and args.get("operation") != "question_plan":
                 raise ValueError("--answer допустим только для question_plan")
             render = args.pop("markdown", False)
+            baseline = args.pop("compare_matrix", None)
+            if baseline and (args.get("operation") != "matrix" or "task" in args or "brief" in args):
+                raise ValueError("--compare-matrix требует check matrix без --task и --brief")
             pi = args.pop("pi", False)
             pi_files = args.pop("pi_files", None)
             delegate = args.pop("delegate", False)
@@ -442,6 +455,12 @@ def main():
             if render and args.get("operation") not in ("matrix", "report", "next"):
                 raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
+            if baseline:
+                from .artifacts import compare_matrix
+
+                comparison = compare_matrix(_read_json_input(baseline), data)
+                print(encode(comparison))
+                return 0 if comparison["unchanged"] else 1
             if answer:
                 print(question_plan.answer_text(data))
                 return 0

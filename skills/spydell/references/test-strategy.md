@@ -24,6 +24,10 @@ Choose the narrowest boundary where the defect is observable. Keep all applicabl
 - For every changed user journey, plan a separate direct run through the real interface using the QA card on the integrated build. Give it its own ID and run. Never count the same E2E run twice.
 - When a public API changes, plan an executable collection.
 
+## Shared example
+
+For a journey across components or services, place one example in the existing plan. Give its ID, starting data, role, action, responsible component, expected visible result and return path. Link the same revision from each participant. Compare the provider's outputs with the consumer's inputs step by step. A filter that must show three, then two, then one result needs three visible records at the start. Treat a disagreement as an open plan finding. Matching plans still require the assigned run.
+
 ## Reassess the actual changes
 
 Before acceptance, the lead compares the actual diff of the integrated build against the plan's baseline. Trace changes through shared dependencies to all consumers and affected paths. If links are incomplete, keep what you found and add the agreed fallback regression suite. If no fallback is known, report the gap.

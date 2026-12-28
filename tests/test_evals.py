@@ -17,6 +17,39 @@ spec.loader.exec_module(routing)
 
 
 class RoutingEvalTests(unittest.TestCase):
+    def test_handoffs_use_current_role_and_linked_criteria_without_answer_keys(self):
+        cases = json.loads((ROOT / "evals/routing-handoffs.json").read_text())["cases"]
+        for case in cases:
+            role = case["handoff_from"]
+            text = routing.handoff_prompt(role, case["prompt"])
+            alone = routing.handoff_prompt(role, case["prompt"], role_only=True)
+            self.assertNotIn("## When to run", alone)
+            self.assertIn((ROOT / "skills" / role / "SKILL.md").read_text(), alone)
+            self.assertIn(case["prompt"], alone)
+            self.assertIn((ROOT / "skills" / role / "SKILL.md").read_text(), text)
+            self.assertIn(case["prompt"], text)
+            if role == "spydell":
+                self.assertIn("## When to run", text)
+                self.assertNotIn("## Reviewer and inputs", text)
+            else:
+                self.assertEqual(alone, text)
+        with self.assertRaises(ValueError):
+            routing.handoff_prompt("../", "hello")
+
+    def test_followups_have_direct_and_in_process_routes(self):
+        cases = json.loads((ROOT / "evals/routing.json").read_text())["cases"]
+        for group, skill, contrast in [
+            ("retro-followup", "spydell-retro", "spydell-implement"),
+            ("screen-followup", "spydell-ui-review", "spydell-pencil"),
+        ]:
+            with self.subTest(group=group):
+                choices = [c["expect"] for c in cases if c.get("group") == group]
+                self.assertGreaterEqual(choices.count(skill), 2)
+                self.assertIn(contrast, choices)
+                for source in ("spydell", "spydell-verify"):
+                    body = (ROOT / "skills" / source / "SKILL.md").read_text()
+                    self.assertIn(f"(../{skill}/SKILL.md", body, source)
+
     def test_only_complete_correct_groups_pass(self):
         ok = dict(model="local", ok=True)
         cases = [{"group": name, "prompt": str(i)} for i, name in enumerate("ababcc")] + [{}]

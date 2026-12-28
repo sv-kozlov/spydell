@@ -24,13 +24,15 @@ To enable automatic selection of the next step, record the [tree in tasks.md](..
 
 ## Task execution estimates
 
-When preparing a new list, the lead assesses each task for risk, complexity, testability and dependencies. On each `- [ ]` line, write `Execution: <class>/<effort>; Parallel: <ID or none>; Basis: <reason>` without line breaks. Classes are `strong`, `medium` and `light`. Effort levels are `low`, `medium`, `high` and `max`. Give each task its own recommendation. For `Parallel` candidates, check dependencies and whether the task can be split into independently verifiable parts while preserving the overall outcome and acceptance criteria. Note any uncertainty about shared files, contracts, migrations or environments in the rationale. Independence remains provisional until technical design. Follow [orchestration](orchestration.md) for actual execution and model selection. A recommendation grants no permission to run.
+When preparing a new list, the lead assesses each task for risk, complexity, testability and dependencies. On each `- [ ]` line, write `Execution: <class>/<effort>; Parallel: <ID or none>; Basis: "<reason>"` without line breaks. Classes are `strong`, `medium` and `light`. Effort levels are `low`, `medium`, `high` and `max`. Give each task its own recommendation. For `Parallel` candidates, check dependencies and whether the task can be split into independently verifiable parts while preserving the overall outcome and acceptance criteria. Note any uncertainty about shared files, contracts, migrations or environments in the rationale. Independence remains provisional until technical design. Follow [orchestration](orchestration.md) for actual execution and model selection. A recommendation grants no permission to run.
 
 Keep older plans that lack these fields intact unless asked to revise them. A list without explicit dependencies stays sequential. In a plan with explicit dependencies, a missing recommendation alone does not invalidate verified dependencies. The lead repeats the assessment before execution.
 
-If the rationale resembles a field such as `Depends on 1.1`, write it as a double-quoted JSON string, for example `Basis: "the check depends on 1.1". Depends on 1.1.`. Escape internal quotes and backslashes as in JSON. Keep control fields `blocked-by:`, `allowed-paths:`, `repository:`, `Areas:` and tags `[profiles: ...]` and `[required-skills.<action>: ...]` outside the rationale. End the rationale with a period or another separator before the next field. An unclosed quote or ambiguous entry stops graph parsing. Keep the actual dependency field separate.
+Write each new rationale as a double-quoted JSON string, for example `Basis: "the check depends on 1.1". Depends on 1.1.`. Escape internal quotes and backslashes as in JSON. Keep control fields `blocked-by:`, `allowed-paths:`, `repository:`, `Areas:` and tags `[profiles: ...]` and `[required-skills.<action>: ...]` outside the rationale. End the rationale with a period or another separator before the next field. An unclosed quote or ambiguous entry stops graph parsing. Keep the actual dependency field separate.
 
 ## A single plan
+
+Before preparing linked resources for a batch, use the [bundle preflight](../../../docs/reader.md#bundle-preflight). Share the result across workers using the same planning root and revision. Recheck after changes to the inputs or history.
 
 Draft the links with [`check matrix --markdown`](../../../docs/reader.md#выборка-задачи). Look for gaps and provide exact task and check numbers. Preserve manual explanations.
 
@@ -38,7 +40,7 @@ Write a completed item using MCP `execute`, `operation=resource`, `arguments.cha
 
 Give new items in `tasks.md` stable numbers and list only direct blockers in their descriptions. Each predecessor supplies a specific, verifiable prerequisite. Numbers, section order and group letters create no dependencies. Keep the literal dependency field shown in this example for an agreed S03.
 
-- [ ] 1.1 The server accepts both old and new requests. Check both versions against S03-K and update examples. Execution: strong/high; Parallel: none; Basis: shared compatibility contract. Depends on none.
-- [ ] 1.2 Retrying through the UI after a lost response leaves one record. Verify S03 and update the help text. Execution: medium/medium; Parallel: none; Basis: relies on the verified server contract. Depends on 1.1.
+- [ ] 1.1 The server accepts both old and new requests. Check both versions against S03-K and update examples. Execution: strong/high; Parallel: none; Basis: "shared compatibility contract". Depends on none.
+- [ ] 1.2 Retrying through the UI after a lost response leaves one record. Verify S03 and update the help text. Execution: medium/medium; Parallel: none; Basis: "relies on the verified server contract". Depends on 1.1.
 
 When replanning, keep existing numbers and actual completion marks. Leave a legacy sequential list intact until migration of the entire graph is agreed. Mixed formats block work. After writing, run the `tasks` check. Fix missing links, duplicates, cycles and premature completion marks before handoff. Show each task's outcome and direct dependencies. Do not publish tasks, start implementation or maintain a second tracker.

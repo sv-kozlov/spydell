@@ -16,6 +16,31 @@ else:
 
 
 class Reads(Sandbox):
+    def test_opt_in_bundle_preflight_reports_limits_and_rechecks_history(self):
+        from spydell.bundle import create
+        from spydell.state import StateError
+
+        (self.root / "openspec/changes/demo").mkdir(parents=True, exist_ok=True)
+        (self.root / "docs/.spydell").mkdir(parents=True, exist_ok=True)
+        reader = Reader(self.project)
+
+        def check(**arguments):
+            return dispatch(reader, "execute", dict(operation="config.check", arguments=arguments))
+
+        self.assertNotIn("bundle", check())
+        scope = check(bundle=True)
+        self.assertEqual(scope["planning"], str(self.root))
+        self.assertEqual(scope["bundle"], dict(status="ok", max_resources=30, max_matrix_rows=30))
+        path = self.root / "docs/link"
+        path.symlink_to(self.root / "openspec")
+        with self.assertRaisesRegex(StateError, "Ссылка в истории"):
+            create(self.project, "demo", [{}], [])
+        failed = check(bundle=True)["bundle"]
+        self.assertEqual(failed["status"], "problem")
+        self.assertIn("docs/link", failed["reason"])
+        self.assertTrue(path.is_symlink())
+        self.assertNotIn("bundle", check())
+
     def test_guide_delta_without_store(self):
         reader = Reader(self.project)
         query = dict(source="guide", question="engineering", action="verify",

@@ -62,6 +62,23 @@ class ResourceWriterTests(unittest.TestCase):
             with self.assertRaises(StateError):
                 write(self.project, 'demo', dict(item, text='Reject. ' + marker))
 
+    def test_prose_inside_basis_gets_a_quoting_hint_without_losing_dependencies(self):
+        import json
+        prefix = "Produce. Execution: light/low; Parallel: none; Basis: "
+        for reason in ("разрешение доступа зависит от проверенной выдачи",
+                       "review depends on approval", "зависит от авторизации",
+                       "Первый этап. Зависит от внешнего сервиса"):
+            item = self.obj('task')
+            before = (self.base / "tasks.md").read_bytes()
+            with self.assertRaisesRegex(StateError, "Basis.*кавыч"):
+                write(self.project, "demo", dict(item, text=prefix + reason + "."))
+            self.assertEqual((self.base / "tasks.md").read_bytes(), before)
+            quoted = json.dumps(reason, ensure_ascii=False)
+            write(self.project, "demo", dict(item, text=prefix + quoted + "."))
+            self.assertIn(quoted + ". Depends on 1.1.", (self.base / "tasks.md").read_text())
+        with self.assertRaisesRegex(StateError, "dependencies"):
+            write(self.project, "demo", dict(item, text=prefix + 'safe. Depends on 1.1.'))
+
     def test_quoted_basis_keeps_prose_separate_from_dependencies(self):
         item = self.obj('task') | {
             'text': 'Produce. Execution: light/low; Parallel: none; Basis: "проверка зависит от 1.1".',

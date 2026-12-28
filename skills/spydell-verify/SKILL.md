@@ -16,10 +16,11 @@ In a separate `review` assignment, check only the supplied materials against the
    For task assignments, check [review skill selection](../../docs/reader.md#выбор-навыков-ревью). Apply `assignment.required_skills`.
    Give `assignment.review.independent` to a separate reviewer. Check availability of candidates in `assignment.review.code_quality`.
    Record a missing verdict as a gap. Never count your own check as independent.
-2. For checks and tool failures follow the [QA rules](../spydell-qa/SKILL.md#verify-a-scenario).
+2. For screen acceptance, assign [UI review](../spydell-ui-review/SKILL.md) and collect the comparison for the selected state. For checks and tool failures follow the [QA rules](../spydell-qa/SKILL.md#verify-a-scenario).
    Collect [verdicts and evidence](../spydell/references/verification.md). Check the change mode with `spydell test plan --change NAME`. For `v2` follow [v2 acceptance](#v2-acceptance). For `legacy` retain the [legacy format](../spydell-qa/SKILL.md#legacy-format). Report a read failure as a gap.
 3. After the latest tests and QA, run `spydell check action --action verify --change NAME --build BUILD` from the planning root with the actual build. If unknown, omit `--build` and record the gap. Keep the selected store. Run this step even if implementation is blocked or no edits were made. Reuse a result obtained after these tests while the inputs remain unchanged.
 4. Report `strict_valid`, `evidence_complete` and `progress` from the action check or the invocation error. For `review_issue`, give the reason and compare `reviewed_revision` with `revision` when both are available. Report coverage and the acceptance verdict separately.
+5. Return process observations with their evidence to the lead for the [retrospective decision](../spydell-retro/SKILL.md#when-to-run).
    Give a verdict for each mandatory check, open discrepancies and conditions for rechecking.
    Leave the source, main specs and active change in place. Write a report only when assigned.
 

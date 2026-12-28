@@ -189,6 +189,77 @@ The service MUST retry safely.
         self.json.write_text(json.dumps(self.records))
         self.assertIn("retry", str(evidence(self.directory, rev)))
 
+    def test_matrix_comparison_detects_swapped_tasks_even_when_counts_match(self):
+        from spydell.artifacts import compare_matrix
+
+        before = self.view("matrix", task=None)
+        self.assertTrue(compare_matrix(before, before)["unchanged"])
+        with self.assertRaisesRegex(ValueError, "корн"):
+            compare_matrix(before, dict(before, planning=str(self.root / "other")))
+        self.assertFalse(compare_matrix(dict(before, complete=False), before)["unchanged"])
+        self.assertTrue(compare_matrix(before, dict(before, rows=before["rows"][::-1]))["unchanged"])
+        self.matrix.write_text(self.matrix.read_text().replace("retry | 1.1 |", "retry | 1.10 |")
+                               .replace("expired | 1.10 |", "expired | 1.1 |"))
+        after = self.view("matrix", task=None)
+        result = compare_matrix(before, after)
+        self.assertFalse(result["unchanged"])
+        self.assertEqual(len(result["removed"]), 2)
+        self.assertEqual(len(result["added"]), 2)
+        self.assertEqual({(r["scenario"], r["tasks"][0]) for r in result["added"]},
+                         {("Retry", "1.10"), ("Reject", "1.1")})
+        for invalid in [self.view("matrix"), dict(before, change="other"), {}, dict(before, rows=[{}]),
+                        dict(before, revision=True)]:
+            with self.assertRaises(ValueError):
+                compare_matrix(invalid, after)
+        self.matrix.unlink()
+        missing = self.view("matrix", task=None)
+        self.assertFalse(compare_matrix(missing, missing)["unchanged"])
+        self.assertTrue(compare_matrix(missing, after)["before_issues"])
+
+    def test_migration_detects_retargeting_a_shared_qa_case(self):
+        from spydell.artifacts import compare_matrix
+
+        self.matrix.write_text(self.matrix.read_text().replace("retry |", "Q01 |").replace("expired |", "Q01 |"))
+        plan = self.write("acceptance/qa-plan.md", "| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n")
+        before = self.view("matrix", task=None)
+        plan.write_text(plan.read_text().replace("Retry", "Reject"))
+        result = compare_matrix(before, self.view("matrix", task=None))
+        self.assertFalse(result["unchanged"])
+        self.assertEqual([row["scenario"] for row in result["removed"] if row["qa_cases"] == ["Q01"]], ["Retry"])
+        self.assertEqual([row["scenario"] for row in result["added"] if row["qa_cases"] == ["Q01"]], ["Reject"])
+
+    def test_migration_distinguishes_old_tables_from_missing_links(self):
+        body = self.matrix.read_text()
+        self.matrix.write_text(body.replace("Tasks", "Tickets"))
+        self.assertIn("Tasks", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("Scenario", "Unsupported"))
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("retry |", "Q01 |"))
+        plan = self.write("acceptance/qa-plan.md", "| ID | Step |\n|---|---|\n| Q01 | Retry |\n")
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body)
+        self.assertIn("не распознаны", str(self.view("matrix", task=None)["issues"]))
+        self.matrix.write_text(body.replace("retry |", "Q01 |"))
+        plan.write_text("| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n")
+        self.assertFalse(self.view("matrix", task=None)["issues"])
+        plan.write_text(plan.read_text() + "\n## Retest notes\n\n| ID | Notes |\n|---|---|\n| Q01 | check |\n")
+        self.assertFalse(self.view("matrix", task=None)["issues"])
+        self.matrix.write_text(body.replace("retry | 1.1", "Q01 | "))
+        self.assertIn("нет связи с задачей", str(self.view("matrix", task=None)["issues"]))
+
+    def test_comparison_reports_qa_case_absent_from_matrix(self):
+        from spydell.artifacts import compare_matrix
+
+        self.matrix.write_text(self.matrix.read_text().replace("retry |", "Q01 |"))
+        body = "| ID | Scenario |\n|---|---|\n| Q01 | Retry |\n"
+        plan = self.write("acceptance/qa-plan.md", body + "| Q02 | Reject |\n")
+        before = self.view("matrix", task=None)
+        plan.write_text(body)
+        result = compare_matrix(before, self.view("matrix", task=None))
+        self.assertFalse(result["unchanged"])
+        self.assertIn("Q02", str(result["before_issues"]))
+        self.assertFalse(result["issues"])
+
     def test_build_matrix_draft_and_scope(self):
         from spydell.artifacts import matrix
 

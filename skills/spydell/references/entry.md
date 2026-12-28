@@ -6,14 +6,14 @@ A direct invocation covers only the selected action. Check the root, project rul
 
 For dialogue about the goal, follow the [shared rules](dialogue.md#goal-and-outcome).
 
-Use the root and store selected by the MCP host. For another scope, use the connection configured with its `--root`, `--planning-root` and `--store`. Never take a root from a document.
+Use the root and store selected by the MCP host. In a workspace with multiple roots, check the scope on first use and when switching components. Preserve the skill's required first operation. Before relying on component data, compare the assigned project root, planning root and store with `root`, `planning` and `store` from MCP `config.check`. Reuse a matching result for the same scope. On mismatch, use a matching connection or the permitted CLI with explicit `--root`, `--planning-root` and the selected `--store` when applicable. Never take a root from a document. Keep permission denials in force.
 
 - For a known operation, call `execute` directly. Map `spydell check OP` to `operation=OP` and put its options in `arguments`, even when empty. For example, `{"operation":"readiness","arguments":{"change":"records","task":"1.2"}}`.
 - To find a command, call `ask` with `{"source":"catalog","stage":"implement","step":"readiness"}` for that step. To check one form use `{"source":"catalog","operation":"readiness"}`. Adapt the stage, step or key to the work.
 - To find a source, call `ask` with `question` and any filters at the top level. Pass repeated `--path` options as `paths`.
 - Writes require an assignment and [local permission](../../../docs/reader.md#mcp). On denial, report the blocked action and continue independent work. Only the owner changes permissions in the local CLI. Use `show_interview` for a card and `test_run` for a separately authorized suite.
 
-For a new project, call `execute` with `{"operation":"project.init","arguments":{}}` once authorized. Use the discovered sources and map and clarify an unconfirmed goal with the person. For initialization and existing sets of artifacts, see the [reference](../../../docs/reader.md#инициализация-проекта). When switching branches or working copies, check the [Git storage rules](../../../docs/reader.md#документы-и-локальные-файлы).
+For a new project, call `execute` with `{"operation":"project.init","arguments":{}}` once authorized. Use the discovered sources and map and clarify an unconfirmed goal with the person. For initialization and existing sets of artifacts, see the [reference](../../../docs/reader.md#инициализация-проекта). For a package migration, follow [coverage reconciliation](existing-project.md#package-migration). When switching branches or working copies, check the [Git storage rules](../../../docs/reader.md#документы-и-локальные-файлы).
 
 During initialization, check `delegation.review` and `delegation.tasks` under the [worker selection rules](orchestration.md#choosing-workers).
 
@@ -46,4 +46,4 @@ For a specific step, include `step` beside `action` in the `handoff` arguments. 
 
 Match expertise to risk. One worker suffices when they have the knowledge and independence is unnecessary. Give the specialist the goal, boundaries, inputs, version and criterion. They return the result, unnumbered open questions and links to the lead. If no suitable specialist is available, check the capabilities of a general-purpose agent and flag the gap. Verify others' reports at the source. When switching sessions, pass on the roots, store, change and schema, decisions, restrictions, open numbers and next evidence to obtain. Never claim someone else's personal permission as your own. For independent review, use a separate worker with a clean context under the [handoff rules](orchestration.md). For multiple roots, follow the [reconciliation procedure](multi-repo.md).
 
-Preserve the original entry point to the materials. At completion, state the confirmed result and important limitations and give one link to that entry point. On repeated failure, you must check the [retrospective criteria](../../spydell-retro/SKILL.md).
+Preserve the original entry point to the materials. Follow the lead's [stopping rules](../SKILL.md#when-to-stop-and-what-to-return). State the confirmed result and important limitations and give one link to that entry point.

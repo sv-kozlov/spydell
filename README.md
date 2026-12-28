@@ -109,6 +109,10 @@ In an [existing project](skills/spydell/references/existing-project.md), the age
 Spydell [prepares an assignment](docs/reader.md#поручение-задачи) with the task criteria, relevant code excerpts and instructions.
 A new agent can start without reading the whole conversation.
 
+The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
+
+The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance.
+
 ### How much can we delegate?
 
 Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
@@ -128,6 +132,8 @@ The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#
 | `spydell migrate` | [Preview English field names](docs/reader.md#миграция-служебных-полей) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
 | `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
 | `spydell check matrix --change retry-save --markdown` | Links scenarios to tasks, tests and QA cases |
+| `spydell check matrix --change retry-save --compare-matrix before.json` | [Compare coverage links](docs/reader.md#matrix-comparison) with a previous export |
+| `spydell doctor --bundle` | [Check shared history and batch limits](docs/reader.md#bundle-preflight) before preparing linked resources |
 | `spydell test plan --change retry-save` | The [test plan](docs/testing.md) without running tests |
 | `spydell test status --change retry-save --build build-18` | A [build summary](docs/testing-report.md) with results and outstanding checks |
 | `spydell check action --action verify --change retry-save --build build-18` | Checks the plan and reports missing or failed evidence for that build separately |
@@ -152,9 +158,9 @@ The lead agent selects skills for each task. You can also call any skill directl
 | Check that requirements, design decisions and tasks agree | [`spydell-spec-review`](skills/spydell-spec-review/SKILL.md) |
 | Design screens and component states | [`spydell-ui-design`](skills/spydell-ui-design/SKILL.md) |
 | Create a Pencil mockup and link it to the design system | [`spydell-pencil`](skills/spydell-pencil/SKILL.md) |
-| Review usability and compare the interface with its mockup | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
+| Compare screens and transitions with the approved design and user journey | [`spydell-ui-review`](skills/spydell-ui-review/SKILL.md) |
 | Prepare scenarios and an [API collection](skills/spydell-qa/references/api.md), then test the build | [`spydell-qa`](skills/spydell-qa/SKILL.md) |
-| Find out what caused rework and suggest changes to the team's process | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
+| Trace corrections and rework across sessions to improvements in skills and process | [`spydell-retro`](skills/spydell-retro/SKILL.md) |
 
 </details>
 
@@ -166,4 +172,5 @@ The lead agent selects skills for each task. You can also call any skill directl
 | OpenSpec schemas and templates | [Project setup](docs/spydell-openspec-setup.md) · [Schemas](openspec/schemas) · [Installer](install.py) |
 | CLI and plugins | [CLI and MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
 | Development and testing | [Engineering guide](skills/spydell/references/engineering.md) · [Test selection](skills/spydell/references/test-strategy.md) · [External review](docs/review.md) · [Learning from past work](docs/experience.md) |
+| Retrospectives | [Lessons and proposed improvements](docs/.spydell/spydell-lessons.md) |
 | Methods and credits | [Practical methods](skills/spydell/references/methods/index.md) · [Matt Pocock's skills](https://github.com/mattpocock/skills) · [Credits and licenses](NOTICE.md) |

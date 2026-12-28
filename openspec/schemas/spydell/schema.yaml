@@ -363,8 +363,8 @@ artifacts:
 
       ## 1. Restore a saved record — medium/high, group A
 
-      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Execution: medium/medium; Parallel: none; Basis: shared storage contract. Depends on none.
-      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Execution: medium/medium; Parallel: none; Basis: uses the confirmed API. Depends on 1.1.
+      - [ ] 1.1 Keep one record on retry. Verify S03 through the public API and update examples. Execution: medium/medium; Parallel: none; Basis: "shared storage contract". Depends on none.
+      - [ ] 1.2 Show the confirmed record on return. Test S03 after response loss and update help. Execution: medium/medium; Parallel: none; Basis: "uses the confirmed API". Depends on 1.1.
       ```
 
       When applicable, append workflow follow-up as plain bullets, for example:

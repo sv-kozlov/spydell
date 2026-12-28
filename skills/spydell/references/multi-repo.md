@@ -16,8 +16,11 @@ Only the lead edits the shared initiative document.
 
 ## Repository map
 
+Before regrouping components, distinguish Git history, read access and release cadence. Show the proposed boundaries for one change and one delivery. Independent releases can share a repository. A request for separate repositories requires separate histories. Ask one question only if the remaining interpretations lead to different transfers.
+
 At the start, build a table with repository → role in slice → branch → rules (AGENTS.md, project skills, test command).
 Apply each repository's rules only to that repository. Leave repositories outside the map untouched.
+Include the [selected scope](entry.md#action-boundaries) in the handoff for each component. Identical change names can belong to different planning roots.
 
 ## Cross-repository slice
 

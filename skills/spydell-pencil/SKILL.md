@@ -20,7 +20,7 @@ When the conclusion depends on them, include the `.pen` URI or path, frame or no
 If the previous approved frame stays in the document after replacement, mark it as superseded.
 
 Use [UI design](../spydell-ui-design/SKILL.md) for handoff criteria, the index and tokens.
-Use [UI review](../spydell-ui-review/SKILL.md) for review criteria.
+For [UI review](../spydell-ui-review/SKILL.md), supply the changed frame and any available matching build state. Keep demo alternatives separate from the current journey. A saved frame confirms the edit only.
 
 - [Pencil and DESIGN.md](references/design-md.md) covers transfers in both directions and the separate design system frame.
 - [Layout examples and pitfalls](references/examples.md) illustrates composition and state presentation.

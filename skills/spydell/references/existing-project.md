@@ -1,5 +1,11 @@
 # Adopting Spydell in an existing project
 
+## Package migration
+
+For an existing package being upgraded, use the [matrix comparison](../../../docs/reader.md#matrix-comparison) before and after the edit. Reconcile the original scenarios, checks and tasks against the export and the QA plan. Identify an absent table, unsupported headers and a missing link separately. For unreadable inputs, keep the original and record the manual mapping and gaps. Compare each changed link with the approved scope. For test plan conversion, follow the [QA plan instructions](../../spydell-qa/SKILL.md#inputs-and-plan). Keep past attempts tied to the original revision.
+
+## First adoption
+
 Use this guide on first applying Spydell to a project that already has code, history, or documents but lacks both a
 Spydell document set (`map.md` in `.spydell`) and changes using the `spydell` schema. On the code route, step 1 of
 the work cycle ([SKILL.md](../SKILL.md)) suffices. On the spec and full routes, complete the steps below once, before the first document.

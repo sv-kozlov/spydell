@@ -39,7 +39,8 @@ class Reader:
             return run(self.project, args, channel)
         with self.lock, effect_guard if effect_guard is not None else nullcontext():
             if name not in ("transaction_recover", "ids_compare", "init"):
-                current = guard_workspace(self.project.planning)
+                preview = name == "config_check" and args.get("bundle", False)
+                current = guard_workspace(self.project.planning, preview=preview)
                 if current != self.checkout:
                     self.answers = Answers()
                     self.indexes.clear()
@@ -67,7 +68,7 @@ class Reader:
             if name == "config_check":
                 from .doctor import openspec_config
 
-                return openspec_config(self.project)
+                return openspec_config(self.project, **args)
             if name == "bundle_create":
                 from .bundle import create
 

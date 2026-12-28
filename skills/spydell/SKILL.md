@@ -27,6 +27,7 @@ Choose by the requested outcome. Proceed only as far as the assignment allows. W
 - Build the domain vocabulary with [spydell-glossary](../spydell-glossary/SKILL.md).
 - Write specs, update documents or prepare tasks with [spydell-spec](../spydell-spec/SKILL.md).
 - Implement the assigned part with [spydell-implement](../spydell-implement/SKILL.md).
+- Review an existing screen or mockup with [spydell-ui-review](../spydell-ui-review/SKILL.md). Keep findings separate from design edits.
 - Review unnecessary complexity and change scope separately using the [engineering guide](references/engineering.md#отдельная-проверка-избыточности).
 - Plan checks using the [test strategy and plan](references/test-strategy.md). Assign cards, direct runs and API checks to [spydell-qa](../spydell-qa/SKILL.md). Hand off one assignment through `spydell test render`. The lead retains the other materials.
 - Verify the result with [spydell-verify](../spydell-verify/SKILL.md).
@@ -49,6 +50,12 @@ Follow the [engineering guide](references/engineering.md#рамки-до-и-пр
 <a id="остановка-и-результат"></a>
 
 ## When to stop and what to return
+
+Honor outstanding requests and mandatory steps in the [wave procedure](references/wave-review.md) first.
+
+**Done means stop.** A verified fix that succeeded on the first attempt completes the assignment. Report the result directly. No additional skill or handoff is needed. A question about who comes next can have the answer “no one”.
+
+**Process review is a separate assignment.** Use [spydell-retro](../spydell-retro/SKILL.md#when-to-run) for a requested retrospective or to investigate a problem in how the agent worked. Before proposing one yourself, identify the event and check it against the linked criteria. Reuse an existing lesson for the same event.
 
 When asked what can start, name the first useful step, what it unlocks and what can run in parallel. Explain any wait in terms of the task. On failure, distinguish available work, the obstacle and how to remove it. Report the new check result after a fix. Separate readiness from permission to execute. At handoff, check the note against current facts. Execution requires an assignment in the current session or a confirmed run contract. Yesterday's permission alone does not carry over. Say when a task is ready.
 

@@ -131,12 +131,12 @@ def write(project, change, resource, *, identity_resource=None):
             _regular(root, item.relative_to(root).as_posix())
         if kind == 'task':
             text = _text(resource.get('text'), 'текст задачи')
-            from .task_metadata import LABEL, controls, dependency_text, graph_description, has_assessment
+            from .task_metadata import controls, dependency_hint, dependency_text, graph_description, has_assessment
             description, metadata_errors = graph_description(text)
             if metadata_errors:
                 raise StateError('; '.join(metadata_errors))
-            if LABEL.search(description):
-                raise StateError('Укажите зависимости в dependencies')
+            if hint := dependency_hint(description):
+                raise StateError(hint)
             if re.search(r'\bblocked-by:[^;)\n]*$', text, re.I):
                 text += ';'
             elif has_assessment(text) and text[-1] not in '.;!?':

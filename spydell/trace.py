@@ -239,6 +239,7 @@ class Trace:
         self.directory = directory
         self.path = directory / "acceptance/spec-matrix.md"
         self.headings = {}
+        self.qa_targets = {}
         self._checks = {}
         self._reports = {}
 
@@ -303,7 +304,9 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
 
     covered = set()
     links = defaultdict(dict)
+    has_rows = False
     for location, row in index.rows(issues):
+        has_rows = True
         item = _resolve(row, by_title, location, issues)
         if item and collect is not None:
             collect[item].append((location, row))
@@ -319,6 +322,8 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
             covered.add(item)
             for case in re.findall(r"\bQ(?:A-)?[0-9]+\b", test):
                 links[case][item] = location
+    if by_title and not has_rows:
+        issues.append("spec-matrix.md — строки не распознаны. Проверьте столбец Scenario и заполнение таблицы")
     for scenarios in by_title.values():
         for item in scenarios:
             if item not in covered:
@@ -328,8 +333,10 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
 
     plan = directory / "acceptance/qa-plan.md"
     cases = set()
+    has_case_ids = False
     if plan.is_file():
-        lines = list(acceptance_lines(index.qa_text)) if index.qa_text is not None else None
+        body = index.qa_text if index.qa_text is not None else plan.read_text(encoding="utf-8")
+        lines = list(acceptance_lines(body))
         for location, row in _rows(plan, issues, lines=lines):
             case = row.get("id", "")
             if case and not re.fullmatch(r"Q(?:A-)?[0-9]+", case):
@@ -339,13 +346,21 @@ def inspect(directory: Path, *, collect=None, index=None) -> list[str]:
                 issues.append(f"{location}: пустой или повторный ID проверки «{case}»")
                 continue
             cases.add(case)
-            _resolve(
+            target = _resolve(
                 row,
                 by_title,
                 f"{location} ({case})",
                 issues,
                 qa_targets=links.get(case, {}),
             )
+            if target:
+                index.qa_targets[case] = target
+        # ID also occurs in author notes outside the Cases table.
+        if not cases and not links:
+            has_case_ids = any(CASE.fullmatch(row["id"]) for _, row in _rows(plan, [], keys=("id",), lines=lines))
+    if (links or has_case_ids) and not cases:
+        issues.append("qa-plan.md — проверки не распознаны. Проверьте столбцы ID и Scenario"
+                      if plan.is_file() else "Нет acceptance/qa-plan.md")
     for case, targets in links.items():
         if case not in cases:
             issues.append(
