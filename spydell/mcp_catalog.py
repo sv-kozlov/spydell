@@ -5,7 +5,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 
-from . import api, interview
+from . import api, interview_schema
 from .bundle_history import BUNDLE_LIMIT
 
 
@@ -461,8 +461,8 @@ def _entries():
         Entry("test_run", "test_run", None, api.SCHEMAS["test_run"], "run"),
     )
     yield (
-        interview.NAME,
-        Entry(interview.NAME, interview.NAME, None, interview.SCHEMA, "display"),
+        interview_schema.NAME,
+        Entry(interview_schema.NAME, interview_schema.NAME, None, interview_schema.SCHEMA, "display"),
     )
 
 
