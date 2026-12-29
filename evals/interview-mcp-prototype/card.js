@@ -54,12 +54,17 @@ function response(q,index) {
   if (a.text.trim()) lines.push("Свой ответ "+quote(a.text.trim()))
   return lines.join("\n")
 }
+const prev=$("#prev"), forward=$("#forward"), skip=$(".defer")
+let index=0
 function sync() {
-  const missing=block.questions.some((q,i)=>!response(q,i))
-  next.disabled=sending || (stage==="edit" && missing)
+  const editing=stage==="edit"
+  const last=index===answers.length-1
+  prev.disabled=index===0
+  forward.disabled=last
+  next.disabled=sending || (editing && !response(block.questions[index],index))
   back.disabled=pause.disabled=sending
-  next.textContent=sending ? "Передаём…" : stage==="edit" ? "Проверить →" :
-    stage==="done" ? "Начать заново" : offerFollowUp ? "Подтвердить и продолжить" : "Подтвердить"
+  next.textContent=sending ? "Отправляем…" : editing ? (last?"Проверить":"Далее") :
+    stage==="done" ? "Начать заново" : offerFollowUp ? "Отправить" : "Подтвердить"
 }
 function question(q,index) {
   const a=answers[index]
@@ -69,20 +74,15 @@ function question(q,index) {
   if (q.diagram) section.append(diagram(q.diagram))
   const options=q.options||[]
   if (q.multiple) section.append(el("p","help","Можно выбрать несколько вариантов"))
-  const choices=el("div","options"+(options.some(o=>o.diagram) ? " compare":""))
+  const choices=el("div","options")
   const inputs=[]
   const text=el("textarea")
-  const later=el("button","defer","Решить позже")
-  later.type="button"
   function update() {
     inputs.forEach((input,i)=>{
-      input.disabled=a.later
       input.checked=!a.later && a.selected.has(i)
     })
-    text.disabled=a.later
     text.value=a.later?"":a.text
-    later.setAttribute("aria-pressed",String(a.later))
-    later.textContent=a.later ? "Отложено · вернуть" : "Решить позже"
+    skip.textContent=a.later ? "Вернуться к вопросу" : "Пропустить"
     sync()
   }
   for (const [i,opt] of options.entries()) {
@@ -93,37 +93,38 @@ function question(q,index) {
     input.value=String(i)
     inputs.push(input)
     input.onchange=()=>{
-      if (!q.multiple) { a.selected.clear(); a.text="" }
+      if (!q.multiple || a.later) { a.selected.clear(); a.text="" }
       a.later=false
       if (input.checked) a.selected.add(i)
       else a.selected.delete(i)
       update()
     }
+    const key=el("span","key",String((i+1)%10))
+    key.setAttribute("aria-hidden","true")
+    input.setAttribute("aria-keyshortcuts",key.textContent)
+    const copy=el("span","copy")
     const line=el("span","legend")
-    line.append(input,el("span",null,opt.label))
-    label.append(line)
-    if (opt.recommended) label.append(el("span","recommended","Рекомендация"))
-    if (opt.detail) label.append(el("span","detail",opt.detail))
+    line.append(el("span",null,opt.label))
+    if (opt.recommended) line.append(el("span","recommended","(рекомендуемый вариант)"))
+    copy.append(line)
+    if (opt.detail) copy.append(el("span","detail",opt.detail))
+    label.append(input,key,copy)
     if (opt.diagram) label.append(diagram(opt.diagram))
     choices.append(label)
   }
   if (options.length) section.append(choices)
   text.rows=options.length?1:3
   text.maxLength=1600
-  text.placeholder=options.length ? (q.multiple?"Свой вариант":"Или свой ответ") : "Ваш ответ"
+  text.placeholder=options.length ? (q.multiple?"Свой вариант":"Или напишите свой ответ") : "Введите текст здесь"
   text.setAttribute("aria-label",text.placeholder)
   text.oninput=()=>{
+    if (a.later) a.selected.clear()
+    a.later=false
     a.text=text.value
     if (!q.multiple && a.text.trim()) a.selected.clear()
     update()
   }
-  later.onclick=()=>{
-    a.later=!a.later
-    update()
-  }
-  const controls=el("div","controls")
-  controls.append(text,later)
-  section.append(controls)
+  section.append(text)
   fields.append(section)
   update()
 }
@@ -132,17 +133,19 @@ function render(to) {
   stage=to
   fields.replaceChildren()
   $("#notice").textContent=""
-  $("#part").textContent=to==="edit"?"Вопросы":to==="review"?"Проверка":"Готово"
-  $("h1").textContent=to==="edit"?block.title:to==="review"?"Всё верно?":"Итог интервью"
-  $("#status").textContent="Интервью Spydell"
+  $("nav").hidden=to!=="edit" || answers.length<2
+  $("#part").textContent=(index+1)+" из "+answers.length
+  $("h1").textContent=to==="edit"?block.title:to==="review"?"Проверьте ответы":"Итог интервью"
+  $("#status").textContent=""
   $(".row").hidden=false
   pause.hidden=to==="done"
+  skip.hidden=to!=="edit"
   back.hidden=to==="edit"
-  back.textContent=to==="done"?"← Изменить":"← Назад"
+  back.textContent=to==="done"?"Изменить":"Назад"
   if (to==="edit") {
     $("#hint").textContent=block.hint||""
     if (block.diagram) fields.append(diagram(block.diagram))
-    block.questions.forEach(question)
+    question(block.questions[index],index)
   } else {
     if (to==="review") {
       const caps=connected && app.getHostCapabilities()
@@ -154,18 +157,58 @@ function render(to) {
         (q.id?"["+q.id+"] ":"")+heading(q)+"\n"+response(q,i))].join("\n\n")
     } else $("#hint").textContent="Подтверждённый итог можно скопировать."
     fields.append(el("div","paper",summary))
+    sync()
   }
-  sync()
   if (!first && navigator.userActivation?.isActive) $("h1").focus()
 }
 function reset() {
+  index=0
   answers=block.questions.map(()=>({selected:new Set(),text:"",later:false}))
   render("edit")
 }
-back.onclick=()=>render("edit")
+function go(to) {
+  index=to
+  render("edit")
+}
+function advance() {
+  if (index+1<answers.length) return go(index+1)
+  const missing=block.questions.findIndex((q,i)=>!response(q,i))
+  if (missing>=0) return go(missing)
+  render("review")
+}
+prev.onclick=()=>go(index-1)
+forward.onclick=()=>go(index+1)
+skip.onclick=()=>{
+  const a=answers[index]
+  a.later=!a.later
+  if (a.later) advance()
+  else render("edit")
+}
+back.onclick=()=>go(index)
+document.addEventListener("keydown",event=>{
+  if (!block || sending || event.isComposing || event.repeat || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  if (event.key==="Escape" && !pause.hidden) {
+    event.preventDefault()
+    pause.click()
+    return
+  }
+  if ($("#panel").hidden || event.target.matches("textarea") || stage==="done") return
+  if (event.key==="Enter" && !event.target.matches("button")) {
+    event.preventDefault()
+    next.click()
+  } else if (stage==="edit" && /^[0-9]$/.test(event.key)) {
+    const input=fields.querySelectorAll("input")[(Number(event.key)||10)-1]
+    if (input) {
+      event.preventDefault()
+      input.focus()
+      input.click()
+    }
+  }
+})
 next.onclick=async event=>{
   if (sending || next.disabled || event.detail>1) return
-  if (stage==="edit") return render("review")
+  if (stage==="edit") return advance()
   if (stage==="done") return reset()
   sending=true
   render("done")
@@ -174,8 +217,14 @@ next.onclick=async event=>{
 }
 pause.onclick=()=>{
   $("#panel").hidden=!$("#panel").hidden
-  pause.textContent=$("#panel").hidden?"Продолжить":"Пауза"
-  $("#status").textContent=$("#panel").hidden?"Пауза · ответы в карточке":"Интервью Spydell"
+  const hidden=$("#panel").hidden
+  $("nav").hidden=hidden || stage!=="edit" || answers.length<2
+  pause.textContent=hidden?"⌄":"×"
+  pause.title=hidden?"Продолжить":"Скрыть"
+  pause.setAttribute("aria-label",pause.title)
+  pause.setAttribute("aria-expanded",String(!hidden))
+  $("#status").textContent=hidden?"Ответы сохранены в карточке":""
+  pause.focus()
 }
 function receive(result) {
   if (block) return
@@ -191,6 +240,11 @@ function restore() {
   const output=window.openai?.toolOutput
   if (output?.interview) receive({structuredContent:output})
 }
+function applyTheme(context) {
+  if (context?.theme==="light" || context?.theme==="dark")
+    document.documentElement.style.colorScheme=context.theme
+}
+app.onhostcontextchanged=applyTheme
 app.ontoolresult=receive
 setTimeout(()=>{
   if (!block) $("#notice").textContent="Вопросы не получены. Попросите показать этот блок текстом."
@@ -199,6 +253,7 @@ window.addEventListener("openai:set_globals",restore)
 restore()
 app.connect().then(()=>{
   connected=true
+  applyTheme(app.getHostContext())
   restore()
   if (!block) $("#status").textContent="Ждём вопросы"
 }).catch(()=>{

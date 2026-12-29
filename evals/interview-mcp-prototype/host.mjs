@@ -17,19 +17,21 @@ if (process.argv.includes("--probe")) {
       assert(!lab.html.includes(example.title))
       assert.match(lab.open.content[0].text,/Макет → Дизайнер → Редактор/)
       assert.match(lab.open.content[0].text,/одновременно: Дизайнер \+ Редактор/)
-      const another={title:"Идея",questions:[{text:"Что уточнить?"}]}
+      const plain={title:"Идея",questions:[{text:"Что уточнить?"}]}
+      assert((await lab.show(plain)).isError)
+      const another={...plain,diagram:{steps:["Старт","Финиш"]}}
       assert.deepEqual((await lab.show(another)).structuredContent.interview,another)
       assert((await lab.show({title:"Пустой блок",questions:[]})).isError)
       assert((await lab.show({...another,diagram:{html:"bad"}})).isError)
       assert.deepEqual(lab.events, [])
-      console.log("OK · spydell, два блока, две ошибки ввода, без хода модели")
+      console.log("OK · spydell, два блока, три ошибки ввода, без хода модели")
     } finally { lab.close() }
   }
   process.exitCode = 0
 } else {
   const lab = await connect()
   const bridge = readFileSync(new URL("./dist/bridge.js", import.meta.url))
-  const page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spydell · Интервью</title><style>body{margin:0;background:#f4f4f0}iframe{display:block;width:100%;margin:auto;border:0;height:100dvh}iframe:target{max-width:360px;outline:1px solid #c9cfc8}</style><iframe id="narrow" title="Интервью" sandbox="allow-scripts"></iframe><script src="/bridge.js"></script></html>'
+  const page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spydell · Интервью</title><style>body{margin:0;background:transparent}iframe{display:block;width:100%;margin:auto;border:0;height:100dvh}iframe:target{max-width:360px;outline:1px solid #c9cfc8}</style><iframe id="narrow" title="Интервью" sandbox="allow-scripts"></iframe><script src="/bridge.js"></script></html>'
   let origin
   const http = createServer(async (req,res) => {
     res.setHeader("Cache-Control", "no-store")

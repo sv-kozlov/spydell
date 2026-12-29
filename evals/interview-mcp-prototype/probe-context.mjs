@@ -54,7 +54,7 @@ try {
     assert(!answer.includes("Черновик") && answer.endsWith("Свой ответ «Тестовая идея 42»"))
     assert.deepEqual(await events(),[])
     const offered=!["contextOnly","unavailable"].includes(mode)
-    assert.equal(await view.locator(".primary").textContent(),offered?"Подтвердить и продолжить":"Подтвердить")
+    assert.equal(await view.locator(".primary").textContent(),offered?"Отправить":"Подтвердить")
     await view.locator(".primary").dblclick()
     await view.getByText(status).waitFor()
     const expected=offered?[message(answer)]:[]
