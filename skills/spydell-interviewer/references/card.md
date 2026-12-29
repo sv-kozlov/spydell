@@ -9,15 +9,12 @@ offer only the verified choices. Split the block to fit the form. Ask in chat
 if the form is unavailable or cannot capture the answer. Wait for the person's
 reply before recording a decision. A suggested option is not a reply.
 
-For image choices, show the images in chat with distinct labels such as A and B.
-Use the same labels and order in the standard form, with a short description of
-each choice. If the images are missing, resolve that before asking for a choice.
+For a simple comparison, show labeled images in chat and use the same labels
+in the standard form. Use Spydell's `show_interview` only when the choice needs
+a visual the standard form cannot present, such as a chart beside each option.
+Include only questions that depend on the visuals. Keep text-only questions native.
 
-Use Spydell's `show_interview` only when the answer requires a diagram the
-standard form and accompanying images cannot convey. Include only questions
-that depend on that diagram. Never add decorative diagrams to text questions.
-
-## Prepare a diagram card
+## Prepare a visual card
 
 1. Use only the validated current block from the [dialogue](../../spydell/references/dialogue.md#size-and-numbering).
    Pass the assigned `id` and `number` unchanged. Omit them outside the map.
@@ -29,12 +26,41 @@ that depend on that diagram. Never add decorative diagrams to text questions.
    with `recommended: true`. Set `multiple: true` for compatible options.
    The card already supports a custom answer and “Decide later”. Give each option
    a unique label that conveys its meaning in the summary.
-3. Put a shared `diagram` at block level, a question-specific one in the question,
-   and differences between options in the options themselves. Use `steps` for
-   sequencing. A nested list indicates concurrent steps. For directed relationships,
-   use `links` with `from`, `to`, and an optional `label`. Explain the meaning in
-   `caption`. Use text labels. If this format cannot show a necessary distinction,
-   choose another [way to present the choice](../SKILL.md#как-показать-выбор).
+3. Attach one visual to each item that needs it. Put shared context on the block,
+   the reference on the question and alternatives on their respective options.
+   Pick the field by what the person needs to see.
+
+- `image` takes `path`, `alt` and optional `caption`. Choose a PNG or JPEG approved
+  for display in this chat. The client can retain the image in history. Use a
+  direct relative path from the source project root. Hidden paths, links, URLs
+  and paths outside the project are rejected. The combined limit is 4 MiB of
+  distinct images. Restricted project reads also block image loading.
+- `chart` takes `type` (`line` or `bar`) and `values` (up to 120 finite numbers,
+  at least two for a line). For named categories, provide one `labels` entry
+  per value. Otherwise positions are numbered from 1. Use `unit` and `caption`
+  to identify the measurement. Charts with the same unit in one question share
+  a vertical scale. Keep equally spaced categories in the same order across choices.
+- `diagram` takes `steps` for a sequence or `links` for directed relationships.
+  A nested list in `steps` indicates concurrent actions. Each link has `from`,
+  `to` and an optional `label`. Use `caption` to explain the diagram.
+
+If the visual is unavailable, resolve the missing material before asking the
+person to choose. Use another [presentation method](../SKILL.md#как-показать-выбор)
+when the format cannot express the necessary distinction.
+
+```json
+{
+  "title": "Weekly report",
+  "questions": [{
+    "text": "Which chart should replace this preview?",
+    "image": {"path":"assets/report.png","alt":"Current weekly report"},
+    "options": [
+      {"label":"Trend","chart":{"type":"line","values":[7,12,9],"unit":"orders"}},
+      {"label":"Daily totals","chart":{"type":"bar","values":[7,12,9],"unit":"orders"}}
+    ]
+  }]
+}
+```
 
 ```json
 {
@@ -51,7 +77,7 @@ that depend on that diagram. Never add decorative diagrams to text questions.
 }
 ```
 
-## After the diagram card
+## After the visual card
 
 Use the card as the sole questionnaire. For a client that cannot display it,
 use the text version of the same block. If the tool is unavailable, ask the

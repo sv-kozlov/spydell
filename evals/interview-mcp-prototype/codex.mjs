@@ -9,7 +9,7 @@ const bundled = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/code
 const binary = process.env.CODEX_BIN || (existsSync(bundled) ? bundled : "codex")
 import {serverConfig,example} from "./main.mjs"
 
-export async function connect(enable = false, fixture = null, card = example) {
+export async function connect(enable = false, fixture = null, card = example, project = null) {
   const server = "spydell"
   const toolName = "show_interview"
   const home = mkdtempSync(join(tmpdir(), "spydell-interview-"))
@@ -18,7 +18,7 @@ export async function connect(enable = false, fixture = null, card = example) {
     serverConfig()
   ].join("\n"))
   const proc = spawn(binary, [...(enable ? ["--enable","enable_mcp_apps"] : []), "app-server"], {
-    cwd: home, env: {HOME: home, CODEX_HOME: home, PATH: process.env.PATH, TMPDIR: tmpdir(),
+    cwd: project || home, env: {HOME: home, CODEX_HOME: home, PATH: process.env.PATH, TMPDIR: tmpdir(),
       LANG:"en_US.UTF-8", UV_CACHE_DIR: process.env.UV_CACHE_DIR || join(tmpdir(), "spydell-uv-cache")},
     stdio: ["pipe", "pipe", "pipe"]
   })
@@ -61,7 +61,7 @@ export async function connect(enable = false, fixture = null, card = example) {
   try {
     const init = await rpc("initialize", {clientInfo:{name:"spydell_lab",version:"1"}, capabilities:{experimentalApi:true}})
     proc.stdin.write('{"method":"initialized","params":{}}\n')
-    const {thread} = await rpc("thread/start", {cwd:home, ephemeral:!fixture})
+    const {thread} = await rpc("thread/start", {cwd:project || home, ephemeral:!fixture})
     const threadId = thread.id
     const list = await rpc("mcpServerStatus/list", {threadId})
     if (list.data.some(s=>s.name==="spydell_interview")) throw Error("Обнаружен отдельный сервер интервью")

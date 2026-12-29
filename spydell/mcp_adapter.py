@@ -329,7 +329,7 @@ async def serve(reader):
     async def call(name, arguments):
         if name == interview.NAME:
             _, _, normalized = resolve(name, arguments)
-            return interview.show(normalized)
+            return await asyncio.to_thread(interview.show, normalized, reader.project)
         try:
             result = await asyncio.to_thread(dispatch, reader, name, arguments)
         except PermissionRequired:

@@ -1,10 +1,11 @@
 import {App} from "@modelcontextprotocol/ext-apps"
+import {chartView,clearCharts} from "./chart.js"
 import {shareSummary} from "./confirmation.js"
 
 const app=new App({name:"Spydell Interviewer",version:"1.0.0"},{availableDisplayModes:["inline"]})
 const $=selector=>document.querySelector(selector)
 const fields=$("#fields"), next=$(".primary"), back=$("#back"), pause=$("#pause")
-let block, answers, stage, sending=false, connected=false, offerFollowUp=false, summary
+let images, block, answers, stage, sending=false, connected=false, offerFollowUp=false, summary
 
 function el(tag,css,text) {
   const item=document.createElement(tag)
@@ -15,7 +16,7 @@ function el(tag,css,text) {
 
 // Text-only primitives. Parallel nodes share a step and have no arrow between them.
 function diagram(data) {
-  const figure=el("span","diagram")
+  const figure=el("span","visual diagram")
   if (data.caption) figure.append(el("span","caption",data.caption))
   if (data.steps) {
     const vertical=data.steps.length>3 || data.steps.some(Array.isArray)
@@ -38,6 +39,25 @@ function diagram(data) {
     }
   }
   return figure
+}
+
+function illustrate(parent,item,charts,small=false) {
+  if (item.diagram) parent.append(diagram(item.diagram))
+  if (item.chart) parent.append(chartView(item.chart,charts,small))
+  if (item.image) {
+    const {path,alt,caption}=item.image
+    const picture=el("span","visual picture")
+    const img=el("img")
+    img.alt=alt
+    const src=images?.[path]
+    const failed=()=>picture.replaceChildren(el("span","caption","Изображение недоступно · "+alt))
+    img.onerror=failed
+    picture.append(img)
+    if (caption) picture.append(el("span","caption",caption))
+    if (typeof src==="string" && /^data:image\/(png|jpeg);base64,/.test(src)) img.src=src
+    else failed()
+    parent.append(picture)
+  }
 }
 
 function heading(q) {
@@ -66,12 +86,12 @@ function sync() {
   next.textContent=sending ? "Отправляем…" : editing ? (last?"Проверить":"Далее") :
     stage==="done" ? "Начать заново" : offerFollowUp ? "Отправить" : "Подтвердить"
 }
-function question(q,index) {
+function question(q,index,charts) {
   const a=answers[index]
   const section=el("fieldset")
   section.append(el("legend",null,heading(q)))
   if (q.hint) section.append(el("p","help",q.hint))
-  if (q.diagram) section.append(diagram(q.diagram))
+  illustrate(section,q,charts)
   const options=q.options||[]
   if (q.multiple) section.append(el("p","help","Можно выбрать несколько вариантов"))
   const choices=el("div","options")
@@ -109,7 +129,7 @@ function question(q,index) {
     copy.append(line)
     if (opt.detail) copy.append(el("span","detail",opt.detail))
     label.append(input,key,copy)
-    if (opt.diagram) label.append(diagram(opt.diagram))
+    illustrate(label,opt,charts,true)
     choices.append(label)
   }
   if (options.length) section.append(choices)
@@ -131,6 +151,7 @@ function question(q,index) {
 function render(to) {
   const first=!stage
   stage=to
+  clearCharts()
   fields.replaceChildren()
   $("#notice").textContent=""
   $("nav").hidden=to!=="edit" || answers.length<2
@@ -144,8 +165,10 @@ function render(to) {
   back.textContent=to==="done"?"Изменить":"Назад"
   if (to==="edit") {
     $("#hint").textContent=block.hint||""
-    if (block.diagram) fields.append(diagram(block.diagram))
-    question(block.questions[index],index)
+    const q=block.questions[index]
+    const charts=[block,q,...(q.options||[])].map(item=>item.chart).filter(Boolean)
+    illustrate(fields,block,charts)
+    question(q,index,charts)
   } else {
     if (to==="review") {
       const caps=connected && app.getHostCapabilities()
@@ -233,12 +256,14 @@ function receive(result) {
     $("#notice").textContent="Не удалось загрузить вопросы. Используйте текст в чате."
     return
   }
+  images=result._meta?.["spydell/images"]
   block=data
   reset()
 }
 function restore() {
   const output=window.openai?.toolOutput
-  if (output?.interview) receive({structuredContent:output})
+  const meta=window.openai?.toolResponseMetadata
+  if (output?.interview) receive({structuredContent:output,_meta:meta})
 }
 function applyTheme(context) {
   if (context?.theme==="light" || context?.theme==="dark")

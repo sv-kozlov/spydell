@@ -1,14 +1,20 @@
 // Exercise the Desktop turn and history APIs. No widget host, real model or account.
 import assert from "node:assert/strict"
 import {createServer} from "node:http"
+import {mkdtemp,writeFile,rm} from "node:fs/promises"
+import {tmpdir} from "node:os"
+import {join} from "node:path"
 import {connect} from "./codex.mjs"
 
 async function probe(enable) {
+  const project=await mkdtemp(join(tmpdir(),"spydell-native-"))
+  const png="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+  await writeFile(join(project,"sample.png"),Buffer.from(png,"base64"))
   const card={title:"Проверка заказа",questions:[
     {text:"В каком порядке проверять?", options:[
       {label:"По очереди",diagram:{steps:["Оплата","Адрес","Курьер"]}},
       {label:"Вместе",diagram:{steps:[["Оплата","Адрес"],"Курьер"]}}]},
-    {text:"Что ещё учесть?"}
+    {text:"Что ещё учесть?",image:{path:"sample.png",alt:"Образец"}}
   ]}
   const name="show_interview"
   let count=0
@@ -21,7 +27,9 @@ async function probe(enable) {
     try {
       const chunks=[]
       for await (const chunk of req) chunks.push(chunk)
-      const {tools}=JSON.parse(Buffer.concat(chunks))
+      const request=Buffer.concat(chunks)
+      assert(!request.includes(png))
+      const {tools}=JSON.parse(request)
       const tool=tools.find(t=>t.name?.endsWith(name) ||
         t.tools?.some(x=>x.name===name))
       if (!count && !tool) throw Error("Нет "+name)
@@ -61,7 +69,7 @@ async function probe(enable) {
           items.push(params.item)
         if (method==="turn/completed") finished.resolve(params.turn.status)
       }
-    },card)
+    },card,project)
     const {rpc,threadId,uri,server}=client
     assert.match(uri,/^ui:\/\/spydell\//)
     await rpc("turn/start",{threadId,input:[{type:"text",text:"Открыть интервью",text_elements:[]}]})
@@ -79,6 +87,8 @@ async function probe(enable) {
       assert.equal(item.mcpAppUi?.preferredModelDisplayMode,"inline")
     }
     assert.deepEqual(saved[0].result.structuredContent.interview,card)
+    for (const item of [items[1],saved[0]])
+      assert.equal(item.result._meta?.["spydell/images"]?.["sample.png"],"data:image/png;base64,"+png)
     assert.equal(server,"spydell")
     console.log("OK · inline в обоих событиях и истории. Отображение проверяется в Desktop отдельно.")
   } finally {
@@ -86,6 +96,7 @@ async function probe(enable) {
     client?.close()
     fixture.close()
     fixture.closeAllConnections()
+    await rm(project,{recursive:true,force:true})
   }
 }
 for (const enabled of [false,true]) await probe(enabled)

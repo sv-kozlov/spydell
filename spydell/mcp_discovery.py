@@ -24,7 +24,7 @@ LABELS = {
     "incoming": ("Find inbound links", "входящие ссылки"),
     "questions": ("Record interview questions", "записать вопросы"),
     "question_plan": ("Review an interview block", "проверить вопросы"),
-    "show_interview": ("Show an interactive diagram for a question", "показать схему для вопроса"),
+    "show_interview": ("Ask a visual question", "показать схему изображение график для вопроса"),
     "resource": ("Create a task, requirement or QA case", "создать задачу требование"),
     "resource_edit": ("Read or update a record", "изменить задачу"),
     "matrix": ("Trace scenarios to tests", "матрица сценарии"),

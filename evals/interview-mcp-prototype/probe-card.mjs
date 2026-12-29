@@ -2,6 +2,10 @@
 import assert from "node:assert/strict"
 import {createRequire} from "node:module"
 import {build} from "esbuild"
+import {mkdtemp,rm} from "node:fs/promises"
+import {tmpdir} from "node:os"
+import {join} from "node:path"
+import {makeScreens,media} from "./media-fixture.mjs"
 import {connect} from "./codex.mjs"
 
 const {chromium}=createRequire(import.meta.url)("playwright")
@@ -37,9 +41,11 @@ const bundle=await build({stdin:{resolveDir:import.meta.dirname,contents:`
 `},bundle:true,format:"iife",write:false})
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN})
 let uri
+const dir=await mkdtemp(join(tmpdir(),"spydell-media-"))
 try {
-  for (const data of [status,input,other]) {
-    const lab=await connect(false,null,data)
+  await makeScreens(browser,dir)
+  for (const data of [media,status,input,other]) {
+    const lab=await connect(false,null,data,dir)
     try {
       assert.deepEqual(lab.open.structuredContent.interview,data)
       assert(!lab.html.includes(data.title))
@@ -64,6 +70,43 @@ try {
         if (process.env.CARD_PREVIEW && data===input)
           await frame.locator("main").screenshot({path:process.env.CARD_PREVIEW+width+".png"})
         assert(await frame.locator(".primary").isDisabled())
+        if (data===media) {
+          const preview=async name=>{
+            await fits()
+            if (process.env.CARD_PREVIEW)
+              await frame.locator("main").screenshot({path:process.env.CARD_PREVIEW+width+"-"+name+".png"})
+          }
+          assert.equal(Object.keys(lab.open._meta["spydell/images"]).length,3)
+          assert(!JSON.stringify(lab.open.content).includes("base64"))
+          assert.equal(await first.locator("img").count(),3)
+          await first.locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+          await first.locator(".option img").first().click()
+          assert(await first.locator("input").first().isChecked())
+          await preview("images")
+          await click(".primary")
+          await first.locator("polyline").waitFor({state:"attached"})
+          assert.equal(await first.locator("circle").count(),7)
+          assert.equal(await first.locator("rect").count(),14)
+          for (const chart of await first.locator(".chart").all()) {
+            assert.equal(await chart.locator(".value").count(),7)
+            assert.equal(await chart.locator("text").filter({hasText:/^(Пн|Вт|Ср|Чт|Пт|Сб|Вс)$/}).count(),7)
+          }
+          await first.locator(".option rect").nth(7).click()
+          assert(await first.locator("input").last().isChecked())
+          await preview("charts")
+          await page.emulateMedia({colorScheme:"dark"})
+          await preview("charts-dark")
+          await click(".primary")
+          const text=await frame.locator(".paper").textContent()
+          assert(text.includes("Рассвет") && text.includes("С днём отдыха"))
+          assert(!/base64|dawn.jpg|current.png/.test(text))
+          await click(".primary")
+          await frame.getByText("Клиент принял сообщение").waitFor()
+          assert.deepEqual(await page.evaluate(()=>events),[["message",{role:"user",content:[{type:"text",text}]}]])
+          await page.close()
+          console.log("OK images and charts",width)
+          continue
+        }
         assert.equal(await frame.locator(".diagram").count(),data===status?1:2)
         assert.equal(await frame.locator("img").count(),0)
         if (data===status) {
@@ -159,4 +202,4 @@ try {
       }
     } finally { lab.close() }
   }
-} finally { await browser.close() }
+} finally { await browser.close(); await rm(dir,{recursive:true,force:true}) }
