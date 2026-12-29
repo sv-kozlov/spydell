@@ -335,7 +335,7 @@ class Harness:
         with reserve(policy.scope, self.thread, opts["recipient"],
                      roots=(project.root, project.planning)) as delivery:
             payload = mcp_delivery.attach(payload, job.target, policy, delivery,
-                                          restore=opts.get("restore_context", False))
+                                          restore=opts.get("restore_context", False), assignment=opts)
             text = _turn_text(payload, prompt, observations)
             params = dict(threadId=self.thread, effort="medium", input=[dict(type="text", text=text)])
             if job.planning and not observations._current():

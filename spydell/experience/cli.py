@@ -7,9 +7,26 @@ from . import sources
 
 def configure(commands):
     cli = commands.add_parser(
-        "experience", help="Analyze saved observations locally"
+        "experience", help="Analyze saved observations or benchmark read-only Codex tasks"
     )
     sub = cli.add_subparsers(dest="action", required=True)
+    bench = sub.add_parser("benchmark", help="Compare file reads and Spydell on the same questions")
+    bench.add_argument("--change", required=True)
+    inputs = bench.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--question", help="Read-only question")
+    inputs.add_argument("--sample", type=int, help="Prepare up to N task questions from the matrix")
+    inputs.add_argument("--suite", help="Relative path to JSON array of questions and expected terms")
+    bench.add_argument("--expect", action="append", default=[], help="Required answer text, repeatable")
+    bench.add_argument("--file", dest="files", action="append", default=[], help="Extra document, relative to root")
+    bench.add_argument("--repeat", type=int, default=1)
+    bench.add_argument("--with-guide", action="store_true", help="Include file reads with Spydell instructions")
+    bench.add_argument("--expected", help="Manifest hash from preview, required with --run")
+    bench.add_argument("--model", help="Codex model for both sides")
+    bench.add_argument("--run", dest="execute", action="store_true",
+                       help="Start live Codex sessions with the selected documents. Default is local preview.")
+    score = sub.add_parser("score", help="Recompute a benchmark locally after reviewing both answers")
+    score.add_argument("report", help="Saved JSON from experience benchmark")
+    score.add_argument("--verdict", required=True, nargs="+", help="both, all, neither or accepted sides joined by +")
     probe = sub.add_parser(
         "inspect", help="Identify source formats and limitations"
     )
@@ -63,6 +80,14 @@ def run(root, action, planning_root=None, store=None, **options):
     if planning_root or store:
         raise ValueError("Для experience укажите только --root")
     root = Path(root).resolve(strict=True)
+    if action == "score":
+        from .benchmark import score
+
+        return score(root, **options)
+    if action == "benchmark":
+        from .benchmark import benchmark
+
+        return benchmark(root, **options)
     if action == "inspect":
         return sources.inspect(root, **options)
     try:

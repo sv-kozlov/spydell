@@ -51,14 +51,14 @@ _EXEC = {
     "readiness": ("change", "task proposed build"),
     "dependencies": ("change", "task proposed build"),
     "coverage": ("change", "build"),
-    "action": ("change action", "task proposed build session recipient previous"),
+    "action": ("change action", "task proposed build session recipient previous include_matrix"),
     "glossary": ("", "change paths domain"),
     "incoming": ("change paths", ""),
     "questions": ("paths", "question questions references"),
     "question_plan": ("plan", ""),
     "resource": ("change resource", ""),
     "resource_edit": ("change resource", ""),
-    "matrix": ("change", "task"),
+    "matrix": ("change", "task decision requirement case detail max_tokens"),
     "report": ("change", "task build section case"),
     "context": ("change task", _VIEW),
     "handoff": ("change task", _VIEW),
@@ -88,8 +88,9 @@ _PAGE = {
     "session": api.TEXT,
 }
 STEPS = {
-    "explore.start": ("catalog", "config.check", "project.init"),
-    "explore.evidence": ("ask", "glossary", "incoming"),
+    "explore.start": ("catalog", "config.check", "project.init", "dashboard.open"),
+    "explore.evidence": ("ask", "glossary", "incoming", "history.query", "knowledge", "git.diff"),
+    "implement.history": ("history.query", "history.record"),
     "explore.interview": ("question_plan", "questions", "show_interview"),
     "spec.scope": ("ask", "action", "glossary"),
     "spec.author": ("resource", "resource_edit", "bundle.create"),
@@ -119,6 +120,7 @@ CATALOG = _object(
     ["source"],
     {
         "source": {"const": "catalog"},
+        "change": api.TEXT,
         "operation": api.TEXT,
         "stage": api.TEXT,
         "step": api.TEXT,
@@ -160,6 +162,7 @@ def _project(key, schema):
         schema["dependentRequired"] = {"previous": ["session", "recipient"]}
     if key == "action":
         fields["action"] = {"type": "string", "enum": list(api.GUIDES)}
+        _when(schema, _requires("include_matrix"), _value("action", "update"))
         _when(schema, _any("task", "proposed"), _value("action", "implement"))
         _when(
             schema,
@@ -450,7 +453,17 @@ def _entries():
                 "test." + op + suffix,
                 Entry("execute", handler, op, schema, "read" if read else "write"),
             )
+    from .history_cli import QUERY, RECORD
+    yield "history.query", Entry("execute", "history_query", None, QUERY, "read")
+    yield "history.record", Entry("execute", "history_record", None, RECORD, "write")
+    yield "knowledge", Entry("execute", "knowledge", None, _object(["change"], {"change": api.TEXT}), "read")
+    yield "git.diff", Entry("execute", "git_diff", None, _object([], {"change": api.TEXT, "base": api.TEXT}), "read")
     yield "summary", Entry("execute", "summary", None, SUMMARY, "read")
+    yield "dashboard.open", Entry(
+        "execute", "dashboard_open", None,
+        _object([], {"no_open": {"type": "boolean", "description": "Return the local URL without opening the system browser."}}),
+        "write",
+    )
     yield "catalog", Entry("ask", "catalog", None, CATALOG, "read")
     yield (
         "ask",

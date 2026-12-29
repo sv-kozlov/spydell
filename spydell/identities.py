@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .question_resources import MARKER as QUESTION_MARKER
-from .resource_writer import MARK, QA, TASK
+from .domain import MARK, QA, TASK
 from .state import StateError
 
 FORMAT = 'spydell-identities/v1'
@@ -87,8 +87,7 @@ def _visible(lines):
             yield number, line
 
 
-def export(project):
-    root = project.planning
+def scan(root):
     issues, records = [], []
     paths = _files(root / 'docs/.spydell', root, issues) + _files(root / 'openspec/changes', root, issues)
     for path in paths:
@@ -144,6 +143,12 @@ def export(project):
     for key, items in groups.items():
         if len(items) > 1:
             issues.append(f'Повтор назначенного ID {key[0]}:{key[1]}')
+    return records, issues
+
+
+def export(project):
+    root = project.planning
+    records, issues = scan(root)
     lineage, project_path = _lineage(root)
     if not lineage:
         issues.append('Происхождение Git не подтверждено; сравнение не докажет общий проект')

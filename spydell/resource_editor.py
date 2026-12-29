@@ -119,11 +119,15 @@ def _validate_path(project, change, resource):
 def _replace(record, kind, changes):
     if not isinstance(changes, list) or len(changes) > 30:
         raise StateError('Проверьте замены')
+    from .domain import scenario_id
+
     def structure(text):
         parts = []
         for line in text.splitlines():
             if re.match(r'^\s*#{1,6}\s+', line):
-                parts.append(('heading', line))
+                label = line.removeprefix("#### Scenario:").strip()
+                stable = scenario_id(label) if line.startswith("#### Scenario:") else None
+                parts.append(('heading', stable or line))
             elif marker := re.match(r'^\s*[-*]\s+\*\*(?:WHEN|THEN|GIVEN|AND)\*\*', line, re.I):
                 parts.append(('scenario', marker[0]))
         return parts
@@ -145,7 +149,8 @@ def _replace(record, kind, changes):
             line_end = record.find('\n', pos)
             line = record[line_start:line_end if line_end >= 0 else len(record)]
             if re.match(r'^\s*#{1,6}\s+', line):
-                raise StateError('Заголовки требования и сценариев сохраняются: ссылки на них должны работать')
+                if not (line.startswith("#### Scenario:") and scenario_id(line.partition(":")[2].strip())):
+                    raise StateError('Заголовки требования и сценариев сохраняются: ссылки на них должны работать')
             marker = re.match(r'^\s*[-*]\s+\*\*(?:WHEN|THEN|GIVEN|AND)\*\*', line, re.I)
             if marker and pos < line_start + marker.end():
                 raise StateError('Служебное обозначение сценария сохраняется')

@@ -343,6 +343,15 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
         check.check_map(map_path, issues)
     if roadmap_text:
         check.check_roadmap(roadmap_path, map_path if map_text else None, issues)
+    recent, event_count = [], 0
+    if set_dir.parent.name == ".spydell" and (set_dir / "history").is_dir():
+        from .event_store import local, records as event_records
+        try:
+            stored = event_records(local(set_dir.parents[2], set_dir.name))
+            event_count = len(stored)
+            recent = sorted(stored.values(), key=lambda e: (e["occurred_at"], e["id"]), reverse=True)[:8]
+        except (ValueError, OSError):
+            check.issue(issues, "history", "Проверьте журнал событий инициативы")
     decisions = section_items(check.find_section(found, "Accepted decisions") or check.find_section(found, "Decisions") or "")
     live = {record["change"]["path"]: record for record in records
             if record["status"] not in ("dropped", "archived") and record["tasks"]}.values()
@@ -372,6 +381,7 @@ def collect(set_dir, roots, use_cli, *, packages=None, lookup=None, plans=None):
         "slices": records,
         "frontier": frontier, "actions": actions,
         "recentDecisions": decisions[-8:],
+        "events": recent, "eventCount": event_count,
         "team": table_section(found, "Team"),
         "sessions": table_section(found, "Sessions"),
         "runLog": [] if packages is not None else table_section({"log": read(set_dir / "run-log.md")}, "log")[-40:],

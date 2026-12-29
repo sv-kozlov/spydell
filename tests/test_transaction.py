@@ -228,7 +228,9 @@ class BundleTests(unittest.TestCase):
         result = reader.call('bundle_create', payload)
         self.assertEqual([x['id'] for x in result['resources']], ['T10', '1.8', 'Q13'])
         matrix = f.base / 'acceptance/spec-matrix.md'
-        self.assertIn('| core | T10 New result | New scenario | — | Q13 | 1.8 |', matrix.read_text())
+        stable = result["resources"][0]["scenario_id"]
+        self.assertIn(f'| core | T10 New result | {stable} New scenario | — | Q13 | 1.8 |', matrix.read_text())
+        self.assertIn(stable, (f.base / "acceptance/qa-plan.md").read_text())
         again = reader.call('bundle_create', payload)
         self.assertEqual(again['changed'], [])
         self.assertEqual(matrix.read_text().count('New scenario'), 1)

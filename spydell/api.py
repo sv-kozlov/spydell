@@ -8,6 +8,7 @@ from .design_audit import SCHEMA as DESIGN_SCHEMA
 from .actions import GUIDES
 from .assignments import ACTIONS, PROFILE_LIST, TASK_FIELDS
 from .state import identifier
+from .domain import RELATIONS
 
 if (Path(__file__).parent / "question_plan.py").is_file():
     from . import question_plan
@@ -111,6 +112,7 @@ SCHEMAS = {
             "question": TEXT,
             "change": TEXT,
             "history": FLAG,
+            "lookup": {**FLAG, "description": "One decision in one map, without reverse search"},
             "full": FLAG,
             "defer_evidence": FLAG,
             "include_evidence": {**FLAG, "description": "Read spydell:evid sources during search"},
@@ -169,13 +171,13 @@ SCHEMAS = {
             "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                 "required": ["label", "target", "type"], "properties": {
                     "label": TEXT, "target": TEXT,
-                    "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+                    "type": {"type": "string", "enum": list(RELATIONS)}}}},
             "questions": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                 "required": ["text"], "properties": {"text": TEXT,
                     "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                         "required": ["label", "target", "type"], "properties": {
                             "label": TEXT, "target": TEXT,
-                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}}}}},
+                            "type": {"type": "string", "enum": list(RELATIONS)}}}}}}},
             "resource": {"type": "object", "description": "Task, requirement or check record",
                 "required": ["kind", "path"], "additionalProperties": False,
                 "properties": {"kind": {"type": "string", "enum": ["task", "requirement", "qa"]},
@@ -189,7 +191,7 @@ SCHEMAS = {
                     "references": {"type": "array", "items": {"type": "object", "additionalProperties": False,
                         "required": ["label", "target", "type"], "properties": {
                             "label": TEXT, "target": TEXT,
-                            "type": {"type": "string", "enum": ["rule", "req", "evid", "nav"]}}}},
+                            "type": {"type": "string", "enum": list(RELATIONS)}}}},
                     "scenario": {"type": "object", "additionalProperties": False, "required": ["title", "when", "then"],
                         "properties": {"title": TEXT, "when": TEXT, "then": TEXT}},
                     "case": {"type": "object", "additionalProperties": False,
@@ -199,6 +201,11 @@ SCHEMAS = {
             "proposed": TEXT,
             "build": TEXT,
             "case": TEXT,
+            "decision": {**TEXT, "pattern": r"^[Rr]\d+_[Qq]\d+$", "description": "Decision ID in the selected matrix"},
+            "requirement": {**TEXT, "description": "Exact requirement ID or title in the matrix"},
+            "detail": {"type": "string", "enum": ["summary", "full"]},
+            "max_tokens": {"type": "integer", "minimum": 1},
+            "include_matrix": {**FLAG, "description": "Include matrix counts and issues with action update"},
             "section": {"type": "string", "enum": ["technical", "qa"]},
             "session": TEXT,
             "recipient": TEXT,
@@ -308,7 +315,13 @@ def validate(name, args):
             raise ValueError("Восстановление доступно только для context и handoff")
         if op in VIEWS and "proposed" in args:
             raise ValueError("Представление не принимает предполагаемую отметку")
-        if {"case", "section"} & args.keys() and op != "report":
+        if "decision" in args and not re.fullmatch(r"R\d+_Q\d+", args["decision"], re.I):
+            raise ValueError("Укажите полный код решения, например R1_Q2")
+        if "include_matrix" in args and (op != "action" or args.get("action") != "update"):
+            raise ValueError("Сводка матрицы доступна только для action update")
+        if {"detail", "max_tokens", "decision", "requirement"} & args.keys() and op != "matrix":
+            raise ValueError("Укажите detail, max_tokens, decision и requirement только для matrix")
+        if ("section" in args and op != "report") or ("case" in args and op not in ("matrix", "report")):
             raise ValueError("Отбор результатов доступен только для report")
         if {"session", "recipient", "previous"} & args.keys() and not (
             op in ("context", "handoff") or (op == "action" and args.get("action") in ("implement", "verify", "finish"))
@@ -359,6 +372,8 @@ def validate(name, args):
             and args.get("action") != "implement"
         ):
             raise ValueError("Номер допустим при проверке исполнения")
+    if args.get("lookup") and args.get("source", "planning") != "planning":
+        raise ValueError("lookup доступен только в planning")
     if args.get("source") == "guide" and (
         args.get("action") not in GUIDES
         or {"change", "paths", "full", "history", "version", "defer_evidence", "include_evidence"} & args.keys()

@@ -93,6 +93,61 @@ The service MUST retry safely.
         self.tasks.write_text(self.tasks.read_text().replace("spydell-qa", "spydell-implement"))
         self.assertFalse(self.view(action="verify")["complete"])
 
+    def test_scoped_matrix_and_origin_diff(self):
+        from spydell.artifacts import compare_matrix, markdown
+
+        path = self.root / "docs/.spydell/topic/map.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("### R1_Q1\n**Ответ владельца.** Да.")
+        self.write("proposal.md", "[Map](../../../docs/.spydell/topic/map.md)")
+        self.matrix.write_text("""| Requirement | Scenario | Test | Tasks | Источник | Automation plan |
+|---|---|---|---|---|---|
+| Orders | Retry | retry | 1.1 | R1_Q1 | later |
+| Orders | Reject | expired | 1.10 | R15 / Q26 | later |
+""")
+        before = self.view("matrix", task=None)
+        self.assertIn("R1_Q1", markdown(before))
+        self.assertEqual(before["unmapped_columns"], ["automation plan"])
+        self.assertEqual(before["rows"][1]["origin_refs"][0]["resolution"], "unresolved")
+        chosen = self.view("matrix", task=None, requirement="Orders", decision="R1_Q1", case="retry")
+        self.assertEqual(len(chosen["rows"]), 1)
+        row = chosen["rows"][0]
+        self.assertEqual(row["origin_refs"][0]["target"], "docs/.spydell/topic/map.md:1")
+        self.assertEqual(row["source"], "acceptance/spec-matrix.md:3")
+        self.assertEqual(chosen["impact"]["implemented_by"], ["1.1"])
+        self.assertEqual(chosen["impact"]["checked_by"], ["retry"])
+        self.assertEqual(self.view("matrix", case="expired", task=None)["impact"]["depends_on"], {"1.10": ["1.1"]})
+        self.assertFalse(self.view("matrix", decision="R1_Q10", task=None)["rows"])
+        with self.assertRaises(ValueError):
+            compare_matrix(chosen, before)
+        self.matrix.write_text(self.matrix.read_text().replace("R1_Q1", "—"))
+        diff = compare_matrix(before, self.view("matrix", task=None))
+        self.assertTrue(diff["origins_removed"])
+        self.assertFalse(diff["removed"])
+        self.assertFalse(diff["unchanged"])
+
+    def test_criterion_excludes_only_following_resource_marker(self):
+        self.spec.write_text(self.spec.read_text().replace("#### Scenario: Reject",
+            "<!-- spydell:resource:" + "a"*64 + ":REQ2 -->\n### Requirement: REQ2\nRule\n#### Scenario: Reject"))
+        self.matrix.write_text(self.matrix.read_text().replace("Orders | Reject", "REQ2 | Reject"))
+        self.assertNotIn("REQ2", self.view()["rows"][0]["criteria"])
+
+    def test_requirements_supply_only_explicit_origins(self):
+        path = self.root / "docs/.spydell/topic/map.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("### R1_Q1\n**Ответ владельца.** Да.")
+        self.write("proposal.md", "[One](../../../docs/.spydell/topic/map.md#r1_q1)\n"
+                                  "[Two](../../../docs/.spydell/other/map.md#r2_q2)")
+        self.spec.write_text(self.spec.read_text().replace("The service", "По R1_Q1 и R9_Q9. The service"))
+        result = self.view("matrix", task=None, decision="R1_Q1")
+        self.assertEqual(len(result["rows"]), 2)
+        first, other = result["rows"][0]["origin_refs"]
+        self.assertEqual(first["level"], "requirement")
+        self.assertEqual(first["resolution"], "resolved")
+        self.assertEqual(other["resolution"], "ambiguous")
+        path.unlink()
+        self.assertEqual(self.view("matrix", task=None)["rows"][0]["origin_refs"][0]["resolution"], "unresolved")
+
     def test_build_and_plan(self):
         self.assertEqual(self.rev, revision(self.directory))
         self.assertEqual(evidence(self.directory, self.rev, "B7"), [])
@@ -958,7 +1013,9 @@ The service MUST retry safely.
             ("context", {}),
             ("handoff", {"task": "../bad"}),
             ("report", {"proposed": "1"}),
-            ("matrix", {"case": "Q01"}),
+            ("matrix", {"section": "qa"}),
+            ("matrix", {"decision": "Q01"}),
+            ("action", {"action": "verify", "include_matrix": True}),
             ("matrix", {"build": "abc"}),
             ("report", {"session": "x"}),
             ("context", {"task": "1.1", "previous": "old"}),

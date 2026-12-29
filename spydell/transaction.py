@@ -11,6 +11,7 @@ import tempfile
 from .storage import _atomic, _exchange, _lock_folder, _regular, _sync, project_lock
 from .state import StateError
 from .workspace import checkout, guard
+from .events import PATH as EVENT_PATH, decode as decode_event
 
 JOURNAL = '.transaction.json'
 LIMIT = 16_000_000
@@ -33,7 +34,10 @@ def writing(root):
 def _document(root, name, seen, creating=False, *, allow_plan=True):
     plan = allow_plan and isinstance(name, str) and re.fullmatch(
         r'openspec/changes/(?!archive/)[a-zA-Z0-9][a-zA-Z0-9_.-]*/acceptance/testing\.yaml', name)
-    if not plan and (creating or not isinstance(name, str) or not name.endswith('.md')
+    event = allow_plan and creating and isinstance(name, str) and EVENT_PATH.fullmatch(name)
+    if event and any((p / ".git").exists() for p in (root / name).parents if p != root and root in p.parents):
+        raise StateError("Событие внутри другого репозитория")
+    if not event and not plan and (creating or not isinstance(name, str) or not name.endswith('.md')
                      or not (name.startswith(('openspec/', 'docs/')) or name == 'README.md')):
         raise StateError('Транзакция доступна только для документов проекта')
     path = root / name
@@ -100,7 +104,7 @@ def commit_or_rollback(root, changes):
     return commit(root, changes, rollback=True)
 
 
-def commit(root, changes, *, rollback=False):
+def commit(root, changes, *, rollback=False, expected_checkout=None):
     """Apply UTF-8 edits and optional creation of a testing plan; caller owns .resources.lock throughout."""
     folder = _lock_folder(root)
     pending(folder)
@@ -112,11 +116,15 @@ def commit(root, changes, *, rollback=False):
         path = _document(root, name, seen, old is None)
         if (path.read_bytes() if path.exists() else None) != old or not isinstance(new, str):
             raise StateError('Документ изменился во время подготовки')
+        if EVENT_PATH.fullmatch(name):
+            decode_event(name, new.encode())
         rows.append({'path': name, 'before': None if old is None else base64.b64encode(old).decode(),
                      'before_sha256': _checksum(old), 'after_sha256': _checksum(new.encode()),
                      'after': base64.b64encode(new.encode()).decode()})
     guard(root, locked=True, writing=True)
     scope = checkout(root, revision=True)
+    if expected_checkout is not None and scope != expected_checkout:
+        raise StateError("Ветка или ревизия изменились")
     payload = json.dumps({'format': 'spydell-transaction/v4', 'checkout': scope,
                           'rows': rows}, ensure_ascii=False).encode()
     if len(payload) > LIMIT:
@@ -195,6 +203,8 @@ def _recover_locked(root, folder, *, expected=None):
             path = _document(root, name, seen, creating, allow_plan=current)
             before = None if creating else base64.b64decode(row['before'], validate=True)
             after = base64.b64decode(row['after'], validate=True)
+            if EVENT_PATH.fullmatch(name):
+                decode_event(name, after)
             if current and (_checksum(before) != row['before_sha256'] or _checksum(after) != row['after_sha256']):
                 raise ValueError()
             if before is not None:

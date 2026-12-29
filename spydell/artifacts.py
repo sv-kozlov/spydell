@@ -1,101 +1,8 @@
 """Derived views. OpenSpec and the original evidence remain authoritative."""
 
-from collections import Counter
-
-from . import trace
+from . import origins, trace
+from .knowledge import matrix, compare_matrix, compact
 from .acceptance import analysis_for, reader_for
-
-
-def matrix(directory, task_ids, *, index=None):
-    """Retain unresolved scenarios as draft rows, never invent a test or a mapping."""
-    index = index or trace.Trace(directory)
-    links, structural = index.coverage
-    issues = list(structural)
-    rows = []
-    for item in sorted(links, key=lambda x: (x.path, x.line)):
-        for location, data in links[item] or [(None, {})]:
-            test = trace.test_name(data)
-            checks, notes = index.checks(test) if test else ({}, [])
-            raw = data.get("tasks", "").strip()
-            numbers = [n.strip() for n in raw.split(",")] if raw else []
-            source = "acceptance/" + location if location else item.location
-            if task_ids and location and "tasks" not in data:
-                issues.append(f"{source} — не распознан столбец Tasks в матрице")
-            if task_ids and not numbers:
-                issues.append(f"{source} — нет связи с задачей")
-            if len(set(numbers)) != len(numbers) or any(
-                n not in task_ids for n in numbers
-            ):
-                issues.append(f"{source} — проверить номера задач «{raw}»")
-            rows.append(
-                {
-                    **({"profile": data["profile"]} if "profile" in data else {}),
-                    "path": item.path,
-                    "requirement": item.requirement,
-                    "scenario": item.title,
-                    "spec": item.location,
-                    "source": source,
-                    "tasks": numbers,
-                    "test": test,
-                    "checks": list(checks),
-                    "qa_cases": [case for case in checks if index.qa_targets.get(case) == item],
-                    "unresolved": list(notes),
-                    "implementation": data.get("implementation", ""),
-                }
-            )
-    return rows, issues
-
-
-def _matrix_links(snapshot):
-    """Keep row multiplicity and task/check groupings. Ignore presentation and line numbers."""
-    if (not isinstance(snapshot, dict) or snapshot.get("operation") != "matrix"
-            or snapshot.get("scope") != "change" or not isinstance(snapshot.get("rows"), list)
-            or not isinstance(snapshot.get("issues"), list)
-            or not isinstance(snapshot.get("unlinked_qa_cases"), list)
-            or not all(isinstance(case, str) for case in snapshot["unlinked_qa_cases"])
-            or not all(isinstance(snapshot.get(k), str) and snapshot[k].strip()
-                       for k in ("revision", "change", "planning"))):
-        raise ValueError("Нужен полный JSON из check matrix без --task")
-    links = Counter()
-    for row in snapshot["rows"]:
-        if (not isinstance(row, dict)
-                or not all(isinstance(row.get(k), str) for k in ("path", "requirement", "scenario"))
-                or not all(isinstance(row.get(k), list) and all(isinstance(v, str) for v in row[k])
-                           for k in ("checks", "tasks", "unresolved", "qa_cases"))):
-            raise ValueError("Некорректная строка матрицы")
-        links[(row["path"], row["requirement"], row["scenario"],
-               tuple(sorted(row["checks"])), tuple(sorted(row["tasks"])), tuple(sorted(row["qa_cases"])))] += 1
-    return links
-
-
-def compare_matrix(before, after):
-    """Compare coverage links only. No test result or acceptance carries over."""
-    old, new = _matrix_links(before), _matrix_links(after)
-    if before["change"] != after["change"]:
-        raise ValueError("Матрицы относятся к разным пакетам")
-    if before["planning"] != after["planning"]:
-        raise ValueError("Матрицы относятся к разным корням планирования")
-
-    def differences(delta):
-        return [dict(path=path, requirement=requirement, scenario=scenario, checks=list(checks),
-                     tasks=list(tasks), qa_cases=list(qa_cases))
-                for path, requirement, scenario, checks, tasks, qa_cases in sorted(delta.elements())]
-
-    def gaps(snapshot):
-        issues = list(snapshot["issues"])
-        issues.extend(f"qa-plan.md — нет связи {case} с матрицей" for case in snapshot["unlinked_qa_cases"])
-        if snapshot.get("complete") is not True and not issues:
-            issues.append("Не подтверждена полнота матрицы")
-        for row in snapshot["rows"]:
-            if row["unresolved"] or not row["checks"] or not row["tasks"]:
-                issues.append(f"{row['path']} — неполная связь для «{row['scenario']}»")
-        return issues
-
-    previous, current = gaps(before), gaps(after)
-    return dict(change=after["change"], before_revision=before["revision"], revision=after["revision"],
-                removed=differences(old - new), added=differences(new - old),
-                before_issues=previous, issues=current, authorized=False,
-                unchanged=bool(old) and old == new and not previous and not current)
 
 
 def report(directory, revision, rows, selected, build=None, case=None, section=None, *, index=None):
@@ -187,6 +94,7 @@ def markdown(view):
     lines = [f"# {kind} · {view['change']}", ""]
     lines += ["- " + _cell(s) for s in view["issues"] + view.get("evidence_issues", [])]
     if kind == "matrix":
+        with_source = any("origin" in r for r in view["rows"])
         with_profile = any("profile" in r for r in view["rows"])
         lines += [
             "",
@@ -199,6 +107,7 @@ def markdown(view):
                     "Test",
                     "Tasks",
                     *(["Profile"] if with_profile else []),
+                    *(["Source"] if with_source else []),
                 ],
                 (
                     (
@@ -209,6 +118,7 @@ def markdown(view):
                         r["test"] or "TODO",
                         ", ".join(r["tasks"]),
                         *([r.get("profile", "")] if with_profile else []),
+                        *([r.get("origin", "")] if with_source else []),
                     )
                     for r in view["rows"]
                 ),
@@ -273,6 +183,13 @@ def _rules(project, issues):
 
 def _body(lines, headings, offset):
     end = next((n - 1 for n in headings if n > offset), len(lines))
+    if end < len(lines) and end > offset:
+        from .domain import MARK, REQ
+
+        following = REQ.match(lines[end])
+        marker = MARK.fullmatch(lines[end - 1].strip())
+        if following and marker and marker[2] == following[1] + following[2]:
+            end -= 1
     return "\n".join(lines[offset:end]).strip()
 
 
@@ -477,6 +394,10 @@ def derive(
     *,
     task=None,
     case=None,
+    decision=None,
+    requirement=None,
+    detail=None,
+    max_tokens=None,
     section=None,
     build=None,
     session=None,
@@ -528,7 +449,23 @@ def derive(
         if task is None:
             linked = {case for row in rows for case in row["qa_cases"]}
             view["unlinked_qa_cases"] = sorted(analysis.index.qa_targets.keys() - linked)
+        extra = sorted({column for _, data in analysis.index.rows([]) for column in data} - origins.COLUMNS)
+        if extra:
+            view["unmapped_columns"] = extra
+        origins.requirement_origins(project, analysis.index, selected)
+        if decision or requirement or case:
+            view["scope"] = "selection"
+            view["filters"] = {k: v for k, v in dict(task=task, decision=decision,
+                               requirement=requirement, case=case).items() if v}
+            selected = list(origins.select(selected, decision, requirement, case))
+            if not selected:
+                issues.append("Нет строк матрицы по заданным фильтрам")
+        if any(row.get("origin_refs") for row in selected):
+            origins.resolve(project, analysis.index, selected)
+        if view["scope"] != "change":
+            view["impact"] = origins.impact(selected, graph["dependencies"])
         view["rows"] = selected
+        compact(view, graph["dependencies"], detail, max_tokens)
     else:
         proof = report(directory, version, rows, selected, build, case, section, index=analysis.index)
         if operation == "report":

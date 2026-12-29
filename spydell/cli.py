@@ -70,7 +70,16 @@ def parser():
     commands = cli.add_subparsers(dest="command", required=True)
     from .experience.cli import configure as configure_experience
     from .review import configure
+    from . import history_cli
+    history_cli.configure(commands)
 
+    for operation in ("diff", "knowledge"):
+        cmd = commands.add_parser(operation, help="Compare Git planning documents" if operation == "diff"
+                                  else "Derive a project report from planning documents")
+        cmd.add_argument("--change", required=operation == "knowledge")
+        cmd.add_argument("--markdown", action="store_true")
+        if operation == "diff":
+            cmd.add_argument("--base", default="HEAD", help="Compare from the common ancestor with HEAD")
     dashboard = commands.add_parser("dashboard", help="Open the live project dashboard in a browser")
     dashboard.add_argument("--port", type=int, default=0, help="Local port (default: an available port)")
     dashboard.add_argument("--no-open", action="store_true", help="Start the server and print its URL without opening a browser")
@@ -285,6 +294,8 @@ def main():
         if command == "experience":
             from .experience.cli import run
 
+            if args["action"] == "benchmark" and args["execute"] and not args["expected"]:
+                raise ValueError("Сначала выполните предпросмотр и передайте --expected MANIFEST")
             print(encode(run(**args)))
             return 0
         if command == "validate":
@@ -312,6 +323,20 @@ def main():
         reader = Reader(
             Project(args.pop("root"), args.pop("planning_root"), args.pop("store"))
         )
+        if command in ("history", "commit"):
+            from .history_cli import execute
+            result = execute(reader.project, **args)
+            print("\n".join(result["lines"]) if command == "commit" else encode(result))
+            return 0 if result.get("complete", True) else 1
+        if command in ("diff", "knowledge"):
+            from . import semantic
+            if reader.project.store:
+                raise ValueError("Укажите рабочую копию Git через --planning-root")
+            root = reader.project.planning
+            render = args.pop("markdown")
+            result = semantic.compare(root, **args) if command == "diff" else semantic.report(root, **args)
+            print(semantic.markdown(result) if render else encode(result))
+            return 0
         handler = command.replace("-", "_")
         if handler in WORKFLOW:
             from .formats import decode_json
@@ -473,8 +498,10 @@ def main():
                 raise ValueError("--answer допустим только для question_plan")
             render = args.pop("markdown", False)
             baseline = args.pop("compare_matrix", None)
-            if baseline and (args.get("operation") != "matrix" or "task" in args or "brief" in args):
-                raise ValueError("--compare-matrix требует check matrix без --task и --brief")
+            if (baseline or render) and ("max_tokens" in args or args.get("detail") == "summary"):
+                raise ValueError("Для сравнения и Markdown нужны полные строки")
+            if baseline and (args.get("operation") != "matrix" or {"task", "brief", "requirement", "decision", "case"} & args.keys()):
+                raise ValueError("--compare-matrix требует check matrix без фильтров")
             pi = args.pop("pi", False)
             pi_files = args.pop("pi_files", None)
             delegate = args.pop("delegate", False)
@@ -488,6 +515,11 @@ def main():
             if render and args.get("operation") not in ("matrix", "report", "next"):
                 raise ValueError("--markdown допустим для next, matrix и report")
             data = reader.call("ask" if command == "ask" else "execute", args)
+            if data.get("operation") == "matrix" and data.get("scope") == "change":
+                from .identities import _lineage
+                roots, path = _lineage(reader.project.planning)
+                if roots and path:
+                    data["git"] = dict(roots=roots, path=path)
             if baseline:
                 from .artifacts import compare_matrix
 

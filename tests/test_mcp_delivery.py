@@ -68,6 +68,15 @@ class Delivery(unittest.TestCase):
         self.assertNotIn("spydell/hints", text)
         return json.loads(text.split("Поручение Spydell:\n")[1])
 
+    def test_inspect_examples_follow_assignment(self):
+        first = self.send(self.anna, "verify", "inspect")
+        self.assertEqual(keys(first), ["report", "matrix", "action"])
+        self.assertEqual(first["hints"][1]["arguments"], {"change": "records", "task": "1.1"})
+        self.assertEqual(first["hints"][2]["arguments"], {"change": "records", "action": "verify"})
+        second = self.send(self.anna, "verify", "inspect", build="B7")
+        self.assertEqual(keys(second), ["summary"])
+        self.assertEqual(second["hints"][0]["arguments"], {"change": "records", "build": "B7"})
+
     def page(self, **args):
         query = {"source": "catalog", **args}
         result = discover(query, self.policy.allowed, [self.policy.version, "page-session"])

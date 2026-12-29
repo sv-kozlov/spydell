@@ -25,7 +25,7 @@ def step_for(action, step=None):
     return action if matches else None
 
 
-def attach(result, target, policy, delivery=None, *, blocked=None, restore=False):
+def attach(result, target, policy, delivery=None, *, blocked=None, restore=False, assignment=None):
     """Use blocked=False for success or the one relevant key for an obstacle."""
     if not target or blocked is False:
         return result
@@ -38,7 +38,18 @@ def attach(result, target, policy, delivery=None, *, blocked=None, restore=False
     for key in STEPS[target]:
         if blocked is not None and key != blocked:
             continue
+        if assignment and key == "summary" and not assignment.get("build"):
+            continue
         hint = row(key, policy.allowed)
+        if assignment and key in ("action", "matrix", "report", "summary", "coverage", "dependencies", "readiness"):
+            fields = REGISTRY[key].schema["properties"]
+            args = {k: assignment[k] for k in ("change", "task", "build", "action")
+                    if k in fields and assignment.get(k)}
+            if key == "action" and args.get("action") != "implement":
+                args.pop("task", None)
+            if not policy.allowed(key, args):
+                continue
+            hint["arguments"] = args
         # No suite/environment grant can be inferred from a step alone.
         if not hint.get("restricted") and "requires" not in hint:
             available[key] = hint

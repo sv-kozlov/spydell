@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 import subprocess
 from functools import partial
 from itertools import groupby
@@ -26,6 +27,7 @@ from .replay import (
     prepare_versions,
     request,
     snapshot,
+    verify_write,
 )
 
 SOURCE = HERE.parents[1]
@@ -178,6 +180,21 @@ async def check_removed(client, call, row, variables, root, home, removed):
     removed.add(name)
 
 
+def candidate_effect(command, root, key, result, variables):
+    if key != "bundle_create":
+        return verify_write(command, root, key, result, variables)
+    requirement, task, qa = result["resources"]
+    stable = requirement["scenario_id"]
+    check(re.fullmatch(r"SC-[0-9a-f]{16}", stable), stable)
+    for resource in (requirement, task, qa):
+        check(resource["id"] in (root / resource["path"]).read_text(), key)
+    title = f"{stable} New scenario"
+    check(f"#### Scenario: {title}" in (root / requirement["path"]).read_text(), key)
+    check(f"| {title} |" in (root / qa["path"]).read_text(), key)
+    matrix = root / "openspec/changes/demo/acceptance/spec-matrix.md"
+    check(f"| core | T10 New result | {title} | — | Q13 | 1.9 |" in matrix.read_text(), key)
+
+
 async def collection(keys, *, full=False):
     removed = set()
     builds = set()
@@ -214,6 +231,7 @@ async def collection(keys, *, full=False):
                         row,
                         variables,
                         error_matches=error_matches,
+                        verify_effect=candidate_effect,
                     )
 
     if full:

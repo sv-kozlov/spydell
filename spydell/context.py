@@ -333,7 +333,10 @@ class Answers:
                 if not space:
                     break
                 fragment = text[start : start + space]
-                result["hits"].append(dict(hit, text=fragment, offset=start))
+                page_hit = dict(hit, text=fragment, offset=start)
+                if fragment != text:
+                    page_hit.pop("decision", None)
+                result["hits"].append(page_hit)
                 space -= len(fragment)
                 start = 0
             next_offset = offset + limit - space

@@ -134,11 +134,20 @@ Spydell отдельно отслеживает [подтверждение ре
 Локальная утилита читает документы и проверяет зависимости. Она запускает [разрешённые наборы тестов](docs/testing-permission.md) и принимает результаты из CI.
 17 навыков подсказывают агенту порядок работы. У сервера [четыре инструмента MCP](docs/reader.md#mcp). `ask` ищет материалы и команды для текущего шага, `execute` выполняет одну операцию, `show_interview` показывает вопросы с графикой, а `test_run` запускает разрешённые наборы тестов. [Интервьюер](skills/spydell-interviewer/references/card.md) использует стандартные вопросы клиента. Карточка Spydell показывает по одному вопросу. К вопросу и вариантам ответа можно добавить изображение PNG или JPEG, линейный график, столбчатую диаграмму или схему. Для выбора нажмите на строку, иллюстрацию или соответствующую цифру. Можно ввести свой ответ. Перед отправкой можно проверить ответы. По умолчанию проект доступен только для чтения. Владелец может один раз подтвердить [полный доступ](docs/mcp-access.md) в чате или через CLI. Он действует во всех сессиях этого проекта до отзыва. В каталоге проекта команда `spydell mcp-access mode full` открывает доступ, а `spydell mcp-access mode read_only` отзывает его. Перед выдачей сводки `summary` проверяет совместимость сборки и навыка приёмки так же, как `verify`. Если задачу блокируют зависимости, `readiness` подсказывает, какую задачу завершить первой. Приёмка MCP проходит в Codex.
 
+[Каталог MCP](docs/reader.md#mcp) ищет команды по цели на русском и английском языках. Передайте имя пакета OpenSpec в `change`, чтобы увидеть его в примере. Для [совместного создания записей](docs/reader.md#bundle-preflight) есть `bundle.create`.
+
 | Команда из корня проекта | Результат |
 | --- | --- |
 | `spydell check next` | [Следующая задача](docs/reader.md#очередь-проекта) или черновик очереди, если приоритетов пока нет |
 | `spydell migrate` | [Предпросмотр английских имён полей](docs/reader.md#миграция-служебных-полей) в рабочих планах и картах. Для записи добавьте `--apply`. Если план изменился, проверьте актуальность прежнего ревью |
-| `spydell dashboard` | [Живой дашборд](docs/reader.md#живой-дашборд) с деревом проекта, документами и схемами в браузере |
+| `spydell dashboard` или MCP `dashboard.open` | Открывает [живой дашборд](docs/reader.md#живой-дашборд) в браузере. Для MCP нужно [локальное разрешение](docs/mcp-access.md) |
+| `spydell diff --base origin/main` | [Изменения и затронутые проверки](docs/reader.md#semantic-diff) от общей базы до рабочей копии |
+| `spydell knowledge --change retry-save --markdown` | Сводка по документам Git без запуска OpenSpec |
+| `spydell history list --change retry-save` | [История значимых событий](docs/reader.md#history). Флаг `--navigate` добавляет поиск маяков в коммитах. Для записи через MCP нужно право на `history.record` |
+| `spydell history merge --right feature` | Проверка конкурирующих замен и конфликтов ID в двух ветках |
+| `spydell check matrix --change retry-save --decision R1_Q2` | [Затронутые задачи и проверки](docs/reader.md#matrix-impact) |
+| `spydell check action --change retry-save --action update --include-matrix` | Состояние пакета и замечания матрицы за одно чтение |
+| `spydell experience benchmark --change retry-save --question "Чем проверяется задача 1.1?"` | Предпросмотр [сравнения с плагином и без него](docs/experience.md#эффективность-на-своих-задачах). Укажите `--model MODEL`. После просмотра добавьте `--expected HASH --run` |
 | `spydell check matrix --change retry-save --markdown` | Связывает сценарии с задачами, тестами и карточками QA |
 | `spydell check matrix --change retry-save --compare-matrix before.json` | [Сравнивает связи](docs/reader.md#matrix-comparison) с прежней выгрузкой |
 | `spydell doctor --bundle` | [Проверяет историю и лимиты](docs/reader.md#bundle-preflight) до подготовки набора связанных записей |
@@ -147,6 +156,8 @@ Spydell отдельно отслеживает [подтверждение ре
 | `spydell check action --action verify --change retry-save --build build-18` | Отдельно показывает корректность плана и пробелы в доказательствах для этой сборки |
 
 В примерах `retry-save` — имя изменения в OpenSpec, `build-18` — номер сборки. Подставьте свои значения.
+
+[Q80](docs/.spydell/agent-workflow/compact-mcp-interface/measurement.md#q80-luna) сравнивает расход токенов двух версий MCP на восьми задачах. Для сравнения на своих задачах с плагином и без него используйте `experience benchmark`.
 
 ## Специалисты
 
@@ -179,7 +190,7 @@ Spydell отдельно отслеживает [подтверждение ре
 | Основные навыки | Ведение проекта [`spydell`](skills/spydell/SKILL.md) · Спецификации [`spydell-spec`](skills/spydell-spec/SKILL.md) · Планирование [`spydell-plan`](skills/spydell-plan/SKILL.md) · Реализация [`spydell-implement`](skills/spydell-implement/SKILL.md) · Приёмка [`spydell-verify`](skills/spydell-verify/SKILL.md) |
 | Схемы и шаблоны OpenSpec | [Устройство проекта](docs/spydell-openspec-setup.md) · [Схемы](openspec/schemas) · [Установщик](install.py) |
 | Утилита и плагины | [CLI и MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
-| Разработка и проверка | [Инженерный справочник](skills/spydell/references/engineering.md) · [Выбор тестов](skills/spydell/references/test-strategy.md) · [Внешнее ревью](docs/review.md) · [Анализ опыта](docs/experience.md) |
+| Разработка и проверка | [Инженерный справочник](skills/spydell/references/engineering.md) · [Выбор тестов](skills/spydell/references/test-strategy.md) · [Внешнее ревью](docs/review.md) · [Анализ опыта](docs/experience.md) · [Исследование работы агента](docs/.spydell/agent-workflow/agent-ergonomics.md) |
 | Ретроспективы | [Уроки и предложения по улучшению](docs/.spydell/spydell-lessons.md) |
 | Пользовательские пути | [Ведение CJM](skills/spydell/references/journeys.md) · [Шаблон пути](skills/spydell/assets/journey-template.md) · Запрос «шаблон CJM» в поиске по справочникам |
 | Методы и источники | [Прикладные методы](skills/spydell/references/methods/index.md) · [Навыки Мэтта Покока](https://github.com/mattpocock/skills) · [Авторы и лицензии](NOTICE.md) |

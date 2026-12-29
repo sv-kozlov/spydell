@@ -422,6 +422,12 @@ def check_qa(path, issues):
             issue(issues, "qa.evidence", f"Кейс {case} пройден без доказательства", str(path))
 
 
+def _scenario_key(title):
+    # This validator also runs standalone without the Python package.
+    match = re.match(r"^(SC-[a-zA-Z0-9][a-zA-Z0-9_.-]*)(?=\s|$)", title or "")
+    return match[1] if match else title
+
+
 def check_trace(change, issues):
     requirements, scenarios, pairs = set(), set(), set()
     for spec in sorted((change / "specs").rglob("*.md")):
@@ -433,8 +439,11 @@ def check_trace(change, issues):
                 requirement = line.split(":", 1)[1].strip()
                 requirements.add(requirement)
             elif line.startswith("#### Scenario:") and not removed:
-                scenarios.add(line.split(":", 1)[1].strip())
-                pairs.add((requirement, line.split(":", 1)[1].strip()))
+                name = _scenario_key(line.split(":", 1)[1].strip())
+                if name.startswith("SC-") and name in scenarios:
+                    issue(issues, "trace.scenario", f"Повтор ID сценария {name}", str(spec))
+                scenarios.add(name)
+                pairs.add((requirement, name))
     matrix_path = change / "acceptance/spec-matrix.md"
     if not matrix_path.exists():
         issue(issues, "trace.matrix", "Нет acceptance/spec-matrix.md", str(change))
@@ -444,7 +453,7 @@ def check_trace(change, issues):
     covered = {column(row, "requirement") for row in matrix}
     for name in sorted(requirements - covered):
         issue(issues, "trace.uncovered", f"Requirement «{name}» нет в spec-matrix", str(matrix_path))
-    matrix_pairs = {(column(row, "requirement"), column(row, "scenario")) for row in matrix}
+    matrix_pairs = {(column(row, "requirement"), _scenario_key(column(row, "scenario"))) for row in matrix}
     for requirement, name in sorted(pairs - matrix_pairs):
         issue(issues, "trace.scenario-uncovered", f"Scenario «{name}» требования «{requirement}» нет в spec-matrix",
               str(matrix_path))
@@ -461,7 +470,7 @@ def check_trace(change, issues):
         sources.append((plan_path, normalized_rows(plan_path.read_text(encoding="utf-8"))))
     for source, rows in sources:
         for row in rows:
-            name = column(row, "scenario")
+            name = _scenario_key(column(row, "scenario"))
             if name and name not in scenarios:
                 issue(issues, "trace.scenario", f"Неизвестный Scenario «{name}»", str(source))
 

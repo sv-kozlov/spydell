@@ -11,10 +11,7 @@ from .storage import _markdown_files, _regular
 from .transaction import commit, writing
 from .state import StateError, identifier
 
-MARK = re.compile(r'<!-- spydell:resource:([0-9a-f]{64}):([A-Za-z0-9.-]+) -->')
-TASK = re.compile(r'^\s*(?:[-*+]|\d{1,9}[.)])\s*\[(?:\s*[^\]\s]?\s*\](?![([])|\s+\])\s*(\d+(?:\.\d+)*)(?=\s|$)')
-REQ = re.compile(r'^### Requirement:\s*([A-Za-z]+)(\d+)\b')
-QA = re.compile(r'^\|\s*(Q(?:A-)?\d+)\s*\|', re.I)
+from .domain import MARK, TASK, REQ, QA, scenario_id
 
 
 def _text(value, label, *, one_line=True):
@@ -181,6 +178,13 @@ def write(project, change, resource, *, identity_resource=None):
             if not isinstance(scenario, dict) or set(scenario) != {'title', 'when', 'then'}:
                 raise StateError('Нужны title, when и then сценария')
             stitle, when, then = (_text(scenario[k], k) for k in ('title', 'when', 'then'))
+            stable = scenario_id(stitle) or "SC-" + key[:16]
+            if any(scenario_id(line.removeprefix("#### Scenario:").strip()) == stable
+                   for source in history for _, line in trace._lines(source)
+                   if line.startswith("#### Scenario:")):
+                raise StateError("Повтор ID сценария")
+            if not scenario_id(stitle):
+                stitle = stable + " " + stitle
             prefixes = {m[1].upper() for _, line in trace._lines(path) if (m := REQ.match(line))}
             if len(prefixes) > 1:
                 raise StateError('В спецификации несколько префиксов требований')
@@ -239,4 +243,5 @@ def write(project, change, resource, *, identity_resource=None):
         commit(root, [(path_name, original, updated)])
         return {'id': code, 'path': path_name, 'link': f'{path_name}#{anchor}', 'created': True,
                 'complete': not issues, 'issues': issues,
+                **({'scenario_id': stable} if kind == 'requirement' else {}),
                 **({'initialization': initialization} if initialization else {})}

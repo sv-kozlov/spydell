@@ -383,6 +383,11 @@ def visibility(policy, key, args):
     if not policy.restricted or key in ("catalog", "test_run", "show_interview"):
         return "full"
     denied = policy.deny
+    if key == "action" and args.get("include_matrix") and "matrix" in denied:
+        return "deny"
+    if key in ("dashboard.open", "history.query", "history.record", "git.diff", "knowledge"):
+        # The live dashboard combines project documents, checks and usage.
+        return "deny"
     if key == "task.complete" and denied & (_EVIDENCE | _DOCUMENTS | _AGGREGATES):
         return "deny"
     if key == "matrices.check" and denied & (_EVIDENCE | _DOCUMENTS | {"matrix", "coverage"}):

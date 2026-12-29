@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from .formats import decode_json
+from .domain import scenario_id
 
 EVIDENCE_SCOPE = (
     "Проверка полноты записей формальная. Содержание доказательств, "
@@ -118,6 +119,7 @@ def _visible_lines(
 def _scenarios(directory, issues, *, headings):
     # Keep every position until a row resolves uniquely, including within a file.
     by_title = defaultdict(list)
+    identities = set()
     for spec in sorted((directory / "specs").rglob("*.md")):
         path = spec.relative_to(directory).as_posix()
         removed = False
@@ -142,7 +144,12 @@ def _scenarios(directory, issues, *, headings):
                     issues.append(f"{path}:{line}: нет требования или имени сценария")
                     continue
                 empty = None
-                by_title[title].append(_Scenario(path, requirement, title, line))
+                stable = scenario_id(title)
+                if stable:
+                    if stable in identities:
+                        issues.append(f"{path}:{line}: повтор ID сценария {stable}")
+                    identities.add(stable)
+                by_title[stable or title].append(_Scenario(path, requirement, title, line))
         if empty:
             issues.append(empty)
     return by_title
@@ -150,6 +157,7 @@ def _scenarios(directory, issues, *, headings):
 
 # Normalize only header cells so IDs, user text, evidence and column order survive.
 _LEGACY_COLUMNS = {
+    "источник": "source", "основание": "source", "источники": "source",
     "сценарий": "scenario", "требование": "requirement", "возможность": "capability",
     "путь возможности": "capability path", "путь": "path", "задачи": "tasks",
     "где реализовано": "implementation", "тест": "test", "тест или qa": "test or qa",
@@ -210,7 +218,7 @@ def _resolve(row, by_title, location, issues, *, qa_targets=None):
         path = path.removeprefix("../")
     matches = [
         item
-        for item in by_title.get(title, ())
+        for item in by_title.get(scenario_id(title) or title, ())
         if (
             item.requirement == requirement
             or (qa_targets is not None and not requirement)

@@ -40,7 +40,7 @@ def _value(root, source, value):
         if any(links.occurrences(value)):
             raise ValueError("Ссылка должна занимать поле целиком")
         return value, []
-    if (match[4] or match[5] or match[6]) == "spydell:nav":
+    if (match[4] or match[5] or match[6]) in {"spydell:nav", "spydell:related_to"}:
         raise ValueError("Навигационную ссылку нельзя использовать как источник поля")
     destination = match[2] or match[3]
     name, separator, fragment = destination.partition("#")

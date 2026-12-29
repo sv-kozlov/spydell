@@ -26,6 +26,7 @@ class Reader:
         self.project = project
         self.answers = Answers()
         self.indexes = {}
+        self.dashboard = None
         self.checkout = None
         from uuid import uuid4
         self.page_scope = uuid4().hex
@@ -322,6 +323,17 @@ class Reader:
             from .agents import policy
 
             result = self._action(state, change, action, task, proposed, build, selection, options, analysis=analysis)
+            if options.get("include_matrix"):
+                from .artifacts import derive
+
+                matrix = derive(self.project, state, "matrix", analysis=analysis)
+                result["matrix_info"] = dict(
+                    row_count=len(matrix["rows"]), issue_count=len(matrix["issues"]),
+                    complete=matrix["complete"], issues=matrix["issues"],
+                    unlinked_qa_cases=matrix["unlinked_qa_cases"],
+                    unmapped_columns=matrix.get("unmapped_columns", []),
+                )
+                state.check_current()
             return dict(result, delegation=policy(self.project.root))
         if operation == "coverage":
             from .trace import EVIDENCE_SCOPE
@@ -384,6 +396,7 @@ class Reader:
         source="planning",
         defer_evidence=False,
         include_evidence=False,
+        lookup=False,
     ):
         project = self.project
         if source == "guide":
@@ -416,7 +429,7 @@ class Reader:
         if root not in self.indexes:
             self.indexes[root] = Index(root)
         result = self.indexes[root].search(
-            question, change=change, history=history, paths=paths, full=full,
+            question, change=change, history=history, paths=paths, full=full, lookup=lookup,
             defer_evidence=defer_evidence or (
                 action == "inspect" and not full and not include_evidence
             ),
@@ -490,7 +503,7 @@ class Reader:
             change or "-",
             action,
             question,
-            repr(paths),
+            repr((paths, lookup)),
             str(history),
             str(full),
             str(defer_evidence),
