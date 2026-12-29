@@ -35,6 +35,9 @@ def _explain(project, action, target, added):
         print(
             "Эта операция уже доступна или ограничена другими правилами. Сверьте список изменений."
         )
+    elif action == "mode" and target == "full":
+        print("Полный доступ к операциям execute действует только в этом проекте во всех сессиях до отзыва.")
+        print("Новые операции тоже будут доступны. Явные запреты и условия запуска тестов сохраняются.")
     elif action == "mode" and target == "read_only":
         print("Запись через execute будет приостановлена. Явные разрешения сохранятся.")
     print("yes — применить изменения, no — оставить права без изменений.")
@@ -68,6 +71,8 @@ def run(root, planning_root, store, action, target=None):
     changed = effective(future)
     print(f"Режим {policy.mode} → {future.mode}")
     print(f"Выбор {action} {target}")
+    if future.deny:
+        print("Явные запреты после изменения", _names(future.deny))
     print("Остаются разрешены", _names(current & changed))
     print("+", _names(changed - current))
     print("-", _names(current - changed))

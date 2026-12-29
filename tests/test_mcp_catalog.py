@@ -68,12 +68,14 @@ class Catalog(unittest.TestCase):
             self.lookup(stage="plan", limit=2, cursor=page["cursor"])
 
     def test_examples_reach_subject_handlers(self):
-        from spydell import api
+        from spydell import api, interview
         from tests.test_testing_publish import AcceptanceProject
 
         for key in REGISTRY:
             item = self.lookup(operation=key)
             _, entry, args = resolve(item["tool"], item["example"])
+            if key == interview.NAME:
+                self.assertEqual(interview.show(args).structuredContent["interview"], args)
             if entry.handler in api.SCHEMAS:
                 if entry.operation:
                     args["operation"] = entry.operation

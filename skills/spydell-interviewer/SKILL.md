@@ -30,7 +30,7 @@ Use the lead's current scope for a [progress update](../spydell-grilling/SKILL.m
    When asked to stop and summarize, give the requested summary and end without a next step, invitation or question. Preserve the person's certainty and corrections.
 4. Before recording and sending a visual, presentation plan or verbal equivalent, run a [separate presentation check](#check-the-presentation-before-sending). For questions, also run the [meaning check](#check-meaning-before-sending). Pass only the verified current block to Grilling under the [dialogue rules](../spydell/references/dialogue.md). The person interacts with one interviewer.
    Check the draft for [authorship and certainty signals](../spydell/references/dialogue.md#сигналы-в-черновике).
-5. To present a block in conversation and process the confirmed result, use the [interview card](references/card.md).
+5. Choose the [question interface](references/card.md) and process the participant's answer.
 
 For ambiguous rules, [test the rule](../spydell-grilling/SKILL.md#test-the-rule).
 Here is a decision question for an owner after a note's save confirmation was lost.

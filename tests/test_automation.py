@@ -143,7 +143,7 @@ class Integration(Sandbox):
 
 @unittest.skipUnless(shutil.which("openspec"), "requires OpenSpec")
 class WorkflowTransport(unittest.TestCase):
-    def test_one_session_separate_grants(self):
+    def test_one_project_grant_for_distinct_writes(self):
         import asyncio
         import os
         from mcp import ClientSession, StdioServerParameters, types
@@ -160,7 +160,7 @@ class WorkflowTransport(unittest.TestCase):
             requests.append(params.message)
             if len(requests) == 1:
                 return types.ElicitResult(action="decline")
-            return types.ElicitResult(action="accept", content={"confirm":True})
+            return types.ElicitResult(action="accept", content={"confirm_full":True})
 
         async def run():
             server = StdioServerParameters(command=sys.executable, cwd=str(ROOT),
@@ -201,7 +201,7 @@ class WorkflowTransport(unittest.TestCase):
                 applied = await call("resources.apply",dict(payload,expected=draft["revision"]))
                 self.assertTrue(applied["applied"])
                 self.assertIn("Measurements",fixture.tasks.read_text())
-                self.assertEqual(len(requests),3)
-                self.assertEqual(set(mcp_access.load(fixture.project).allow),{"task.complete","resources.apply"})
+                self.assertEqual(len(requests),2)
+                self.assertEqual(mcp_access.load(fixture.project).mode,"full")
 
         asyncio.run(run())

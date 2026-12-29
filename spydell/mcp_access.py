@@ -109,10 +109,9 @@ class Policy:
         effect = entry.access(args)
         if effect == "read":
             return True
-        return (
-            effect == "write"
-            and self.mode == "custom"
-            and self.allow.get(rule) == entry.version
+        return effect == "write" and (
+            self.mode == "full"
+            or (self.mode == "custom" and self.allow.get(rule) == entry.version)
         )
 
 
@@ -147,7 +146,9 @@ def preview(policy, action, target):
     if action == "allow":
         entry = REGISTRY[RULES[target]]
         allow[target] = entry.version
-        if entry.effect == "write" or target.startswith("resource_edit.update."):
+        if mode == "read_only" and (
+            entry.effect == "write" or target.startswith("resource_edit.update.")
+        ):
             mode = "custom"
     if action == "deny":
         deny = deny | {target}
@@ -162,7 +163,7 @@ def _parse(identity, raw, stamp):
         or type(data["version"]) is not int
         or data["version"] != 1
         or data["scope"] != identity
-        or data["mode"] not in ("custom", "read_only")
+        or data["mode"] not in ("custom", "read_only", "full")
     ):
         raise ValueError(_ERROR)
     allow, deny = data["allow"], data["deny"]

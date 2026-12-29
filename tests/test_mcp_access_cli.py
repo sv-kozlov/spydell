@@ -129,6 +129,35 @@ class OwnerCLI(unittest.TestCase):
         self.assertFalse(current.allowed("test.publish", {}))
         self.assertEqual(list(self.project.planning.iterdir()), [])
 
+    def test_full_is_local_reversible_and_keeps_exceptions(self):
+        self.assertNotEqual(self.call("mode", "full").returncode, 0)
+        self.dialog("mode", "full", answer="no", expected=1)
+        self.assertFalse(self.folder.exists())
+        self.dialog("allow", "test.record")
+        self.dialog("deny", "resource_edit.update.task")
+        preview = self.dialog("mode", "full")
+        self.assertIn("custom → full", preview)
+        self.assertIn("во всех сессиях", preview)
+        self.assertIn("Режим full", self.call("show").stdout)
+        policy = mcp_access.load(self.project)
+        self.assertTrue(policy.allowed("move.apply", {}))
+        self.assertFalse(policy.allowed("task.complete", {}))
+        self.assertFalse(policy.allowed("unknown", {}))
+        self.assertFalse(policy.allowed("resource_edit", {"resource": {"mode": "bad", "kind": "qa"}}))
+        root, plans = self.project.root, self.project.planning
+        other = root.parent / "other"
+        other.mkdir()
+        for project in (Project(other, plans, "local"), Project(root, root, "local"), Project(root, plans)):
+            self.assertEqual(mcp_access.load(project).mode, "read_only")
+        self.dialog("allow", "resource_edit.update.task")
+        self.assertTrue(mcp_access.load(self.project).allowed("move.apply", {}))
+        self.dialog("mode", "read_only")
+        self.assertFalse(mcp_access.load(self.project).allowed("test.record", {}))
+        self.dialog("mode", "custom")
+        policy = mcp_access.load(self.project)
+        self.assertTrue(policy.allowed("test.record", {}))
+        self.assertFalse(policy.allowed("move.apply", {}))
+
     def test_suspend_restore_revoke_and_remove_rules(self):
         self.dialog("allow", "test.publish")
         path = next(self.folder.glob("*.json"))

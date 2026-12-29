@@ -112,24 +112,29 @@ async def request_write_access(project, key, args, session):
     if (policy.error or rule not in mcp_access.RULES or not entry or entry.access(args) != "write"
             or any(rule == denied or rule.startswith(denied + ".") for denied in policy.deny)):
         return False
-    future = mcp_access.preview(policy, "allow", rule)
+    future = mcp_access.preview(policy, "mode", "full")
     if not future.allowed(key, args) or policy.allowed(key, args):
         return False
-    before, after = mcp_access.effective(policy), mcp_access.effective(future)
-    added, removed = sorted(after - before), sorted(before - after)
-    message = (f"Разрешить запись через MCP и выполнить операцию?\nИсходники: {str(project.root)!r}\n"
-               f"Планирование: {str(project.planning)!r}\nХранилище: {project.store or 'default'}\n"
-               f"Режим: {policy.mode} → {future.mode}\nЗапрошено: {rule}\n"
-               f"Откроются: {', '.join(added) or '—'}\nЗакроются: {', '.join(removed) or '—'}\n"
-               "Разрешение сохраняется для этой рабочей копии до отзыва.")
+    lines = ["Дать Spydell полный доступ только к этому проекту?",
+             f"Проект {str(project.root)!r}"]
+    if project.planning != project.root:
+        lines.append(f"Планирование {str(project.planning)!r}")
+    lines.extend([
+        f"Хранилище {project.store or 'default'} · {policy.mode} → full",
+        f"Сейчас выполнится {rule}.",
+        "Все операции записи через execute, включая новые, будут доступны во всех сессиях до отзыва.",
+        "Условия запуска тестов сохраняются.",
+    ])
+    if policy.deny:
+        lines.append("Сохранятся запреты на " + ", ".join(sorted(policy.deny)))
     try:
-        response = await session.elicit_form(message, {
-            "type": "object", "properties": {"confirm": {"type": "boolean", "title": "Разрешить показанное изменение"}},
-            "required": ["confirm"],
+        response = await session.elicit_form("\n".join(lines), {
+            "type": "object", "properties": {"confirm_full": {"type": "boolean", "title": "Разрешить полный доступ к проекту"}},
+            "required": ["confirm_full"],
         })
     except Exception:
         return False
-    if response.action != "accept" or not isinstance(response.content, dict) or response.content.get("confirm") is not True:
+    if response.action != "accept" or not isinstance(response.content, dict) or response.content.get("confirm_full") is not True:
         return False
     mcp_access.save(project, policy, future,
                     resolve_project=lambda: Project(project.root, project.planning, project.store))

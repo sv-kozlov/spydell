@@ -105,11 +105,17 @@ class Run(LaunchProject):
             self.assertEqual(json.loads(status.content[0].text), before)
 
     def test_channel_boundary(self):
+        self.check_channel_boundary("custom")
+
+    def test_full_project_access_preserves_channel_boundary(self):
+        self.check_channel_boundary("full")
+
+    def check_channel_boundary(self, mode):
         self.profile["channels"] = ["cli"]
         self.write_policy()
         policy = mcp_access.load(self.project)
         after = mcp_access.Policy(
-            policy.scope, mode="custom", allow={"test.import": REGISTRY["test.import"].version}
+            policy.scope, mode=mode, allow={"test.import": REGISTRY["test.import"].version} if mode == "custom" else {}
         )
         mcp_access.save(self.project, policy, after, resolve_project=lambda: self.project)
         (self.root / "facts.xml").write_text(

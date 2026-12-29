@@ -1,12 +1,23 @@
-# Card for the current question block
+# Question interface
 
-Call `show_interview` on the `spydell` server during a live on-screen interview
-when the user needs to compare options, see a diagram, answer several independent
-questions, or explicitly asks for a card. Ask brief clarifying questions in chat.
-For a text request, spoken conversation, pause, or recording review, follow the
+For a text request, spoken conversation, pause or recording review, follow the
 [response format](../SKILL.md#форма-ответа).
 
-## Before the call
+For live on-screen questions use the client's standard question tool. In Codex,
+use the available native question form. Keep the assigned question numbers and
+offer only the verified choices. Split the block to fit the form. Ask in chat
+if the form is unavailable or cannot capture the answer. Wait for the person's
+reply before recording a decision. A suggested option is not a reply.
+
+For image choices, show the images in chat with distinct labels such as A and B.
+Use the same labels and order in the standard form, with a short description of
+each choice. If the images are missing, resolve that before asking for a choice.
+
+Use Spydell's `show_interview` only when the answer requires a diagram the
+standard form and accompanying images cannot convey. Include only questions
+that depend on that diagram. Never add decorative diagrams to text questions.
+
+## Prepare a diagram card
 
 1. Use only the validated current block from the [dialogue](../../spydell/references/dialogue.md#size-and-numbering).
    Pass the assigned `id` and `number` unchanged. Omit them outside the map.
@@ -40,7 +51,7 @@ For a text request, spoken conversation, pause, or recording review, follow the
 }
 ```
 
-## After the call
+## After the diagram card
 
 Use the card as the sole questionnaire. For a client that cannot display it,
 use the text version of the same block. If the tool is unavailable, ask the

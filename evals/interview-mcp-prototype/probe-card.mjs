@@ -17,7 +17,7 @@ const input={title:"Доставка заказа",hint:"Курьер забир
   ]}
 const other={title:"Связи",diagram:{caption:"Текущий обмен",links:[{from:"А",to:"Б",label:"запрос"}]},
   questions:[{text:"Что означает <тег>?",diagram:{steps:["<img src=x>","Б","В","Г"]}}]}
-const status={title:"Статус заявки",questions:[{
+const status={title:"Статус заявки",diagram:{links:[{from:"Заявка",to:"Очередь",label:"ожидание"}]},questions:[{
   text:"Какой статус отображать у заявки?",options:[{label:"Отложено"},{label:"Принято"}]
 }]}
 const bundle=await build({stdin:{resolveDir:import.meta.dirname,contents:`
@@ -60,7 +60,7 @@ try {
         if (process.env.CARD_PREVIEW && data===input)
           await page.screenshot({path:process.env.CARD_PREVIEW+width+".png"})
         assert(await frame.locator(".primary").isDisabled())
-        assert.equal(await frame.locator(".diagram").count(),data===status?0:2)
+        assert.equal(await frame.locator(".diagram").count(),data===status?1:2)
         assert.equal(await frame.locator("img").count(),0)
         if (data===status) {
           await first.getByText("Отложено",{exact:true}).click()

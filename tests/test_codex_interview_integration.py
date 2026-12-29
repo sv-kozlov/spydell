@@ -92,7 +92,10 @@ try {
   const text = lab.open.content[0].text
   for (const part of ["№17","№18","одновременно","отложить"]) assert(text.includes(part))
   assert(!lab.html.includes(card.title))
-  const next = await lab.show({title:"Другой блок",questions:[{text:"Что уточнить?"}]})
+  const plain = await lab.show({title:"Обычный вопрос",questions:[{text:"Что уточнить?"}]})
+  assert(plain.isError && !plain.structuredContent)
+  const next = await lab.show({title:"Другой блок",diagram:{steps:["Старт","Финиш"]},questions:[{text:"Что уточнить?"}]})
+  assert(!next.isError)
   assert(!JSON.stringify(next).includes(card.title))
   assert(!JSON.stringify(next).includes("№17"))
   assert.deepEqual(lab.events, [])

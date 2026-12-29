@@ -1,9 +1,9 @@
 # Интервью через основной MCP Spydell
 
-## Универсальная карточка
+## Карточка со схемой
 
 [Интервьюер](../../skills/spydell-interviewer/references/card.md) передаёт один
-блок вопросов в `spydell.show_interview`. [Основной сервер](../../spydell/cli.py)
+блок вопросов со схемой в `spydell.show_interview`. [Основной сервер](../../spydell/cli.py)
 отдаёт [текст и данные](../../spydell/interview.py) в одном результате.
 [Карточка](card.js) читает `structuredContent.interview`. Последовательность,
 одновременные шаги и связи можно передать для блока, вопроса или варианта.

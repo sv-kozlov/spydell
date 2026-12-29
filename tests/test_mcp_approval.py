@@ -27,14 +27,34 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.load.stop)
         self.addCleanup(self.save.stop)
 
-    async def test_confirmation_grants_exact_rule(self):
+    async def test_confirmation_grants_project_access(self):
         session = AsyncMock()
         session.elicit_form.return_value.action = "accept"
-        session.elicit_form.return_value.content = {"confirm": True}
+        session.elicit_form.return_value.content = {"confirm_full": True}
         self.assertTrue(await request_write_access(self.project, "resource_edit", {"resource": {"mode": "update", "kind": "requirement"}}, session))
         after = self.saved.call_args.args[2]
-        self.assertEqual(set(after.allow), {"resource_edit.update.requirement"})
-        self.assertIn("resource_edit.update.requirement", session.elicit_form.call_args.args[0])
+        self.assertEqual(after.mode, "full")
+        self.assertEqual(after.allow, {})
+        self.assertEqual(mcp_access.effective(after), set(mcp_access.RULES))
+        message, schema = session.elicit_form.call_args.args
+        self.assertIn(str(self.project.root), message)
+        self.assertIn("во всех сессиях до отзыва", message)
+        self.assertEqual(schema["required"], ["confirm_full"])
+        self.assertIn("resource_edit.update.requirement", message)
+
+    async def test_custom_upgrades_only_with_consent_and_preserves_rules(self):
+        current = mcp_access.preview(self.policy, "allow", "resource_edit.update.task")
+        current = mcp_access.preview(current, "deny", "move.apply")
+        session = AsyncMock()
+        session.elicit_form.return_value.action = "accept"
+        session.elicit_form.return_value.content = {"confirm_full": True}
+        with patch.object(mcp_access, "load", return_value=current):
+            self.assertTrue(await request_write_access(self.project, "project.init", {}, session))
+        after = self.saved.call_args.args[2]
+        self.assertEqual(after.mode, "full")
+        self.assertEqual(after.allow, current.allow)
+        self.assertFalse(after.allowed("move.apply", {}))
+        self.assertIn("move.apply", session.elicit_form.call_args.args[0])
 
     async def test_rejection_or_unavailable_client_changes_nothing(self):
         for action in ("decline", "cancel"):
@@ -49,7 +69,7 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
     async def test_accept_without_explicit_true_changes_nothing(self):
         session = AsyncMock()
         session.elicit_form.return_value.action = "accept"
-        for content in ({}, {"confirm": False}, {"confirm": "true"}, None):
+        for content in ({}, {"confirm": True}, {"confirm_full": False}, {"confirm_full": "true"}, None):
             session.elicit_form.return_value.content = content
             self.assertFalse(await request_write_access(self.project, "resource_edit", {"resource": {"mode": "update", "kind": "task"}}, session))
         self.saved.assert_not_called()
@@ -68,7 +88,7 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
     async def test_stale_snapshot_is_not_overwritten(self):
         session = AsyncMock()
         session.elicit_form.return_value.action = "accept"
-        session.elicit_form.return_value.content = {"confirm": True}
+        session.elicit_form.return_value.content = {"confirm_full": True}
         self.saved.side_effect = ValueError("stale snapshot")
         with self.assertRaisesRegex(ValueError, "stale snapshot"):
             await request_write_access(self.project, "resource_edit", {"resource": {"mode": "update", "kind": "task"}}, session)
@@ -91,7 +111,7 @@ class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
                 requests.append(params)
                 if len(requests) == 1:
                     return types.ElicitResult(action="decline")
-                return types.ElicitResult(action="accept", content={"confirm": True})
+                return types.ElicitResult(action="accept", content={"confirm_full": True})
 
             server = StdioServerParameters(
                 command=sys.executable,
@@ -114,4 +134,10 @@ class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(json.loads(again.content[0].text)["created"], [])
                 self.assertEqual(len(requests), 2)
                 self.assertIn("project.init", requests[1].message)
-                self.assertEqual(set(mcp_access.load(Project(root)).allow), {"project.init"})
+                self.assertEqual(mcp_access.load(Project(root)).mode, "full")
+
+            async with stdio_client(server) as (r, w), ClientSession(r, w, elicitation_callback=answer) as client:
+                await client.initialize()
+                result = await client.call_tool("execute", request)
+                self.assertFalse(result.isError, result.content)
+                self.assertEqual(len(requests), 2)

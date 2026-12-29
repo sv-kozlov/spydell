@@ -322,6 +322,7 @@ class Interfaces(unittest.TestCase):
                     self.assertNotRegex(tool.description, r"[А-Яа-яЁё]")
                 card = tools["show_interview"]
                 self.assertTrue(card.annotations.readOnlyHint)
+                self.assertIn("native questions", card.description)
                 self.assertEqual(card.meta["openai/ui"]["preferredModelDisplayMode"], "inline")
                 uri = card.meta["ui"]["resourceUri"]
                 self.assertEqual([str(r.uri) for r in (await client.list_resources()).resources], [uri])
@@ -339,6 +340,19 @@ class Interfaces(unittest.TestCase):
                 for value in ("№17", "одновременно", "А — акт → Б", "Что учесть?"):
                     self.assertIn(value, shown.content[0].text)
                 self.assertNotIn(payload["title"], (await client.read_resource(uri)).contents[0].text)
+                for question in (
+                    {"text": "Что учесть?"},
+                    {"text": "Как поступить?", "options": [{"label": "А"}, {"label": "Б"}]},
+                ):
+                    plain = {"title": "Без графики", "questions": [question, {"text": "Почему?"}]}
+                    refused = await client.call_tool("show_interview", plain)
+                    self.assertTrue(refused.isError)
+                    self.assertIsNone(refused.structuredContent)
+                    self.assertIn("стандартную форму", refused.content[0].text)
+                diagram = {"links": [{"from": "А", "to": "Б"}]}
+                for visual in ({"diagram": diagram}, {"questions": [{"text": "Порядок?", "diagram": diagram}]}):
+                    shown = await client.call_tool("show_interview", {**plain, **visual})
+                    self.assertFalse(shown.isError, shown)
                 for bad in [
                     {"questions": []}, {"path": "report.md"},
                     {"diagram": {"html": "bad"}}, {"diagram": {"steps": ["А"]}},

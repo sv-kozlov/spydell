@@ -159,7 +159,7 @@ def parser():
     access = commands.add_parser("mcp-access", help="Manage local MCP operation permissions")
     actions = access.add_subparsers(dest="action", required=True)
     actions.add_parser("show", help="Show effective permissions")
-    actions.add_parser("mode", help="Switch access mode").add_argument("target", choices=("read_only", "custom"))
+    actions.add_parser("mode", help="Switch access mode").add_argument("target", choices=("read_only", "custom", "full"))
     for action in ("allow", "deny", "remove"):
         actions.add_parser(action).add_argument("target", metavar="RULE")
     commands.add_parser("mcp", help="Start the local MCP server over stdio")

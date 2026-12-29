@@ -52,9 +52,9 @@ def view():
 def tool():
     return t.Tool(
         name=NAME, title="Spydell interview",
-        description="Show a prepared group of independent questions in the conversation. Omit options for free text. "
-                    "Attach a diagram to the group, a question or an option. Use only question numbers from the map. "
-                    "Custom answers and deferral are built in. Wait for the confirmed result.",
+        description="Use native questions by default. Only call this tool for an essential diagram that native "
+                    "questions and images in chat cannot convey. Supply a diagram on the group, a question or "
+                    "an option. Use only question numbers from the map. Wait for the confirmed result.",
         inputSchema=SCHEMA,
         annotations=t.ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False),
         _meta={"ui": {"resourceUri": view()[0]}, "openai/ui": {"preferredModelDisplayMode": "inline"}},
@@ -97,6 +97,11 @@ def show(data):
     if len(json.dumps(data, ensure_ascii=False).encode()) > 24000:
         raise ValueError("Разделите блок на несколько карточек до 24 000 байт каждая")
     questions = data["questions"]
+    if "diagram" not in data and not any(
+        "diagram" in q or any("diagram" in opt for opt in q.get("options", []))
+        for q in questions
+    ):
+        raise ValueError("Для вопросов без схемы используйте стандартную форму клиента или чат.")
     for field in ("number", "id"):
         _unique((q[field] for q in questions if field in q), field)
     _unique(((q.get("id"), q.get("number"), q["text"]) for q in questions), "вопрос")
