@@ -145,7 +145,12 @@ class InitializationTests(unittest.TestCase):
                 self.assertFalse(tools['execute'].annotations.readOnlyHint)
                 reply = await client.call_tool('execute', {'operation': 'project.init', 'arguments': {}})
                 self.assertFalse(reply.isError, reply)
-                self.assertEqual(json.loads(reply.content[0].text)['created'], [])
+                payload = json.loads(reply.content[0].text)
+                self.assertEqual(payload['created'], [])
+                info = payload['delegation']
+                self.assertEqual(info['options'][0]['selection']['agent'], 'current')
+                self.assertEqual(info['mcp']['write'], ['project.init'])
+                self.assertFalse(info['authorized'])
         asyncio.run(run())
 
     def test_symlinked_destination_is_not_used(self):

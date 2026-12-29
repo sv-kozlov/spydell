@@ -31,6 +31,8 @@ def prepare(view, root, filename=None, role=None, *, legacy=False, session=None,
         raise ValueError("Роль не подходит к действию")
     purpose = "review" if role == "review" else "tasks"
     target = decision(root, purpose) if root else None
+    if target and target["status"] == "current":
+        raise ValueError("Выбрана текущая модель. Выполните поручение в текущей сессии")
     if target and target["status"] in ("unavailable", "invalid"):
         raise ValueError("Внешний исполнитель отключён или выбор повреждён. Используйте локальное поручение")
     hint = (f"Примени навыки Spydell ({', '.join(a['required_skills'])}) и профили "

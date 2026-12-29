@@ -113,6 +113,8 @@ In an [existing project](skills/spydell/references/existing-project.md), the age
 Spydell [prepares an assignment](docs/reader.md#поручение-задачи) with the task criteria, relevant code excerpts and instructions.
 A new agent can start without reading the whole conversation.
 
+For [worker selection](docs/reader.md#выбор-исполнителей), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project.
+
 The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
 
 The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance. Of the [test output](skills/spydell-qa/SKILL.md#test-output), only the report goes into Git. `spydell init` configures Git to ignore `docs/qa/evidence/`.

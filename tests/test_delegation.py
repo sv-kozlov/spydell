@@ -111,6 +111,12 @@ class Delegation(unittest.TestCase):
         with self.assertRaises(review.Blocked):
             review._selected_route(self.root, dict(provider="different", model="m"))
 
+    def test_current_model_keeps_task_local(self):
+        agents.save(self.root, "tasks", agents.choice("current"))
+        with self.assertRaisesRegex(ValueError, "текущая модель"):
+            self.packet()
+        self.assertEqual(agents.policy(self.root)["external_review"], "ask")
+
     def test_compact_selection_and_roles(self):
         one = self.packet()
         self.assertEqual(one["delivery"]["role"], "proposal")

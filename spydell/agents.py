@@ -4,28 +4,18 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
-import shutil
 import tempfile
-import tomllib
 
 from .formats import decode_json
 from .observations import _read
-
-CLIENTS = {
-    "codex": ".codex/config.toml", "pi": ".pi/agent/settings.json",
-    "claude": ".claude/settings.json", "opencode": ".config/opencode/opencode.json",
-    "aider": ".aider.conf.yml", "gemini": ".gemini/settings.json",
-}
-NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._:/@+-]{0,127}")
+from .agent_inventory import inventory, safe_name
 
 
 def choice(agent, provider=None, model=None):
-    if not agent or any(not isinstance(x, str) or not NAME.fullmatch(x)
-                        for x in (agent, provider, model) if x is not None):
+    if not agent or any(not safe_name(x) for x in (agent, provider, model) if x is not None):
         raise ValueError("Укажите имена клиента, провайдера и модели без ключей и параметров запуска")
-    if agent == "off" and (provider or model):
-        raise ValueError("Для off не указывайте провайдера или модель")
+    if agent in ("off", "current") and (provider or model):
+        raise ValueError("Для off и current не указывайте провайдера или модель")
     return dict(agent=agent, provider=provider, model=model)
 
 
@@ -63,27 +53,9 @@ def preference(root, purpose):
     return choice(**data)
 
 
-def _candidate(name, path):
-    result = dict(agent=name, installed=bool(shutil.which(name)), settings=path.is_file())
-    if not result["settings"] or path.suffix not in (".json", ".toml"):
-        return result
-    try:
-        text = _read(path).decode()
-        data = tomllib.loads(text) if path.suffix == ".toml" else decode_json(text)
-        if isinstance(data, dict):
-            for field, key in (("provider", "defaultProvider" if name == "pi" else "model_provider"),
-                               ("model", "defaultModel" if name == "pi" else "model")):
-                value = data.get(key)
-                if isinstance(value, str) and NAME.fullmatch(value) and "://" not in value:
-                    result[field] = value
-    except (ValueError, OSError):
-        result["settings_unreadable"] = True
-    return result
-
-
 QUESTIONS = {
-    "review": "Is an external reviewer available? Answering no removes the external review requirement.",
-    "tasks": "Is an external agent available for other tasks?",
+    "review": "Кто проведёт ревью? Текущая модель выполняет внутреннюю проверку без внешнего заключения.",
+    "tasks": "Кто будет выполнять задачи?",
 }
 
 
@@ -92,48 +64,129 @@ def decision(root, purpose):
         selected = preference(root, purpose)
     except (ValueError, OSError):
         return dict(status="invalid", question=QUESTIONS[purpose], selected=None)
-    status = "unknown" if not selected else "unavailable" if selected["agent"] == "off" else "available"
+    status = "unknown"
+    if selected:
+        status = {"off": "unavailable", "current": "current"}.get(selected["agent"], "available")
     return dict(status=status, selected=selected, question=None if selected else QUESTIONS[purpose])
 
 
 def policy(root):
     states = {p: decision(root, p)["status"] for p in QUESTIONS}
-    return dict(**states, external_review={"unavailable": "not_required", "available": "by_policy"}
-                .get(states["review"], "ask"), authorized=False)
+    review = {"unavailable": "not_required", "current": "not_required", "available": "by_policy"}
+    return dict(**states, external_review=review.get(states["review"], "ask"), authorized=False)
+
+
+def _options(info):
+    host = info["host"]
+    label = "Текущая модель" + (f" ({host})" if host else "")
+    yield dict(label=label + " · рекомендуется", selection=choice("current"))
+    for item in info["candidates"]:
+        if not item["installed"]:
+            continue
+        agent = item["agent"]
+        provider, model = item.get("provider"), item.get("model")
+        label = " · ".join(filter(None, (agent, provider, model)))
+        yield dict(label=label + (" (настройки)" if model else ""), selection=choice(agent, provider, model))
+        for row in item["models"]:
+            if row["source"] == "cached" or (row["provider"], row["model"]) == (provider, model):
+                continue
+            source = "недавно" if row["source"] == "recent" else "настроено"
+            label = f"{agent} · {row['provider']} · {row['model']} ({source})"
+            yield dict(label=label, selection=choice(agent, row["provider"], row["model"]))
+    for service in info["providers"]:
+        yield dict(label=f"{service['name']} · API (ключ в окружении)",
+                   selection=choice("api", service["provider"]))
+    yield dict(label="Без дополнительного агента (off)", selection=choice("off"))
 
 
 def discover(root):
-    options = [_candidate(name, Path.home() / filename) for name, filename in CLIENTS.items()]
-    return dict(authorized=False, candidates=[item for item in options if item["installed"] or item["settings"]],
-                **{p: decision(root, p) for p in QUESTIONS})
+    info = inventory()
+    return dict(info, options=list(_options(info)), **{p: decision(root, p) for p in QUESTIONS})
+
+
+def describe(info):
+    lines = ["Исполнители и провайдеры"]
+    for number, option in enumerate(info["options"], 1):
+        lines.append(f"  {number}. {option['label']}")
+    lines.append("Локальная проверка")
+    for item in info["candidates"]:
+        details = ["команда найдена" if item["installed"] else "нет команды в PATH"]
+        if not item["installed"] and item["settings"]:
+            details.append("только настройки")
+        if item.get("truncated"):
+            details.append("показаны первые 12 моделей")
+        if item.get("settings_unreadable"):
+            details.append("часть настроек не прочитана")
+        if item["credentials_file"]:
+            details.append("есть файл авторизации")
+        details.extend(f"{k}={v}" for k, v in item["permissions"].items())
+        cache = [m["model"] for m in item["models"] if m["source"] == "cached"]
+        if cache:
+            details.append("кеш моделей " + ", ".join(cache))
+        lines.append(f"  {item['agent']} · " + " · ".join(details))
+    for purpose, title in (("review", "Ревью"), ("tasks", "Исполнение")):
+        selected = info[purpose]["selected"]
+        if selected:
+            lines.append(f"  {title} · сохранено · " + " · ".join(filter(None, selected.values())))
+        elif info[purpose]["status"] == "invalid":
+            lines.append(f"  {title} · ошибка чтения сохранённого выбора")
+    if "mcp" in info:
+        access = info["mcp"]
+        lines.append("  MCP проекта · " + access["mode"])
+        for key, label in (("write", "Запись"), ("denied", "Запреты")):
+            if access.get(key):
+                lines.append(f"  {label} · " + ", ".join(access[key]))
+    if "account" in info:
+        account = info["account"]
+        status = {"ok": "доступ подтверждён", "missing_key": "нет ключа в окружении",
+                  "authorization_denied": "ключ отклонён", "subscription_unavailable": "лимит подписки недоступен",
+                  "connection": "нет связи с провайдером"}.get(account["status"], "не удалось проверить доступ")
+        lines.append(f"Проверка аккаунта {account['provider']} · {status}")
+        if account["status"] == "ok":
+            title = "Модели аккаунта" if account["source"] == "account" else "Общий каталог провайдера"
+            lines.append(title + " · " + (", ".join(account["models"]) or "пусто"))
+    else:
+        lines.append("Доступ к аккаунтам по сети не проверялся.")
+    lines.append("Модели не запускались. Выбор не разрешает отправку данных или оплату.")
+    return "\n".join(lines)
 
 
 def configure(root, info, options, interactive):
     import sys
 
-    if interactive:
-        for item in info["candidates"]:
-            print("  " + " ".join(item[k] for k in ("agent", "provider", "model") if k in item),
-                  "settings found" if item["settings"] else "client on PATH", file=sys.stderr)
+    if interactive and any(options.get(p) is None and info[p]["question"] for p in QUESTIONS):
+        print(describe(info), file=sys.stderr)
+        print("Выберите номер или введите клиент [провайдер [модель]]. Enter — решить позже.", file=sys.stderr)
     updates = {}
     for purpose in QUESTIONS:
         values = options.get(purpose)
         if values is None and interactive and info[purpose]["question"]:
-            print(QUESTIONS[purpose], "Enter no or a client name [provider [model]]. Press Enter to decide later.",
-                  file=sys.stderr)
+            print(QUESTIONS[purpose], file=sys.stderr)
             try:
-                values = input().split()
-                if len(values) == 1 and values[0].lower() in ("да", "yes"):
-                    print("Enter a client name [provider [model]]. Press Enter to decide later.", file=sys.stderr)
+                while True:
                     values = input().split()
+                    if len(values) != 1:
+                        break
+                    if values[0].lower() in ("да", "yes"):
+                        print("Введите номер или имя клиента.", file=sys.stderr)
+                        continue
+                    if not values[0].isdecimal():
+                        break
+                    if len(values[0]) < 5 and 1 <= int(values[0]) <= len(info["options"]):
+                        updates[purpose] = info["options"][int(values[0]) - 1]["selection"]
+                        values = None
+                        break
+                    print("Нет такого номера. Выберите вариант из списка.", file=sys.stderr)
             except EOFError:
                 break
         if not values:
             continue
         if len(values) > 3 or values[0].lower() in ("yes", "да"):
-            raise ValueError("Укажите имя внешнего клиента либо off, без ключей")
+            raise ValueError("Укажите current, off или имя клиента без ключей")
         if values[0].lower() in ("нет", "no", "off"):
             values = ["off", *values[1:]]
+        if len(values) == 3 and values[1] == "-":
+            values = [values[0], None, values[2]]
         updates[purpose] = choice(*values)
     for purpose, selection in updates.items():
         save(root, purpose, selection)

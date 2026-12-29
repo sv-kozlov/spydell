@@ -537,8 +537,10 @@ def _run(args, *, operator=None, request=None, probe=None):
             report["gaps"].append("review_choice_required")
             report["question"] = available["question"]
             return report
-        if available["status"] in ("unavailable", "invalid"):
-            if available["status"] == "unavailable":
+        if available["status"] in ("unavailable", "invalid", "current"):
+            if available["status"] == "current":
+                report.update(status="not_required", reason="current_model")
+            elif available["status"] == "unavailable":
                 report.update(status="not_required", reason="owner_disabled")
             else:
                 report["gaps"].append("invalid_agent_preferences")

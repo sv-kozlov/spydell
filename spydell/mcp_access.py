@@ -134,6 +134,16 @@ def effective(policy):
     return result
 
 
+def describe(policy):
+    """Report the project's access without disclosing local policy storage."""
+    if policy.error:
+        return dict(mode="invalid", denied=[])
+    info = dict(mode=policy.mode, denied=sorted(policy.deny))
+    if policy.mode == "custom":
+        info["write"] = sorted(effective(policy) - effective(preview(policy, "mode", "read_only")))
+    return info
+
+
 def preview(policy, action, target):
     if action == "mode":
         return replace(policy, mode=target)

@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import shlex
 import sys
 import tempfile
 import uuid
@@ -373,8 +374,15 @@ def _install(staging):
         if current is not None and not isinstance(source, bytes) and not (args.replace or args.restore):
             raise ValueError(f"Existing files differ: {target}; use --replace to back up and replace them")
         plan.append((source, target, label))
+    def next_step():
+        if args.project and not args.restore and not args.dry_run:
+            command = shlex.join(["spydell", "--root", str(project), "init"])
+            print(f"Проверить модели и права без записи — {command} --inspect")
+            print(f"Настроить исполнение и ревью — {command}")
+
     if not plan:
         print("Already installed; no changes")
+        next_step()
         return
     for source, target, _ in plan:
         verb = "Retire" if source is None else "Install"
@@ -425,6 +433,7 @@ def _install(staging):
             raise ValueError(f"Rollback conflict; compare with {backup}: {conflicts}") from error
         raise
     print(f"Installed {len(plan)} targets. Backup and restore map: {backup}")
+    next_step()
 
 
 if __name__ == "__main__":

@@ -199,10 +199,11 @@ brief marked “read the detailed level”.
 
 ## Choosing workers
 
-Ask the owner separately about availability of an external reviewer and a worker for other tasks. During project initialization, use `delegation`. Offer detected configurations, a custom client or no worker. Never ask for keys.
- Ask both outstanding questions in one round. With the owner's consent, save the choices via [init options](../../../docs/reader.md#выбор-исполнителей). Skip questions already answered. An installed client or detected configuration alone grants no permission.
+During initialization, read `delegation.options` and the saved choices in `review` and `tasks`. If MCP lacks the terminal environment, check [local availability](../../../docs/reader.md#выбор-исполнителей) with `spydell init --inspect --json`. Keep keys out of the conversation.
 
-With `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#поручение-любому-клиенту) to hand work to the selected client. A single failed call does not change availability.
+Ask the outstanding questions together in the client's standard form. Keep review and task execution independent. Offer the current session’s model first for each role. Explain that this keeps review internal. Show detected alternatives with their evidence, a custom client and the option to disable external work. Group long lists by client or provider. A configuration or key alone proves neither account access nor permission to send data. Run an online account check only on request.
+
+Save explicit answers via [init options](../../../docs/reader.md#выбор-исполнителей) using the corresponding `selection` fields. With `tasks=current` or `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#поручение-любому-клиенту) to hand work to a selected external client. A single failed call does not change availability.
 
 ## Model discovery
 

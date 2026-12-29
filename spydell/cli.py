@@ -40,11 +40,13 @@ def format_init(result):
              f"Next: {result['next']}"]
     lines.extend('Needs attention: ' + issue for issue in result['issues'])
     info = result.get("delegation", {})
-    for purpose, title in (("review", "External review"), ("tasks", "External agent")):
+    for purpose, title in (("review", "Ревью"), ("tasks", "Исполнение")):
         if purpose in info:
             state = info[purpose]
             lines.append(title + " — " + (state["question"] or (
-                "not required" if state["status"] == "unavailable" else state["selected"]["agent"])))
+                "без внешнего агента" if state["status"] == "unavailable" else
+                "текущая модель" if state["status"] == "current" else
+                " · ".join(filter(None, state["selected"].values())))))
     return '\n'.join(lines)
 
 
@@ -171,7 +173,10 @@ def parser():
     init = commands.add_parser("init", help="Create missing project maps and update .gitignore")
     for purpose in ("review", "tasks"):
         init.add_argument("--" + purpose + "-agent", dest=purpose, nargs="+", metavar="NAME",
-                          help="Client [provider [model]] or off if no agent is available")
+                          help="current, off or client [provider [model]]")
+    init.add_argument("--inspect", action="store_true", help="List local agents, models and permissions without writing")
+    init.add_argument("--check-provider", choices=("openrouter", "opencode-go"),
+                      help="With --inspect, check the selected account and list models over HTTPS")
     init.add_argument("--json", action="store_true", dest="init_json", help="Print the result as JSON")
     commands.add_parser("ids-export", help="Export the inventory of assigned IDs")
     bundle = commands.add_parser("bundle-create", help="Write linked resources and a traceability matrix")
@@ -401,10 +406,25 @@ def main():
 
             asyncio.run(serve(reader))
         elif command == "init":
-            from .agents import configure
+            from .agents import configure, describe, discover
+            from . import mcp_access
 
+            if args["check_provider"] and not args["inspect"]:
+                raise ValueError("Для проверки аккаунта укажите --inspect")
+            if args["inspect"]:
+                if args["review"] or args["tasks"]:
+                    raise ValueError("--inspect только показывает варианты. Уберите параметры выбора")
+                info = discover(reader.project.root)
+                info["mcp"] = mcp_access.describe(mcp_access.load(reader.project))
+                if args["check_provider"]:
+                    from .review_catalog import inspect_account
+
+                    info["account"] = inspect_account(args["check_provider"])
+                print(encode({"delegation": info}) if args["init_json"] else describe(info))
+                return int("account" in info and info["account"]["status"] != "ok")
             data = reader.call("init", {})
             if "delegation" in data:
+                data["delegation"]["mcp"] = mcp_access.describe(mcp_access.load(reader.project))
                 interactive = sys.stdin.isatty() and sys.stdout.isatty() and not args.get("init_json")
                 configure(reader.project.root, data["delegation"], args, interactive)
             print(encode(data) if args.get("init_json") or not sys.stdout.isatty() or 'project_name' not in data else format_init(data))

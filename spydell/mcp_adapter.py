@@ -268,6 +268,8 @@ def _perform(reader, policy, key, entry, args, *, status_only=False):
     result = reader.call(
         entry.handler, args, channel="mcp", effect_guard=guard, status_only=status_only
     )
+    if key == "project.init" and "delegation" in result:
+        result["delegation"]["mcp"] = mcp_access.describe(policy)
     return mcp_delivery.attach(result, target, policy) if target else result
 
 

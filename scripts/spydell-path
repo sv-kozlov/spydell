@@ -84,6 +84,7 @@ def main():
     if installing:
         install(root, command)
         update_hook(root, plugins)
+        print("В проекте проверьте модели и права через spydell init --inspect. Для настройки выполните spydell init.")
     else:
         os.execvp("uv", [*command, *sys.argv[1:]])
 

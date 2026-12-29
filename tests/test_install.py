@@ -159,7 +159,7 @@ class InstallTests(unittest.TestCase):
         existing.parent.mkdir(parents=True)
         existing.write_text("existing proposal", encoding="utf-8")
         args = ("--project", self.project, "--project-only")
-        self.invoke(*args)
+        self.assertIn("init --inspect", self.invoke(*args).stdout)
         result = yaml.safe_load(config.read_text())
         for key in ["schema", "store", "references", "custom"]:
             self.assertEqual(result[key], original[key])

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .formats import decode_json
 from .review_budget import Blocked, require
-from .review_routes import GO, ROUTER, BASE, endpoint, family, model_id, upstream
+from .review_routes import GO, ROUTER, BASE, MODEL, endpoint, family, model_id, upstream
 
 SERVICES = {"openrouter": ROUTER, "opencode-go": GO}
 
@@ -45,10 +45,14 @@ def _get(host, path, key=None):
         conn.close()
 
 
-def account_access(key, model):
+def _router_models(key):
     require(key and key.isascii() and key.isprintable() and " " not in key, "key")
     require(isinstance(_get(ROUTER, "/api/v1/key", key), dict), "authorization_unknown")
-    require(any(m["id"] == model for m in _get(ROUTER, "/api/v1/models/user", key)),
+    return _get(ROUTER, "/api/v1/models/user", key)
+
+
+def account_access(key, model):
+    require(any(m["id"] == model for m in _router_models(key)),
             "account_model_unavailable")
 
 
@@ -68,6 +72,35 @@ def catalog(host, model=None):
         require(host == ROUTER, "provider")
         path += "/" + model_id(model) + "/endpoints"
     return _get(host, path)
+
+
+def inspect_account(provider):
+    """Explicit CLI-only check. No project data or model generation."""
+    require(provider in SERVICES, "provider")
+    host = SERVICES[provider]
+    key = os.environ.get("OPENROUTER_API_KEY" if host == ROUTER else "OPENCODE_GO_API_KEY")
+    result = dict(provider=provider, status="unchecked", models=[], generation=None)
+    if not key or not key.strip():
+        return dict(result, status="missing_key")
+    try:
+        if host == ROUTER:
+            rows = _router_models(key)
+            source = "account"
+        else:
+            go_access(key)
+            rows = catalog(host)
+            source = "public"
+        require(isinstance(rows, list), "catalog")
+        models = sorted({row["id"] for row in rows if isinstance(row, dict)
+                         and isinstance(row.get("id"), str) and MODEL.fullmatch(row["id"])
+                         and row.get("status") in (None, "active", "beta")})
+        return dict(result, status="ok", source=source, models=models)
+    except Blocked as error:
+        return dict(result, status=str(error))
+    except (OSError, http.client.HTTPException, ImportError):
+        return dict(result, status="connection")
+    except (KeyError, ValueError, TypeError, RecursionError):
+        return dict(result, status="invalid_catalog")
 
 
 def _price(value):
