@@ -4,6 +4,7 @@ import {readFile,writeFile} from "node:fs/promises"
 import assert from "node:assert/strict"
 
 const template = await readFile("view.html","utf8")
+const logo = await readFile("../../assets/spydell.svg","utf8")
 const css = await readFile("card.css","utf8")
 const bundle = await build({entryPoints:["card.js"],bundle:true,write:false,minify:true,format:"iife",
   metafile:true,legalComments:"inline"})
@@ -18,7 +19,7 @@ for (const path of Object.keys(bundle.metafile.outputs["card.js"].inputs)) {
 }
 const notices=[...licenses].map(([license,names])=>[...names].join(", ")+"\n"+license).join("\n")
 const output=template.replace(/<!-- template -->.*?<!-- \/template -->/,"Ждём вопросы от интервьюера.")
-  .replace("<!-- initial -->","").replace("</style>",css+"</style>")
+  .replace("<!-- logo -->",()=>logo.trim()).replace("</style>",css+"</style>")
   .replace("<!-- app -->",()=>"<script>"+bundle.outputFiles[0].text.replace(/<\/script/gi,"<\\/script")+"</script>")
   .replace("</body>",()=>'<template id="licenses">'+notices.replaceAll("&","&amp;").replaceAll("<","&lt;")+"</template></body>")
 const file="../../spydell/interview.html"

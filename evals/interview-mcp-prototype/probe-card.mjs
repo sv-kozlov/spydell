@@ -17,8 +17,10 @@ const input={title:"Доставка заказа",hint:"Курьер забир
   ]}
 const other={title:"Связи",diagram:{caption:"Текущий обмен",links:[{from:"А",to:"Б",label:"запрос"}]},
   questions:[{text:"Что означает <тег>?",diagram:{steps:["<img src=x>","Б","В","Г"]}}]}
-const status={title:"Статус заявки",diagram:{links:[{from:"Заявка",to:"Очередь",label:"ожидание"}]},questions:[{
-  text:"Какой статус отображать у заявки?",options:[{label:"Отложено"},{label:"Принято"}]
+const status={title:"Статус заявки",questions:[{
+  text:"Какой статус показать клиенту, пока заявка в очереди?",
+  diagram:{steps:["Заявка получена","В очереди","Проверка"]},
+  options:[{label:"Отложено"},{label:"Принято"}]
 }]}
 const bundle=await build({stdin:{resolveDir:import.meta.dirname,contents:`
   import {AppBridge,PostMessageTransport} from "@modelcontextprotocol/ext-apps/app-bridge"
@@ -55,6 +57,8 @@ try {
         const click=selector=>frame.locator(selector).click()
         const first=frame.locator("fieldset").first()
         await first.waitFor()
+        assert.equal((await frame.locator("header .brand").textContent()).trim(),"Spydell")
+        assert(await frame.locator("header .brand svg").isVisible())
         const fits=async()=>assert(await frame.locator("body").evaluate(b=>b.scrollWidth<=b.clientWidth))
         await fits()
         if (process.env.CARD_PREVIEW && data===input)
@@ -63,6 +67,12 @@ try {
         assert.equal(await frame.locator(".diagram").count(),data===status?1:2)
         assert.equal(await frame.locator("img").count(),0)
         if (data===status) {
+          const figure=first.locator(":scope > .diagram")
+          const [title,visual,choices]=await Promise.all(
+            [first.locator("legend"),figure,first.locator(".options")].map(item=>item.boundingBox()))
+          assert(title.y+title.height<=visual.y && visual.y+visual.height<=choices.y)
+          if (process.env.CARD_PREVIEW)
+            await frame.locator("main").screenshot({path:process.env.CARD_PREVIEW+width+"-question.png"})
           await first.getByText("Отложено",{exact:true}).click()
           await click(".primary")
           assert.match(await frame.locator(".paper").textContent(),/\nВыбрано «Отложено»$/)
