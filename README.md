@@ -113,7 +113,7 @@ In an [existing project](skills/spydell/references/existing-project.md), the age
 Spydell [prepares an assignment](docs/reader.md#поручение-задачи) with the task criteria, relevant code excerpts and instructions.
 A new agent can start without reading the whole conversation.
 
-For [worker selection](docs/reader.md#выбор-исполнителей), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project.
+For [worker selection](docs/reader.md#выбор-исполнителей), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project. To check one account without running a model, add `--check-provider openrouter` or `--check-provider opencode-go`.
 
 The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
 
