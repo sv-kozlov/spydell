@@ -30,7 +30,7 @@ def _reference(root, map_path, ref):
     label, target, kind = (ref[k] for k in ('label', 'target', 'type'))
     if not all(isinstance(v, str) and v.strip() for v in (label, target, kind)):
         raise StateError('Пустое поле ссылки')
-    if kind not in {'rule', 'req', 'evid', 'nav'}:
+    if kind not in links.RELATIONS:
         raise StateError('Неизвестный тип ссылки')
     if re.search(r'[\[\]\\\n\r]|<!--|-->', label):
         raise StateError('Недопустимая подпись ссылки')

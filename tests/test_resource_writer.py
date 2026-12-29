@@ -175,7 +175,7 @@ class ResourceWriterTests(unittest.TestCase):
         value, sources = _value(self.root, self.base_name + 'tasks.md:1',
                                 '[source](specs/core/spec.md#requirement-t10 "spydell:req")')
         self.assertIn('Requirement: T10', value)
-        self.assertIn('Scenario: New scenario', value)
+        self.assertRegex(value, r'Scenario: SC-[0-9a-f]{16} New scenario')
         self.assertTrue(sources[0].endswith('#requirement-t10'))
 
     def test_parallel_tasks_are_distinct(self):

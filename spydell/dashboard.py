@@ -36,7 +36,7 @@ def _inventory(root):
             if directory == sets:
                 folders = sorted(p for p in (sets / c for c in children)
                                  if document_paths.allowed(p.name)
-                                 and ((p / "map.md").is_file() or (p / "roadmap.md").is_file()))
+                                 and ((p / "map.md").is_file() or (p / "roadmap.md").is_file() or (p / "history").is_dir()))
             if directory == changes:
                 packages = sorted(changes / identifier(c) for c in children
                                   if c != "archive" and document_paths.allowed(c))
@@ -44,7 +44,8 @@ def _inventory(root):
                 packages.extend(sorted(directory / c for c in children
                                        if re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-zA-Z0-9][a-zA-Z0-9_.-]*", c)))
             for name in names:
-                if base != changes and name != "schema.yaml" and not name.endswith((".md", *DIAGRAMS)) and name != "usage.jsonl":
+                event = base == sets and directory.name == "history" and name.endswith(".yaml")
+                if not event and base != changes and name != "schema.yaml" and not name.endswith((".md", *DIAGRAMS)) and name != "usage.jsonl":
                     continue
                 path = directory / name
                 rel = path.relative_to(root)
@@ -138,6 +139,8 @@ class Handler(BaseHTTPRequestHandler):
         host = f"127.0.0.1:{self.server.server_port}"
         if self.headers.get("Host") != host or self.headers.get("Origin", "http://" + host) != "http://" + host:
             return self.send_error(403)
+        if self.server.authorize and not self.server.authorize():
+            return self.send_error(403)
         try:
             target = urlsplit(self.path)
             if target.path == "/":
@@ -189,16 +192,47 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def server(board, port=0):
+def server(board, port=0, *, authorize=None):
     if not 0 <= port <= 65535:
         raise ValueError("Порт должен быть от 0 до 65535")
     template = dashboard_tree.data.TEMPLATE.read_text(encoding="utf-8")
     mermaid = gzip.decompress((ASSETS / "mermaid.min.js.gz").read_bytes())
     http = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    http.authorize = authorize
     http.mermaid = mermaid
     http.board = board
     http.page = template.replace(dashboard_tree.data.PLACEHOLDER, 'null').encode()
     return http
+
+
+class LiveDashboard:
+    """One loopback listener for the lifetime of an MCP connection."""
+
+    def __init__(self, project, authorize):
+        board = Dashboard(project)
+        board.snapshot()
+        self.http = server(board, authorize=authorize)
+        self.url = f"http://127.0.0.1:{self.http.server_port}/"
+        self.thread = threading.Thread(target=self.http.serve_forever, daemon=True)
+        try:
+            self.thread.start()
+        except RuntimeError:
+            self.http.server_close()
+            raise
+
+    def open(self, no_open):
+        opened = False
+        if not no_open:
+            try:
+                opened = bool(webbrowser.open(self.url))
+            except (OSError, webbrowser.Error):
+                pass  # The client can still display the URL.
+        return {"url": self.url, "browser_opened": opened}
+
+    def close(self):
+        self.http.shutdown()
+        self.thread.join()
+        self.http.server_close()
 
 
 def run(project, port, no_open, usage, editor):

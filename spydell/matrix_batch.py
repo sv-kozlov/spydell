@@ -18,7 +18,7 @@ def _compare(before, after):
             raise ValueError("Нужны complete и список текстовых замечаний issues")
         if not snapshot["rows"] and not diff[key]:
             diff[key].append("Нет сценариев в снимке матрицы")
-    changed = bool(diff["removed"] or diff["added"])
+    changed = any(diff[k] for k in ("removed", "added", "origins_removed", "origins_added"))
     complete = diff.pop("unchanged")
     status = "links_changed" if changed else "unchanged" if complete else "incomplete"
     return dict(diff, status=status, complete=complete, links_changed=changed,
@@ -39,7 +39,7 @@ def _report(operation, results, issues, details, **extra):
                 continue
             for key in ("before_revision", "revision", "authorized"):
                 item.pop(key, None)
-            for key in ("removed", "added", "before_issues", "issues"):
+            for key in ("removed", "added", "origins_removed", "origins_added", "before_issues", "issues"):
                 if entries := item.pop(key, None):
                     item[key + "_count"] = len(entries)
                     if key == "issues":

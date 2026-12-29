@@ -132,11 +132,20 @@ External or irreversible actions require explicit permission in the session that
 The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
 The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#mcp) cover the workflow. Use `ask` to search or find commands for a step, `execute` for one operation, `show_interview` for visual questions and `test_run` for approved test suites. The [interviewer](skills/spydell-interviewer/references/card.md) uses the client's native questions by default. The Spydell card displays one question at a time. Questions and options can include PNG or JPEG images, line charts, bar charts or diagrams. Click an option or its visual, press the corresponding number key, or type your own answer. Review the answers before sending. Each project starts read-only. The owner can approve [full access](docs/mcp-access.md) once in chat or via the CLI. It applies to all sessions of that project until revoked. Use `spydell mcp-access mode full` in the project directory to grant access and `spydell mcp-access mode read_only` to revoke it. The `summary` operation checks the same build and verification skill as `verify` before reporting readiness. When dependencies block a task, `readiness` names the first prerequisite. The project uses Codex for MCP acceptance checks.
 
+The [MCP catalog](docs/reader.md#mcp) accepts a goal in Russian or English. Pass the OpenSpec change name in `change` to see it in the example. For [creating related records together](docs/reader.md#bundle-preflight), see `bundle.create`.
+
 | Command from the project root | Result |
 | --- | --- |
 | `spydell check next` | The [next task](docs/reader.md#очередь-проекта) or a draft queue if priorities are still open |
 | `spydell migrate` | [Preview English field names](docs/reader.md#миграция-служебных-полей) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
-| `spydell dashboard` | A [live dashboard](docs/reader.md#живой-дашборд) with the project tree, documents and diagrams in your browser |
+| `spydell dashboard` or MCP `dashboard.open` | Open the [live dashboard](docs/reader.md#живой-дашборд) in a browser. MCP requires [local permission](docs/mcp-access.md) |
+| `spydell diff --base origin/main` | [Review changes and affected checks](docs/reader.md#semantic-diff) from the merge base to the working tree |
+| `spydell knowledge --change retry-save --markdown` | Derive a report from Git documents without launching OpenSpec |
+| `spydell history list --change retry-save` | [Review significant events](docs/reader.md#history). Add `--navigate` for optional commit links. Saving an event through MCP requires permission for `history.record` |
+| `spydell history merge --right feature` | Check two committed histories for competing replacements and ID conflicts |
+| `spydell check matrix --change retry-save --decision R1_Q2` | [Find affected tasks and checks](docs/reader.md#matrix-impact) |
+| `spydell check action --change retry-save --action update --include-matrix` | Read change status and matrix issues together |
+| `spydell experience benchmark --change retry-save --question "What covers task 1.1?"` | Preview a [paired comparison](docs/experience.md#эффективность-на-своих-задачах). Preview with `--model MODEL` and repeat with `--expected HASH --run` |
 | `spydell check matrix --change retry-save --markdown` | Links scenarios to tasks, tests and QA cases |
 | `spydell check matrix --change retry-save --compare-matrix before.json` | [Compare coverage links](docs/reader.md#matrix-comparison) with a previous export |
 | `spydell doctor --bundle` | [Check shared history and batch limits](docs/reader.md#bundle-preflight) before preparing linked resources |
@@ -177,7 +186,7 @@ The lead agent selects skills for each task. You can also call any skill directl
 | Core skills | Lead [`spydell`](skills/spydell/SKILL.md) · Specifications [`spydell-spec`](skills/spydell-spec/SKILL.md) · Planning [`spydell-plan`](skills/spydell-plan/SKILL.md) · Implementation [`spydell-implement`](skills/spydell-implement/SKILL.md) · Acceptance [`spydell-verify`](skills/spydell-verify/SKILL.md) |
 | OpenSpec schemas and templates | [Project setup](docs/spydell-openspec-setup.md) · [Schemas](openspec/schemas) · [Installer](install.py) |
 | CLI and plugins | [CLI and MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
-| Development and testing | [Engineering guide](skills/spydell/references/engineering.md) · [Test selection](skills/spydell/references/test-strategy.md) · [External review](docs/review.md) · [Learning from past work](docs/experience.md) |
+| Development and testing | [Engineering guide](skills/spydell/references/engineering.md) · [Test selection](skills/spydell/references/test-strategy.md) · [External review](docs/review.md) · [Learning from past work](docs/experience.md) · [Agent workflow study](docs/.spydell/agent-workflow/agent-ergonomics.md) |
 | Retrospectives | [Lessons and proposed improvements](docs/.spydell/spydell-lessons.md) |
 | User journeys | [CJM guide](skills/spydell/references/journeys.md) · [Journey template](skills/spydell/assets/journey-template.md) · Ask for “CJM template” in the guide search |
 | Methods and credits | [Practical methods](skills/spydell/references/methods/index.md) · [Matt Pocock's skills](https://github.com/mattpocock/skills) · [Credits and licenses](NOTICE.md) |

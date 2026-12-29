@@ -68,14 +68,35 @@ def resolve(name, request):
         args = request.copy()
     entry = REGISTRY.get(key)
     if entry is None or entry.tool != name:
+        if key == "read":
+            raise RequestError("unknown_operation", key, "operation",
+                               "For a file or decision use ask with question and paths at the top level.")
         raise RequestError("unknown_operation", key, "operation")
     if name == "execute" and request.get("contract", entry.version) != entry.version:
         raise RequestError("contract_changed", key, "contract")
     error = next(Draft202012Validator(entry.schema).iter_errors(args), None)
     if error:
-        raise RequestError(
-            "invalid_arguments", key, ".".join(map(str, error.path)) or "arguments"
-        )
+        field = ".".join(map(str, error.path))
+        if error.validator == "required" and isinstance(error.instance, dict):
+            missing = next(k for k in error.validator_value if k not in error.instance)
+            field = f"{field}.{missing}" if field else missing
+            hint = f"Supply {field}. See ask source=catalog operation={key}."
+            if key == "summary" and missing == "build":
+                hint = "Supply build for summary. Without a build use action with change and action=verify."
+            raise RequestError("invalid_arguments", key, field, hint)
+        if error.validator == "additionalProperties" and isinstance(error.instance, dict):
+            extra = next((k for k in error.instance if k not in error.schema.get("properties", {})), None)
+            if extra:
+                field = f"{field}.{extra}" if field else extra
+                raise RequestError("invalid_arguments", key, field, f"Remove the extra field {field}.")
+        raise RequestError("invalid_arguments", key, field or "arguments")
+    if key == "catalog" and "change" in args:
+        from .state import identifier
+
+        try:
+            identifier(args["change"])
+        except ValueError as exc:
+            raise RequestError("invalid_arguments", key, "change", "Use the OpenSpec change name.") from exc
     if "proposed" in args and "task" in args and args["proposed"] != args["task"]:
         raise RequestError(
             "invalid_arguments",
@@ -125,6 +146,8 @@ async def request_write_access(project, key, args, session):
         "Все операции записи через execute, включая новые, будут доступны во всех сессиях до отзыва.",
         "Условия запуска тестов сохраняются.",
     ])
+    if key == "dashboard.open":
+        lines.append("Дашборд запустит локальный HTTP-сервер с документами проекта и может открыть браузер.")
     if policy.deny:
         lines.append("Сохранятся запреты на " + ", ".join(sorted(policy.deny)))
     try:
@@ -199,6 +222,33 @@ def dispatch(reader, name, request):
 
 
 def _perform(reader, policy, key, entry, args, *, status_only=False):
+    if key in ("history.query", "history.record", "knowledge", "git.diff"):
+        from . import history, semantic
+        with reader.lock:
+            if key == "history.record":
+                with _guard(reader.project, policy, key, args):
+                    return history.run(reader.project, "record", **args)
+            if key == "history.query":
+                return history.run(reader.project, **args)
+            if reader.project.store:
+                raise ValueError("Для этой операции нужен корень Git")
+            operation = semantic.report if key == "knowledge" else semantic.compare
+            return operation(reader.project.planning, **args)
+    if key == "dashboard.open":
+        from .dashboard import LiveDashboard
+
+        project = reader.project
+
+        def authorized():
+            current = mcp_access.load(project)
+            return current.scope == policy.scope and current.allowed(key, {})
+
+        with reader.lock:
+            if not authorized():
+                _deny(key)
+            if reader.dashboard is None:
+                reader.dashboard = LiveDashboard(project, authorized)
+            return reader.dashboard.open(args.get("no_open", False))
     if key == "summary":
         from .mcp_pages import page
 
@@ -288,7 +338,7 @@ async def serve(reader):
         return [
             types.Tool(
                 name="ask",
-                description="Search project, code or guides with question. For commands use source=catalog with stage, step, question or operation. Omit previous to restore context.",
+                description="Search project, code or guides with question. For commands use source=catalog with stage, step, question or operation. Pass change for a scoped example. Omit previous to restore context.",
                 inputSchema={
                     "type": "object",
                     "additionalProperties": False,
@@ -300,7 +350,7 @@ async def serve(reader):
             ),
             types.Tool(
                 name="execute",
-                description="Run one operation with arguments. Use ask source=catalog for fields. Permissions and revisions apply. No test launch or shell.",
+                description="Run one operation with arguments. Use the exact OpenSpec package name in arguments.change, task and case for their IDs. Use ask source=catalog for fields. Permissions and revisions apply. No test launch or shell.",
                 inputSchema=EXECUTE,
                 annotations=types.ToolAnnotations(
                     readOnlyHint=False, openWorldHint=False
@@ -356,7 +406,12 @@ async def serve(reader):
             return types.CallToolResult(content=content, structuredContent=result)
         return types.CallToolResult(content=content, _meta=meta or None)
 
-    async with stdio_server() as (input_stream, output_stream):
-        await server.run(
-            input_stream, output_stream, server.create_initialization_options()
-        )
+    try:
+        async with stdio_server() as (input_stream, output_stream):
+            await server.run(
+                input_stream, output_stream, server.create_initialization_options()
+            )
+    finally:
+        if reader.dashboard is not None:
+            reader.dashboard.close()
+            reader.dashboard = None

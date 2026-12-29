@@ -132,6 +132,14 @@ class Pipeline(unittest.TestCase):
         self.assertIn("storage", graph)
         self.assertIn("storage", graph["transaction"])
         self.assertFalse(graph["storage"] & {"resource_writer", "transaction", "question_resources"})
+        # Enforce both no_dependency rules against the whole Editors module.
+        model = (modules.parent / "docs/architecture/spydell/model.arch").read_text()
+        editors = model.split("  MOD: Editors", 1)[1].split("  MOD:", 1)[0]
+        import re
+        targets = set(re.findall(r"(\w+)\.py", editors))
+        self.assertIn("task_files", targets)
+        for owner in ("storage", "transaction"):
+            self.assertFalse(graph[owner] & targets)
         tuple(graphlib.TopologicalSorter(graph).static_order())
 
     def test_shared_schema(self):

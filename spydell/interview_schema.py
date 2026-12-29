@@ -29,7 +29,9 @@ _IMAGE = _object(["path", "alt"], path={**_text(360), "description": "PNG or JPE
 _CHART = _object(["type", "values"], type={"type": "string", "enum": ["line", "bar"]},
                  values=_array({"type": "number", "minimum": -1e15, "maximum": 1e15}, 120),
                  labels=_array(_text(40), 120), unit=_text(32), caption=_text(180))
-VISUALS = dict(diagram=_DIAGRAM, image=_IMAGE, chart=_CHART)
+# The three levels share a single definition per visual in tools/list.
+_DEFINITIONS = dict(diagram=_DIAGRAM, image=_IMAGE, chart=_CHART)
+VISUALS = {kind: {"$ref": f"#/$defs/{kind}"} for kind in _DEFINITIONS}
 _OPTION = _object(["label"], label=_text(160), detail=_text(360), **VISUALS,
                   recommended={"type": "boolean"})
 _QUESTION = _object(["text"], text=_text(480), id=_text(96), number={"type": "integer", "minimum": 1},
@@ -37,3 +39,4 @@ _QUESTION = _object(["text"], text=_text(480), id=_text(96), number={"type": "in
                     multiple={"type": "boolean", "description": "Allow multiple selections."})
 SCHEMA = _object(["title", "questions"], title=_text(120), hint=_text(420), **VISUALS,
                  questions=_array(_QUESTION, 15))
+SCHEMA["$defs"] = _DEFINITIONS

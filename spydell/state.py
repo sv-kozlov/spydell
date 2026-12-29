@@ -16,6 +16,7 @@ class StateError(ValueError):
 
 def _git(root, *args, data=None, allowed=(0,)):
     env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="", GIT_NO_REPLACE_OBJECTS="1")
     try:
         proc = subprocess.run(['git', '--no-optional-locks', *args], cwd=root, env=env,
                               input=data, capture_output=True, timeout=15)
@@ -140,7 +141,7 @@ class Project:
                 raise StateError("Подменено хранилище OpenSpec")
         return data
 
-    def context(self):
+    def _check_paths(self):
         for name in (
             "openspec",
             "openspec/config.yaml",
@@ -149,6 +150,8 @@ class Project:
             "openspec/schemas",
         ):
             within(self.planning, self.planning / name)
+    def context(self):
+        self._check_paths()
         context = self._json("context")
         if self.store and context["root"].get("store_id") != self.store:
             raise StateError("Хранилище не подтверждено")
@@ -156,8 +159,14 @@ class Project:
 
     def catalog(self):
         settings = _settings(self.planning)
-        self.context()
-        listing = self._json("list").get("changes")
+        from concurrent.futures import ThreadPoolExecutor
+
+        self._check_paths()
+        # Validate both independent responses before using names as paths.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            listing_request = pool.submit(self._json, "list")
+            self.context()
+            listing = listing_request.result().get("changes")
         if not isinstance(listing, list) or not all(
             isinstance(x, dict) and isinstance(x.get("name"), str) for x in listing
         ):
@@ -179,7 +188,10 @@ class Project:
             else:
                 catalog.check_current()
             if catalog.names.count(change) != 1:
-                raise StateError("Изменение не найдено однозначно")
+                raise StateError(
+                    f"Изменение не найдено однозначно (change={change}). "
+                    "Укажите точное имя пакета OpenSpec в change, номер задачи в task, номер проверки в case."
+                )
             return self._snapshot(change, catalog)
         except (KeyError, AttributeError, TypeError, IndexError) as exc:
             raise StateError("Неполный ответ OpenSpec") from exc

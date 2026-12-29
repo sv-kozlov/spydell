@@ -1,4 +1,4 @@
-"""Workflow-scoped help. Example values refer to a disposable records project."""
+"""Workflow-scoped help. Examples use the supplied change or a disposable project."""
 
 import re
 from .mcp_catalog import REGISTRY, STEPS
@@ -6,20 +6,24 @@ from .mcp_pages import page
 
 # The English phrase is the public label. Extra terms support native queries.
 LABELS = {
+    "history.query": ("Project event history and Git navigation", "история журнал маяки слияние события"),
+    "history.record": ("Record a reviewed event", "записать событие"),
+    "knowledge": ("Derive project knowledge", "знания связи пакет"),
+    "git.diff": ("Compare planning changes against Git", "изменения веток влияние"),
     "matrices.check": ("Audit related changes", "матрицы пересечения пакетов"),
     "matrices.compare": ("Compare matrix snapshots", "сравнение матриц архива"),
-    "task.complete": ("Record verified completion", "завершить задачу свидетельство"),
+    "task.complete": ("Record verified completion", "завершить задачу свидетельство отметить выполненной task completion"),
     "resources.preview": ("Preview record edits", "групповая правка предпросмотр записей"),
     "resources.apply": ("Apply record edits", "применить изменения записей"),
     "design.audit": ("Audit screen layouts", "макет компоненты перекрытия Pencil"),
     "journey.check": ("Check journey recovery", "CJM ожидание восстановление"),
     "ask": ("Find project, code or guide sources", "поиск найти основания"),
     "catalog": ("Discover operations", "каталог команды"),
-    "next": ("Choose the next task", "очередь следующая задача"),
+    "next": ("Choose the next task", "очередь следующая задача task_draft"),
     "action": ("Check action prerequisites", "проверить действие"),
     "readiness": ("Check task readiness", "готовность задачи"),
     "dependencies": ("Inspect task dependencies", "зависимости задач"),
-    "coverage": ("Find coverage gaps", "покрытие пробелы"),
+    "coverage": ("Find coverage gaps", "покрытие покрытия пробелы требований"),
     "glossary": ("Audit terms", "глоссарий термины"),
     "incoming": ("Find inbound links", "входящие ссылки"),
     "questions": ("Record interview questions", "записать вопросы"),
@@ -27,8 +31,8 @@ LABELS = {
     "show_interview": ("Ask a visual question", "показать схему изображение график для вопроса"),
     "resource": ("Create a task, requirement or QA case", "создать задачу требование"),
     "resource_edit": ("Read or update a record", "изменить задачу"),
-    "matrix": ("Trace scenarios to tests", "матрица сценарии"),
-    "report": ("Read a project report", "отчёт проекта"),
+    "matrix": ("Trace scenarios to tests", "матрица матрице матрицу сценарии связи требований проверки qa"),
+    "report": ("Read a project report", "отчёт отчёте проекта qa"),
     "context": ("Read task context", "контекст задачи"),
     "handoff": ("Prepare an assignment", "передать поручение"),
     "config.check": ("Check project configuration", "настройки"),
@@ -38,6 +42,7 @@ LABELS = {
     "move.apply": ("Apply a reviewed move", "перенести запись"),
     "bundle.create": ("Create linked records", "создать комплект"),
     "project.init": ("Initialize project maps", "создать карты"),
+    "dashboard.open": ("Open live dashboard", "открыть открой дашборд дашборда"),
     "transaction.recover": (
         "Recover interrupted writes",
         "восстановление документов recovery",
@@ -69,10 +74,11 @@ LABELS = {
 }
 
 
-def example(key):
+def example(key, change=None):
     import json
 
-    task = {"kind": "task", "path": "openspec/changes/demo/tasks.md"}
+    demo = change or "demo"
+    task = {"kind": "task", "path": f"openspec/changes/{demo}/tasks.md"}
     manifest = {
         "format": "spydell-identities/v1",
         "lineage": ["a" * 40],
@@ -106,10 +112,10 @@ def example(key):
         "matrix": [],
         "request": {
             "kind": "requirement",
-            "change": "demo",
+            "change": demo,
             "id": "T10",
-            "source": "openspec/changes/demo/specs/core/spec.md",
-            "destination": "openspec/changes/demo/specs/new/spec.md",
+            "source": f"openspec/changes/{demo}/specs/core/spec.md",
+            "destination": f"openspec/changes/{demo}/specs/new/spec.md",
             "section": "ADDED Requirements",
         },
         "resource": dict(task, mode="read", id="1.1")
@@ -125,8 +131,14 @@ def example(key):
     }
     entry = REGISTRY[key]
     args = {k: values.get(k, k + "-1") for k in entry.schema["required"]}
+    if key == "history.query":
+        args["action"] = "list"
+    if key == "history.record":
+        args["event"] = dict(format="spydell.event/v1", id="EVT-00000000-0000-4000-8000-000000000001",
+                             initiative="orders", occurred_at="2026-01-01T00:00:00Z", kind="decision",
+                             summary="Retain replay support", refs=[dict(kind="task", change=demo, id="1.1")])
     if key in ("resource", "resource_edit", "bundle.create"):
-        args["change"] = "demo"
+        args["change"] = demo
     if key == "journey.check":
         args["steps"] = [dict(id="save", mode="sync", result="saved", ui=False, qa="Q1")]
     if key == "matrices.check":
@@ -143,7 +155,7 @@ def example(key):
         if key == "resources.apply":
             item.update(mode="update", revision="a"*64, replacements=[{"old":"once", "new":"twice"}])
             args["expected"] = "b"*64
-        args.update(change="demo", resources=[item])
+        args.update(change=demo, resources=[item])
     if key == "questions":
         args["question"] = "Retry?"
     if key == "test.status":
@@ -179,6 +191,8 @@ def example(key):
         args.update(source="ci", path="run.json")
     if key == "catalog":
         args["stage"] = "plan"
+    if change and "change" in entry.schema["properties"]:
+        args["change"] = change
     if entry.tool == "execute":
         return {"operation": key, "arguments": args}
     return args
@@ -217,6 +231,54 @@ def row(key, allowed):
     return value
 
 
+def _search(keys, text):
+    """Prefer a named operation or a specific goal over shared words like task."""
+    if text in keys:
+        return [text], None
+    words = set(re.findall(r"\w+", text.replace("ё", "е")))
+    if not words:
+        raise ValueError("invalid_arguments")
+
+    def mentions(*prefixes):
+        return any(word.startswith(prefixes) for word in words)
+
+    if "task_draft" in words:
+        return (["next"] if "next" in keys else []), "task_draft is a field of next for a blocked change, not a separate operation."
+    if (text in ("answer", "decision", "ответ", "решение")
+            or (mentions("answer", "ответ") and mentions("interview", "question", "интервью", "вопрос"))):
+        return [], "Follow spydell-grilling to record answers in the map. questions only records questions."
+
+    if mentions("приемк", "сборк", "build", "acceptance") and mentions(
+        "почему", "меша", "блокир", "заблокир", "причин", "прошл", "why", "block", "fail"
+    ):
+        intent = "summary"
+    elif mentions("покрыт", "coverage") and mentions("пробел", "пропуск", "нет", "gap", "missing", "требован"):
+        intent = "coverage"
+    elif mentions("связ", "затрон", "impact", "trace") and mentions("задач", "требован", "решени", "task", "decision", "requirement"):
+        intent = "matrix"
+    elif mentions("отчет", "report") and mentions("qa", "проверк", "case"):
+        intent = "report"
+    elif mentions("задач", "task") and mentions("блокир", "заблокир", "blocked", "готовност"):
+        intent = "readiness"
+    elif mentions("созда", "добав", "запис", "create", "add") and mentions(
+        "несколько", "набор", "пакетом", "сразу", "multiple", "batch", "several"
+    ) and mentions("задач", "требован", "сценари", "проверк", "task", "requirement", "case", "qa"):
+        intent = "bundle.create"
+    elif mentions("задач", "task") and mentions("заверш", "выполненн", "complete", "completion"):
+        intent = "task.complete"
+    else:
+        intent = None
+    if intent in keys:
+        return [intent], None
+
+    scores = {}
+    for key in keys:
+        terms = " ".join([key, *LABELS[key]]).casefold().replace("ё", "е")
+        scores[key] = len(words.intersection(re.findall(r"\w+", terms)))
+    best = max(scores.values(), default=0)
+    return sorted(k for k in keys if best and scores[k] == best), None
+
+
 def discover(args, allowed, scope):
     stage, step = args.get("stage"), args.get("step")
     key = args.get("operation")
@@ -240,19 +302,11 @@ def discover(args, allowed, scope):
             row(key, allowed),
             schema=op.schema,
             contract=op.version,
-            example=example(key),
+            example=example(key, args.get("change")),
         )
+    hint = None
     if text:
-        words = re.findall(r"\w+", text)
-        if not words:
-            raise ValueError("invalid_arguments")
-
-        def score(k):
-            haystack = " ".join([k, *LABELS[k]]).casefold()
-            return sum(w in haystack for w in words)
-
-        ranked = sorted(keys, key=lambda k: (-score(k), k))
-        keys = [k for k in ranked if score(k) and score(k) == score(ranked[0])]
+        keys, hint = _search(keys, text)
     if not matches or (not text and (not step or len(matches) > 1)):
         items = [
             dict(stage=s, step=t)
@@ -261,4 +315,9 @@ def discover(args, allowed, scope):
         ]
     else:
         items = [row(k, allowed) for k in keys]
-    return page(items, args, [scope, [op.version for op in REGISTRY.values()]])
+        if text and len(keys) == 1 and args.get("change"):
+            items[0]["example"] = example(keys[0], args["change"])
+    result = page(items, args, [scope, [op.version for op in REGISTRY.values()]])
+    if hint:
+        result["hint"] = hint
+    return result

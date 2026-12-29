@@ -90,7 +90,7 @@ For v2, send the [build summary](../../docs/testing-report.md) with reasons for 
 
 ## Legacy format
 
-Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. To write via MCP use `execute`, `operation=resource`, `arguments.change` and `arguments.resource.kind=qa` following the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
+Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. For creating cases, follow the [write selection guide](../../docs/reader.md#bundle-preflight). Use `kind=qa` in the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
 
 For an older change with a [single JSON source](../../docs/reader.md#единый-источник-результатов), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
 

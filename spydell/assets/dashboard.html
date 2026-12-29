@@ -465,6 +465,12 @@ span.relation { cursor:help; border-bottom:1px dashed; }
       log.length ? panel("Лента прогона", log, r => [el("div", { class: "small" }, [cell(r, "время", "time"), cell(r, "волна", "срез", "wave", "slice")].filter(Boolean).join(" · ")),
         el("div", {class:"small"}, [cell(r,"агент","исполнитель"),cell(r,"модел","model")].filter(Boolean).join(" · ")),
         el("div", {}, cell(r, "что", "what") || Object.values(r).join(" · ")), cell(r, "результат", "result") ? el("span", { class: "tag" }, cell(r, "результат", "result")) : null], "", true) : null,
+      data.events?.length ? panel("История инициативы · " + data.eventCount, data.events, e => [
+        el("div", {class:"small"}, e.occurred_at + " · " + e.kind),
+        el("div", {}, e.summary),
+        e.reason ? el("div", {}, e.reason) : null,
+        el("div", {class:"small"}, e.refs.map(r => [r.repo, r.change || r.initiative, r.id].filter(Boolean).join("/")).join(" · ")),
+        el("div", {class:"small"}, e.id)], "", false) : null,
       panel("Последние решения", [...(data.recentDecisions || [])].reverse(), i => [i.code ? el("span", { class: "code" }, i.code) : null, clean(i)], "Решений нет", false),
       panel("Предупреждения", data.issues, i => [el("span", { class: "tag warn" }, i.code), " ", i.message], "Проверки check.py чистые", false),
       team.length ? panel("Команда", team, p => {
@@ -712,7 +718,10 @@ span.relation { cursor:help; border-bottom:1px dashed; }
     } catch {}
     return el("span",{title:target},label);
   }
-  const relations = {"spydell:rule":"Правило","spydell:req":"Требование","spydell:evid":"Свидетельство","spydell:nav":"Навигация"};
+  const relations = {"spydell:rule":"Правило","spydell:req":"Требование","spydell:evid":"Свидетельство","spydell:nav":"Навигация",
+    "spydell:based_on":"Основано на","spydell:implements":"Реализует","spydell:verifies":"Проверяет",
+    "spydell:depends_on":"Зависит от","spydell:supersedes":"Заменяет","spydell:contradicts":"Противоречит",
+    "spydell:invalidates":"Лишает силы","spydell:evidence_for":"Свидетельство","spydell:related_to":"Связано с"};
   function documentLink(node, name) {
     const target = node.dataset.target, title=node.title;
     const label = node.textContent;

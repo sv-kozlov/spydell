@@ -7,6 +7,11 @@ Enclose the title in double quotes, single quotes or parentheses.
 - `spydell:req` — a requirement for the outcome. Keep its scenarios.
 - `spydell:evid` — an evidence source. Check the content, scope, revision and actual result. A link alone proves no success.
 - `spydell:nav` — navigation only. No required condition or essential basis depends on it here.
+- `spydell:based_on` — the decision that grounds this item. Include its code and map.
+- `spydell:implements`, `spydell:verifies`, `spydell:depends_on` — point to the implemented, checked or prerequisite item.
+- `spydell:supersedes`, `spydell:invalidates`, `spydell:contradicts` — identify a replaced item, a withdrawn basis or a conflict. Check the original and the owner's resolution before acting.
+- `spydell:evidence_for` marks supporting material. Evidence deferral applies.
+- `spydell:related_to` adds optional context. Request the target explicitly as for navigation.
 
 ```md
 [Rule](path.md#section "spydell:rule")

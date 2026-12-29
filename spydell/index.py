@@ -5,7 +5,7 @@ import re
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
-from . import links
+from . import links, origins
 from .contracts import is_contract, structured_source_allowed
 from .state import identifier
 from .document_paths import allowed, safe
@@ -109,6 +109,7 @@ class Index:
         paths: list[str] | None = None,
         full: bool = False,
         defer_evidence: bool = False,
+        lookup: bool = False,
     ) -> dict:
         if change is not None:
             identifier(change)
@@ -117,7 +118,12 @@ class Index:
         if self.root.resolve(strict=True) != self.root:
             raise ValueError("Изменился корень проекта")
         query = _Query(self, change, history, defer_evidence=defer_evidence)
-        result = query.search(question, paths, full)
+        if lookup and (change or full or not paths or len(paths) != 1
+                       or not paths[0].endswith("/map.md") or not origins.CODE.fullmatch(question)):
+            raise ValueError("lookup требует один путь к карте и точный код решения без change")
+        result = query.search(question, paths, full, lookup=lookup)
+        if lookup:
+            result["notes"].append("Поиск по адресу. Обратные ссылки не проверялись.")
         self._cache = query.documents
         return result
 
@@ -287,6 +293,8 @@ class _Query:
             or category == "rule"
             or bool(CONDITION.search(part.text)),
         }
+        if category == "decision" and (fields := links.decision_fields(part)):
+            self.hits[key]["decision"] = fields
         if existing and "link_types" in existing:
             self.hits[key]["link_types"] = existing["link_types"]
         elif link_type:
@@ -307,7 +315,9 @@ class _Query:
             label, target = ref.label, ref.target
             origin = f"{part.path}:{part.line + ref.line - 1}"
             link_type = None if ref.relation == "reference" else ref.relation
-            if link_type == "nav":
+            if link_type == "evidence_for":
+                link_type = "evid"
+            if link_type in ("nav", "related_to"):
                 self.notes.add(
                     "Навигационные ссылки доступны в исходных фрагментах; "
                     "для чтения цели укажите её явно."
@@ -424,6 +434,28 @@ class _Query:
                 len(targets) == 1,
             )
 
+        if len(targets) == 1 and kind(targets[0].path) == "decision":
+            self._resolution_chain(targets[0])
+
+    def _resolution_chain(self, part):
+        seen = set()
+        while True:
+            key = (part.path, part.line)
+            seen.add(key)
+            code = self.hits[key].get("decision", {}).get("resolved_by")
+            if not code:
+                return
+            matches = [p for p in self.documents[part.path][1] if code in p.ids]
+            if len(matches) != 1:
+                self.issues.append(f"{part.path}:{part.line} — нет однозначного решения {code}")
+                return
+            target = matches[0]
+            if (target.path, target.line) in seen:
+                self.issues.append(f"{part.path}:{part.line} — цикл решений {code}")
+                return
+            self.add(target, f"resolved_by {part.path}:{part.line}")
+            part = target
+
     def package(self):
         base = self.root / self.prefix
         if not base.is_dir() or base.resolve() != base:
@@ -461,29 +493,18 @@ class _Query:
                     self.issues.append(f"Не удалось прочитать {path}")
         self.queue.clear()
 
-    @staticmethod
-    def _map_links(path, text, code=None):
-        for ref in links.occurrences(text):
-            if ref.relation in {"nav", "evid"}:
-                continue
-            target = links.target(path, ref.target.partition("#")[0])
-            if Path(target).name != "map.md":
-                continue
-            if code is None or code in links.label_ids(ref.label):
-                yield target
-
-    def _proposal_maps(self, prefix):
+    def _scope(self, prefix):
         if prefix not in self.proposal_maps:
-            path = prefix + "proposal.md"
-            text, _ = self.documents.get(path, ("", ()))
-            self.proposal_maps[prefix] = set(self._map_links(path, text))
+            self.proposal_maps[prefix] = origins.MapScope(
+                prefix, self.documents.get(prefix + "proposal.md", ("",))[0],
+                self.documents.get(prefix + "acceptance/spec-matrix.md", ("",))[0])
         return self.proposal_maps[prefix]
 
     def _decision_targets(self, part, code, *, reverse=False):
-        maps = set(self._map_links(part.path, part.text, code))
+        maps = set(origins._maps(part.path, part.text, code))
         if not maps and kind(part.path) == "change":
             prefix = "/".join(part.path.split("/")[:3]) + "/"
-            maps = self._proposal_maps(prefix)
+            maps = self._scope(prefix).candidates(part.path, part.text, code)
             # A bare code in a change requirement can be looked up directly.
             # It cannot establish ownership in reverse on a partial checkout.
             if (
@@ -496,13 +517,13 @@ class _Query:
             return []
         return [item for item in self.ids[code] if item.path in maps]
 
-    def search(self, question, paths, full):
+    def search(self, question, paths, full, *, lookup=False):
         fragments = []
         # Literal path queries need global rules, but no global object index.
         # Numbered references still resolve against the entire permitted scope.
         addressed = paths and not full and not self.prefix and not re.search(r"\d", question)
         for path in self.files():
-            if addressed and kind(path) != "rule":
+            if (addressed or lookup) and kind(path) != "rule":
                 continue
             fragments.extend(self.read(path))
         if self.prefix and not any(p.startswith(self.prefix) for p in self.documents):
@@ -510,7 +531,8 @@ class _Query:
         # A proposal identifies its initiative. A design may also cite unrelated
         # maps as historical examples and cannot narrow the scope by itself.
         if self.prefix:
-            maps = self._proposal_maps(self.prefix)
+            scope = self._scope(self.prefix)
+            maps = scope.default | set(origins._maps(scope.table, scope.intro))
             if maps:
                 fragments = [
                     f for f in fragments if kind(f.path) != "decision" or f.path in maps

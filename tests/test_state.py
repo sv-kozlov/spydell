@@ -70,6 +70,11 @@ class StateTests(unittest.TestCase):
         self.assertEqual(state.schema, "other")
         self.assertFalse((self.root / "openspec").exists())
 
+    def test_unknown_change_identifies_supplied_name(self):
+        self.answers["list"]["changes"] = [{"name": "other"}]
+        with self.assertRaisesRegex(StateError, r"change=item.*task.*case"):
+            self.run_read(Project(self.root, self.plan, "team"))
+
     def test_wrong_root(self):
         with self.assertRaises(StateError):
             self.run_read(Project(self.root))

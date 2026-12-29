@@ -26,6 +26,27 @@ class Media(unittest.TestCase):
         _, _, data = resolve(interview.NAME, dict(title="Выбор", questions=[dict(text="Как лучше?", **fields)]))
         return interview.show(data, self.project)
 
+    def test_shared_visuals_validate_at_every_level(self):
+        from jsonschema import Draft202012Validator
+
+        schema = interview.tool().inputSchema
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        for kind, good, bad in (("diagram", {"steps": ["A", "B"]}, {"steps": ["A"]}),
+                                ("chart", {"type": "bar", "values": [1]}, {"type": "bar", "values": []}),
+                                ("image", {"path": "sample.png", "alt": "A"}, {"path": "sample.png"})):
+            for level in range(3):
+                with self.subTest(kind=kind, level=level):
+                    option = {"label": "A"}
+                    question = {"text": "Q", "options": [option, {"label": "B"}]}
+                    block = {"title": "T", "questions": [question]}
+                    target = (block, question, option)[level]
+                    target[kind] = good
+                    self.assertTrue(validator.is_valid(block))
+                    target[kind] = bad
+                    self.assertFalse(validator.is_valid(block))
+            self.assertIn(kind, schema["$defs"])
+
     def test_numeric_fallback_and_labels(self):
         result = self.show(chart=dict(type="line", values=[-1.5, 0, 3], labels=["А", "Б", "В"], unit="м"),
                            options=[dict(label="A", chart=dict(type="bar", values=[0])),

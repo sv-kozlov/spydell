@@ -77,7 +77,8 @@ def declared_gaps(directory):
     proposal = read(directory / "proposal.md")
     names = set()
     for _, target, role in links.references(proposal):
-        if role in {"spydell:nav", "spydell:evid"}:
+        if role in {"spydell:nav", "spydell:evid", "spydell:related_to", "spydell:evidence_for",
+                    "spydell:invalidates", "spydell:supersedes", "spydell:contradicts"}:
             continue
         match = re.fullmatch(r"specs/([\w./-]+)/spec\.md(?:#[^)]*)?", target)
         if match:

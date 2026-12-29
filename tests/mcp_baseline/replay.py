@@ -258,7 +258,7 @@ def original_error(response, row):
 
 
 async def exercise(
-    call, command, root, home, row, variables, *, error_matches=original_error
+    call, command, root, home, row, variables, *, error_matches=original_error, verify_effect=verify_write
 ):
     key = row["call"]
     before = snapshot(root, home)
@@ -293,7 +293,7 @@ async def exercise(
             verify_read(command, row, args)
     else:
         check(snapshot(root, home) != before, f"{key} did not change state")
-        verify_write(command, root, key, result, variables)
+        verify_effect(command, root, key, result, variables)
         retries = {
             "execute.questions": {"created": False, "id": "R2_Q12"},
             "execute.resource": {"created": False, "id": "1.8"},

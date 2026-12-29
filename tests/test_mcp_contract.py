@@ -44,9 +44,9 @@ class Registry(unittest.TestCase):
     def test_inventory(self):
         from spydell.mcp_catalog import REGISTRY
 
-        self.assertEqual(len(REGISTRY), 48)
-        self.assertEqual(sum(op.tool == "execute" for op in REGISTRY.values()), 44)
-        self.assertEqual(len({(v.handler, v.operation) for v in REGISTRY.values()}), 48)
+        self.assertEqual(len(REGISTRY), 53)
+        self.assertEqual(sum(op.tool == "execute" for op in REGISTRY.values()), 49)
+        self.assertEqual(len({(v.handler, v.operation) for v in REGISTRY.values()}), 53)
         self.assertEqual(
             set(op.tool for op in REGISTRY.values()),
             {"ask", "execute", "test_run", "show_interview"},
@@ -96,7 +96,7 @@ class Registry(unittest.TestCase):
         projected = {
             (v.handler, v.operation)
             for k, v in REGISTRY.items()
-            if k not in ("summary", "catalog")
+            if k not in ("summary", "catalog", "dashboard.open", "history.query", "history.record", "knowledge", "git.diff")
         }
         self.assertEqual(projected, expected)
         self.assertEqual(len(expected), 46)

@@ -106,7 +106,7 @@ Keep one line and a link in the map. Maintain the details in one canonical place
 
 ## Dashboard
 
-Run `spydell dashboard` from the project root. For the agent's built-in browser, run `spydell dashboard --no-open` and open the printed address in the original conversation. Verify the project and branch. The dashboard reloads documents automatically. See [options, links and sources](../../../docs/reader.md#живой-дашборд).
+Call MCP `execute` with `{"operation":"dashboard.open","arguments":{}}`. For the built-in browser pass `{"no_open":true}` in `arguments` and open the returned `url` in the original conversation. If the system browser could not open, share the URL. Without MCP, run `spydell dashboard` from the project root, adding `--no-open` for the built-in browser. Verify the project and branch. See [options, links and sources](../../../docs/reader.md#живой-дашборд).
 
 When asked for a portable snapshot of one initiative, run `spydell dashboard --snapshot docs/.spydell/<name>`. Check the returned HTML and JSON paths. See [multiple repositories and export options](../../../docs/dashboard-data.md) and [storage and automatic cleanup](../../../docs/reader.md#автоочистка-дашборда).
 

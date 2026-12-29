@@ -43,6 +43,9 @@ def _existing(root, change, resource, source_root, originals):
         raise StateError('Записанный ресурс потерял свой однозначный адрес')
     from .resource_editor import _locate
     start, end, rows = _locate(path, resource['kind'], code)
+    from .domain import scenario_id
+    ids = [scenario_id(line.partition(":")[2].strip()) for line in rows[start:end]
+           if line.startswith("#### Scenario:")]
     external = False
     for ref in links.occurrences(''.join(rows[start:end])):
         url = urlsplit(ref.target)
@@ -67,8 +70,27 @@ def _existing(root, change, resource, source_root, originals):
         content = target_path.read_text(encoding='utf-8')
         if not links.address(target, content, list(links.parse(target, content)), unquote(url.fragment)):
             raise StateError(f'Ссылка сохранённого ресурса не разрешается: {ref.target}')
-    return {'id':code, 'path':relative, 'link':relative + '#' + anchor, 'created':False,
+    return {**({"scenario_id": ids[0]} if ids and ids[0] else {}),
+            'id':code, 'path':relative, 'link':relative + '#' + anchor, 'created':False,
             'complete':not external, 'issues':['Внешние ссылки записаны без сетевой проверки'] if external else []}
+
+
+def _bind_scenario(path, output, scenario, label):
+    """Update only the new QA row in the private bundle draft, before atomic publication."""
+    matches = [(loc, row) for loc, row in trace._rows(path, []) if row.get("id") == output["id"]]
+    if len(matches) != 1:
+        raise StateError("Неоднозначная строка QA")
+    location, row = matches[0]
+    if row["scenario"] == label:
+        return
+    if row["scenario"] != scenario or not output["created"]:
+        raise StateError("Проверьте ссылку QA на сценарий")
+    raw = path.read_bytes().decode().splitlines(keepends=True)
+    number = int(location.split(":")[-1]) - 1
+    cells = re.split(r"(?<!\\)\|", raw[number])
+    cells[list(row).index("scenario") + 1] = " " + label + " "
+    raw[number] = "|".join(cells)
+    path.write_bytes("".join(raw).encode())
 
 
 def _matrix(path, entry, resources, outputs):
@@ -87,11 +109,17 @@ def _matrix(path, entry, resources, outputs):
     scenario = requirement['scenario']['title']
     if any(resources[n]['case']['scenario'] != scenario for n in qa):
         raise StateError('Сценарий проверки должен совпадать со сценарием требования')
+    from .domain import scenario_id
+    stable = outputs[index].get("scenario_id")
+    label = stable + " " + scenario if stable and not scenario_id(scenario) else scenario
+    if stable:
+        for n in qa:
+            _bind_scenario(path.with_name("qa-plan.md"), outputs[n], scenario, label)
     spec_parts = Path(outputs[index]['path']).parts
     position = spec_parts.index('specs')
     capability = '/'.join(spec_parts[position+1:-1])
     values = {'capability': capability, 'requirement': outputs[index]['id'] + ' ' + requirement['title'],
-              'scenario': requirement['scenario']['title'], 'test': '; '.join(outputs[n]['id'] for n in qa),
+              'scenario': label, 'test': '; '.join(outputs[n]['id'] for n in qa),
               'tasks': ', '.join(outputs[n]['id'] for n in tasks), 'implementation': '—', 'status': 'ожидает проверки'}
     # Do not impose one task's profile on other tasks sharing this scenario.
     shared = [resources[n].get("profiles", []) for n in tasks]

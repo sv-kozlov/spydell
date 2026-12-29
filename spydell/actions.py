@@ -57,7 +57,7 @@ def guide(action, question):
         names = ["engineering"]
     elif query in {"перед каждой задачей", "before each task"}:
         names = ["orchestration"]
-    elif re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|link (?:types|markup)|spydell:(?:rule|req|evid|nav)\b", query):
+    elif re.search(r"(?:тип\w*|размет\w*)\s+ссыл\w*|link (?:types|markup)|spydell:[a-z_]+\b", query):
         names.append("link-types")
     elif acceptance_plan or re.search(r"пункты\s+при[её]мки\s+в\s+плане|при[её]мк\w*.*волн|волн\w*.*при[её]мк|wave\s+acceptance", query):
         names.append("wave-review")

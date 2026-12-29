@@ -67,6 +67,56 @@ class Catalog(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stale_cursor"):
             self.lookup(stage="plan", limit=2, cursor=page["cursor"])
 
+    def test_examples_keep_explicit_change_without_project_io(self):
+        change = "current-package"
+        for key in REGISTRY:
+            with self.subTest(key=key):
+                item = self.lookup(operation=key, change=change)
+                _, entry, args = resolve(item["tool"], item["example"])
+                if "change" in entry.schema["properties"]:
+                    self.assertEqual(args["change"], change)
+                if key in ("resource", "resource_edit", "resources.preview", "resources.apply", "bundle.create"):
+                    records = args["resources"] if "resources" in args else [args["resource"]]
+                    self.assertEqual(records[0]["path"], f"openspec/changes/{change}/tasks.md")
+                if key.startswith("move."):
+                    self.assertEqual(args["request"]["change"], change)
+                    for field in ("source", "destination"):
+                        self.assertIn(f"/{change}/", args["request"][field])
+        self.assertEqual(self.lookup(operation="coverage")["example"]["arguments"]["change"], "records")
+        for invalid in ("archive", "../other", "two packages"):
+            with self.assertRaisesRegex(ValueError, "invalid_arguments"):
+                self.lookup(operation="resource", change=invalid)
+
+    def test_catalog_goals(self):
+        for question, key in [
+            ("Что мешает приёмке?", "summary"),
+            ("почему не прошла приемка сборки", "summary"),
+            ("Why is the build blocked?", "summary"),
+            ("почему задача заблокирована", "readiness"),
+            ("как отметить задачу выполненной", "task.complete"),
+            ("добавить сразу несколько задач", "bundle.create"),
+            ("create multiple QA cases", "bundle.create"),
+            ("проверить покрытие требований", "coverage"),
+            ("матрица спецификаций требований и проверок", "matrix"),
+            ("отчёт QA", "report"),
+        ]:
+            with self.subTest(question=question):
+                rows = self.lookup(question=question, change="active-plan")["items"]
+                self.assertEqual([r["operation"] for r in rows], [key])
+                self.assertEqual(rows[0]["example"]["arguments"]["change"], "active-plan")
+        self.assertEqual(self.lookup(question="не")["items"], [])
+        self.assertNotIn("summary", [r["operation"] for r in self.lookup(
+            question="Что мешает приёмке?", stage="explore")["items"]])
+
+    def test_catalog_explains_non_operations(self):
+        result = self.lookup(question="task_draft migration unnumbered tasks")
+        self.assertEqual([item["operation"] for item in result["items"]], ["next"])
+        self.assertIn("task_draft", result["hint"])
+        for question in ("record answer to interview question", "answer", "decision", "записать ответ на вопрос"):
+            result = self.lookup(question=question)
+            self.assertEqual(result["items"], [])
+            self.assertIn("spydell-grilling", result["hint"])
+
     def test_examples_reach_subject_handlers(self):
         from spydell import api, interview
         from tests.test_testing_publish import AcceptanceProject

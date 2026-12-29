@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -56,6 +57,16 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(after.allowed("move.apply", {}))
         self.assertIn("move.apply", session.elicit_form.call_args.args[0])
 
+    async def test_dashboard_confirmation_names_the_server_and_browser(self):
+        session = AsyncMock()
+        session.elicit_form.return_value.action = "accept"
+        session.elicit_form.return_value.content = {"confirm_full": True}
+        self.assertTrue(await request_write_access(self.project, "dashboard.open", {}, session))
+        self.assertEqual(self.saved.call_args.args[2].mode, "full")
+        prompt = session.elicit_form.call_args.args[0]
+        self.assertIn("HTTP-сервер", prompt)
+        self.assertIn("браузер", prompt)
+
     async def test_rejection_or_unavailable_client_changes_nothing(self):
         for action in ("decline", "cancel"):
             session = AsyncMock()
@@ -101,11 +112,36 @@ class ApprovalTests(unittest.IsolatedAsyncioTestCase):
             self.saved.assert_not_called()
 
 
+# Count calls independently of project.init's idempotent output.
+_COUNT_INIT = """
+from pathlib import Path
+import sys
+from spydell import initialize
+from spydell.cli import main
+counter = Path(sys.argv.pop(1))
+original = initialize.initialize
+def counted(project):
+    with counter.open("a") as out:
+        out.write("1")
+    return original(project)
+initialize.initialize = counted
+raise SystemExit(main())
+"""
+
+
 class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
     async def test_decline_then_accept_and_reuse_grant(self):
         source = Path(__file__).resolve().parents[1]
         with project("C", source) as (root, home, _):
             requests = []
+            counter = home / "init.calls"
+            other = root.parent / "other"
+            other.mkdir()
+            worktree = root.parent / "worktree"
+            for args in (["init"], ["add", "openspec"], ["-c", "user.name=QA", "-c",
+                         "user.email=qa@example.org", "commit", "-m", "Учебный проект"],
+                         ["worktree", "add", "--detach", str(worktree)]):
+                subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
 
             async def answer(context, params):
                 requests.append(params)
@@ -115,7 +151,7 @@ class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
 
             server = StdioServerParameters(
                 command=sys.executable,
-                args=["-m", "spydell", "--root", str(root), "mcp"],
+                args=["-c", _COUNT_INIT, str(counter), "--root", str(root), "mcp"],
                 env={"HOME": str(home), "SPYDELL_TEST_HOME": str(home)},
                 cwd=str(source),
             )
@@ -127,9 +163,13 @@ class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(json.loads(refused.content[0].text)["code"], "access_denied")
                 self.assertEqual(mcp_access.load(Project(root)).stamp, "absent")
                 self.assertFalse((root / "docs/.spydell").exists())
+                self.assertFalse(counter.exists())
                 result = await client.call_tool("execute", request)
                 self.assertFalse(result.isError, result.content)
                 self.assertTrue((root / json.loads(result.content[0].text)["product_map"]).is_file())
+                self.assertEqual(counter.read_text(), "1")
+                for neighbor in (worktree, other):
+                    self.assertEqual(mcp_access.load(Project(neighbor)).mode, "read_only")
                 again = await client.call_tool("execute", request)
                 self.assertEqual(json.loads(again.content[0].text)["created"], [])
                 self.assertEqual(len(requests), 2)
@@ -141,3 +181,41 @@ class ApprovalTransportTests(unittest.IsolatedAsyncioTestCase):
                 result = await client.call_tool("execute", request)
                 self.assertFalse(result.isError, result.content)
                 self.assertEqual(len(requests), 2)
+
+    async def test_history_record_requires_consent_before_first_write(self):
+        from spydell import events
+
+        source = Path(__file__).resolve().parents[1]
+        with project("C", source) as (root, home, _):
+            topic = root / "docs/.spydell/topic"
+            topic.mkdir(parents=True)
+            event = events.prepare(dict(initiative="topic", kind="implementation", summary="Сохранили формат",
+                                        refs=[dict(kind="task", change="demo", id="1.1")]))
+            target = root / events.location(event)
+            prompts = []
+
+            async def answer(context, params):
+                prompts.append(params.message)
+                if len(prompts) == 1:
+                    return types.ElicitResult(action="cancel")
+                return types.ElicitResult(action="accept", content={"confirm_full": True})
+
+            server = StdioServerParameters(
+                command=sys.executable, args=["-m", "spydell", "--root", str(root), "mcp"],
+                env={"HOME": str(home), "SPYDELL_TEST_HOME": str(home)}, cwd=str(source),
+            )
+            request = {"operation": "history.record", "arguments": {"event": event}}
+            async with stdio_client(server) as (r, w), ClientSession(r, w, elicitation_callback=answer) as client:
+                await client.initialize()
+                refused = await client.call_tool("execute", request)
+                self.assertTrue(refused.isError)
+                self.assertEqual(len(prompts), 1, refused.content)
+                self.assertIn("history.record", prompts[0])
+                self.assertFalse(target.exists())
+                self.assertEqual(mcp_access.load(Project(root)).stamp, "absent")
+                for created in (True, False):
+                    result = await client.call_tool("execute", request)
+                    self.assertFalse(result.isError, result.content)
+                    self.assertIs(json.loads(result.content[0].text)["created"], created)
+                    self.assertEqual(events.decode(events.location(event), target.read_bytes()), event)
+                self.assertEqual(len(prompts), 2)

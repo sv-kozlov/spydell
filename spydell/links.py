@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from . import trace
+from .domain import RELATIONS
 
 DECISION = re.compile(r"\bR\d+_Q\d+\b|№\s*\d+\b", re.IGNORECASE)
 NUMBER = re.compile(r"\b[A-Z]+\d+\b|\b\d+(?:\.\d+)+\b", re.IGNORECASE)
@@ -104,7 +105,7 @@ class Reference:
 
     @property
     def relation(self):
-        if self.title in {"spydell:rule", "spydell:req", "spydell:evid", "spydell:nav"}:
+        if self.title.startswith("spydell:") and self.title[8:] in RELATIONS:
             return self.title.removeprefix("spydell:")
         return "reference"
 
@@ -166,6 +167,7 @@ def parse(path: str, text: str):
     """Keep conditions together with the heading, isolate rows and numbered tasks."""
     lines = text.splitlines()
     is_map = Path(path).name == "map.md"
+    decision = None
     starts = {}
     fence = None
     for i, line in enumerate(lines):
@@ -194,6 +196,18 @@ def parse(path: str, text: str):
             continue
         if is_map:
             key = line.strip("| ").split("|")[0]
+            if title:
+                decision = re.match(r"R\d+_Q(\d+)\b", heading, re.I)
+                if decision:
+                    decision = (i, "№" + decision[1])
+            elif decision and re.match(r"^[-*\s]*№\s*\d+", key):
+                # The numbered prompt belongs to this entry even before its answer.
+                start, number = decision
+                if decisions(key)[:1] == [number]:
+                    name, codes = starts[start]
+                    starts[start] = name, (*codes, number)
+                    continue
+                decision = None
             if re.match(
                 r"^(?:[-*#\s]*)(?:Решение\s*)?(?:R\d+_Q\d+|№)", key, re.IGNORECASE
             ):
@@ -349,3 +363,35 @@ def fragment_ids(part):
         if match:
             ids.add(match[1].upper())
     return ids
+
+
+def decision_fields(part):
+    """Only explicit labels carry meaning. Retain the original fragment as evidence."""
+    code = next((v for v in part.ids if v.startswith("R")), None)
+    if not code:
+        return {}
+    result = dict(id=code, end_line=part.line + part.text.count("\n"), answer=None)
+    fence = None
+    for i, line in enumerate(part.text.splitlines(), part.line):
+        if line.startswith(("```", "~~~")):
+            fence = None if fence == line[:3] else fence or line[:3]
+            continue
+        if fence or line.startswith(("    ", "\t")):
+            continue
+        status = re.match(r"^\*\*(?:Status|Статус):\*\*\s*(.+)", line, re.I)
+        if status:
+            value = status[1]
+            result["status"] = value
+            resolved = re.match(r"(?:resolved by|решено в|закрыто решением)\s+(R\d+_Q\d+)\b", value, re.I)
+            if resolved:
+                result["resolved_by"] = resolved[1].upper()
+            inline = re.match(r"(?:answered\.\s*Владелец\s*[—:-]|owner decision\.)\s*(.+)", value, re.I)
+            if inline and not re.fullmatch(r"\d{1,2} \w+ \d{4} года\.?", inline[1]):
+                result.update(answer=inline[1], answer_line=i)
+        answer = re.match(r"^\*\*(?:Ответ владельца|Owner answer)[.:]?\*\*\s*(.+)", line, re.I)
+        if answer:
+            result.update(answer=answer[1], answer_line=i)
+        replacement = re.match(r"^(?:supersedes|заменяет)[: ]+\s*`?(R\d+_Q\d+)\b", line, re.I)
+        if replacement:
+            result.setdefault("supersedes", []).append(replacement[1].upper())
+    return result
