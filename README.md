@@ -155,6 +155,8 @@ The [MCP catalog](docs/reader.md#mcp) accepts a goal in Russian or English. Pass
 
 Replace `retry-save` with your OpenSpec change name and `build-18` with your build ID.
 
+[Q80](docs/.spydell/agent-workflow/compact-mcp-interface/measurement.md#q80-luna) compares token use across two MCP versions on eight tasks. Use `experience benchmark` to compare your own tasks with and without Spydell.
+
 ## Specialists
 
 The lead agent selects skills for each task. You can also call any skill directly.
