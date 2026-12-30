@@ -124,6 +124,7 @@ claude plugin install spydell@spydell
 ### Что можно поручить агенту?
 
 Можно ограничиться планом или заказать реализацию с тестами и [независимым ревью](skills/spydell/references/wave-review.md).
+От проектирования до приёмки автор и рецензент используют общие [проверки реализации](skills/spydell/references/engineering.md#implementation-checks).
 Spydell отдельно отслеживает [подтверждение редакции плана](skills/spydell-spec-review/SKILL.md#bind-the-verdict-to-the-revision) и приёмку конкретной сборки.
 Если в план добавили новый сценарий QA, прежний отчёт оставляет его открытым.
 Для [автономной работы](skills/spydell/references/autonomy.md) команда заранее согласует объём и условия остановки.

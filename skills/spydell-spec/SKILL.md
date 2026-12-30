@@ -13,7 +13,7 @@ Apply the [shared boundaries](../spydell/references/entry.md) and [profiles](../
 - `update` — [review and reconcile links](../spydell/references/reconcile.md). Review alone grants no permission to write.
 - `tasks` — [decompose work and identify dependencies](../spydell/references/tickets.md). Keep the contract intact during decomposition.
 
-Check behavior by [testing the rule](../spydell-grilling/SKILL.md#test-the-rule).
+Check behavior by [testing the rule](../spydell-grilling/SKILL.md#test-the-rule). Apply the [implementation checks](../spydell/references/engineering.md#implementation-checks) before choosing a mechanism.
 Turn agreed examples into scenarios under the relevant requirement and link to the decision.
 
 For terminology and wording, follow the [specification language guide](../spydell/references/language.md).

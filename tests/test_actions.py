@@ -186,6 +186,27 @@ class ActionChecks(Sandbox):
                 self.assertFalse(issues)
                 self.assertEqual(guide("verify", translated), (hits, []))
 
+    def test_implementation_checks_reach_each_role_and_guide_fallback(self):
+        from spydell.assignments import prepare
+
+        reader = Reader(self.project)
+        path = "spydell/references/engineering.md"
+        for action in ("spec", "implement", "verify"):
+            with self.subTest(action=action):
+                task = "[required-skills.verify: spydell-spec-review]" if action == "verify" else ""
+                packet = prepare(action, ["system"], task, [], True)
+                instructions = packet["instructions"]
+                for role in packet["required_skills"]:
+                    self.assertIn(path + "#implementation-checks", instructions[role + "/SKILL.md"])
+                result = reader.call("ask", dict(source="guide", action=action, question="engineering"))
+                self.assertTrue(result["complete"], result["issues"])
+                checks = [hit["text"] for hit in result["hits"]
+                          if hit["text"].startswith("## Implementation checks\n")]
+                self.assertEqual(len(checks), 1)
+                self.assertIn(checks[0], instructions[path])
+                for case in ("Target selection", "Shared rules", "Retired paths", "Repeated work"):
+                    self.assertIn("### " + case, checks[0])
+
     def test_guides_are_scoped_and_recoverable(self):
         reader = Reader(self.project)
         engineering = reader.call("ask", {"source": "guide", "action": "implement", "question": "engineering"})

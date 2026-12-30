@@ -124,6 +124,7 @@ The [CLI and MCP workflow operations](docs/workflow.md) compare changes, audit l
 ### How much can we delegate?
 
 Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
+The author and reviewer use the same [implementation checks](skills/spydell/references/engineering.md#implementation-checks) from design through acceptance.
 Spydell tracks [approval of a plan revision](skills/spydell-spec-review/SKILL.md#bind-the-verdict-to-the-revision) separately from acceptance of a specific build.
 If the plan adds a new QA case, an earlier report leaves that case open.
 For [autonomous work](skills/spydell/references/autonomy.md), agree on scope and stopping conditions first.

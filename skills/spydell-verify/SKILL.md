@@ -7,7 +7,7 @@ description: >-
 
 # Verify the result
 
-Review the implementation using the [engineering guide](../spydell/references/engineering.md#ревью). Send it to the reviewer with the original criteria. If no local copy is available, use Spydell MCP `ask` with `source=guide`, `action=verify`, `question=engineering`.
+Review the implementation using the [engineering guide](../spydell/references/engineering.md#ревью). Send it to the reviewer with the original criteria. Compare the [implementation checks](../spydell/references/engineering.md#implementation-checks) with evidence from the integrated version. If no local copy is available, use Spydell MCP `ask` with `source=guide`, `action=verify`, `question=engineering`.
 
 In a separate `review` assignment, check only the supplied materials against the criteria. Report findings, gaps and any contribution to authorship. Leave verification of the full change and recording the result to the lead. The following steps cover full verification.
 

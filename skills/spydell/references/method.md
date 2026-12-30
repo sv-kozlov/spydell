@@ -25,6 +25,8 @@ Choose checks using the [test strategy and plan](test-strategy.md).
 
 Clarify what the user's verbs mean. Before choosing an architecture, agree on `actor + input → target selection → ordered actions → observable result` and separately identify what must never happen. “Reset” could mean clearing, replacing, unlinking, deleting an object or revoking access. “Release” does not imply assigning the next item. For every mutation, define the order and postcondition. Check for a missing target, a state already reached, retries, concurrent execution and failure between steps. Keep behavior within the contract.
 
+For target selection, use the [implementation checks](engineering.md#target-selection).
+
 ## Mechanisms
 
 Before asking to expand scope, check public APIs, local build extensions, permitted data access, similar solutions in neighboring repositories, the smallest possible addition to the shared API and operational constraints. Distinguish a missing mechanism from one that is prohibited, requires separate permission or has unacceptable side effects. Keep the first solution you find optional. Find known workarounds yourself.
