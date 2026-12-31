@@ -1,6 +1,6 @@
 {
   "name": "spydell",
-  "version": "0.16.1",
+  "version": "0.16.2",
   "description": "Plan and deliver OpenSpec changes with five core and twelve specialized skills, plus shared guides for design, implementation and QA.",
   "author": {
     "name": "sv-kozlov",

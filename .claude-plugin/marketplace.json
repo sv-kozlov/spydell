@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Plan and deliver OpenSpec changes with five core and twelve specialized skills, plus shared guides for design, implementation and QA.",
-    "version": "0.16.1"
+    "version": "0.16.2"
   },
   "plugins": [
     {
       "name": "spydell",
       "source": "./",
       "description": "Plan and deliver OpenSpec changes with five core and twelve specialized skills, plus shared guides for design, implementation and QA.",
-      "version": "0.16.1",
+      "version": "0.16.2",
       "category": "productivity",
       "keywords": ["spydell", "architecture", "c4", "requirements", "roadmap", "openspec", "sdd"]
     },
