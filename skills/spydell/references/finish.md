@@ -9,7 +9,7 @@ Within the same planning scope, keep the selected `--store` for commands that su
 
 1. Before any write, run `spydell check action --action finish --change NAME --build BUILD` with the actual build.
    If the build is unknown, omit `--build` and record the gap. If `openspec/priorities.md` exists,
-   check [project acceptance](../../../docs/reader.md#приёмка-проекта). Use the project rules
+   check [project acceptance](../../../docs/reader.md#project-acceptance). Use the project rules
    and archive actions in the Spydell response. Request raw OpenSpec JSON for diagnostics.
    Check the schema, root, completeness of records,
    readiness, actual [acceptance](verification.md), baseline and permissions. If a mandatory item is missing,

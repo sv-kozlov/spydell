@@ -14,7 +14,7 @@ Try a long translation, different plural forms and local date formats. If the pr
 
 ## Client state and the API
 
-For [waiting and outcomes](../journeys.md#ожидание-и-результат), test a delayed response, disconnection after submission and return before retry. Check that the confirmed effect occurs once.
+For [waiting and outcomes](../journeys.md#expectations-and-outcome), test a delayed response, disconnection after submission and return before retry. Check that the confirmed effect occurs once.
 
 If a screen loads data asynchronously, describe how it distinguishes the initial load, a refresh of visible data, an empty response, a failure and an unconfirmed change. Check that the cache key accounts for the account, filter and page.
 

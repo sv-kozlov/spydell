@@ -18,8 +18,8 @@ For layouts in interviews, follow the [presentation guide](../spydell-interviewe
 
 Use `DESIGN.md`, the index and scenario requirements to hand off a screen.
 During assembly, check index coverage, use the original components and inspect the finished layout or prototype.
-[Trial bulk edit](../spydell/references/ux-methods.md#пробная-массовая-правка) ·
-[Check the layout with content](../spydell/references/ux-methods.md#проверка-макета-на-контенте).
+[Trial bulk edit](../spydell/references/ux-methods.md#trial-run-for-a-bulk-edit) ·
+[Check the layout with content](../spydell/references/ux-methods.md#checking-a-mockup-with-content).
 
 1. Visit affected screens in scenario order. Open the required state of each and compare **visual nesting** with the available layer or component tree.
    A note outside the viewport may describe the behavior of a node inside it. If nesting is unclear, check what switches with the tab, scrolls with the list or stays common to the window. If the image is unavailable, mark the tree provisional. A screenshot alone can suggest structure but cannot confirm library links. If layers disagree with visible grouping, identify the disputed branch.
@@ -39,7 +39,7 @@ For accessibility, localization and client states, use the [interface checks](..
 - **For reuse**, record shared components or tokens in the index. Take the rule from `DESIGN.md`, the original's location from the index and local differences from the tree.
 - **For frontend developers**, provide a link to the approved revision and a tree linked to the originals. At each node, specify variants, states and transitions allowed on this screen. Describe views, themes and responsive behavior at the level where they change the presentation.
   See the [handoff format and example](references/frontend-handoff.md). For a focused task, the changed branch is enough.
-  [Update documents when the design changes](../spydell/references/ux-design.md#обновление-документов-при-изменении-дизайна).
+  [Update documents when the design changes](../spydell/references/ux-design.md#updating-documents-when-the-design-changes).
 
 ## Mistakes that affect the outcome
 

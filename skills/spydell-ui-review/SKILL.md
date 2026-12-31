@@ -22,10 +22,10 @@ Check component tokens using the [token guide](../spydell-ui-design/references/c
 - **Reference currency.** For a missing element, check the latest decision for that role and state.
 - **Journey.** In a design review, trace the [shared example](../spydell/references/test-strategy.md#shared-example) across the proposed frames. Identify who renders each surface and distinguish demo alternatives. During screen acceptance on a build, follow the initiating control to the actual destination and back. A screenshot cannot confirm a redirect or return.
 - **Filled slots and dimensions.** Inspect the actual label and icon at the required width in a screenshot of the finished instance. If the original shows the same defect with the same data, direct the finding to the design system team.
-  [Check the layout with content](../spydell/references/ux-methods.md#проверка-макета-на-контенте).
+  [Check the layout with content](../spydell/references/ux-methods.md#checking-a-mockup-with-content).
 
 **Usability.** For an expert assessment, walk through the task in the selected role. Can the user tell the system accepted the action, identify the next step, correct mistakes and keep completed work?
-Describe the specific obstacle in each finding. Treat predicted reactions as hypotheses until observed with a participant. For heuristic evaluation, visual critique or a web code audit, choose a [method suited to the review question](../spydell/references/ux-methods.md#дизайн-и-ревью).
+Describe the specific obstacle in each finding. Treat predicted reactions as hypotheses until observed with a participant. For heuristic evaluation, visual critique or a web code audit, choose a [method suited to the review question](../spydell/references/ux-methods.md#design-and-review).
 
 **Result.** For each finding, give the location, basis, discrepancy, consequence and observable sign of a fix.
 Link to the element or provide the token path. For a flow issue, specify screen, state and step.

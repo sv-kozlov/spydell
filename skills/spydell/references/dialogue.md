@@ -39,7 +39,7 @@ Study the assignment, documents and examples first. Use this sequence as a guide
 4. **Effects and findings.** Compare options against the goal and conditions. For each material side effect,
    identify the affected participant, benefit or harm, magnitude and supporting evidence or uncertainty.
    Handle unexpected observations, overlooked problems, ideas and hypotheses under the
-   [interviewer rules](../../spydell-interviewer/SKILL.md#новые-цели-и-идеи).
+   [interviewer rules](../../spydell-interviewer/SKILL.md#new-goals-and-ideas).
 5. **Handoff and follow-up.** In an authorized, current source, link each material decision to its goal,
    participants, conditions and source. Keep unknowns separate. Revisit dependent decisions when conditions change.
    Once results are available, compare expected effects with observations.
@@ -52,7 +52,7 @@ if they have no bearing on the next decision. A new idea alone does not authoriz
 
 ## Size and numbering
 
-Group ready, independent questions on one topic. Assess how hard it is for the person to answer, even with a single letter. Use `simple` for a straightforward preference, `medium` for comparing consequences or recalling an event, and `complex` for conflicting goals and risk. Wait for the prerequisite decision before entering a dependent branch. For interview presentation, follow the [interviewer rules](../../spydell-interviewer/SKILL.md#сколько-вопросов-показать).
+Group ready, independent questions on one topic. Assess how hard it is for the person to answer, even with a single letter. Use `simple` for a straightforward preference, `medium` for comparing consequences or recalling an event, and `complex` for conflicting goals and risk. Wait for the prerequisite decision before entering a dependent branch. For interview presentation, follow the [interviewer rules](../../spydell-interviewer/SKILL.md#how-many-questions-to-present).
 
 Have the tool record the prepared question and links. Call MCP `execute` with `operation=questions`. In `arguments`, put one map in `paths` and the text in `question`. Batch only questions for the current display in `questions`, each as an object with `text` and optional `references`. In `references`, supply `label`, `target` and `type` for typed links. Use the returned `id` and `number`. Never assign a number manually. A “prepared” record confirms neither display nor an answer. Repeating the same command creates no duplicate. Use full codes to distinguish duplicate legacy numbers. If MCP is unavailable, writing is denied or history is incomplete, leave the number unknown and continue independent work.
 

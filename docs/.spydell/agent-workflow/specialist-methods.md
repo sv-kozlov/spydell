@@ -14,61 +14,61 @@
 
 | № | Источник в roles/ | Куда перенесено |
 |---|---|---|
-| 1 | `backend-developer/data-layer` | [Метод](../../../skills/spydell/references/methods/service.md#доступ-к-данным) |
-| 2 | `backend-developer/event-driven-integration` | [Метод](../../../skills/spydell/references/methods/service.md#доставка-события) |
+| 1 | `backend-developer/data-layer` | [Метод](../../../skills/spydell/references/methods/service.md#data-access) |
+| 2 | `backend-developer/event-driven-integration` | [Метод](../../../skills/spydell/references/methods/service.md#event-delivery) |
 | 3 | `backend-developer/service-design` | [Справочник](../../../skills/spydell/references/specialized/service-design.md) |
-| 4 | `backend-developer/service-observability` | [Метод](../../../skills/spydell/references/methods/service.md#наблюдаемость-сервиса) |
+| 4 | `backend-developer/service-observability` | [Метод](../../../skills/spydell/references/methods/service.md#service-observability) |
 | 5 | `backend-developer/service-testing` | [Справочник](../../../skills/spydell/references/specialized/service-testing.md) |
-| 6 | `frontend-developer/accessibility-and-i18n` | [Метод](../../../skills/spydell/references/methods/client.md#доступность-и-локализация) |
-| 7 | `frontend-developer/api-integration-frontend` | [Метод](../../../skills/spydell/references/methods/client.md#состояние-клиента-и-api) |
+| 6 | `frontend-developer/accessibility-and-i18n` | [Метод](../../../skills/spydell/references/methods/client.md#accessibility-and-localization) |
+| 7 | `frontend-developer/api-integration-frontend` | [Метод](../../../skills/spydell/references/methods/client.md#client-state-and-the-api) |
 | 8 | `frontend-developer/frontend-architecture-and-component-design` | [Справочник](../../../skills/spydell/references/specialized/frontend-architecture-and-component-design.md) |
-| 9 | `frontend-developer/frontend-observability` | [Метод](../../../skills/spydell/references/methods/client.md#диагностика-клиентского-сбоя) |
+| 9 | `frontend-developer/frontend-observability` | [Метод](../../../skills/spydell/references/methods/client.md#diagnosing-client-failures) |
 | 10 | `frontend-developer/web-performance-and-bundling` | [Справочник](../../../skills/spydell/references/specialized/web-performance-and-bundling.md) |
-| 11 | `fullstack-developer/event-driven-integration` | [Метод](../../../skills/spydell/references/methods/contract.md#поток-событий-до-клиента) |
-| 12 | `fullstack-developer/fullstack-data-flow` | [Метод](../../../skills/spydell/references/methods/delivery.md#сквозной-поток-данных) |
-| 13 | `fullstack-developer/fullstack-release-and-migration` | [Метод](../../../skills/spydell/references/methods/delivery.md#переход-версий) |
-| 14 | `fullstack-developer/fullstack-testing` | [Метод](../../../skills/spydell/references/methods/delivery.md#уровни-сквозной-проверки) |
+| 11 | `fullstack-developer/event-driven-integration` | [Метод](../../../skills/spydell/references/methods/contract.md#streaming-events-to-the-client) |
+| 12 | `fullstack-developer/fullstack-data-flow` | [Метод](../../../skills/spydell/references/methods/delivery.md#tracing-data-across-layers) |
+| 13 | `fullstack-developer/fullstack-release-and-migration` | [Метод](../../../skills/spydell/references/methods/delivery.md#version-migration) |
+| 14 | `fullstack-developer/fullstack-testing` | [Метод](../../../skills/spydell/references/methods/delivery.md#levels-of-verification) |
 | 15 | `fullstack-developer/typescript-and-quality` | [Справочник](../../../skills/spydell/references/specialized/typescript-and-quality.md) |
-| 16 | `ml-engineer/feature-engineering-and-validation` | [Метод](../../../skills/spydell/references/methods/models.md#доступность-признаков) |
-| 17 | `ml-engineer/ml-observability-and-drift` | [Метод](../../../skills/spydell/references/methods/models.md#изменение-качества-модели) |
+| 16 | `ml-engineer/feature-engineering-and-validation` | [Метод](../../../skills/spydell/references/methods/models.md#feature-availability) |
+| 17 | `ml-engineer/ml-observability-and-drift` | [Метод](../../../skills/spydell/references/methods/models.md#changes-in-model-quality) |
 | 18 | `ml-engineer/ml-problem-framing-and-data-design` | [Справочник](../../../skills/spydell/references/specialized/ml-problem-framing-and-data-design.md) |
 | 19 | `ml-engineer/model-serving-and-inference` | [Справочник](../../../skills/spydell/references/specialized/model-serving-and-inference.md) |
 | 20 | `ml-engineer/training-pipelines-and-reproducibility` | [Справочник](../../../skills/spydell/references/specialized/training-pipelines-and-reproducibility.md) |
 | 21 | `mobile-developer/api-integration-mobile` | [Справочник](../../../skills/spydell/references/specialized/api-integration-mobile.md) |
 | 22 | `mobile-developer/mobile-app-architecture` | [Справочник](../../../skills/spydell/references/specialized/mobile-app-architecture.md) |
-| 23 | `mobile-developer/mobile-data-and-offline` | [Метод](../../../skills/spydell/references/methods/client.md#работа-без-сети) |
-| 24 | `mobile-developer/mobile-release-and-distribution` | [Метод](../../../skills/spydell/references/methods/delivery.md#выпуск-мобильного-приложения) |
+| 23 | `mobile-developer/mobile-data-and-offline` | [Метод](../../../skills/spydell/references/methods/client.md#offline-use) |
+| 24 | `mobile-developer/mobile-release-and-distribution` | [Метод](../../../skills/spydell/references/methods/delivery.md#mobile-app-release) |
 | 25 | `mobile-developer/mobile-testing` | [Справочник](../../../skills/spydell/references/specialized/mobile-testing.md) |
-| 26 | `product-analyst/ab-testing-and-experimentation` | [Метод](../../../skills/spydell/references/methods/metrics.md#сравнение-вариантов) |
-| 27 | `product-analyst/behavior-and-cohort-analytics` | [Метод](../../../skills/spydell/references/methods/metrics.md#воронки-и-когорты) |
-| 28 | `product-analyst/data-quality-and-tracking` | [Метод](../../../skills/spydell/references/methods/metrics.md#качество-событий) |
-| 29 | `product-analyst/product-hypothesis-and-opportunity-analysis` | [Метод](../../../skills/spydell/references/methods/product.md#проверка-продуктовой-гипотезы) |
-| 30 | `product-analyst/product-metrics-and-northstar` | [Метод](../../../skills/spydell/references/methods/metrics.md#дерево-метрик) |
+| 26 | `product-analyst/ab-testing-and-experimentation` | [Метод](../../../skills/spydell/references/methods/metrics.md#comparing-variants) |
+| 27 | `product-analyst/behavior-and-cohort-analytics` | [Метод](../../../skills/spydell/references/methods/metrics.md#funnels-and-cohorts) |
+| 28 | `product-analyst/data-quality-and-tracking` | [Метод](../../../skills/spydell/references/methods/metrics.md#event-quality) |
+| 29 | `product-analyst/product-hypothesis-and-opportunity-analysis` | [Метод](../../../skills/spydell/references/methods/product.md#testing-a-product-hypothesis) |
+| 30 | `product-analyst/product-metrics-and-northstar` | [Метод](../../../skills/spydell/references/methods/metrics.md#metric-tree) |
 | 31 | `product-manager/backlog-refinement` | [Уже есть](../../../skills/spydell-roadmap/SKILL.md) |
-| 32 | `product-manager/launch-and-post-launch` | [Метод](../../../skills/spydell/references/methods/product.md#решение-после-запуска) |
+| 32 | `product-manager/launch-and-post-launch` | [Метод](../../../skills/spydell/references/methods/product.md#decision-after-launch) |
 | 33 | `product-manager/prd` | [Справочник](../../../skills/spydell/references/specialized/prd.md) |
-| 34 | `product-manager/product-discovery` | [Метод](../../../skills/spydell/references/methods/product.md#исследование-потребности) |
+| 34 | `product-manager/product-discovery` | [Метод](../../../skills/spydell/references/methods/product.md#user-needs-research) |
 | 35 | `product-manager/strategy-and-roadmap` | [Уже есть](../../../skills/spydell-roadmap/SKILL.md) |
-| 36 | `qa-engineer/api-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#проверка-api-потребителем) |
-| 37 | `qa-engineer/defect-management-and-triage` | [Уже есть](../../../skills/spydell-qa/SKILL.md#отчёт-и-дефекты) |
-| 38 | `qa-engineer/exploratory-and-session-based-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#исследовательская-сессия) |
-| 39 | `qa-engineer/performance-and-load-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#нагрузочная-проверка) |
-| 40 | `qa-engineer/test-strategy-and-planning` | [Уже есть](../../../skills/spydell-roadmap/SKILL.md#стратегия-тестирования) |
+| 36 | `qa-engineer/api-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#consumer-api-testing) |
+| 37 | `qa-engineer/defect-management-and-triage` | [Уже есть](../../../skills/spydell-qa/SKILL.md#report-and-defects) |
+| 38 | `qa-engineer/exploratory-and-session-based-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#exploratory-testing-session) |
+| 39 | `qa-engineer/performance-and-load-testing` | [Метод](../../../skills/spydell/references/methods/quality.md#load-testing) |
+| 40 | `qa-engineer/test-strategy-and-planning` | [Уже есть](../../../skills/spydell-roadmap/SKILL.md#test-strategy) |
 | 41 | `system-analyst/api-contract-design` | [Метод](../../../skills/spydell/references/methods/contract.md#api-contract) |
-| 42 | `system-analyst/data-modeling` | [Метод](../../../skills/spydell/references/methods/service.md#модель-данных) |
-| 43 | `system-analyst/functional-specification` | [Уже есть](../../../skills/spydell/references/planning-methods.md#сценарии-и-состояния) |
-| 44 | `system-analyst/integration-analysis` | [Метод](../../../skills/spydell/references/methods/contract.md#сопоставление-систем) |
-| 45 | `system-analyst/requirements-analysis` | [Уже есть](../../../skills/spydell/references/planning-methods.md#требования-и-правила) |
-| 46 | `tech-lead/architecture-decisions-and-governance` | [Уже есть](../../../skills/spydell/references/method.md#альтернативы) |
+| 42 | `system-analyst/data-modeling` | [Метод](../../../skills/spydell/references/methods/service.md#data-model) |
+| 43 | `system-analyst/functional-specification` | [Уже есть](../../../skills/spydell/references/planning-methods.md#scenarios-and-states) |
+| 44 | `system-analyst/integration-analysis` | [Метод](../../../skills/spydell/references/methods/contract.md#mapping-between-systems) |
+| 45 | `system-analyst/requirements-analysis` | [Уже есть](../../../skills/spydell/references/planning-methods.md#requirements-and-rules) |
+| 46 | `tech-lead/architecture-decisions-and-governance` | [Уже есть](../../../skills/spydell/references/method.md#alternatives) |
 | 47 | `tech-lead/engineering-practices` | [Справочник](../../../skills/spydell/references/specialized/engineering-practices.md) |
-| 48 | `tech-lead/incident-and-on-call-review` | [Метод](../../../skills/spydell/references/methods/operations.md#разбор-инцидента) |
-| 49 | `tech-lead/service-and-integration-architecture` | [Метод](../../../skills/spydell/references/methods/service.md#границы-сервисов) |
-| 50 | `tech-lead/tech-debt-and-risk` | [Метод](../../../skills/spydell/references/methods/operations.md#цена-технического-долга) |
+| 48 | `tech-lead/incident-and-on-call-review` | [Метод](../../../skills/spydell/references/methods/operations.md#incident-analysis) |
+| 49 | `tech-lead/service-and-integration-architecture` | [Метод](../../../skills/spydell/references/methods/service.md#service-boundaries) |
+| 50 | `tech-lead/tech-debt-and-risk` | [Метод](../../../skills/spydell/references/methods/operations.md#cost-of-technical-debt) |
 | 51 | `ui-ux-designer/design-system-and-tokens` | [Уже есть](../../../skills/spydell-ui-design/references/component-tokens.md) |
-| 52 | `ui-ux-designer/forms-and-complex-workflows` | [Уже есть](../../../skills/spydell/references/practical-methods.md#интерфейс) |
-| 53 | `ui-ux-designer/information-architecture-and-user-flows` | [Уже есть](../../../skills/spydell/references/ux-design.md#каркас-ux) |
+| 52 | `ui-ux-designer/forms-and-complex-workflows` | [Уже есть](../../../skills/spydell/references/practical-methods.md#interface) |
+| 53 | `ui-ux-designer/information-architecture-and-user-flows` | [Уже есть](../../../skills/spydell/references/ux-design.md#ux-framework) |
 | 54 | `ui-ux-designer/usability-and-design-review` | [Уже есть](../../../skills/spydell-ui-review/SKILL.md) |
-| 55 | `ui-ux-designer/wireframing-and-prototyping` | [Уже есть](../../../skills/spydell/references/ux-design.md#уровень-дизайна) |
+| 55 | `ui-ux-designer/wireframing-and-prototyping` | [Уже есть](../../../skills/spydell/references/ux-design.md#design-level) |
 
 ## Закрытие startup-team
 

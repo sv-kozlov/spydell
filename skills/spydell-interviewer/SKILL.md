@@ -29,7 +29,7 @@ Use the lead's current scope for a [progress update](../spydell-grilling/SKILL.m
 3. Determine the [response format](#response-format). Choose [how to present a choice](#how-to-present-a-choice), obtain the [block size](#how-many-questions-to-present) and draft the turn.
    When asked to stop and summarize, give the requested summary and end without a next step, invitation or question. Preserve the person's certainty and corrections.
 4. Before recording and sending a visual, presentation plan or verbal equivalent, run a [separate presentation check](#check-the-presentation-before-sending). For questions, also run the [meaning check](#check-meaning-before-sending). Pass only the verified current block to Grilling under the [dialogue rules](../spydell/references/dialogue.md). The person interacts with one interviewer.
-   Check the draft for [authorship and certainty signals](../spydell/references/dialogue.md#сигналы-в-черновике).
+   Check the draft for [authorship and certainty signals](../spydell/references/dialogue.md#draft-signals).
 5. Choose the [question interface](references/card.md) and process the participant's answer.
 
 For ambiguous rules, [test the rule](../spydell-grilling/SKILL.md#test-the-rule).
@@ -55,7 +55,7 @@ Let them tell the story before showing the ideal process. To check understanding
 | Color and combinations | Vary only the palette on the same component, data and state. Check contrast and convey the meaning of color with words or a symbol too. Distinguish visibility from preference. |
 
 Show responsibility assignments in role swimlanes even when the discussion mentions message exchange.
-Label differences next to the relevant elements. Give options stable short names. For a project model, follow the [diagram rules](../spydell/references/planning-methods.md#диаграммы). Check that the result is accessible in the channel. If rendering is unavailable, describe the difference in words and omit diagram source. A trial click remains a trial.
+Label differences next to the relevant elements. Give options stable short names. For a project model, follow the [diagram rules](../spydell/references/planning-methods.md#diagrams). Check that the result is accessible in the channel. If rendering is unavailable, describe the difference in words and omit diagram source. A trial click remains a trial.
 
 Comparing layouts means choosing between visual versions. When simply comparing consequences on a shared map, keep the map format. Risk affects decision difficulty.
 
@@ -78,9 +78,9 @@ Provide labeled still frames when requested, when reduced motion is enabled or w
    One shared choice across several objects counts as one question. For separate choices, count decisions per object. Answer options, presentation steps and illustrations add no questions.
 2. Determine how the person receives the question. A spoken answer is compatible with a screen. When they read, account for space taken by the keyboard. Choose `voice` only when the question is heard without a display.
    For audio alone, express the difference in one short question. If the conversation distracts from driving, defer the choice until the vehicle stops.
-3. For a series, run the [block calculation](../spydell/references/dialogue.md#расчёт-блока).
+3. For a series, run the [block calculation](../spydell/references/dialogue.md#calculating-blocks).
    Before sending, reconstruct from the supplied parameters what the person will see or hear in each message. Check material changes, action and boundaries against the original request.
-   Prepare the first block in conversation. For an answer about sizes, follow the [calculation rules](../spydell/references/dialogue.md#расчёт-блока).
+   Prepare the first block in conversation. For an answer about sizes, follow the [calculation rules](../spydell/references/dialogue.md#calculating-blocks).
    Resubmit the remaining decisions when conditions change.
 4. Keep the question, material distinction and risk together. Show a shared diagram once per block.
    When space is tight, remove duplicates and move details out. Keep the font legible. For an unknown screen, choose a compact view without claiming an exact height.
@@ -117,7 +117,7 @@ Check the completed draft separately from composing it. Use the original assignm
 
 Notice unexpected desired outcomes, workarounds, “if only…” remarks and cases where the previous outcome falls short. A goal describes what should change for the person. An idea suggests a way to achieve it.
 Watch also for unexpected observations, overlooked problems, hypotheses and side effects.
-Distinguish observations, explanations and proposals. Assess the impact on each participant using the [project analysis guide](../spydell/references/dialogue.md#понять-проект).
+Distinguish observations, explanations and proposals. Assess the impact on each participant using the [project analysis guide](../spydell/references/dialogue.md#understanding-the-project).
 After the person explains the intent, check a boundary case if it could change the goal.
 
 1. Link each new thought to a brief excerpt from the answer and its author. Check what is already known.

@@ -30,7 +30,7 @@ flowchart LR
 
 | Team question | What Spydell does | What the team gets |
 | --- | --- | --- |
-| What did we agree on? | Checks [interview notes](skills/spydell/references/dialogue.md#сигналы-в-черновике) against what people said. Separates decisions from assumptions | A map of decisions and open questions |
+| What did we agree on? | Checks [interview notes](skills/spydell/references/dialogue.md#draft-signals) against what people said. Separates decisions from assumptions | A map of decisions and open questions |
 | How can we tell if it works? | Walks through normal use, failures and recovery. Checks requirements against the architecture | A spec with examples and a test plan |
 | What can we do in parallel? | Checks dependencies and flags tasks that share files or resources | A work queue with completion criteria |
 | What's ready in this build? | Compares code changes, review findings and test results with the requirements | An acceptance report listing defects and gaps in coverage |
@@ -89,10 +89,10 @@ claude plugin install spydell@spydell
 
 </details>
 
-For [other agents](INSTALL.md#другие-агенты), install the skills separately.
-To work with specs, install the [OpenSpec CLI](INSTALL.md#3-openspec-cli) and [configure the Spydell schemas](INSTALL.md#4-подключить-spydell-к-проекту).
-Give the agent access to Spydell through MCP or the [command line](INSTALL.md#утилита-spydell).
-The [PATH launcher](INSTALL.md#spydell-в-path) keeps the command line in sync with the installed Codex plugin.
+For [other agents](INSTALL.md#other-agents), install the skills separately.
+To work with specs, install the [OpenSpec CLI](INSTALL.md#3-openspec-cli) and [configure the Spydell schemas](INSTALL.md#connect-spydell-to-a-project).
+Give the agent access to Spydell through MCP or the [command line](INSTALL.md#spydell-cli).
+The [PATH launcher](INSTALL.md#spydell-in-path) keeps the command line in sync with the installed Codex plugin.
 
 Open a new session in your project and try one of these prompts.
 
@@ -106,14 +106,14 @@ Open a new session in your project and try one of these prompts.
 
 ### How do we pick up where we left off?
 
-The [project map](docs/reader.md#инициализация-проекта) records the goal. The initiative map (`map.md`) tracks decisions, open questions and the next step.
+The [project map](docs/reader.md#project-initialization) records the goal. The initiative map (`map.md`) tracks decisions, open questions and the next step.
 Each change has its own specs and tasks in `openspec/changes/`.
 In an [existing project](skills/spydell/references/existing-project.md), the agent links to documents where they already live.
 
-Spydell [prepares an assignment](docs/reader.md#поручение-задачи) with the task criteria, relevant code excerpts and instructions.
+Spydell [prepares an assignment](docs/reader.md#task-assignment) with the task criteria, relevant code excerpts and instructions.
 A new agent can start without reading the whole conversation.
 
-For [worker selection](docs/reader.md#выбор-исполнителей), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project. To check one account without running a model, add `--check-provider openrouter` or `--check-provider opencode-go`.
+For [worker selection](docs/reader.md#selecting-executors), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project. To check one account without running a model, add `--check-provider openrouter` or `--check-provider opencode-go`.
 
 The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
 
@@ -139,16 +139,16 @@ The [MCP catalog](docs/reader.md#mcp) accepts a goal in Russian or English. Pass
 
 | Command from the project root | Result |
 | --- | --- |
-| `spydell check next` | The [next task](docs/reader.md#очередь-проекта) or a draft queue if priorities are still open |
-| `spydell migrate` | [Preview English field names](docs/reader.md#миграция-служебных-полей) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
-| `spydell dashboard` or MCP `dashboard.open` | Open the [live dashboard](docs/reader.md#живой-дашборд) in a browser. MCP requires [local permission](docs/mcp-access.md) |
+| `spydell check next` | The [next task](docs/reader.md#project-queue) or a draft queue if priorities are still open |
+| `spydell migrate` | [Preview English field names](docs/reader.md#service-field-migration) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
+| `spydell dashboard` or MCP `dashboard.open` | Open the [live dashboard](docs/reader.md#live-dashboard) in a browser. MCP requires [local permission](docs/mcp-access.md) |
 | `spydell diff --base origin/main` | [Review changes and affected checks](docs/reader.md#semantic-diff) from the merge base to the working tree |
 | `spydell knowledge --change retry-save --markdown` | Derive a report from Git documents without launching OpenSpec |
 | `spydell history list --change retry-save` | [Review significant events](docs/reader.md#history). Add `--navigate` for optional commit links. Saving an event through MCP requires permission for `history.record` |
 | `spydell history merge --right feature` | Check two committed histories for competing replacements and ID conflicts |
 | `spydell check matrix --change retry-save --decision R1_Q2` | [Find affected tasks and checks](docs/reader.md#matrix-impact) |
 | `spydell check action --change retry-save --action update --include-matrix` | Read change status and matrix issues together |
-| `spydell experience benchmark --change retry-save --question "What covers task 1.1?"` | Preview a [paired comparison](docs/experience.md#эффективность-на-своих-задачах). Preview with `--model MODEL` and repeat with `--expected HASH --run` |
+| `spydell experience benchmark --change retry-save --question "What covers task 1.1?"` | Preview a [paired comparison](docs/experience.md#effectiveness-on-your-own-tasks). Preview with `--model MODEL` and repeat with `--expected HASH --run` |
 | `spydell check matrix --change retry-save --markdown` | Links scenarios to tasks, tests and QA cases |
 | `spydell check matrix --change retry-save --compare-matrix before.json` | [Compare coverage links](docs/reader.md#matrix-comparison) with a previous export |
 | `spydell doctor --bundle` | [Check shared history and batch limits](docs/reader.md#bundle-preflight) before preparing linked resources |
@@ -185,6 +185,8 @@ The lead agent selects skills for each task. You can also call any skill directl
 </details>
 
 ## Project guide
+
+Use English anchors for section links. Earlier Russian links still resolve.
 
 | Area | Resources |
 | --- | --- |

@@ -30,7 +30,7 @@ ask the designer to choose. Update the target document in the agreed direction.
 Create or update a separate top-level `Design System` frame alongside the screens. Show the tokens and
 base components in use, including important variants and slots. Demonstrate them with instances of the originals
 bound to variables. Keep originals and variables in the project library or, until the library is separate,
-in the document. Position the frame according to the [canvas rules](../SKILL.md#работа-с-макетом-в-pencil).
+in the document. Position the frame according to the [canvas rules](../SKILL.md#work-with-a-layout-in-pencil).
 
 [DESIGN.md specification](https://github.com/google-labs-code/design.md) ·
 [Pencil variables and themes](https://docs.pencil.dev/design-systems/variables)

@@ -21,7 +21,7 @@ Read the project's testing rules and skills and the review requirements section 
 
 ## Test output
 
-Before a run, direct screenshots, recordings, traces, logs and intermediate exports to a fresh `docs/qa/evidence/<run>/`. In the checkout receiving the files, verify a sample path with `git check-ignore` and confirm the run directory is untracked with `git ls-files`. [Project initialization](../../docs/reader.md#документы-и-локальные-файлы) installs the ignore rule. If the path is unsafe, use a temporary directory outside Git. For imports requiring a project-relative path, first arrange an ignored directory in the code checkout.
+Before a run, direct screenshots, recordings, traces, logs and intermediate exports to a fresh `docs/qa/evidence/<run>/`. In the checkout receiving the files, verify a sample path with `git check-ignore` and confirm the run directory is untracked with `git ls-files`. [Project initialization](../../docs/reader.md#documents-and-local-files) installs the ignore rule. If the path is unsafe, use a temporary directory outside Git. For imports requiring a project-relative path, first arrange an ignored directory in the code checkout.
 
 When staging is assigned, include only the [report](#report-and-defects) from the run. Never force-add raw files. Describe the build, checks, observations, defects and gaps so readers can understand the verdict without local files. Keep raw evidence local, even on failure. Before handoff, check the staged paths for stray output. Flag already tracked files to the lead and leave the user's index intact.
 
@@ -65,14 +65,14 @@ For public APIs use the [executable suite](references/api.md). For results follo
 
 ## Exploration
 
-For exploratory sessions and load testing, use [risk-based checks](../spydell/references/methods/quality.md). For assigned v2 exploration, complete the [exploration brief](../../docs/testing-render.md#исследование-после-инструкции) before issuing the card. Between the main steps and cleanup, respect assignment limits and card stop conditions.
+For exploratory sessions and load testing, use [risk-based checks](../spydell/references/methods/quality.md). For assigned v2 exploration, complete the [exploration brief](../../docs/testing-render.md#exploration-after-instructions) before issuing the card. Between the main steps and cleanup, respect assignment limits and card stop conditions.
 
 Separate facts, hypotheses and unverified items. For a reproducible failure, send the lead a defect and a regression candidate. Link case and step IDs to the data, sequence, expectation and evidence. Propose a check at the boundary where the failure occurred and a similar valid case. Adding a check to the plan requires agreement. Running it requires a fresh observation.
 
 ## V2 evidence
 
-- For a human or agent, prepare one `spydell.run/v1` attempt following the [recording rules](../../docs/testing.md#прямой-проход). Verify the build, `revision`, `case_revision`, assignment and actual author. Run `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Humans must use the CLI. The operator confirms the fingerprint of the specific record in `confirmation`. An authorized agent may use MCP `execute` with `operation=test.record` and `change`, `build`, `revision` and `path` in `arguments`. Check `trusted` and recalculate the summary.
-- For an automated run through Spydell, follow the [execution permissions](../../docs/testing-permission.md) and use only `test run` or MCP `test_run`. Submit an existing report through [test import](../../docs/testing.md#история-попыток). If the outcome is unknown, check the original `request_id` and cleanup before starting another run.
+- For a human or agent, prepare one `spydell.run/v1` attempt following the [recording rules](../../docs/testing.md#direct-run). Verify the build, `revision`, `case_revision`, assignment and actual author. Run `spydell test record --change NAME --build BUILD --revision REV --path FILE`. Humans must use the CLI. The operator confirms the fingerprint of the specific record in `confirmation`. An authorized agent may use MCP `execute` with `operation=test.record` and `change`, `build`, `revision` and `path` in `arguments`. Check `trusted` and recalculate the summary.
+- For an automated run through Spydell, follow the [execution permissions](../../docs/testing-permission.md) and use only `test run` or MCP `test_run`. Submit an existing report through [test import](../../docs/testing.md#attempt-history). If the outcome is unknown, check the original `request_id` and cleanup before starting another run.
 
 <a id="отчёт-и-дефекты"></a>
 
@@ -83,16 +83,16 @@ Return process observations to the lead for the [retrospective decision](../spyd
 For v2, send the [build summary](../../docs/testing-report.md) with reasons for open checks, next executor and QA verdict. When attempts disagree, check the [selection basis](../../docs/testing-status.md). For older changes use the [legacy format](#legacy-format). Without a writing assignment, return facts and the report to the lead. Send results with the changes for another code review even if everything passed.
 
 - For a discrepancy with an agreed expectation, record defect ID, severity (`blocker`, `major`, `minor`, `cosmetic`), impact, reproduction, expectation, actual result, evidence, case, step, attempt, owner and retest scope. Refer unclear expectations to the lead as questions. Submit to a tracker only on explicit request with permission to send.
-- After a fix, repeat the failed case and related regression tests on the new shared build. In v2, check coverage with [test retest](../../docs/testing.md#повтор-после-исправления). Keep the original attempt, fixed version and new evidence. Leave the defect open until affected paths are confirmed.
+- After a fix, repeat the failed case and related regression tests on the new shared build. In v2, check coverage with [test retest](../../docs/testing.md#retest-after-fix). Keep the original attempt, fixed version and new evidence. Leave the defect open until affected paths are confirmed.
 - When automation is assigned, pass stable examples to the implementer. Preserve the accessible card revision and the direct walkthrough. Send design discrepancies and new interface patterns to the lead for the UX framework and the Do's and Don'ts in `DESIGN.md`.
 
 <a id="прежний-формат"></a>
 
 ## Legacy format
 
-Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. For creating cases, follow the [write selection guide](../../docs/reader.md#bundle-preflight). Use `kind=qa` in the [utility format](../../docs/reader.md#задачи-требования-и-проверки). To edit use [resource_edit](../../docs/reader.md#изменение-существующей-записи). Keep the returned IDs and link.
+Each case has a unique `ID` such as `Q01` or `QA-1`, `Role`, `Preconditions`, `Actions`, `Expected result`, `Observed by`, `Scenario` and `Executor`. Explicitly state when no precondition applies. For creating cases, follow the [write selection guide](../../docs/reader.md#bundle-preflight). Use `kind=qa` in the [utility format](../../docs/reader.md#tasks-requirements-and-checks). To edit use [resource_edit](../../docs/reader.md#editing-an-existing-record). Keep the returned IDs and link.
 
-For an older change with a [single JSON source](../../docs/reader.md#единый-источник-результатов), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
+For an older change with a [single JSON source](../../docs/reader.md#single-source-of-results), keep that format without parallel Markdown reports. For Markdown, write `acceptance/qa-report.md`. Outside a change, follow the [placement rules](../spydell/references/artifacts.md). Include `Plan revision: <revision>`, `Build: <version>` and a `| ID | Status | Evidence | Defect |` table. Use `passed`, `failed` and `blocked`. Check the report with `python3 <spydell>/scripts/check.py qa <qa-report.md>`.
 
 For reruns, preserve detailed history locally. Keep one row per ID in the active report and summarize relevant earlier results and revisions in `Evidence`. Indicate whether cases that were not repeated still apply.
 

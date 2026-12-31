@@ -25,9 +25,9 @@ A missing mandatory input blocks a readiness verdict. Continue the other checks.
 
 ## Checks
 
-For implementation design, use the [engineering guide](../spydell/references/engineering.md#до-кода). Trace the [implementation checks](../spydell/references/engineering.md#implementation-checks) to decisions in the supplied sources. Flag assumptions presented as agreed requirements.
+For implementation design, use the [engineering guide](../spydell/references/engineering.md#before-coding). Trace the [implementation checks](../spydell/references/engineering.md#implementation-checks) to decisions in the supplied sources. Flag assumptions presented as agreed requirements.
 
-Review the test plan using the [plan review](../spydell/references/test-strategy.md#ревью-плана) and [shared example](../spydell/references/test-strategy.md#shared-example). Return any process observation to the lead with its evidence.
+Review the test plan using the [plan review](../spydell/references/test-strategy.md#plan-review) and [shared example](../spydell/references/test-strategy.md#shared-example). Return any process observation to the lead with its evidence.
 
 1. Verify canonical sources and their currency. Distinguish the agreed baseline from proposed changes.
 2. Trace both directions through need → requirement → decision → change → scenario/task → evidence. Identify uncovered scope and behavior without justification. Deferred work is outside current wave obligations.

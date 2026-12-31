@@ -4,7 +4,7 @@
 
 An initiative spanning multiple repositories has one home. Follow [multi-repo.md](multi-repo.md). “Project root” below means the root of that repository.
 
-Identify the project root and look for existing sets of artifacts in `docs/.spydell/`, `doc/.spydell/` and `.spydell/`. For a new project, follow the [MCP initialization instructions](entry.md#границы-действия). The utility creates `docs/.spydell/<project-slug>/` and the minimum links according to the [initialization rules](../../../docs/reader.md#инициализация-проекта). If an existing set lives elsewhere, preserve it and resolve the location before creating another. Keep subdirectories within the root. Check the [Git storage rules for documents](../../../docs/reader.md#документы-и-локальные-файлы) at initialization, when switching branches or working copies, and before committing.
+Identify the project root and look for existing sets of artifacts in `docs/.spydell/`, `doc/.spydell/` and `.spydell/`. For a new project, follow the [MCP initialization instructions](entry.md#action-boundaries). The utility creates `docs/.spydell/<project-slug>/` and the minimum links according to the [initialization rules](../../../docs/reader.md#project-initialization). If an existing set lives elsewhere, preserve it and resolve the location before creating another. Keep subdirectories within the root. Check the [Git storage rules for documents](../../../docs/reader.md#documents-and-local-files) at initialization, when switching branches or working copies, and before committing.
 
 For work without a project, treat the environment's designated output directory as the root. Store the artifacts in `<output-root>/.spydell/<project-slug>/`.
 
@@ -23,7 +23,7 @@ When the main `spydell` skill leads the full process, create both of the followi
 
 Create these only as needed.
 
-- `artifacts/<run>/` — [measurement files](../../../docs/experience.md#файлы-замера). Keep the result and a `spydell:evid` link to the relevant file in the map.
+- `artifacts/<run>/` — [measurement files](../../../docs/experience.md#measurement-files). Keep the result and a `spydell:evid` link to the relevant file in the map.
 - `concept.md` — a coherent view of the idea before formal requirements.
 - `roadmap.md` — epics, slices, dependencies, waves and links to verification results.
 - `spec-review.md` — independent review verdict before implementation.
@@ -106,9 +106,9 @@ Keep one line and a link in the map. Maintain the details in one canonical place
 
 ## Dashboard
 
-Call MCP `execute` with `{"operation":"dashboard.open","arguments":{}}`. For the built-in browser pass `{"no_open":true}` in `arguments` and open the returned `url` in the original conversation. If the system browser could not open, share the URL. Without MCP, run `spydell dashboard` from the project root, adding `--no-open` for the built-in browser. Verify the project and branch. See [options, links and sources](../../../docs/reader.md#живой-дашборд).
+Call MCP `execute` with `{"operation":"dashboard.open","arguments":{}}`. For the built-in browser pass `{"no_open":true}` in `arguments` and open the returned `url` in the original conversation. If the system browser could not open, share the URL. Without MCP, run `spydell dashboard` from the project root, adding `--no-open` for the built-in browser. Verify the project and branch. See [options, links and sources](../../../docs/reader.md#live-dashboard).
 
-When asked for a portable snapshot of one initiative, run `spydell dashboard --snapshot docs/.spydell/<name>`. Check the returned HTML and JSON paths. See [multiple repositories and export options](../../../docs/dashboard-data.md) and [storage and automatic cleanup](../../../docs/reader.md#автоочистка-дашборда).
+When asked for a portable snapshot of one initiative, run `spydell dashboard --snapshot docs/.spydell/<name>`. Check the returned HTML and JSON paths. See [multiple repositories and export options](../../../docs/dashboard-data.md) and [storage and automatic cleanup](../../../docs/reader.md#dashboard-cleanup).
 
 ## Ownership and collaboration
 

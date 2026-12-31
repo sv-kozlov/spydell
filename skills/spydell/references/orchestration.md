@@ -117,7 +117,7 @@ Finish by checking the integrated result.
 
 ### Help with failures
 
-For `spydell delegate`, follow the [tool's decision and retry limit](../../../docs/reader.md#исходные-проверки). On retry, pass only `retry.instruction` within the assignment context. For other retries, follow the protocol and limit below.
+For `spydell delegate`, follow the [tool's decision and retry limit](../../../docs/reader.md#initial-checks). On retry, pass only `retry.instruction` within the assignment context. For other retries, follow the protocol and limit below.
 
 The lead checks the version and verification result. Reproduce the failure only if evidence is insufficient and you have permission. Pass along only the violated condition, observation and check location. For `NEEDS_CONTEXT`, identify one missing piece and what it would help distinguish. The lead checks access and provides a precise link or permitted excerpt. Leave dependent work open if the data is unavailable.
 
@@ -199,11 +199,11 @@ brief marked “read the detailed level”.
 
 ## Choosing workers
 
-During initialization, read `delegation.options` and the saved choices in `review` and `tasks`. If MCP lacks the terminal environment, check [local availability](../../../docs/reader.md#выбор-исполнителей) with `spydell init --inspect --json`. Keep keys out of the conversation.
+During initialization, read `delegation.options` and the saved choices in `review` and `tasks`. If MCP lacks the terminal environment, check [local availability](../../../docs/reader.md#selecting-executors) with `spydell init --inspect --json`. Keep keys out of the conversation.
 
 Ask the outstanding questions together in the client's standard form. Keep review and task execution independent. Offer the current session’s model first for each role. Explain that this keeps review internal. Show detected alternatives with their evidence, a custom client and the option to disable external work. Group long lists by client or provider. A configuration or key alone proves neither account access nor permission to send data. Run an online account check only on request.
 
-Save explicit answers via [init options](../../../docs/reader.md#выбор-исполнителей) using the corresponding `selection` fields. With `tasks=current` or `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#поручение-любому-клиенту) to hand work to a selected external client. A single failed call does not change availability.
+Save explicit answers via [init options](../../../docs/reader.md#selecting-executors) using the corresponding `selection` fields. With `tasks=current` or `tasks=unavailable`, work locally within the assignment. Decide on review separately under the [review rules](verification.md#external-assessment). Use the [common format](../../../docs/reader.md#assignment-for-any-client) to hand work to a selected external client. A single failed call does not change availability.
 
 ## Model discovery
 

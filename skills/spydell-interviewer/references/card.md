@@ -1,7 +1,7 @@
 # Question interface
 
 For a text request, spoken conversation, pause or recording review, follow the
-[response format](../SKILL.md#форма-ответа).
+[response format](../SKILL.md#response-format).
 
 For live on-screen questions use the client's standard question tool. In Codex,
 use the available native question form. Keep the assigned question numbers and
@@ -45,7 +45,7 @@ Include only questions that depend on the visuals. Keep text-only questions nati
   `to` and an optional `label`. Use `caption` to explain the diagram.
 
 If the visual is unavailable, resolve the missing material before asking the
-person to choose. Use another [presentation method](../SKILL.md#как-показать-выбор)
+person to choose. Use another [presentation method](../SKILL.md#how-to-present-a-choice)
 when the format cannot express the necessary distinction.
 
 ```json

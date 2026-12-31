@@ -29,7 +29,7 @@ Recheck names and boundaries after upgrades.
 | Prototype when a decision cannot be made on paper | `prototype` (Matt) | `$prototype` | Create a minimal script or draft mockup and record the conclusion in the map |
 | Tests during apply | `mattpocock-skills:tdd` | `$tdd` | Write a failing test at the seam in the design, then code for the task in `tasks.md` |
 | Debug a defect in a wave | `diagnosing-bugs` (Matt) | `$diagnosing-bugs` | Reproduce → hypothesize → test by running. Log the process |
-| Review code for quality and requirements compliance | `spydell-verify` and [review skill selection](../../../docs/reader.md#выбор-навыков-ревью) | `$spydell-verify` and [review skill selection](../../../docs/reader.md#выбор-навыков-ревью) | Brief a reviewer subagent under [wave-review.md](wave-review.md) to cover both dimensions |
+| Review code for quality and requirements compliance | `spydell-verify` and [review skill selection](../../../docs/reader.md#review-skill-selection) | `$spydell-verify` and [review skill selection](../../../docs/reader.md#review-skill-selection) | Brief a reviewer subagent under [wave-review.md](wave-review.md) to cover both dimensions |
 
 In other environments, including Gemini, use names from the environment's available skills list. These environments have not been tested.
 
@@ -40,7 +40,7 @@ Use optional dependencies when installed. Otherwise take the fallback without re
 - `constraint-driven-development` (Osmani) conducts a one-time interview about project engineering standards in `CONSTRAINTS.md`
   before the first apply. Without it, write a brief set of standards in the same `CONSTRAINTS.md` yourself,
   including mandatory checks, thresholds and prohibitions.
-- For browser use and failure handling, follow [scenario verification](../../spydell-qa/SKILL.md#проверка-сценария).
+- For browser use and failure handling, follow [scenario verification](../../spydell-qa/SKILL.md#verify-a-scenario).
 - For development and review skills, follow the [engineering guide](engineering.md#using-skills). At the end of a wave, `ponytail-debt` collects `shortcut:` markers.
 
 Spydell describes techniques from other toolkits in its own words without copying their skills.
@@ -122,7 +122,7 @@ without instructions.
   --permission-mode acceptEdits --allowedTools "<commands>" --disallowedTools "Bash(git push:*)" --max-budget-usd 0.01`.
   Use a separate `CLAUDE_CODE_TMPDIR` to keep a nested launch away from the parent session's temporary files. Read the result from
   `is_error` in JSON. Exit code 0 is possible even on error. Check `permission_denials` for permission denials and
-  `total_cost_usd` for cost. Compare the [initial limit](../../../docs/review.md#начальный-предел) with owner permission.
+  `total_cost_usd` for cost. Compare the [initial limit](../../../docs/review.md#initial-limit) with owner permission.
   If the limit cannot cover even startup, stop and give the reason. Pass each of `--allowedTools` and `--disallowedTools` as one
   quoted string.
 - `codex exec -m <model> -s workspace-write -C <worktree> -o <reply file> "<brief>" < /dev/null`. Define the response format with

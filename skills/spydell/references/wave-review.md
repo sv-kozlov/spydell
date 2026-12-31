@@ -104,8 +104,8 @@ leaves it unfixed. Report external blockers with the next step. Never claim a bl
 
 Use the headings `Revisions`, `Tests`, `Review`, `QA`, `Recurring finding classes` and `Not completed` in the wave summary. Give verified revisions by repository, reviews by dimension and task marks. Under `Not completed`, list every open QA case by ID with `Owner: …` and `Next step: …`.
 
-- For a v2 package, prepare [v2 acceptance](../../spydell-verify/SKILL.md#приёмка-v2). Return protocol additions to the lead in your reply.
-- For a legacy package, retain the [legacy format](../../spydell-qa/SKILL.md#прежний-формат). In Markdown, use `acceptance.md` for the wave summary and `acceptance/` for details. Check the relevant files with [check.py](../scripts/check.py) using `acceptance`, `qa` and `trace`.
+- For a v2 package, prepare [v2 acceptance](../../spydell-verify/SKILL.md#v2-acceptance). Return protocol additions to the lead in your reply.
+- For a legacy package, retain the [legacy format](../../spydell-qa/SKILL.md#legacy-format). In Markdown, use `acceptance.md` for the wave summary and `acceptance/` for details. Check the relevant files with [check.py](../scripts/check.py) using `acceptance`, `qa` and `trace`.
 - Without a package, follow the [wave document layout](artifacts.md).
 
 Before closing each package, run `spydell check coverage --change NAME --build BUILD` on the final build and `openspec validate <name> --strict --json` in every OpenSpec root (for a shared store, use `--store <id>`). Validation errors block closure. Add a link to the result in `roadmap.md` and the state in `map.md`.

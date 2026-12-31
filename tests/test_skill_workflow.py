@@ -21,6 +21,33 @@ def skill(name):
 
 
 class SkillContracts(unittest.TestCase):
+    def test_section_links_use_english_anchors_and_resolve(self):
+        from spydell import links, trace
+
+        pages = [*SKILLS.rglob("*.md"), *(ROOT / "docs").glob("*.md")]
+        for page in pages:
+            prose = "\n".join(line for _, line in trace.acceptance_lines(page.read_text()))
+            for _, destination in links.links(prose):
+                path, _, anchor = destination.partition("#")
+                if not anchor or "://" in path or (path and not path.endswith(".md")):
+                    continue
+                target = page.parent / path if path else page
+                with self.subTest(page=page, destination=destination):
+                    self.assertTrue(anchor.isascii())
+                    text = target.read_text()
+                    parts = list(links.parse(str(target), text))
+                    self.assertTrue(links.address(str(target), text, parts, anchor))
+
+    def test_conflict_rules_keep_the_previous_address(self):
+        from spydell import links
+
+        path = "skills/spydell/references/entry.md"
+        text = (ROOT / path).read_text()
+        parts = list(links.parse(path, text))
+        rules = links.address(path, text, parts, "choosing-when-sources-conflict")
+        self.assertEqual(rules[0].heading, "Choosing when sources conflict")
+        self.assertEqual(links.address(path, text, parts, "выбор-при-конфликте"), rules)
+
     def test_roadmap_card_keeps_machine_fields_readable(self):
         from skills.spydell.scripts.check import CLASSES, EFFORTS, parse_roadmap
 
@@ -165,7 +192,7 @@ class Workflow(Examples, HistoryProject):
             after["unchecked"], ["save", "retry", "reopen", "reopen_again"]
         )
         self.assertEqual(after["steps"][-1]["expect"], before["steps"][-1]["expect"])
-        self.assertIn("testing-render.md#исследование-после-инструкции", skill("qa"))
+        self.assertIn("testing-render.md#exploration-after-instructions", skill("qa"))
         self.assertIn("spydell-qa/SKILL.md#exploration", skill("retro"))
 
 
@@ -184,7 +211,7 @@ class Approval(Examples, AcceptanceProject):
             path.unlink()
         self.assertTrue(self.query("report", build=self.build)["complete"])
         wave = (SKILLS / "spydell/references/wave-review.md").read_text()
-        self.assertIn("spydell-verify/SKILL.md#приёмка-v2", wave)
+        self.assertIn("spydell-verify/SKILL.md#v2-acceptance", wave)
 
 
 class Defects(unittest.TestCase):
@@ -198,7 +225,7 @@ class Defects(unittest.TestCase):
         result = project.query("retest", **project.args)
         self.assertEqual((result["status"], result["step_id"]), ("open", "retry"))
         self.assertEqual(len(result["repeat"]), 3)
-        self.assertIn("testing.md#повтор-после-исправления", skill("qa"))
+        self.assertIn("testing.md#retest-after-fix", skill("qa"))
 
     def test_eval_semantic_mismatch(self):
         from tests.test_testing_collections import ApiCollections

@@ -27,4 +27,4 @@ Link to a section or line range when you need a specific passage. Mark required 
 Search follows an ordinary link one hop from the initial selection, including links with unrecognized titles. Beyond that it keeps the address in the text. For older documents, search also recognizes constraint cues before a link or in its label within the same line and table cell, explicit UI links and task dependencies. Use `--path` for an exact lookup.
 
 For `inspect`, check `deferred_evidence`. Before concluding that the evidence supports a claim, open the relevant address or repeat the request with `--include-evidence`. The utility never defers evidence during `verify`, `finish` or a full read.
-See [completeness and budget](../../../docs/reader.md#контекст-и-повтор).
+See [completeness and budget](../../../docs/reader.md#context-and-reuse).

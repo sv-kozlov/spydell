@@ -8,7 +8,7 @@ Split work into observable outcomes that each fit in one fresh session. Take a n
 
 Link each task to the [engineering decision](engineering.md#before-coding) in the design. Include [scope and criteria](engineering.md#set-scope-before-work-and-check-it-afterward) in the existing plan.
 
-When creating a task, you must specify profiles and required specialists for each action as described in the [task assignment](../../../docs/reader.md#поручение-задачи). Check the profiles against the scenarios in the matrix. Let the utility select the primary skill.
+When creating a task, you must specify profiles and required specialists for each action as described in the [task assignment](../../../docs/reader.md#task-assignment). Check the profiles against the scenarios in the matrix. Let the utility select the primary skill.
 
 <a id="цель-эпика-и-mvp"></a>
 
@@ -16,9 +16,9 @@ When creating a task, you must specify profiles and required specialists for eac
 
 Start with Matt Pocock's tracer bullet. Choose one narrow path that already demonstrates the epic's main benefit. Name the observable outcome and the smallest check. Take the path through all necessary layers. Include a dependency only if omitting it would prevent the demonstration or violate a mandatory condition. For example, after a disconnect, the user opens the saved record exactly once. Leave export, appearance settings and extended testing for later.
 
-Check the epic's position in the [project queue](../../../docs/reader.md#очередь-проекта) against the owner's decisions and the roadmap. Separate preferred order from required dependencies. When moving work, preserve conditions from the preamble, headings and individual items. Mandatory acceptance must be listed separately from the MVP. Resolve disputes over order using the [selection rules](entry.md#choosing-when-sources-conflict).
+Check the epic's position in the [project queue](../../../docs/reader.md#project-queue) against the owner's decisions and the roadmap. Separate preferred order from required dependencies. When moving work, preserve conditions from the preamble, headings and individual items. Mandatory acceptance must be listed separately from the MVP. Resolve disputes over order using the [selection rules](entry.md#choosing-when-sources-conflict).
 
-To enable automatic selection of the next step, record the [tree in tasks.md](../../../docs/reader.md#цель-эпика-и-следующий-шаг). Link the project goal to the initiative's concept and requirements. State the benefit in the epic heading and each task's contribution in the task. A subtask delivers a verifiable part of the outcome. One executable item is enough for a standalone task. For each branch, ask what would stop working in the MVP without it. If nothing would break, keep it out of the MVP dependencies. Account for [parallel execution](execution.md#handoff-and-integration).
+To enable automatic selection of the next step, record the [tree in tasks.md](../../../docs/reader.md#epic-goal-and-next-step). Link the project goal to the initiative's concept and requirements. State the benefit in the epic heading and each task's contribution in the task. A subtask delivers a verifiable part of the outcome. One executable item is enough for a standalone task. For each branch, ask what would stop working in the MVP without it. If nothing would break, keep it out of the MVP dependencies. Account for [parallel execution](execution.md#handoff-and-integration).
 
 <a id="оценка-исполнения-задачи"></a>
 
@@ -34,9 +34,9 @@ Write each new rationale as a double-quoted JSON string, for example `Basis: "th
 
 For creating records, follow the [write selection and bundle preflight guide](../../../docs/reader.md#bundle-preflight). Share the preflight result across workers using the same planning root and revision. Recheck after changes to the inputs or history.
 
-Draft the links with [`check matrix --markdown`](../../../docs/reader.md#выборка-задачи). Look for gaps and provide exact task and check numbers. Preserve manual explanations.
+Draft the links with [`check matrix --markdown`](../../../docs/reader.md#task-context). Look for gaps and provide exact task and check numbers. Preserve manual explanations.
 
-Use `kind=task` in the [utility's format](../../../docs/reader.md#задачи-требования-и-проверки). Use [resource_edit](../../../docs/reader.md#изменение-существующей-записи) to change an existing item. Use the returned number and link.
+Use `kind=task` in the [utility's format](../../../docs/reader.md#tasks-requirements-and-checks). Use [resource_edit](../../../docs/reader.md#editing-an-existing-record) to change an existing item. Use the returned number and link.
 
 Give new items in `tasks.md` stable numbers and list only direct blockers in their descriptions. Each predecessor supplies a specific, verifiable prerequisite. Numbers, section order and group letters create no dependencies. Keep the literal dependency field shown in this example for an agreed S03.
 

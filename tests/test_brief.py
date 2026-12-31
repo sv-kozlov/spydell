@@ -416,7 +416,7 @@ class PlanningRoute(unittest.TestCase):
         for field in ("strict_valid", "evidence_complete", "progress"):
             self.assertIn(field, verification)
         implementation = (skills / "spydell-implement/SKILL.md").read_text()
-        self.assertIn("execution.md#пробная-правка", implementation)
+        self.assertIn("execution.md#trial-edit", implementation)
         self.assertIn("final_check", implementation)
 
     def test_fallback_keeps_the_same_criterion_and_unverified_result_open(self):

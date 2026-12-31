@@ -15,7 +15,7 @@ Use the `to-spec` method. In the proposal, link the problem, benefit, roles, end
 
 For each capability, create a delta with observable conditions and outcomes. Include negative outcomes, failures and retries wherever they change the criterion. Link scenarios to checks in the matrix by path, requirement and name. Resolve ambiguous names.
 
-For creating requirements and scenarios, follow the [write selection guide](../../../docs/reader.md#bundle-preflight). Use `kind=requirement` in the [utility format](../../../docs/reader.md#задачи-требования-и-проверки). Use the returned identifier and link.
+For creating requirements and scenarios, follow the [write selection guide](../../../docs/reader.md#bundle-preflight). Use `kind=requirement` in the [utility format](../../../docs/reader.md#tasks-requirements-and-checks). Use the returned identifier and link.
 
 For check planning, see [strategy and plan](test-strategy.md).
 

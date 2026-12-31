@@ -2,7 +2,7 @@
 
 ## Basis
 
-On the full route, the lead and QA write the [strategy in the roadmap](../../spydell-roadmap/SKILL.md#стратегия-тестирования). Revisit it when product boundaries, users, risks or infrastructure change. Link the owner's decision and acceptable residual risk to required methods, environments, thresholds, test order and stop conditions. For each delivery, cite the applicable rules and thresholds with their revision. Return unresolved choices to the owner.
+On the full route, the lead and QA write the [strategy in the roadmap](../../spydell-roadmap/SKILL.md#test-strategy). Revisit it when product boundaries, users, risks or infrastructure change. Link the owner's decision and acceptable residual risk to required methods, environments, thresholds, test order and stop conditions. For each delivery, cite the applicable rules and thresholds with their revision. Return unresolved choices to the owner.
 
 After specification and before design, plan checks by scenario and [profile](profiles.md). In the Spydell schema, use `acceptance/qa-plan.md` and link to the matrix and tasks. Connect cases across profiles to cover the shared outcome. When there is no user journey, explain why only user-facing QA is inapplicable and retain technical checks. On a short route, one line linking to the relevant checks suffices. Without a specification, use an agreed example from the task or the owner's reply. Do not derive the expected result from observed behavior.
 

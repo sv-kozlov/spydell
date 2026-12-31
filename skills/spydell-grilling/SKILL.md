@@ -40,7 +40,7 @@ When the owner asks what remains, reconcile the goal and its exclusions with the
 ## Where questions come from
 
 For needs, hypotheses and launch decisions, follow the [product research methods](../spydell/references/methods/product.md).
-For goals, participants, conditions and effects, use the [project analysis guide](../spydell/references/dialogue.md#понять-проект).
+For goals, participants, conditions and effects, use the [project analysis guide](../spydell/references/dialogue.md#understanding-the-project).
 
 ### Choose a clarification
 

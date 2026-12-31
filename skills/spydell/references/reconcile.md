@@ -11,7 +11,7 @@ and status marks can match even when meaning differs. For example, a test of a l
 a new promise to receive a server response. If code diverges without agreement, record a defect or bring
 the changed product choice to the owner. Preserve the original requirement.
 
-For journey changes, check [CJM currency](journeys.md#актуальность-при-изменениях).
+For journey changes, check [CJM currency](journeys.md#update-on-change).
 
 Update only affected documents within the assignment. For MODIFIED, retain the entire updated block,
 including the other scenarios. For REMOVED, include the reason and transition. For RENAMED, give both names.
@@ -19,7 +19,7 @@ Leave code and verification history intact. Distinguish the CLI's actual status 
 [recheck results](verification.md). For a preview, show the proposed diff without writing.
 
 Use [resources.preview and resources.apply](../../../docs/resource-batch.md) for related edits in one change.
-Review the diff, reread conflicts and retain [resource_edit](../../../docs/reader.md#изменение-существующей-записи) for single records.
+Review the diff, reread conflicts and retain [resource_edit](../../../docs/reader.md#editing-an-existing-record) for single records.
 
 ## Moving documents and updating links
 

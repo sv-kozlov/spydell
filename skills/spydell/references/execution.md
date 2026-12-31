@@ -10,7 +10,7 @@ Before working on a task, apply the [engineering guide](engineering.md). If the 
 
 [Reassess execution](orchestration.md#before-each-task) before every task, even in the same session. If the section is missing, request it with `spydell ask 'before each task' --source guide --action implement`.
 
-Use `check context` to [retrieve task context](../../../docs/reader.md#выборка-задачи) and `check handoff` for handoff. Pass `--goal` from `brief.user_goal` or the current assignment and any known `--criterion` and `--constraints`. For a [task assignment](../../../docs/reader.md#поручение-задачи), supply the action. Reuse instructions already obtained for the same version. If details are lost or the worker changes, request context without `--previous`.
+Use `check context` to [retrieve task context](../../../docs/reader.md#task-context) and `check handoff` for handoff. Pass `--goal` from `brief.user_goal` or the current assignment and any known `--criterion` and `--constraints`. For a [task assignment](../../../docs/reader.md#task-assignment), supply the action. Reuse instructions already obtained for the same version. If details are lost or the worker changes, request context without `--previous`.
 
 Check current session permissions, project rules and the response to the implement action. Record CLI status,
 revision, reasons and locations of blockers separately. A failed mandatory check, CLI prohibition, unreliable graph
@@ -23,7 +23,7 @@ For each assigned candidate, check scenario outcomes, errors, recovery, compatib
 against decisions, the contract and the QA plan. Check the grounds for exceptions.
 Independent [spec review](../../spydell-spec-review/SKILL.md) before coding is mandatory on the full route,
 for significant risk, on explicit request or when project rules require it. For a single spec without these
-conditions, record the [scope rationale](../../../docs/reader.md#объём-проверки) for the current revision.
+conditions, record the [scope rationale](../../../docs/reader.md#verification-scope) for the current revision.
 Reassess applicability immediately before work. Check authorship, currency
 and integration of predecessor results. Dependence on shared data, a module, migration or contract
 always requires a current independent assessment of that foundation against requirements.
@@ -86,7 +86,7 @@ on any change in meaning, integrate again and check affected paths. Keep the tas
    with a passing test. For a feature or fix, record a failure for the expected reason.
    At the boundary between two rules, choose two examples with a single difference. Check both before and after the edit.
    If a test passes immediately or the environment fails, revisit the hypothesis. For pure refactoring,
-   preserve the initial result. For local checks of proposed functions, follow the [verification contract](../../../docs/reader.md#исходные-проверки).
+   preserve the initial result. For local checks of proposed functions, follow the [verification contract](../../../docs/reader.md#initial-checks).
 3. After the minimal edit and again after simplification, rerun the check and affected regression tests. Include
    the command, version, expectation and observations before and after. For each unconfirmed criterion, including
    human inspection or a device check, name the responsible party and next step.

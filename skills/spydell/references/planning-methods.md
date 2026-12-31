@@ -97,8 +97,8 @@ states or structure easier to read. Skip diagrams added only for symmetry.
 - Treat text and decisions with IDs as authoritative. Keep diagrams within the facts stated in the text.
 - Use one diagram per relationship or process, with at most 15–20 nodes. Use glossary terms for labels and the same IDs as in the text.
   Explain unfamiliar notation nearby.
-- For interviews, see [how to present a choice](../../spydell-interviewer/SKILL.md#как-показать-выбор).
-  For process animation, see [motion in diagrams](../../spydell-interviewer/SKILL.md#движение-на-схеме).
+- For interviews, see [how to present a choice](../../spydell-interviewer/SKILL.md#how-to-present-a-choice).
+  For process animation, see [motion in diagrams](../../spydell-interviewer/SKILL.md#motion-in-diagrams).
 - Link to approved frames or screenshots for mockups.
 - When available, use `npx @mermaid-js/mermaid-cli` or the environment’s renderer to check syntax. Update text and diagram together.
 

@@ -7,7 +7,7 @@ description: >-
 
 # Implement a task
 
-In the `proposal` role, read only missing materials you are allowed to access. Return replacement functions or a [request for context](../spydell/references/orchestration.md#помощь-при-сбое). Leave terminal use, edits, checks and marking the task complete to the lead. Stop here.
+In the `proposal` role, read only missing materials you are allowed to access. Return replacement functions or a [request for context](../spydell/references/orchestration.md#help-with-failures). Leave terminal use, edits, checks and marking the task complete to the lead. Stop here.
 
 If asked to select an MVP and run the cycle, and the choice is still open, start with [queue planning](../spydell-plan/SKILL.md). Implement according to the plan.
 
@@ -27,7 +27,7 @@ First run `pwd && ls -a` in the terminal. Confirm the working directory, includi
 
 Apply the [engineering guide](../spydell/references/engineering.md) before starting. Carry the [implementation checks](../spydell/references/engineering.md#implementation-checks) from the first edit through self-review. If no local copy is available, request it through Spydell MCP `ask` with `source=guide`, `action=implement`, `question=engineering`.
 
-Before the first edit and when resuming, check [permission, execution and completion](../spydell/references/execution.md). Before each task, [assess execution](../spydell/references/orchestration.md#перед-каждой-задачей). Handle `trial` using the [trial edit rules](../spydell/references/execution.md#пробная-правка). Reuse the result until the inputs change.
+Before the first edit and when resuming, check [permission, execution and completion](../spydell/references/execution.md). Before each task, [assess execution](../spydell/references/orchestration.md#before-each-task). Handle `trial` using the [trial edit rules](../spydell/references/execution.md#trial-edit). Reuse the result until the inputs change.
 
 Before changing behavior or fixing a defect, start the [single-outcome cycle](references/tdd.md) with the agreed example. For refactoring, retain the original check as described in the same guide. Before marking the task complete, compare the actual change and test results with the initial criteria.
 

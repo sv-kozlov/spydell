@@ -24,7 +24,7 @@ For [UI review](../spydell-ui-review/SKILL.md), supply the changed frame and any
 
 - [Pencil and DESIGN.md](references/design-md.md) covers transfers in both directions and the separate design system frame.
 - [Layout examples and pitfalls](references/examples.md) illustrates composition and state presentation.
-- [Update documents when the design changes](../spydell/references/ux-design.md#обновление-документов-при-изменении-дизайна).
+- [Update documents when the design changes](../spydell/references/ux-design.md#updating-documents-when-the-design-changes).
 
 [Pencil MCP integration](https://docs.pencil.dev/getting-started/ai-integration) ·
 [Pencil libraries](https://docs.pencil.dev/design-systems/design-libraries)

@@ -28,7 +28,7 @@ Give each fact, decision, and requirement one canonical home. Elsewhere, state t
 - Apply [value assessment, systems analysis, and agent system design](methods/index.md) within the chosen action.
 - Apply [TRIZ](methods/index.md) when the choice comes down to a trade-off between two properties. Concepts become requirements only after a user decision.
 - Use OpenSpec skills once decisions are ready or to edit an existing change. Leave CLI procedures to those skills.
-- Use a specialist skill for implementation and [select review skills](../../../docs/reader.md#выбор-навыков-ревью) to check the result. Assess code quality and conformance to OpenSpec artifacts separately.
+- Use a specialist skill for implementation and [select review skills](../../../docs/reader.md#review-skill-selection) to check the result. Assess code quality and conformance to OpenSpec artifacts separately.
 
 ## Wayfinder
 

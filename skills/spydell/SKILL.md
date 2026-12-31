@@ -12,9 +12,9 @@ description: >-
 
 Check the assignment and project rules. For file work, start with a terminal call. Use its output to verify access, including in temporary directories. Preserve the goal, accepted decisions, contracts, criteria, availability, data safeguards, limits and any explicitly requested method. Own the overall outcome. Do not start a second lead.
 
-Spydell commands are available through MCP. Follow the [invocation rules](references/entry.md#границы-действия).
+Spydell commands are available through MCP. Follow the [invocation rules](references/entry.md#action-boundaries).
 
-**Short path.** Before each task, [assess execution](references/orchestration.md#перед-каждой-задачей) and [set scope and criteria](references/engineering.md#рамки-до-и-проверка-после). For an assigned local, reversible fix with unambiguous behavior, no changes to external contracts, data or migrations, and no tie to an OpenSpec change, make the fix and run applicable checks against those criteria. If requested, add regression tests and run them on the fixed version. Report the result in one line. Reassess scope before dependent work if a new obligation or risk emerges.
+**Short path.** Before each task, [assess execution](references/orchestration.md#before-each-task) and [set scope and criteria](references/engineering.md#set-scope-before-work-and-check-it-afterward). For an assigned local, reversible fix with unambiguous behavior, no changes to external contracts, data or migrations, and no tie to an OpenSpec change, make the fix and run applicable checks against those criteria. If requested, add regression tests and run them on the fixed version. Report the result in one line. Reassess scope before dependent work if a new obligation or risk emerges.
 
 For a named method or a matching task, open the [method index](references/methods/index.md). Apply the method within the assignment and stop before the next action.
 For a direct request to improve or rewrite human-facing text, apply [Editing](references/methods/unslop/guide.md) to the supplied text.
@@ -29,7 +29,7 @@ Choose by the requested outcome. Proceed only as far as the assignment allows. W
 - Write specs, update documents or prepare tasks with [spydell-spec](../spydell-spec/SKILL.md).
 - Implement the assigned part with [spydell-implement](../spydell-implement/SKILL.md).
 - Review an existing screen or mockup with [spydell-ui-review](../spydell-ui-review/SKILL.md). Keep findings separate from design edits.
-- Review unnecessary complexity and change scope separately using the [engineering guide](references/engineering.md#отдельная-проверка-избыточности).
+- Review unnecessary complexity and change scope separately using the [engineering guide](references/engineering.md#separate-redundancy-check).
 - Plan checks using the [test strategy and plan](references/test-strategy.md). Assign cards, direct runs and API checks to [spydell-qa](../spydell-qa/SKILL.md). Hand off one assignment through `spydell test render`. The lead retains the other materials.
 - Verify the result with [spydell-verify](../spydell-verify/SKILL.md).
 - Finish using the [sync and archive guide](references/finish.md). Each action requires separate permission. Verification grants none.
@@ -44,9 +44,9 @@ Choose by the requested outcome. Proceed only as far as the assignment allows. W
 
 For external and irreversible actions, see [when to stop and what to return](#when-to-stop-and-what-to-return).
 
-Before each task, assess execution using the [orchestration rules](references/orchestration.md#перед-каждой-задачей). For work on a change and handoffs, apply the [shared boundaries](references/entry.md). Use [profiles](references/profiles.md) to choose the scope and common criterion. Honor an explicit request for a built-in OpenSpec skill. For autonomous work, check the [run contract](references/autonomy.md).
+Before each task, assess execution using the [orchestration rules](references/orchestration.md#before-each-task). For work on a change and handoffs, apply the [shared boundaries](references/entry.md). Use [profiles](references/profiles.md) to choose the scope and common criterion. Honor an explicit request for a built-in OpenSpec skill. For autonomous work, check the [run contract](references/autonomy.md).
 
-Follow the [engineering guide](references/engineering.md#рамки-до-и-проверка-после) to set the scope before starting and review the result against the same criteria.
+Follow the [engineering guide](references/engineering.md#set-scope-before-work-and-check-it-afterward) to set the scope before starting and review the result against the same criteria.
 
 <a id="остановка-и-результат"></a>
 

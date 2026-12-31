@@ -2,7 +2,7 @@
 
 [Задания и критерии](../../../evals/interview-display.json) разделяют две задачи. В первой
 модель определяет признаки и передаёт их [утилите](../../reader.md#вопросы-и-их-номера).
-Во второй [интервьюер](../../../skills/spydell-interviewer/SKILL.md#проверка-показа-перед-отправкой)
+Во второй [интервьюер](../../../skills/spydell-interviewer/SKILL.md#check-the-presentation-before-sending)
 сверяет подготовленный показ с исходным заданием. Проверка дополняет
 [испытания визуальной подачи](interview-visual-transfer.md).
 
