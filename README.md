@@ -4,58 +4,202 @@
 
 <img src="assets/spydell.svg" width="80" height="80" align="right" alt="">
 
-**Spydell combines agent skills with a local CLI for teams building software with AI.**
+**Spydell helps teams and AI agents agree on how a product should work and verify that behavior on a specific build.**
 
-Spydell links requirements to tasks, code and test results. Open a new chat a month later and you can still find out why a feature exists, what the team decided and how they tested it.
+> An **initiative** brings together the work needed to reach one project goal. The team defines the outcome it wants and how to verify it.
 
-[How it works](#how-it-works) · [Example](#what-happens-when-you-retry-a-save) · [Quick start](#quick-start) · [Skills](#specialists) · [Documentation](#project-guide)
+Spydell links the team's decisions to requirements, mockups, tasks and checks. When a requirement changes, you can find the affected screens and tests. Before release, you can see what the team verified on this build and where gaps remain.
+
+[Waves](#planning-a-wave) · [Architecture](#architecture) · [OpenSpec](#how-openspec-fits-in) · [Journeys and design](#user-journeys-and-design) · [Development](#development) · [Multiple repositories](#parallel-development-across-repositories) · [Wave acceptance](#wave-acceptance) · [Quick start](#quick-start) · [Project guide](#project-guide) · [Glossary](GLOSSARY.md)
 
 ## How it works
 
-Start with an idea, a finished spec or a bug in an existing project.
-An agent using [`spydell`](skills/spydell/SKILL.md) checks the code and project documents first.
-When the team needs to make a choice, the agent explains the trade-offs and asks which option fits.
+Suppose you're building a notes app. An author clicks "Save", loses their connection and has no way to tell whether the app kept their text. Sometimes a second save creates a duplicate.
+
+The lead agent uses the [`spydell` skill](skills/spydell/SKILL.md) to read the code and project documents. It shows you what it found and asks you to confirm the expected outcome. Here, the author should be able to open the draft offline, retry the save and see one entry with the original text.
+
+```mermaid
+flowchart TB
+    I["Idea · Prevent draft loss"] --> G["Initiative · Agree on the goal and acceptance criteria"]
+    G --> A["Epic A · Offline access"]
+    G --> B["Epic B · Sync"]
+    subgraph W["Wave 1"]
+        L["Slice A1 · Open a local copy"]
+        R["Slice B1 · Retry a save without duplicates"]
+    end
+    A --> L
+    B --> R
+    L --> E["Editor repository<br/>Specs and tasks"]
+    R --> E
+    R --> S["Server repository<br/>Specs and tasks"]
+    E -->|Implementation| C["Integrated build"]
+    S -->|Implementation| C
+    C --> V["Wave acceptance · Verify the entire journey"]
+    style I fill:#5140c8,color:#fff,stroke:#9589ff
+    style V fill:#d1f6ef,color:#102f3c,stroke:#26b8ab
+```
+
+### Planning a wave
+
+On the [roadmap](skills/spydell-roadmap/SKILL.md), an **epic** describes what users will be able to do. A **slice** is a part of that epic the team can verify end to end.
+
+For example, the team can introduce sync in stages. At first, the author clicks "Retry". Later, the editor will send the draft automatically when the connection returns. These are two slices of the same epic.
+
+> A **wave** defines which slices the team accepts and closes together. Work on those slices can proceed in parallel across repositories.
+
+For the first wave, the team takes one slice from each epic. Authors can open a local copy (`A1`) and retry a save without creating duplicates (`B1`). The team leaves automatic sync for the second wave. That way, the first wave can close while work on the sync epic continues.
+
+### Parallel development across repositories
+
+Follow slice `B1` in the diagram. Two arrows leave it because the outcome depends on both the editor and the server.
+
+The team creates an OpenSpec change package in each repository. The packages share a slice ID. Each spec describes how its component should behave. The team then assigns **tasks**, pieces of work that someone can complete and verify separately.
+
+| Repository | Task for slice `B1` |
+| --- | --- |
+| Editor | Let authors retry a save without losing the text they entered |
+| Server | Recognize a retry and return the existing entry |
+
+Even after both tasks pass their checks, the team still needs to verify the slice. Did the author get exactly one entry with the original text? For [wave acceptance](#wave-acceptance), the team combines changes from both repositories and follows the entire journey, starting with opening the local copy.
+
+### Picking up where you left off
+
+The lead agent records decisions, open questions and the next step in the [initiative map](skills/spydell/references/artifacts.md) (`map.md`). The project map links to each initiative. In this example, the lead agent keeps both maps and the roadmap in one repository. The other repository links to them. In a new chat, you can pick up from the last decision.
+
+You set the [scope of the assignment](skills/spydell/references/entry.md). If you already have a spec, start there. You can ask the agent to focus on exploring an idea, preparing mockups or verifying an existing build.
+
+[Working across repositories](skills/spydell/references/multi-repo.md)
+
+## Architecture
+
+Spydell includes 17 skills (5 core and 12 specialized), two OpenSpec schemas and a local utility.
+
+> A **skill** is a set of instructions for an agent. One agent can use several skills, for example to design a screen and prepare checks for it.
+
+```mermaid
+flowchart TB
+    H["Team"] -->|CLI| U["Local Spydell utility"]
+    A["Agent with Spydell skills"] -->|MCP| U
+    A -->|"Code and tests"| G["Git repositories"]
+    U -->|"Maps and reports"| G
+    U -->|"Status and instructions"| O["OpenSpec"]
+    O -->|"Change packages"| G
+    style U fill:#5140c8,color:#fff,stroke:#9589ff
+```
+
+- **People** set the goal, make product decisions and choose what to delegate.
+- **The lead agent** selects [specialized skills](#specialized-skills) for the task. An independent review requires a separate reviewer.
+- **CLI and MCP** provide access to the same utility. You can run commands in a terminal. An agent can use the local server via the Model Context Protocol (MCP).
+- **Git** keeps document revisions alongside the code. In an [existing project](skills/spydell/references/existing-project.md), the agent leaves documents in place and links to them from the initiative map.
+
+[How Spydell prepares assignments and writes documents](docs/architecture/spydell/README.md)
+
+## How OpenSpec fits in
+
+OpenSpec helps teams manage specifications in Git. The current product specs live in `openspec/specs/`. The team describes proposed changes separately under `openspec/changes/<name>/`.
+
+> An OpenSpec **change package** collects the documents for one proposed change. An initiative can span several packages.
+
+An OpenSpec schema defines which documents belong in a package and how they depend on each other. OpenSpec shows which documents exist and what the team can prepare next. Spydell checks the links between them. For example, it can flag a scenario with no matching check in the plan.
+
+| Goal | Schema | Outcome |
+| --- | --- | --- |
+| Agree on the interface before implementation | [`spydell-design`](openspec/schemas/spydell-design/schema.yaml) | A designer approves the mockups. Developers receive a link to the approved revision |
+| Change product behavior | [`spydell`](openspec/schemas/spydell/schema.yaml) | The team tests the implementation on a specific build and reports its findings to the owner |
+
+Several development packages can share one approved design. The team can also use an existing interface or approve the design once within a development package.
+
+[Choosing the scope of design work](skills/spydell/references/ux-design.md#design-level) · [OpenSpec setup](docs/spydell-openspec-setup.md) · [Short path for local fixes](skills/spydell/SKILL.md)
+
+## User journeys and design
+
+A customer journey map (CJM) describes how someone reaches a goal. An author's journey continues after they click "Save". What do they see if the connection drops? How do they find their draft when they return?
+
+The team maps the [current and intended journeys](skills/spydell/references/journeys.md). For each significant step, it records what people do, what they see and how they recover from errors.
+
+The `cjm-coverage.md` table links journey steps to screens, requirements, scenarios and checks. The "Find my draft" step covers both the list and the editor. To verify that step, the author needs to open the entry and see the original text.
+
+In a design package based on the `spydell-design` schema, the team defines the goal and scope (`proposal.md`) and lists the tasks (`tasks.md`). A designer or UX specialist first approves the flows and wireframes. Then they approve the visual mockups built with the product's design system.
 
 ```mermaid
 flowchart LR
-    B([Goal and criteria])
-    B --> C[Code and tests]
-    C --> D{Verify}
-    D -->|Pass| E([Acceptance])
-    D -->|Bug| C
-    D -->|Needs clarification| B
-    style B fill:#5140c8,color:#fff,stroke:#9589ff
-    style E fill:#87efe0,color:#102f3c,stroke:#26b8ab
+    J["Journey steps"] --> F["Flows and wireframes"]
+    F -->|"Approve flows"| V["Visual mockups"]
+    V -->|"Approve mockups"| S["Developer handoff"]
+    style S fill:#d1f6ef,color:#102f3c,stroke:#26b8ab
 ```
 
-| Team question | What Spydell does | What the team gets |
-| --- | --- | --- |
-| What did we agree on? | Checks [interview notes](skills/spydell/references/dialogue.md#draft-signals) against what people said. Separates decisions from assumptions | A map of decisions and open questions |
-| How can we tell if it works? | Walks through normal use, failures and recovery. Checks requirements against the architecture | A spec with examples and a test plan |
-| What can we do in parallel? | Checks dependencies and flags tasks that share files or resources | A work queue with completion criteria |
-| What's ready in this build? | Compares code changes, review findings and test results with the requirements | An acceptance report listing defects and gaps in coverage |
+Both approvals come from a person. The agent records the dates, updates the interface documentation and links to the approved revisions. The [developer handoff](skills/spydell-ui-design/references/frontend-handoff.md) describes components, states and transitions. For Pencil files, use the [Pencil skill](skills/spydell-pencil/SKILL.md).
 
-## What happens when you retry a save?
+Approval of the mockups closes the design work. The package contains no behavior specs or technical design. Archiving it with `--skip-specs` leaves the current product specs intact. The team specifies screen behavior in a development package and tests it in the running product.
 
-> Someone clicks **Save**. The server stores the text, but the reply never arrives.
-> What happens when they click **Retry**?
+## Development
 
-The team agrees on one observable outcome. **The list must contain exactly one entry with the original text.**
+In a development package based on the `spydell` schema, the team defines the goal and scope in `proposal.md`. The specs in `specs/` show which requirements to add, change or remove.
 
-1. The developer writes a test that reproduces the bug, then fixes the code (TDD). An integration test counts the stored records.
-2. An end-to-end test (E2E) simulates the missing reply and retries the save.
-3. A QA engineer follows the [test case](tests/fixtures/testing/case.yaml) in a browser on the integrated build. After retrying, they open the list, count the entries and check the text.
+> A **requirement** states a rule for how the product should behave. A **scenario** shows how that rule applies under specific conditions.
 
-What if the E2E test passed, but the browser check stopped at the “Saved” message?
-The [sample project](tests/fixtures/testing) requires two independent checks. Here's how `spydell test status` reports the difference.
+For example, retrying a save must never create a duplicate draft. In one scenario, the server saves the text but the reply never reaches the author. The author clicks "Retry", sees a single entry in the list and opens it to find the original text.
 
-| Result on the integrated build | Checks passed | Scenario verified? |
-| --- | :---: | --- |
-| E2E passed. The browser check skipped reopening the entry | 1 of 2 | No, a step in `Q01` is still open |
-| E2E passed. The browser check confirmed both the count and the text | 2 of 2 | Yes |
+```mermaid
+flowchart LR
+    P["Goal and scope"] --> S["Scenarios"]
+    S --> D["Technical design and tasks"]
+    S --> Q["QA plan"]
+    D --> B["Code, tests and integrated build"]
+    B --> V["Acceptance"]
+    Q --> V
+    style V fill:#d1f6ef,color:#102f3c,stroke:#26b8ab
+```
 
-Spydell generates a [QA checklist and an agent assignment](docs/testing-render.md) from the same YAML file.
-Each step says what to do and what to look for. Try the [sample app](tests/direct/README.md) by hand or run the scenario with Playwright.
+1. **Agree on behavior.** The spec author writes requirements and scenarios and links UI requirements to approved mockups. The developer records technical decisions and contracts between components in `design.md`. Quality assurance (QA) engineers can draft the QA plan in parallel.
+2. **Plan the work.** In `tasks.md`, the lead agent records direct dependencies, model class and reasoning effort for each plan item. The agent identifies tasks that can run in parallel and reassesses these choices before work starts. A reviewer checks the documents and [ties the verdict to the plan revision](skills/spydell-spec-review/SKILL.md#bind-the-verdict-to-the-revision).
+3. **Implement and test.** The [assignment](docs/reader.md#task-assignment) includes acceptance criteria and relevant project excerpts. The assignee writes tests and code, verifies the result and records evidence for the task.
+
+The [QA plan](skills/spydell/references/test-strategy.md) (`acceptance/qa-plan.md`) describes user actions and expected results. OpenSpec allows implementation to start while the team is still writing it. Before acceptance, the team compares the QA plan with the code changes and adds regression checks.
+
+<a id="acceptance"></a>
+
+## Wave acceptance
+
+> During **wave acceptance**, the team checks each slice and the combined outcome on the same build. The owner reviews the evidence and decides whether to accept the work.
+
+Tests in both repositories can pass even if the editor generates a new key on every retry. The server would then create a second entry. On the integrated build, an integration test checks the API contract. A QA engineer follows the journey from opening the local draft to reading the saved entry back from the server.
+
+The team selects one change package to coordinate wave acceptance. The other packages link to the shared report. The report identifies the commit in each repository, the combination of versions tested and the document revisions. A [coverage matrix](docs/reader.md#matrix-impact) links requirements and scenarios to tasks, tests and QA cases.
+
+The [test plan](docs/testing.md) specifies which checks to run and under what conditions. In v2, the plan lives in `acceptance/testing.yaml`. The utility compares results from the selected build against this plan.
+
+| Stage | What the team checks |
+| --- | --- |
+| Tests and independent review | The developer runs tests. A separate reviewer assesses code quality and checks the changes against requirements and [architectural decisions](skills/spydell/references/engineering.md#implementation-checks) |
+| QA on the [integrated build](skills/spydell-qa/SKILL.md#shared-environment) | A QA engineer follows each scenario to completion, including recovery from errors. The team [compares screens and transitions](skills/spydell-ui-review/SKILL.md) with the mockups, records gaps and explains exclusions |
+| Follow-up review | Even if QA passed, the reviewer compares the code with the QA plan and report. After fixes, the team repeats tests, review and affected QA checks. An independent reviewer checks documents for the current and next waves |
+| Findings | The lead agent compares the outcome with the wave criteria and records an owner and next step for every open QA case |
+
+### Why a missing step matters
+
+In the [draft example](tests/fixtures/testing), the [test plan](tests/fixtures/testing/plan.yaml) requires two independent checks for the lost reply scenario. Build `build-18` combines editor `w18` with server `a9`. The end-to-end test `test_retry_e2e` passes. The second check, `Q01`, follows [QA case `records.retry`](tests/fixtures/testing/case.yaml).
+
+The [run log](tests/fixtures/testing/run.json) reports `passed` for `Q01`. The log stops at the save confirmation. The final step, `reopen`, has no record of how many entries appeared in the list or what text the author saw.
+
+The evidence supports **one of two checks**. The [summary](docs/testing-status.md) shows that the scenario remains unverified. The wave stays open because this scenario is mandatory. Run the entire QA case again in a single attempt. Spydell keeps observations from different attempts separate.
+
+To see the summary for your project, run `spydell test status`. Replace the sample change name and build ID with your own.
+
+```sh
+spydell test status --change retry-save --build build-18
+```
+
+### When the wave can close
+
+The [report](docs/testing-report.md#verdict) records review and QA findings separately. The [v2 format](skills/spydell-verify/SKILL.md#v2-acceptance) stores the result in `acceptance/results.json`. Blocking findings and outstanding mandatory checks keep the wave open.
+
+After the owner merges the changes in each repository, the team tests the result again and records the final revisions. Once the combined result passes acceptance, the team closes both slices and the first wave. Work on automatic saving can now begin. The lead agent links the report from `roadmap.md`, updates the wave status in `map.md` and revises the plan for the second wave.
+
+The owner makes a separate decision about release and authorizes [updates to the main specs and archiving](skills/spydell/references/finish.md) separately. Updating the specs alone leaves the change open.
+
+[Full wave acceptance procedure](skills/spydell/references/wave-review.md) · [Verification guide](skills/spydell-verify/SKILL.md) · [Try the example](tests/direct/README.md)
 
 ## Quick start
 
@@ -73,7 +217,7 @@ codex plugin add spydell-plan-hook@spydell
 
 For the planning hint, approve `spydell-plan-hook@spydell` once in `/hooks`. The hook shares the Spydell icon and has its own version, so updating the main plugin leaves that approval in place.
 
-The plugin connects the MCP server. Make sure `python3` and `uv` are on your PATH. [Codex setup](INSTALL.md#codex)
+The plugin starts the MCP server. The server requires Python 3.12 or later. Make sure `python3` and `uv` are on your `PATH`. [Codex setup](INSTALL.md#codex)
 
 </details>
 
@@ -94,52 +238,54 @@ To work with specs, install the [OpenSpec CLI](INSTALL.md#3-openspec-cli) and [c
 Give the agent access to Spydell through MCP or the [command line](INSTALL.md#spydell-cli).
 The [PATH launcher](INSTALL.md#spydell-in-path) keeps the command line in sync with the installed Codex plugin.
 
-Open a new session in your project and try one of these prompts.
+If you installed the CLI, run `spydell init --inspect` in the project root. It lists agents, models, providers and permissions without changing the project.
 
-> **Starting with an idea?** Spydell, we want drafts to survive a lost connection. What do we need to decide before we start coding?
+Run `spydell init` to [set up the project](docs/reader.md#project-initialization). It creates missing project and initiative maps and preserves existing ones. When you [choose who does the work](docs/reader.md#selecting-executors), the current model is the first option for both tasks and review.
 
-> **Already have code?** Spydell, where do we store drafts today? What happens on retry? Just investigate for now.
+Open a new chat in the project directory. Try one of these prompts. Substitute your own change name and build ID.
 
-> **Ready to test?** Spydell, which scenarios have we verified on this build? What still needs a browser check?
+| Goal | What to ask the agent |
+| --- | --- |
+| Understand an existing product | "Spydell, trace what the code does when the save response never arrives. What do we know and what needs clarification? Leave the files untouched." |
+| Design a journey | "Map how authors check that the app saved their draft. Suggest screen states for a lost connection. Stop before drawing mockups." |
+| Plan a wave | "The editor and server live in separate repositories. Which slices can we work on in parallel? Show dependencies and suggest acceptance criteria for the first wave." |
+| Prepare for development | "Turn the agreed journey into an OpenSpec change. Link scenarios to tasks and checks. Leave the code unchanged for now." |
+| Assess a build | "Review the results for the `retry-save` change on `build-18`. Which results can we confirm? Which steps did we miss?" |
 
 ## Working as a team
 
-### How do we pick up where we left off?
+The [interviewer](skills/spydell-interviewer/references/card.md) helps frame questions and checks [conclusions](skills/spydell/references/dialogue.md#draft-signals) against the participants' answers. A [progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) lists the remaining decisions. The team agrees on a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components.
 
-The [project map](docs/reader.md#project-initialization) records the goal. The initiative map (`map.md`) tracks decisions, open questions and the next step.
-Each change has its own specs and tasks in `openspec/changes/`.
-In an [existing project](skills/spydell/references/existing-project.md), the agent links to documents where they already live.
+For [autonomous work](skills/spydell/references/autonomy.md), agree on scope and stopping conditions first. External or irreversible actions require explicit permission in the session that performs them. [Stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) · [Retrospectives](skills/spydell-retro/SKILL.md#when-to-run)
 
-Spydell [prepares an assignment](docs/reader.md#task-assignment) with the task criteria, relevant code excerpts and instructions.
-A new agent can start without reading the whole conversation.
+<details>
+<summary>Project access, MCP tools and test output</summary>
 
-For [worker selection](docs/reader.md#selecting-executors), `spydell init` offers the current model first for review and task execution. Run `spydell init --inspect` to see detected agents, models, providers and permissions without changing the project. To check one account without running a model, add `--check-provider openrouter` or `--check-provider opencode-go`.
+MCP access starts in read-only mode. The owner can grant [full access](docs/mcp-access.md) in chat or run `spydell mcp-access mode full` in the project root. Access applies to all sessions for this project on this computer until revoked. Explicit denials still apply. Run `spydell mcp-access mode read_only` to revoke it. [Running tests](docs/testing-permission.md) requires separate permission.
 
-The lead follows the [stopping rules](skills/spydell/SKILL.md#when-to-stop-and-what-to-return) and treats a [process review](skills/spydell-retro/SKILL.md#when-to-run) as a separate assignment.
+| [MCP tool](docs/reader.md#mcp) | What it does |
+| --- | --- |
+| `ask` | Finds material and commands for a question in English or Russian. Pass `change` to use your change name in the example |
+| `execute` | Runs one [operation](docs/workflow.md). For example, `bundle.create` creates [related records](docs/reader.md#bundle-preflight) together |
+| `show_interview` | Displays a question and answer options on a card |
+| `test_run` | Runs an approved test suite |
 
-The [interview progress update](skills/spydell-grilling/SKILL.md#progress-by-goal) tracks what remains to reach the goal. The team uses a [shared example](skills/spydell/references/test-strategy.md#shared-example) across components and [checks the deployed build](skills/spydell-qa/SKILL.md#shared-environment) during acceptance. Of the [test output](skills/spydell-qa/SKILL.md#test-output), only the report goes into Git. `spydell init` configures Git to ignore `docs/qa/evidence/`.
+The interviewer uses the client's question controls by default. An interview card displays one question at a time. Questions and options can include PNG or JPEG images, line charts, bar charts or diagrams. Click an option or its visual, or press its number key. You can type your own answer and review your answers before sending.
 
-The [CLI and MCP workflow operations](docs/workflow.md) compare changes, audit layouts and journey recovery, preview related edits, and record a verified task with its evidence.
+To check an account without running a model, add `--check-provider openrouter` or `--check-provider opencode-go` to `spydell init --inspect`. The Spydell team uses Codex for MCP acceptance checks.
 
-### How much can we delegate?
+The utility [prepares QA assignments](docs/testing-render.md) and imports results from CI. The team commits the report and keeps the remaining [test output](skills/spydell-qa/SKILL.md#test-output) local. The `spydell init` command adds `docs/qa/evidence/` to `.gitignore`.
 
-Ask for a plan alone or for implementation with tests and an [independent review](skills/spydell/references/wave-review.md).
-The author and reviewer use the same [implementation checks](skills/spydell/references/engineering.md#implementation-checks) from design through acceptance.
-Spydell tracks [approval of a plan revision](skills/spydell-spec-review/SKILL.md#bind-the-verdict-to-the-revision) separately from acceptance of a specific build.
-If the plan adds a new QA case, an earlier report leaves that case open.
-For [autonomous work](skills/spydell/references/autonomy.md), agree on scope and stopping conditions first.
-External or irreversible actions require explicit permission in the session that performs them.
+Both `summary` and `verify` check build and verification skill compatibility. If dependencies block a task, `readiness` identifies the first prerequisite.
 
-### What runs without a model?
+</details>
 
-The local CLI reads project documents, checks dependencies, runs [approved test suites](docs/testing-permission.md) and imports CI results.
-The 17 skills guide the agent through the work. [Four MCP tools](docs/reader.md#mcp) cover the workflow. Use `ask` to search or find commands for a step, `execute` for one operation, `show_interview` for visual questions and `test_run` for approved test suites. The [interviewer](skills/spydell-interviewer/references/card.md) uses the client's native questions by default. The Spydell card displays one question at a time. Questions and options can include PNG or JPEG images, line charts, bar charts or diagrams. Click an option or its visual, press the corresponding number key, or type your own answer. Review the answers before sending. Each project starts read-only. The owner can approve [full access](docs/mcp-access.md) once in chat or via the CLI. It applies to all sessions of that project until revoked. Use `spydell mcp-access mode full` in the project directory to grant access and `spydell mcp-access mode read_only` to revoke it. The `summary` operation checks the same build and verification skill as `verify` before reporting readiness. When dependencies block a task, `readiness` names the first prerequisite. The project uses Codex for MCP acceptance checks.
-
-The [MCP catalog](docs/reader.md#mcp) accepts a goal in Russian or English. Pass the OpenSpec change name in `change` to see it in the example. For [creating related records together](docs/reader.md#bundle-preflight), see `bundle.create`.
+<details>
+<summary>Project and build commands</summary>
 
 | Command from the project root | Result |
 | --- | --- |
-| `spydell check next` | The [next task](docs/reader.md#project-queue) or a draft queue if priorities are still open |
+| `spydell check next` | The [next step](docs/reader.md#project-queue) or a draft queue if priorities are still open |
 | `spydell migrate` | [Preview English field names](docs/reader.md#service-field-migration) in active plans and maps. Use `--apply` to write the changes. Recheck earlier reviews for any updated plans |
 | `spydell dashboard` or MCP `dashboard.open` | Open the [live dashboard](docs/reader.md#live-dashboard) in a browser. MCP requires [local permission](docs/mcp-access.md) |
 | `spydell diff --base origin/main` | [Review changes and affected checks](docs/reader.md#semantic-diff) from the merge base to the working tree |
@@ -160,12 +306,14 @@ Replace `retry-save` with your OpenSpec change name and `build-18` with your bui
 
 [Q80](docs/.spydell/agent-workflow/compact-mcp-interface/measurement.md#q80-luna) compares token use across two MCP versions on eight tasks. Use `experience benchmark` to compare your own tasks with and without Spydell.
 
-## Specialists
+</details>
 
-The lead agent selects skills for each task. You can also call any skill directly.
+## Specialized skills
+
+You can ask the agent to use any of these skills by name.
 
 <details>
-<summary>All 12 specialists</summary>
+<summary>All 12 specialized skills</summary>
 
 | Task | Skill |
 | --- | --- |
@@ -190,9 +338,10 @@ Use English anchors for section links. Earlier Russian links still resolve.
 
 | Area | Resources |
 | --- | --- |
-| Core skills | Lead [`spydell`](skills/spydell/SKILL.md) · Specifications [`spydell-spec`](skills/spydell-spec/SKILL.md) · Planning [`spydell-plan`](skills/spydell-plan/SKILL.md) · Implementation [`spydell-implement`](skills/spydell-implement/SKILL.md) · Acceptance [`spydell-verify`](skills/spydell-verify/SKILL.md) |
+| Core skills | Initiative management [`spydell`](skills/spydell/SKILL.md) · Specifications [`spydell-spec`](skills/spydell-spec/SKILL.md) · Planning [`spydell-plan`](skills/spydell-plan/SKILL.md) · Implementation [`spydell-implement`](skills/spydell-implement/SKILL.md) · Acceptance [`spydell-verify`](skills/spydell-verify/SKILL.md) |
 | OpenSpec schemas and templates | [Project setup](docs/spydell-openspec-setup.md) · [Schemas](openspec/schemas) · [Installer](install.py) |
 | CLI and plugins | [CLI and MCP](docs/reader.md) · [Codex](.codex-plugin/plugin.json) · [Claude Code](.claude-plugin/plugin.json) |
+| Specialized skills | [Interviews](skills/spydell-interviewer/SKILL.md) · [Interface design](skills/spydell-ui-design/SKILL.md) · [UI review](skills/spydell-ui-review/SKILL.md) · [All 12 skills](#specialized-skills) |
 | Development and testing | [Engineering guide](skills/spydell/references/engineering.md) · [Test selection](skills/spydell/references/test-strategy.md) · [External review](docs/review.md) · [Learning from past work](docs/experience.md) · [Agent workflow study](docs/.spydell/agent-workflow/agent-ergonomics.md) |
 | Retrospectives | [Lessons and proposed improvements](docs/.spydell/spydell-lessons.md) |
 | User journeys | [CJM guide](skills/spydell/references/journeys.md) · [Journey template](skills/spydell/assets/journey-template.md) · Ask for “CJM template” in the guide search |

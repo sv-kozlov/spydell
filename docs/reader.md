@@ -438,13 +438,13 @@ spydell check handoff --change records --task 1.2 --action verify --profile user
 
 Для подготовки задач в других операциях сохраняется действие `tasks`. Правила профилей — в [справочнике](../skills/spydell/references/profiles.md). Каждое из пяти действий поддерживает `user`, `system`, `contract` и их сочетания.
 
-При планировании укажите профили и дополнительных специалистов в MCP `execute` с `operation=resource`, а для комплекта — в объекте задачи `bundle.create`. Например, объект `resource` для существующего раздела выглядит так.
+При планировании укажите профили и специализированные навыки в MCP `execute` с `operation=resource`, а для комплекта — в объекте задачи `bundle.create`. Например, объект `resource` для существующего раздела выглядит так.
 
 ```json
 {"kind":"task","path":"openspec/changes/records/tasks.md","section":"1. Клиент","text":"Сохранить прежнее подтверждение.","profiles":["user","contract"],"required_skills":{"verify":["spydell-qa"]}}
 ```
 
-В строке задачи появятся `[profiles: user, contract] [required-skills.verify: spydell-qa]`. Основной навык вычисляется из действия. Дополнительными могут быть только специалисты Spydell. Указание специалиста не запускает его и не расширяет поручение. Для существующей задачи добавьте метки через проверяемую замену `resource_edit`.
+В строке задачи появятся `[profiles: user, contract] [required-skills.verify: spydell-qa]`. Утилита выбирает основной навык по действию. Дополнительно можно указать только специализированные навыки Spydell. Выбор навыка сам по себе не запускает его и не расширяет поручение. Для существующей задачи добавьте метки через проверяемую замену `resource_edit`.
 
 **Интервью.** Если для выбранного действия назначен `spydell-grilling` или `spydell-interviewer`, в поручение входят обе инструкции по одному разу. Например, `[required-skills.explore: spydell-grilling]` подключает пару только к исследованию. [Ведение диалога](../skills/spydell/references/dialogue.md) остаётся общим.
 
@@ -556,7 +556,7 @@ spydell check handoff --delegate --change records --task 1.2 --action implement 
 
 ### Поручение для Pi
 
-Добавьте `--pi` к `check context` или `check handoff`. Передайте задачу, действие и цель. Утилита сама перечисляет обязательные навыки и профили перед полным JSON поручения. Дополнительные специалисты из плана относятся только к выбранному действию. [Роли ревью](#review-skill-selection) остаются раздельными.
+Добавьте `--pi` к `check context` или `check handoff`. Передайте задачу, действие и цель. Утилита сама перечисляет обязательные навыки и профили перед полным JSON поручения. Дополнительные навыки из плана относятся только к выбранному действию. [Роли ревью](#review-skill-selection) остаются раздельными.
 
 ```sh
 prompt=$(spydell check handoff --pi --change records --task 1.2 --action verify \
@@ -607,7 +607,7 @@ Spydell сверяет отобранные файлы с текстом и до
 
 | Поле в `assignment` | Правило |
 |---|---|
-| `required_skills` | Ведущий и все специалисты из `required-skills.verify`, например `spydell-ui-review`. Профиль `user` или код сценария QA в проверках добавляет `spydell-qa`. Предупреждение или ошибка глоссария добавляет `spydell-glossary`. Интервью — по [правилам поручения](#task-assignment). Каждый навык встречается один раз. |
+| `required_skills` | Основной навык и все специализированные навыки из `required-skills.verify`, например `spydell-ui-review`. Профиль `user` или код сценария QA в проверках добавляет `spydell-qa`. Предупреждение или ошибка глоссария добавляет `spydell-glossary`. Интервью — по [правилам поручения](#task-assignment). Каждый навык встречается один раз. |
 | `review.independent` | Профиль `contract` или явное требование `spydell-spec-review` указывает на отдельную проверку согласованности спецификации и плана. Чтение инструкции автором не даёт независимого заключения. |
 | `review.code_quality` | Кандидаты для [подключения навыков](../skills/spydell/references/engineering.md#using-skills). Порядок в массиве не задаёт приоритет. Объём проверки определяет [инженерное ревью](../skills/spydell/references/engineering.md#review). |
 

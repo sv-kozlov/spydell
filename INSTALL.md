@@ -1,6 +1,6 @@
 # Установка
 
-Кандидат A1 проверяется в отдельном окружении клиента. Начните с пустого `--skills-dir`. Проверьте 17 навыков (5 основных и 12 специалистов, включая `spydell-glossary` и `spydell-interviewer`), справочник `spydell/references/language.md` и четыре инструмента MCP — `ask`, `execute`, `show_interview` и `test_run`. Для обновления копии есть [защищённый переход](#version-transitions). Общую установку сохраняйте до приёмки.
+Кандидат A1 проверяется в отдельном окружении клиента. Начните с пустого `--skills-dir`. Проверьте 17 навыков (5 основных и 12 специализированных, включая `spydell-glossary` и `spydell-interviewer`), справочник `spydell/references/language.md` и четыре инструмента MCP — `ask`, `execute`, `show_interview` и `test_run`. Для обновления копии есть [защищённый переход](#version-transitions). Общую установку сохраняйте до приёмки.
 
 Репозиторий приватный: для установки нужен доступ к `sv-kozlov/spydell` через git
 (`gh auth login` или SSH-ключ GitHub).
